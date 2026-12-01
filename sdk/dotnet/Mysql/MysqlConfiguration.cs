@@ -225,6 +225,7 @@ namespace Pulumi.Oci.Mysql
         /// DEPRECATED -- please use the `Options` field instead. User-defined service variables set only at DB system initialization. These variables cannot be changed later at runtime.
         /// </summary>
         [Output("initVariables")]
+        [Obsolete(@"The 'init_variables' field has been deprecated. Please use 'options' instead.")]
         public Output<Outputs.MysqlConfigurationInitVariables> InitVariables { get; private set; } = null!;
 
         /// <summary>
@@ -279,6 +280,7 @@ namespace Pulumi.Oci.Mysql
         /// DEPRECATED -- please use the `Options` field instead. User-defined service variables.
         /// </summary>
         [Output("variables")]
+        [Obsolete(@"The 'variables' field has been deprecated. Please use 'options' instead.")]
         public Output<Outputs.MysqlConfigurationVariables> Variables { get; private set; } = null!;
 
 
@@ -373,6 +375,7 @@ namespace Pulumi.Oci.Mysql
         /// DEPRECATED -- please use the `Options` field instead. User-defined service variables set only at DB system initialization. These variables cannot be changed later at runtime.
         /// </summary>
         [Input("initVariables")]
+        [Obsolete(@"The 'init_variables' field has been deprecated. Please use 'options' instead.")]
         public Input<Inputs.MysqlConfigurationInitVariablesArgs>? InitVariables { get; set; }
 
         [Input("options")]
@@ -403,6 +406,7 @@ namespace Pulumi.Oci.Mysql
         /// DEPRECATED -- please use the `Options` field instead. User-defined service variables.
         /// </summary>
         [Input("variables")]
+        [Obsolete(@"The 'variables' field has been deprecated. Please use 'options' instead.")]
         public Input<Inputs.MysqlConfigurationVariablesArgs>? Variables { get; set; }
 
         public MysqlConfigurationArgs()
@@ -459,6 +463,7 @@ namespace Pulumi.Oci.Mysql
         /// DEPRECATED -- please use the `Options` field instead. User-defined service variables set only at DB system initialization. These variables cannot be changed later at runtime.
         /// </summary>
         [Input("initVariables")]
+        [Obsolete(@"The 'init_variables' field has been deprecated. Please use 'options' instead.")]
         public Input<Inputs.MysqlConfigurationInitVariablesGetArgs>? InitVariables { get; set; }
 
         [Input("options")]
@@ -525,6 +530,7 @@ namespace Pulumi.Oci.Mysql
         /// DEPRECATED -- please use the `Options` field instead. User-defined service variables.
         /// </summary>
         [Input("variables")]
+        [Obsolete(@"The 'variables' field has been deprecated. Please use 'options' instead.")]
         public Input<Inputs.MysqlConfigurationVariablesGetArgs>? Variables { get; set; }
 
         public MysqlConfigurationState()

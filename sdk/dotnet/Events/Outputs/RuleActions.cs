@@ -20,6 +20,7 @@ namespace Pulumi.Oci.Events.Outputs
         /// <summary>
         /// (Updatable) Deprecated. Use `Action` instead. This nested block is retained for backward compatibility.
         /// </summary>
+        [Obsolete(@"Use action instead. This field is retained for backward compatibility.")]
         public readonly ImmutableArray<Outputs.RuleActionsAction> Actions;
 
         [OutputConstructor]
@@ -29,7 +30,9 @@ namespace Pulumi.Oci.Events.Outputs
             ImmutableArray<Outputs.RuleActionsAction> actions)
         {
             Action = action;
+#pragma warning disable CS0618
             Actions = actions;
+#pragma warning restore CS0618
         }
     }
 }

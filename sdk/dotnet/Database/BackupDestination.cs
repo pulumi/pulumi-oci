@@ -121,6 +121,7 @@ namespace Pulumi.Oci.Database
         /// (Updatable) **Deprecated.** The local directory path on each VM cluster node where the NFS server location is mounted. The local directory path and the NFS server location must each be the same across all of the VM cluster nodes. Ensure that the NFS mount is maintained continuously on all of the VM cluster nodes. This field is deprecated. Use the mountTypeDetails field instead to specify the mount type for NFS.
         /// </summary>
         [Output("localMountPointPath")]
+        [Obsolete(@"The 'local_mount_point_path' field has been deprecated. Please use 'local_mount_point_path under mount_type_details' instead.")]
         public Output<string> LocalMountPointPath { get; private set; } = null!;
 
         /// <summary>
@@ -290,6 +291,7 @@ namespace Pulumi.Oci.Database
         /// (Updatable) **Deprecated.** The local directory path on each VM cluster node where the NFS server location is mounted. The local directory path and the NFS server location must each be the same across all of the VM cluster nodes. Ensure that the NFS mount is maintained continuously on all of the VM cluster nodes. This field is deprecated. Use the mountTypeDetails field instead to specify the mount type for NFS.
         /// </summary>
         [Input("localMountPointPath")]
+        [Obsolete(@"The 'local_mount_point_path' field has been deprecated. Please use 'local_mount_point_path under mount_type_details' instead.")]
         public Input<string>? LocalMountPointPath { get; set; }
 
         /// <summary>
@@ -409,6 +411,7 @@ namespace Pulumi.Oci.Database
         /// (Updatable) **Deprecated.** The local directory path on each VM cluster node where the NFS server location is mounted. The local directory path and the NFS server location must each be the same across all of the VM cluster nodes. Ensure that the NFS mount is maintained continuously on all of the VM cluster nodes. This field is deprecated. Use the mountTypeDetails field instead to specify the mount type for NFS.
         /// </summary>
         [Input("localMountPointPath")]
+        [Obsolete(@"The 'local_mount_point_path' field has been deprecated. Please use 'local_mount_point_path under mount_type_details' instead.")]
         public Input<string>? LocalMountPointPath { get; set; }
 
         /// <summary>

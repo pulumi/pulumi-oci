@@ -166,6 +166,7 @@ namespace Pulumi.Oci.Budget
         /// This is DEPRECATED. Set the target compartment ID in targets instead.
         /// </summary>
         [Output("targetCompartmentId")]
+        [Obsolete(@"The 'target_compartment_id' field has been deprecated. Please use 'targets' instead.")]
         public Output<string> TargetCompartmentId { get; private set; } = null!;
 
         /// <summary>
@@ -347,6 +348,7 @@ namespace Pulumi.Oci.Budget
         /// This is DEPRECATED. Set the target compartment ID in targets instead.
         /// </summary>
         [Input("targetCompartmentId")]
+        [Obsolete(@"The 'target_compartment_id' field has been deprecated. Please use 'targets' instead.")]
         public Input<string>? TargetCompartmentId { get; set; }
 
         /// <summary>
@@ -496,6 +498,7 @@ namespace Pulumi.Oci.Budget
         /// This is DEPRECATED. Set the target compartment ID in targets instead.
         /// </summary>
         [Input("targetCompartmentId")]
+        [Obsolete(@"The 'target_compartment_id' field has been deprecated. Please use 'targets' instead.")]
         public Input<string>? TargetCompartmentId { get; set; }
 
         /// <summary>

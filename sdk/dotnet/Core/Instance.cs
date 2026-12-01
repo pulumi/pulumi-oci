@@ -389,12 +389,14 @@ namespace Pulumi.Oci.Core
         /// Deprecated. Instead use `hostnameLabel` in [CreateVnicDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVnicDetails/). If you provide both, the values must match.
         /// </summary>
         [Output("hostnameLabel")]
+        [Obsolete(@"The 'hostname_label' field has been deprecated. Please use 'hostname_label under create_vnic_details' instead.")]
         public Output<string> HostnameLabel { get; private set; } = null!;
 
         /// <summary>
         /// Deprecated. Use `sourceDetails` with [InstanceSourceViaImageDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/requests/InstanceSourceViaImageDetails) source type instead. If you specify values for both, the values must match.
         /// </summary>
         [Output("image")]
+        [Obsolete(@"The 'image' field has been deprecated. Please use 'source_details' instead. If both fields are specified, then 'source_details' will be used.")]
         public Output<string> Image { get; private set; } = null!;
 
         /// <summary>
@@ -616,6 +618,7 @@ namespace Pulumi.Oci.Core
         /// Deprecated. Instead use `subnetId` in [CreateVnicDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVnicDetails/). At least one of them is required; if you provide both, the values must match.
         /// </summary>
         [Output("subnetId")]
+        [Obsolete(@"The 'subnet_id' field has been deprecated. Please use 'subnet_id under create_vnic_details' instead.")]
         public Output<string> SubnetId { get; private set; } = null!;
 
         /// <summary>
@@ -813,12 +816,14 @@ namespace Pulumi.Oci.Core
         /// Deprecated. Instead use `hostnameLabel` in [CreateVnicDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVnicDetails/). If you provide both, the values must match.
         /// </summary>
         [Input("hostnameLabel")]
+        [Obsolete(@"The 'hostname_label' field has been deprecated. Please use 'hostname_label under create_vnic_details' instead.")]
         public Input<string>? HostnameLabel { get; set; }
 
         /// <summary>
         /// Deprecated. Use `sourceDetails` with [InstanceSourceViaImageDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/requests/InstanceSourceViaImageDetails) source type instead. If you specify values for both, the values must match.
         /// </summary>
         [Input("image")]
+        [Obsolete(@"The 'image' field has been deprecated. Please use 'source_details' instead. If both fields are specified, then 'source_details' will be used.")]
         public Input<string>? Image { get; set; }
 
         /// <summary>
@@ -1017,6 +1022,7 @@ namespace Pulumi.Oci.Core
         /// Deprecated. Instead use `subnetId` in [CreateVnicDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVnicDetails/). At least one of them is required; if you provide both, the values must match.
         /// </summary>
         [Input("subnetId")]
+        [Obsolete(@"The 'subnet_id' field has been deprecated. Please use 'subnet_id under create_vnic_details' instead.")]
         public Input<string>? SubnetId { get; set; }
 
         [Input("updateOperationConstraint")]
@@ -1164,12 +1170,14 @@ namespace Pulumi.Oci.Core
         /// Deprecated. Instead use `hostnameLabel` in [CreateVnicDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVnicDetails/). If you provide both, the values must match.
         /// </summary>
         [Input("hostnameLabel")]
+        [Obsolete(@"The 'hostname_label' field has been deprecated. Please use 'hostname_label under create_vnic_details' instead.")]
         public Input<string>? HostnameLabel { get; set; }
 
         /// <summary>
         /// Deprecated. Use `sourceDetails` with [InstanceSourceViaImageDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/requests/InstanceSourceViaImageDetails) source type instead. If you specify values for both, the values must match.
         /// </summary>
         [Input("image")]
+        [Obsolete(@"The 'image' field has been deprecated. Please use 'source_details' instead. If both fields are specified, then 'source_details' will be used.")]
         public Input<string>? Image { get; set; }
 
         /// <summary>
@@ -1409,6 +1417,7 @@ namespace Pulumi.Oci.Core
         /// Deprecated. Instead use `subnetId` in [CreateVnicDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVnicDetails/). At least one of them is required; if you provide both, the values must match.
         /// </summary>
         [Input("subnetId")]
+        [Obsolete(@"The 'subnet_id' field has been deprecated. Please use 'subnet_id under create_vnic_details' instead.")]
         public Input<string>? SubnetId { get; set; }
 
         [Input("systemTags")]

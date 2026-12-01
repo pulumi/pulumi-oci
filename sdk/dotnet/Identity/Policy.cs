@@ -71,6 +71,7 @@ namespace Pulumi.Oci.Identity
     public partial class Policy : global::Pulumi.CustomResource
     {
         [Output("ETag")]
+        [Obsolete(@"The 'ETag' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Output<string> ETag { get; private set; } = null!;
 
         /// <summary>
@@ -104,6 +105,7 @@ namespace Pulumi.Oci.Identity
         public Output<string> InactiveState { get; private set; } = null!;
 
         [Output("lastUpdateETag")]
+        [Obsolete(@"The 'lastUpdateETag' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Output<string> LastUpdateETag { get; private set; } = null!;
 
         /// <summary>
@@ -113,6 +115,7 @@ namespace Pulumi.Oci.Identity
         public Output<string> Name { get; private set; } = null!;
 
         [Output("policyHash")]
+        [Obsolete(@"The 'policyHash' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Output<string> PolicyHash { get; private set; } = null!;
 
         /// <summary>
@@ -260,6 +263,7 @@ namespace Pulumi.Oci.Identity
     public sealed class PolicyState : global::Pulumi.ResourceArgs
     {
         [Input("ETag")]
+        [Obsolete(@"The 'ETag' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Input<string>? ETag { get; set; }
 
         /// <summary>
@@ -305,6 +309,7 @@ namespace Pulumi.Oci.Identity
         public Input<string>? InactiveState { get; set; }
 
         [Input("lastUpdateETag")]
+        [Obsolete(@"The 'lastUpdateETag' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Input<string>? LastUpdateETag { get; set; }
 
         /// <summary>
@@ -314,6 +319,7 @@ namespace Pulumi.Oci.Identity
         public Input<string>? Name { get; set; }
 
         [Input("policyHash")]
+        [Obsolete(@"The 'policyHash' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Input<string>? PolicyHash { get; set; }
 
         /// <summary>

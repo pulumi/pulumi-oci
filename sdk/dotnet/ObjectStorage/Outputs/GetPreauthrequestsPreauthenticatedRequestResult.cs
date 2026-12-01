@@ -45,6 +45,7 @@ namespace Pulumi.Oci.ObjectStorage.Outputs
         /// <summary>
         /// Deprecated. Instead use `ObjectName`.The name of the object that is being granted access to by the pre-authenticated request. Avoid entering confidential information. The object name can be null and if so, the pre-authenticated request grants access to the entire bucket. Example: test/object1.log
         /// </summary>
+        [Obsolete(@"The 'object' field has been deprecated. Please use 'object_name' instead.")]
         public readonly string Object;
         /// <summary>
         /// The name of the object that is being granted access to by the pre-authenticated request. Avoid entering confidential information. The object name can be null and if so, the pre-authenticated request grants access to the entire bucket. Example: test/object1.log
@@ -96,7 +97,9 @@ namespace Pulumi.Oci.ObjectStorage.Outputs
             Id = id;
             Name = name;
             Namespace = @namespace;
+#pragma warning disable CS0618
             Object = @object;
+#pragma warning restore CS0618
             ObjectName = objectName;
             ParId = parId;
             TimeCreated = timeCreated;

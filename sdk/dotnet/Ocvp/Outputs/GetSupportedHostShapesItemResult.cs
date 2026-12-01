@@ -32,6 +32,7 @@ namespace Pulumi.Oci.Ocvp.Outputs
         /// <summary>
         /// (**Deprecated**) Whether the shape supports "MONTH" SKU.
         /// </summary>
+        [Obsolete(@"The 'is_support_monthly_sku' field has been deprecated. Please use 'is_support_monthly_commitment' instead.")]
         public readonly bool IsSupportMonthlySku;
         /// <summary>
         /// Indicates whether the shape supports shielded instances.
@@ -56,6 +57,7 @@ namespace Pulumi.Oci.Ocvp.Outputs
         /// <summary>
         /// (**Deprecated**) The supported SDDC types for the shape.
         /// </summary>
+        [Obsolete(@"The 'supported_sddc_types' field has been deprecated. Please use 'is_single_host_sddc_supported' instead.")]
         public readonly ImmutableArray<string> SupportedSddcTypes;
         /// <summary>
         /// The VMware software versions supported by the shape.
@@ -92,13 +94,17 @@ namespace Pulumi.Oci.Ocvp.Outputs
             Description = description;
             IsSingleHostSddcSupported = isSingleHostSddcSupported;
             IsSupportMonthlyCommitment = isSupportMonthlyCommitment;
+#pragma warning disable CS0618
             IsSupportMonthlySku = isSupportMonthlySku;
+#pragma warning restore CS0618
             IsSupportShieldedInstances = isSupportShieldedInstances;
             Name = name;
             ShapeFamily = shapeFamily;
             SupportedOcpuCounts = supportedOcpuCounts;
             SupportedOperations = supportedOperations;
+#pragma warning disable CS0618
             SupportedSddcTypes = supportedSddcTypes;
+#pragma warning restore CS0618
             SupportedVmwareSoftwareVersions = supportedVmwareSoftwareVersions;
         }
     }

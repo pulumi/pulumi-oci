@@ -40,6 +40,7 @@ namespace Pulumi.Oci.GoldenGate.Inputs
         /// (Updatable) Client secret required to connect to Polaris.
         /// </summary>
         [Input("clientSecret")]
+        [Obsolete(@"The 'client_secret' field has been deprecated. Please use 'client_secret_secret_id' instead.")]
         public Input<string>? ClientSecret { get; set; }
 
         /// <summary>
@@ -70,6 +71,7 @@ namespace Pulumi.Oci.GoldenGate.Inputs
         /// (Updatable) The base64 encoded content of the configuration file containing additional properties for the REST catalog.
         /// </summary>
         [Input("properties")]
+        [Obsolete(@"The 'properties' field has been deprecated. Please use 'properties_secret_id' instead.")]
         public Input<string>? Properties { get; set; }
 
         /// <summary>

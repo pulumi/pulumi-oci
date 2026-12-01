@@ -22,6 +22,7 @@ namespace Pulumi.Oci.Dns.Outputs
         /// <summary>
         /// Search by domain. Will match any record whose domain (case-insensitive) equals the provided value.
         /// </summary>
+        [Obsolete(@"The 'oci_dns_record' resource has been deprecated. Please use 'oci_dns_rrset' instead.")]
         public readonly string Domain;
         /// <summary>
         /// A Boolean flag indicating whether or not parts of the record are unable to be explicitly managed.
@@ -42,6 +43,7 @@ namespace Pulumi.Oci.Dns.Outputs
         /// <summary>
         /// Search by record type. Will match any record whose [type](https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml#dns-parameters-4) (case-insensitive) equals the provided value.
         /// </summary>
+        [Obsolete(@"The 'oci_dns_record' resource has been deprecated. Please use 'oci_dns_rrset' instead.")]
         public readonly string Rtype;
         /// <summary>
         /// The Time To Live for the record, in seconds. Using a TTL lower than 30 seconds is not recommended.
@@ -50,6 +52,7 @@ namespace Pulumi.Oci.Dns.Outputs
         /// <summary>
         /// The name or OCID of the target zone.
         /// </summary>
+        [Obsolete(@"The 'oci_dns_record' resource has been deprecated. Please use 'oci_dns_rrset' instead.")]
         public readonly string ZoneNameOrId;
 
         [OutputConstructor]
@@ -73,14 +76,20 @@ namespace Pulumi.Oci.Dns.Outputs
             string zoneNameOrId)
         {
             CompartmentId = compartmentId;
+#pragma warning disable CS0618
             Domain = domain;
+#pragma warning restore CS0618
             IsProtected = isProtected;
             Rdata = rdata;
             RecordHash = recordHash;
             RrsetVersion = rrsetVersion;
+#pragma warning disable CS0618
             Rtype = rtype;
+#pragma warning restore CS0618
             Ttl = ttl;
+#pragma warning disable CS0618
             ZoneNameOrId = zoneNameOrId;
+#pragma warning restore CS0618
         }
     }
 }

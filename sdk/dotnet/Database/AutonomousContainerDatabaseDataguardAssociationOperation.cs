@@ -27,8 +27,8 @@ namespace Pulumi.Oci.Database
     ///     var switchover = new Oci.Database.AutonomousContainerDatabaseDataguardAssociationOperation("switchover", new()
     ///     {
     ///         Operation = "switchover",
-    ///         AutonomousContainerDatabaseId = dataguardAssociations.AutonomousContainerDatabaseDataguardAssociations[0].Autonomous_container_database_id,
-    ///         AutonomousContainerDatabaseDataguardAssociationId = dataguardAssociations.AutonomousContainerDatabaseDataguardAssociations[0].Id,
+    ///         AutonomousContainerDatabaseId = dataguardAssociations.AutonomousContainerDatabaseDataguardAssociations[0]["autonomous_container_database_id"],
+    ///         AutonomousContainerDatabaseDataguardAssociationId = dataguardAssociations.AutonomousContainerDatabaseDataguardAssociations[0]["id"],
     ///     });
     /// 
     /// });

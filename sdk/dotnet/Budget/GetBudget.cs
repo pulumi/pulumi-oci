@@ -195,6 +195,7 @@ namespace Pulumi.Oci.Budget
         /// <summary>
         /// This is DEPRECATED. For backwards compatability, the property is populated when the targetType is "COMPARTMENT", and targets contain the specific target compartment OCID. For all other scenarios, this property will be left empty.
         /// </summary>
+        [Obsolete(@"The 'target_compartment_id' field has been deprecated. Please use 'targets' instead.")]
         public readonly string TargetCompartmentId;
         /// <summary>
         /// The type of target on which the budget is applied.
@@ -291,7 +292,9 @@ namespace Pulumi.Oci.Budget
             StartDate = startDate;
             State = state;
             SystemTags = systemTags;
+#pragma warning disable CS0618
             TargetCompartmentId = targetCompartmentId;
+#pragma warning restore CS0618
             TargetType = targetType;
             Targets = targets;
             TimeCreated = timeCreated;

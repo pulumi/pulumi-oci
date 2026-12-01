@@ -22,6 +22,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// <summary>
         /// (Updatable) Azure storage account key. This property is required when 'authenticationType' is set to 'SHARED_KEY'. e.g.: pa3WbhVATzj56xD4DH1VjOUhApRGEGHvOo58eQJVWIzX+j8j4CUVFcTjpIqDSRaSa1Wo2LbWY5at+AStEgLOIQ== Deprecated: This field is deprecated and replaced by "accountKeySecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
+        [Obsolete(@"The 'account_key' field has been deprecated. Please use 'account_key_secret_id' instead.")]
         public readonly string? AccountKey;
         /// <summary>
         /// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret where the account key is stored.
@@ -66,6 +67,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// <summary>
         /// (Updatable) Secret Access Key from the Oracle Cloud Infrastructure IAM user's Customer Secret Key pair used to authenticate to Oracle Cloud Infrastructure Object Storage via the S3 Compatibility API. Deprecated: This field is deprecated and replaced by "secretAccessKeySecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
+        [Obsolete(@"The 'secret_access_key' field has been deprecated. Please use 'secret_access_key_secret_id' instead.")]
         public readonly string? SecretAccessKey;
         /// <summary>
         /// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret where the Secret Access Key used for Oracle Cloud Infrastructure Object Storage S3 Compatibility authentication.
@@ -74,6 +76,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// <summary>
         /// (Updatable) The base64 encoded content of the service account key file containing the credentials required to use Google Cloud Storage. Deprecated: This field is deprecated and replaced by "serviceAccountKeyFileSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
+        [Obsolete(@"The 'service_account_key_file' field has been deprecated. Please use 'service_account_key_file_secret_id' instead.")]
         public readonly string? ServiceAccountKeyFile;
         /// <summary>
         /// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret where the content of the service account key file is stored, which contains the credentials required to use Google Cloud Storage.
@@ -92,6 +95,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// <summary>
         /// (Updatable) The base64 encoded content of the ZFS storage TrustStore file. Deprecated: This field is deprecated and replaced by "trustStoreSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
+        [Obsolete(@"The 'trust_store' field has been deprecated. Please use 'trust_store_secret_id' instead.")]
         public readonly string? TrustStore;
         /// <summary>
         /// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the ZFS storage trust store. Note: When provided, 'trustStore' field must not be provided.
@@ -139,7 +143,9 @@ namespace Pulumi.Oci.GoldenGate.Outputs
             string? trustStoreSecretId)
         {
             AccessKeyId = accessKeyId;
+#pragma warning disable CS0618
             AccountKey = accountKey;
+#pragma warning restore CS0618
             AccountKeySecretId = accountKeySecretId;
             AccountName = accountName;
             Bucket = bucket;
@@ -150,12 +156,18 @@ namespace Pulumi.Oci.GoldenGate.Outputs
             PropertiesSecretId = propertiesSecretId;
             Region = region;
             SchemeType = schemeType;
+#pragma warning disable CS0618
             SecretAccessKey = secretAccessKey;
+#pragma warning restore CS0618
             SecretAccessKeySecretId = secretAccessKeySecretId;
+#pragma warning disable CS0618
             ServiceAccountKeyFile = serviceAccountKeyFile;
+#pragma warning restore CS0618
             ServiceAccountKeyFileSecretId = serviceAccountKeyFileSecretId;
             StorageType = storageType;
+#pragma warning disable CS0618
             TrustStore = trustStore;
+#pragma warning restore CS0618
             TrustStoreSecretId = trustStoreSecretId;
         }
     }

@@ -93,6 +93,7 @@ namespace Pulumi.Oci.Ocvp
         /// (Optional) (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the deleted ESXi Host with LeftOver billing cycle.
         /// </summary>
         [Output("billingDonorHostId")]
+        [Obsolete(@"This 'billing_donor_host_id' argument has been deprecated and will be computed only.")]
         public Output<string> BillingDonorHostId { get; private set; } = null!;
 
         /// <summary>
@@ -141,6 +142,7 @@ namespace Pulumi.Oci.Ocvp
         /// (Optional) The billing option currently used by the ESXi host. It is only effective during resource creation. Changes to its value after creation will be ignored. [ListSupportedSkus](https://docs.cloud.oracle.com/iaas/api/#/en/vmware/20200501/SupportedSkuSummary/ListSupportedSkus). **Deprecated**. Please use `CurrentCommitment` instead.
         /// </summary>
         [Output("currentSku")]
+        [Obsolete(@"The 'current_sku' field has been deprecated. It is no longer supported.")]
         public Output<string> CurrentSku { get; private set; } = null!;
 
         /// <summary>
@@ -184,6 +186,7 @@ namespace Pulumi.Oci.Ocvp
         /// (Optional) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the ESXi host that is failed. This is an optional parameter. If this parameter is specified, a new ESXi host will be created to replace the failed one, and the `failedEsxiHostId` field will be updated in the newly created Esxi host.
         /// </summary>
         [Output("failedEsxiHostId")]
+        [Obsolete(@"This 'failed_esxi_host_id' argument has been deprecated and will be computed only.")]
         public Output<string> FailedEsxiHostId { get; private set; } = null!;
 
         /// <summary>
@@ -244,12 +247,14 @@ namespace Pulumi.Oci.Ocvp
         /// (Optional) (Updatable) The billing option to switch to after the existing billing cycle ends. If `nextSku` is null or empty, `currentSku` continues to the next billing cycle. In case of [SwapBilling](https://docs.oracle.com/en-us/iaas/api/#/en/vmware/20200501/EsxiHost/SwapBilling) which is not supported by Terraform, its value may be swapped with the other ESXi host. In this case, `NextSku` needs to be updated manually for both ESXi hosts in Terraform config to match the updated values. [ListSupportedSkus](https://docs.cloud.oracle.com/iaas/api/#/en/vmware/20200501/SupportedSkuSummary/ListSupportedSkus).  **Deprecated**. Please use `NextCommitment` instead.
         /// </summary>
         [Output("nextSku")]
+        [Obsolete(@"The 'next_sku' field has been deprecated. It is no longer supported.")]
         public Output<string> NextSku { get; private set; } = null!;
 
         /// <summary>
         /// (Optional) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the ESXi host that will be upgraded. This is an optional parameter. If this parameter is specified, an ESXi host with the new software version is created to replace the original one, and the `nonUpgradedEsxiHostId` field is updated in the newly created Esxi host. See [Upgrading VMware Software](https://docs.cloud.oracle.com/iaas/Content/VMware/Concepts/upgrade.htm) for more information.
         /// </summary>
         [Output("nonUpgradedEsxiHostId")]
+        [Obsolete(@"This 'non_upgraded_esxi_host_id' argument has been deprecated and will be computed only.")]
         public Output<string> NonUpgradedEsxiHostId { get; private set; } = null!;
 
         [Output("primaryVnicMacAddress")]
@@ -268,6 +273,7 @@ namespace Pulumi.Oci.Ocvp
         /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         /// </summary>
         [Output("sddcId")]
+        [Obsolete(@"The 'sddc_id' field has been deprecated. Please use 'cluster_id' instead.")]
         public Output<string?> SddcId { get; private set; } = null!;
 
         /// <summary>
@@ -376,6 +382,7 @@ namespace Pulumi.Oci.Ocvp
         /// (Optional) (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the deleted ESXi Host with LeftOver billing cycle.
         /// </summary>
         [Input("billingDonorHostId")]
+        [Obsolete(@"This 'billing_donor_host_id' argument has been deprecated and will be computed only.")]
         public Input<string>? BillingDonorHostId { get; set; }
 
         /// <summary>
@@ -406,6 +413,7 @@ namespace Pulumi.Oci.Ocvp
         /// (Optional) The billing option currently used by the ESXi host. It is only effective during resource creation. Changes to its value after creation will be ignored. [ListSupportedSkus](https://docs.cloud.oracle.com/iaas/api/#/en/vmware/20200501/SupportedSkuSummary/ListSupportedSkus). **Deprecated**. Please use `CurrentCommitment` instead.
         /// </summary>
         [Input("currentSku")]
+        [Obsolete(@"The 'current_sku' field has been deprecated. It is no longer supported.")]
         public Input<string>? CurrentSku { get; set; }
 
         [Input("definedTags")]
@@ -448,6 +456,7 @@ namespace Pulumi.Oci.Ocvp
         /// (Optional) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the ESXi host that is failed. This is an optional parameter. If this parameter is specified, a new ESXi host will be created to replace the failed one, and the `failedEsxiHostId` field will be updated in the newly created Esxi host.
         /// </summary>
         [Input("failedEsxiHostId")]
+        [Obsolete(@"This 'failed_esxi_host_id' argument has been deprecated and will be computed only.")]
         public Input<string>? FailedEsxiHostId { get; set; }
 
         [Input("freeformTags")]
@@ -496,12 +505,14 @@ namespace Pulumi.Oci.Ocvp
         /// (Optional) (Updatable) The billing option to switch to after the existing billing cycle ends. If `nextSku` is null or empty, `currentSku` continues to the next billing cycle. In case of [SwapBilling](https://docs.oracle.com/en-us/iaas/api/#/en/vmware/20200501/EsxiHost/SwapBilling) which is not supported by Terraform, its value may be swapped with the other ESXi host. In this case, `NextSku` needs to be updated manually for both ESXi hosts in Terraform config to match the updated values. [ListSupportedSkus](https://docs.cloud.oracle.com/iaas/api/#/en/vmware/20200501/SupportedSkuSummary/ListSupportedSkus).  **Deprecated**. Please use `NextCommitment` instead.
         /// </summary>
         [Input("nextSku")]
+        [Obsolete(@"The 'next_sku' field has been deprecated. It is no longer supported.")]
         public Input<string>? NextSku { get; set; }
 
         /// <summary>
         /// (Optional) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the ESXi host that will be upgraded. This is an optional parameter. If this parameter is specified, an ESXi host with the new software version is created to replace the original one, and the `nonUpgradedEsxiHostId` field is updated in the newly created Esxi host. See [Upgrading VMware Software](https://docs.cloud.oracle.com/iaas/Content/VMware/Concepts/upgrade.htm) for more information.
         /// </summary>
         [Input("nonUpgradedEsxiHostId")]
+        [Obsolete(@"This 'non_upgraded_esxi_host_id' argument has been deprecated and will be computed only.")]
         public Input<string>? NonUpgradedEsxiHostId { get; set; }
 
         /// <summary>
@@ -511,6 +522,7 @@ namespace Pulumi.Oci.Ocvp
         /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         /// </summary>
         [Input("sddcId")]
+        [Obsolete(@"The 'sddc_id' field has been deprecated. Please use 'cluster_id' instead.")]
         public Input<string>? SddcId { get; set; }
 
         [Input("systemTags")]
@@ -557,6 +569,7 @@ namespace Pulumi.Oci.Ocvp
         /// (Optional) (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the deleted ESXi Host with LeftOver billing cycle.
         /// </summary>
         [Input("billingDonorHostId")]
+        [Obsolete(@"This 'billing_donor_host_id' argument has been deprecated and will be computed only.")]
         public Input<string>? BillingDonorHostId { get; set; }
 
         /// <summary>
@@ -605,6 +618,7 @@ namespace Pulumi.Oci.Ocvp
         /// (Optional) The billing option currently used by the ESXi host. It is only effective during resource creation. Changes to its value after creation will be ignored. [ListSupportedSkus](https://docs.cloud.oracle.com/iaas/api/#/en/vmware/20200501/SupportedSkuSummary/ListSupportedSkus). **Deprecated**. Please use `CurrentCommitment` instead.
         /// </summary>
         [Input("currentSku")]
+        [Obsolete(@"The 'current_sku' field has been deprecated. It is no longer supported.")]
         public Input<string>? CurrentSku { get; set; }
 
         [Input("datastoreAttachments")]
@@ -671,6 +685,7 @@ namespace Pulumi.Oci.Ocvp
         /// (Optional) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the ESXi host that is failed. This is an optional parameter. If this parameter is specified, a new ESXi host will be created to replace the failed one, and the `failedEsxiHostId` field will be updated in the newly created Esxi host.
         /// </summary>
         [Input("failedEsxiHostId")]
+        [Obsolete(@"This 'failed_esxi_host_id' argument has been deprecated and will be computed only.")]
         public Input<string>? FailedEsxiHostId { get; set; }
 
         [Input("freeformTags")]
@@ -737,12 +752,14 @@ namespace Pulumi.Oci.Ocvp
         /// (Optional) (Updatable) The billing option to switch to after the existing billing cycle ends. If `nextSku` is null or empty, `currentSku` continues to the next billing cycle. In case of [SwapBilling](https://docs.oracle.com/en-us/iaas/api/#/en/vmware/20200501/EsxiHost/SwapBilling) which is not supported by Terraform, its value may be swapped with the other ESXi host. In this case, `NextSku` needs to be updated manually for both ESXi hosts in Terraform config to match the updated values. [ListSupportedSkus](https://docs.cloud.oracle.com/iaas/api/#/en/vmware/20200501/SupportedSkuSummary/ListSupportedSkus).  **Deprecated**. Please use `NextCommitment` instead.
         /// </summary>
         [Input("nextSku")]
+        [Obsolete(@"The 'next_sku' field has been deprecated. It is no longer supported.")]
         public Input<string>? NextSku { get; set; }
 
         /// <summary>
         /// (Optional) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the ESXi host that will be upgraded. This is an optional parameter. If this parameter is specified, an ESXi host with the new software version is created to replace the original one, and the `nonUpgradedEsxiHostId` field is updated in the newly created Esxi host. See [Upgrading VMware Software](https://docs.cloud.oracle.com/iaas/Content/VMware/Concepts/upgrade.htm) for more information.
         /// </summary>
         [Input("nonUpgradedEsxiHostId")]
+        [Obsolete(@"This 'non_upgraded_esxi_host_id' argument has been deprecated and will be computed only.")]
         public Input<string>? NonUpgradedEsxiHostId { get; set; }
 
         [Input("primaryVnicMacAddress")]
@@ -761,6 +778,7 @@ namespace Pulumi.Oci.Ocvp
         /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         /// </summary>
         [Input("sddcId")]
+        [Obsolete(@"The 'sddc_id' field has been deprecated. Please use 'cluster_id' instead.")]
         public Input<string>? SddcId { get; set; }
 
         /// <summary>

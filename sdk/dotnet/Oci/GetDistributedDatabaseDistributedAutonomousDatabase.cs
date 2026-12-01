@@ -150,6 +150,7 @@ namespace Pulumi.Oci.Oci
         /// Catalog details associated with the distributed autonomous database.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDistributedDatabaseDistributedAutonomousDatabaseCatalogDetailResult> CatalogDetails;
+        [Obsolete(@"Backup configuration changes are applied automatically. Remove this trigger and edit DbBackupConfig instead.")]
         public readonly int ChangeDbBackupConfigTrigger;
         /// <summary>
         /// The character set for the database.
@@ -285,11 +286,13 @@ namespace Pulumi.Oci.Oci
         /// Sharding methods for the Globally distributed autonomous database.
         /// </summary>
         public readonly string ShardingMethod;
+        [Obsolete(@"Use OperationalState to manage start/stop.")]
         public readonly int StartDatabaseTrigger;
         /// <summary>
         /// Lifecycle states for the Globally distributed autonomous database.
         /// </summary>
         public readonly string State;
+        [Obsolete(@"Use OperationalState to manage start/stop.")]
         public readonly int StopDatabaseTrigger;
         /// <summary>
         /// Count of chunks associated with system raft clusters or system data guard databases.
@@ -471,7 +474,9 @@ namespace Pulumi.Oci.Oci
             AddGdsControlNodeTrigger = addGdsControlNodeTrigger;
             AutoResourceManagementConfigs = autoResourceManagementConfigs;
             CatalogDetails = catalogDetails;
+#pragma warning disable CS0618
             ChangeDbBackupConfigTrigger = changeDbBackupConfigTrigger;
+#pragma warning restore CS0618
             CharacterSet = characterSet;
             CompartmentId = compartmentId;
             CompositeDataGuardShardSpaces = compositeDataGuardShardSpaces;
@@ -522,9 +527,13 @@ namespace Pulumi.Oci.Oci
             ReplicationMethod = replicationMethod;
             ScaleGsmsTrigger = scaleGsmsTrigger;
             ShardingMethod = shardingMethod;
+#pragma warning disable CS0618
             StartDatabaseTrigger = startDatabaseTrigger;
+#pragma warning restore CS0618
             State = state;
+#pragma warning disable CS0618
             StopDatabaseTrigger = stopDatabaseTrigger;
+#pragma warning restore CS0618
             SystemChunkCount = systemChunkCount;
             SystemDataGuardDatabases = systemDataGuardDatabases;
             SystemRaftClusters = systemRaftClusters;

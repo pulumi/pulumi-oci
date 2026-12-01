@@ -126,6 +126,7 @@ namespace Pulumi.Oci.Core
         /// If provided, specifies the ID of the volume backup policy to assign to the newly created volume. If omitted, no policy will be assigned. This field is deprecated. Use the `oci.Core.getVolumeBackupPolicyAssignments` instead to assign a backup policy to a volume.
         /// </summary>
         [Output("backupPolicyId")]
+        [Obsolete(@"The 'backup_policy_id' field has been deprecated. Please use the 'oci_core_volume_backup_policy_assignment' resource instead.")]
         public Output<string> BackupPolicyId { get; private set; } = null!;
 
         /// <summary>
@@ -201,6 +202,7 @@ namespace Pulumi.Oci.Core
         /// The size of the volume in MBs. The value must be a multiple of 1024. This field is deprecated. Use sizeInGBs instead.
         /// </summary>
         [Output("sizeInMbs")]
+        [Obsolete(@"The 'size_in_mbs' field has been deprecated. Please use 'size_in_gbs' instead.")]
         public Output<string> SizeInMbs { get; private set; } = null!;
 
         /// <summary>
@@ -324,6 +326,7 @@ namespace Pulumi.Oci.Core
         /// If provided, specifies the ID of the volume backup policy to assign to the newly created volume. If omitted, no policy will be assigned. This field is deprecated. Use the `oci.Core.getVolumeBackupPolicyAssignments` instead to assign a backup policy to a volume.
         /// </summary>
         [Input("backupPolicyId")]
+        [Obsolete(@"The 'backup_policy_id' field has been deprecated. Please use the 'oci_core_volume_backup_policy_assignment' resource instead.")]
         public Input<string>? BackupPolicyId { get; set; }
 
         [Input("blockVolumeReplicas")]
@@ -411,6 +414,7 @@ namespace Pulumi.Oci.Core
         /// The size of the volume in MBs. The value must be a multiple of 1024. This field is deprecated. Use sizeInGBs instead.
         /// </summary>
         [Input("sizeInMbs")]
+        [Obsolete(@"The 'size_in_mbs' field has been deprecated. Please use 'size_in_gbs' instead.")]
         public Input<string>? SizeInMbs { get; set; }
 
         /// <summary>
@@ -478,6 +482,7 @@ namespace Pulumi.Oci.Core
         /// If provided, specifies the ID of the volume backup policy to assign to the newly created volume. If omitted, no policy will be assigned. This field is deprecated. Use the `oci.Core.getVolumeBackupPolicyAssignments` instead to assign a backup policy to a volume.
         /// </summary>
         [Input("backupPolicyId")]
+        [Obsolete(@"The 'backup_policy_id' field has been deprecated. Please use the 'oci_core_volume_backup_policy_assignment' resource instead.")]
         public Input<string>? BackupPolicyId { get; set; }
 
         [Input("blockVolumeReplicas")]
@@ -571,6 +576,7 @@ namespace Pulumi.Oci.Core
         /// The size of the volume in MBs. The value must be a multiple of 1024. This field is deprecated. Use sizeInGBs instead.
         /// </summary>
         [Input("sizeInMbs")]
+        [Obsolete(@"The 'size_in_mbs' field has been deprecated. Please use 'size_in_gbs' instead.")]
         public Input<string>? SizeInMbs { get; set; }
 
         /// <summary>

@@ -53,6 +53,7 @@ namespace Pulumi.Oci.Core.Outputs
         /// The negotiated encryption algorithm.
         /// </summary>
         public readonly string? NegotiatedEncryptionAlgorithm;
+        [Obsolete(@"The 'phase_two_details.0.remaining_lifetime' field has been deprecated. Please use 'phase_two_details.0.remaining_lifetime_int' instead.")]
         public readonly string? RemainingLifetime;
         /// <summary>
         /// The remaining lifetime before the key is refreshed.
@@ -101,7 +102,9 @@ namespace Pulumi.Oci.Core.Outputs
             NegotiatedAuthenticationAlgorithm = negotiatedAuthenticationAlgorithm;
             NegotiatedDhGroup = negotiatedDhGroup;
             NegotiatedEncryptionAlgorithm = negotiatedEncryptionAlgorithm;
+#pragma warning disable CS0618
             RemainingLifetime = remainingLifetime;
+#pragma warning restore CS0618
             RemainingLifetimeInt = remainingLifetimeInt;
             RemainingLifetimeLastRetrieved = remainingLifetimeLastRetrieved;
         }

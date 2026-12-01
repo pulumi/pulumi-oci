@@ -34,6 +34,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// Name of namespace that serves as a container for all of your buckets
         /// </summary>
         public readonly string Namespace;
+        [Obsolete(@"The 'par_url' field has been deprecated. Please use 'par_url_secret_id' instead.")]
         public readonly string ParUrl;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the pre-authenticated request (PAR) URL. Note: When provided, `parUrl` must not be provided.
@@ -44,11 +45,13 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// * UC_VOLUME: Unity Catalog volume artifact path.
         /// </summary>
         public readonly string Path;
+        [Obsolete(@"The 'private_key_file' field has been deprecated. Please use 'private_key_file_secret_id' instead.")]
         public readonly string PrivateKeyFile;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the content of the private key file (PEM file) corresponding to the API key of the fingerprint. See documentation: https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcredentials.htm Note: When provided, 'privateKeyFile' field must not be provided.
         /// </summary>
         public readonly string PrivateKeyFileSecretId;
+        [Obsolete(@"The 'private_key_passphrase' field has been deprecated. Please use 'private_key_passphrase_secret_id' instead.")]
         public readonly string PrivateKeyPassphrase;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the password for the private key file. Note: When provided, 'privateKeyPassphrase' field must not be provided.
@@ -62,6 +65,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// The name of the region. e.g.: us-ashburn-1 If the region is not provided, backend will default to the current region.
         /// </summary>
         public readonly string Region;
+        [Obsolete(@"The 'secret_access_key' field has been deprecated. Please use 'secret_access_key_secret_id' instead.")]
         public readonly string SecretAccessKey;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the Oracle Cloud Infrastructure Object Storage secret access key.
@@ -117,16 +121,24 @@ namespace Pulumi.Oci.GoldenGate.Outputs
             AuthenticationType = authenticationType;
             Bucket = bucket;
             Namespace = @namespace;
+#pragma warning disable CS0618
             ParUrl = parUrl;
+#pragma warning restore CS0618
             ParUrlSecretId = parUrlSecretId;
             Path = path;
+#pragma warning disable CS0618
             PrivateKeyFile = privateKeyFile;
+#pragma warning restore CS0618
             PrivateKeyFileSecretId = privateKeyFileSecretId;
+#pragma warning disable CS0618
             PrivateKeyPassphrase = privateKeyPassphrase;
+#pragma warning restore CS0618
             PrivateKeyPassphraseSecretId = privateKeyPassphraseSecretId;
             PublicKeyFingerprint = publicKeyFingerprint;
             Region = region;
+#pragma warning disable CS0618
             SecretAccessKey = secretAccessKey;
+#pragma warning restore CS0618
             SecretAccessKeySecretId = secretAccessKeySecretId;
             TenancyId = tenancyId;
             UserId = userId;

@@ -505,6 +505,7 @@ namespace Pulumi.Oci.Database
         /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         /// </summary>
         [Output("isShrinkOnly")]
+        [Obsolete(@"The 'is_shrink_only' field has been deprecated. Please use 'shrink_adb_trigger' instead.")]
         public Output<bool?> IsShrinkOnly { get; private set; } = null!;
 
         /// <summary>
@@ -1545,6 +1546,7 @@ namespace Pulumi.Oci.Database
         /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         /// </summary>
         [Input("isShrinkOnly")]
+        [Obsolete(@"The 'is_shrink_only' field has been deprecated. Please use 'shrink_adb_trigger' instead.")]
         public Input<bool>? IsShrinkOnly { get; set; }
 
         [Input("keyVersionId")]
@@ -2465,6 +2467,7 @@ namespace Pulumi.Oci.Database
         /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         /// </summary>
         [Input("isShrinkOnly")]
+        [Obsolete(@"The 'is_shrink_only' field has been deprecated. Please use 'shrink_adb_trigger' instead.")]
         public Input<bool>? IsShrinkOnly { get; set; }
 
         [Input("keyHistoryEntries")]

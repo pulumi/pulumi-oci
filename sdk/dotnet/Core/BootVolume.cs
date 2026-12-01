@@ -114,6 +114,7 @@ namespace Pulumi.Oci.Core
         /// If provided, specifies the ID of the boot volume backup policy to assign to the newly created boot volume. If omitted, no policy will be assigned. This field is deprecated. Use the `oci.Core.getVolumeBackupPolicyAssignments` instead to assign a backup policy to a boot volume.
         /// </summary>
         [Output("backupPolicyId")]
+        [Obsolete(@"The 'backup_policy_id' field has been deprecated. Please use the 'oci_core_volume_backup_policy_assignment' resource instead.")]
         public Output<string> BackupPolicyId { get; private set; } = null!;
 
         /// <summary>
@@ -303,6 +304,7 @@ namespace Pulumi.Oci.Core
         /// If provided, specifies the ID of the boot volume backup policy to assign to the newly created boot volume. If omitted, no policy will be assigned. This field is deprecated. Use the `oci.Core.getVolumeBackupPolicyAssignments` instead to assign a backup policy to a boot volume.
         /// </summary>
         [Input("backupPolicyId")]
+        [Obsolete(@"The 'backup_policy_id' field has been deprecated. Please use the 'oci_core_volume_backup_policy_assignment' resource instead.")]
         public Input<string>? BackupPolicyId { get; set; }
 
         [Input("bootVolumeReplicas")]
@@ -436,6 +438,7 @@ namespace Pulumi.Oci.Core
         /// If provided, specifies the ID of the boot volume backup policy to assign to the newly created boot volume. If omitted, no policy will be assigned. This field is deprecated. Use the `oci.Core.getVolumeBackupPolicyAssignments` instead to assign a backup policy to a boot volume.
         /// </summary>
         [Input("backupPolicyId")]
+        [Obsolete(@"The 'backup_policy_id' field has been deprecated. Please use the 'oci_core_volume_backup_policy_assignment' resource instead.")]
         public Input<string>? BackupPolicyId { get; set; }
 
         [Input("bootVolumeReplicas")]

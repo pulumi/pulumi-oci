@@ -191,6 +191,7 @@ namespace Pulumi.Oci.GoldenGate
         /// Deprecated: This field is not updated and will be removed in future versions. If storage utilization exceeds the limit, the respective warning message will appear in deployment messages, which can be accessed through /messages?deploymentId=. Indicator will be true if the amount of storage being utilized exceeds the allowable storage utilization limit.  Exceeding the limit may be an indication of a misconfiguration of the deployment's GoldenGate service.
         /// </summary>
         [Output("isStorageUtilizationLimitExceeded")]
+        [Obsolete(@"The 'is_storage_utilization_limit_exceeded' field has been deprecated. It is no longer supported.")]
         public Output<bool> IsStorageUtilizationLimitExceeded { get; private set; } = null!;
 
         /// <summary>
@@ -867,6 +868,7 @@ namespace Pulumi.Oci.GoldenGate
         /// Deprecated: This field is not updated and will be removed in future versions. If storage utilization exceeds the limit, the respective warning message will appear in deployment messages, which can be accessed through /messages?deploymentId=. Indicator will be true if the amount of storage being utilized exceeds the allowable storage utilization limit.  Exceeding the limit may be an indication of a misconfiguration of the deployment's GoldenGate service.
         /// </summary>
         [Input("isStorageUtilizationLimitExceeded")]
+        [Obsolete(@"The 'is_storage_utilization_limit_exceeded' field has been deprecated. It is no longer supported.")]
         public Input<bool>? IsStorageUtilizationLimitExceeded { get; set; }
 
         /// <summary>

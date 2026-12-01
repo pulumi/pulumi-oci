@@ -90,6 +90,7 @@ namespace Pulumi.Oci.Database
         /// The availability domain where the Autonomous Exadata Infrastructure is located.
         /// </summary>
         [Output("availabilityDomain")]
+        [Obsolete(@"Autonomous Exadata Infrastructure resource is now end-of-life.Please provision cloud autonomous vm cluster instead.")]
         public Output<string> AvailabilityDomain { get; private set; } = null!;
 
         /// <summary>
@@ -268,6 +269,7 @@ namespace Pulumi.Oci.Database
         /// The availability domain where the Autonomous Exadata Infrastructure is located.
         /// </summary>
         [Input("availabilityDomain", required: true)]
+        [Obsolete(@"Autonomous Exadata Infrastructure resource is now end-of-life.Please provision cloud autonomous vm cluster instead.")]
         public Input<string> AvailabilityDomain { get; set; } = null!;
 
         /// <summary>
@@ -372,6 +374,7 @@ namespace Pulumi.Oci.Database
         /// The availability domain where the Autonomous Exadata Infrastructure is located.
         /// </summary>
         [Input("availabilityDomain")]
+        [Obsolete(@"Autonomous Exadata Infrastructure resource is now end-of-life.Please provision cloud autonomous vm cluster instead.")]
         public Input<string>? AvailabilityDomain { get; set; }
 
         /// <summary>

@@ -16,6 +16,7 @@ namespace Pulumi.Oci.Database.Outputs
         /// <summary>
         /// A filter to return only resources that match the given availability domain exactly.
         /// </summary>
+        [Obsolete(@"Autonomous Exadata Infrastructure resource is now end-of-life.Please provision cloud autonomous vm cluster instead.")]
         public readonly string AvailabilityDomain;
         /// <summary>
         /// The compartment [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
@@ -143,7 +144,9 @@ namespace Pulumi.Oci.Database.Outputs
 
             string zoneId)
         {
+#pragma warning disable CS0618
             AvailabilityDomain = availabilityDomain;
+#pragma warning restore CS0618
             CompartmentId = compartmentId;
             CreateAsync = createAsync;
             DefinedTags = definedTags;

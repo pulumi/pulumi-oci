@@ -47,6 +47,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// The warehouse storage type used in the Oracle AI Data Catalog Storage connection.
         /// </summary>
         public readonly string StorageType;
+        [Obsolete(@"The 'trust_store' field has been deprecated. Please use 'trust_store_secret_id' instead.")]
         public readonly string TrustStore;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the ZFS storage trust store. Note: When provided, 'trustStore' field must not be provided.
@@ -89,7 +90,9 @@ namespace Pulumi.Oci.GoldenGate.Outputs
             SecretAccessKey = secretAccessKey;
             SecretAccessKeySecretId = secretAccessKeySecretId;
             StorageType = storageType;
+#pragma warning disable CS0618
             TrustStore = trustStore;
+#pragma warning restore CS0618
             TrustStoreSecretId = trustStoreSecretId;
         }
     }

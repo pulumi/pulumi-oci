@@ -135,6 +135,7 @@ namespace Pulumi.Oci.Core
         /// The availability domain of the boot volume replica.  Example: `Uocm:PHX-AD-1`
         /// </summary>
         public readonly string AvailabilityDomain;
+        [Obsolete(@"The 'backup_policy_id' field has been deprecated. Please use the 'oci_core_volume_backup_policy_assignment' resource instead.")]
         public readonly string BackupPolicyId;
         public readonly string BootVolumeId;
         /// <summary>
@@ -270,7 +271,9 @@ namespace Pulumi.Oci.Core
             AutoTunedVpusPerGb = autoTunedVpusPerGb;
             AutotunePolicies = autotunePolicies;
             AvailabilityDomain = availabilityDomain;
+#pragma warning disable CS0618
             BackupPolicyId = backupPolicyId;
+#pragma warning restore CS0618
             BootVolumeId = bootVolumeId;
             BootVolumeReplicas = bootVolumeReplicas;
             BootVolumeReplicasDeletion = bootVolumeReplicasDeletion;

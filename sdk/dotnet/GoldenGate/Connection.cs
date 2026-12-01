@@ -311,6 +311,7 @@ namespace Pulumi.Oci.GoldenGate
         /// (Updatable) Azure storage account key. This property is required when 'authenticationType' is set to 'SHARED_KEY'. e.g.: pa3WbhVATzj56xD4DH1VjOUhApRGEGHvOo58eQJVWIzX+j8j4CUVFcTjpIqDSRaSa1Wo2LbWY5at+AStEgLOIQ== Deprecated: This field is deprecated and replaced by "accountKeySecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("accountKey")]
+        [Obsolete(@"The 'account_key' field has been deprecated. Please use 'account_key_secret_id' instead.")]
         public Output<string?> AccountKey { get; private set; } = null!;
 
         /// <summary>
@@ -351,6 +352,7 @@ namespace Pulumi.Oci.GoldenGate
         /// Deprecated: This field is deprecated and replaced by "authSecretSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("authSecret")]
+        [Obsolete(@"The 'auth_secret' field has been deprecated. Please use 'auth_secret_secret_id' instead.")]
         public Output<string?> AuthSecret { get; private set; } = null!;
 
         /// <summary>
@@ -363,6 +365,7 @@ namespace Pulumi.Oci.GoldenGate
         /// (Updatable) Personal access token used to connect to the Databricks Engine REST API. Only applicable for authenticationType == PERSONAL_ACCESS_TOKEN. Deprecated: This field is deprecated and replaced by "authTokenSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("authToken")]
+        [Obsolete(@"The 'auth_token' field has been deprecated. Please use 'auth_token_secret_id' instead.")]
         public Output<string?> AuthToken { get; private set; } = null!;
 
         /// <summary>
@@ -427,6 +430,7 @@ namespace Pulumi.Oci.GoldenGate
         /// (Updatable) Plaintext client secret for the selected connection type. For DATABRICKS and DATABRICKS_ENGINE it applies to OAUTH_M2M authentication. Deprecated: use `ClientSecretSecretId`.
         /// </summary>
         [Output("clientSecret")]
+        [Obsolete(@"The 'client_secret' field has been deprecated. Please use 'client_secret_secret_id' instead.")]
         public Output<string?> ClientSecret { get; private set; } = null!;
 
         /// <summary>
@@ -619,6 +623,7 @@ namespace Pulumi.Oci.GoldenGate
         /// (Updatable) The password associated to the principal. Deprecated: This field is deprecated and replaced by "jndiSecurityCredentialsSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("jndiSecurityCredentials")]
+        [Obsolete(@"The 'jndi_security_credentials' field has been deprecated. Please use 'jndi_security_credentials_secret_id' instead.")]
         public Output<string?> JndiSecurityCredentials { get; private set; } = null!;
 
         /// <summary>
@@ -651,6 +656,7 @@ namespace Pulumi.Oci.GoldenGate
         /// Deprecated: This field is deprecated and replaced by "keyStoreSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("keyStore")]
+        [Obsolete(@"The 'key_store' field has been deprecated. Please use 'key_store_secret_id' instead.")]
         public Output<string?> KeyStore { get; private set; } = null!;
 
         /// <summary>
@@ -659,6 +665,7 @@ namespace Pulumi.Oci.GoldenGate
         /// Deprecated: This field is deprecated and replaced by "keyStorePasswordSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("keyStorePassword")]
+        [Obsolete(@"The 'key_store_password' field has been deprecated. Please use 'key_store_password_secret_id' instead.")]
         public Output<string?> KeyStorePassword { get; private set; } = null!;
 
         /// <summary>
@@ -713,6 +720,7 @@ namespace Pulumi.Oci.GoldenGate
         /// (Updatable) The password Oracle GoldenGate uses to connect to Snowflake platform. Deprecated: This field is deprecated and replaced by "passwordSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate Snowflake is phasing out password authentication for legacy service users. Oracle GoldenGate Snowflake connections will support only key-pair authentication. See the Snowflake documentation for details: https://docs.snowflake.com/en/user-guide/security-mfa-rollout
         /// </summary>
         [Output("password")]
+        [Obsolete(@"The 'password' field has been deprecated. Please use 'password_secret_id' instead.")]
         public Output<string?> Password { get; private set; } = null!;
 
         /// <summary>
@@ -737,6 +745,7 @@ namespace Pulumi.Oci.GoldenGate
         /// (Updatable) The base64 encoded content of the private key file (PEM file) corresponding to the API key of the fingerprint. See documentation: https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcredentials.htm Deprecated: This field is deprecated and replaced by "privateKeyFileSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("privateKeyFile")]
+        [Obsolete(@"The 'private_key_file' field has been deprecated. Please use 'private_key_file_secret_id' instead.")]
         public Output<string?> PrivateKeyFile { get; private set; } = null!;
 
         /// <summary>
@@ -749,6 +758,7 @@ namespace Pulumi.Oci.GoldenGate
         /// (Updatable) Password if the private key file is encrypted. Deprecated: This field is deprecated and replaced by "privateKeyPassphraseSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("privateKeyPassphrase")]
+        [Obsolete(@"The 'private_key_passphrase' field has been deprecated. Please use 'private_key_passphrase_secret_id' instead.")]
         public Output<string?> PrivateKeyPassphrase { get; private set; } = null!;
 
         /// <summary>
@@ -799,6 +809,7 @@ namespace Pulumi.Oci.GoldenGate
         /// Deprecated: This field is deprecated and replaced by "restAuthSecretKeySecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("restAuthSecretKey")]
+        [Obsolete(@"The 'rest_auth_secret_key' field has been deprecated. Please use 'rest_auth_secret_key_secret_id' instead.")]
         public Output<string?> RestAuthSecretKey { get; private set; } = null!;
 
         /// <summary>
@@ -831,6 +842,7 @@ namespace Pulumi.Oci.GoldenGate
         /// (Updatable) Credential that uses a shared access signature (SAS) to authenticate to an Azure Service. This property is required when 'authenticationType' is set to 'SHARED_ACCESS_SIGNATURE'. e.g.: ?sv=2020-06-08&amp;ss=bfqt&amp;srt=sco&amp;sp=rwdlacupyx&amp;se=2020-09-10T20:27:28Z&amp;st=2022-08-05T12:27:28Z&amp;spr=https&amp;sig=C1IgHsiLBmTSStYkXXGLTP8it0xBrArcgCqOsZbXwIQ%3D Deprecated: This field is deprecated and replaced by "sasTokenSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("sasToken")]
+        [Obsolete(@"The 'sas_token' field has been deprecated. Please use 'sas_token_secret_id' instead.")]
         public Output<string?> SasToken { get; private set; } = null!;
 
         /// <summary>
@@ -845,6 +857,7 @@ namespace Pulumi.Oci.GoldenGate
         /// Deprecated: This field is deprecated and replaced by "secretAccessKeySecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("secretAccessKey")]
+        [Obsolete(@"The 'secret_access_key' field has been deprecated. Please use 'secret_access_key_secret_id' instead.")]
         public Output<string?> SecretAccessKey { get; private set; } = null!;
 
         /// <summary>
@@ -877,6 +890,7 @@ namespace Pulumi.Oci.GoldenGate
         /// (Updatable) The base64 encoded content of the service account key file containing the credentials required to use Google Cloud Storage. Deprecated: This field is deprecated and replaced by "serviceAccountKeyFileSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("serviceAccountKeyFile")]
+        [Obsolete(@"The 'service_account_key_file' field has been deprecated. Please use 'service_account_key_file_secret_id' instead.")]
         public Output<string?> ServiceAccountKeyFile { get; private set; } = null!;
 
         /// <summary>
@@ -938,6 +952,7 @@ namespace Pulumi.Oci.GoldenGate
         /// Deprecated: This field is deprecated and replaced by "sslClientKeystashSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("sslClientKeystash")]
+        [Obsolete(@"The 'ssl_client_keystash' field has been deprecated. Please use 'ssl_client_keystash_secret_id' instead.")]
         public Output<string?> SslClientKeystash { get; private set; } = null!;
 
         /// <summary>
@@ -954,6 +969,7 @@ namespace Pulumi.Oci.GoldenGate
         /// Deprecated: This field is deprecated and replaced by "sslClientKeystoredbSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("sslClientKeystoredb")]
+        [Obsolete(@"The 'ssl_client_keystoredb' field has been deprecated. Please use 'ssl_client_keystoredb_secret_id' instead.")]
         public Output<string?> SslClientKeystoredb { get; private set; } = null!;
 
         /// <summary>
@@ -974,6 +990,7 @@ namespace Pulumi.Oci.GoldenGate
         /// (Updatable) Client Key - The base64 encoded content of a .pem or .crt file containing the client private key (for 2-way SSL). Deprecated: This field is deprecated and replaced by "sslKeySecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("sslKey")]
+        [Obsolete(@"The 'ssl_key' field has been deprecated. Please use 'ssl_key_secret_id' instead.")]
         public Output<string?> SslKey { get; private set; } = null!;
 
         /// <summary>
@@ -984,6 +1001,7 @@ namespace Pulumi.Oci.GoldenGate
         /// Deprecated: This field is deprecated and replaced by "sslKeyPasswordSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("sslKeyPassword")]
+        [Obsolete(@"The 'ssl_key_password' field has been deprecated. Please use 'ssl_key_password_secret_id' instead.")]
         public Output<string?> SslKeyPassword { get; private set; } = null!;
 
         /// <summary>
@@ -1110,12 +1128,14 @@ namespace Pulumi.Oci.GoldenGate
         /// (Updatable) Client Certificate - The base64 encoded content of a .pem file, containing the client public key (for 2-way SSL). Deprecated: This field is deprecated and replaced by "tlsCertificateKeyFileSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("tlsCertificateKeyFile")]
+        [Obsolete(@"The 'tls_certificate_key_file' field has been deprecated. Please use 'tls_certificate_key_file_secret_id' instead.")]
         public Output<string> TlsCertificateKeyFile { get; private set; } = null!;
 
         /// <summary>
         /// (Updatable) Client Certificate key file password. Deprecated: This field is deprecated and replaced by "tlsCertificateKeyFilePasswordSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("tlsCertificateKeyFilePassword")]
+        [Obsolete(@"The 'tls_certificate_key_file_password' field has been deprecated. Please use 'tls_certificate_key_file_password_secret_id' instead.")]
         public Output<string> TlsCertificateKeyFilePassword { get; private set; } = null!;
 
         /// <summary>
@@ -1148,6 +1168,7 @@ namespace Pulumi.Oci.GoldenGate
         /// Deprecated: This field is deprecated and replaced by "trustStoreSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("trustStore")]
+        [Obsolete(@"The 'trust_store' field has been deprecated. Please use 'trust_store_secret_id' instead.")]
         public Output<string?> TrustStore { get; private set; } = null!;
 
         /// <summary>
@@ -1156,6 +1177,7 @@ namespace Pulumi.Oci.GoldenGate
         /// Deprecated: This field is deprecated and replaced by "trustStorePasswordSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("trustStorePassword")]
+        [Obsolete(@"The 'trust_store_password' field has been deprecated. Please use 'trust_store_password_secret_id' instead.")]
         public Output<string?> TrustStorePassword { get; private set; } = null!;
 
         /// <summary>
@@ -1210,6 +1232,7 @@ namespace Pulumi.Oci.GoldenGate
         /// (Updatable) The wallet contents Oracle GoldenGate uses to make connections to a database. This attribute is expected to be base64 encoded. Deprecated: This field is deprecated and replaced by "walletSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Output("wallet")]
+        [Obsolete(@"The 'wallet' field has been deprecated. Please use 'wallet_secret_id' instead.")]
         public Output<string?> Wallet { get; private set; } = null!;
 
         /// <summary>
@@ -2323,6 +2346,7 @@ namespace Pulumi.Oci.GoldenGate
         /// (Updatable) Client Certificate - The base64 encoded content of a .pem file, containing the client public key (for 2-way SSL). Deprecated: This field is deprecated and replaced by "tlsCertificateKeyFileSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Input("tlsCertificateKeyFile")]
+        [Obsolete(@"The 'tls_certificate_key_file' field has been deprecated. Please use 'tls_certificate_key_file_secret_id' instead.")]
         public Input<string>? TlsCertificateKeyFile { get; set; }
 
         [Input("tlsCertificateKeyFilePassword")]
@@ -3571,6 +3595,7 @@ namespace Pulumi.Oci.GoldenGate
         /// (Updatable) Client Certificate - The base64 encoded content of a .pem file, containing the client public key (for 2-way SSL). Deprecated: This field is deprecated and replaced by "tlsCertificateKeyFileSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Input("tlsCertificateKeyFile")]
+        [Obsolete(@"The 'tls_certificate_key_file' field has been deprecated. Please use 'tls_certificate_key_file_secret_id' instead.")]
         public Input<string>? TlsCertificateKeyFile { get; set; }
 
         [Input("tlsCertificateKeyFilePassword")]

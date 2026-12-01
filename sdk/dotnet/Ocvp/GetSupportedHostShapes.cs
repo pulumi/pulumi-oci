@@ -138,6 +138,7 @@ namespace Pulumi.Oci.Ocvp
         /// (Optional) A filter to return only resources that match the given SDDC type exactly.
         /// </summary>
         [Input("sddcType")]
+        [Obsolete(@"The 'sddc_type' field has been deprecated. Please use 'is_single_host_sddc_supported' instead.")]
         public string? SddcType { get; set; }
 
         public GetSupportedHostShapesArgs()
@@ -184,6 +185,7 @@ namespace Pulumi.Oci.Ocvp
         /// (Optional) A filter to return only resources that match the given SDDC type exactly.
         /// </summary>
         [Input("sddcType")]
+        [Obsolete(@"The 'sddc_type' field has been deprecated. Please use 'is_single_host_sddc_supported' instead.")]
         public Input<string>? SddcType { get; set; }
 
         public GetSupportedHostShapesInvokeArgs()
@@ -215,6 +217,7 @@ namespace Pulumi.Oci.Ocvp
         /// The name of the supported compute shape.
         /// </summary>
         public readonly string? Name;
+        [Obsolete(@"The 'sddc_type' field has been deprecated. Please use 'is_single_host_sddc_supported' instead.")]
         public readonly string? SddcType;
 
         [OutputConstructor]
@@ -242,7 +245,9 @@ namespace Pulumi.Oci.Ocvp
             IsSingleHostSddcSupported = isSingleHostSddcSupported;
             Items = items;
             Name = name;
+#pragma warning disable CS0618
             SddcType = sddcType;
+#pragma warning restore CS0618
         }
     }
 }

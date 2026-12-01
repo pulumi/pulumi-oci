@@ -131,6 +131,7 @@ namespace Pulumi.Oci.Ocvp
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the deleted ESXi Host with LeftOver billing cycle.
         /// </summary>
+        [Obsolete(@"This 'billing_donor_host_id' argument has been deprecated and will be computed only.")]
         public readonly string BillingDonorHostId;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Capacity Reservation.
@@ -163,6 +164,7 @@ namespace Pulumi.Oci.Ocvp
         /// <summary>
         /// (**Deprecated**) The billing option currently used by the ESXi host. [ListSupportedSkus](https://docs.cloud.oracle.com/iaas/api/#/en/vmware/20200501/SupportedSkuSummary/ListSupportedSkus).  **Deprecated**. Please use `CurrentCommitment` instead.
         /// </summary>
+        [Obsolete(@"The 'current_sku' field has been deprecated. It is no longer supported.")]
         public readonly string CurrentSku;
         /// <summary>
         /// List of DatastoreAttachment objects containing information about attachment details
@@ -189,6 +191,7 @@ namespace Pulumi.Oci.Ocvp
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the ESXi host that failed.
         /// </summary>
+        [Obsolete(@"This 'failed_esxi_host_id' argument has been deprecated and will be computed only.")]
         public readonly string FailedEsxiHostId;
         /// <summary>
         /// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
@@ -233,10 +236,12 @@ namespace Pulumi.Oci.Ocvp
         /// <summary>
         /// (**Deprecated**) The billing option to switch to after the current billing cycle ends. If `nextSku` is null or empty, `currentSku` continues to the next billing cycle. [ListSupportedSkus](https://docs.cloud.oracle.com/iaas/api/#/en/vmware/20200501/SupportedSkuSummary/ListSupportedSkus).  **Deprecated**. Please use `NextCommitment` instead.
         /// </summary>
+        [Obsolete(@"The 'next_sku' field has been deprecated. It is no longer supported.")]
         public readonly string NextSku;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the ESXi host that will be upgraded.
         /// </summary>
+        [Obsolete(@"This 'non_upgraded_esxi_host_id' argument has been deprecated and will be computed only.")]
         public readonly string NonUpgradedEsxiHostId;
         public readonly string PrimaryVnicMacAddress;
         /// <summary>
@@ -246,6 +251,7 @@ namespace Pulumi.Oci.Ocvp
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the SDDC that the ESXi host belongs to.
         /// </summary>
+        [Obsolete(@"The 'sddc_id' field has been deprecated. Please use 'cluster_id' instead.")]
         public readonly string SddcId;
         /// <summary>
         /// The current state of the ESXi host.
@@ -368,7 +374,9 @@ namespace Pulumi.Oci.Ocvp
         {
             AttachDatastoreClusterIds = attachDatastoreClusterIds;
             BillingContractEndDate = billingContractEndDate;
+#pragma warning disable CS0618
             BillingDonorHostId = billingDonorHostId;
+#pragma warning restore CS0618
             CapacityReservationId = capacityReservationId;
             ClusterId = clusterId;
             CompartmentId = compartmentId;
@@ -376,7 +384,9 @@ namespace Pulumi.Oci.Ocvp
             ComputeFaultDomain = computeFaultDomain;
             ComputeInstanceId = computeInstanceId;
             CurrentCommitment = currentCommitment;
+#pragma warning disable CS0618
             CurrentSku = currentSku;
+#pragma warning restore CS0618
             DatastoreAttachments = datastoreAttachments;
             DatastoreClusterIds = datastoreClusterIds;
             DefinedTags = definedTags;
@@ -384,7 +394,9 @@ namespace Pulumi.Oci.Ocvp
             DisplayName = displayName;
             EsxiHostId = esxiHostId;
             EsxiSoftwareVersion = esxiSoftwareVersion;
+#pragma warning disable CS0618
             FailedEsxiHostId = failedEsxiHostId;
+#pragma warning restore CS0618
             FreeformTags = freeformTags;
             GracePeriodEndDate = gracePeriodEndDate;
             HostOcpuCount = hostOcpuCount;
@@ -395,11 +407,17 @@ namespace Pulumi.Oci.Ocvp
             IsBillingSwappingInProgress = isBillingSwappingInProgress;
             IsVsanByolEnabled = isVsanByolEnabled;
             NextCommitment = nextCommitment;
+#pragma warning disable CS0618
             NextSku = nextSku;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             NonUpgradedEsxiHostId = nonUpgradedEsxiHostId;
+#pragma warning restore CS0618
             PrimaryVnicMacAddress = primaryVnicMacAddress;
             ReplacementEsxiHostId = replacementEsxiHostId;
+#pragma warning disable CS0618
             SddcId = sddcId;
+#pragma warning restore CS0618
             State = state;
             SwapBillingHostId = swapBillingHostId;
             SystemTags = systemTags;

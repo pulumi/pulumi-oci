@@ -16,10 +16,12 @@ namespace Pulumi.Oci.Ocvp.Outputs
         /// <summary>
         /// (**Deprecated**) The number of actual ESXi hosts in the SDDC on the cloud. This attribute will be different when esxi Host is added to an existing SDDC.
         /// </summary>
+        [Obsolete(@"The 'actual_esxi_hosts_count' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly int ActualEsxiHostsCount;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Capacity Reservation.
         /// </summary>
+        [Obsolete(@"The 'capacity_reservation_id' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string CapacityReservationId;
         /// <summary>
         /// The number of Clusters in the SDDC.
@@ -32,10 +34,12 @@ namespace Pulumi.Oci.Ocvp.Outputs
         /// <summary>
         /// The name of the availability domain that the Compute instances are running in.  Example: `Uocm:PHX-AD-1`
         /// </summary>
+        [Obsolete(@"The 'compute_availability_domain' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string ComputeAvailabilityDomain;
         /// <summary>
         /// A list of datastore info for the Cluster. This value is required only when `initialHostShapeName` is a standard shape.
         /// </summary>
+        [Obsolete(@"The 'datastores' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly ImmutableArray<Outputs.GetSddcsSddcCollectionDatastoreResult> Datastores;
         /// <summary>
         /// Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
@@ -48,6 +52,7 @@ namespace Pulumi.Oci.Ocvp.Outputs
         /// <summary>
         /// The number of ESXi hosts to create in the Cluster. You can add more hosts later (see [CreateEsxiHost](https://docs.cloud.oracle.com/iaas/api/#/en/vmware/20200501/EsxiHost/CreateEsxiHost)). Creating a Cluster with a ESXi host count of 1 will be considered a single ESXi host Cluster.
         /// </summary>
+        [Obsolete(@"The 'esxi_hosts_count' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly int EsxiHostsCount;
         /// <summary>
         /// In general, this is a specific version of bundled ESXi software supported by Oracle Cloud VMware Solution (see [ListSupportedVmwareSoftwareVersions](https://docs.cloud.oracle.com/iaas/api/#/en/vmware/20230701/SupportedVmwareSoftwareVersionSummary/ListSupportedVmwareSoftwareVersions)).
@@ -62,11 +67,13 @@ namespace Pulumi.Oci.Ocvp.Outputs
         /// The FQDN for HCX Manager.  Example: `hcx-my-sddc.sddc.us-phoenix-1.oraclecloud.com`
         /// </summary>
         public readonly string HcxFqdn;
+        [Obsolete(@"The 'hcx_initial_password' field has been deprecated. Please use the 'oci_ocvp_retrieve_password' data source instead.")]
         public readonly string HcxInitialPassword;
         /// <summary>
         /// HCX configuration of the SDDC.
         /// </summary>
         public readonly string HcxMode;
+        [Obsolete(@"The 'hcx_on_prem_key' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public readonly string HcxOnPremKey;
         /// <summary>
         /// The activation licenses to use on the on-premises HCX Enterprise appliance you site pair with HCX Manager in your VMware Solution.
@@ -76,6 +83,7 @@ namespace Pulumi.Oci.Ocvp.Outputs
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the VLAN used by the SDDC for the HCX component of the VMware environment. This VLAN is a mandatory attribute  for Management Cluster when HCX is enabled.
         /// </summary>
+        [Obsolete(@"The 'hcx_vlan_id' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string HcxVlanId;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the SDDC.
@@ -88,15 +96,19 @@ namespace Pulumi.Oci.Ocvp.Outputs
         /// <summary>
         /// (**Deprecated**) The initial OCPU count of the SDDC's ESXi hosts.
         /// </summary>
+        [Obsolete(@"The 'initial_host_ocpu_count' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly double InitialHostOcpuCount;
         /// <summary>
         /// (**Deprecated**) The initial compute shape of the SDDC's ESXi hosts. [ListSupportedHostShapes](https://docs.cloud.oracle.com/iaas/api/#/en/vmware/20200501/SupportedHostShapes/ListSupportedHostShapes).
         /// </summary>
+        [Obsolete(@"The 'initial_host_shape_name' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string InitialHostShapeName;
+        [Obsolete(@"The 'initial_sku' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string InitialSku;
         /// <summary>
         /// A prefix used in the name of each ESXi host and Compute instance in the Cluster. If this isn't set, the Cluster's `displayName` is used as the prefix.
         /// </summary>
+        [Obsolete(@"The 'instance_display_name_prefix' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string InstanceDisplayNamePrefix;
         /// <summary>
         /// (**Deprecated**) Indicates whether HCX is enabled for this SDDC. **Deprecated**. Please use `HcxMode` instead.
@@ -105,6 +117,7 @@ namespace Pulumi.Oci.Ocvp.Outputs
         /// <summary>
         /// (**Deprecated**) Indicates whether HCX Enterprise is enabled for this SDDC.  **Deprecated**. Please use `HcxMode` instead.
         /// </summary>
+        [Obsolete(@"The 'is_hcx_enterprise_enabled' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public readonly bool IsHcxEnterpriseEnabled;
         /// <summary>
         /// Indicates whether SDDC is pending downgrade from HCX Enterprise to HCX Advanced.
@@ -113,6 +126,7 @@ namespace Pulumi.Oci.Ocvp.Outputs
         /// <summary>
         /// (**Deprecated**) Indicates whether shielded instance is enabled at the SDDC level.
         /// </summary>
+        [Obsolete(@"The 'is_shielded_instance_enabled' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly bool IsShieldedInstanceEnabled;
         /// <summary>
         /// Indicates whether this SDDC is designated for only single ESXi host.
@@ -121,43 +135,52 @@ namespace Pulumi.Oci.Ocvp.Outputs
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the VLAN used by the SDDC for the NSX Edge Uplink 1 component of the VMware environment. This VLAN is a mandatory attribute for Management Cluster.
         /// </summary>
+        [Obsolete(@"The 'nsx_edge_uplink1vlan_id' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string NsxEdgeUplink1vlanId;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the VLAN used by the SDDC  for the NSX Edge Uplink 2 component of the VMware environment. This VLAN is a mandatory attribute for Management Cluster.
         /// </summary>
+        [Obsolete(@"The 'nsx_edge_uplink2vlan_id' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string NsxEdgeUplink2vlanId;
         public readonly string NsxEdgeUplinkIpId;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the VLAN used by the Cluster for the NSX Edge VTEP component of the VMware environment.
         /// </summary>
+        [Obsolete(@"The 'nsx_edge_vtep_vlan_id' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string NsxEdgeVtepVlanId;
         /// <summary>
         /// The FQDN for NSX Manager.  Example: `nsx-my-sddc.sddc.us-phoenix-1.oraclecloud.com`
         /// </summary>
         public readonly string NsxManagerFqdn;
+        [Obsolete(@"The 'nsx_manager_initial_password' field has been deprecated. Please use the 'oci_ocvp_retrieve_password' data source instead.")]
         public readonly string NsxManagerInitialPassword;
         public readonly string NsxManagerPrivateIpId;
         /// <summary>
         /// The SDDC includes an administrator username and initial password for NSX Manager. You can change this initial username to a different value in NSX Manager.
         /// </summary>
         public readonly string NsxManagerUsername;
+        [Obsolete(@"The 'nsx_overlay_segment_name' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public readonly string NsxOverlaySegmentName;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the VLAN used by the Cluster for the NSX VTEP component of the VMware environment.
         /// </summary>
+        [Obsolete(@"The 'nsx_vtep_vlan_id' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string NsxVtepVlanId;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the management subnet used to provision the Cluster.
         /// </summary>
+        [Obsolete(@"The 'provisioning_subnet_id' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string ProvisioningSubnetId;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the VLAN used by the Cluster for the Provisioning component of the VMware environment.
         /// </summary>
+        [Obsolete(@"The 'provisioning_vlan_id' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string ProvisioningVlanId;
         public readonly bool RefreshHcxLicenseStatus;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the VLAN used by the Cluster for the vSphere Replication component of the VMware environment.
         /// </summary>
+        [Obsolete(@"The 'replication_vlan_id' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string ReplicationVlanId;
         public readonly ImmutableArray<string> ReservingHcxOnPremiseLicenseKeys;
         /// <summary>
@@ -183,17 +206,20 @@ namespace Pulumi.Oci.Ocvp.Outputs
         /// The date and time the SDDC was updated, in the format defined by [RFC3339](https://tools.ietf.org/html/rfc3339).
         /// </summary>
         public readonly string TimeUpdated;
+        [Obsolete(@"The 'upgrade_licenses' field has been deprecated. Please use the 'ocvp_cluster_resource' resource instead.")]
         public readonly ImmutableArray<Outputs.GetSddcsSddcCollectionUpgradeLicenseResult> UpgradeLicenses;
         /// <summary>
         /// The FQDN for vCenter.  Example: `vcenter-my-sddc.sddc.us-phoenix-1.oraclecloud.com`
         /// </summary>
         public readonly string VcenterFqdn;
+        [Obsolete(@"The 'vcenter_initial_password' field has been deprecated. Please use the 'oci_ocvp_retrieve_password' data source instead.")]
         public readonly string VcenterInitialPassword;
         public readonly string VcenterPrivateIpId;
         public readonly string VcenterUsername;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the VLAN used by the Cluster for the vMotion component of the VMware environment.
         /// </summary>
+        [Obsolete(@"The 'vmotion_vlan_id' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string VmotionVlanId;
         /// <summary>
         /// In general, this is a specific version of bundled VMware software supported by Oracle Cloud VMware Solution (see [ListSupportedVmwareSoftwareVersions](https://docs.cloud.oracle.com/iaas/api/#/en/vmware/20230701/SupportedVmwareSoftwareVersionSummary/ListSupportedVmwareSoftwareVersions)).
@@ -202,16 +228,21 @@ namespace Pulumi.Oci.Ocvp.Outputs
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the VLAN used by the Cluster for the vSAN component of the VMware environment.
         /// </summary>
+        [Obsolete(@"The 'vsan_vlan_id' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string VsanVlanId;
+        [Obsolete(@"The 'vsphere_upgrade_guide' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public readonly string VsphereUpgradeGuide;
+        [Obsolete(@"The 'vsphere_upgrade_objects' field has been deprecated. Please use the 'ocvp_cluster_resource' resource instead.")]
         public readonly ImmutableArray<Outputs.GetSddcsSddcCollectionVsphereUpgradeObjectResult> VsphereUpgradeObjects;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the VLAN used by the SDDC for the vSphere component of the VMware environment. This VLAN is a mandatory attribute for Management Cluster.
         /// </summary>
+        [Obsolete(@"The 'vsphere_vlan_id' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string VsphereVlanId;
         /// <summary>
         /// The CIDR block for the IP addresses that VMware VMs in the Cluster use to run application workloads.
         /// </summary>
+        [Obsolete(@"The 'workload_network_cidr' field has been deprecated. Please use 'initial_configuration' instead.")]
         public readonly string WorkloadNetworkCidr;
 
         [OutputConstructor]
@@ -346,50 +377,96 @@ namespace Pulumi.Oci.Ocvp.Outputs
 
             string workloadNetworkCidr)
         {
+#pragma warning disable CS0618
             ActualEsxiHostsCount = actualEsxiHostsCount;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             CapacityReservationId = capacityReservationId;
+#pragma warning restore CS0618
             ClustersCount = clustersCount;
             CompartmentId = compartmentId;
+#pragma warning disable CS0618
             ComputeAvailabilityDomain = computeAvailabilityDomain;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             Datastores = datastores;
+#pragma warning restore CS0618
             DefinedTags = definedTags;
             DisplayName = displayName;
+#pragma warning disable CS0618
             EsxiHostsCount = esxiHostsCount;
+#pragma warning restore CS0618
             EsxiSoftwareVersion = esxiSoftwareVersion;
             FreeformTags = freeformTags;
             HcxAction = hcxAction;
             HcxFqdn = hcxFqdn;
+#pragma warning disable CS0618
             HcxInitialPassword = hcxInitialPassword;
+#pragma warning restore CS0618
             HcxMode = hcxMode;
+#pragma warning disable CS0618
             HcxOnPremKey = hcxOnPremKey;
+#pragma warning restore CS0618
             HcxOnPremLicenses = hcxOnPremLicenses;
             HcxPrivateIpId = hcxPrivateIpId;
+#pragma warning disable CS0618
             HcxVlanId = hcxVlanId;
+#pragma warning restore CS0618
             Id = id;
             InitialConfigurations = initialConfigurations;
+#pragma warning disable CS0618
             InitialHostOcpuCount = initialHostOcpuCount;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             InitialHostShapeName = initialHostShapeName;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             InitialSku = initialSku;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             InstanceDisplayNamePrefix = instanceDisplayNamePrefix;
+#pragma warning restore CS0618
             IsHcxEnabled = isHcxEnabled;
+#pragma warning disable CS0618
             IsHcxEnterpriseEnabled = isHcxEnterpriseEnabled;
+#pragma warning restore CS0618
             IsHcxPendingDowngrade = isHcxPendingDowngrade;
+#pragma warning disable CS0618
             IsShieldedInstanceEnabled = isShieldedInstanceEnabled;
+#pragma warning restore CS0618
             IsSingleHostSddc = isSingleHostSddc;
+#pragma warning disable CS0618
             NsxEdgeUplink1vlanId = nsxEdgeUplink1vlanId;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             NsxEdgeUplink2vlanId = nsxEdgeUplink2vlanId;
+#pragma warning restore CS0618
             NsxEdgeUplinkIpId = nsxEdgeUplinkIpId;
+#pragma warning disable CS0618
             NsxEdgeVtepVlanId = nsxEdgeVtepVlanId;
+#pragma warning restore CS0618
             NsxManagerFqdn = nsxManagerFqdn;
+#pragma warning disable CS0618
             NsxManagerInitialPassword = nsxManagerInitialPassword;
+#pragma warning restore CS0618
             NsxManagerPrivateIpId = nsxManagerPrivateIpId;
             NsxManagerUsername = nsxManagerUsername;
+#pragma warning disable CS0618
             NsxOverlaySegmentName = nsxOverlaySegmentName;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             NsxVtepVlanId = nsxVtepVlanId;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             ProvisioningSubnetId = provisioningSubnetId;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             ProvisioningVlanId = provisioningVlanId;
+#pragma warning restore CS0618
             RefreshHcxLicenseStatus = refreshHcxLicenseStatus;
+#pragma warning disable CS0618
             ReplicationVlanId = replicationVlanId;
+#pragma warning restore CS0618
             ReservingHcxOnPremiseLicenseKeys = reservingHcxOnPremiseLicenseKeys;
             SddcByolAllocationDetails = sddcByolAllocationDetails;
             SshAuthorizedKeys = sshAuthorizedKeys;
@@ -399,18 +476,34 @@ namespace Pulumi.Oci.Ocvp.Outputs
             TimeHcxBillingCycleEnd = timeHcxBillingCycleEnd;
             TimeHcxLicenseStatusUpdated = timeHcxLicenseStatusUpdated;
             TimeUpdated = timeUpdated;
+#pragma warning disable CS0618
             UpgradeLicenses = upgradeLicenses;
+#pragma warning restore CS0618
             VcenterFqdn = vcenterFqdn;
+#pragma warning disable CS0618
             VcenterInitialPassword = vcenterInitialPassword;
+#pragma warning restore CS0618
             VcenterPrivateIpId = vcenterPrivateIpId;
             VcenterUsername = vcenterUsername;
+#pragma warning disable CS0618
             VmotionVlanId = vmotionVlanId;
+#pragma warning restore CS0618
             VmwareSoftwareVersion = vmwareSoftwareVersion;
+#pragma warning disable CS0618
             VsanVlanId = vsanVlanId;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             VsphereUpgradeGuide = vsphereUpgradeGuide;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             VsphereUpgradeObjects = vsphereUpgradeObjects;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             VsphereVlanId = vsphereVlanId;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             WorkloadNetworkCidr = workloadNetworkCidr;
+#pragma warning restore CS0618
         }
     }
 }

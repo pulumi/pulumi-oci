@@ -57,6 +57,7 @@ namespace Pulumi.Oci.ObjectStorage
         public Output<string> Bucket { get; private set; } = null!;
 
         [Output("deleteObjectInDestinationBucket")]
+        [Obsolete(@"The 'delete_object_in_destination_bucket' field has been deprecated. It is no longer supported.")]
         public Output<string?> DeleteObjectInDestinationBucket { get; private set; } = null!;
 
         /// <summary>
@@ -163,6 +164,7 @@ namespace Pulumi.Oci.ObjectStorage
         public Input<string> Bucket { get; set; } = null!;
 
         [Input("deleteObjectInDestinationBucket")]
+        [Obsolete(@"The 'delete_object_in_destination_bucket' field has been deprecated. It is no longer supported.")]
         public Input<string>? DeleteObjectInDestinationBucket { get; set; }
 
         /// <summary>
@@ -207,6 +209,7 @@ namespace Pulumi.Oci.ObjectStorage
         public Input<string>? Bucket { get; set; }
 
         [Input("deleteObjectInDestinationBucket")]
+        [Obsolete(@"The 'delete_object_in_destination_bucket' field has been deprecated. It is no longer supported.")]
         public Input<string>? DeleteObjectInDestinationBucket { get; set; }
 
         /// <summary>

@@ -22,6 +22,7 @@ namespace Pulumi.Oci.Opensearch.Inputs
         /// (Updatable) **Deprecated** Alias for `CaBundleId`; use `CaBundleId` instead. The value must be an OCI Certificates service CA bundle OCID, not a certificate OCID. Existing configurations remain supported during the deprecation period; removal requires a major provider release.
         /// </summary>
         [Input("certificateId")]
+        [Obsolete(@"Use CaBundleId instead. The value must be an OCI Certificates service CA bundle OCID.")]
         public Input<string>? CertificateId { get; set; }
 
         /// <summary>

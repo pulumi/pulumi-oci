@@ -190,6 +190,7 @@ namespace Pulumi.Oci.Core
         /// <summary>
         /// The hostname for the instance VNIC's primary private IP.
         /// </summary>
+        [Obsolete(@"The 'hostname_label' field has been deprecated. Please use 'hostname_label under create_vnic_details' instead.")]
         public readonly string HostnameLabel;
         /// <summary>
         /// The OCID of the instance.
@@ -198,6 +199,7 @@ namespace Pulumi.Oci.Core
         /// <summary>
         /// Deprecated. Use `sourceDetails` instead.
         /// </summary>
+        [Obsolete(@"The 'image' field has been deprecated. Please use 'source_details' instead. If both fields are specified, then 'source_details' will be used.")]
         public readonly string Image;
         /// <summary>
         /// The OCID of the Instance Configuration used to source launch details for this instance. Any other fields supplied in the instance launch request override the details stored in the Instance Configuration for this instance launch.
@@ -296,6 +298,7 @@ namespace Pulumi.Oci.Core
         /// The current state of the instance.
         /// </summary>
         public readonly string State;
+        [Obsolete(@"The 'subnet_id' field has been deprecated. Please use 'subnet_id under create_vnic_details' instead.")]
         public readonly string SubnetId;
         /// <summary>
         /// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
@@ -429,9 +432,13 @@ namespace Pulumi.Oci.Core
             ExtendedMetadata = extendedMetadata;
             FaultDomain = faultDomain;
             FreeformTags = freeformTags;
+#pragma warning disable CS0618
             HostnameLabel = hostnameLabel;
+#pragma warning restore CS0618
             Id = id;
+#pragma warning disable CS0618
             Image = image;
+#pragma warning restore CS0618
             InstanceConfigurationId = instanceConfigurationId;
             InstanceId = instanceId;
             InstanceOptions = instanceOptions;
@@ -458,7 +465,9 @@ namespace Pulumi.Oci.Core
             ShapeConfigs = shapeConfigs;
             SourceDetails = sourceDetails;
             State = state;
+#pragma warning disable CS0618
             SubnetId = subnetId;
+#pragma warning restore CS0618
             SystemTags = systemTags;
             TimeCreated = timeCreated;
             TimeMaintenanceRebootDue = timeMaintenanceRebootDue;

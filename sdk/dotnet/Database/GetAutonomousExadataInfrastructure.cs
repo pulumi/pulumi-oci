@@ -127,6 +127,7 @@ namespace Pulumi.Oci.Database
         /// <summary>
         /// The name of the availability domain that the Autonomous Exadata Infrastructure is located in.
         /// </summary>
+        [Obsolete(@"Autonomous Exadata Infrastructure resource is now end-of-life.Please provision cloud autonomous vm cluster instead.")]
         public readonly string AvailabilityDomain;
         /// <summary>
         /// The OCID of the compartment.
@@ -257,7 +258,9 @@ namespace Pulumi.Oci.Database
             string zoneId)
         {
             AutonomousExadataInfrastructureId = autonomousExadataInfrastructureId;
+#pragma warning disable CS0618
             AvailabilityDomain = availabilityDomain;
+#pragma warning restore CS0618
             CompartmentId = compartmentId;
             CreateAsync = createAsync;
             DefinedTags = definedTags;

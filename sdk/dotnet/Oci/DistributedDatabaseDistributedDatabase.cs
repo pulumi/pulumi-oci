@@ -722,6 +722,7 @@ namespace Pulumi.Oci.Oci
         /// (Updatable) An optional property when incremented triggers Change Db Backup Config. Could be set to any integer value.
         /// </summary>
         [Output("changeDbBackupConfigTrigger")]
+        [Obsolete(@"Backup configuration changes are applied automatically. Remove this trigger and edit DbBackupConfig instead.")]
         public Output<int?> ChangeDbBackupConfigTrigger { get; private set; } = null!;
 
         /// <summary>
@@ -995,6 +996,7 @@ namespace Pulumi.Oci.Oci
         /// (Updatable) An optional property when incremented triggers Start Database. Could be set to any integer value.
         /// </summary>
         [Output("startDatabaseTrigger")]
+        [Obsolete(@"Use OperationalState to manage start/stop.")]
         public Output<int?> StartDatabaseTrigger { get; private set; } = null!;
 
         /// <summary>
@@ -1007,6 +1009,7 @@ namespace Pulumi.Oci.Oci
         /// (Updatable) An optional property when incremented triggers Stop Database. Could be set to any integer value.
         /// </summary>
         [Output("stopDatabaseTrigger")]
+        [Obsolete(@"Use OperationalState to manage start/stop.")]
         public Output<int?> StopDatabaseTrigger { get; private set; } = null!;
 
         /// <summary>
@@ -1140,6 +1143,7 @@ namespace Pulumi.Oci.Oci
         /// (Updatable) An optional property when incremented triggers Change Db Backup Config. Could be set to any integer value.
         /// </summary>
         [Input("changeDbBackupConfigTrigger")]
+        [Obsolete(@"Backup configuration changes are applied automatically. Remove this trigger and edit DbBackupConfig instead.")]
         public Input<int>? ChangeDbBackupConfigTrigger { get; set; }
 
         /// <summary>
@@ -1350,12 +1354,14 @@ namespace Pulumi.Oci.Oci
         /// (Updatable) An optional property when incremented triggers Start Database. Could be set to any integer value.
         /// </summary>
         [Input("startDatabaseTrigger")]
+        [Obsolete(@"Use OperationalState to manage start/stop.")]
         public Input<int>? StartDatabaseTrigger { get; set; }
 
         /// <summary>
         /// (Updatable) An optional property when incremented triggers Stop Database. Could be set to any integer value.
         /// </summary>
         [Input("stopDatabaseTrigger")]
+        [Obsolete(@"Use OperationalState to manage start/stop.")]
         public Input<int>? StopDatabaseTrigger { get; set; }
 
         /// <summary>
@@ -1463,6 +1469,7 @@ namespace Pulumi.Oci.Oci
         /// (Updatable) An optional property when incremented triggers Change Db Backup Config. Could be set to any integer value.
         /// </summary>
         [Input("changeDbBackupConfigTrigger")]
+        [Obsolete(@"Backup configuration changes are applied automatically. Remove this trigger and edit DbBackupConfig instead.")]
         public Input<int>? ChangeDbBackupConfigTrigger { get; set; }
 
         /// <summary>
@@ -1844,6 +1851,7 @@ namespace Pulumi.Oci.Oci
         /// (Updatable) An optional property when incremented triggers Start Database. Could be set to any integer value.
         /// </summary>
         [Input("startDatabaseTrigger")]
+        [Obsolete(@"Use OperationalState to manage start/stop.")]
         public Input<int>? StartDatabaseTrigger { get; set; }
 
         /// <summary>
@@ -1856,6 +1864,7 @@ namespace Pulumi.Oci.Oci
         /// (Updatable) An optional property when incremented triggers Stop Database. Could be set to any integer value.
         /// </summary>
         [Input("stopDatabaseTrigger")]
+        [Obsolete(@"Use OperationalState to manage start/stop.")]
         public Input<int>? StopDatabaseTrigger { get; set; }
 
         /// <summary>

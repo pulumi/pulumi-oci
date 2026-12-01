@@ -17,6 +17,7 @@ namespace Pulumi.Oci.Events.Outputs
         /// <summary>
         /// A list of one or more Action objects.
         /// </summary>
+        [Obsolete(@"Use action instead. This field is retained for backward compatibility.")]
         public readonly ImmutableArray<Outputs.GetRulesRuleActionActionResult> Actions;
 
         [OutputConstructor]
@@ -26,7 +27,9 @@ namespace Pulumi.Oci.Events.Outputs
             ImmutableArray<Outputs.GetRulesRuleActionActionResult> actions)
         {
             Action = action;
+#pragma warning disable CS0618
             Actions = actions;
+#pragma warning restore CS0618
         }
     }
 }

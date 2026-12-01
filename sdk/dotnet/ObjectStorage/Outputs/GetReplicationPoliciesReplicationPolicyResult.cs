@@ -17,6 +17,7 @@ namespace Pulumi.Oci.ObjectStorage.Outputs
         /// The name of the bucket. Avoid entering confidential information. Example: `my-new-bucket1`
         /// </summary>
         public readonly string Bucket;
+        [Obsolete(@"The 'delete_object_in_destination_bucket' field has been deprecated. It is no longer supported.")]
         public readonly string DeleteObjectInDestinationBucket;
         /// <summary>
         /// The bucket to replicate to in the destination region. Replication policy creation does not automatically create a destination bucket. Create the destination bucket before creating the policy.
@@ -80,7 +81,9 @@ namespace Pulumi.Oci.ObjectStorage.Outputs
             string timeLastSync)
         {
             Bucket = bucket;
+#pragma warning disable CS0618
             DeleteObjectInDestinationBucket = deleteObjectInDestinationBucket;
+#pragma warning restore CS0618
             DestinationBucketName = destinationBucketName;
             DestinationRegionName = destinationRegionName;
             Id = id;

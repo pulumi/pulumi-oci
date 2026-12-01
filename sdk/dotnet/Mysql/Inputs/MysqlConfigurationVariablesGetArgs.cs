@@ -180,6 +180,7 @@ namespace Pulumi.Oci.Mysql.Inputs
         /// ("GeneratedRandomPasswordLength") DEPRECATED -- variable should not be settable and will be ignored
         /// </summary>
         [Input("generatedRandomPasswordLength")]
+        [Obsolete(@"The 'generated_random_password_length' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Input<int>? GeneratedRandomPasswordLength { get; set; }
 
         /// <summary>
@@ -552,6 +553,7 @@ namespace Pulumi.Oci.Mysql.Inputs
         /// DEPRECATED -- typo of mysqlx_zstd_default_compression_level. variable will be ignored.
         /// </summary>
         [Input("mysqlZstdDefaultCompressionLevel")]
+        [Obsolete(@"The 'mysql_zstd_default_compression_level' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Input<int>? MysqlZstdDefaultCompressionLevel { get; set; }
 
         /// <summary>
@@ -578,6 +580,7 @@ namespace Pulumi.Oci.Mysql.Inputs
         /// ("MysqlxDocumentIdUniquePrefix") DEPRECATED -- variable should not be settable and will be ignored
         /// </summary>
         [Input("mysqlxDocumentIdUniquePrefix")]
+        [Obsolete(@"The 'mysqlx_document_id_unique_prefix' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Input<int>? MysqlxDocumentIdUniquePrefix { get; set; }
 
         /// <summary>
@@ -590,6 +593,7 @@ namespace Pulumi.Oci.Mysql.Inputs
         /// ("MysqlxIdleWorkerThreadTimeout") DEPRECATED -- variable should not be settable and will be ignored
         /// </summary>
         [Input("mysqlxIdleWorkerThreadTimeout")]
+        [Obsolete(@"The 'mysqlx_idle_worker_thread_timeout' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Input<int>? MysqlxIdleWorkerThreadTimeout { get; set; }
 
         /// <summary>
@@ -624,6 +628,7 @@ namespace Pulumi.Oci.Mysql.Inputs
         /// ("MysqlxMinWorkerThreads") DEPRECATED -- variable should not be settable and will be ignored
         /// </summary>
         [Input("mysqlxMinWorkerThreads")]
+        [Obsolete(@"The 'mysqlx_min_worker_threads' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Input<int>? MysqlxMinWorkerThreads { get; set; }
 
         /// <summary>
@@ -698,12 +703,14 @@ namespace Pulumi.Oci.Mysql.Inputs
         /// ("QueryAllocBlockSize") DEPRECATED -- variable should not be settable and will be ignored
         /// </summary>
         [Input("queryAllocBlockSize")]
+        [Obsolete(@"The 'query_alloc_block_size' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Input<string>? QueryAllocBlockSize { get; set; }
 
         /// <summary>
         /// ("QueryPreallocSize") DEPRECATED -- variable should not be settable and will be ignored
         /// </summary>
         [Input("queryPreallocSize")]
+        [Obsolete(@"The 'query_prealloc_size' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Input<string>? QueryPreallocSize { get; set; }
 
         /// <summary>

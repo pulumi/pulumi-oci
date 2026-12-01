@@ -112,6 +112,7 @@ namespace Pulumi.Oci.RecoveryMod
         /// Deprecated. One of the subnets associated with the Recovery Service subnet.
         /// </summary>
         [Output("subnetId")]
+        [Obsolete(@"The 'subnet_id' field has been deprecated. Please use 'subnets' instead.")]
         public Output<string> SubnetId { get; private set; } = null!;
 
         /// <summary>
@@ -251,6 +252,7 @@ namespace Pulumi.Oci.RecoveryMod
         /// Deprecated. One of the subnets associated with the Recovery Service subnet.
         /// </summary>
         [Input("subnetId")]
+        [Obsolete(@"The 'subnet_id' field has been deprecated. Please use 'subnets' instead.")]
         public Input<string>? SubnetId { get; set; }
 
         [Input("subnets")]
@@ -352,6 +354,7 @@ namespace Pulumi.Oci.RecoveryMod
         /// Deprecated. One of the subnets associated with the Recovery Service subnet.
         /// </summary>
         [Input("subnetId")]
+        [Obsolete(@"The 'subnet_id' field has been deprecated. Please use 'subnets' instead.")]
         public Input<string>? SubnetId { get; set; }
 
         [Input("subnets")]

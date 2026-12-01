@@ -133,6 +133,7 @@ namespace Pulumi.Oci.Core
         /// Deprecated. Instead use the information in [FastConnectProviderService](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/FastConnectProviderService/).
         /// </summary>
         [Output("bgpManagement")]
+        [Obsolete(@"The 'bgp_management' field has been deprecated. Please use the 'oci_core_fast_connect_provider_service' data source instead.")]
         public Output<string> BgpManagement { get; private set; } = null!;
 
         /// <summary>
@@ -163,6 +164,7 @@ namespace Pulumi.Oci.Core
         /// (Updatable) Deprecated. Instead use `customerAsn`. If you specify values for both, the request will be rejected.
         /// </summary>
         [Output("customerBgpAsn")]
+        [Obsolete(@"The 'customer_bgp_asn' field has been deprecated. Please use 'customer_asn' instead.")]
         public Output<int> CustomerBgpAsn { get; private set; } = null!;
 
         /// <summary>
@@ -398,6 +400,7 @@ namespace Pulumi.Oci.Core
         /// (Updatable) Deprecated. Instead use `customerAsn`. If you specify values for both, the request will be rejected.
         /// </summary>
         [Input("customerBgpAsn")]
+        [Obsolete(@"The 'customer_bgp_asn' field has been deprecated. Please use 'customer_asn' instead.")]
         public Input<int>? CustomerBgpAsn { get; set; }
 
         [Input("definedTags")]
@@ -553,6 +556,7 @@ namespace Pulumi.Oci.Core
         /// Deprecated. Instead use the information in [FastConnectProviderService](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/FastConnectProviderService/).
         /// </summary>
         [Input("bgpManagement")]
+        [Obsolete(@"The 'bgp_management' field has been deprecated. Please use the 'oci_core_fast_connect_provider_service' data source instead.")]
         public Input<string>? BgpManagement { get; set; }
 
         /// <summary>
@@ -589,6 +593,7 @@ namespace Pulumi.Oci.Core
         /// (Updatable) Deprecated. Instead use `customerAsn`. If you specify values for both, the request will be rejected.
         /// </summary>
         [Input("customerBgpAsn")]
+        [Obsolete(@"The 'customer_bgp_asn' field has been deprecated. Please use 'customer_asn' instead.")]
         public Input<int>? CustomerBgpAsn { get; set; }
 
         [Input("definedTags")]

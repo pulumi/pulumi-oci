@@ -28,6 +28,7 @@ namespace Pulumi.Oci.Core.Outputs
         /// <summary>
         /// Deprecated. Instead use the information in [FastConnectProviderService](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/FastConnectProviderService/).
         /// </summary>
+        [Obsolete(@"The 'bgp_management' field has been deprecated. Please use the 'oci_core_fast_connect_provider_service' data source instead.")]
         public readonly string BgpManagement;
         /// <summary>
         /// The state of the Ipv4 BGP session associated with the virtual circuit.
@@ -48,6 +49,7 @@ namespace Pulumi.Oci.Core.Outputs
         /// <summary>
         /// Deprecated. Instead use `customerAsn`. If you specify values for both, the request will be rejected.
         /// </summary>
+        [Obsolete(@"The 'customer_bgp_asn' field has been deprecated. Please use 'customer_asn' instead.")]
         public readonly int CustomerBgpAsn;
         /// <summary>
         /// Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
@@ -226,12 +228,16 @@ namespace Pulumi.Oci.Core.Outputs
             BandwidthShapeName = bandwidthShapeName;
             BgpAdminState = bgpAdminState;
             BgpIpv6sessionState = bgpIpv6sessionState;
+#pragma warning disable CS0618
             BgpManagement = bgpManagement;
+#pragma warning restore CS0618
             BgpSessionState = bgpSessionState;
             CompartmentId = compartmentId;
             CrossConnectMappings = crossConnectMappings;
             CustomerAsn = customerAsn;
+#pragma warning disable CS0618
             CustomerBgpAsn = customerBgpAsn;
+#pragma warning restore CS0618
             DefinedTags = definedTags;
             DisplayName = displayName;
             FreeformTags = freeformTags;

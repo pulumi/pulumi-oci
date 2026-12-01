@@ -17,6 +17,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// The access key ID used to access the Oracle Cloud Infrastructure Object Storage bucket.
         /// </summary>
         public readonly string AccessKeyId;
+        [Obsolete(@"The 'account_key' field has been deprecated. Please use 'account_key_secret_id' instead.")]
         public readonly string AccountKey;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the Azure Storage account key.
@@ -55,11 +56,13 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// The scheme of the storage.
         /// </summary>
         public readonly string SchemeType;
+        [Obsolete(@"The 'secret_access_key' field has been deprecated. Please use 'secret_access_key_secret_id' instead.")]
         public readonly string SecretAccessKey;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the Oracle Cloud Infrastructure Object Storage secret access key.
         /// </summary>
         public readonly string SecretAccessKeySecretId;
+        [Obsolete(@"The 'service_account_key_file' field has been deprecated. Please use 'service_account_key_file_secret_id' instead.")]
         public readonly string ServiceAccountKeyFile;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret where the content of the service account key file is stored, which contains the credentials required to use Google Cloud Storage.
@@ -69,6 +72,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// The warehouse storage type used in the Oracle AI Data Catalog Storage connection.
         /// </summary>
         public readonly string StorageType;
+        [Obsolete(@"The 'trust_store' field has been deprecated. Please use 'trust_store_secret_id' instead.")]
         public readonly string TrustStore;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the ZFS storage trust store. Note: When provided, 'trustStore' field must not be provided.
@@ -116,7 +120,9 @@ namespace Pulumi.Oci.GoldenGate.Outputs
             string trustStoreSecretId)
         {
             AccessKeyId = accessKeyId;
+#pragma warning disable CS0618
             AccountKey = accountKey;
+#pragma warning restore CS0618
             AccountKeySecretId = accountKeySecretId;
             AccountName = accountName;
             Bucket = bucket;
@@ -127,12 +133,18 @@ namespace Pulumi.Oci.GoldenGate.Outputs
             PropertiesSecretId = propertiesSecretId;
             Region = region;
             SchemeType = schemeType;
+#pragma warning disable CS0618
             SecretAccessKey = secretAccessKey;
+#pragma warning restore CS0618
             SecretAccessKeySecretId = secretAccessKeySecretId;
+#pragma warning disable CS0618
             ServiceAccountKeyFile = serviceAccountKeyFile;
+#pragma warning restore CS0618
             ServiceAccountKeyFileSecretId = serviceAccountKeyFileSecretId;
             StorageType = storageType;
+#pragma warning disable CS0618
             TrustStore = trustStore;
+#pragma warning restore CS0618
             TrustStoreSecretId = trustStoreSecretId;
         }
     }

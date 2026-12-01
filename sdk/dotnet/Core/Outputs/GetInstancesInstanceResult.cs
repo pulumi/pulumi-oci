@@ -71,6 +71,7 @@ namespace Pulumi.Oci.Core.Outputs
         /// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
         /// </summary>
         public readonly ImmutableDictionary<string, string> FreeformTags;
+        [Obsolete(@"The 'hostname_label' field has been deprecated. Please use 'hostname_label under create_vnic_details' instead.")]
         public readonly string HostnameLabel;
         /// <summary>
         /// The OCID of the instance.
@@ -79,6 +80,7 @@ namespace Pulumi.Oci.Core.Outputs
         /// <summary>
         /// Deprecated. Use `sourceDetails` instead.
         /// </summary>
+        [Obsolete(@"The 'image' field has been deprecated. Please use 'source_details' instead. If both fields are specified, then 'source_details' will be used.")]
         public readonly string Image;
         /// <summary>
         /// The OCID of the Instance Configuration used to source launch details for this instance. Any other fields supplied in the instance launch request override the details stored in the Instance Configuration for this instance launch.
@@ -170,6 +172,7 @@ namespace Pulumi.Oci.Core.Outputs
         /// A filter to only return resources that match the given lifecycle state. The state value is case-insensitive.
         /// </summary>
         public readonly string State;
+        [Obsolete(@"The 'subnet_id' field has been deprecated. Please use 'subnet_id under create_vnic_details' instead.")]
         public readonly string SubnetId;
         /// <summary>
         /// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
@@ -301,9 +304,13 @@ namespace Pulumi.Oci.Core.Outputs
             ExtendedMetadata = extendedMetadata;
             FaultDomain = faultDomain;
             FreeformTags = freeformTags;
+#pragma warning disable CS0618
             HostnameLabel = hostnameLabel;
+#pragma warning restore CS0618
             Id = id;
+#pragma warning disable CS0618
             Image = image;
+#pragma warning restore CS0618
             InstanceConfigurationId = instanceConfigurationId;
             InstanceOptions = instanceOptions;
             IpxeScript = ipxeScript;
@@ -329,7 +336,9 @@ namespace Pulumi.Oci.Core.Outputs
             ShapeConfigs = shapeConfigs;
             SourceDetails = sourceDetails;
             State = state;
+#pragma warning disable CS0618
             SubnetId = subnetId;
+#pragma warning restore CS0618
             SystemTags = systemTags;
             TimeCreated = timeCreated;
             TimeMaintenanceRebootDue = timeMaintenanceRebootDue;

@@ -115,6 +115,7 @@ namespace Pulumi.Oci.Database
         /// The database [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
         /// </summary>
         [Input("autonomousDatabaseId", required: true)]
+        [Obsolete(@"The 'data.oci_database_autonomous_database_wallet' resource has been deprecated. Please use 'oci_database_autonomous_database_wallet' instead.")]
         public string AutonomousDatabaseId { get; set; } = null!;
 
         /// <summary>
@@ -159,6 +160,7 @@ namespace Pulumi.Oci.Database
         /// The database [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
         /// </summary>
         [Input("autonomousDatabaseId", required: true)]
+        [Obsolete(@"The 'data.oci_database_autonomous_database_wallet' resource has been deprecated. Please use 'oci_database_autonomous_database_wallet' instead.")]
         public Input<string> AutonomousDatabaseId { get; set; } = null!;
 
         /// <summary>
@@ -205,6 +207,7 @@ namespace Pulumi.Oci.Database
     [OutputType]
     public sealed class GetAutonomousDatabaseWalletResult
     {
+        [Obsolete(@"The 'data.oci_database_autonomous_database_wallet' resource has been deprecated. Please use 'oci_database_autonomous_database_wallet' instead.")]
         public readonly string AutonomousDatabaseId;
         public readonly bool? Base64EncodeContent;
         /// <summary>
@@ -232,7 +235,9 @@ namespace Pulumi.Oci.Database
 
             string password)
         {
+#pragma warning disable CS0618
             AutonomousDatabaseId = autonomousDatabaseId;
+#pragma warning restore CS0618
             Base64EncodeContent = base64EncodeContent;
             Content = content;
             GenerateType = generateType;

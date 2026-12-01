@@ -65,6 +65,7 @@ namespace Pulumi.Oci.Dns
         /// The fully qualified domain name where the record can be located. Domain value is case insensitive.
         /// </summary>
         [Output("domain")]
+        [Obsolete(@"The 'oci_dns_record' resource has been deprecated. Please use 'oci_dns_rrset' instead.")]
         public Output<string> Domain { get; private set; } = null!;
 
         /// <summary>
@@ -95,6 +96,7 @@ namespace Pulumi.Oci.Dns
         /// The canonical name for the record's type, such as A or CNAME. For more information, see [Resource Record (RR) TYPEs](https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml#dns-parameters-4).
         /// </summary>
         [Output("rtype")]
+        [Obsolete(@"The 'oci_dns_record' resource has been deprecated. Please use 'oci_dns_rrset' instead.")]
         public Output<string> Rtype { get; private set; } = null!;
 
         /// <summary>
@@ -110,6 +112,7 @@ namespace Pulumi.Oci.Dns
         /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         /// </summary>
         [Output("zoneNameOrId")]
+        [Obsolete(@"The 'oci_dns_record' resource has been deprecated. Please use 'oci_dns_rrset' instead.")]
         public Output<string> ZoneNameOrId { get; private set; } = null!;
 
 
@@ -168,6 +171,7 @@ namespace Pulumi.Oci.Dns
         /// The fully qualified domain name where the record can be located. Domain value is case insensitive.
         /// </summary>
         [Input("domain", required: true)]
+        [Obsolete(@"The 'oci_dns_record' resource has been deprecated. Please use 'oci_dns_rrset' instead.")]
         public Input<string> Domain { get; set; } = null!;
 
         /// <summary>
@@ -180,6 +184,7 @@ namespace Pulumi.Oci.Dns
         /// The canonical name for the record's type, such as A or CNAME. For more information, see [Resource Record (RR) TYPEs](https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml#dns-parameters-4).
         /// </summary>
         [Input("rtype", required: true)]
+        [Obsolete(@"The 'oci_dns_record' resource has been deprecated. Please use 'oci_dns_rrset' instead.")]
         public Input<string> Rtype { get; set; } = null!;
 
         /// <summary>
@@ -195,6 +200,7 @@ namespace Pulumi.Oci.Dns
         /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         /// </summary>
         [Input("zoneNameOrId", required: true)]
+        [Obsolete(@"The 'oci_dns_record' resource has been deprecated. Please use 'oci_dns_rrset' instead.")]
         public Input<string> ZoneNameOrId { get; set; } = null!;
 
         public RecordArgs()
@@ -215,6 +221,7 @@ namespace Pulumi.Oci.Dns
         /// The fully qualified domain name where the record can be located. Domain value is case insensitive.
         /// </summary>
         [Input("domain")]
+        [Obsolete(@"The 'oci_dns_record' resource has been deprecated. Please use 'oci_dns_rrset' instead.")]
         public Input<string>? Domain { get; set; }
 
         /// <summary>
@@ -245,6 +252,7 @@ namespace Pulumi.Oci.Dns
         /// The canonical name for the record's type, such as A or CNAME. For more information, see [Resource Record (RR) TYPEs](https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml#dns-parameters-4).
         /// </summary>
         [Input("rtype")]
+        [Obsolete(@"The 'oci_dns_record' resource has been deprecated. Please use 'oci_dns_rrset' instead.")]
         public Input<string>? Rtype { get; set; }
 
         /// <summary>
@@ -260,6 +268,7 @@ namespace Pulumi.Oci.Dns
         /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         /// </summary>
         [Input("zoneNameOrId")]
+        [Obsolete(@"The 'oci_dns_record' resource has been deprecated. Please use 'oci_dns_rrset' instead.")]
         public Input<string>? ZoneNameOrId { get; set; }
 
         public RecordState()

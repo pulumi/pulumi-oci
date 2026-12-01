@@ -31,6 +31,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// * MICROSOFT_FABRIC: Azure application client ID.
         /// </summary>
         public readonly string ClientId;
+        [Obsolete(@"The 'client_secret' field has been deprecated. Please use 'client_secret_secret_id' instead.")]
         public readonly string ClientSecret;
         /// <summary>
         /// Secret OCID containing the client secret. For DATABRICKS and DATABRICKS_ENGINE it applies to OAUTH_M2M authentication. When provided, `ClientSecret` must not be provided.
@@ -48,6 +49,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// The Snowflake role used to access Polaris.
         /// </summary>
         public readonly string PrincipalRole;
+        [Obsolete(@"The 'properties' field has been deprecated. Please use 'properties_secret_id' instead.")]
         public readonly string Properties;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the content of the configuration file containing additional properties for the REST catalog. See documentation: https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcredentials.htm
@@ -88,12 +90,16 @@ namespace Pulumi.Oci.GoldenGate.Outputs
             CatalogConfigs = catalogConfigs;
             CatalogType = catalogType;
             ClientId = clientId;
+#pragma warning disable CS0618
             ClientSecret = clientSecret;
+#pragma warning restore CS0618
             ClientSecretSecretId = clientSecretSecretId;
             GlueId = glueId;
             Name = name;
             PrincipalRole = principalRole;
+#pragma warning disable CS0618
             Properties = properties;
+#pragma warning restore CS0618
             PropertiesSecretId = propertiesSecretId;
             Uri = uri;
         }

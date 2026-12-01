@@ -17,6 +17,7 @@ namespace Pulumi.Oci.Core.Outputs
         /// The state of the BGP IPv6 session.
         /// </summary>
         public readonly string? BgpIpv6State;
+        [Obsolete(@"The 'bgp_session_info.0.bgp_ipv6state' field has been deprecated. Please use 'bgp_session_info.0.bgp_ipv6_state' instead.")]
         public readonly string? BgpIpv6state;
         /// <summary>
         /// The state of the BGP session.
@@ -104,7 +105,9 @@ namespace Pulumi.Oci.Core.Outputs
             string? oracleInterfaceIpv6)
         {
             BgpIpv6State = bgpIpv6State;
+#pragma warning disable CS0618
             BgpIpv6state = bgpIpv6state;
+#pragma warning restore CS0618
             BgpState = bgpState;
             CustomerBgpAsn = customerBgpAsn;
             CustomerInterfaceIp = customerInterfaceIp;

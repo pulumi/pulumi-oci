@@ -163,6 +163,7 @@ namespace Pulumi.Oci.RecoveryMod
         /// <summary>
         /// Deprecated. One of the subnets associated with the Recovery Service subnet.
         /// </summary>
+        [Obsolete(@"The 'subnet_id' field has been deprecated. Please use 'subnets' instead.")]
         public readonly string SubnetId;
         /// <summary>
         /// A list of OCIDs of all the subnets associated with the Recovery Service subnet.
@@ -229,7 +230,9 @@ namespace Pulumi.Oci.RecoveryMod
             RecoveryServiceSubnetId = recoveryServiceSubnetId;
             SecurityAttributes = securityAttributes;
             State = state;
+#pragma warning disable CS0618
             SubnetId = subnetId;
+#pragma warning restore CS0618
             Subnets = subnets;
             SystemTags = systemTags;
             TimeCreated = timeCreated;

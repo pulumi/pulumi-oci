@@ -98,6 +98,7 @@ namespace Pulumi.Oci.ObjectStorage
         /// Deprecated. Instead use `ObjectName`. Requests that include both `Object` and `ObjectName` will be rejected. (Optional) The name of the object that is being granted access to by the pre-authenticated request. Avoid entering confidential information. The object name can be null and if so, the pre-authenticated request grants access to the entire bucket if the access type allows that. The object name can be a prefix as well, in that case pre-authenticated request grants access to all the objects within the bucket starting with that prefix provided that we have the correct access type.
         /// </summary>
         [Output("object")]
+        [Obsolete(@"The 'object' field has been deprecated. Please use 'object_name' instead.")]
         public Output<string> Object { get; private set; } = null!;
 
         /// <summary>
@@ -207,6 +208,7 @@ namespace Pulumi.Oci.ObjectStorage
         /// Deprecated. Instead use `ObjectName`. Requests that include both `Object` and `ObjectName` will be rejected. (Optional) The name of the object that is being granted access to by the pre-authenticated request. Avoid entering confidential information. The object name can be null and if so, the pre-authenticated request grants access to the entire bucket if the access type allows that. The object name can be a prefix as well, in that case pre-authenticated request grants access to all the objects within the bucket starting with that prefix provided that we have the correct access type.
         /// </summary>
         [Input("object")]
+        [Obsolete(@"The 'object' field has been deprecated. Please use 'object_name' instead.")]
         public Input<string>? Object { get; set; }
 
         /// <summary>
@@ -278,6 +280,7 @@ namespace Pulumi.Oci.ObjectStorage
         /// Deprecated. Instead use `ObjectName`. Requests that include both `Object` and `ObjectName` will be rejected. (Optional) The name of the object that is being granted access to by the pre-authenticated request. Avoid entering confidential information. The object name can be null and if so, the pre-authenticated request grants access to the entire bucket if the access type allows that. The object name can be a prefix as well, in that case pre-authenticated request grants access to all the objects within the bucket starting with that prefix provided that we have the correct access type.
         /// </summary>
         [Input("object")]
+        [Obsolete(@"The 'object' field has been deprecated. Please use 'object_name' instead.")]
         public Input<string>? Object { get; set; }
 
         /// <summary>

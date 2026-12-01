@@ -84,6 +84,7 @@ namespace Pulumi.Oci.Core
         /// The OCID of the compartment.
         /// </summary>
         [Output("compartmentId")]
+        [Obsolete(@"The 'compartment_id' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Output<string> CompartmentId { get; private set; } = null!;
 
         /// <summary>
@@ -271,6 +272,7 @@ namespace Pulumi.Oci.Core
         /// The OCID of the compartment.
         /// </summary>
         [Input("compartmentId")]
+        [Obsolete(@"The 'compartment_id' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Input<string>? CompartmentId { get; set; }
 
         /// <summary>
@@ -372,6 +374,7 @@ namespace Pulumi.Oci.Core
         /// The OCID of the compartment.
         /// </summary>
         [Input("compartmentId")]
+        [Obsolete(@"The 'compartment_id' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public Input<string>? CompartmentId { get; set; }
 
         /// <summary>

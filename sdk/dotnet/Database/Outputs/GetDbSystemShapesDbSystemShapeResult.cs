@@ -104,6 +104,7 @@ namespace Pulumi.Oci.Database.Outputs
         /// <summary>
         /// Deprecated. Use `Name` instead of `Shape`.
         /// </summary>
+        [Obsolete(@"The 'shape' field has been deprecated. Please use 'name' instead.")]
         public readonly string Shape;
         /// <summary>
         /// The shapeAttributes of the DB system shape.
@@ -194,7 +195,9 @@ namespace Pulumi.Oci.Database.Outputs
             MinimumCoreCount = minimumCoreCount;
             MinimumNodeCount = minimumNodeCount;
             Name = name;
+#pragma warning disable CS0618
             Shape = shape;
+#pragma warning restore CS0618
             ShapeAttributes = shapeAttributes;
             ShapeFamily = shapeFamily;
             ShapeType = shapeType;

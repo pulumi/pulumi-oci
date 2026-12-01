@@ -96,6 +96,7 @@ namespace Pulumi.Oci.GoldenGate.Inputs
         /// (Updatable) The base64 encoded content of the ZFS storage TrustStore file. Deprecated: This field is deprecated and replaced by "trustStoreSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
         [Input("trustStore")]
+        [Obsolete(@"The 'trust_store' field has been deprecated. Please use 'trust_store_secret_id' instead.")]
         public Input<string>? TrustStore { get; set; }
 
         /// <summary>

@@ -139,6 +139,7 @@ namespace Pulumi.Oci.LoadBalancer
         /// *
         /// </summary>
         [Output("ipAddresses")]
+        [Obsolete(@"The 'ip_addresses' field has been deprecated. Please use 'ip_address_details' instead.")]
         public Output<ImmutableArray<string>> IpAddresses { get; private set; } = null!;
 
         /// <summary>

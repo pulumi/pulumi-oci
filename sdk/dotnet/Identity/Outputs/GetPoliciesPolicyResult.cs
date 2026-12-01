@@ -13,6 +13,7 @@ namespace Pulumi.Oci.Identity.Outputs
     [OutputType]
     public sealed class GetPoliciesPolicyResult
     {
+        [Obsolete(@"The 'ETag' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public readonly string ETag;
         /// <summary>
         /// The OCID of the compartment (remember that the tenancy is simply the root compartment).
@@ -38,11 +39,13 @@ namespace Pulumi.Oci.Identity.Outputs
         /// The detailed status of INACTIVE lifecycleState.
         /// </summary>
         public readonly string InactiveState;
+        [Obsolete(@"The 'lastUpdateETag' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public readonly string LastUpdateETag;
         /// <summary>
         /// A filter to only return resources that match the given name exactly.
         /// </summary>
         public readonly string Name;
+        [Obsolete(@"The 'policyHash' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public readonly string PolicyHash;
         /// <summary>
         /// A filter to only return resources that match the given lifecycle state.  The state value is case-insensitive.
@@ -91,16 +94,22 @@ namespace Pulumi.Oci.Identity.Outputs
 
             string versionDate)
         {
+#pragma warning disable CS0618
             this.ETag = ETag;
+#pragma warning restore CS0618
             CompartmentId = compartmentId;
             DefinedTags = definedTags;
             Description = description;
             FreeformTags = freeformTags;
             Id = id;
             InactiveState = inactiveState;
+#pragma warning disable CS0618
             LastUpdateETag = lastUpdateETag;
+#pragma warning restore CS0618
             Name = name;
+#pragma warning disable CS0618
             PolicyHash = policyHash;
+#pragma warning restore CS0618
             State = state;
             Statements = statements;
             TimeCreated = timeCreated;

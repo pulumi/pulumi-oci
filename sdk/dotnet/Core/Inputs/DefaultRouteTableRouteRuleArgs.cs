@@ -13,6 +13,7 @@ namespace Pulumi.Oci.Core.Inputs
     public sealed class DefaultRouteTableRouteRuleArgs : global::Pulumi.ResourceArgs
     {
         [Input("cidrBlock")]
+        [Obsolete(@"The 'cidr_block' field has been deprecated. Please use 'destination' instead.")]
         public Input<string>? CidrBlock { get; set; }
 
         [Input("description")]

@@ -73,6 +73,7 @@ namespace Pulumi.Oci.Core.Inputs
         public Input<string>? NegotiatedEncryptionAlgorithm { get; set; }
 
         [Input("remainingLifetime")]
+        [Obsolete(@"The 'phase_two_details.0.remaining_lifetime' field has been deprecated. Please use 'phase_two_details.0.remaining_lifetime_int' instead.")]
         public Input<string>? RemainingLifetime { get; set; }
 
         /// <summary>

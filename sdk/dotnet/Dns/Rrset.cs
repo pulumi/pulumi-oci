@@ -135,6 +135,7 @@ namespace Pulumi.Oci.Dns
         /// This parameter is deprecated and should be omitted.
         /// </summary>
         [Output("compartmentId")]
+        [Obsolete(@"Deprecated; compartment is inferred from the zone and this argument is ignored. Will be removed in a future release.")]
         public Output<string?> CompartmentId { get; private set; } = null!;
 
         /// <summary>
@@ -160,6 +161,7 @@ namespace Pulumi.Oci.Dns
         /// Specifies to operate only on resources that have a matching DNS scope.
         /// </summary>
         [Output("scope")]
+        [Obsolete(@"Deprecated; scope is inferred from the zone and this argument is ignored. Will be removed in a future release.")]
         public Output<string?> Scope { get; private set; } = null!;
 
         /// <summary>
@@ -229,6 +231,7 @@ namespace Pulumi.Oci.Dns
         /// This parameter is deprecated and should be omitted.
         /// </summary>
         [Input("compartmentId")]
+        [Obsolete(@"Deprecated; compartment is inferred from the zone and this argument is ignored. Will be removed in a future release.")]
         public Input<string>? CompartmentId { get; set; }
 
         /// <summary>
@@ -260,6 +263,7 @@ namespace Pulumi.Oci.Dns
         /// Specifies to operate only on resources that have a matching DNS scope.
         /// </summary>
         [Input("scope")]
+        [Obsolete(@"Deprecated; scope is inferred from the zone and this argument is ignored. Will be removed in a future release.")]
         public Input<string>? Scope { get; set; }
 
         /// <summary>
@@ -291,6 +295,7 @@ namespace Pulumi.Oci.Dns
         /// This parameter is deprecated and should be omitted.
         /// </summary>
         [Input("compartmentId")]
+        [Obsolete(@"Deprecated; compartment is inferred from the zone and this argument is ignored. Will be removed in a future release.")]
         public Input<string>? CompartmentId { get; set; }
 
         /// <summary>
@@ -322,6 +327,7 @@ namespace Pulumi.Oci.Dns
         /// Specifies to operate only on resources that have a matching DNS scope.
         /// </summary>
         [Input("scope")]
+        [Obsolete(@"Deprecated; scope is inferred from the zone and this argument is ignored. Will be removed in a future release.")]
         public Input<string>? Scope { get; set; }
 
         /// <summary>

@@ -13,6 +13,7 @@ namespace Pulumi.Oci.Core.Outputs
     [OutputType]
     public sealed class DefaultRouteTableRouteRule
     {
+        [Obsolete(@"The 'cidr_block' field has been deprecated. Please use 'destination' instead.")]
         public readonly string? CidrBlock;
         public readonly string? Description;
         public readonly string? Destination;
@@ -34,7 +35,9 @@ namespace Pulumi.Oci.Core.Outputs
 
             string? routeType)
         {
+#pragma warning disable CS0618
             CidrBlock = cidrBlock;
+#pragma warning restore CS0618
             Description = description;
             Destination = destination;
             DestinationType = destinationType;

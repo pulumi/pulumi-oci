@@ -140,6 +140,7 @@ namespace Pulumi.Oci.Core
         /// The size of the volume in MBs. The value must be a multiple of 1024. This field is deprecated. Please use `SizeInGbs`.
         /// </summary>
         [Output("sizeInMbs")]
+        [Obsolete(@"The 'size_in_mbs' field has been deprecated. Please use 'size_in_gbs' instead.")]
         public Output<string> SizeInMbs { get; private set; } = null!;
 
         /// <summary>
@@ -206,6 +207,7 @@ namespace Pulumi.Oci.Core
         /// The size used by the backup, in MBs. It is typically smaller than sizeInMBs, depending on the space consumed on the volume and whether the backup is full or incremental. This field is deprecated. Please use uniqueSizeInGBs.
         /// </summary>
         [Output("uniqueSizeInMbs")]
+        [Obsolete(@"The 'unique_size_in_mbs' field has been deprecated. Please use 'unique_size_in_gbs' instead.")]
         public Output<string> UniqueSizeInMbs { get; private set; } = null!;
 
         /// <summary>
@@ -440,6 +442,7 @@ namespace Pulumi.Oci.Core
         /// The size of the volume in MBs. The value must be a multiple of 1024. This field is deprecated. Please use `SizeInGbs`.
         /// </summary>
         [Input("sizeInMbs")]
+        [Obsolete(@"The 'size_in_mbs' field has been deprecated. Please use 'size_in_gbs' instead.")]
         public Input<string>? SizeInMbs { get; set; }
 
         /// <summary>
@@ -512,6 +515,7 @@ namespace Pulumi.Oci.Core
         /// The size used by the backup, in MBs. It is typically smaller than sizeInMBs, depending on the space consumed on the volume and whether the backup is full or incremental. This field is deprecated. Please use uniqueSizeInGBs.
         /// </summary>
         [Input("uniqueSizeInMbs")]
+        [Obsolete(@"The 'unique_size_in_mbs' field has been deprecated. Please use 'unique_size_in_gbs' instead.")]
         public Input<string>? UniqueSizeInMbs { get; set; }
 
         /// <summary>

@@ -22,6 +22,7 @@ namespace Pulumi.Oci.Core.Outputs
         /// 
         /// Example: `0.0.0.0/0`
         /// </summary>
+        [Obsolete(@"The 'cidr_block' field has been deprecated. Please use 'destination' instead.")]
         public readonly string? CidrBlock;
         /// <summary>
         /// (Updatable) An optional description of your choice for the rule.
@@ -64,7 +65,9 @@ namespace Pulumi.Oci.Core.Outputs
 
             string? routeType)
         {
+#pragma warning disable CS0618
             CidrBlock = cidrBlock;
+#pragma warning restore CS0618
             Description = description;
             Destination = destination;
             DestinationType = destinationType;

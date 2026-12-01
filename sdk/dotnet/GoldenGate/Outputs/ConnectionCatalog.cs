@@ -32,6 +32,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// <summary>
         /// (Updatable) Client secret required to connect to Polaris.
         /// </summary>
+        [Obsolete(@"The 'client_secret' field has been deprecated. Please use 'client_secret_secret_id' instead.")]
         public readonly string? ClientSecret;
         /// <summary>
         /// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the password Oracle GoldenGate uses to connect to Polaris.
@@ -52,6 +53,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// <summary>
         /// (Updatable) The base64 encoded content of the configuration file containing additional properties for the REST catalog.
         /// </summary>
+        [Obsolete(@"The 'properties' field has been deprecated. Please use 'properties_secret_id' instead.")]
         public readonly string? Properties;
         /// <summary>
         /// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the content of the configuration file containing additional properties for the REST catalog. See documentation: https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcredentials.htm
@@ -92,12 +94,16 @@ namespace Pulumi.Oci.GoldenGate.Outputs
             CatalogConfig = catalogConfig;
             CatalogType = catalogType;
             ClientId = clientId;
+#pragma warning disable CS0618
             ClientSecret = clientSecret;
+#pragma warning restore CS0618
             ClientSecretSecretId = clientSecretSecretId;
             GlueId = glueId;
             Name = name;
             PrincipalRole = principalRole;
+#pragma warning disable CS0618
             Properties = properties;
+#pragma warning restore CS0618
             PropertiesSecretId = propertiesSecretId;
             Uri = uri;
         }

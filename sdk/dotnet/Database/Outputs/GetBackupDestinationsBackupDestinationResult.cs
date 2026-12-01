@@ -56,6 +56,7 @@ namespace Pulumi.Oci.Database.Outputs
         /// <summary>
         /// The local directory path on each VM cluster node where the NFS server location is mounted. The local directory path and the NFS server location must each be the same across all of the VM cluster nodes. Ensure that the NFS mount is maintained continuously on all of the VM cluster nodes.
         /// </summary>
+        [Obsolete(@"The 'local_mount_point_path' field has been deprecated. Please use 'local_mount_point_path under mount_type_details' instead.")]
         public readonly string LocalMountPointPath;
         public readonly ImmutableArray<Outputs.GetBackupDestinationsBackupDestinationMountTypeDetailResult> MountTypeDetails;
         /// <summary>
@@ -161,7 +162,9 @@ namespace Pulumi.Oci.Database.Outputs
             FreeformTags = freeformTags;
             Id = id;
             LifecycleDetails = lifecycleDetails;
+#pragma warning disable CS0618
             LocalMountPointPath = localMountPointPath;
+#pragma warning restore CS0618
             MountTypeDetails = mountTypeDetails;
             NfsMountType = nfsMountType;
             NfsServerExport = nfsServerExport;

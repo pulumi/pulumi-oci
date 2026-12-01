@@ -161,6 +161,7 @@ namespace Pulumi.Oci.Functions
         /// (Updatable) Deprecated. The 'image' field has been deprecated. Use `source_details.image` in a `CONTAINER_IMAGE` SourceDetails block instead. If both fields are specified, then 'source_details.image' will be used. Example: `phx.ocir.io/ten/functions/function:0.0.1`
         /// </summary>
         [Output("image")]
+        [Obsolete(@"The 'image' field has been deprecated. Please use 'source_details.image' instead. If both fields are specified, then 'source_details.image' will be used.")]
         public Output<string> Image { get; private set; } = null!;
 
         /// <summary>
@@ -347,6 +348,7 @@ namespace Pulumi.Oci.Functions
         /// (Updatable) Deprecated. The 'image' field has been deprecated. Use `source_details.image` in a `CONTAINER_IMAGE` SourceDetails block instead. If both fields are specified, then 'source_details.image' will be used. Example: `phx.ocir.io/ten/functions/function:0.0.1`
         /// </summary>
         [Input("image")]
+        [Obsolete(@"The 'image' field has been deprecated. Please use 'source_details.image' instead. If both fields are specified, then 'source_details.image' will be used.")]
         public Input<string>? Image { get; set; }
 
         /// <summary>
@@ -471,6 +473,7 @@ namespace Pulumi.Oci.Functions
         /// (Updatable) Deprecated. The 'image' field has been deprecated. Use `source_details.image` in a `CONTAINER_IMAGE` SourceDetails block instead. If both fields are specified, then 'source_details.image' will be used. Example: `phx.ocir.io/ten/functions/function:0.0.1`
         /// </summary>
         [Input("image")]
+        [Obsolete(@"The 'image' field has been deprecated. Please use 'source_details.image' instead. If both fields are specified, then 'source_details.image' will be used.")]
         public Input<string>? Image { get; set; }
 
         /// <summary>

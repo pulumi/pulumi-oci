@@ -20,6 +20,7 @@ namespace Pulumi.Oci.Opensearch.Outputs
         /// <summary>
         /// **Deprecated** Alias of `CaBundleId`. Both computed fields contain the same CA bundle OCID during the deprecation period; removal requires a major provider release.
         /// </summary>
+        [Obsolete(@"Use CaBundleId instead. The value must be an OCI Certificates service CA bundle OCID.")]
         public readonly string CertificateId;
         /// <summary>
         /// HTTPS endpoint of the remote Elasticsearch or OpenSearch cluster. The hostname and port are used to allow remote reindexing. Use a DNS hostname, rather than an IP address, when endpointResolutionIp is specified.
@@ -41,7 +42,9 @@ namespace Pulumi.Oci.Opensearch.Outputs
             string endpointResolutionIp)
         {
             CaBundleId = caBundleId;
+#pragma warning disable CS0618
             CertificateId = certificateId;
+#pragma warning restore CS0618
             Endpoint = endpoint;
             EndpointResolutionIp = endpointResolutionIp;
         }

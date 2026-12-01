@@ -136,6 +136,7 @@ namespace Pulumi.Oci.Mysql.Outputs
         /// <summary>
         /// ("GeneratedRandomPasswordLength") DEPRECATED -- variable should not be settable and will be ignored
         /// </summary>
+        [Obsolete(@"The 'generated_random_password_length' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public readonly int? GeneratedRandomPasswordLength;
         /// <summary>
         /// Set the total amount of memory that can be used by all user connections.
@@ -412,6 +413,7 @@ namespace Pulumi.Oci.Mysql.Outputs
         /// <summary>
         /// DEPRECATED -- typo of mysqlx_zstd_default_compression_level. variable will be ignored.
         /// </summary>
+        [Obsolete(@"The 'mysql_zstd_default_compression_level' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public readonly int? MysqlZstdDefaultCompressionLevel;
         /// <summary>
         /// The number of seconds X Plugin waits for the first packet to be received from newly connected clients.
@@ -430,6 +432,7 @@ namespace Pulumi.Oci.Mysql.Outputs
         /// <summary>
         /// ("MysqlxDocumentIdUniquePrefix") DEPRECATED -- variable should not be settable and will be ignored
         /// </summary>
+        [Obsolete(@"The 'mysqlx_document_id_unique_prefix' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public readonly int? MysqlxDocumentIdUniquePrefix;
         /// <summary>
         /// ("MysqlxEnableHelloNotice") DEPRECATED -- variable should not be settable and will be ignored
@@ -438,6 +441,7 @@ namespace Pulumi.Oci.Mysql.Outputs
         /// <summary>
         /// ("MysqlxIdleWorkerThreadTimeout") DEPRECATED -- variable should not be settable and will be ignored
         /// </summary>
+        [Obsolete(@"The 'mysqlx_idle_worker_thread_timeout' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public readonly int? MysqlxIdleWorkerThreadTimeout;
         /// <summary>
         /// The number of seconds to wait for interactive clients to timeout.
@@ -462,6 +466,7 @@ namespace Pulumi.Oci.Mysql.Outputs
         /// <summary>
         /// ("MysqlxMinWorkerThreads") DEPRECATED -- variable should not be settable and will be ignored
         /// </summary>
+        [Obsolete(@"The 'mysqlx_min_worker_threads' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public readonly int? MysqlxMinWorkerThreads;
         /// <summary>
         /// The number of seconds that X Plugin waits for blocking read operations to complete. After this time, if the read operation is not successful, X Plugin closes the connection and returns a warning notice with the error code ER_IO_READ_ERROR to the client application.
@@ -516,10 +521,12 @@ namespace Pulumi.Oci.Mysql.Outputs
         /// <summary>
         /// ("QueryAllocBlockSize") DEPRECATED -- variable should not be settable and will be ignored
         /// </summary>
+        [Obsolete(@"The 'query_alloc_block_size' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public readonly string? QueryAllocBlockSize;
         /// <summary>
         /// ("QueryPreallocSize") DEPRECATED -- variable should not be settable and will be ignored
         /// </summary>
+        [Obsolete(@"The 'query_prealloc_size' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public readonly string? QueryPreallocSize;
         /// <summary>
         /// The limit on memory consumption for the range optimizer. A value of 0 means “no limit.” If an execution plan considered by the optimizer uses the range access method but the optimizer estimates that the amount of memory needed for this method would exceed the limit, it abandons the plan and considers other plans.
@@ -927,7 +934,9 @@ namespace Pulumi.Oci.Mysql.Outputs
             ExplainFormat = explainFormat;
             ExplicitDefaultsForTimestamp = explicitDefaultsForTimestamp;
             ForeignKeyChecks = foreignKeyChecks;
+#pragma warning disable CS0618
             GeneratedRandomPasswordLength = generatedRandomPasswordLength;
+#pragma warning restore CS0618
             GlobalConnectionMemoryLimit = globalConnectionMemoryLimit;
             GlobalConnectionMemoryTracking = globalConnectionMemoryTracking;
             GroupConcatMaxLen = groupConcatMaxLen;
@@ -975,18 +984,26 @@ namespace Pulumi.Oci.Mysql.Outputs
             MaxSeeksForKey = maxSeeksForKey;
             MaxUserConnections = maxUserConnections;
             MysqlFirewallMode = mysqlFirewallMode;
+#pragma warning disable CS0618
             MysqlZstdDefaultCompressionLevel = mysqlZstdDefaultCompressionLevel;
+#pragma warning restore CS0618
             MysqlxConnectTimeout = mysqlxConnectTimeout;
             MysqlxDeflateDefaultCompressionLevel = mysqlxDeflateDefaultCompressionLevel;
             MysqlxDeflateMaxClientCompressionLevel = mysqlxDeflateMaxClientCompressionLevel;
+#pragma warning disable CS0618
             MysqlxDocumentIdUniquePrefix = mysqlxDocumentIdUniquePrefix;
+#pragma warning restore CS0618
             MysqlxEnableHelloNotice = mysqlxEnableHelloNotice;
+#pragma warning disable CS0618
             MysqlxIdleWorkerThreadTimeout = mysqlxIdleWorkerThreadTimeout;
+#pragma warning restore CS0618
             MysqlxInteractiveTimeout = mysqlxInteractiveTimeout;
             MysqlxLz4defaultCompressionLevel = mysqlxLz4defaultCompressionLevel;
             MysqlxLz4maxClientCompressionLevel = mysqlxLz4maxClientCompressionLevel;
             MysqlxMaxAllowedPacket = mysqlxMaxAllowedPacket;
+#pragma warning disable CS0618
             MysqlxMinWorkerThreads = mysqlxMinWorkerThreads;
+#pragma warning restore CS0618
             MysqlxReadTimeout = mysqlxReadTimeout;
             MysqlxWaitTimeout = mysqlxWaitTimeout;
             MysqlxWriteTimeout = mysqlxWriteTimeout;
@@ -996,8 +1013,12 @@ namespace Pulumi.Oci.Mysql.Outputs
             NetWriteTimeout = netWriteTimeout;
             OptimizerSwitch = optimizerSwitch;
             ParserMaxMemSize = parserMaxMemSize;
+#pragma warning disable CS0618
             QueryAllocBlockSize = queryAllocBlockSize;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             QueryPreallocSize = queryPreallocSize;
+#pragma warning restore CS0618
             RangeOptimizerMaxMemSize = rangeOptimizerMaxMemSize;
             RegexpTimeLimit = regexpTimeLimit;
             RelayLogSpaceLimit = relayLogSpaceLimit;

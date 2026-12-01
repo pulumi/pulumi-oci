@@ -16,6 +16,7 @@ namespace Pulumi.Oci.Core.Outputs
         /// <summary>
         /// Deprecated. Instead use `Destination` and `destinationType`. Requests that include both `cidrBlock` and `Destination` will be rejected.
         /// </summary>
+        [Obsolete(@"The 'cidr_block' field has been deprecated. Please use 'destination' instead.")]
         public readonly string CidrBlock;
         /// <summary>
         /// An optional description of your choice for the rule.
@@ -54,7 +55,9 @@ namespace Pulumi.Oci.Core.Outputs
 
             string routeType)
         {
+#pragma warning disable CS0618
             CidrBlock = cidrBlock;
+#pragma warning restore CS0618
             Description = description;
             Destination = destination;
             DestinationType = destinationType;

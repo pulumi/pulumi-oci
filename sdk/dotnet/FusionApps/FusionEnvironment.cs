@@ -193,6 +193,7 @@ namespace Pulumi.Oci.FusionApps
         /// (Deprecated) The BYOK KMS key OCID. Starting November 23, 2026, `kmsKeyId` will no longer be supported when updating a Fusion Application environment. Use the Oracle Cloud Console to add customer-managed keys to existing environments. It remains supported for initial BYOK enablement when creating a Fusion Environment.
         /// </summary>
         [Output("kmsKeyId")]
+        [Obsolete(@"Starting November 23, 2026, kmsKeyId will no longer be supported when updating a Fusion Application environment. Use the Oracle Cloud Console to add customer-managed keys to existing environments. It remains supported for initial BYOK enablement when creating a Fusion Environment.")]
         public Output<string> KmsKeyId { get; private set; } = null!;
 
         /// <summary>
@@ -419,6 +420,7 @@ namespace Pulumi.Oci.FusionApps
         /// (Deprecated) The BYOK KMS key OCID. Starting November 23, 2026, `kmsKeyId` will no longer be supported when updating a Fusion Application environment. Use the Oracle Cloud Console to add customer-managed keys to existing environments. It remains supported for initial BYOK enablement when creating a Fusion Environment.
         /// </summary>
         [Input("kmsKeyId")]
+        [Obsolete(@"Starting November 23, 2026, kmsKeyId will no longer be supported when updating a Fusion Application environment. Use the Oracle Cloud Console to add customer-managed keys to existing environments. It remains supported for initial BYOK enablement when creating a Fusion Environment.")]
         public Input<string>? KmsKeyId { get; set; }
 
         /// <summary>
@@ -571,6 +573,7 @@ namespace Pulumi.Oci.FusionApps
         /// (Deprecated) The BYOK KMS key OCID. Starting November 23, 2026, `kmsKeyId` will no longer be supported when updating a Fusion Application environment. Use the Oracle Cloud Console to add customer-managed keys to existing environments. It remains supported for initial BYOK enablement when creating a Fusion Environment.
         /// </summary>
         [Input("kmsKeyId")]
+        [Obsolete(@"Starting November 23, 2026, kmsKeyId will no longer be supported when updating a Fusion Application environment. Use the Oracle Cloud Console to add customer-managed keys to existing environments. It remains supported for initial BYOK enablement when creating a Fusion Environment.")]
         public Input<string>? KmsKeyId { get; set; }
 
         [Input("kmsKeyInfos")]

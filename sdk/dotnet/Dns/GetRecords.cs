@@ -176,6 +176,7 @@ namespace Pulumi.Oci.Dns
         /// The name or OCID of the target zone.
         /// </summary>
         [Input("zoneNameOrId", required: true)]
+        [Obsolete(@"The 'oci_dns_records' resource has been deprecated. Please use 'oci_dns_rrsets' instead.")]
         public string ZoneNameOrId { get; set; } = null!;
 
         /// <summary>
@@ -242,6 +243,7 @@ namespace Pulumi.Oci.Dns
         /// The name or OCID of the target zone.
         /// </summary>
         [Input("zoneNameOrId", required: true)]
+        [Obsolete(@"The 'oci_dns_records' resource has been deprecated. Please use 'oci_dns_rrsets' instead.")]
         public Input<string> ZoneNameOrId { get; set; } = null!;
 
         /// <summary>
@@ -284,6 +286,7 @@ namespace Pulumi.Oci.Dns
         /// <summary>
         /// The name or OCID of the target zone.
         /// </summary>
+        [Obsolete(@"The 'oci_dns_records' resource has been deprecated. Please use 'oci_dns_rrsets' instead.")]
         public readonly string ZoneNameOrId;
         public readonly string? ZoneVersion;
 
@@ -320,7 +323,9 @@ namespace Pulumi.Oci.Dns
             Rtype = rtype;
             SortBy = sortBy;
             SortOrder = sortOrder;
+#pragma warning disable CS0618
             ZoneNameOrId = zoneNameOrId;
+#pragma warning restore CS0618
             ZoneVersion = zoneVersion;
         }
     }

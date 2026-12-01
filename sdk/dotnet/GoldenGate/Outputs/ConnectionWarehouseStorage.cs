@@ -56,6 +56,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// <summary>
         /// (Updatable) The base64 encoded content of the ZFS storage TrustStore file. Deprecated: This field is deprecated and replaced by "trustStoreSecretId". This change follows the GoldenGate "Plain Text Fields in Connections" deprecation: https://docs.oracle.com/en-us/iaas/Content/servicechanges.htm#servicechanges_topic-GoldenGate
         /// </summary>
+        [Obsolete(@"The 'trust_store' field has been deprecated. Please use 'trust_store_secret_id' instead.")]
         public readonly string? TrustStore;
         /// <summary>
         /// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the ZFS storage trust store. Note: When provided, 'trustStore' field must not be provided.
@@ -98,7 +99,9 @@ namespace Pulumi.Oci.GoldenGate.Outputs
             SecretAccessKey = secretAccessKey;
             SecretAccessKeySecretId = secretAccessKeySecretId;
             StorageType = storageType;
+#pragma warning disable CS0618
             TrustStore = trustStore;
+#pragma warning restore CS0618
             TrustStoreSecretId = trustStoreSecretId;
         }
     }

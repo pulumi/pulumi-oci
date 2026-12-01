@@ -29,6 +29,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the deployment being referenced.
         /// </summary>
         public readonly string DeploymentId;
+        [Obsolete(@"The 'password' field has been deprecated. Please use 'password_secret_id' instead.")]
         public readonly string Password;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret where the password is stored. The password Oracle GoldenGate uses to connect the associated system of the given technology. It must conform to the specific security requirements including length, case sensitivity, and so on. Note: When provided, 'password' field must not be provided.
@@ -59,7 +60,9 @@ namespace Pulumi.Oci.GoldenGate.Outputs
             DatabaseId = databaseId;
             DatabaseType = databaseType;
             DeploymentId = deploymentId;
+#pragma warning disable CS0618
             Password = password;
+#pragma warning restore CS0618
             PasswordSecretId = passwordSecretId;
             Username = username;
         }

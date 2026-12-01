@@ -40,6 +40,7 @@ namespace Pulumi.Oci.LoadBalancer.Outputs
         /// <summary>
         /// An array of IP addresses. Deprecated: use IpAddressDetails instead.
         /// </summary>
+        [Obsolete(@"The 'ip_addresses' field has been deprecated. Please use 'ip_address_details' instead.")]
         public readonly ImmutableArray<string> IpAddresses;
         public readonly string IpMode;
         public readonly string Ipv6subnetCidr;
@@ -145,7 +146,9 @@ namespace Pulumi.Oci.LoadBalancer.Outputs
             FreeformTags = freeformTags;
             Id = id;
             IpAddressDetails = ipAddressDetails;
+#pragma warning disable CS0618
             IpAddresses = ipAddresses;
+#pragma warning restore CS0618
             IpMode = ipMode;
             Ipv6subnetCidr = ipv6subnetCidr;
             IsDeleteProtectionEnabled = isDeleteProtectionEnabled;

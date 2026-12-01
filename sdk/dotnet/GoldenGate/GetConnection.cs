@@ -130,6 +130,7 @@ namespace Pulumi.Oci.GoldenGate
         /// The access key ID used to access the Oracle Cloud Infrastructure Object Storage bucket.
         /// </summary>
         public readonly string AccessKeyId;
+        [Obsolete(@"The 'account_key' field has been deprecated. Please use 'account_key_secret_id' instead.")]
         public readonly string AccountKey;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the Azure Storage account key.
@@ -153,11 +154,13 @@ namespace Pulumi.Oci.GoldenGate
         /// Authentication details for an AI Model or AI Provider connection.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetConnectionAuthDetailResult> AuthDetails;
+        [Obsolete(@"The 'auth_secret' field has been deprecated. Please use 'auth_secret_secret_id' instead.")]
         public readonly string AuthSecret;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the Spark authentication shared secret. Applicable when authenticationType is SHARED_SECRET. Note: When provided, 'authSecret' field must not be provided.
         /// </summary>
         public readonly string AuthSecretSecretId;
+        [Obsolete(@"The 'auth_token' field has been deprecated. Please use 'auth_token_secret_id' instead.")]
         public readonly string AuthToken;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret where the personal access token is stored. Only applicable for authenticationType == PERSONAL_ACCESS_TOKEN. Note: When provided, 'authToken' field must not be provided.
@@ -200,6 +203,7 @@ namespace Pulumi.Oci.GoldenGate
         /// * MICROSOFT_FABRIC: Azure client ID of the application. e.g.: 06ecaabf-8b80-4ec8-a0ec-20cbf463703d
         /// </summary>
         public readonly string ClientId;
+        [Obsolete(@"The 'client_secret' field has been deprecated. Please use 'client_secret_secret_id' instead.")]
         public readonly string ClientSecret;
         /// <summary>
         /// * AZURE_DATA_LAKE_STORAGE: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret where the client secret is stored.
@@ -326,6 +330,7 @@ namespace Pulumi.Oci.GoldenGate
         /// The URL that Java Message Service will use to contact the JNDI provider. e.g.: 'tcp://myjms.host.domain:61616?jms.prefetchPolicy.all=1000'
         /// </summary>
         public readonly string JndiProviderUrl;
+        [Obsolete(@"The 'jndi_security_credentials' field has been deprecated. Please use 'jndi_security_credentials_secret_id' instead.")]
         public readonly string JndiSecurityCredentials;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret where the security credentials are stored associated to the principal. Note: When provided, 'jndiSecurityCredentials' field must not be provided.
@@ -339,7 +344,9 @@ namespace Pulumi.Oci.GoldenGate
         /// References the Oracle Cloud Infrastructure Vault key in the Oracle Cloud Infrastructure Vault identified by `vaultId`.
         /// </summary>
         public readonly string KeyId;
+        [Obsolete(@"The 'key_store' field has been deprecated. Please use 'key_store_secret_id' instead.")]
         public readonly string KeyStore;
+        [Obsolete(@"The 'key_store_password' field has been deprecated. Please use 'key_store_password_secret_id' instead.")]
         public readonly string KeyStorePassword;
         /// <summary>
         /// Secret OCID containing the key store password.
@@ -377,6 +384,7 @@ namespace Pulumi.Oci.GoldenGate
         /// An array of Network Security Group OCIDs used to define network access for either Deployments or Connections.
         /// </summary>
         public readonly ImmutableArray<string> NsgIds;
+        [Obsolete(@"The 'password' field has been deprecated. Please use 'password_secret_id' instead.")]
         public readonly string Password;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret where the password is stored. The password Oracle GoldenGate uses to connect the associated system of the given technology. It must conform to the specific security requirements including length, case sensitivity, and so on. Note: When provided, 'password' field must not be provided.
@@ -390,11 +398,13 @@ namespace Pulumi.Oci.GoldenGate
         /// This property is not available when creating connections. For existing deprecated connections having this value set, the value cannot be updated; set it to empty.
         /// </summary>
         public readonly string PrivateIp;
+        [Obsolete(@"The 'private_key_file' field has been deprecated. Please use 'private_key_file_secret_id' instead.")]
         public readonly string PrivateKeyFile;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the content of the private key file (PEM file) corresponding to the API key of the fingerprint. See documentation: https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcredentials.htm Note: When provided, 'privateKeyFile' field must not be provided.
         /// </summary>
         public readonly string PrivateKeyFileSecretId;
+        [Obsolete(@"The 'private_key_passphrase' field has been deprecated. Please use 'private_key_passphrase_secret_id' instead.")]
         public readonly string PrivateKeyPassphrase;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the password for the private key file. Note: When provided, 'privateKeyPassphrase' field must not be provided.
@@ -424,6 +434,7 @@ namespace Pulumi.Oci.GoldenGate
         /// The name of the region. e.g.: us-ashburn-1 If the region is not provided, backend will default to the current region.
         /// </summary>
         public readonly string Region;
+        [Obsolete(@"The 'rest_auth_secret_key' field has been deprecated. Please use 'rest_auth_secret_key_secret_id' instead.")]
         public readonly string RestAuthSecretKey;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the REST submission signing key. Applicable only when submitMode is REST and the cluster enforces REST request signing. This setting is independent of authenticationType. Note: When provided, 'restAuthSecretKey' field must not be provided.
@@ -441,11 +452,13 @@ namespace Pulumi.Oci.GoldenGate
         /// Cipher transform used for Spark RPC encryption. Applicable when securityProtocol is AES_RPC.
         /// </summary>
         public readonly string RpcCipher;
+        [Obsolete(@"The 'sas_token' field has been deprecated. Please use 'sas_token_secret_id' instead.")]
         public readonly string SasToken;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret where the sas token is stored. Note: When provided, 'sasToken' field must not be provided.
         /// </summary>
         public readonly string SasTokenSecretId;
+        [Obsolete(@"The 'secret_access_key' field has been deprecated. Please use 'secret_access_key_secret_id' instead.")]
         public readonly string SecretAccessKey;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the Oracle Cloud Infrastructure Object Storage secret access key.
@@ -465,6 +478,7 @@ namespace Pulumi.Oci.GoldenGate
         /// Comma separated list of Elasticsearch server addresses, specified as host:port entries, where :port is optional.  If port is not specified, it defaults to 9200. Used for establishing the initial connection to the Elasticsearch cluster. Example: `"server1.example.com:4000,server2.example.com:4000"`
         /// </summary>
         public readonly string Servers;
+        [Obsolete(@"The 'service_account_key_file' field has been deprecated. Please use 'service_account_key_file_secret_id' instead.")]
         public readonly string ServiceAccountKeyFile;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret where the content of the service account key file is stored, which contains the credentials required to use Google Cloud Storage.
@@ -498,11 +512,13 @@ namespace Pulumi.Oci.GoldenGate
         /// * POSTGRESQL: The base64 encoded certificate of the PostgreSQL server. The supported file formats are .pem and .crt. It is not included in GET responses if the `view=COMPACT` query parameter is specified.
         /// </summary>
         public readonly string SslCert;
+        [Obsolete(@"The 'ssl_client_keystash' field has been deprecated. Please use 'ssl_client_keystash_secret_id' instead.")]
         public readonly string SslClientKeystash;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret where the keystash file is stored,  which contains the encrypted password to the key database file. This property is not supported for IBM Db2 for i, as client TLS mode is not available.
         /// </summary>
         public readonly string SslClientKeystashSecretId;
+        [Obsolete(@"The 'ssl_client_keystoredb' field has been deprecated. Please use 'ssl_client_keystoredb_secret_id' instead.")]
         public readonly string SslClientKeystoredb;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret where the keystore file stored,  which created at the client containing the server certificate / CA root certificate. This property is not supported for IBM Db2 for i, as client TLS mode is not available.
@@ -512,7 +528,9 @@ namespace Pulumi.Oci.GoldenGate
         /// The base64 encoded list of certificates revoked by the trusted certificate authorities (Trusted CA). Note: This is an optional property and only applicable if TLS/MTLS option is selected. It is not included in GET responses if the `view=COMPACT` query parameter is specified.
         /// </summary>
         public readonly string SslCrl;
+        [Obsolete(@"The 'ssl_key' field has been deprecated. Please use 'ssl_key_secret_id' instead.")]
         public readonly string SslKey;
+        [Obsolete(@"The 'ssl_key_password' field has been deprecated. Please use 'ssl_key_password_secret_id' instead.")]
         public readonly string SslKeyPassword;
         /// <summary>
         /// Secret OCID containing the certificate private-key password inside the client key store.
@@ -596,7 +614,9 @@ namespace Pulumi.Oci.GoldenGate
         /// Database Certificate - The base64 encoded content of a .pem file, containing the server public key (for 1 and 2-way SSL). It is not included in GET responses if the `view=COMPACT` query parameter is specified.
         /// </summary>
         public readonly string TlsCaFile;
+        [Obsolete(@"The 'tls_certificate_key_file' field has been deprecated. Please use 'tls_certificate_key_file_secret_id' instead.")]
         public readonly string TlsCertificateKeyFile;
+        [Obsolete(@"The 'tls_certificate_key_file_password' field has been deprecated. Please use 'tls_certificate_key_file_password_secret_id' instead.")]
         public readonly string TlsCertificateKeyFilePassword;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret that stores the password of the tls certificate key file. Note: When provided, 'tlsCertificateKeyFilePassword' field must not be provided.
@@ -612,7 +632,9 @@ namespace Pulumi.Oci.GoldenGate
         /// </summary>
         public readonly string TlsProtocol;
         public readonly bool TriggerRefresh;
+        [Obsolete(@"The 'trust_store' field has been deprecated. Please use 'trust_store_secret_id' instead.")]
         public readonly string TrustStore;
+        [Obsolete(@"The 'trust_store_password' field has been deprecated. Please use 'trust_store_password_secret_id' instead.")]
         public readonly string TrustStorePassword;
         /// <summary>
         /// Secret OCID containing the trust store password.
@@ -645,6 +667,7 @@ namespace Pulumi.Oci.GoldenGate
         /// References the Oracle Cloud Infrastructure Vault that contains the customer-managed encryption key identified by `keyId`.
         /// </summary>
         public readonly string VaultId;
+        [Obsolete(@"The 'wallet' field has been deprecated. Please use 'wallet_secret_id' instead.")]
         public readonly string Wallet;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Secret where the wallet file is stored.  The wallet contents Oracle GoldenGate uses to make connections to a database. Note: When provided, 'wallet' field must not be provided.
@@ -951,15 +974,21 @@ namespace Pulumi.Oci.GoldenGate
             string workspaceUrl)
         {
             AccessKeyId = accessKeyId;
+#pragma warning disable CS0618
             AccountKey = accountKey;
+#pragma warning restore CS0618
             AccountKeySecretId = accountKeySecretId;
             AccountName = accountName;
             AdditionalAttributes = additionalAttributes;
             ArtifactLocations = artifactLocations;
             AuthDetails = authDetails;
+#pragma warning disable CS0618
             AuthSecret = authSecret;
+#pragma warning restore CS0618
             AuthSecretSecretId = authSecretSecretId;
+#pragma warning disable CS0618
             AuthToken = authToken;
+#pragma warning restore CS0618
             AuthTokenSecretId = authTokenSecretId;
             AuthenticationMode = authenticationMode;
             AuthenticationType = authenticationType;
@@ -968,7 +997,9 @@ namespace Pulumi.Oci.GoldenGate
             BootstrapServers = bootstrapServers;
             Catalogs = catalogs;
             ClientId = clientId;
+#pragma warning disable CS0618
             ClientSecret = clientSecret;
+#pragma warning restore CS0618
             ClientSecretSecretId = clientSecretSecretId;
             ClusterEndpoint = clusterEndpoint;
             ClusterId = clusterId;
@@ -999,12 +1030,18 @@ namespace Pulumi.Oci.GoldenGate
             JndiConnectionFactory = jndiConnectionFactory;
             JndiInitialContextFactory = jndiInitialContextFactory;
             JndiProviderUrl = jndiProviderUrl;
+#pragma warning disable CS0618
             JndiSecurityCredentials = jndiSecurityCredentials;
+#pragma warning restore CS0618
             JndiSecurityCredentialsSecretId = jndiSecurityCredentialsSecretId;
             JndiSecurityPrincipal = jndiSecurityPrincipal;
             KeyId = keyId;
+#pragma warning disable CS0618
             KeyStore = keyStore;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             KeyStorePassword = keyStorePassword;
+#pragma warning restore CS0618
             KeyStorePasswordSecretId = keyStorePasswordSecretId;
             KeyStoreSecretId = keyStoreSecretId;
             KeyStoreType = keyStoreType;
@@ -1013,13 +1050,19 @@ namespace Pulumi.Oci.GoldenGate
             MaxInputChars = maxInputChars;
             ModelKey = modelKey;
             NsgIds = nsgIds;
+#pragma warning disable CS0618
             Password = password;
+#pragma warning restore CS0618
             PasswordSecretId = passwordSecretId;
             Port = port;
             PrivateIp = privateIp;
+#pragma warning disable CS0618
             PrivateKeyFile = privateKeyFile;
+#pragma warning restore CS0618
             PrivateKeyFileSecretId = privateKeyFileSecretId;
+#pragma warning disable CS0618
             PrivateKeyPassphrase = privateKeyPassphrase;
+#pragma warning restore CS0618
             PrivateKeyPassphraseSecretId = privateKeyPassphraseSecretId;
             ProducerProperties = producerProperties;
             ProviderId = providerId;
@@ -1027,19 +1070,27 @@ namespace Pulumi.Oci.GoldenGate
             PublicKeyFingerprint = publicKeyFingerprint;
             RedisClusterId = redisClusterId;
             Region = region;
+#pragma warning disable CS0618
             RestAuthSecretKey = restAuthSecretKey;
+#pragma warning restore CS0618
             RestAuthSecretKeySecretId = restAuthSecretKeySecretId;
             RestEndpoint = restEndpoint;
             RoutingMethod = routingMethod;
             RpcCipher = rpcCipher;
+#pragma warning disable CS0618
             SasToken = sasToken;
+#pragma warning restore CS0618
             SasTokenSecretId = sasTokenSecretId;
+#pragma warning disable CS0618
             SecretAccessKey = secretAccessKey;
+#pragma warning restore CS0618
             SecretAccessKeySecretId = secretAccessKeySecretId;
             SecurityAttributes = securityAttributes;
             SecurityProtocol = securityProtocol;
             Servers = servers;
+#pragma warning disable CS0618
             ServiceAccountKeyFile = serviceAccountKeyFile;
+#pragma warning restore CS0618
             ServiceAccountKeyFileSecretId = serviceAccountKeyFileSecretId;
             SessionMode = sessionMode;
             ShouldUseJndi = shouldUseJndi;
@@ -1047,13 +1098,21 @@ namespace Pulumi.Oci.GoldenGate
             ShouldValidateServerCertificate = shouldValidateServerCertificate;
             SslCa = sslCa;
             SslCert = sslCert;
+#pragma warning disable CS0618
             SslClientKeystash = sslClientKeystash;
+#pragma warning restore CS0618
             SslClientKeystashSecretId = sslClientKeystashSecretId;
+#pragma warning disable CS0618
             SslClientKeystoredb = sslClientKeystoredb;
+#pragma warning restore CS0618
             SslClientKeystoredbSecretId = sslClientKeystoredbSecretId;
             SslCrl = sslCrl;
+#pragma warning disable CS0618
             SslKey = sslKey;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             SslKeyPassword = sslKeyPassword;
+#pragma warning restore CS0618
             SslKeyPasswordSecretId = sslKeyPasswordSecretId;
             SslKeySecretId = sslKeySecretId;
             SslMode = sslMode;
@@ -1072,14 +1131,22 @@ namespace Pulumi.Oci.GoldenGate
             TimeCreated = timeCreated;
             TimeUpdated = timeUpdated;
             TlsCaFile = tlsCaFile;
+#pragma warning disable CS0618
             TlsCertificateKeyFile = tlsCertificateKeyFile;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             TlsCertificateKeyFilePassword = tlsCertificateKeyFilePassword;
+#pragma warning restore CS0618
             TlsCertificateKeyFilePasswordSecretId = tlsCertificateKeyFilePasswordSecretId;
             TlsCertificateKeyFileSecretId = tlsCertificateKeyFileSecretId;
             TlsProtocol = tlsProtocol;
             TriggerRefresh = triggerRefresh;
+#pragma warning disable CS0618
             TrustStore = trustStore;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             TrustStorePassword = trustStorePassword;
+#pragma warning restore CS0618
             TrustStorePasswordSecretId = trustStorePasswordSecretId;
             TrustStoreSecretId = trustStoreSecretId;
             TrustStoreType = trustStoreType;
@@ -1087,7 +1154,9 @@ namespace Pulumi.Oci.GoldenGate
             UserId = userId;
             Username = username;
             VaultId = vaultId;
+#pragma warning disable CS0618
             Wallet = wallet;
+#pragma warning restore CS0618
             WalletSecretId = walletSecretId;
             WarehouseName = warehouseName;
             WarehouseStorages = warehouseStorages;

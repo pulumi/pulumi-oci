@@ -44,10 +44,12 @@ namespace Pulumi.Oci.DataSafe.Outputs
         /// <summary>
         /// The OCID of the discovery job.
         /// </summary>
+        [Obsolete(@"The 'oci_data_safe_discovery_jobs_result' resource has been deprecated. It is no longer supported.")]
         public readonly string DiscoveryJobId;
         /// <summary>
         /// A filter to return only the resources that match the specified discovery type.
         /// </summary>
+        [Obsolete(@"The 'oci_data_safe_discovery_jobs_result' resource has been deprecated. It is no longer supported.")]
         public readonly string DiscoveryType;
         /// <summary>
         /// The estimated number of data values the column has in the associated database.
@@ -60,6 +62,7 @@ namespace Pulumi.Oci.DataSafe.Outputs
         /// <summary>
         /// The unique key that identifies the discovery result.
         /// </summary>
+        [Obsolete(@"The 'oci_data_safe_discovery_jobs_result' resource has been deprecated. It is no longer supported.")]
         public readonly string Key;
         /// <summary>
         /// The attributes of a sensitive column that have been modified in the target database. It's populated only in the case of MODIFIED discovery results and shows the new values of the modified attributes.
@@ -155,11 +158,17 @@ namespace Pulumi.Oci.DataSafe.Outputs
             ConfidenceLevelDetails = confidenceLevelDetails;
             DataType = dataType;
             DbDefinedChildColumnKeys = dbDefinedChildColumnKeys;
+#pragma warning disable CS0618
             DiscoveryJobId = discoveryJobId;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             DiscoveryType = discoveryType;
+#pragma warning restore CS0618
             EstimatedDataValueCount = estimatedDataValueCount;
             IsResultApplied = isResultApplied;
+#pragma warning disable CS0618
             Key = key;
+#pragma warning restore CS0618
             ModifiedAttributes = modifiedAttributes;
             Object = @object;
             ObjectType = objectType;

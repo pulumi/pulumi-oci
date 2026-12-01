@@ -32,6 +32,7 @@ namespace Pulumi.Oci.Core.Outputs
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment.
         /// </summary>
+        [Obsolete(@"The 'compartment_id' field has been deprecated and may be removed in a future version. Do not use this field.")]
         public readonly string CompartmentId;
         /// <summary>
         /// The device name.
@@ -179,7 +180,9 @@ namespace Pulumi.Oci.Core.Outputs
             AvailabilityDomain = availabilityDomain;
             ChapSecret = chapSecret;
             ChapUsername = chapUsername;
+#pragma warning disable CS0618
             CompartmentId = compartmentId;
+#pragma warning restore CS0618
             Device = device;
             DisplayName = displayName;
             EncryptionInTransitType = encryptionInTransitType;

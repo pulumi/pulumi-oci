@@ -125,6 +125,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
         /// <summary>
         /// Deprecated: This field is not updated and will be removed in future versions. If storage utilization exceeds the limit, the respective warning message will appear in deployment messages, which can be accessed through /messages?deploymentId=. Indicator will be true if the amount of storage being utilized exceeds the allowable storage utilization limit.  Exceeding the limit may be an indication of a misconfiguration of the deployment's GoldenGate service.
         /// </summary>
+        [Obsolete(@"The 'is_storage_utilization_limit_exceeded' field has been deprecated. It is no longer supported.")]
         public readonly bool IsStorageUtilizationLimitExceeded;
         /// <summary>
         /// The Oracle license model that applies to a Deployment.
@@ -389,7 +390,9 @@ namespace Pulumi.Oci.GoldenGate.Outputs
             IsLatestVersion = isLatestVersion;
             IsLockOverride = isLockOverride;
             IsPublic = isPublic;
+#pragma warning disable CS0618
             IsStorageUtilizationLimitExceeded = isStorageUtilizationLimitExceeded;
+#pragma warning restore CS0618
             LicenseModel = licenseModel;
             LifecycleDetails = lifecycleDetails;
             LifecycleSubState = lifecycleSubState;

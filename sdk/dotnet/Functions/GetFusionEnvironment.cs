@@ -188,6 +188,7 @@ namespace Pulumi.Oci.Functions
         /// <summary>
         /// BYOK key id
         /// </summary>
+        [Obsolete(@"Starting November 23, 2026, kmsKeyId will no longer be supported when updating a Fusion Application environment. Use the Oracle Cloud Console to add customer-managed keys to existing environments. It remains supported for initial BYOK enablement when creating a Fusion Environment.")]
         public readonly string KmsKeyId;
         /// <summary>
         /// BYOK key info
@@ -329,7 +330,9 @@ namespace Pulumi.Oci.Functions
             IdcsDomainUrl = idcsDomainUrl;
             IsBreakGlassEnabled = isBreakGlassEnabled;
             IsIpv6dualStackEnabled = isIpv6dualStackEnabled;
+#pragma warning disable CS0618
             KmsKeyId = kmsKeyId;
+#pragma warning restore CS0618
             KmsKeyInfos = kmsKeyInfos;
             LifecycleDetails = lifecycleDetails;
             LockboxId = lockboxId;

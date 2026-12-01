@@ -13,6 +13,7 @@ namespace Pulumi.Oci.GoldenGate.Outputs
     [OutputType]
     public sealed class GetDeploymentOggDataResult
     {
+        [Obsolete(@"The 'admin_password' field has been deprecated. Please use 'password_secret_id' instead.")]
         public readonly string AdminPassword;
         /// <summary>
         /// The GoldenGate deployment console username.
@@ -76,7 +77,9 @@ namespace Pulumi.Oci.GoldenGate.Outputs
 
             string passwordSecretId)
         {
+#pragma warning disable CS0618
             AdminPassword = adminPassword;
+#pragma warning restore CS0618
             AdminUsername = adminUsername;
             Certificate = certificate;
             CredentialStore = credentialStore;

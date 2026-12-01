@@ -173,6 +173,7 @@ namespace Pulumi.Oci.DataSafe
         /// <summary>
         /// The type of the discovery result. It can be one of the following three types: NEW: A new sensitive column in the target database that is not in the sensitive data model. DELETED: A column that is present in the sensitive data model but has been deleted from the target database. MODIFIED: A column that is present in the target database as well as the sensitive data model but some of its attributes have been modified.
         /// </summary>
+        [Obsolete(@"The 'oci_data_safe_discovery_jobs_result' resource has been deprecated. It is no longer supported.")]
         public readonly string DiscoveryType;
         /// <summary>
         /// The estimated number of data values the column has in the associated database.
@@ -186,6 +187,7 @@ namespace Pulumi.Oci.DataSafe
         /// <summary>
         /// The unique key that identifies the discovery result.
         /// </summary>
+        [Obsolete(@"The 'oci_data_safe_discovery_jobs_result' resource has been deprecated. It is no longer supported.")]
         public readonly string Key;
         /// <summary>
         /// The attributes of a sensitive column that have been modified in the target database. It's populated only in the case of MODIFIED discovery results and shows the new values of the modified attributes.
@@ -287,11 +289,15 @@ namespace Pulumi.Oci.DataSafe
             DataType = dataType;
             DbDefinedChildColumnKeys = dbDefinedChildColumnKeys;
             DiscoveryJobId = discoveryJobId;
+#pragma warning disable CS0618
             DiscoveryType = discoveryType;
+#pragma warning restore CS0618
             EstimatedDataValueCount = estimatedDataValueCount;
             Id = id;
             IsResultApplied = isResultApplied;
+#pragma warning disable CS0618
             Key = key;
+#pragma warning restore CS0618
             ModifiedAttributes = modifiedAttributes;
             Object = @object;
             ObjectType = objectType;

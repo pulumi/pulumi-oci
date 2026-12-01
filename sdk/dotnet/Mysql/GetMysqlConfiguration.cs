@@ -151,6 +151,7 @@ namespace Pulumi.Oci.Mysql
         /// <summary>
         /// DEPRECATED -- please use the `Options` field instead. User-defined service variables set only at DB system initialization. These variables cannot be changed later at runtime.
         /// </summary>
+        [Obsolete(@"The 'init_variables' field has been deprecated. Please use 'options' instead.")]
         public readonly ImmutableArray<Outputs.GetMysqlConfigurationInitVariableResult> InitVariables;
         /// <summary>
         /// The MySQL options defined in the Configuration.
@@ -187,6 +188,7 @@ namespace Pulumi.Oci.Mysql
         /// <summary>
         /// DEPRECATED -- please use the `Options` field instead. User-defined service variables.
         /// </summary>
+        [Obsolete(@"The 'variables' field has been deprecated. Please use 'options' instead.")]
         public readonly ImmutableArray<Outputs.GetMysqlConfigurationVariableResult> Variables;
 
         [OutputConstructor]
@@ -232,7 +234,9 @@ namespace Pulumi.Oci.Mysql
             DisplayName = displayName;
             FreeformTags = freeformTags;
             Id = id;
+#pragma warning disable CS0618
             InitVariables = initVariables;
+#pragma warning restore CS0618
             Options = options;
             ParentConfigurationId = parentConfigurationId;
             ShapeName = shapeName;
@@ -241,7 +245,9 @@ namespace Pulumi.Oci.Mysql
             TimeCreated = timeCreated;
             TimeUpdated = timeUpdated;
             Type = type;
+#pragma warning disable CS0618
             Variables = variables;
+#pragma warning restore CS0618
         }
     }
 }

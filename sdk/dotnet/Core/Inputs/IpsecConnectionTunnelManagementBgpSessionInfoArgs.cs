@@ -19,6 +19,7 @@ namespace Pulumi.Oci.Core.Inputs
         public Input<string>? BgpIpv6State { get; set; }
 
         [Input("bgpIpv6state")]
+        [Obsolete(@"The 'bgp_session_info.0.bgp_ipv6state' field has been deprecated. Please use 'bgp_session_info.0.bgp_ipv6_state' instead.")]
         public Input<string>? BgpIpv6state { get; set; }
 
         /// <summary>

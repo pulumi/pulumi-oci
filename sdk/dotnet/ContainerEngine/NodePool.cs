@@ -248,12 +248,14 @@ namespace Pulumi.Oci.ContainerEngine
         /// Deprecated. see `nodeSource`. The OCID of the image running on the nodes in the node pool.
         /// </summary>
         [Output("nodeImageId")]
+        [Obsolete(@"The 'node_image_id' field has been deprecated. Please use 'node_source_details' instead. If both fields are specified, then 'node_source_details' will be used.")]
         public Output<string> NodeImageId { get; private set; } = null!;
 
         /// <summary>
         /// Deprecated. Use `nodeSourceDetails` instead. If you specify values for both, this value is ignored. The name of the image running on the nodes in the node pool. Cannot be used when `NodeImageId` is specified.
         /// </summary>
         [Output("nodeImageName")]
+        [Obsolete(@"The 'node_image_name' field has been deprecated. Please use 'node_source_details' instead. If both fields are specified, then 'node_source_details' will be used.")]
         public Output<string> NodeImageName { get; private set; } = null!;
 
         /// <summary>
@@ -471,12 +473,14 @@ namespace Pulumi.Oci.ContainerEngine
         /// Deprecated. see `nodeSource`. The OCID of the image running on the nodes in the node pool.
         /// </summary>
         [Input("nodeImageId")]
+        [Obsolete(@"The 'node_image_id' field has been deprecated. Please use 'node_source_details' instead. If both fields are specified, then 'node_source_details' will be used.")]
         public Input<string>? NodeImageId { get; set; }
 
         /// <summary>
         /// Deprecated. Use `nodeSourceDetails` instead. If you specify values for both, this value is ignored. The name of the image running on the nodes in the node pool. Cannot be used when `NodeImageId` is specified.
         /// </summary>
         [Input("nodeImageName")]
+        [Obsolete(@"The 'node_image_name' field has been deprecated. Please use 'node_source_details' instead. If both fields are specified, then 'node_source_details' will be used.")]
         public Input<string>? NodeImageName { get; set; }
 
         [Input("nodeMetadata")]
@@ -656,12 +660,14 @@ namespace Pulumi.Oci.ContainerEngine
         /// Deprecated. see `nodeSource`. The OCID of the image running on the nodes in the node pool.
         /// </summary>
         [Input("nodeImageId")]
+        [Obsolete(@"The 'node_image_id' field has been deprecated. Please use 'node_source_details' instead. If both fields are specified, then 'node_source_details' will be used.")]
         public Input<string>? NodeImageId { get; set; }
 
         /// <summary>
         /// Deprecated. Use `nodeSourceDetails` instead. If you specify values for both, this value is ignored. The name of the image running on the nodes in the node pool. Cannot be used when `NodeImageId` is specified.
         /// </summary>
         [Input("nodeImageName")]
+        [Obsolete(@"The 'node_image_name' field has been deprecated. Please use 'node_source_details' instead. If both fields are specified, then 'node_source_details' will be used.")]
         public Input<string>? NodeImageName { get; set; }
 
         [Input("nodeMetadata")]

@@ -25,6 +25,7 @@ namespace Pulumi.Oci.Core.Outputs
         /// The name of the availability domain.  Example: `Uocm:PHX-AD-1`
         /// </summary>
         public readonly string AvailabilityDomain;
+        [Obsolete(@"The 'backup_policy_id' field has been deprecated. Please use the 'oci_core_volume_backup_policy_assignment' resource instead.")]
         public readonly string BackupPolicyId;
         /// <summary>
         /// The list of block volume replicas of this volume.
@@ -78,6 +79,7 @@ namespace Pulumi.Oci.Core.Outputs
         /// <summary>
         /// The size of the volume in MBs. This field is deprecated. Use sizeInGBs instead.
         /// </summary>
+        [Obsolete(@"The 'size_in_mbs' field has been deprecated. Please use 'size_in_gbs' instead.")]
         public readonly string SizeInMbs;
         /// <summary>
         /// Specifies the volume source details for a new Block volume. The volume source is either another Block volume in the same Availability Domain or a Block volume backup. This is an optional field. If not specified or set to null, the new Block volume will be empty. When specified, the new Block volume will contain data from the source volume or backup.
@@ -163,7 +165,9 @@ namespace Pulumi.Oci.Core.Outputs
             AutoTunedVpusPerGb = autoTunedVpusPerGb;
             AutotunePolicies = autotunePolicies;
             AvailabilityDomain = availabilityDomain;
+#pragma warning disable CS0618
             BackupPolicyId = backupPolicyId;
+#pragma warning restore CS0618
             BlockVolumeReplicas = blockVolumeReplicas;
             BlockVolumeReplicasDeletion = blockVolumeReplicasDeletion;
             ClusterPlacementGroupId = clusterPlacementGroupId;
@@ -177,7 +181,9 @@ namespace Pulumi.Oci.Core.Outputs
             IsReservationsEnabled = isReservationsEnabled;
             KmsKeyId = kmsKeyId;
             SizeInGbs = sizeInGbs;
+#pragma warning disable CS0618
             SizeInMbs = sizeInMbs;
+#pragma warning restore CS0618
             SourceDetails = sourceDetails;
             State = state;
             SystemTags = systemTags;

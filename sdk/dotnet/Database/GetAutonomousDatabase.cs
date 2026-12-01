@@ -402,6 +402,7 @@ namespace Pulumi.Oci.Database
         public readonly bool IsReplicateAutomaticBackups;
         public readonly bool IsScheduleAdUpdateToEarliest;
         public readonly bool IsScheduleDbVersionUpgradeToEarliest;
+        [Obsolete(@"The 'is_shrink_only' field has been deprecated. Please use 'shrink_adb_trigger' instead.")]
         public readonly bool IsShrinkOnly;
         /// <summary>
         /// Key History Entry.
@@ -1165,7 +1166,9 @@ namespace Pulumi.Oci.Database
             IsReplicateAutomaticBackups = isReplicateAutomaticBackups;
             IsScheduleAdUpdateToEarliest = isScheduleAdUpdateToEarliest;
             IsScheduleDbVersionUpgradeToEarliest = isScheduleDbVersionUpgradeToEarliest;
+#pragma warning disable CS0618
             IsShrinkOnly = isShrinkOnly;
+#pragma warning restore CS0618
             KeyHistoryEntries = keyHistoryEntries;
             KeyStoreId = keyStoreId;
             KeyStoreWalletName = keyStoreWalletName;

@@ -64,6 +64,7 @@ namespace Pulumi.Oci.Core.Outputs
         /// <summary>
         /// The size of the volume in MBs. The value must be a multiple of 1024. This field is deprecated. Please use `SizeInGbs`.
         /// </summary>
+        [Obsolete(@"The 'size_in_mbs' field has been deprecated. Please use 'size_in_gbs' instead.")]
         public readonly string SizeInMbs;
         public readonly ImmutableArray<Outputs.GetVolumeBackupsVolumeBackupSourceDetailResult> SourceDetails;
         /// <summary>
@@ -105,6 +106,7 @@ namespace Pulumi.Oci.Core.Outputs
         /// <summary>
         /// The size used by the backup, in MBs. It is typically smaller than sizeInMBs, depending on the space consumed on the volume and whether the backup is full or incremental. This field is deprecated. Please use uniqueSizeInGBs.
         /// </summary>
+        [Obsolete(@"The 'unique_size_in_mbs' field has been deprecated. Please use 'unique_size_in_gbs' instead.")]
         public readonly string UniqueSizeInMbs;
         /// <summary>
         /// The OCID of the volume group backup associated with the backup. This is an optional field. If it is not present in the response, the backup does not belong to a volume group.
@@ -181,7 +183,9 @@ namespace Pulumi.Oci.Core.Outputs
             KmsKeyId = kmsKeyId;
             RetentionPeriods = retentionPeriods;
             SizeInGbs = sizeInGbs;
+#pragma warning disable CS0618
             SizeInMbs = sizeInMbs;
+#pragma warning restore CS0618
             SourceDetails = sourceDetails;
             SourceType = sourceType;
             SourceVolumeBackupId = sourceVolumeBackupId;
@@ -192,7 +196,9 @@ namespace Pulumi.Oci.Core.Outputs
             TimeRetentionExpiresAt = timeRetentionExpiresAt;
             Type = type;
             UniqueSizeInGbs = uniqueSizeInGbs;
+#pragma warning disable CS0618
             UniqueSizeInMbs = uniqueSizeInMbs;
+#pragma warning restore CS0618
             VolumeGroupBackupId = volumeGroupBackupId;
             VolumeId = volumeId;
         }

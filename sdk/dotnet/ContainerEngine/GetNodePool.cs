@@ -174,10 +174,12 @@ namespace Pulumi.Oci.ContainerEngine
         /// <summary>
         /// Deprecated. see `nodeSource`. The OCID of the image running on the nodes in the node pool.
         /// </summary>
+        [Obsolete(@"The 'node_image_id' field has been deprecated. Please use 'node_source_details' instead. If both fields are specified, then 'node_source_details' will be used.")]
         public readonly string NodeImageId;
         /// <summary>
         /// Deprecated. see `nodeSource`. The name of the image running on the nodes in the node pool.
         /// </summary>
+        [Obsolete(@"The 'node_image_name' field has been deprecated. Please use 'node_source_details' instead. If both fields are specified, then 'node_source_details' will be used.")]
         public readonly string NodeImageName;
         /// <summary>
         /// A list of key/value pairs to add to each underlying Oracle Cloud Infrastructure instance in the node pool on launch.
@@ -312,8 +314,12 @@ namespace Pulumi.Oci.ContainerEngine
             NetworkLaunchType = networkLaunchType;
             NodeConfigDetails = nodeConfigDetails;
             NodeEvictionNodePoolSettings = nodeEvictionNodePoolSettings;
+#pragma warning disable CS0618
             NodeImageId = nodeImageId;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             NodeImageName = nodeImageName;
+#pragma warning restore CS0618
             NodeMetadata = nodeMetadata;
             NodePoolCyclingDetails = nodePoolCyclingDetails;
             NodePoolId = nodePoolId;

@@ -163,6 +163,7 @@ namespace Pulumi.Oci.Functions
         /// <summary>
         /// The qualified name of the Docker image to use in the function, including the image tag. The image should be in the Oracle Cloud Infrastructure Registry that is in the same region as the function itself. Example: `phx.ocir.io/ten/functions/function:0.0.1`
         /// </summary>
+        [Obsolete(@"The 'image' field has been deprecated. Please use 'source_details.image' instead. If both fields are specified, then 'source_details.image' will be used.")]
         public readonly string Image;
         /// <summary>
         /// The image digest for the version of the image that will be pulled when invoking this function. If no value is specified, the digest currently associated with the image in the Oracle Cloud Infrastructure Registry will be used. Example: `sha256:ca0eeb6fb05351dfc8759c20733c91def84cb8007aa89a5bf606bc8b315b9fc7`
@@ -271,7 +272,9 @@ namespace Pulumi.Oci.Functions
             FreeformTags = freeformTags;
             FunctionId = functionId;
             Id = id;
+#pragma warning disable CS0618
             Image = image;
+#pragma warning restore CS0618
             ImageDigest = imageDigest;
             InvokeEndpoint = invokeEndpoint;
             MemoryInMbs = memoryInMbs;

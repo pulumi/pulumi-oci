@@ -2173,7 +2173,14 @@
                 "majorVersion": 5,
                 "fields": {
                     "patching_configs": {
-                        "maxItemsOne": true
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "node_ids": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -6009,6 +6016,9 @@
                 "current": "oci:DataSafe/reportDefinition:ReportDefinition",
                 "majorVersion": 5,
                 "fields": {
+                    "attestations": {
+                        "maxItemsOne": false
+                    },
                     "column_filters": {
                         "maxItemsOne": false,
                         "elem": {
@@ -6142,11 +6152,21 @@
             },
             "oci_data_safe_security_policy_deployment": {
                 "current": "oci:DataSafe/securityPolicyDeployment:SecurityPolicyDeployment",
-                "majorVersion": 5
+                "majorVersion": 5,
+                "fields": {
+                    "override_policy_conditions": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "oci_data_safe_security_policy_deployment_management": {
                 "current": "oci:DataSafe/securityPolicyDeploymentManagement:SecurityPolicyDeploymentManagement",
-                "majorVersion": 5
+                "majorVersion": 5,
+                "fields": {
+                    "override_policy_conditions": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "oci_data_safe_security_policy_management": {
                 "current": "oci:DataSafe/securityPolicyManagement:SecurityPolicyManagement",
@@ -6994,6 +7014,9 @@
                     },
                     "vanity_url_details": {
                         "maxItemsOne": false
+                    },
+                    "vector_user_config": {
+                        "maxItemsOne": true
                     },
                     "whitelisted_ips": {
                         "maxItemsOne": false
@@ -9530,6 +9553,16 @@
                     },
                     "refreshable_clone_config": {
                         "maxItemsOne": false
+                    },
+                    "workload_identity_config": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "provider_configs": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -20437,6 +20470,19 @@
                 "current": "oci:LoadBalancer/loadBalancer:LoadBalancer",
                 "majorVersion": 5,
                 "fields": {
+                    "icmp_backend_set_names": {
+                        "maxItemsOne": false
+                    },
+                    "icmp_config": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "icmp_backend_set_names": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
                     "ip_address_details": {
                         "maxItemsOne": false,
                         "elem": {
@@ -20453,6 +20499,9 @@
                     "network_security_group_ids": {
                         "maxItemsOne": false
                     },
+                    "reserved_ip_addresses": {
+                        "maxItemsOne": false
+                    },
                     "reserved_ips": {
                         "maxItemsOne": false
                     },
@@ -20461,6 +20510,15 @@
                     },
                     "subnet_ids": {
                         "maxItemsOne": false
+                    }
+                }
+            },
+            "oci_load_balancer_load_balancer_icmp_config": {
+                "current": "oci:LoadBalancer/loadBalancerIcmpConfig:LoadBalancerIcmpConfig",
+                "majorVersion": 5,
+                "fields": {
+                    "icmp_backend_set_names": {
+                        "maxItemsOne": true
                     }
                 }
             },
@@ -24003,6 +24061,39 @@
                         "maxItemsOne": true,
                         "elem": {
                             "fields": {
+                                "autoscaling_policy": {
+                                    "maxItemsOne": true,
+                                    "elem": {
+                                        "fields": {
+                                            "targets": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "capacity": {
+                                                            "maxItemsOne": true
+                                                        },
+                                                        "policies": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "execution_schedule": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "metric": {
+                                                                        "maxItemsOne": true
+                                                                    },
+                                                                    "rules": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
                                 "backup_policy": {
                                     "maxItemsOne": true,
                                     "elem": {
@@ -44367,6 +44458,55 @@
                     }
                 }
             },
+            "oci_data_safe_audit_trail_trail_deviations": {
+                "current": "oci:DataSafe/getAuditTrailTrailDeviations:getAuditTrailTrailDeviations",
+                "majorVersion": 5,
+                "fields": {
+                    "filter": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "trail_deviation_collection": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "items": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "deviation_items": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "audit_collection_start_time_sources": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "auto_purge_sources": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "status_sources": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "update_last_archive_time_sources": {
+                                                            "maxItemsOne": false
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "oci_data_safe_audit_trails": {
                 "current": "oci:DataSafe/getAuditTrails:getAuditTrails",
                 "majorVersion": 5,
@@ -45873,6 +46013,9 @@
                 "current": "oci:DataSafe/getReportDefinition:getReportDefinition",
                 "majorVersion": 5,
                 "fields": {
+                    "attestations": {
+                        "maxItemsOne": false
+                    },
                     "column_filters": {
                         "maxItemsOne": false,
                         "elem": {
@@ -45926,6 +46069,9 @@
                                     "maxItemsOne": false,
                                     "elem": {
                                         "fields": {
+                                            "attestations": {
+                                                "maxItemsOne": false
+                                            },
                                             "column_filters": {
                                                 "maxItemsOne": false,
                                                 "elem": {
@@ -47042,7 +47188,12 @@
             },
             "oci_data_safe_security_policy_deployment": {
                 "current": "oci:DataSafe/getSecurityPolicyDeployment:getSecurityPolicyDeployment",
-                "majorVersion": 5
+                "majorVersion": 5,
+                "fields": {
+                    "override_policy_conditions": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "oci_data_safe_security_policy_deployment_security_policy_entry_state": {
                 "current": "oci:DataSafe/getSecurityPolicyDeploymentSecurityPolicyEntryState:getSecurityPolicyDeploymentSecurityPolicyEntryState",
@@ -47105,7 +47256,14 @@
                         "elem": {
                             "fields": {
                                 "items": {
-                                    "maxItemsOne": false
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "override_policy_conditions": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -58875,6 +59033,16 @@
                     },
                     "refreshable_clone_config": {
                         "maxItemsOne": false
+                    },
+                    "workload_identity_config": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "provider_configs": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -58940,6 +59108,16 @@
                                 },
                                 "refreshable_clone_config": {
                                     "maxItemsOne": false
+                                },
+                                "workload_identity_config": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "provider_configs": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -90818,6 +90996,15 @@
                     }
                 }
             },
+            "oci_load_balancer_load_balancer_icmp_config": {
+                "current": "oci:LoadBalancer/getLoadBalancerIcmpConfig:getLoadBalancerIcmpConfig",
+                "majorVersion": 5,
+                "fields": {
+                    "icmp_backend_set_names": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "oci_load_balancer_load_balancer_routing_policies": {
                 "current": "oci:LoadBalancer/getLoadBalancerRoutingPolicies:getLoadBalancerRoutingPolicies",
                 "majorVersion": 5,
@@ -90885,6 +91072,19 @@
                         "maxItemsOne": false,
                         "elem": {
                             "fields": {
+                                "icmp_backend_set_names": {
+                                    "maxItemsOne": false
+                                },
+                                "icmp_config": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "icmp_backend_set_names": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                },
                                 "ip_address_details": {
                                     "maxItemsOne": false,
                                     "elem": {
@@ -90899,6 +91099,9 @@
                                     "maxItemsOne": false
                                 },
                                 "network_security_group_ids": {
+                                    "maxItemsOne": false
+                                },
+                                "reserved_ip_addresses": {
                                     "maxItemsOne": false
                                 },
                                 "reserved_ips": {
@@ -103748,6 +103951,39 @@
                         "maxItemsOne": false,
                         "elem": {
                             "fields": {
+                                "autoscaling_policy": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "targets": {
+                                                "maxItemsOne": false,
+                                                "elem": {
+                                                    "fields": {
+                                                        "capacity": {
+                                                            "maxItemsOne": false
+                                                        },
+                                                        "policies": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "execution_schedule": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "metric": {
+                                                                        "maxItemsOne": false
+                                                                    },
+                                                                    "rules": {
+                                                                        "maxItemsOne": false
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
                                 "backup_policy": {
                                     "maxItemsOne": false,
                                     "elem": {
@@ -103923,6 +104159,39 @@
                                                 "maxItemsOne": false,
                                                 "elem": {
                                                     "fields": {
+                                                        "autoscaling_policy": {
+                                                            "maxItemsOne": false,
+                                                            "elem": {
+                                                                "fields": {
+                                                                    "targets": {
+                                                                        "maxItemsOne": false,
+                                                                        "elem": {
+                                                                            "fields": {
+                                                                                "capacity": {
+                                                                                    "maxItemsOne": false
+                                                                                },
+                                                                                "policies": {
+                                                                                    "maxItemsOne": false,
+                                                                                    "elem": {
+                                                                                        "fields": {
+                                                                                            "execution_schedule": {
+                                                                                                "maxItemsOne": false
+                                                                                            },
+                                                                                            "metric": {
+                                                                                                "maxItemsOne": false
+                                                                                            },
+                                                                                            "rules": {
+                                                                                                "maxItemsOne": false
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
                                                         "backup_policy": {
                                                             "maxItemsOne": false,
                                                             "elem": {
@@ -104292,6 +104561,45 @@
                     },
                     "recovery_service_subnets": {
                         "maxItemsOne": false
+                    }
+                }
+            },
+            "oci_recovery_protected_database_analytics": {
+                "current": "oci:RecoveryMod/getProtectedDatabaseAnalytics:getProtectedDatabaseAnalytics",
+                "majorVersion": 5,
+                "fields": {
+                    "filter": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "group_by": {
+                        "maxItemsOne": false
+                    },
+                    "metric_name": {
+                        "maxItemsOne": false
+                    },
+                    "protected_database_analytics_collection": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "items": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "metadata": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             },

@@ -24,6 +24,8 @@ import com.pulumi.oci.LoadBalancer.inputs.GetHostnamesArgs;
 import com.pulumi.oci.LoadBalancer.inputs.GetHostnamesPlainArgs;
 import com.pulumi.oci.LoadBalancer.inputs.GetListenerRulesArgs;
 import com.pulumi.oci.LoadBalancer.inputs.GetListenerRulesPlainArgs;
+import com.pulumi.oci.LoadBalancer.inputs.GetLoadBalancerIcmpConfigArgs;
+import com.pulumi.oci.LoadBalancer.inputs.GetLoadBalancerIcmpConfigPlainArgs;
 import com.pulumi.oci.LoadBalancer.inputs.GetLoadBalancerRoutingPoliciesArgs;
 import com.pulumi.oci.LoadBalancer.inputs.GetLoadBalancerRoutingPoliciesPlainArgs;
 import com.pulumi.oci.LoadBalancer.inputs.GetLoadBalancerRoutingPolicyArgs;
@@ -54,6 +56,7 @@ import com.pulumi.oci.LoadBalancer.outputs.GetCertificatesResult;
 import com.pulumi.oci.LoadBalancer.outputs.GetHealthResult;
 import com.pulumi.oci.LoadBalancer.outputs.GetHostnamesResult;
 import com.pulumi.oci.LoadBalancer.outputs.GetListenerRulesResult;
+import com.pulumi.oci.LoadBalancer.outputs.GetLoadBalancerIcmpConfigResult;
 import com.pulumi.oci.LoadBalancer.outputs.GetLoadBalancerRoutingPoliciesResult;
 import com.pulumi.oci.LoadBalancer.outputs.GetLoadBalancerRoutingPolicyResult;
 import com.pulumi.oci.LoadBalancer.outputs.GetLoadBalancersResult;
@@ -1823,6 +1826,216 @@ public final class LoadBalancerFunctions {
      */
     public static CompletableFuture<GetListenerRulesResult> getListenerRulesPlain(GetListenerRulesPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("oci:LoadBalancer/getListenerRules:getListenerRules", TypeShape.of(GetListenerRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Load Balancer Icmp Config resource in Oracle Cloud Infrastructure Load Balancer service.
+     * 
+     * Gets the ICMP ping response configuration for the specified load balancer.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.LoadBalancer.LoadBalancerFunctions;
+     * import com.pulumi.oci.LoadBalancer.inputs.GetLoadBalancerIcmpConfigArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testLoadBalancerIcmpConfig = LoadBalancerFunctions.getLoadBalancerIcmpConfig(GetLoadBalancerIcmpConfigArgs.builder()
+     *             .loadBalancerId(testLoadBalancer.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadBalancerIcmpConfigResult> getLoadBalancerIcmpConfig(GetLoadBalancerIcmpConfigArgs args) {
+        return getLoadBalancerIcmpConfig(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Load Balancer Icmp Config resource in Oracle Cloud Infrastructure Load Balancer service.
+     * 
+     * Gets the ICMP ping response configuration for the specified load balancer.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.LoadBalancer.LoadBalancerFunctions;
+     * import com.pulumi.oci.LoadBalancer.inputs.GetLoadBalancerIcmpConfigArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testLoadBalancerIcmpConfig = LoadBalancerFunctions.getLoadBalancerIcmpConfig(GetLoadBalancerIcmpConfigArgs.builder()
+     *             .loadBalancerId(testLoadBalancer.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadBalancerIcmpConfigResult> getLoadBalancerIcmpConfigPlain(GetLoadBalancerIcmpConfigPlainArgs args) {
+        return getLoadBalancerIcmpConfigPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Load Balancer Icmp Config resource in Oracle Cloud Infrastructure Load Balancer service.
+     * 
+     * Gets the ICMP ping response configuration for the specified load balancer.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.LoadBalancer.LoadBalancerFunctions;
+     * import com.pulumi.oci.LoadBalancer.inputs.GetLoadBalancerIcmpConfigArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testLoadBalancerIcmpConfig = LoadBalancerFunctions.getLoadBalancerIcmpConfig(GetLoadBalancerIcmpConfigArgs.builder()
+     *             .loadBalancerId(testLoadBalancer.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadBalancerIcmpConfigResult> getLoadBalancerIcmpConfig(GetLoadBalancerIcmpConfigArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:LoadBalancer/getLoadBalancerIcmpConfig:getLoadBalancerIcmpConfig", TypeShape.of(GetLoadBalancerIcmpConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Load Balancer Icmp Config resource in Oracle Cloud Infrastructure Load Balancer service.
+     * 
+     * Gets the ICMP ping response configuration for the specified load balancer.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.LoadBalancer.LoadBalancerFunctions;
+     * import com.pulumi.oci.LoadBalancer.inputs.GetLoadBalancerIcmpConfigArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testLoadBalancerIcmpConfig = LoadBalancerFunctions.getLoadBalancerIcmpConfig(GetLoadBalancerIcmpConfigArgs.builder()
+     *             .loadBalancerId(testLoadBalancer.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLoadBalancerIcmpConfigResult> getLoadBalancerIcmpConfig(GetLoadBalancerIcmpConfigArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:LoadBalancer/getLoadBalancerIcmpConfig:getLoadBalancerIcmpConfig", TypeShape.of(GetLoadBalancerIcmpConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Load Balancer Icmp Config resource in Oracle Cloud Infrastructure Load Balancer service.
+     * 
+     * Gets the ICMP ping response configuration for the specified load balancer.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.LoadBalancer.LoadBalancerFunctions;
+     * import com.pulumi.oci.LoadBalancer.inputs.GetLoadBalancerIcmpConfigArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testLoadBalancerIcmpConfig = LoadBalancerFunctions.getLoadBalancerIcmpConfig(GetLoadBalancerIcmpConfigArgs.builder()
+     *             .loadBalancerId(testLoadBalancer.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLoadBalancerIcmpConfigResult> getLoadBalancerIcmpConfigPlain(GetLoadBalancerIcmpConfigPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:LoadBalancer/getLoadBalancerIcmpConfig:getLoadBalancerIcmpConfig", TypeShape.of(GetLoadBalancerIcmpConfigResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides the list of Load Balancer Routing Policies in Oracle Cloud Infrastructure Load Balancer service.

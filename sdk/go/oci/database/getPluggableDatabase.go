@@ -104,6 +104,8 @@ type LookupPluggableDatabaseResult struct {
 	TdeWalletPassword string            `pulumi:"tdeWalletPassword"`
 	// The date and time the pluggable database was created.
 	TimeCreated string `pulumi:"timeCreated"`
+	// The Workload Identity Configuration details to enable on the DB layer.
+	WorkloadIdentityConfigs []GetPluggableDatabaseWorkloadIdentityConfig `pulumi:"workloadIdentityConfigs"`
 }
 
 func LookupPluggableDatabaseOutput(ctx *pulumi.Context, args LookupPluggableDatabaseOutputArgs, opts ...pulumi.InvokeOption) LookupPluggableDatabaseResultOutput {
@@ -274,6 +276,13 @@ func (o LookupPluggableDatabaseResultOutput) TdeWalletPassword() pulumi.StringOu
 // The date and time the pluggable database was created.
 func (o LookupPluggableDatabaseResultOutput) TimeCreated() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPluggableDatabaseResult) string { return v.TimeCreated }).(pulumi.StringOutput)
+}
+
+// The Workload Identity Configuration details to enable on the DB layer.
+func (o LookupPluggableDatabaseResultOutput) WorkloadIdentityConfigs() GetPluggableDatabaseWorkloadIdentityConfigArrayOutput {
+	return o.ApplyT(func(v LookupPluggableDatabaseResult) []GetPluggableDatabaseWorkloadIdentityConfig {
+		return v.WorkloadIdentityConfigs
+	}).(GetPluggableDatabaseWorkloadIdentityConfigArrayOutput)
 }
 
 func init() {

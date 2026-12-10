@@ -45,12 +45,13 @@ import (
 //				FreeformTags: pulumi.StringMap{
 //					"Department": pulumi.String("Finance"),
 //				},
-//				IsOverrideGlobalPaidUsage:        pulumi.Any(auditProfileIsOverrideGlobalPaidUsage),
-//				IsPaidUsageEnabled:               pulumi.Any(auditProfileIsPaidUsageEnabled),
-//				OfflineMonths:                    pulumi.Any(auditProfileOfflineMonths),
-//				OnlineMonths:                     pulumi.Any(auditProfileOnlineMonths),
-//				ChangeRetentionTrigger:           pulumi.Any(retentionTrigger),
-//				IsOverrideGlobalRetentionSetting: pulumi.Bool(true),
+//				IsAuditTrailCollectionContinuedAfterMemberRemoval: pulumi.Any(auditProfileManagementIsAuditTrailCollectionContinuedAfterMemberRemoval),
+//				IsOverrideGlobalPaidUsage:                         pulumi.Any(auditProfileIsOverrideGlobalPaidUsage),
+//				IsPaidUsageEnabled:                                pulumi.Any(auditProfileIsPaidUsageEnabled),
+//				OfflineMonths:                                     pulumi.Any(auditProfileOfflineMonths),
+//				OnlineMonths:                                      pulumi.Any(auditProfileOnlineMonths),
+//				ChangeRetentionTrigger:                            pulumi.Any(retentionTrigger),
+//				IsOverrideGlobalRetentionSetting:                  pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
@@ -90,9 +91,11 @@ type AuditProfileManagement struct {
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapOutput `pulumi:"freeformTags"`
-	// Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
+	// (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+	IsAuditTrailCollectionContinuedAfterMemberRemoval pulumi.BoolOutput `pulumi:"isAuditTrailCollectionContinuedAfterMemberRemoval"`
+	// (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
 	IsOverrideGlobalPaidUsage pulumi.BoolOutput `pulumi:"isOverrideGlobalPaidUsage"`
-	// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+	// Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
 	IsOverrideGlobalRetentionSetting pulumi.BoolOutput `pulumi:"isOverrideGlobalRetentionSetting"`
 	// (Updatable) Indicates if you want to continue collecting audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. The default value is inherited from the global settings.  You can change at the global level or at the target level.
 	IsPaidUsageEnabled pulumi.BoolOutput `pulumi:"isPaidUsageEnabled"`
@@ -180,9 +183,11 @@ type auditProfileManagementState struct {
 	DisplayName *string `pulumi:"displayName"`
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
-	// Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
+	// (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+	IsAuditTrailCollectionContinuedAfterMemberRemoval *bool `pulumi:"isAuditTrailCollectionContinuedAfterMemberRemoval"`
+	// (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
 	IsOverrideGlobalPaidUsage *bool `pulumi:"isOverrideGlobalPaidUsage"`
-	// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+	// Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
 	IsOverrideGlobalRetentionSetting *bool `pulumi:"isOverrideGlobalRetentionSetting"`
 	// (Updatable) Indicates if you want to continue collecting audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. The default value is inherited from the global settings.  You can change at the global level or at the target level.
 	IsPaidUsageEnabled *bool `pulumi:"isPaidUsageEnabled"`
@@ -232,9 +237,11 @@ type AuditProfileManagementState struct {
 	DisplayName pulumi.StringPtrInput
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapInput
-	// Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
+	// (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+	IsAuditTrailCollectionContinuedAfterMemberRemoval pulumi.BoolPtrInput
+	// (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
 	IsOverrideGlobalPaidUsage pulumi.BoolPtrInput
-	// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+	// Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
 	IsOverrideGlobalRetentionSetting pulumi.BoolPtrInput
 	// (Updatable) Indicates if you want to continue collecting audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. The default value is inherited from the global settings.  You can change at the global level or at the target level.
 	IsPaidUsageEnabled pulumi.BoolPtrInput
@@ -290,9 +297,11 @@ type auditProfileManagementArgs struct {
 	DisplayName *string `pulumi:"displayName"`
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
-	// Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
+	// (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+	IsAuditTrailCollectionContinuedAfterMemberRemoval *bool `pulumi:"isAuditTrailCollectionContinuedAfterMemberRemoval"`
+	// (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
 	IsOverrideGlobalPaidUsage *bool `pulumi:"isOverrideGlobalPaidUsage"`
-	// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+	// Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
 	IsOverrideGlobalRetentionSetting *bool `pulumi:"isOverrideGlobalRetentionSetting"`
 	// (Updatable) Indicates if you want to continue collecting audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. The default value is inherited from the global settings.  You can change at the global level or at the target level.
 	IsPaidUsageEnabled *bool `pulumi:"isPaidUsageEnabled"`
@@ -323,9 +332,11 @@ type AuditProfileManagementArgs struct {
 	DisplayName pulumi.StringPtrInput
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapInput
-	// Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
+	// (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+	IsAuditTrailCollectionContinuedAfterMemberRemoval pulumi.BoolPtrInput
+	// (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
 	IsOverrideGlobalPaidUsage pulumi.BoolPtrInput
-	// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+	// Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
 	IsOverrideGlobalRetentionSetting pulumi.BoolPtrInput
 	// (Updatable) Indicates if you want to continue collecting audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. The default value is inherited from the global settings.  You can change at the global level or at the target level.
 	IsPaidUsageEnabled pulumi.BoolPtrInput
@@ -469,12 +480,19 @@ func (o AuditProfileManagementOutput) FreeformTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *AuditProfileManagement) pulumi.StringMapOutput { return v.FreeformTags }).(pulumi.StringMapOutput)
 }
 
-// Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
+// (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+func (o AuditProfileManagementOutput) IsAuditTrailCollectionContinuedAfterMemberRemoval() pulumi.BoolOutput {
+	return o.ApplyT(func(v *AuditProfileManagement) pulumi.BoolOutput {
+		return v.IsAuditTrailCollectionContinuedAfterMemberRemoval
+	}).(pulumi.BoolOutput)
+}
+
+// (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
 func (o AuditProfileManagementOutput) IsOverrideGlobalPaidUsage() pulumi.BoolOutput {
 	return o.ApplyT(func(v *AuditProfileManagement) pulumi.BoolOutput { return v.IsOverrideGlobalPaidUsage }).(pulumi.BoolOutput)
 }
 
-// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+// Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
 func (o AuditProfileManagementOutput) IsOverrideGlobalRetentionSetting() pulumi.BoolOutput {
 	return o.ApplyT(func(v *AuditProfileManagement) pulumi.BoolOutput { return v.IsOverrideGlobalRetentionSetting }).(pulumi.BoolOutput)
 }

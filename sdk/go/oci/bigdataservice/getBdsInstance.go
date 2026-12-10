@@ -106,8 +106,10 @@ type LookupBdsInstanceResult struct {
 	KafkaBrokerNodes  []GetBdsInstanceKafkaBrokerNode `pulumi:"kafkaBrokerNodes"`
 	KerberosRealmName string                          `pulumi:"kerberosRealmName"`
 	// The OCID of the Key Management master encryption key.
-	KmsKeyId    string                     `pulumi:"kmsKeyId"`
-	MasterNodes []GetBdsInstanceMasterNode `pulumi:"masterNodes"`
+	KmsKeyId                                     string                     `pulumi:"kmsKeyId"`
+	MasterNodes                                  []GetBdsInstanceMasterNode `pulumi:"masterNodes"`
+	MoveInstancesIntoCapacityReservationTrigger  int                        `pulumi:"moveInstancesIntoCapacityReservationTrigger"`
+	MoveInstancesOutOfCapacityReservationTrigger int                        `pulumi:"moveInstancesOutOfCapacityReservationTrigger"`
 	// Additional configuration of the user's network.
 	NetworkConfigs []GetBdsInstanceNetworkConfig `pulumi:"networkConfigs"`
 	// The list of nodes in the cluster.
@@ -306,6 +308,14 @@ func (o LookupBdsInstanceResultOutput) KmsKeyId() pulumi.StringOutput {
 
 func (o LookupBdsInstanceResultOutput) MasterNodes() GetBdsInstanceMasterNodeArrayOutput {
 	return o.ApplyT(func(v LookupBdsInstanceResult) []GetBdsInstanceMasterNode { return v.MasterNodes }).(GetBdsInstanceMasterNodeArrayOutput)
+}
+
+func (o LookupBdsInstanceResultOutput) MoveInstancesIntoCapacityReservationTrigger() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupBdsInstanceResult) int { return v.MoveInstancesIntoCapacityReservationTrigger }).(pulumi.IntOutput)
+}
+
+func (o LookupBdsInstanceResultOutput) MoveInstancesOutOfCapacityReservationTrigger() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupBdsInstanceResult) int { return v.MoveInstancesOutOfCapacityReservationTrigger }).(pulumi.IntOutput)
 }
 
 // Additional configuration of the user's network.

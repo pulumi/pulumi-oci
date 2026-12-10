@@ -217,14 +217,14 @@ public class DbSystem extends com.pulumi.resources.CustomResource {
         return this.freeformTags;
     }
     /**
-     * Count of database instances nodes to be created in the database system.
+     * Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
      * 
      */
     @Export(name="instanceCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> instanceCount;
 
     /**
-     * @return Count of database instances nodes to be created in the database system.
+     * @return Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
      * 
      */
     public Output<Integer> instanceCount() {
@@ -357,14 +357,14 @@ public class DbSystem extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.odspInsightDetails);
     }
     /**
-     * (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+     * (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
      * 
      */
     @Export(name="patchOperations", refs={List.class,DbSystemPatchOperation.class}, tree="[0,1]")
     private Output</* @Nullable */ List<DbSystemPatchOperation>> patchOperations;
 
     /**
-     * @return (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+     * @return (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
      * 
      */
     public Output<Optional<List<DbSystemPatchOperation>>> patchOperations() {

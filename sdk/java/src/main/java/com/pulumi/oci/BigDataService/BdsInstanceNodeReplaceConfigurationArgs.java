@@ -123,6 +123,27 @@ public final class BdsInstanceNodeReplaceConfigurationArgs extends com.pulumi.re
         return Optional.ofNullable(this.secretId);
     }
 
+    /**
+     * (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+     * 
+     * ** IMPORTANT **
+     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * 
+     */
+    @Import(name="shape")
+    private @Nullable Output<String> shape;
+
+    /**
+     * @return (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+     * 
+     * ** IMPORTANT **
+     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * 
+     */
+    public Optional<Output<String>> shape() {
+        return Optional.ofNullable(this.shape);
+    }
+
     private BdsInstanceNodeReplaceConfigurationArgs() {}
 
     private BdsInstanceNodeReplaceConfigurationArgs(BdsInstanceNodeReplaceConfigurationArgs $) {
@@ -133,6 +154,7 @@ public final class BdsInstanceNodeReplaceConfigurationArgs extends com.pulumi.re
         this.levelTypeDetails = $.levelTypeDetails;
         this.metricType = $.metricType;
         this.secretId = $.secretId;
+        this.shape = $.shape;
     }
 
     public static Builder builder() {
@@ -298,6 +320,33 @@ public final class BdsInstanceNodeReplaceConfigurationArgs extends com.pulumi.re
          */
         public Builder secretId(String secretId) {
             return secretId(Output.of(secretId));
+        }
+
+        /**
+         * @param shape (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+         * 
+         * ** IMPORTANT **
+         * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+         * 
+         * @return builder
+         * 
+         */
+        public Builder shape(@Nullable Output<String> shape) {
+            $.shape = shape;
+            return this;
+        }
+
+        /**
+         * @param shape (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+         * 
+         * ** IMPORTANT **
+         * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+         * 
+         * @return builder
+         * 
+         */
+        public Builder shape(String shape) {
+            return shape(Output.of(shape));
         }
 
         public BdsInstanceNodeReplaceConfigurationArgs build() {

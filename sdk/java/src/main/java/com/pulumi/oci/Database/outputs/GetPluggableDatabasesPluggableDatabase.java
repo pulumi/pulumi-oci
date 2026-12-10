@@ -10,6 +10,7 @@ import com.pulumi.oci.Database.outputs.GetPluggableDatabasesPluggableDatabasePdb
 import com.pulumi.oci.Database.outputs.GetPluggableDatabasesPluggableDatabasePdbNodeLevelDetail;
 import com.pulumi.oci.Database.outputs.GetPluggableDatabasesPluggableDatabasePluggableDatabaseManagementConfig;
 import com.pulumi.oci.Database.outputs.GetPluggableDatabasesPluggableDatabaseRefreshableCloneConfig;
+import com.pulumi.oci.Database.outputs.GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
@@ -118,6 +119,11 @@ public final class GetPluggableDatabasesPluggableDatabase {
      * 
      */
     private String timeCreated;
+    /**
+     * @return The Workload Identity Configuration details to enable on the DB layer.
+     * 
+     */
+    private List<GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig> workloadIdentityConfigs;
 
     private GetPluggableDatabasesPluggableDatabase() {}
     /**
@@ -273,6 +279,13 @@ public final class GetPluggableDatabasesPluggableDatabase {
     public String timeCreated() {
         return this.timeCreated;
     }
+    /**
+     * @return The Workload Identity Configuration details to enable on the DB layer.
+     * 
+     */
+    public List<GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig> workloadIdentityConfigs() {
+        return this.workloadIdentityConfigs;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -310,6 +323,7 @@ public final class GetPluggableDatabasesPluggableDatabase {
         private Map<String,String> systemTags;
         private String tdeWalletPassword;
         private String timeCreated;
+        private List<GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig> workloadIdentityConfigs;
         public Builder() {}
         public Builder(GetPluggableDatabasesPluggableDatabase defaults) {
     	      Objects.requireNonNull(defaults);
@@ -340,6 +354,7 @@ public final class GetPluggableDatabasesPluggableDatabase {
     	      this.systemTags = defaults.systemTags;
     	      this.tdeWalletPassword = defaults.tdeWalletPassword;
     	      this.timeCreated = defaults.timeCreated;
+    	      this.workloadIdentityConfigs = defaults.workloadIdentityConfigs;
         }
 
         @CustomType.Setter
@@ -573,6 +588,17 @@ public final class GetPluggableDatabasesPluggableDatabase {
             this.timeCreated = timeCreated;
             return this;
         }
+        @CustomType.Setter
+        public Builder workloadIdentityConfigs(List<GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig> workloadIdentityConfigs) {
+            if (workloadIdentityConfigs == null) {
+              throw new MissingRequiredPropertyException("GetPluggableDatabasesPluggableDatabase", "workloadIdentityConfigs");
+            }
+            this.workloadIdentityConfigs = workloadIdentityConfigs;
+            return this;
+        }
+        public Builder workloadIdentityConfigs(GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig... workloadIdentityConfigs) {
+            return workloadIdentityConfigs(List.of(workloadIdentityConfigs));
+        }
         public GetPluggableDatabasesPluggableDatabase build() {
             final var _resultValue = new GetPluggableDatabasesPluggableDatabase();
             _resultValue.compartmentId = compartmentId;
@@ -602,6 +628,7 @@ public final class GetPluggableDatabasesPluggableDatabase {
             _resultValue.systemTags = systemTags;
             _resultValue.tdeWalletPassword = tdeWalletPassword;
             _resultValue.timeCreated = timeCreated;
+            _resultValue.workloadIdentityConfigs = workloadIdentityConfigs;
             return _resultValue;
         }
     }

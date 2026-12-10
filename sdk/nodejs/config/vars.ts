@@ -75,6 +75,17 @@ Object.defineProperty(exports, "ignoreDefinedTags", {
 });
 
 /**
+ * (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+ */
+export declare const okeWorkloadIdentityTokenPath: string | undefined;
+Object.defineProperty(exports, "okeWorkloadIdentityTokenPath", {
+    get() {
+        return __config.get("okeWorkloadIdentityTokenPath");
+    },
+    enumerable: true,
+});
+
+/**
  * (Optional) A PEM formatted RSA private key for the user.
  * A privateKey or a privateKeyPath must be provided if auth is set to 'ApiKey', ignored otherwise.
  */

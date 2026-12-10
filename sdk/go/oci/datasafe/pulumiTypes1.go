@@ -13,6 +13,942 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollection struct {
+	// The aggregated data point items.
+	Items []GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItem `pulumi:"items"`
+}
+
+// GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionInput is an input type that accepts GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArgs and GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput values.
+// You can construct a concrete instance of `GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionInput` via:
+//
+//	GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArgs{...}
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionInput interface {
+	pulumi.Input
+
+	ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput
+	ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutputWithContext(context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput
+}
+
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArgs struct {
+	// The aggregated data point items.
+	Items GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayInput `pulumi:"items"`
+}
+
+func (GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollection)(nil)).Elem()
+}
+
+func (i GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArgs) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput {
+	return i.ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutputWithContext(context.Background())
+}
+
+func (i GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArgs) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutputWithContext(ctx context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput)
+}
+
+// GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayInput is an input type that accepts GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArray and GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput values.
+// You can construct a concrete instance of `GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayInput` via:
+//
+//	GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArray{ GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArgs{...} }
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayInput interface {
+	pulumi.Input
+
+	ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput
+	ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutputWithContext(context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput
+}
+
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArray []GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionInput
+
+func (GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollection)(nil)).Elem()
+}
+
+func (i GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArray) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput {
+	return i.ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutputWithContext(context.Background())
+}
+
+func (i GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArray) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutputWithContext(ctx context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput)
+}
+
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput struct{ *pulumi.OutputState }
+
+func (GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollection)(nil)).Elem()
+}
+
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput {
+	return o
+}
+
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutputWithContext(ctx context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput {
+	return o
+}
+
+// The aggregated data point items.
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput) Items() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput {
+	return o.ApplyT(func(v GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollection) []GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItem {
+		return v.Items
+	}).(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput)
+}
+
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollection)(nil)).Elem()
+}
+
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput {
+	return o
+}
+
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutputWithContext(ctx context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput {
+	return o
+}
+
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput) Index(i pulumi.IntInput) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollection {
+		return vs[0].([]GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollection)[vs[1].(int)]
+	}).(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput)
+}
+
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItem struct {
+	// The dimensions available for SQL collection analytics.
+	Dimensions []GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimension `pulumi:"dimensions"`
+	// Name of the aggregation.
+	MetricName string `pulumi:"metricName"`
+	// Total count of aggregated value.
+	SqlCollectionLogInsightCount string `pulumi:"sqlCollectionLogInsightCount"`
+	// An optional filter to return the stats of the SQL collection logs collected before the date-time specified, in the format defined by [RFC3339](https://tools.ietf.org/html/rfc3339).
+	TimeEnded string `pulumi:"timeEnded"`
+	// An optional filter to return the stats of the SQL collection logs collected after the date-time specified, in the format defined by [RFC3339](https://tools.ietf.org/html/rfc3339).
+	TimeStarted string `pulumi:"timeStarted"`
+}
+
+// GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemInput is an input type that accepts GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArgs and GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput values.
+// You can construct a concrete instance of `GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemInput` via:
+//
+//	GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArgs{...}
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemInput interface {
+	pulumi.Input
+
+	ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput
+	ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutputWithContext(context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput
+}
+
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArgs struct {
+	// The dimensions available for SQL collection analytics.
+	Dimensions GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayInput `pulumi:"dimensions"`
+	// Name of the aggregation.
+	MetricName pulumi.StringInput `pulumi:"metricName"`
+	// Total count of aggregated value.
+	SqlCollectionLogInsightCount pulumi.StringInput `pulumi:"sqlCollectionLogInsightCount"`
+	// An optional filter to return the stats of the SQL collection logs collected before the date-time specified, in the format defined by [RFC3339](https://tools.ietf.org/html/rfc3339).
+	TimeEnded pulumi.StringInput `pulumi:"timeEnded"`
+	// An optional filter to return the stats of the SQL collection logs collected after the date-time specified, in the format defined by [RFC3339](https://tools.ietf.org/html/rfc3339).
+	TimeStarted pulumi.StringInput `pulumi:"timeStarted"`
+}
+
+func (GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItem)(nil)).Elem()
+}
+
+func (i GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArgs) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput {
+	return i.ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutputWithContext(context.Background())
+}
+
+func (i GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArgs) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutputWithContext(ctx context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput)
+}
+
+// GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayInput is an input type that accepts GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArray and GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput values.
+// You can construct a concrete instance of `GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayInput` via:
+//
+//	GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArray{ GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArgs{...} }
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayInput interface {
+	pulumi.Input
+
+	ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput
+	ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutputWithContext(context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput
+}
+
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArray []GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemInput
+
+func (GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItem)(nil)).Elem()
+}
+
+func (i GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArray) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput {
+	return i.ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArray) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutputWithContext(ctx context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput)
+}
+
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput struct{ *pulumi.OutputState }
+
+func (GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItem)(nil)).Elem()
+}
+
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput {
+	return o
+}
+
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutputWithContext(ctx context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput {
+	return o
+}
+
+// The dimensions available for SQL collection analytics.
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput) Dimensions() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput {
+	return o.ApplyT(func(v GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItem) []GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimension {
+		return v.Dimensions
+	}).(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput)
+}
+
+// Name of the aggregation.
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput) MetricName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItem) string { return v.MetricName }).(pulumi.StringOutput)
+}
+
+// Total count of aggregated value.
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput) SqlCollectionLogInsightCount() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItem) string {
+		return v.SqlCollectionLogInsightCount
+	}).(pulumi.StringOutput)
+}
+
+// An optional filter to return the stats of the SQL collection logs collected before the date-time specified, in the format defined by [RFC3339](https://tools.ietf.org/html/rfc3339).
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput) TimeEnded() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItem) string { return v.TimeEnded }).(pulumi.StringOutput)
+}
+
+// An optional filter to return the stats of the SQL collection logs collected after the date-time specified, in the format defined by [RFC3339](https://tools.ietf.org/html/rfc3339).
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput) TimeStarted() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItem) string { return v.TimeStarted }).(pulumi.StringOutput)
+}
+
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItem)(nil)).Elem()
+}
+
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutputWithContext(ctx context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput) Index(i pulumi.IntInput) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItem {
+		return vs[0].([]GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItem)[vs[1].(int)]
+	}).(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput)
+}
+
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimension struct {
+	// The IP addresses for the SQL collection.
+	ClientIp string `pulumi:"clientIp"`
+	// The operating system user names for the SQL collection.
+	ClientOsUserName string `pulumi:"clientOsUserName"`
+	// The allowed client programs for the SQL collection.
+	ClientProgram string `pulumi:"clientProgram"`
+}
+
+// GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionInput is an input type that accepts GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArgs and GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput values.
+// You can construct a concrete instance of `GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionInput` via:
+//
+//	GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArgs{...}
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionInput interface {
+	pulumi.Input
+
+	ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput
+	ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutputWithContext(context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput
+}
+
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArgs struct {
+	// The IP addresses for the SQL collection.
+	ClientIp pulumi.StringInput `pulumi:"clientIp"`
+	// The operating system user names for the SQL collection.
+	ClientOsUserName pulumi.StringInput `pulumi:"clientOsUserName"`
+	// The allowed client programs for the SQL collection.
+	ClientProgram pulumi.StringInput `pulumi:"clientProgram"`
+}
+
+func (GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimension)(nil)).Elem()
+}
+
+func (i GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArgs) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput {
+	return i.ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutputWithContext(context.Background())
+}
+
+func (i GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArgs) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutputWithContext(ctx context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput)
+}
+
+// GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayInput is an input type that accepts GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArray and GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput values.
+// You can construct a concrete instance of `GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayInput` via:
+//
+//	GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArray{ GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArgs{...} }
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayInput interface {
+	pulumi.Input
+
+	ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput
+	ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutputWithContext(context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput
+}
+
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArray []GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionInput
+
+func (GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimension)(nil)).Elem()
+}
+
+func (i GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArray) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput {
+	return i.ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutputWithContext(context.Background())
+}
+
+func (i GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArray) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutputWithContext(ctx context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput)
+}
+
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput struct{ *pulumi.OutputState }
+
+func (GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimension)(nil)).Elem()
+}
+
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput {
+	return o
+}
+
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutputWithContext(ctx context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput {
+	return o
+}
+
+// The IP addresses for the SQL collection.
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput) ClientIp() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimension) string {
+		return v.ClientIp
+	}).(pulumi.StringOutput)
+}
+
+// The operating system user names for the SQL collection.
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput) ClientOsUserName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimension) string {
+		return v.ClientOsUserName
+	}).(pulumi.StringOutput)
+}
+
+// The allowed client programs for the SQL collection.
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput) ClientProgram() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimension) string {
+		return v.ClientProgram
+	}).(pulumi.StringOutput)
+}
+
+type GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimension)(nil)).Elem()
+}
+
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput() GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput {
+	return o
+}
+
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput) ToGetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutputWithContext(ctx context.Context) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput {
+	return o
+}
+
+func (o GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput) Index(i pulumi.IntInput) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimension {
+		return vs[0].([]GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimension)[vs[1].(int)]
+	}).(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput)
+}
+
+type GetSqlCollectionsFilter struct {
+	Name   string   `pulumi:"name"`
+	Regex  *bool    `pulumi:"regex"`
+	Values []string `pulumi:"values"`
+}
+
+// GetSqlCollectionsFilterInput is an input type that accepts GetSqlCollectionsFilterArgs and GetSqlCollectionsFilterOutput values.
+// You can construct a concrete instance of `GetSqlCollectionsFilterInput` via:
+//
+//	GetSqlCollectionsFilterArgs{...}
+type GetSqlCollectionsFilterInput interface {
+	pulumi.Input
+
+	ToGetSqlCollectionsFilterOutput() GetSqlCollectionsFilterOutput
+	ToGetSqlCollectionsFilterOutputWithContext(context.Context) GetSqlCollectionsFilterOutput
+}
+
+type GetSqlCollectionsFilterArgs struct {
+	Name   pulumi.StringInput      `pulumi:"name"`
+	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetSqlCollectionsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSqlCollectionsFilter)(nil)).Elem()
+}
+
+func (i GetSqlCollectionsFilterArgs) ToGetSqlCollectionsFilterOutput() GetSqlCollectionsFilterOutput {
+	return i.ToGetSqlCollectionsFilterOutputWithContext(context.Background())
+}
+
+func (i GetSqlCollectionsFilterArgs) ToGetSqlCollectionsFilterOutputWithContext(ctx context.Context) GetSqlCollectionsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSqlCollectionsFilterOutput)
+}
+
+// GetSqlCollectionsFilterArrayInput is an input type that accepts GetSqlCollectionsFilterArray and GetSqlCollectionsFilterArrayOutput values.
+// You can construct a concrete instance of `GetSqlCollectionsFilterArrayInput` via:
+//
+//	GetSqlCollectionsFilterArray{ GetSqlCollectionsFilterArgs{...} }
+type GetSqlCollectionsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetSqlCollectionsFilterArrayOutput() GetSqlCollectionsFilterArrayOutput
+	ToGetSqlCollectionsFilterArrayOutputWithContext(context.Context) GetSqlCollectionsFilterArrayOutput
+}
+
+type GetSqlCollectionsFilterArray []GetSqlCollectionsFilterInput
+
+func (GetSqlCollectionsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSqlCollectionsFilter)(nil)).Elem()
+}
+
+func (i GetSqlCollectionsFilterArray) ToGetSqlCollectionsFilterArrayOutput() GetSqlCollectionsFilterArrayOutput {
+	return i.ToGetSqlCollectionsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetSqlCollectionsFilterArray) ToGetSqlCollectionsFilterArrayOutputWithContext(ctx context.Context) GetSqlCollectionsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSqlCollectionsFilterArrayOutput)
+}
+
+type GetSqlCollectionsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetSqlCollectionsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSqlCollectionsFilter)(nil)).Elem()
+}
+
+func (o GetSqlCollectionsFilterOutput) ToGetSqlCollectionsFilterOutput() GetSqlCollectionsFilterOutput {
+	return o
+}
+
+func (o GetSqlCollectionsFilterOutput) ToGetSqlCollectionsFilterOutputWithContext(ctx context.Context) GetSqlCollectionsFilterOutput {
+	return o
+}
+
+func (o GetSqlCollectionsFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionsFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetSqlCollectionsFilterOutput) Regex() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetSqlCollectionsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
+}
+
+func (o GetSqlCollectionsFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSqlCollectionsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetSqlCollectionsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSqlCollectionsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSqlCollectionsFilter)(nil)).Elem()
+}
+
+func (o GetSqlCollectionsFilterArrayOutput) ToGetSqlCollectionsFilterArrayOutput() GetSqlCollectionsFilterArrayOutput {
+	return o
+}
+
+func (o GetSqlCollectionsFilterArrayOutput) ToGetSqlCollectionsFilterArrayOutputWithContext(ctx context.Context) GetSqlCollectionsFilterArrayOutput {
+	return o
+}
+
+func (o GetSqlCollectionsFilterArrayOutput) Index(i pulumi.IntInput) GetSqlCollectionsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSqlCollectionsFilter {
+		return vs[0].([]GetSqlCollectionsFilter)[vs[1].(int)]
+	}).(GetSqlCollectionsFilterOutput)
+}
+
+type GetSqlCollectionsSqlCollectionCollection struct {
+	Items []GetSqlCollectionsSqlCollectionCollectionItem `pulumi:"items"`
+}
+
+// GetSqlCollectionsSqlCollectionCollectionInput is an input type that accepts GetSqlCollectionsSqlCollectionCollectionArgs and GetSqlCollectionsSqlCollectionCollectionOutput values.
+// You can construct a concrete instance of `GetSqlCollectionsSqlCollectionCollectionInput` via:
+//
+//	GetSqlCollectionsSqlCollectionCollectionArgs{...}
+type GetSqlCollectionsSqlCollectionCollectionInput interface {
+	pulumi.Input
+
+	ToGetSqlCollectionsSqlCollectionCollectionOutput() GetSqlCollectionsSqlCollectionCollectionOutput
+	ToGetSqlCollectionsSqlCollectionCollectionOutputWithContext(context.Context) GetSqlCollectionsSqlCollectionCollectionOutput
+}
+
+type GetSqlCollectionsSqlCollectionCollectionArgs struct {
+	Items GetSqlCollectionsSqlCollectionCollectionItemArrayInput `pulumi:"items"`
+}
+
+func (GetSqlCollectionsSqlCollectionCollectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSqlCollectionsSqlCollectionCollection)(nil)).Elem()
+}
+
+func (i GetSqlCollectionsSqlCollectionCollectionArgs) ToGetSqlCollectionsSqlCollectionCollectionOutput() GetSqlCollectionsSqlCollectionCollectionOutput {
+	return i.ToGetSqlCollectionsSqlCollectionCollectionOutputWithContext(context.Background())
+}
+
+func (i GetSqlCollectionsSqlCollectionCollectionArgs) ToGetSqlCollectionsSqlCollectionCollectionOutputWithContext(ctx context.Context) GetSqlCollectionsSqlCollectionCollectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSqlCollectionsSqlCollectionCollectionOutput)
+}
+
+// GetSqlCollectionsSqlCollectionCollectionArrayInput is an input type that accepts GetSqlCollectionsSqlCollectionCollectionArray and GetSqlCollectionsSqlCollectionCollectionArrayOutput values.
+// You can construct a concrete instance of `GetSqlCollectionsSqlCollectionCollectionArrayInput` via:
+//
+//	GetSqlCollectionsSqlCollectionCollectionArray{ GetSqlCollectionsSqlCollectionCollectionArgs{...} }
+type GetSqlCollectionsSqlCollectionCollectionArrayInput interface {
+	pulumi.Input
+
+	ToGetSqlCollectionsSqlCollectionCollectionArrayOutput() GetSqlCollectionsSqlCollectionCollectionArrayOutput
+	ToGetSqlCollectionsSqlCollectionCollectionArrayOutputWithContext(context.Context) GetSqlCollectionsSqlCollectionCollectionArrayOutput
+}
+
+type GetSqlCollectionsSqlCollectionCollectionArray []GetSqlCollectionsSqlCollectionCollectionInput
+
+func (GetSqlCollectionsSqlCollectionCollectionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSqlCollectionsSqlCollectionCollection)(nil)).Elem()
+}
+
+func (i GetSqlCollectionsSqlCollectionCollectionArray) ToGetSqlCollectionsSqlCollectionCollectionArrayOutput() GetSqlCollectionsSqlCollectionCollectionArrayOutput {
+	return i.ToGetSqlCollectionsSqlCollectionCollectionArrayOutputWithContext(context.Background())
+}
+
+func (i GetSqlCollectionsSqlCollectionCollectionArray) ToGetSqlCollectionsSqlCollectionCollectionArrayOutputWithContext(ctx context.Context) GetSqlCollectionsSqlCollectionCollectionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSqlCollectionsSqlCollectionCollectionArrayOutput)
+}
+
+type GetSqlCollectionsSqlCollectionCollectionOutput struct{ *pulumi.OutputState }
+
+func (GetSqlCollectionsSqlCollectionCollectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSqlCollectionsSqlCollectionCollection)(nil)).Elem()
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionOutput) ToGetSqlCollectionsSqlCollectionCollectionOutput() GetSqlCollectionsSqlCollectionCollectionOutput {
+	return o
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionOutput) ToGetSqlCollectionsSqlCollectionCollectionOutputWithContext(ctx context.Context) GetSqlCollectionsSqlCollectionCollectionOutput {
+	return o
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionOutput) Items() GetSqlCollectionsSqlCollectionCollectionItemArrayOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollection) []GetSqlCollectionsSqlCollectionCollectionItem {
+		return v.Items
+	}).(GetSqlCollectionsSqlCollectionCollectionItemArrayOutput)
+}
+
+type GetSqlCollectionsSqlCollectionCollectionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSqlCollectionsSqlCollectionCollectionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSqlCollectionsSqlCollectionCollection)(nil)).Elem()
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionArrayOutput) ToGetSqlCollectionsSqlCollectionCollectionArrayOutput() GetSqlCollectionsSqlCollectionCollectionArrayOutput {
+	return o
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionArrayOutput) ToGetSqlCollectionsSqlCollectionCollectionArrayOutputWithContext(ctx context.Context) GetSqlCollectionsSqlCollectionCollectionArrayOutput {
+	return o
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionArrayOutput) Index(i pulumi.IntInput) GetSqlCollectionsSqlCollectionCollectionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSqlCollectionsSqlCollectionCollection {
+		return vs[0].([]GetSqlCollectionsSqlCollectionCollection)[vs[1].(int)]
+	}).(GetSqlCollectionsSqlCollectionCollectionOutput)
+}
+
+type GetSqlCollectionsSqlCollectionCollectionItem struct {
+	// A filter to return only resources that match the specified compartment OCID.
+	CompartmentId string `pulumi:"compartmentId"`
+	// A filter to return only items that match the specified user name.
+	DbUserName string `pulumi:"dbUserName"`
+	// Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm) Example: `{"Operations.CostCenter": "42"}`
+	DefinedTags map[string]string `pulumi:"definedTags"`
+	// The description of the SQL collection.
+	Description string `pulumi:"description"`
+	// A filter to return only resources that match the specified display name.
+	DisplayName string `pulumi:"displayName"`
+	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
+	FreeformTags                     map[string]string `pulumi:"freeformTags"`
+	GenerateSqlFirewallPolicyTrigger bool              `pulumi:"generateSqlFirewallPolicyTrigger"`
+	// The OCID of the SQL collection.
+	Id string `pulumi:"id"`
+	// Details about the current state of the SQL collection in Data Safe.
+	LifecycleDetails          string `pulumi:"lifecycleDetails"`
+	PurgeLogsTrigger          bool   `pulumi:"purgeLogsTrigger"`
+	RefreshLogInsightsTrigger bool   `pulumi:"refreshLogInsightsTrigger"`
+	// Specifies the level of SQL that will be collected. USER_ISSUED_SQL - User issued SQL statements only. ALL_SQL - Includes all SQL statements including SQL statement issued inside PL/SQL units.
+	SqlLevel     string `pulumi:"sqlLevel"`
+	StartTrigger bool   `pulumi:"startTrigger"`
+	// The current state of the SQL collection.
+	State string `pulumi:"state"`
+	// Specifies if the status of the SqlCollection. Enabled indicates that the collecting is in progress.
+	Status      string `pulumi:"status"`
+	StopTrigger bool   `pulumi:"stopTrigger"`
+	// System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags map[string]string `pulumi:"systemTags"`
+	// A filter to return only items related to a specific target OCID.
+	TargetId string `pulumi:"targetId"`
+	// The time that the SQL collection was created, in the format defined by RFC3339.
+	TimeCreated string `pulumi:"timeCreated"`
+	// The timestamp of the most recent SqlCollection start operation, in the format defined by RFC3339.
+	TimeLastStarted string `pulumi:"timeLastStarted"`
+	// The timestamp of the most recent SqlCollection stop operation, in the format defined by RFC3339.
+	TimeLastStopped string `pulumi:"timeLastStopped"`
+	// The last date and time the SQL collection was updated, in the format defined by RFC3339.
+	TimeUpdated string `pulumi:"timeUpdated"`
+}
+
+// GetSqlCollectionsSqlCollectionCollectionItemInput is an input type that accepts GetSqlCollectionsSqlCollectionCollectionItemArgs and GetSqlCollectionsSqlCollectionCollectionItemOutput values.
+// You can construct a concrete instance of `GetSqlCollectionsSqlCollectionCollectionItemInput` via:
+//
+//	GetSqlCollectionsSqlCollectionCollectionItemArgs{...}
+type GetSqlCollectionsSqlCollectionCollectionItemInput interface {
+	pulumi.Input
+
+	ToGetSqlCollectionsSqlCollectionCollectionItemOutput() GetSqlCollectionsSqlCollectionCollectionItemOutput
+	ToGetSqlCollectionsSqlCollectionCollectionItemOutputWithContext(context.Context) GetSqlCollectionsSqlCollectionCollectionItemOutput
+}
+
+type GetSqlCollectionsSqlCollectionCollectionItemArgs struct {
+	// A filter to return only resources that match the specified compartment OCID.
+	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
+	// A filter to return only items that match the specified user name.
+	DbUserName pulumi.StringInput `pulumi:"dbUserName"`
+	// Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm) Example: `{"Operations.CostCenter": "42"}`
+	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
+	// The description of the SQL collection.
+	Description pulumi.StringInput `pulumi:"description"`
+	// A filter to return only resources that match the specified display name.
+	DisplayName pulumi.StringInput `pulumi:"displayName"`
+	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
+	FreeformTags                     pulumi.StringMapInput `pulumi:"freeformTags"`
+	GenerateSqlFirewallPolicyTrigger pulumi.BoolInput      `pulumi:"generateSqlFirewallPolicyTrigger"`
+	// The OCID of the SQL collection.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Details about the current state of the SQL collection in Data Safe.
+	LifecycleDetails          pulumi.StringInput `pulumi:"lifecycleDetails"`
+	PurgeLogsTrigger          pulumi.BoolInput   `pulumi:"purgeLogsTrigger"`
+	RefreshLogInsightsTrigger pulumi.BoolInput   `pulumi:"refreshLogInsightsTrigger"`
+	// Specifies the level of SQL that will be collected. USER_ISSUED_SQL - User issued SQL statements only. ALL_SQL - Includes all SQL statements including SQL statement issued inside PL/SQL units.
+	SqlLevel     pulumi.StringInput `pulumi:"sqlLevel"`
+	StartTrigger pulumi.BoolInput   `pulumi:"startTrigger"`
+	// The current state of the SQL collection.
+	State pulumi.StringInput `pulumi:"state"`
+	// Specifies if the status of the SqlCollection. Enabled indicates that the collecting is in progress.
+	Status      pulumi.StringInput `pulumi:"status"`
+	StopTrigger pulumi.BoolInput   `pulumi:"stopTrigger"`
+	// System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags pulumi.StringMapInput `pulumi:"systemTags"`
+	// A filter to return only items related to a specific target OCID.
+	TargetId pulumi.StringInput `pulumi:"targetId"`
+	// The time that the SQL collection was created, in the format defined by RFC3339.
+	TimeCreated pulumi.StringInput `pulumi:"timeCreated"`
+	// The timestamp of the most recent SqlCollection start operation, in the format defined by RFC3339.
+	TimeLastStarted pulumi.StringInput `pulumi:"timeLastStarted"`
+	// The timestamp of the most recent SqlCollection stop operation, in the format defined by RFC3339.
+	TimeLastStopped pulumi.StringInput `pulumi:"timeLastStopped"`
+	// The last date and time the SQL collection was updated, in the format defined by RFC3339.
+	TimeUpdated pulumi.StringInput `pulumi:"timeUpdated"`
+}
+
+func (GetSqlCollectionsSqlCollectionCollectionItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSqlCollectionsSqlCollectionCollectionItem)(nil)).Elem()
+}
+
+func (i GetSqlCollectionsSqlCollectionCollectionItemArgs) ToGetSqlCollectionsSqlCollectionCollectionItemOutput() GetSqlCollectionsSqlCollectionCollectionItemOutput {
+	return i.ToGetSqlCollectionsSqlCollectionCollectionItemOutputWithContext(context.Background())
+}
+
+func (i GetSqlCollectionsSqlCollectionCollectionItemArgs) ToGetSqlCollectionsSqlCollectionCollectionItemOutputWithContext(ctx context.Context) GetSqlCollectionsSqlCollectionCollectionItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSqlCollectionsSqlCollectionCollectionItemOutput)
+}
+
+// GetSqlCollectionsSqlCollectionCollectionItemArrayInput is an input type that accepts GetSqlCollectionsSqlCollectionCollectionItemArray and GetSqlCollectionsSqlCollectionCollectionItemArrayOutput values.
+// You can construct a concrete instance of `GetSqlCollectionsSqlCollectionCollectionItemArrayInput` via:
+//
+//	GetSqlCollectionsSqlCollectionCollectionItemArray{ GetSqlCollectionsSqlCollectionCollectionItemArgs{...} }
+type GetSqlCollectionsSqlCollectionCollectionItemArrayInput interface {
+	pulumi.Input
+
+	ToGetSqlCollectionsSqlCollectionCollectionItemArrayOutput() GetSqlCollectionsSqlCollectionCollectionItemArrayOutput
+	ToGetSqlCollectionsSqlCollectionCollectionItemArrayOutputWithContext(context.Context) GetSqlCollectionsSqlCollectionCollectionItemArrayOutput
+}
+
+type GetSqlCollectionsSqlCollectionCollectionItemArray []GetSqlCollectionsSqlCollectionCollectionItemInput
+
+func (GetSqlCollectionsSqlCollectionCollectionItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSqlCollectionsSqlCollectionCollectionItem)(nil)).Elem()
+}
+
+func (i GetSqlCollectionsSqlCollectionCollectionItemArray) ToGetSqlCollectionsSqlCollectionCollectionItemArrayOutput() GetSqlCollectionsSqlCollectionCollectionItemArrayOutput {
+	return i.ToGetSqlCollectionsSqlCollectionCollectionItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetSqlCollectionsSqlCollectionCollectionItemArray) ToGetSqlCollectionsSqlCollectionCollectionItemArrayOutputWithContext(ctx context.Context) GetSqlCollectionsSqlCollectionCollectionItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSqlCollectionsSqlCollectionCollectionItemArrayOutput)
+}
+
+type GetSqlCollectionsSqlCollectionCollectionItemOutput struct{ *pulumi.OutputState }
+
+func (GetSqlCollectionsSqlCollectionCollectionItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSqlCollectionsSqlCollectionCollectionItem)(nil)).Elem()
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) ToGetSqlCollectionsSqlCollectionCollectionItemOutput() GetSqlCollectionsSqlCollectionCollectionItemOutput {
+	return o
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) ToGetSqlCollectionsSqlCollectionCollectionItemOutputWithContext(ctx context.Context) GetSqlCollectionsSqlCollectionCollectionItemOutput {
+	return o
+}
+
+// A filter to return only resources that match the specified compartment OCID.
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) CompartmentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) string { return v.CompartmentId }).(pulumi.StringOutput)
+}
+
+// A filter to return only items that match the specified user name.
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) DbUserName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) string { return v.DbUserName }).(pulumi.StringOutput)
+}
+
+// Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm) Example: `{"Operations.CostCenter": "42"}`
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) DefinedTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) map[string]string { return v.DefinedTags }).(pulumi.StringMapOutput)
+}
+
+// The description of the SQL collection.
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// A filter to return only resources that match the specified display name.
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) DisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) string { return v.DisplayName }).(pulumi.StringOutput)
+}
+
+// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) FreeformTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) map[string]string { return v.FreeformTags }).(pulumi.StringMapOutput)
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) GenerateSqlFirewallPolicyTrigger() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) bool { return v.GenerateSqlFirewallPolicyTrigger }).(pulumi.BoolOutput)
+}
+
+// The OCID of the SQL collection.
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Details about the current state of the SQL collection in Data Safe.
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) LifecycleDetails() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) string { return v.LifecycleDetails }).(pulumi.StringOutput)
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) PurgeLogsTrigger() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) bool { return v.PurgeLogsTrigger }).(pulumi.BoolOutput)
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) RefreshLogInsightsTrigger() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) bool { return v.RefreshLogInsightsTrigger }).(pulumi.BoolOutput)
+}
+
+// Specifies the level of SQL that will be collected. USER_ISSUED_SQL - User issued SQL statements only. ALL_SQL - Includes all SQL statements including SQL statement issued inside PL/SQL units.
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) SqlLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) string { return v.SqlLevel }).(pulumi.StringOutput)
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) StartTrigger() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) bool { return v.StartTrigger }).(pulumi.BoolOutput)
+}
+
+// The current state of the SQL collection.
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) State() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) string { return v.State }).(pulumi.StringOutput)
+}
+
+// Specifies if the status of the SqlCollection. Enabled indicates that the collecting is in progress.
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) string { return v.Status }).(pulumi.StringOutput)
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) StopTrigger() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) bool { return v.StopTrigger }).(pulumi.BoolOutput)
+}
+
+// System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) SystemTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) map[string]string { return v.SystemTags }).(pulumi.StringMapOutput)
+}
+
+// A filter to return only items related to a specific target OCID.
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) TargetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) string { return v.TargetId }).(pulumi.StringOutput)
+}
+
+// The time that the SQL collection was created, in the format defined by RFC3339.
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) TimeCreated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) string { return v.TimeCreated }).(pulumi.StringOutput)
+}
+
+// The timestamp of the most recent SqlCollection start operation, in the format defined by RFC3339.
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) TimeLastStarted() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) string { return v.TimeLastStarted }).(pulumi.StringOutput)
+}
+
+// The timestamp of the most recent SqlCollection stop operation, in the format defined by RFC3339.
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) TimeLastStopped() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) string { return v.TimeLastStopped }).(pulumi.StringOutput)
+}
+
+// The last date and time the SQL collection was updated, in the format defined by RFC3339.
+func (o GetSqlCollectionsSqlCollectionCollectionItemOutput) TimeUpdated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlCollectionsSqlCollectionCollectionItem) string { return v.TimeUpdated }).(pulumi.StringOutput)
+}
+
+type GetSqlCollectionsSqlCollectionCollectionItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSqlCollectionsSqlCollectionCollectionItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSqlCollectionsSqlCollectionCollectionItem)(nil)).Elem()
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionItemArrayOutput) ToGetSqlCollectionsSqlCollectionCollectionItemArrayOutput() GetSqlCollectionsSqlCollectionCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionItemArrayOutput) ToGetSqlCollectionsSqlCollectionCollectionItemArrayOutputWithContext(ctx context.Context) GetSqlCollectionsSqlCollectionCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetSqlCollectionsSqlCollectionCollectionItemArrayOutput) Index(i pulumi.IntInput) GetSqlCollectionsSqlCollectionCollectionItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSqlCollectionsSqlCollectionCollectionItem {
+		return vs[0].([]GetSqlCollectionsSqlCollectionCollectionItem)[vs[1].(int)]
+	}).(GetSqlCollectionsSqlCollectionCollectionItemOutput)
+}
+
+type GetSqlFirewallAllowedSqlAnalyticsFilter struct {
+	Name   string   `pulumi:"name"`
+	Regex  *bool    `pulumi:"regex"`
+	Values []string `pulumi:"values"`
+}
+
+// GetSqlFirewallAllowedSqlAnalyticsFilterInput is an input type that accepts GetSqlFirewallAllowedSqlAnalyticsFilterArgs and GetSqlFirewallAllowedSqlAnalyticsFilterOutput values.
+// You can construct a concrete instance of `GetSqlFirewallAllowedSqlAnalyticsFilterInput` via:
+//
+//	GetSqlFirewallAllowedSqlAnalyticsFilterArgs{...}
+type GetSqlFirewallAllowedSqlAnalyticsFilterInput interface {
+	pulumi.Input
+
+	ToGetSqlFirewallAllowedSqlAnalyticsFilterOutput() GetSqlFirewallAllowedSqlAnalyticsFilterOutput
+	ToGetSqlFirewallAllowedSqlAnalyticsFilterOutputWithContext(context.Context) GetSqlFirewallAllowedSqlAnalyticsFilterOutput
+}
+
+type GetSqlFirewallAllowedSqlAnalyticsFilterArgs struct {
+	Name   pulumi.StringInput      `pulumi:"name"`
+	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetSqlFirewallAllowedSqlAnalyticsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSqlFirewallAllowedSqlAnalyticsFilter)(nil)).Elem()
+}
+
+func (i GetSqlFirewallAllowedSqlAnalyticsFilterArgs) ToGetSqlFirewallAllowedSqlAnalyticsFilterOutput() GetSqlFirewallAllowedSqlAnalyticsFilterOutput {
+	return i.ToGetSqlFirewallAllowedSqlAnalyticsFilterOutputWithContext(context.Background())
+}
+
+func (i GetSqlFirewallAllowedSqlAnalyticsFilterArgs) ToGetSqlFirewallAllowedSqlAnalyticsFilterOutputWithContext(ctx context.Context) GetSqlFirewallAllowedSqlAnalyticsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSqlFirewallAllowedSqlAnalyticsFilterOutput)
+}
+
+// GetSqlFirewallAllowedSqlAnalyticsFilterArrayInput is an input type that accepts GetSqlFirewallAllowedSqlAnalyticsFilterArray and GetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput values.
+// You can construct a concrete instance of `GetSqlFirewallAllowedSqlAnalyticsFilterArrayInput` via:
+//
+//	GetSqlFirewallAllowedSqlAnalyticsFilterArray{ GetSqlFirewallAllowedSqlAnalyticsFilterArgs{...} }
+type GetSqlFirewallAllowedSqlAnalyticsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput() GetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput
+	ToGetSqlFirewallAllowedSqlAnalyticsFilterArrayOutputWithContext(context.Context) GetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput
+}
+
+type GetSqlFirewallAllowedSqlAnalyticsFilterArray []GetSqlFirewallAllowedSqlAnalyticsFilterInput
+
+func (GetSqlFirewallAllowedSqlAnalyticsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSqlFirewallAllowedSqlAnalyticsFilter)(nil)).Elem()
+}
+
+func (i GetSqlFirewallAllowedSqlAnalyticsFilterArray) ToGetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput() GetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput {
+	return i.ToGetSqlFirewallAllowedSqlAnalyticsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetSqlFirewallAllowedSqlAnalyticsFilterArray) ToGetSqlFirewallAllowedSqlAnalyticsFilterArrayOutputWithContext(ctx context.Context) GetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput)
+}
+
+type GetSqlFirewallAllowedSqlAnalyticsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetSqlFirewallAllowedSqlAnalyticsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSqlFirewallAllowedSqlAnalyticsFilter)(nil)).Elem()
+}
+
+func (o GetSqlFirewallAllowedSqlAnalyticsFilterOutput) ToGetSqlFirewallAllowedSqlAnalyticsFilterOutput() GetSqlFirewallAllowedSqlAnalyticsFilterOutput {
+	return o
+}
+
+func (o GetSqlFirewallAllowedSqlAnalyticsFilterOutput) ToGetSqlFirewallAllowedSqlAnalyticsFilterOutputWithContext(ctx context.Context) GetSqlFirewallAllowedSqlAnalyticsFilterOutput {
+	return o
+}
+
+func (o GetSqlFirewallAllowedSqlAnalyticsFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSqlFirewallAllowedSqlAnalyticsFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetSqlFirewallAllowedSqlAnalyticsFilterOutput) Regex() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetSqlFirewallAllowedSqlAnalyticsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
+}
+
+func (o GetSqlFirewallAllowedSqlAnalyticsFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSqlFirewallAllowedSqlAnalyticsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSqlFirewallAllowedSqlAnalyticsFilter)(nil)).Elem()
+}
+
+func (o GetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput) ToGetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput() GetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput {
+	return o
+}
+
+func (o GetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput) ToGetSqlFirewallAllowedSqlAnalyticsFilterArrayOutputWithContext(ctx context.Context) GetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput {
+	return o
+}
+
+func (o GetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput) Index(i pulumi.IntInput) GetSqlFirewallAllowedSqlAnalyticsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSqlFirewallAllowedSqlAnalyticsFilter {
+		return vs[0].([]GetSqlFirewallAllowedSqlAnalyticsFilter)[vs[1].(int)]
+	}).(GetSqlFirewallAllowedSqlAnalyticsFilterOutput)
+}
+
 type GetSqlFirewallAllowedSqlAnalyticsSqlFirewallAllowedSqlAnalyticsCollection struct {
 	// The aggregated data point items.
 	Items []GetSqlFirewallAllowedSqlAnalyticsSqlFirewallAllowedSqlAnalyticsCollectionItem `pulumi:"items"`
@@ -20464,6 +21400,20 @@ func (o GetUserAssessmentsUserAssessmentIgnoredTargetArrayOutput) Index(i pulumi
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionInput)(nil)).Elem(), GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayInput)(nil)).Elem(), GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemInput)(nil)).Elem(), GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayInput)(nil)).Elem(), GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionInput)(nil)).Elem(), GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayInput)(nil)).Elem(), GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlCollectionsFilterInput)(nil)).Elem(), GetSqlCollectionsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlCollectionsFilterArrayInput)(nil)).Elem(), GetSqlCollectionsFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlCollectionsSqlCollectionCollectionInput)(nil)).Elem(), GetSqlCollectionsSqlCollectionCollectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlCollectionsSqlCollectionCollectionArrayInput)(nil)).Elem(), GetSqlCollectionsSqlCollectionCollectionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlCollectionsSqlCollectionCollectionItemInput)(nil)).Elem(), GetSqlCollectionsSqlCollectionCollectionItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlCollectionsSqlCollectionCollectionItemArrayInput)(nil)).Elem(), GetSqlCollectionsSqlCollectionCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlFirewallAllowedSqlAnalyticsFilterInput)(nil)).Elem(), GetSqlFirewallAllowedSqlAnalyticsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlFirewallAllowedSqlAnalyticsFilterArrayInput)(nil)).Elem(), GetSqlFirewallAllowedSqlAnalyticsFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlFirewallAllowedSqlAnalyticsSqlFirewallAllowedSqlAnalyticsCollectionInput)(nil)).Elem(), GetSqlFirewallAllowedSqlAnalyticsSqlFirewallAllowedSqlAnalyticsCollectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlFirewallAllowedSqlAnalyticsSqlFirewallAllowedSqlAnalyticsCollectionArrayInput)(nil)).Elem(), GetSqlFirewallAllowedSqlAnalyticsSqlFirewallAllowedSqlAnalyticsCollectionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlFirewallAllowedSqlAnalyticsSqlFirewallAllowedSqlAnalyticsCollectionItemInput)(nil)).Elem(), GetSqlFirewallAllowedSqlAnalyticsSqlFirewallAllowedSqlAnalyticsCollectionItemArgs{})
@@ -20766,6 +21716,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUserAssessmentsUserAssessmentArrayInput)(nil)).Elem(), GetUserAssessmentsUserAssessmentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUserAssessmentsUserAssessmentIgnoredTargetInput)(nil)).Elem(), GetUserAssessmentsUserAssessmentIgnoredTargetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUserAssessmentsUserAssessmentIgnoredTargetArrayInput)(nil)).Elem(), GetUserAssessmentsUserAssessmentIgnoredTargetArray{})
+	pulumi.RegisterOutputType(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionOutput{})
+	pulumi.RegisterOutputType(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionArrayOutput{})
+	pulumi.RegisterOutputType(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemOutput{})
+	pulumi.RegisterOutputType(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionOutput{})
+	pulumi.RegisterOutputType(GetSqlCollectionLogInsightsSqlCollectionLogInsightsCollectionItemDimensionArrayOutput{})
+	pulumi.RegisterOutputType(GetSqlCollectionsFilterOutput{})
+	pulumi.RegisterOutputType(GetSqlCollectionsFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetSqlCollectionsSqlCollectionCollectionOutput{})
+	pulumi.RegisterOutputType(GetSqlCollectionsSqlCollectionCollectionArrayOutput{})
+	pulumi.RegisterOutputType(GetSqlCollectionsSqlCollectionCollectionItemOutput{})
+	pulumi.RegisterOutputType(GetSqlCollectionsSqlCollectionCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetSqlFirewallAllowedSqlAnalyticsFilterOutput{})
+	pulumi.RegisterOutputType(GetSqlFirewallAllowedSqlAnalyticsFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetSqlFirewallAllowedSqlAnalyticsSqlFirewallAllowedSqlAnalyticsCollectionOutput{})
 	pulumi.RegisterOutputType(GetSqlFirewallAllowedSqlAnalyticsSqlFirewallAllowedSqlAnalyticsCollectionArrayOutput{})
 	pulumi.RegisterOutputType(GetSqlFirewallAllowedSqlAnalyticsSqlFirewallAllowedSqlAnalyticsCollectionItemOutput{})

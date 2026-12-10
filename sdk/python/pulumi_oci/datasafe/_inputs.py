@@ -79,6 +79,8 @@ __all__ = [
     'MaskingPolicyColumnSourceArgsDict',
     'RegistrationPolicyConnectionOptionArgs',
     'RegistrationPolicyConnectionOptionArgsDict',
+    'ReportDefinitionAttestationArgs',
+    'ReportDefinitionAttestationArgsDict',
     'ReportDefinitionColumnFilterArgs',
     'ReportDefinitionColumnFilterArgsDict',
     'ReportDefinitionColumnInfoArgs',
@@ -203,6 +205,8 @@ __all__ = [
     'GetAuditProfileTargetOverridesFilterArgsDict',
     'GetAuditProfilesFilterArgs',
     'GetAuditProfilesFilterArgsDict',
+    'GetAuditTrailTrailDeviationsFilterArgs',
+    'GetAuditTrailTrailDeviationsFilterArgsDict',
     'GetAuditTrailsFilterArgs',
     'GetAuditTrailsFilterArgsDict',
     'GetCryptoAssessmentBackupSetsFilterArgs',
@@ -1403,6 +1407,10 @@ class AuditProfileAuditTrailArgsDict(TypedDict):
     """
     The OCID of the target database or target database group for which the audit profile is created.
     """
+    target_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The resource type that is represented by the audit profile.
+    """
     time_created: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The date and time the audit profile was created, in the format defined by RFC3339.
@@ -1450,6 +1458,7 @@ class AuditProfileAuditTrailArgs:
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 target_type: pulumi.Input[Optional[_builtins.str]] = None,
                  time_created: pulumi.Input[Optional[_builtins.str]] = None,
                  time_last_collected: pulumi.Input[Optional[_builtins.str]] = None,
                  time_updated: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1476,6 +1485,7 @@ class AuditProfileAuditTrailArgs:
         :param pulumi.Input[_builtins.str] status: The current sub-state of the audit trail.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param pulumi.Input[_builtins.str] target_id: The OCID of the target database or target database group for which the audit profile is created.
+        :param pulumi.Input[_builtins.str] target_type: The resource type that is represented by the audit profile.
         :param pulumi.Input[_builtins.str] time_created: The date and time the audit profile was created, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.str] time_last_collected: The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.str] time_updated: The date and time the audit profile was updated, in the format defined by RFC3339.
@@ -1521,6 +1531,8 @@ class AuditProfileAuditTrailArgs:
             pulumi.set(__self__, "system_tags", system_tags)
         if target_id is not None:
             pulumi.set(__self__, "target_id", target_id)
+        if target_type is not None:
+            pulumi.set(__self__, "target_type", target_type)
         if time_created is not None:
             pulumi.set(__self__, "time_created", time_created)
         if time_last_collected is not None:
@@ -1761,6 +1773,18 @@ class AuditProfileAuditTrailArgs:
     @target_id.setter
     def target_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "target_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The resource type that is represented by the audit profile.
+        """
+        return pulumi.get(self, "target_type")
+
+    @target_type.setter
+    def target_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "target_type", value)
 
     @_builtins.property
     @pulumi.getter(name="timeCreated")
@@ -1912,6 +1936,10 @@ class AuditProfileManagementAuditTrailArgsDict(TypedDict):
     """
     The OCID of the target database or target database group for which the audit profile is created.
     """
+    target_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The resource type that is represented by the audit profile.
+    """
     time_created: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The date and time the audit profile was created, in the format defined by RFC3339.
@@ -1959,6 +1987,7 @@ class AuditProfileManagementAuditTrailArgs:
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 target_type: pulumi.Input[Optional[_builtins.str]] = None,
                  time_created: pulumi.Input[Optional[_builtins.str]] = None,
                  time_last_collected: pulumi.Input[Optional[_builtins.str]] = None,
                  time_updated: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1985,6 +2014,7 @@ class AuditProfileManagementAuditTrailArgs:
         :param pulumi.Input[_builtins.str] status: The current sub-state of the audit trail.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param pulumi.Input[_builtins.str] target_id: The OCID of the target database or target database group for which the audit profile is created.
+        :param pulumi.Input[_builtins.str] target_type: The resource type that is represented by the audit profile.
         :param pulumi.Input[_builtins.str] time_created: The date and time the audit profile was created, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.str] time_last_collected: The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.str] time_updated: The date and time the audit profile was updated, in the format defined by RFC3339.
@@ -2030,6 +2060,8 @@ class AuditProfileManagementAuditTrailArgs:
             pulumi.set(__self__, "system_tags", system_tags)
         if target_id is not None:
             pulumi.set(__self__, "target_id", target_id)
+        if target_type is not None:
+            pulumi.set(__self__, "target_type", target_type)
         if time_created is not None:
             pulumi.set(__self__, "time_created", time_created)
         if time_last_collected is not None:
@@ -2270,6 +2302,18 @@ class AuditProfileManagementAuditTrailArgs:
     @target_id.setter
     def target_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "target_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The resource type that is represented by the audit profile.
+        """
+        return pulumi.get(self, "target_type")
+
+    @target_type.setter
+    def target_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "target_type", value)
 
     @_builtins.property
     @pulumi.getter(name="timeCreated")
@@ -5639,6 +5683,34 @@ class RegistrationPolicyConnectionOptionArgs:
     @identifiers.setter
     def identifiers(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "identifiers", value)
+
+
+class ReportDefinitionAttestationArgsDict(TypedDict):
+    text: pulumi.Input[_builtins.str]
+    """
+    (Updatable) The attestation text.
+    """
+
+@pulumi.input_type
+class ReportDefinitionAttestationArgs:
+    def __init__(__self__, *,
+                 text: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] text: (Updatable) The attestation text.
+        """
+        pulumi.set(__self__, "text", text)
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> pulumi.Input[_builtins.str]:
+        """
+        (Updatable) The attestation text.
+        """
+        return pulumi.get(self, "text")
+
+    @text.setter
+    def text(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "text", value)
 
 
 class ReportDefinitionColumnFilterArgsDict(TypedDict):
@@ -11778,6 +11850,50 @@ class GetAuditProfilesFilterArgsDict(TypedDict):
 
 @pulumi.input_type
 class GetAuditProfilesFilterArgs:
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 regex: Optional[_builtins.bool] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: _builtins.str):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: Sequence[_builtins.str]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "regex")
+
+    @regex.setter
+    def regex(self, value: Optional[_builtins.bool]):
+        pulumi.set(self, "regex", value)
+
+
+class GetAuditTrailTrailDeviationsFilterArgsDict(TypedDict):
+    name: _builtins.str
+    values: Sequence[_builtins.str]
+    regex: NotRequired[_builtins.bool]
+
+@pulumi.input_type
+class GetAuditTrailTrailDeviationsFilterArgs:
     def __init__(__self__, *,
                  name: _builtins.str,
                  values: Sequence[_builtins.str],

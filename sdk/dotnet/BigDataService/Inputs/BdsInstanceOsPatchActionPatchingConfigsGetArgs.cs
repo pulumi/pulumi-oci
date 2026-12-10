@@ -18,8 +18,20 @@ namespace Pulumi.Oci.BigDataService.Inputs
         [Input("batchSize")]
         public Input<int>? BatchSize { get; set; }
 
+        [Input("nodeIds")]
+        private InputList<string>? _nodeIds;
+
         /// <summary>
-        /// Type of strategy used for detailed patching configuration
+        /// A list containing exactly one node's Compute instance OCID. This field is only supported with `NODE_BASED`.
+        /// </summary>
+        public InputList<string> NodeIds
+        {
+            get => _nodeIds ?? (_nodeIds = new InputList<string>());
+            set => _nodeIds = value;
+        }
+
+        /// <summary>
+        /// Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
         /// </summary>
         [Input("patchingConfigStrategy", required: true)]
         public Input<string> PatchingConfigStrategy { get; set; } = null!;

@@ -72,6 +72,12 @@ namespace Pulumi.Oci.DataSafe
         public Output<string> AuditProfileId { get; private set; } = null!;
 
         /// <summary>
+        /// The OCID of the audit trail.
+        /// </summary>
+        [Output("auditTrailId")]
+        public Output<string> AuditTrailId { get; private set; } = null!;
+
+        /// <summary>
         /// (Updatable) Indicates if the Datasafe updates last archive time on target database. If isAutoPurgeEnabled field is enabled, this field must be true.
         /// </summary>
         [Output("canUpdateLastArchiveTimeOnTarget")]
@@ -120,6 +126,30 @@ namespace Pulumi.Oci.DataSafe
         public Output<string> LifecycleDetails { get; private set; } = null!;
 
         /// <summary>
+        /// The secondary id assigned for the peer database registered with Data Safe.
+        /// </summary>
+        [Output("peerTargetDatabaseKey")]
+        public Output<int> PeerTargetDatabaseKey { get; private set; } = null!;
+
+        /// <summary>
+        /// The details of the audit trail purge job that ran at the time specified by `PurgeJobTime`.
+        /// </summary>
+        [Output("purgeJobDetails")]
+        public Output<string> PurgeJobDetails { get; private set; } = null!;
+
+        /// <summary>
+        /// The current status of the audit trail purge job.
+        /// </summary>
+        [Output("purgeJobStatus")]
+        public Output<string> PurgeJobStatus { get; private set; } = null!;
+
+        /// <summary>
+        /// The date and time of the last purge job, in the format defined by RFC3339.
+        /// </summary>
+        [Output("purgeJobTime")]
+        public Output<string> PurgeJobTime { get; private set; } = null!;
+
+        /// <summary>
         /// (Updatable) An optional property when set to true triggers Resume.
         /// </summary>
         [Output("resumeTrigger")]
@@ -162,6 +192,12 @@ namespace Pulumi.Oci.DataSafe
         public Output<string?> TargetId { get; private set; } = null!;
 
         /// <summary>
+        /// The resource type that is represented by the audit trail.
+        /// </summary>
+        [Output("targetType")]
+        public Output<string> TargetType { get; private set; } = null!;
+
+        /// <summary>
         /// The date and time the audit trail was created, in the format defined by RFC3339.
         /// </summary>
         [Output("timeCreated")]
@@ -184,6 +220,12 @@ namespace Pulumi.Oci.DataSafe
         /// </summary>
         [Output("trailLocation")]
         public Output<string?> TrailLocation { get; private set; } = null!;
+
+        /// <summary>
+        /// The underlying source of unified audit trail.
+        /// </summary>
+        [Output("trailSource")]
+        public Output<string> TrailSource { get; private set; } = null!;
 
         /// <summary>
         /// The OCID of the workrequest for audit trail which collects audit records.
@@ -360,6 +402,12 @@ namespace Pulumi.Oci.DataSafe
         public Input<string>? AuditProfileId { get; set; }
 
         /// <summary>
+        /// The OCID of the audit trail.
+        /// </summary>
+        [Input("auditTrailId")]
+        public Input<string>? AuditTrailId { get; set; }
+
+        /// <summary>
         /// (Updatable) Indicates if the Datasafe updates last archive time on target database. If isAutoPurgeEnabled field is enabled, this field must be true.
         /// </summary>
         [Input("canUpdateLastArchiveTimeOnTarget")]
@@ -420,6 +468,30 @@ namespace Pulumi.Oci.DataSafe
         public Input<string>? LifecycleDetails { get; set; }
 
         /// <summary>
+        /// The secondary id assigned for the peer database registered with Data Safe.
+        /// </summary>
+        [Input("peerTargetDatabaseKey")]
+        public Input<int>? PeerTargetDatabaseKey { get; set; }
+
+        /// <summary>
+        /// The details of the audit trail purge job that ran at the time specified by `PurgeJobTime`.
+        /// </summary>
+        [Input("purgeJobDetails")]
+        public Input<string>? PurgeJobDetails { get; set; }
+
+        /// <summary>
+        /// The current status of the audit trail purge job.
+        /// </summary>
+        [Input("purgeJobStatus")]
+        public Input<string>? PurgeJobStatus { get; set; }
+
+        /// <summary>
+        /// The date and time of the last purge job, in the format defined by RFC3339.
+        /// </summary>
+        [Input("purgeJobTime")]
+        public Input<string>? PurgeJobTime { get; set; }
+
+        /// <summary>
         /// (Updatable) An optional property when set to true triggers Resume.
         /// </summary>
         [Input("resumeTrigger")]
@@ -468,6 +540,12 @@ namespace Pulumi.Oci.DataSafe
         public Input<string>? TargetId { get; set; }
 
         /// <summary>
+        /// The resource type that is represented by the audit trail.
+        /// </summary>
+        [Input("targetType")]
+        public Input<string>? TargetType { get; set; }
+
+        /// <summary>
         /// The date and time the audit trail was created, in the format defined by RFC3339.
         /// </summary>
         [Input("timeCreated")]
@@ -490,6 +568,12 @@ namespace Pulumi.Oci.DataSafe
         /// </summary>
         [Input("trailLocation")]
         public Input<string>? TrailLocation { get; set; }
+
+        /// <summary>
+        /// The underlying source of unified audit trail.
+        /// </summary>
+        [Input("trailSource")]
+        public Input<string>? TrailSource { get; set; }
 
         /// <summary>
         /// The OCID of the workrequest for audit trail which collects audit records.

@@ -85,7 +85,7 @@ export interface GetDbSystemResult {
      */
     readonly description: string;
     /**
-     * A user-friendly display name for the database instance node. Avoid entering confidential information.
+     * A user-friendly name for the autoscaling policy.
      */
     readonly displayName: string;
     readonly excludedFields?: string;

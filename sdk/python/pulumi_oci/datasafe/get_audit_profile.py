@@ -27,7 +27,7 @@ class GetAuditProfileResult:
     """
     A collection of values returned by getAuditProfile.
     """
-    def __init__(__self__, audit_collected_volume=None, audit_profile_id=None, audit_trails=None, change_retention_trigger=None, compartment_id=None, defined_tags=None, description=None, display_name=None, freeform_tags=None, id=None, is_override_global_paid_usage=None, is_override_global_retention_setting=None, is_paid_usage_enabled=None, lifecycle_details=None, offline_months=None, offline_months_source=None, online_months=None, online_months_source=None, paid_usage_source=None, state=None, system_tags=None, target_id=None, target_type=None, time_created=None, time_updated=None):
+    def __init__(__self__, audit_collected_volume=None, audit_profile_id=None, audit_trails=None, change_retention_trigger=None, compartment_id=None, defined_tags=None, description=None, display_name=None, freeform_tags=None, id=None, is_audit_trail_collection_continued_after_member_removal=None, is_override_global_paid_usage=None, is_override_global_retention_setting=None, is_paid_usage_enabled=None, lifecycle_details=None, offline_months=None, offline_months_source=None, online_months=None, online_months_source=None, paid_usage_source=None, state=None, system_tags=None, target_id=None, target_type=None, time_created=None, time_updated=None):
         if audit_collected_volume and not isinstance(audit_collected_volume, str):
             raise TypeError("Expected argument 'audit_collected_volume' to be a str")
         pulumi.set(__self__, "audit_collected_volume", audit_collected_volume)
@@ -58,6 +58,9 @@ class GetAuditProfileResult:
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if is_audit_trail_collection_continued_after_member_removal and not isinstance(is_audit_trail_collection_continued_after_member_removal, bool):
+            raise TypeError("Expected argument 'is_audit_trail_collection_continued_after_member_removal' to be a bool")
+        pulumi.set(__self__, "is_audit_trail_collection_continued_after_member_removal", is_audit_trail_collection_continued_after_member_removal)
         if is_override_global_paid_usage and not isinstance(is_override_global_paid_usage, bool):
             raise TypeError("Expected argument 'is_override_global_paid_usage' to be a bool")
         pulumi.set(__self__, "is_override_global_paid_usage", is_override_global_paid_usage)
@@ -182,6 +185,14 @@ class GetAuditProfileResult:
         return pulumi.get(self, "id")
 
     @_builtins.property
+    @pulumi.getter(name="isAuditTrailCollectionContinuedAfterMemberRemoval")
+    def is_audit_trail_collection_continued_after_member_removal(self) -> _builtins.bool:
+        """
+        Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+        """
+        return pulumi.get(self, "is_audit_trail_collection_continued_after_member_removal")
+
+    @_builtins.property
     @pulumi.getter(name="isOverrideGlobalPaidUsage")
     def is_override_global_paid_usage(self) -> _builtins.bool:
         """
@@ -193,7 +204,7 @@ class GetAuditProfileResult:
     @pulumi.getter(name="isOverrideGlobalRetentionSetting")
     def is_override_global_retention_setting(self) -> _builtins.bool:
         """
-        Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+        Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings or  audit retention settings set at target database group level override the global settings.
         """
         return pulumi.get(self, "is_override_global_retention_setting")
 
@@ -318,6 +329,7 @@ class AwaitableGetAuditProfileResult(GetAuditProfileResult):
             display_name=self.display_name,
             freeform_tags=self.freeform_tags,
             id=self.id,
+            is_audit_trail_collection_continued_after_member_removal=self.is_audit_trail_collection_continued_after_member_removal,
             is_override_global_paid_usage=self.is_override_global_paid_usage,
             is_override_global_retention_setting=self.is_override_global_retention_setting,
             is_paid_usage_enabled=self.is_paid_usage_enabled,
@@ -370,6 +382,7 @@ def get_audit_profile(audit_profile_id: Optional[_builtins.str] = None,
         display_name=pulumi.get(__ret__, 'display_name'),
         freeform_tags=pulumi.get(__ret__, 'freeform_tags'),
         id=pulumi.get(__ret__, 'id'),
+        is_audit_trail_collection_continued_after_member_removal=pulumi.get(__ret__, 'is_audit_trail_collection_continued_after_member_removal'),
         is_override_global_paid_usage=pulumi.get(__ret__, 'is_override_global_paid_usage'),
         is_override_global_retention_setting=pulumi.get(__ret__, 'is_override_global_retention_setting'),
         is_paid_usage_enabled=pulumi.get(__ret__, 'is_paid_usage_enabled'),
@@ -419,6 +432,7 @@ def get_audit_profile_output(audit_profile_id: pulumi.Input[Optional[_builtins.s
         display_name=pulumi.get(__response__, 'display_name'),
         freeform_tags=pulumi.get(__response__, 'freeform_tags'),
         id=pulumi.get(__response__, 'id'),
+        is_audit_trail_collection_continued_after_member_removal=pulumi.get(__response__, 'is_audit_trail_collection_continued_after_member_removal'),
         is_override_global_paid_usage=pulumi.get(__response__, 'is_override_global_paid_usage'),
         is_override_global_retention_setting=pulumi.get(__response__, 'is_override_global_retention_setting'),
         is_paid_usage_enabled=pulumi.get(__response__, 'is_paid_usage_enabled'),

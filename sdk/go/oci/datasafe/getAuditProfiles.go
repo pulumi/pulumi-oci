@@ -120,7 +120,7 @@ type GetAuditProfilesResult struct {
 	Filters     []GetAuditProfilesFilter `pulumi:"filters"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+	// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings or  audit retention settings set at target database group level override the global settings.
 	IsOverrideGlobalRetentionSetting *bool `pulumi:"isOverrideGlobalRetentionSetting"`
 	// Indicates if you want to continue collecting audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. The default value is inherited from the global settings.  You can change at the global level or at the target level.
 	IsPaidUsageEnabled *bool `pulumi:"isPaidUsageEnabled"`
@@ -229,7 +229,7 @@ func (o GetAuditProfilesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAuditProfilesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings or  audit retention settings set at target database group level override the global settings.
 func (o GetAuditProfilesResultOutput) IsOverrideGlobalRetentionSetting() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetAuditProfilesResult) *bool { return v.IsOverrideGlobalRetentionSetting }).(pulumi.BoolPtrOutput)
 }

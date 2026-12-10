@@ -26,7 +26,7 @@ class GetAuditTrailResult:
     """
     A collection of values returned by getAuditTrail.
     """
-    def __init__(__self__, audit_collection_start_time=None, audit_profile_id=None, audit_trail_id=None, can_update_last_archive_time_on_target=None, compartment_id=None, defined_tags=None, description=None, display_name=None, freeform_tags=None, id=None, is_auto_purge_enabled=None, lifecycle_details=None, peer_target_database_key=None, purge_job_details=None, purge_job_status=None, purge_job_time=None, resume_trigger=None, state=None, status=None, system_tags=None, target_id=None, time_created=None, time_last_collected=None, time_updated=None, trail_location=None, trail_source=None, work_request_id=None):
+    def __init__(__self__, audit_collection_start_time=None, audit_profile_id=None, audit_trail_id=None, can_update_last_archive_time_on_target=None, compartment_id=None, defined_tags=None, description=None, display_name=None, freeform_tags=None, id=None, is_auto_purge_enabled=None, lifecycle_details=None, peer_target_database_key=None, purge_job_details=None, purge_job_status=None, purge_job_time=None, resume_trigger=None, state=None, status=None, system_tags=None, target_id=None, target_type=None, time_created=None, time_last_collected=None, time_updated=None, trail_location=None, trail_source=None, work_request_id=None):
         if audit_collection_start_time and not isinstance(audit_collection_start_time, str):
             raise TypeError("Expected argument 'audit_collection_start_time' to be a str")
         pulumi.set(__self__, "audit_collection_start_time", audit_collection_start_time)
@@ -90,6 +90,9 @@ class GetAuditTrailResult:
         if target_id and not isinstance(target_id, str):
             raise TypeError("Expected argument 'target_id' to be a str")
         pulumi.set(__self__, "target_id", target_id)
+        if target_type and not isinstance(target_type, str):
+            raise TypeError("Expected argument 'target_type' to be a str")
+        pulumi.set(__self__, "target_type", target_type)
         if time_created and not isinstance(time_created, str):
             raise TypeError("Expected argument 'time_created' to be a str")
         pulumi.set(__self__, "time_created", time_created)
@@ -267,9 +270,17 @@ class GetAuditTrailResult:
     @pulumi.getter(name="targetId")
     def target_id(self) -> _builtins.str:
         """
-        The OCID of the Data Safe target for which the audit trail is created.
+        The OCID of the target database or target database group for which the audit trail is created.
         """
         return pulumi.get(self, "target_id")
+
+    @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> _builtins.str:
+        """
+        The resource type that is represented by the audit trail.
+        """
+        return pulumi.get(self, "target_type")
 
     @_builtins.property
     @pulumi.getter(name="timeCreated")
@@ -347,6 +358,7 @@ class AwaitableGetAuditTrailResult(GetAuditTrailResult):
             status=self.status,
             system_tags=self.system_tags,
             target_id=self.target_id,
+            target_type=self.target_type,
             time_created=self.time_created,
             time_last_collected=self.time_last_collected,
             time_updated=self.time_updated,
@@ -401,6 +413,7 @@ def get_audit_trail(audit_trail_id: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         system_tags=pulumi.get(__ret__, 'system_tags'),
         target_id=pulumi.get(__ret__, 'target_id'),
+        target_type=pulumi.get(__ret__, 'target_type'),
         time_created=pulumi.get(__ret__, 'time_created'),
         time_last_collected=pulumi.get(__ret__, 'time_last_collected'),
         time_updated=pulumi.get(__ret__, 'time_updated'),
@@ -452,6 +465,7 @@ def get_audit_trail_output(audit_trail_id: pulumi.Input[Optional[_builtins.str]]
         status=pulumi.get(__response__, 'status'),
         system_tags=pulumi.get(__response__, 'system_tags'),
         target_id=pulumi.get(__response__, 'target_id'),
+        target_type=pulumi.get(__response__, 'target_type'),
         time_created=pulumi.get(__response__, 'time_created'),
         time_last_collected=pulumi.get(__response__, 'time_last_collected'),
         time_updated=pulumi.get(__response__, 'time_updated'),

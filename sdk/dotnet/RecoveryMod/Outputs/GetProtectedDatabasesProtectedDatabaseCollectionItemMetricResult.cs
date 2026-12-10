@@ -30,7 +30,7 @@ namespace Pulumi.Oci.RecoveryMod.Outputs
         /// </summary>
         public readonly double DbSizeInGbs;
         /// <summary>
-        /// The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+        /// Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
         /// </summary>
         public readonly bool IsRedoLogsEnabled;
         /// <summary>

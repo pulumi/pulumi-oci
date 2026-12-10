@@ -17,20 +17,8 @@ public final class GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolic
      * 
      */
     private String compartmentId;
-    /**
-     * @return List of key ids of the remote regions
-     * 
-     */
     private List<String> kmsKeyIds;
-    /**
-     * @return List of region names of the remote region
-     * 
-     */
     private List<String> regions;
-    /**
-     * @return Retention period in days of the backup copy.
-     * 
-     */
     private Integer retentionPeriod;
 
     private GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicy() {}
@@ -41,24 +29,12 @@ public final class GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolic
     public String compartmentId() {
         return this.compartmentId;
     }
-    /**
-     * @return List of key ids of the remote regions
-     * 
-     */
     public List<String> kmsKeyIds() {
         return this.kmsKeyIds;
     }
-    /**
-     * @return List of region names of the remote region
-     * 
-     */
     public List<String> regions() {
         return this.regions;
     }
-    /**
-     * @return Retention period in days of the backup copy.
-     * 
-     */
     public Integer retentionPeriod() {
         return this.retentionPeriod;
     }

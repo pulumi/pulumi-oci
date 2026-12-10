@@ -42,6 +42,8 @@ import * as utilities from "../utilities";
  *     dataTransferMediumDetails: {
  *         type: migrationDataTransferMediumDetailsType,
  *         accessKeyId: testKey.id,
+ *         bucket: migrationDataTransferMediumDetailsBucket,
+ *         containerName: migrationDataTransferMediumDetailsContainerName,
  *         name: migrationDataTransferMediumDetailsName,
  *         objectStorageBucket: {
  *             bucket: migrationDataTransferMediumDetailsObjectStorageBucketBucket,
@@ -49,12 +51,15 @@ import * as utilities from "../utilities";
  *         },
  *         region: migrationDataTransferMediumDetailsRegion,
  *         secretAccessKey: migrationDataTransferMediumDetailsSecretAccessKey,
+ *         secretAccessKeySecretId: testSecret.id,
  *         sharedStorageMountTargetId: testMountTarget.id,
  *         source: {
  *             kind: migrationDataTransferMediumDetailsSourceKind,
  *             ociHome: migrationDataTransferMediumDetailsSourceOciHome,
  *             walletLocation: migrationDataTransferMediumDetailsSourceWalletLocation,
  *         },
+ *         storageAccountKeySecretId: testSecret.id,
+ *         storageAccountName: migrationDataTransferMediumDetailsStorageAccountName,
  *         target: {
  *             kind: migrationDataTransferMediumDetailsTargetKind,
  *             ociHome: migrationDataTransferMediumDetailsTargetOciHome,
@@ -274,6 +279,10 @@ export class Migration extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lifecycleDetails: pulumi.Output<string>;
     /**
+     * (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+     */
+    declare public readonly runDataVerificationTrigger: pulumi.Output<number | undefined>;
+    /**
      * (Updatable) The OCID of the resource being referenced.
      */
     declare public readonly sourceContainerDatabaseConnectionId: pulumi.Output<string>;
@@ -352,6 +361,7 @@ export class Migration extends pulumi.CustomResource {
             resourceInputs["includeObjects"] = state?.includeObjects;
             resourceInputs["initialLoadSettings"] = state?.initialLoadSettings;
             resourceInputs["lifecycleDetails"] = state?.lifecycleDetails;
+            resourceInputs["runDataVerificationTrigger"] = state?.runDataVerificationTrigger;
             resourceInputs["sourceContainerDatabaseConnectionId"] = state?.sourceContainerDatabaseConnectionId;
             resourceInputs["sourceDatabaseConnectionId"] = state?.sourceDatabaseConnectionId;
             resourceInputs["sourceStandbyDatabaseConnectionId"] = state?.sourceStandbyDatabaseConnectionId;
@@ -390,6 +400,7 @@ export class Migration extends pulumi.CustomResource {
             resourceInputs["hubDetails"] = args?.hubDetails;
             resourceInputs["includeObjects"] = args?.includeObjects;
             resourceInputs["initialLoadSettings"] = args?.initialLoadSettings;
+            resourceInputs["runDataVerificationTrigger"] = args?.runDataVerificationTrigger;
             resourceInputs["sourceContainerDatabaseConnectionId"] = args?.sourceContainerDatabaseConnectionId;
             resourceInputs["sourceDatabaseConnectionId"] = args?.sourceDatabaseConnectionId;
             resourceInputs["sourceStandbyDatabaseConnectionId"] = args?.sourceStandbyDatabaseConnectionId;
@@ -485,6 +496,10 @@ export interface MigrationState {
      * Additional status related to the execution and current state of the Migration.
      */
     lifecycleDetails?: pulumi.Input<string | undefined>;
+    /**
+     * (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+     */
+    runDataVerificationTrigger?: pulumi.Input<number | undefined>;
     /**
      * (Updatable) The OCID of the resource being referenced.
      */
@@ -602,6 +617,10 @@ export interface MigrationArgs {
      * (Updatable) Optional settings for Data Pump Export and Import jobs
      */
     initialLoadSettings?: pulumi.Input<inputs.DatabaseMigration.MigrationInitialLoadSettings | undefined>;
+    /**
+     * (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+     */
+    runDataVerificationTrigger?: pulumi.Input<number | undefined>;
     /**
      * (Updatable) The OCID of the resource being referenced.
      */

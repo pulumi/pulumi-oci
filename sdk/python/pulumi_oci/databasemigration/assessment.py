@@ -57,7 +57,7 @@ class AssessmentArgs:
         :param pulumi.Input[Sequence[pulumi.Input['AssessmentExcludeObjectArgs']]] exclude_objects: Database objects to exclude from migration, cannot be specified alongside 'includeObjects'
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace.  For more information, see Resource Tags. Example: {"Department": "Finance"}
         :param pulumi.Input[Sequence[pulumi.Input['AssessmentIncludeObjectArgs']]] include_objects: Database objects to include from migration, cannot be specified alongside 'excludeObjects'
-        :param pulumi.Input[_builtins.str] migration_scope: (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+        :param pulumi.Input[_builtins.str] migration_scope: (Updatable) Assessment migration scope.
         """
         pulumi.set(__self__, "acceptable_downtime", acceptable_downtime)
         pulumi.set(__self__, "compartment_id", compartment_id)
@@ -282,7 +282,7 @@ class AssessmentArgs:
     @pulumi.getter(name="migrationScope")
     def migration_scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+        (Updatable) Assessment migration scope.
         """
         return pulumi.get(self, "migration_scope")
 
@@ -337,7 +337,7 @@ class _AssessmentState:
         :param pulumi.Input[Sequence[pulumi.Input['AssessmentIncludeObjectArgs']]] include_objects: Database objects to include from migration, cannot be specified alongside 'excludeObjects'
         :param pulumi.Input[_builtins.bool] is_cdb_supported: True if CDB should be defined, false otherwise.
         :param pulumi.Input[_builtins.str] migration_id: The OCID of the resource being referenced.
-        :param pulumi.Input[_builtins.str] migration_scope: (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+        :param pulumi.Input[_builtins.str] migration_scope: (Updatable) Assessment migration scope.
         :param pulumi.Input[_builtins.str] network_speed_megabit_per_second: (Updatable) A network speed in Megabits per second.
         :param pulumi.Input['AssessmentSourceDatabaseConnectionArgs'] source_database_connection: (Updatable) Source Assessment Connection object
         :param pulumi.Input[_builtins.str] state: The current state of the Assessment resource.
@@ -591,7 +591,7 @@ class _AssessmentState:
     @pulumi.getter(name="migrationScope")
     def migration_scope(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+        (Updatable) Assessment migration scope.
         """
         return pulumi.get(self, "migration_scope")
 
@@ -790,7 +790,7 @@ class Assessment(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['AssessmentExcludeObjectArgs', 'AssessmentExcludeObjectArgsDict', 'outputs.AssessmentExcludeObject']]]] exclude_objects: Database objects to exclude from migration, cannot be specified alongside 'includeObjects'
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace.  For more information, see Resource Tags. Example: {"Department": "Finance"}
         :param pulumi.Input[Sequence[pulumi.Input[Union['AssessmentIncludeObjectArgs', 'AssessmentIncludeObjectArgsDict', 'outputs.AssessmentIncludeObject']]]] include_objects: Database objects to include from migration, cannot be specified alongside 'excludeObjects'
-        :param pulumi.Input[_builtins.str] migration_scope: (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+        :param pulumi.Input[_builtins.str] migration_scope: (Updatable) Assessment migration scope.
         :param pulumi.Input[_builtins.str] network_speed_megabit_per_second: (Updatable) A network speed in Megabits per second.
         :param pulumi.Input[Union['AssessmentSourceDatabaseConnectionArgs', 'AssessmentSourceDatabaseConnectionArgsDict', 'outputs.AssessmentSourceDatabaseConnection']] source_database_connection: (Updatable) Source Assessment Connection object
         :param pulumi.Input[Union['AssessmentTargetDatabaseConnectionArgs', 'AssessmentTargetDatabaseConnectionArgsDict', 'outputs.AssessmentTargetDatabaseConnection']] target_database_connection: (Updatable) Target Assessment Connection object
@@ -1006,7 +1006,7 @@ class Assessment(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['AssessmentIncludeObjectArgs', 'AssessmentIncludeObjectArgsDict', 'outputs.AssessmentIncludeObject']]]] include_objects: Database objects to include from migration, cannot be specified alongside 'excludeObjects'
         :param pulumi.Input[_builtins.bool] is_cdb_supported: True if CDB should be defined, false otherwise.
         :param pulumi.Input[_builtins.str] migration_id: The OCID of the resource being referenced.
-        :param pulumi.Input[_builtins.str] migration_scope: (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+        :param pulumi.Input[_builtins.str] migration_scope: (Updatable) Assessment migration scope.
         :param pulumi.Input[_builtins.str] network_speed_megabit_per_second: (Updatable) A network speed in Megabits per second.
         :param pulumi.Input[Union['AssessmentSourceDatabaseConnectionArgs', 'AssessmentSourceDatabaseConnectionArgsDict', 'outputs.AssessmentSourceDatabaseConnection']] source_database_connection: (Updatable) Source Assessment Connection object
         :param pulumi.Input[_builtins.str] state: The current state of the Assessment resource.
@@ -1231,7 +1231,7 @@ class Assessment(pulumi.CustomResource):
     @pulumi.getter(name="migrationScope")
     def migration_scope(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+        (Updatable) Assessment migration scope.
         """
         return pulumi.get(self, "migration_scope")
 

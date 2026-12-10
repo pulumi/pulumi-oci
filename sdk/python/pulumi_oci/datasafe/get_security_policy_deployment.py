@@ -26,7 +26,7 @@ class GetSecurityPolicyDeploymentResult:
     """
     A collection of values returned by getSecurityPolicyDeployment.
     """
-    def __init__(__self__, compartment_id=None, defined_tags=None, deploy_trigger=None, description=None, display_name=None, freeform_tags=None, id=None, lifecycle_details=None, refresh_trigger=None, security_policy_deployment_id=None, security_policy_id=None, state=None, system_tags=None, target_id=None, target_type=None, time_created=None, time_deployed=None, time_updated=None):
+    def __init__(__self__, compartment_id=None, defined_tags=None, deploy_trigger=None, description=None, display_name=None, freeform_tags=None, id=None, lifecycle_details=None, override_policy_conditions=None, refresh_trigger=None, security_policy_deployment_id=None, security_policy_id=None, state=None, system_tags=None, target_id=None, target_type=None, time_created=None, time_deployed=None, time_updated=None):
         if compartment_id and not isinstance(compartment_id, str):
             raise TypeError("Expected argument 'compartment_id' to be a str")
         pulumi.set(__self__, "compartment_id", compartment_id)
@@ -51,6 +51,9 @@ class GetSecurityPolicyDeploymentResult:
         if lifecycle_details and not isinstance(lifecycle_details, str):
             raise TypeError("Expected argument 'lifecycle_details' to be a str")
         pulumi.set(__self__, "lifecycle_details", lifecycle_details)
+        if override_policy_conditions and not isinstance(override_policy_conditions, list):
+            raise TypeError("Expected argument 'override_policy_conditions' to be a list")
+        pulumi.set(__self__, "override_policy_conditions", override_policy_conditions)
         if refresh_trigger and not isinstance(refresh_trigger, int):
             raise TypeError("Expected argument 'refresh_trigger' to be a int")
         pulumi.set(__self__, "refresh_trigger", refresh_trigger)
@@ -144,6 +147,14 @@ class GetSecurityPolicyDeploymentResult:
         return pulumi.get(self, "lifecycle_details")
 
     @_builtins.property
+    @pulumi.getter(name="overridePolicyConditions")
+    def override_policy_conditions(self) -> Sequence[_builtins.str]:
+        """
+        Specifies the policy conditions that can be overridden on the target during deployment.
+        """
+        return pulumi.get(self, "override_policy_conditions")
+
+    @_builtins.property
     @pulumi.getter(name="refreshTrigger")
     def refresh_trigger(self) -> _builtins.int:
         return pulumi.get(self, "refresh_trigger")
@@ -232,6 +243,7 @@ class AwaitableGetSecurityPolicyDeploymentResult(GetSecurityPolicyDeploymentResu
             freeform_tags=self.freeform_tags,
             id=self.id,
             lifecycle_details=self.lifecycle_details,
+            override_policy_conditions=self.override_policy_conditions,
             refresh_trigger=self.refresh_trigger,
             security_policy_deployment_id=self.security_policy_deployment_id,
             security_policy_id=self.security_policy_id,
@@ -277,6 +289,7 @@ def get_security_policy_deployment(security_policy_deployment_id: Optional[_buil
         freeform_tags=pulumi.get(__ret__, 'freeform_tags'),
         id=pulumi.get(__ret__, 'id'),
         lifecycle_details=pulumi.get(__ret__, 'lifecycle_details'),
+        override_policy_conditions=pulumi.get(__ret__, 'override_policy_conditions'),
         refresh_trigger=pulumi.get(__ret__, 'refresh_trigger'),
         security_policy_deployment_id=pulumi.get(__ret__, 'security_policy_deployment_id'),
         security_policy_id=pulumi.get(__ret__, 'security_policy_id'),
@@ -319,6 +332,7 @@ def get_security_policy_deployment_output(security_policy_deployment_id: pulumi.
         freeform_tags=pulumi.get(__response__, 'freeform_tags'),
         id=pulumi.get(__response__, 'id'),
         lifecycle_details=pulumi.get(__response__, 'lifecycle_details'),
+        override_policy_conditions=pulumi.get(__response__, 'override_policy_conditions'),
         refresh_trigger=pulumi.get(__response__, 'refresh_trigger'),
         security_policy_deployment_id=pulumi.get(__response__, 'security_policy_deployment_id'),
         security_policy_id=pulumi.get(__response__, 'security_policy_id'),

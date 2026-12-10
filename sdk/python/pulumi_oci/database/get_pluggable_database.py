@@ -27,7 +27,7 @@ class GetPluggableDatabaseResult:
     """
     A collection of values returned by getPluggableDatabase.
     """
-    def __init__(__self__, compartment_id=None, connection_strings=None, container_database_admin_password=None, container_database_id=None, convert_to_regular_trigger=None, defined_tags=None, freeform_tags=None, id=None, is_restricted=None, kms_key_version_id=None, lifecycle_details=None, open_mode=None, patch_version=None, pdb_admin_password=None, pdb_creation_type_details=None, pdb_name=None, pdb_node_level_details=None, pluggable_database_id=None, pluggable_database_management_configs=None, refresh_trigger=None, refreshable_clone_configs=None, rotate_key_trigger=None, should_create_pdb_backup=None, should_pdb_admin_account_be_locked=None, state=None, system_tags=None, tde_wallet_password=None, time_created=None):
+    def __init__(__self__, compartment_id=None, connection_strings=None, container_database_admin_password=None, container_database_id=None, convert_to_regular_trigger=None, defined_tags=None, freeform_tags=None, id=None, is_restricted=None, kms_key_version_id=None, lifecycle_details=None, open_mode=None, patch_version=None, pdb_admin_password=None, pdb_creation_type_details=None, pdb_name=None, pdb_node_level_details=None, pluggable_database_id=None, pluggable_database_management_configs=None, refresh_trigger=None, refreshable_clone_configs=None, rotate_key_trigger=None, should_create_pdb_backup=None, should_pdb_admin_account_be_locked=None, state=None, system_tags=None, tde_wallet_password=None, time_created=None, workload_identity_configs=None):
         if compartment_id and not isinstance(compartment_id, str):
             raise TypeError("Expected argument 'compartment_id' to be a str")
         pulumi.set(__self__, "compartment_id", compartment_id)
@@ -112,6 +112,9 @@ class GetPluggableDatabaseResult:
         if time_created and not isinstance(time_created, str):
             raise TypeError("Expected argument 'time_created' to be a str")
         pulumi.set(__self__, "time_created", time_created)
+        if workload_identity_configs and not isinstance(workload_identity_configs, list):
+            raise TypeError("Expected argument 'workload_identity_configs' to be a list")
+        pulumi.set(__self__, "workload_identity_configs", workload_identity_configs)
 
     @_builtins.property
     @pulumi.getter(name="compartmentId")
@@ -307,6 +310,14 @@ class GetPluggableDatabaseResult:
         """
         return pulumi.get(self, "time_created")
 
+    @_builtins.property
+    @pulumi.getter(name="workloadIdentityConfigs")
+    def workload_identity_configs(self) -> Sequence['outputs.GetPluggableDatabaseWorkloadIdentityConfigResult']:
+        """
+        The Workload Identity Configuration details to enable on the DB layer.
+        """
+        return pulumi.get(self, "workload_identity_configs")
+
 
 class AwaitableGetPluggableDatabaseResult(GetPluggableDatabaseResult):
     # pylint: disable=using-constant-test
@@ -341,7 +352,8 @@ class AwaitableGetPluggableDatabaseResult(GetPluggableDatabaseResult):
             state=self.state,
             system_tags=self.system_tags,
             tde_wallet_password=self.tde_wallet_password,
-            time_created=self.time_created)
+            time_created=self.time_created,
+            workload_identity_configs=self.workload_identity_configs)
 
 
 def get_pluggable_database(pluggable_database_id: Optional[_builtins.str] = None,
@@ -396,7 +408,8 @@ def get_pluggable_database(pluggable_database_id: Optional[_builtins.str] = None
         state=pulumi.get(__ret__, 'state'),
         system_tags=pulumi.get(__ret__, 'system_tags'),
         tde_wallet_password=pulumi.get(__ret__, 'tde_wallet_password'),
-        time_created=pulumi.get(__ret__, 'time_created'))
+        time_created=pulumi.get(__ret__, 'time_created'),
+        workload_identity_configs=pulumi.get(__ret__, 'workload_identity_configs'))
 def get_pluggable_database_output(pluggable_database_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPluggableDatabaseResult]:
     """
@@ -448,4 +461,5 @@ def get_pluggable_database_output(pluggable_database_id: pulumi.Input[Optional[_
         state=pulumi.get(__response__, 'state'),
         system_tags=pulumi.get(__response__, 'system_tags'),
         tde_wallet_password=pulumi.get(__response__, 'tde_wallet_password'),
-        time_created=pulumi.get(__response__, 'time_created')))
+        time_created=pulumi.get(__response__, 'time_created'),
+        workload_identity_configs=pulumi.get(__response__, 'workload_identity_configs')))

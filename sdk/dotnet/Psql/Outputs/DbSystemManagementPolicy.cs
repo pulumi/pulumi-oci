@@ -14,6 +14,10 @@ namespace Pulumi.Oci.Psql.Outputs
     public sealed class DbSystemManagementPolicy
     {
         /// <summary>
+        /// (Updatable) Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration. See Read replica autoscaling for Terraform lifecycle guidance.
+        /// </summary>
+        public readonly Outputs.DbSystemManagementPolicyAutoscalingPolicy? AutoscalingPolicy;
+        /// <summary>
         /// (Updatable) PostgreSQL database system backup policy.
         /// </summary>
         public readonly Outputs.DbSystemManagementPolicyBackupPolicy? BackupPolicy;
@@ -30,12 +34,15 @@ namespace Pulumi.Oci.Psql.Outputs
 
         [OutputConstructor]
         private DbSystemManagementPolicy(
+            Outputs.DbSystemManagementPolicyAutoscalingPolicy? autoscalingPolicy,
+
             Outputs.DbSystemManagementPolicyBackupPolicy? backupPolicy,
 
             string? maintenanceWindowStart,
 
             Outputs.DbSystemManagementPolicyPitrPolicy? pitrPolicy)
         {
+            AutoscalingPolicy = autoscalingPolicy;
             BackupPolicy = backupPolicy;
             MaintenanceWindowStart = maintenanceWindowStart;
             PitrPolicy = pitrPolicy;

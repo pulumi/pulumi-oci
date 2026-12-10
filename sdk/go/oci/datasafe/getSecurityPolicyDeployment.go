@@ -72,9 +72,11 @@ type LookupSecurityPolicyDeploymentResult struct {
 	// The OCID of the security policy deployment.
 	Id string `pulumi:"id"`
 	// Details about the current state of the security policy deployment in Data Safe.
-	LifecycleDetails           string `pulumi:"lifecycleDetails"`
-	RefreshTrigger             int    `pulumi:"refreshTrigger"`
-	SecurityPolicyDeploymentId string `pulumi:"securityPolicyDeploymentId"`
+	LifecycleDetails string `pulumi:"lifecycleDetails"`
+	// Specifies the policy conditions that can be overridden on the target during deployment.
+	OverridePolicyConditions   []string `pulumi:"overridePolicyConditions"`
+	RefreshTrigger             int      `pulumi:"refreshTrigger"`
+	SecurityPolicyDeploymentId string   `pulumi:"securityPolicyDeploymentId"`
 	// The OCID of the security policy corresponding to the security policy deployment.
 	SecurityPolicyId string `pulumi:"securityPolicyId"`
 	// The current state of the security policy deployment.
@@ -160,6 +162,11 @@ func (o LookupSecurityPolicyDeploymentResultOutput) Id() pulumi.StringOutput {
 // Details about the current state of the security policy deployment in Data Safe.
 func (o LookupSecurityPolicyDeploymentResultOutput) LifecycleDetails() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSecurityPolicyDeploymentResult) string { return v.LifecycleDetails }).(pulumi.StringOutput)
+}
+
+// Specifies the policy conditions that can be overridden on the target during deployment.
+func (o LookupSecurityPolicyDeploymentResultOutput) OverridePolicyConditions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LookupSecurityPolicyDeploymentResult) []string { return v.OverridePolicyConditions }).(pulumi.StringArrayOutput)
 }
 
 func (o LookupSecurityPolicyDeploymentResultOutput) RefreshTrigger() pulumi.IntOutput {

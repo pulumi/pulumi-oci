@@ -64,6 +64,13 @@ class _ExportableConfig(types.ModuleType):
         return __config__.get('ignoreDefinedTags')
 
     @_builtins.property
+    def oke_workload_identity_token_path(self) -> Optional[str]:
+        """
+        (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+        """
+        return __config__.get('okeWorkloadIdentityTokenPath')
+
+    @_builtins.property
     def private_key(self) -> Optional[str]:
         """
         (Optional) A PEM formatted RSA private key for the user.

@@ -115,6 +115,11 @@ public final class GetAuditTrailsAuditTrailCollectionItem {
      */
     private String targetId;
     /**
+     * @return An optional filter to return audit trails for the specified target type.
+     * 
+     */
+    private String targetType;
+    /**
      * @return The date and time the audit trail was created, in the format defined by RFC3339.
      * 
      */
@@ -290,6 +295,13 @@ public final class GetAuditTrailsAuditTrailCollectionItem {
         return this.targetId;
     }
     /**
+     * @return An optional filter to return audit trails for the specified target type.
+     * 
+     */
+    public String targetType() {
+        return this.targetType;
+    }
+    /**
      * @return The date and time the audit trail was created, in the format defined by RFC3339.
      * 
      */
@@ -362,6 +374,7 @@ public final class GetAuditTrailsAuditTrailCollectionItem {
         private String status;
         private Map<String,String> systemTags;
         private String targetId;
+        private String targetType;
         private String timeCreated;
         private String timeLastCollected;
         private String timeUpdated;
@@ -392,6 +405,7 @@ public final class GetAuditTrailsAuditTrailCollectionItem {
     	      this.status = defaults.status;
     	      this.systemTags = defaults.systemTags;
     	      this.targetId = defaults.targetId;
+    	      this.targetType = defaults.targetType;
     	      this.timeCreated = defaults.timeCreated;
     	      this.timeLastCollected = defaults.timeLastCollected;
     	      this.timeUpdated = defaults.timeUpdated;
@@ -569,6 +583,14 @@ public final class GetAuditTrailsAuditTrailCollectionItem {
             return this;
         }
         @CustomType.Setter
+        public Builder targetType(String targetType) {
+            if (targetType == null) {
+              throw new MissingRequiredPropertyException("GetAuditTrailsAuditTrailCollectionItem", "targetType");
+            }
+            this.targetType = targetType;
+            return this;
+        }
+        @CustomType.Setter
         public Builder timeCreated(String timeCreated) {
             if (timeCreated == null) {
               throw new MissingRequiredPropertyException("GetAuditTrailsAuditTrailCollectionItem", "timeCreated");
@@ -639,6 +661,7 @@ public final class GetAuditTrailsAuditTrailCollectionItem {
             _resultValue.status = status;
             _resultValue.systemTags = systemTags;
             _resultValue.targetId = targetId;
+            _resultValue.targetType = targetType;
             _resultValue.timeCreated = timeCreated;
             _resultValue.timeLastCollected = timeLastCollected;
             _resultValue.timeUpdated = timeUpdated;

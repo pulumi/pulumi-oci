@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -120,6 +121,21 @@ public final class SecurityPolicyDeploymentManagementState extends com.pulumi.re
      */
     public Optional<Output<String>> lifecycleDetails() {
         return Optional.ofNullable(this.lifecycleDetails);
+    }
+
+    /**
+     * (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+     * 
+     */
+    @Import(name="overridePolicyConditions")
+    private @Nullable Output<List<String>> overridePolicyConditions;
+
+    /**
+     * @return (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+     * 
+     */
+    public Optional<Output<List<String>>> overridePolicyConditions() {
+        return Optional.ofNullable(this.overridePolicyConditions);
     }
 
     /**
@@ -273,6 +289,7 @@ public final class SecurityPolicyDeploymentManagementState extends com.pulumi.re
         this.displayName = $.displayName;
         this.freeformTags = $.freeformTags;
         this.lifecycleDetails = $.lifecycleDetails;
+        this.overridePolicyConditions = $.overridePolicyConditions;
         this.refreshTrigger = $.refreshTrigger;
         this.securityPolicyId = $.securityPolicyId;
         this.state = $.state;
@@ -447,6 +464,37 @@ public final class SecurityPolicyDeploymentManagementState extends com.pulumi.re
          */
         public Builder lifecycleDetails(String lifecycleDetails) {
             return lifecycleDetails(Output.of(lifecycleDetails));
+        }
+
+        /**
+         * @param overridePolicyConditions (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder overridePolicyConditions(@Nullable Output<List<String>> overridePolicyConditions) {
+            $.overridePolicyConditions = overridePolicyConditions;
+            return this;
+        }
+
+        /**
+         * @param overridePolicyConditions (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder overridePolicyConditions(List<String> overridePolicyConditions) {
+            return overridePolicyConditions(Output.of(overridePolicyConditions));
+        }
+
+        /**
+         * @param overridePolicyConditions (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder overridePolicyConditions(String... overridePolicyConditions) {
+            return overridePolicyConditions(List.of(overridePolicyConditions));
         }
 
         /**

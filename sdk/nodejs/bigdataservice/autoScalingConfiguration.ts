@@ -58,6 +58,7 @@ import * as utilities from "../utilities";
  *         },
  *     },
  *     secretId: testSecret.id,
+ *     shape: autoScalingConfigurationShape,
  * });
  * ```
  *
@@ -148,11 +149,15 @@ export class AutoScalingConfiguration extends pulumi.CustomResource {
     declare public readonly policyDetails: pulumi.Output<outputs.BigDataService.AutoScalingConfigurationPolicyDetails>;
     /**
      * (Updatable) The secretId for the clusterAdminPassword.
+     */
+    declare public readonly secretId: pulumi.Output<string>;
+    /**
+     * (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `targetShape`; it does not replace the `policyDetails` definition. The service validates shape compatibility with the cluster and node type.
      *
      * ** IMPORTANT **
      * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
      */
-    declare public readonly secretId: pulumi.Output<string>;
+    declare public readonly shape: pulumi.Output<string>;
     /**
      * The state of the autoscale configuration.
      */
@@ -187,6 +192,7 @@ export class AutoScalingConfiguration extends pulumi.CustomResource {
             resourceInputs["policy"] = state?.policy;
             resourceInputs["policyDetails"] = state?.policyDetails;
             resourceInputs["secretId"] = state?.secretId;
+            resourceInputs["shape"] = state?.shape;
             resourceInputs["state"] = state?.state;
             resourceInputs["timeCreated"] = state?.timeCreated;
             resourceInputs["timeUpdated"] = state?.timeUpdated;
@@ -209,6 +215,7 @@ export class AutoScalingConfiguration extends pulumi.CustomResource {
             resourceInputs["policy"] = args?.policy;
             resourceInputs["policyDetails"] = args?.policyDetails;
             resourceInputs["secretId"] = args?.secretId;
+            resourceInputs["shape"] = args?.shape;
             resourceInputs["state"] = undefined /*out*/;
             resourceInputs["timeCreated"] = undefined /*out*/;
             resourceInputs["timeUpdated"] = undefined /*out*/;
@@ -264,11 +271,15 @@ export interface AutoScalingConfigurationState {
     policyDetails?: pulumi.Input<inputs.BigDataService.AutoScalingConfigurationPolicyDetails | undefined>;
     /**
      * (Updatable) The secretId for the clusterAdminPassword.
+     */
+    secretId?: pulumi.Input<string | undefined>;
+    /**
+     * (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `targetShape`; it does not replace the `policyDetails` definition. The service validates shape compatibility with the cluster and node type.
      *
      * ** IMPORTANT **
      * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
      */
-    secretId?: pulumi.Input<string | undefined>;
+    shape?: pulumi.Input<string | undefined>;
     /**
      * The state of the autoscale configuration.
      */
@@ -327,9 +338,13 @@ export interface AutoScalingConfigurationArgs {
     policyDetails?: pulumi.Input<inputs.BigDataService.AutoScalingConfigurationPolicyDetails | undefined>;
     /**
      * (Updatable) The secretId for the clusterAdminPassword.
+     */
+    secretId?: pulumi.Input<string | undefined>;
+    /**
+     * (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `targetShape`; it does not replace the `policyDetails` definition. The service validates shape compatibility with the cluster and node type.
      *
      * ** IMPORTANT **
      * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
      */
-    secretId?: pulumi.Input<string | undefined>;
+    shape?: pulumi.Input<string | undefined>;
 }

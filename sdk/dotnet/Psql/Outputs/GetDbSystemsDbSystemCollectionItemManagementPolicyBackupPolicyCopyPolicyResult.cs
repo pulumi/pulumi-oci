@@ -17,17 +17,8 @@ namespace Pulumi.Oci.Psql.Outputs
         /// The ID of the compartment in which to list resources.
         /// </summary>
         public readonly string CompartmentId;
-        /// <summary>
-        /// List of key ids of the remote regions
-        /// </summary>
         public readonly ImmutableArray<string> KmsKeyIds;
-        /// <summary>
-        /// List of region names of the remote region
-        /// </summary>
         public readonly ImmutableArray<string> Regions;
-        /// <summary>
-        /// Retention period in days of the backup copy.
-        /// </summary>
         public readonly int RetentionPeriod;
 
         [OutputConstructor]

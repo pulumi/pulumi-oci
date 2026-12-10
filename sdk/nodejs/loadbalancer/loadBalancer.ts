@@ -140,12 +140,19 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly freeformTags: pulumi.Output<{[key: string]: string}>;
     /**
+     * The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+     */
+    declare public /*out*/ readonly icmpBackendSetNames: pulumi.Output<string[]>;
+    /**
+     * The ICMP ping response configuration for the load balancer.
+     */
+    declare public /*out*/ readonly icmpConfigs: pulumi.Output<outputs.LoadBalancer.LoadBalancerIcmpConfig[]>;
+    /**
      * An array of IP addresses.
      */
     declare public /*out*/ readonly ipAddressDetails: pulumi.Output<outputs.LoadBalancer.LoadBalancerIpAddressDetail[]>;
     /**
      * An array of IP addresses. Deprecated: use ipAddressDetails instead
-     * *
      *
      * @deprecated The 'ip_addresses' field has been deprecated. Please use 'ip_address_details' instead.
      */
@@ -229,6 +236,10 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly requestIdHeader: pulumi.Output<string>;
     /**
+     * An array of reservedIP addresses.
+     */
+    declare public /*out*/ readonly reservedIpAddresses: pulumi.Output<outputs.LoadBalancer.LoadBalancerReservedIpAddress[]>;
+    /**
      * (Updatable) An array of reserved Ips. Pre-created public or private IP that will be used as the IP of this load balancer. This reserved IP will not be deleted when load balancer is deleted. This ip should not be already mapped to any other resource.
      */
     declare public readonly reservedIps: pulumi.Output<outputs.LoadBalancer.LoadBalancerReservedIp[] | undefined>;
@@ -281,6 +292,8 @@ export class LoadBalancer extends pulumi.CustomResource {
             resourceInputs["definedTags"] = state?.definedTags;
             resourceInputs["displayName"] = state?.displayName;
             resourceInputs["freeformTags"] = state?.freeformTags;
+            resourceInputs["icmpBackendSetNames"] = state?.icmpBackendSetNames;
+            resourceInputs["icmpConfigs"] = state?.icmpConfigs;
             resourceInputs["ipAddressDetails"] = state?.ipAddressDetails;
             resourceInputs["ipAddresses"] = state?.ipAddresses;
             resourceInputs["ipMode"] = state?.ipMode;
@@ -290,6 +303,7 @@ export class LoadBalancer extends pulumi.CustomResource {
             resourceInputs["isRequestIdEnabled"] = state?.isRequestIdEnabled;
             resourceInputs["networkSecurityGroupIds"] = state?.networkSecurityGroupIds;
             resourceInputs["requestIdHeader"] = state?.requestIdHeader;
+            resourceInputs["reservedIpAddresses"] = state?.reservedIpAddresses;
             resourceInputs["reservedIps"] = state?.reservedIps;
             resourceInputs["securityAttributes"] = state?.securityAttributes;
             resourceInputs["shape"] = state?.shape;
@@ -328,8 +342,11 @@ export class LoadBalancer extends pulumi.CustomResource {
             resourceInputs["shape"] = args?.shape;
             resourceInputs["shapeDetails"] = args?.shapeDetails;
             resourceInputs["subnetIds"] = args?.subnetIds;
+            resourceInputs["icmpBackendSetNames"] = undefined /*out*/;
+            resourceInputs["icmpConfigs"] = undefined /*out*/;
             resourceInputs["ipAddressDetails"] = undefined /*out*/;
             resourceInputs["ipAddresses"] = undefined /*out*/;
+            resourceInputs["reservedIpAddresses"] = undefined /*out*/;
             resourceInputs["state"] = undefined /*out*/;
             resourceInputs["systemTags"] = undefined /*out*/;
             resourceInputs["timeCreated"] = undefined /*out*/;
@@ -360,12 +377,19 @@ export interface LoadBalancerState {
      */
     freeformTags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
+     * The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+     */
+    icmpBackendSetNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The ICMP ping response configuration for the load balancer.
+     */
+    icmpConfigs?: pulumi.Input<pulumi.Input<inputs.LoadBalancer.LoadBalancerIcmpConfig>[] | undefined>;
+    /**
      * An array of IP addresses.
      */
     ipAddressDetails?: pulumi.Input<pulumi.Input<inputs.LoadBalancer.LoadBalancerIpAddressDetail>[] | undefined>;
     /**
      * An array of IP addresses. Deprecated: use ipAddressDetails instead
-     * *
      *
      * @deprecated The 'ip_addresses' field has been deprecated. Please use 'ip_address_details' instead.
      */
@@ -448,6 +472,10 @@ export interface LoadBalancerState {
      * * Setting the header name to "" will set it to the default: X-Request-Id.
      */
     requestIdHeader?: pulumi.Input<string | undefined>;
+    /**
+     * An array of reservedIP addresses.
+     */
+    reservedIpAddresses?: pulumi.Input<pulumi.Input<inputs.LoadBalancer.LoadBalancerReservedIpAddress>[] | undefined>;
     /**
      * (Updatable) An array of reserved Ips. Pre-created public or private IP that will be used as the IP of this load balancer. This reserved IP will not be deleted when load balancer is deleted. This ip should not be already mapped to any other resource.
      */

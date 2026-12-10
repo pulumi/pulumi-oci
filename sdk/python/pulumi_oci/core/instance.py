@@ -42,6 +42,7 @@ class InstanceArgs:
                  instance_options: pulumi.Input[Optional['InstanceInstanceOptionsArgs']] = None,
                  ipxe_script: pulumi.Input[Optional[_builtins.str]] = None,
                  is_ai_enterprise_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_local_nvme_data_loss_acknowledged: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_pv_encryption_in_transit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  launch_options: pulumi.Input[Optional['InstanceLaunchOptionsArgs']] = None,
                  launch_volume_attachments: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceLaunchVolumeAttachmentArgs']]]] = None,
@@ -111,6 +112,7 @@ class InstanceArgs:
                
                For more information about iPXE, see http://ipxe.org.
         :param pulumi.Input[_builtins.bool] is_ai_enterprise_enabled: (Updatable) Whether to enable AI enterprise on the instance.
+        :param pulumi.Input[_builtins.bool] is_local_nvme_data_loss_acknowledged: (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
         :param pulumi.Input[_builtins.bool] is_pv_encryption_in_transit_enabled: Whether to enable in-transit encryption for the data volume's paravirtualized attachment. The default value is false. Use this field only during create. To update use `is_pv_encryption_in_transit_enabled` under `launch_options` instead.
         :param pulumi.Input['InstanceLaunchOptionsArgs'] launch_options: (Updatable) Options for tuning the compatibility and performance of VM shapes. The values that you specify override any default values.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceLaunchVolumeAttachmentArgs']]] launch_volume_attachments: Volume attachments to create as part of the launch instance operation.
@@ -172,10 +174,7 @@ class InstanceArgs:
                
                Each shape only supports certain configurable values. If the values that you provide are not valid for the specified `shape`, an error is returned.
         :param pulumi.Input['InstanceSourceDetailsArgs'] source_details: (Updatable)
-        :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-               
-               ** IMPORTANT **
-               Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        :param pulumi.Input[_builtins.str] state: (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
         :param pulumi.Input[_builtins.str] subnet_id: Deprecated. Instead use `subnetId` in [CreateVnicDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVnicDetails/). At least one of them is required; if you provide both, the values must match.
         """
         pulumi.set(__self__, "availability_domain", availability_domain)
@@ -224,6 +223,8 @@ class InstanceArgs:
             pulumi.set(__self__, "ipxe_script", ipxe_script)
         if is_ai_enterprise_enabled is not None:
             pulumi.set(__self__, "is_ai_enterprise_enabled", is_ai_enterprise_enabled)
+        if is_local_nvme_data_loss_acknowledged is not None:
+            pulumi.set(__self__, "is_local_nvme_data_loss_acknowledged", is_local_nvme_data_loss_acknowledged)
         if is_pv_encryption_in_transit_enabled is not None:
             pulumi.set(__self__, "is_pv_encryption_in_transit_enabled", is_pv_encryption_in_transit_enabled)
         if launch_options is not None:
@@ -545,6 +546,18 @@ class InstanceArgs:
         pulumi.set(self, "is_ai_enterprise_enabled", value)
 
     @_builtins.property
+    @pulumi.getter(name="isLocalNvmeDataLossAcknowledged")
+    def is_local_nvme_data_loss_acknowledged(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+        """
+        return pulumi.get(self, "is_local_nvme_data_loss_acknowledged")
+
+    @is_local_nvme_data_loss_acknowledged.setter
+    def is_local_nvme_data_loss_acknowledged(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_local_nvme_data_loss_acknowledged", value)
+
+    @_builtins.property
     @pulumi.getter(name="isPvEncryptionInTransitEnabled")
     def is_pv_encryption_in_transit_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -761,10 +774,7 @@ class InstanceArgs:
     @pulumi.getter
     def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-
-        ** IMPORTANT **
-        Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
         """
         return pulumi.get(self, "state")
 
@@ -821,6 +831,7 @@ class _InstanceState:
                  ipxe_script: pulumi.Input[Optional[_builtins.str]] = None,
                  is_ai_enterprise_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_cross_numa_node: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_local_nvme_data_loss_acknowledged: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_pv_encryption_in_transit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  launch_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  launch_options: pulumi.Input[Optional['InstanceLaunchOptionsArgs']] = None,
@@ -900,6 +911,7 @@ class _InstanceState:
                For more information about iPXE, see http://ipxe.org.
         :param pulumi.Input[_builtins.bool] is_ai_enterprise_enabled: (Updatable) Whether to enable AI enterprise on the instance.
         :param pulumi.Input[_builtins.bool] is_cross_numa_node: Whether the instance’s OCPUs and memory are distributed across multiple NUMA nodes.
+        :param pulumi.Input[_builtins.bool] is_local_nvme_data_loss_acknowledged: (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
         :param pulumi.Input[_builtins.bool] is_pv_encryption_in_transit_enabled: Whether to enable in-transit encryption for the data volume's paravirtualized attachment. The default value is false. Use this field only during create. To update use `is_pv_encryption_in_transit_enabled` under `launch_options` instead.
         :param pulumi.Input[_builtins.str] launch_mode: Specifies the configuration mode for launching virtual machine (VM) instances. The configuration modes are:
                * `NATIVE` - VM instances launch with iSCSI boot and VFIO devices. The default value for platform images.
@@ -971,10 +983,7 @@ class _InstanceState:
                
                Each shape only supports certain configurable values. If the values that you provide are not valid for the specified `shape`, an error is returned.
         :param pulumi.Input['InstanceSourceDetailsArgs'] source_details: (Updatable)
-        :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-               
-               ** IMPORTANT **
-               Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        :param pulumi.Input[_builtins.str] state: (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
         :param pulumi.Input[_builtins.str] subnet_id: Deprecated. Instead use `subnetId` in [CreateVnicDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVnicDetails/). At least one of them is required; if you provide both, the values must match.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] time_created: The date and time the instance was created, in the format defined by [RFC3339](https://tools.ietf.org/html/rfc3339).  Example: `2016-08-25T21:10:29.600Z`
@@ -1032,6 +1041,8 @@ class _InstanceState:
             pulumi.set(__self__, "is_ai_enterprise_enabled", is_ai_enterprise_enabled)
         if is_cross_numa_node is not None:
             pulumi.set(__self__, "is_cross_numa_node", is_cross_numa_node)
+        if is_local_nvme_data_loss_acknowledged is not None:
+            pulumi.set(__self__, "is_local_nvme_data_loss_acknowledged", is_local_nvme_data_loss_acknowledged)
         if is_pv_encryption_in_transit_enabled is not None:
             pulumi.set(__self__, "is_pv_encryption_in_transit_enabled", is_pv_encryption_in_transit_enabled)
         if launch_mode is not None:
@@ -1393,6 +1404,18 @@ class _InstanceState:
         pulumi.set(self, "is_cross_numa_node", value)
 
     @_builtins.property
+    @pulumi.getter(name="isLocalNvmeDataLossAcknowledged")
+    def is_local_nvme_data_loss_acknowledged(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+        """
+        return pulumi.get(self, "is_local_nvme_data_loss_acknowledged")
+
+    @is_local_nvme_data_loss_acknowledged.setter
+    def is_local_nvme_data_loss_acknowledged(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_local_nvme_data_loss_acknowledged", value)
+
+    @_builtins.property
     @pulumi.getter(name="isPvEncryptionInTransitEnabled")
     def is_pv_encryption_in_transit_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -1674,10 +1697,7 @@ class _InstanceState:
     @pulumi.getter
     def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-
-        ** IMPORTANT **
-        Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
         """
         return pulumi.get(self, "state")
 
@@ -1771,6 +1791,7 @@ class Instance(pulumi.CustomResource):
                  instance_options: pulumi.Input[Optional[Union['InstanceInstanceOptionsArgs', 'InstanceInstanceOptionsArgsDict', 'outputs.InstanceInstanceOptions']]] = None,
                  ipxe_script: pulumi.Input[Optional[_builtins.str]] = None,
                  is_ai_enterprise_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_local_nvme_data_loss_acknowledged: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_pv_encryption_in_transit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  launch_options: pulumi.Input[Optional[Union['InstanceLaunchOptionsArgs', 'InstanceLaunchOptionsArgsDict', 'outputs.InstanceLaunchOptions']]] = None,
                  launch_volume_attachments: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceLaunchVolumeAttachmentArgs', 'InstanceLaunchVolumeAttachmentArgsDict', 'outputs.InstanceLaunchVolumeAttachment']]]]] = None,
@@ -2063,6 +2084,7 @@ class Instance(pulumi.CustomResource):
                
                For more information about iPXE, see http://ipxe.org.
         :param pulumi.Input[_builtins.bool] is_ai_enterprise_enabled: (Updatable) Whether to enable AI enterprise on the instance.
+        :param pulumi.Input[_builtins.bool] is_local_nvme_data_loss_acknowledged: (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
         :param pulumi.Input[_builtins.bool] is_pv_encryption_in_transit_enabled: Whether to enable in-transit encryption for the data volume's paravirtualized attachment. The default value is false. Use this field only during create. To update use `is_pv_encryption_in_transit_enabled` under `launch_options` instead.
         :param pulumi.Input[Union['InstanceLaunchOptionsArgs', 'InstanceLaunchOptionsArgsDict', 'outputs.InstanceLaunchOptions']] launch_options: (Updatable) Options for tuning the compatibility and performance of VM shapes. The values that you specify override any default values.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceLaunchVolumeAttachmentArgs', 'InstanceLaunchVolumeAttachmentArgsDict', 'outputs.InstanceLaunchVolumeAttachment']]]] launch_volume_attachments: Volume attachments to create as part of the launch instance operation.
@@ -2124,10 +2146,7 @@ class Instance(pulumi.CustomResource):
                
                Each shape only supports certain configurable values. If the values that you provide are not valid for the specified `shape`, an error is returned.
         :param pulumi.Input[Union['InstanceSourceDetailsArgs', 'InstanceSourceDetailsArgsDict', 'outputs.InstanceSourceDetails']] source_details: (Updatable)
-        :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-               
-               ** IMPORTANT **
-               Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        :param pulumi.Input[_builtins.str] state: (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
         :param pulumi.Input[_builtins.str] subnet_id: Deprecated. Instead use `subnetId` in [CreateVnicDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVnicDetails/). At least one of them is required; if you provide both, the values must match.
         """
         ...
@@ -2395,6 +2414,7 @@ class Instance(pulumi.CustomResource):
                  instance_options: pulumi.Input[Optional[Union['InstanceInstanceOptionsArgs', 'InstanceInstanceOptionsArgsDict', 'outputs.InstanceInstanceOptions']]] = None,
                  ipxe_script: pulumi.Input[Optional[_builtins.str]] = None,
                  is_ai_enterprise_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_local_nvme_data_loss_acknowledged: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_pv_encryption_in_transit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  launch_options: pulumi.Input[Optional[Union['InstanceLaunchOptionsArgs', 'InstanceLaunchOptionsArgsDict', 'outputs.InstanceLaunchOptions']]] = None,
                  launch_volume_attachments: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceLaunchVolumeAttachmentArgs', 'InstanceLaunchVolumeAttachmentArgsDict', 'outputs.InstanceLaunchVolumeAttachment']]]]] = None,
@@ -2446,6 +2466,7 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["instance_options"] = instance_options
             __props__.__dict__["ipxe_script"] = ipxe_script
             __props__.__dict__["is_ai_enterprise_enabled"] = is_ai_enterprise_enabled
+            __props__.__dict__["is_local_nvme_data_loss_acknowledged"] = is_local_nvme_data_loss_acknowledged
             __props__.__dict__["is_pv_encryption_in_transit_enabled"] = is_pv_encryption_in_transit_enabled
             __props__.__dict__["launch_options"] = launch_options
             __props__.__dict__["launch_volume_attachments"] = launch_volume_attachments
@@ -2506,6 +2527,7 @@ class Instance(pulumi.CustomResource):
             ipxe_script: pulumi.Input[Optional[_builtins.str]] = None,
             is_ai_enterprise_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             is_cross_numa_node: pulumi.Input[Optional[_builtins.bool]] = None,
+            is_local_nvme_data_loss_acknowledged: pulumi.Input[Optional[_builtins.bool]] = None,
             is_pv_encryption_in_transit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             launch_mode: pulumi.Input[Optional[_builtins.str]] = None,
             launch_options: pulumi.Input[Optional[Union['InstanceLaunchOptionsArgs', 'InstanceLaunchOptionsArgsDict', 'outputs.InstanceLaunchOptions']]] = None,
@@ -2589,6 +2611,7 @@ class Instance(pulumi.CustomResource):
                For more information about iPXE, see http://ipxe.org.
         :param pulumi.Input[_builtins.bool] is_ai_enterprise_enabled: (Updatable) Whether to enable AI enterprise on the instance.
         :param pulumi.Input[_builtins.bool] is_cross_numa_node: Whether the instance’s OCPUs and memory are distributed across multiple NUMA nodes.
+        :param pulumi.Input[_builtins.bool] is_local_nvme_data_loss_acknowledged: (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
         :param pulumi.Input[_builtins.bool] is_pv_encryption_in_transit_enabled: Whether to enable in-transit encryption for the data volume's paravirtualized attachment. The default value is false. Use this field only during create. To update use `is_pv_encryption_in_transit_enabled` under `launch_options` instead.
         :param pulumi.Input[_builtins.str] launch_mode: Specifies the configuration mode for launching virtual machine (VM) instances. The configuration modes are:
                * `NATIVE` - VM instances launch with iSCSI boot and VFIO devices. The default value for platform images.
@@ -2660,10 +2683,7 @@ class Instance(pulumi.CustomResource):
                
                Each shape only supports certain configurable values. If the values that you provide are not valid for the specified `shape`, an error is returned.
         :param pulumi.Input[Union['InstanceSourceDetailsArgs', 'InstanceSourceDetailsArgsDict', 'outputs.InstanceSourceDetails']] source_details: (Updatable)
-        :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-               
-               ** IMPORTANT **
-               Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        :param pulumi.Input[_builtins.str] state: (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
         :param pulumi.Input[_builtins.str] subnet_id: Deprecated. Instead use `subnetId` in [CreateVnicDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVnicDetails/). At least one of them is required; if you provide both, the values must match.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] time_created: The date and time the instance was created, in the format defined by [RFC3339](https://tools.ietf.org/html/rfc3339).  Example: `2016-08-25T21:10:29.600Z`
@@ -2696,6 +2716,7 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["ipxe_script"] = ipxe_script
         __props__.__dict__["is_ai_enterprise_enabled"] = is_ai_enterprise_enabled
         __props__.__dict__["is_cross_numa_node"] = is_cross_numa_node
+        __props__.__dict__["is_local_nvme_data_loss_acknowledged"] = is_local_nvme_data_loss_acknowledged
         __props__.__dict__["is_pv_encryption_in_transit_enabled"] = is_pv_encryption_in_transit_enabled
         __props__.__dict__["launch_mode"] = launch_mode
         __props__.__dict__["launch_options"] = launch_options
@@ -2749,6 +2770,7 @@ class Instance(pulumi.CustomResource):
             ipxe_script: pulumi.Input[Optional[_builtins.str]] = None,
             is_ai_enterprise_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             is_cross_numa_node: pulumi.Input[Optional[_builtins.bool]] = None,
+            is_local_nvme_data_loss_acknowledged: pulumi.Input[Optional[_builtins.bool]] = None,
             is_pv_encryption_in_transit_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             launch_mode: pulumi.Input[Optional[_builtins.str]] = None,
             launch_options: pulumi.Input[Optional[Union['InstanceLaunchOptionsArgs', 'InstanceLaunchOptionsArgsDict', 'outputs.InstanceLaunchOptions']]] = None,
@@ -2798,6 +2820,7 @@ class Instance(pulumi.CustomResource):
         __props__["ipxeScript"] = ipxe_script
         __props__["isAiEnterpriseEnabled"] = is_ai_enterprise_enabled
         __props__["isCrossNumaNode"] = is_cross_numa_node
+        __props__["isLocalNvmeDataLossAcknowledged"] = is_local_nvme_data_loss_acknowledged
         __props__["isPvEncryptionInTransitEnabled"] = is_pv_encryption_in_transit_enabled
         __props__["launchMode"] = launch_mode
         __props__["launchOptions"] = launch_options
@@ -3040,6 +3063,14 @@ class Instance(pulumi.CustomResource):
         return pulumi.get(self, "is_cross_numa_node")
 
     @_builtins.property
+    @pulumi.getter(name="isLocalNvmeDataLossAcknowledged")
+    def is_local_nvme_data_loss_acknowledged(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+        """
+        return pulumi.get(self, "is_local_nvme_data_loss_acknowledged")
+
+    @_builtins.property
     @pulumi.getter(name="isPvEncryptionInTransitEnabled")
     def is_pv_encryption_in_transit_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
@@ -3245,10 +3276,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def state(self) -> pulumi.Output[_builtins.str]:
         """
-        (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-
-        ** IMPORTANT **
-        Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
         """
         return pulumi.get(self, "state")
 

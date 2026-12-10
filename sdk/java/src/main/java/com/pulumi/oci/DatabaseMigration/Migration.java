@@ -18,6 +18,7 @@ import com.pulumi.oci.DatabaseMigration.outputs.MigrationHubDetails;
 import com.pulumi.oci.DatabaseMigration.outputs.MigrationIncludeObject;
 import com.pulumi.oci.DatabaseMigration.outputs.MigrationInitialLoadSettings;
 import com.pulumi.oci.Utilities;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -99,6 +100,8 @@ import javax.annotation.Nullable;
  *             .dataTransferMediumDetails(MigrationDataTransferMediumDetailsArgs.builder()
  *                 .type(migrationDataTransferMediumDetailsType)
  *                 .accessKeyId(testKey.get("id"))
+ *                 .bucket(migrationDataTransferMediumDetailsBucket)
+ *                 .containerName(migrationDataTransferMediumDetailsContainerName)
  *                 .name(migrationDataTransferMediumDetailsName)
  *                 .objectStorageBucket(MigrationDataTransferMediumDetailsObjectStorageBucketArgs.builder()
  *                     .bucket(migrationDataTransferMediumDetailsObjectStorageBucketBucket)
@@ -106,12 +109,15 @@ import javax.annotation.Nullable;
  *                     .build())
  *                 .region(migrationDataTransferMediumDetailsRegion)
  *                 .secretAccessKey(migrationDataTransferMediumDetailsSecretAccessKey)
+ *                 .secretAccessKeySecretId(testSecret.get("id"))
  *                 .sharedStorageMountTargetId(testMountTarget.get("id"))
  *                 .source(MigrationDataTransferMediumDetailsSourceArgs.builder()
  *                     .kind(migrationDataTransferMediumDetailsSourceKind)
  *                     .ociHome(migrationDataTransferMediumDetailsSourceOciHome)
  *                     .walletLocation(migrationDataTransferMediumDetailsSourceWalletLocation)
  *                     .build())
+ *                 .storageAccountKeySecretId(testSecret.get("id"))
+ *                 .storageAccountName(migrationDataTransferMediumDetailsStorageAccountName)
  *                 .target(MigrationDataTransferMediumDetailsTargetArgs.builder()
  *                     .kind(migrationDataTransferMediumDetailsTargetKind)
  *                     .ociHome(migrationDataTransferMediumDetailsTargetOciHome)
@@ -475,6 +481,20 @@ public class Migration extends com.pulumi.resources.CustomResource {
      */
     public Output<String> lifecycleDetails() {
         return this.lifecycleDetails;
+    }
+    /**
+     * (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+     * 
+     */
+    @Export(name="runDataVerificationTrigger", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> runDataVerificationTrigger;
+
+    /**
+     * @return (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+     * 
+     */
+    public Output<Optional<Integer>> runDataVerificationTrigger() {
+        return Codegen.optional(this.runDataVerificationTrigger);
     }
     /**
      * (Updatable) The OCID of the resource being referenced.

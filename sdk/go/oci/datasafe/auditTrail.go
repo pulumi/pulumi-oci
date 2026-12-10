@@ -70,8 +70,10 @@ type AuditTrail struct {
 	Status pulumi.StringOutput `pulumi:"status"`
 	// System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
 	SystemTags pulumi.StringMapOutput `pulumi:"systemTags"`
-	// The OCID of the Data Safe target for which the audit trail is created.
+	// The OCID of the target database or target database group for which the audit trail is created.
 	TargetId pulumi.StringOutput `pulumi:"targetId"`
+	// The resource type that is represented by the audit trail.
+	TargetType pulumi.StringOutput `pulumi:"targetType"`
 	// The date and time the audit trail was created, in the format defined by RFC3339.
 	TimeCreated pulumi.StringOutput `pulumi:"timeCreated"`
 	// The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
@@ -160,8 +162,10 @@ type auditTrailState struct {
 	Status *string `pulumi:"status"`
 	// System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
 	SystemTags map[string]string `pulumi:"systemTags"`
-	// The OCID of the Data Safe target for which the audit trail is created.
+	// The OCID of the target database or target database group for which the audit trail is created.
 	TargetId *string `pulumi:"targetId"`
+	// The resource type that is represented by the audit trail.
+	TargetType *string `pulumi:"targetType"`
 	// The date and time the audit trail was created, in the format defined by RFC3339.
 	TimeCreated *string `pulumi:"timeCreated"`
 	// The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
@@ -218,8 +222,10 @@ type AuditTrailState struct {
 	Status pulumi.StringPtrInput
 	// System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
 	SystemTags pulumi.StringMapInput
-	// The OCID of the Data Safe target for which the audit trail is created.
+	// The OCID of the target database or target database group for which the audit trail is created.
 	TargetId pulumi.StringPtrInput
+	// The resource type that is represented by the audit trail.
+	TargetType pulumi.StringPtrInput
 	// The date and time the audit trail was created, in the format defined by RFC3339.
 	TimeCreated pulumi.StringPtrInput
 	// The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
@@ -478,9 +484,14 @@ func (o AuditTrailOutput) SystemTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *AuditTrail) pulumi.StringMapOutput { return v.SystemTags }).(pulumi.StringMapOutput)
 }
 
-// The OCID of the Data Safe target for which the audit trail is created.
+// The OCID of the target database or target database group for which the audit trail is created.
 func (o AuditTrailOutput) TargetId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AuditTrail) pulumi.StringOutput { return v.TargetId }).(pulumi.StringOutput)
+}
+
+// The resource type that is represented by the audit trail.
+func (o AuditTrailOutput) TargetType() pulumi.StringOutput {
+	return o.ApplyT(func(v *AuditTrail) pulumi.StringOutput { return v.TargetType }).(pulumi.StringOutput)
 }
 
 // The date and time the audit trail was created, in the format defined by RFC3339.

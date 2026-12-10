@@ -14,7 +14,7 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type OciCacheConfigSetConfigurationDetails struct {
-	// List of ConfigurationInfo objects.
+	// Set of ConfigurationInfo objects. Item ordering is not significant.
 	Items []OciCacheConfigSetConfigurationDetailsItem `pulumi:"items"`
 }
 
@@ -30,7 +30,7 @@ type OciCacheConfigSetConfigurationDetailsInput interface {
 }
 
 type OciCacheConfigSetConfigurationDetailsArgs struct {
-	// List of ConfigurationInfo objects.
+	// Set of ConfigurationInfo objects. Item ordering is not significant.
 	Items OciCacheConfigSetConfigurationDetailsItemArrayInput `pulumi:"items"`
 }
 
@@ -111,7 +111,7 @@ func (o OciCacheConfigSetConfigurationDetailsOutput) ToOciCacheConfigSetConfigur
 	}).(OciCacheConfigSetConfigurationDetailsPtrOutput)
 }
 
-// List of ConfigurationInfo objects.
+// Set of ConfigurationInfo objects. Item ordering is not significant.
 func (o OciCacheConfigSetConfigurationDetailsOutput) Items() OciCacheConfigSetConfigurationDetailsItemArrayOutput {
 	return o.ApplyT(func(v OciCacheConfigSetConfigurationDetails) []OciCacheConfigSetConfigurationDetailsItem {
 		return v.Items
@@ -142,7 +142,7 @@ func (o OciCacheConfigSetConfigurationDetailsPtrOutput) Elem() OciCacheConfigSet
 	}).(OciCacheConfigSetConfigurationDetailsOutput)
 }
 
-// List of ConfigurationInfo objects.
+// Set of ConfigurationInfo objects. Item ordering is not significant.
 func (o OciCacheConfigSetConfigurationDetailsPtrOutput) Items() OciCacheConfigSetConfigurationDetailsItemArrayOutput {
 	return o.ApplyT(func(v *OciCacheConfigSetConfigurationDetails) []OciCacheConfigSetConfigurationDetailsItem {
 		if v == nil {

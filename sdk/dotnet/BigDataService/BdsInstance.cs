@@ -127,6 +127,8 @@ namespace Pulumi.Oci.BigDataService
     ///             BdsVersion = bdsInstanceBdsClusterVersionSummaryBdsVersion,
     ///             OdhVersion = bdsInstanceBdsClusterVersionSummaryOdhVersion,
     ///         },
+    ///         MoveInstancesIntoCapacityReservationTrigger = 0,
+    ///         MoveInstancesOutOfCapacityReservationTrigger = 0,
     ///         BootstrapScriptUrl = bdsInstanceBootstrapScriptUrl,
     ///         ClusterProfile = bdsInstanceClusterProfile,
     ///         DefinedTags = bdsInstanceDefinedTags,
@@ -205,7 +207,7 @@ namespace Pulumi.Oci.BigDataService
         public Output<string> ClusterPublicKey { get; private set; } = null!;
 
         /// <summary>
-        /// Version of the Hadoop distribution
+        /// Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `BdsClusterVersionSummary` values supported by the service.
         /// </summary>
         [Output("clusterVersion")]
         public Output<string> ClusterVersion { get; private set; } = null!;
@@ -283,7 +285,7 @@ namespace Pulumi.Oci.BigDataService
         public Output<bool?> IsKafkaConfigured { get; private set; } = null!;
 
         /// <summary>
-        /// Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+        /// (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
         /// </summary>
         [Output("isSecretReused")]
         public Output<bool> IsSecretReused { get; private set; } = null!;
@@ -319,13 +321,25 @@ namespace Pulumi.Oci.BigDataService
         public Output<Outputs.BdsInstanceMasterNode> MasterNode { get; private set; } = null!;
 
         /// <summary>
+        /// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+        /// </summary>
+        [Output("moveInstancesIntoCapacityReservationTrigger")]
+        public Output<int?> MoveInstancesIntoCapacityReservationTrigger { get; private set; } = null!;
+
+        /// <summary>
+        /// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+        /// </summary>
+        [Output("moveInstancesOutOfCapacityReservationTrigger")]
+        public Output<int?> MoveInstancesOutOfCapacityReservationTrigger { get; private set; } = null!;
+
+        /// <summary>
         /// Additional configuration of the user's network.
         /// </summary>
         [Output("networkConfig")]
         public Output<Outputs.BdsInstanceNetworkConfig> NetworkConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The list of nodes in the Big Data Service cluster.
+        /// The list of nodes in the cluster.
         /// </summary>
         [Output("nodes")]
         public Output<ImmutableArray<Outputs.BdsInstanceNode>> Nodes { get; private set; } = null!;
@@ -343,7 +357,7 @@ namespace Pulumi.Oci.BigDataService
         public Output<int> NumberOfNodesRequiringMaintenanceReboot { get; private set; } = null!;
 
         /// <summary>
-        /// (Updatable) The version of the patch to be updated.
+        /// (Updatable) The version of the patch to be updated. To patch a selected node, use `oci.BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `NodeIds`.
         /// </summary>
         [Output("osPatchVersion")]
         public Output<string?> OsPatchVersion { get; private set; } = null!;
@@ -354,6 +368,9 @@ namespace Pulumi.Oci.BigDataService
         [Output("removeNode")]
         public Output<string?> RemoveNode { get; private set; } = null!;
 
+        /// <summary>
+        /// (Updatable) A list of node OCIDs to remove from an active cluster.
+        /// </summary>
         [Output("removeNodes")]
         public Output<ImmutableArray<string>> RemoveNodes { get; private set; } = null!;
 
@@ -367,7 +384,7 @@ namespace Pulumi.Oci.BigDataService
         public Output<ImmutableArray<Outputs.BdsInstanceStartClusterShapeConfig>> StartClusterShapeConfigs { get; private set; } = null!;
 
         /// <summary>
-        /// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+        /// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
         /// </summary>
         [Output("state")]
         public Output<string> State { get; private set; } = null!;
@@ -517,7 +534,7 @@ namespace Pulumi.Oci.BigDataService
         public Input<string> ClusterPublicKey { get; set; } = null!;
 
         /// <summary>
-        /// Version of the Hadoop distribution
+        /// Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `BdsClusterVersionSummary` values supported by the service.
         /// </summary>
         [Input("clusterVersion", required: true)]
         public Input<string> ClusterVersion { get; set; } = null!;
@@ -607,7 +624,7 @@ namespace Pulumi.Oci.BigDataService
         public Input<bool>? IsKafkaConfigured { get; set; }
 
         /// <summary>
-        /// Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+        /// (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
         /// </summary>
         [Input("isSecretReused")]
         public Input<bool>? IsSecretReused { get; set; }
@@ -643,13 +660,25 @@ namespace Pulumi.Oci.BigDataService
         public Input<Inputs.BdsInstanceMasterNodeArgs> MasterNode { get; set; } = null!;
 
         /// <summary>
+        /// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+        /// </summary>
+        [Input("moveInstancesIntoCapacityReservationTrigger")]
+        public Input<int>? MoveInstancesIntoCapacityReservationTrigger { get; set; }
+
+        /// <summary>
+        /// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+        /// </summary>
+        [Input("moveInstancesOutOfCapacityReservationTrigger")]
+        public Input<int>? MoveInstancesOutOfCapacityReservationTrigger { get; set; }
+
+        /// <summary>
         /// Additional configuration of the user's network.
         /// </summary>
         [Input("networkConfig")]
         public Input<Inputs.BdsInstanceNetworkConfigArgs>? NetworkConfig { get; set; }
 
         /// <summary>
-        /// (Updatable) The version of the patch to be updated.
+        /// (Updatable) The version of the patch to be updated. To patch a selected node, use `oci.BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `NodeIds`.
         /// </summary>
         [Input("osPatchVersion")]
         public Input<string>? OsPatchVersion { get; set; }
@@ -662,6 +691,10 @@ namespace Pulumi.Oci.BigDataService
 
         [Input("removeNodes")]
         private InputList<string>? _removeNodes;
+
+        /// <summary>
+        /// (Updatable) A list of node OCIDs to remove from an active cluster.
+        /// </summary>
         public InputList<string> RemoveNodes
         {
             get => _removeNodes ?? (_removeNodes = new InputList<string>());
@@ -683,7 +716,7 @@ namespace Pulumi.Oci.BigDataService
         }
 
         /// <summary>
-        /// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+        /// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
         /// </summary>
         [Input("state")]
         public Input<string>? State { get; set; }
@@ -785,7 +818,7 @@ namespace Pulumi.Oci.BigDataService
         public Input<string>? ClusterPublicKey { get; set; }
 
         /// <summary>
-        /// Version of the Hadoop distribution
+        /// Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `BdsClusterVersionSummary` values supported by the service.
         /// </summary>
         [Input("clusterVersion")]
         public Input<string>? ClusterVersion { get; set; }
@@ -881,7 +914,7 @@ namespace Pulumi.Oci.BigDataService
         public Input<bool>? IsKafkaConfigured { get; set; }
 
         /// <summary>
-        /// Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+        /// (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
         /// </summary>
         [Input("isSecretReused")]
         public Input<bool>? IsSecretReused { get; set; }
@@ -917,6 +950,18 @@ namespace Pulumi.Oci.BigDataService
         public Input<Inputs.BdsInstanceMasterNodeGetArgs>? MasterNode { get; set; }
 
         /// <summary>
+        /// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+        /// </summary>
+        [Input("moveInstancesIntoCapacityReservationTrigger")]
+        public Input<int>? MoveInstancesIntoCapacityReservationTrigger { get; set; }
+
+        /// <summary>
+        /// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+        /// </summary>
+        [Input("moveInstancesOutOfCapacityReservationTrigger")]
+        public Input<int>? MoveInstancesOutOfCapacityReservationTrigger { get; set; }
+
+        /// <summary>
         /// Additional configuration of the user's network.
         /// </summary>
         [Input("networkConfig")]
@@ -926,7 +971,7 @@ namespace Pulumi.Oci.BigDataService
         private InputList<Inputs.BdsInstanceNodeGetArgs>? _nodes;
 
         /// <summary>
-        /// The list of nodes in the Big Data Service cluster.
+        /// The list of nodes in the cluster.
         /// </summary>
         public InputList<Inputs.BdsInstanceNodeGetArgs> Nodes
         {
@@ -947,7 +992,7 @@ namespace Pulumi.Oci.BigDataService
         public Input<int>? NumberOfNodesRequiringMaintenanceReboot { get; set; }
 
         /// <summary>
-        /// (Updatable) The version of the patch to be updated.
+        /// (Updatable) The version of the patch to be updated. To patch a selected node, use `oci.BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `NodeIds`.
         /// </summary>
         [Input("osPatchVersion")]
         public Input<string>? OsPatchVersion { get; set; }
@@ -960,6 +1005,10 @@ namespace Pulumi.Oci.BigDataService
 
         [Input("removeNodes")]
         private InputList<string>? _removeNodes;
+
+        /// <summary>
+        /// (Updatable) A list of node OCIDs to remove from an active cluster.
+        /// </summary>
         public InputList<string> RemoveNodes
         {
             get => _removeNodes ?? (_removeNodes = new InputList<string>());
@@ -981,7 +1030,7 @@ namespace Pulumi.Oci.BigDataService
         }
 
         /// <summary>
-        /// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+        /// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
         /// </summary>
         [Input("state")]
         public Input<string>? State { get; set; }

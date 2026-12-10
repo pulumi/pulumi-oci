@@ -77,6 +77,13 @@ namespace Pulumi.Oci.DataSafe
     ///                 ScimFilter = reportDefinitionSummaryScimFilter,
     ///             },
     ///         },
+    ///         Attestations = new[]
+    ///         {
+    ///             new Oci.DataSafe.Inputs.ReportDefinitionAttestationArgs
+    ///             {
+    ///                 Text = reportDefinitionAttestationsText,
+    ///             },
+    ///         },
     ///         DefinedTags = 
     ///         {
     ///             { "Operations.CostCenter", "42" },
@@ -102,6 +109,12 @@ namespace Pulumi.Oci.DataSafe
     [OciResourceType("oci:DataSafe/reportDefinition:ReportDefinition")]
     public partial class ReportDefinition : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// (Updatable) Ordered attestation statements to persist with the report definition.
+        /// </summary>
+        [Output("attestations")]
+        public Output<ImmutableArray<Outputs.ReportDefinitionAttestation>> Attestations { get; private set; } = null!;
+
         /// <summary>
         /// Specifies the name of the category that this report belongs to.
         /// </summary>
@@ -316,6 +329,18 @@ namespace Pulumi.Oci.DataSafe
 
     public sealed class ReportDefinitionArgs : global::Pulumi.ResourceArgs
     {
+        [Input("attestations")]
+        private InputList<Inputs.ReportDefinitionAttestationArgs>? _attestations;
+
+        /// <summary>
+        /// (Updatable) Ordered attestation statements to persist with the report definition.
+        /// </summary>
+        public InputList<Inputs.ReportDefinitionAttestationArgs> Attestations
+        {
+            get => _attestations ?? (_attestations = new InputList<Inputs.ReportDefinitionAttestationArgs>());
+            set => _attestations = value;
+        }
+
         [Input("columnFilters", required: true)]
         private InputList<Inputs.ReportDefinitionColumnFilterArgs>? _columnFilters;
 
@@ -420,6 +445,18 @@ namespace Pulumi.Oci.DataSafe
 
     public sealed class ReportDefinitionState : global::Pulumi.ResourceArgs
     {
+        [Input("attestations")]
+        private InputList<Inputs.ReportDefinitionAttestationGetArgs>? _attestations;
+
+        /// <summary>
+        /// (Updatable) Ordered attestation statements to persist with the report definition.
+        /// </summary>
+        public InputList<Inputs.ReportDefinitionAttestationGetArgs> Attestations
+        {
+            get => _attestations ?? (_attestations = new InputList<Inputs.ReportDefinitionAttestationGetArgs>());
+            set => _attestations = value;
+        }
+
         /// <summary>
         /// Specifies the name of the category that this report belongs to.
         /// </summary>

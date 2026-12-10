@@ -113,10 +113,6 @@ public final class GetDbSystemsDbSystemCollectionItem {
      * 
      */
     private String lifecycleDetails;
-    /**
-     * @return PostgreSQL database system management policy.
-     * 
-     */
     private List<GetDbSystemsDbSystemCollectionItemManagementPolicy> managementPolicies;
     /**
      * @return Network details for the database system.
@@ -314,10 +310,6 @@ public final class GetDbSystemsDbSystemCollectionItem {
     public String lifecycleDetails() {
         return this.lifecycleDetails;
     }
-    /**
-     * @return PostgreSQL database system management policy.
-     * 
-     */
     public List<GetDbSystemsDbSystemCollectionItemManagementPolicy> managementPolicies() {
         return this.managementPolicies;
     }

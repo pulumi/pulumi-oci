@@ -70,6 +70,10 @@ export interface GetSecurityPolicyDeploymentResult {
      * Details about the current state of the security policy deployment in Data Safe.
      */
     readonly lifecycleDetails: string;
+    /**
+     * Specifies the policy conditions that can be overridden on the target during deployment.
+     */
+    readonly overridePolicyConditions: string[];
     readonly refreshTrigger: number;
     readonly securityPolicyDeploymentId: string;
     /**

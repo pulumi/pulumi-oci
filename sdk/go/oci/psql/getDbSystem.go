@@ -80,7 +80,7 @@ type LookupDbSystemResult struct {
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// Description of the database instance node.
 	Description string `pulumi:"description"`
-	// A user-friendly display name for the database instance node. Avoid entering confidential information.
+	// A user-friendly name for the autoscaling policy.
 	DisplayName    string  `pulumi:"displayName"`
 	ExcludedFields *string `pulumi:"excludedFields"`
 	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
@@ -214,7 +214,7 @@ func (o LookupDbSystemResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDbSystemResult) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// A user-friendly display name for the database instance node. Avoid entering confidential information.
+// A user-friendly name for the autoscaling policy.
 func (o LookupDbSystemResultOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDbSystemResult) string { return v.DisplayName }).(pulumi.StringOutput)
 }

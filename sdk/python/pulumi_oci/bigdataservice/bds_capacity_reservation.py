@@ -289,6 +289,8 @@ class BdsCapacityReservation(pulumi.CustomResource):
 
         Creates a reusable BDS capacity reservation resource.
 
+        To move an existing cluster's Compute instances into or out of reserved capacity, use the capacity-move triggers on `BigDataService.BdsInstance`. Moving into reserved capacity uses the reservations referenced by the cluster's current active BDS capacity reservation configuration.
+
         ## Example Usage
 
         ```python
@@ -340,6 +342,8 @@ class BdsCapacityReservation(pulumi.CustomResource):
         Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service
 
         Creates a reusable BDS capacity reservation resource.
+
+        To move an existing cluster's Compute instances into or out of reserved capacity, use the capacity-move triggers on `BigDataService.BdsInstance`. Moving into reserved capacity uses the reservations referenced by the cluster's current active BDS capacity reservation configuration.
 
         ## Example Usage
 

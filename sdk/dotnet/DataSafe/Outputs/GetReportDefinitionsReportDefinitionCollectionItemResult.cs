@@ -14,6 +14,10 @@ namespace Pulumi.Oci.DataSafe.Outputs
     public sealed class GetReportDefinitionsReportDefinitionCollectionItemResult
     {
         /// <summary>
+        /// Ordered attestation statements to persist with the report definition.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetReportDefinitionsReportDefinitionCollectionItemAttestationResult> Attestations;
+        /// <summary>
         /// An optional filter to return only resources that match the specified category.
         /// </summary>
         public readonly string Category;
@@ -132,6 +136,8 @@ namespace Pulumi.Oci.DataSafe.Outputs
 
         [OutputConstructor]
         private GetReportDefinitionsReportDefinitionCollectionItemResult(
+            ImmutableArray<Outputs.GetReportDefinitionsReportDefinitionCollectionItemAttestationResult> attestations,
+
             string category,
 
             ImmutableArray<Outputs.GetReportDefinitionsReportDefinitionCollectionItemColumnFilterResult> columnFilters,
@@ -190,6 +196,7 @@ namespace Pulumi.Oci.DataSafe.Outputs
 
             string timeUpdated)
         {
+            Attestations = attestations;
             Category = category;
             ColumnFilters = columnFilters;
             ColumnInfos = columnInfos;

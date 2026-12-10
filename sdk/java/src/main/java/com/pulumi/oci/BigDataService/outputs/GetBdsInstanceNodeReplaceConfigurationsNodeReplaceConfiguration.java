@@ -50,6 +50,11 @@ public final class GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurati
      */
     private String secretId;
     /**
+     * @return Shape used for node replacement, including the generic shape name when configured.
+     * 
+     */
+    private String shape;
+    /**
      * @return The state of the NodeReplaceConfiguration.
      * 
      */
@@ -119,6 +124,13 @@ public final class GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurati
         return this.secretId;
     }
     /**
+     * @return Shape used for node replacement, including the generic shape name when configured.
+     * 
+     */
+    public String shape() {
+        return this.shape;
+    }
+    /**
      * @return The state of the NodeReplaceConfiguration.
      * 
      */
@@ -157,6 +169,7 @@ public final class GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurati
         private List<GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurationLevelTypeDetail> levelTypeDetails;
         private String metricType;
         private String secretId;
+        private String shape;
         private String state;
         private String timeCreated;
         private String timeUpdated;
@@ -171,6 +184,7 @@ public final class GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurati
     	      this.levelTypeDetails = defaults.levelTypeDetails;
     	      this.metricType = defaults.metricType;
     	      this.secretId = defaults.secretId;
+    	      this.shape = defaults.shape;
     	      this.state = defaults.state;
     	      this.timeCreated = defaults.timeCreated;
     	      this.timeUpdated = defaults.timeUpdated;
@@ -244,6 +258,14 @@ public final class GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurati
             return this;
         }
         @CustomType.Setter
+        public Builder shape(String shape) {
+            if (shape == null) {
+              throw new MissingRequiredPropertyException("GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfiguration", "shape");
+            }
+            this.shape = shape;
+            return this;
+        }
+        @CustomType.Setter
         public Builder state(String state) {
             if (state == null) {
               throw new MissingRequiredPropertyException("GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfiguration", "state");
@@ -277,6 +299,7 @@ public final class GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurati
             _resultValue.levelTypeDetails = levelTypeDetails;
             _resultValue.metricType = metricType;
             _resultValue.secretId = secretId;
+            _resultValue.shape = shape;
             _resultValue.state = state;
             _resultValue.timeCreated = timeCreated;
             _resultValue.timeUpdated = timeUpdated;

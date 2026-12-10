@@ -132,6 +132,8 @@ public final class GetBdsInstancesBdsInstance {
      */
     private String kmsKeyId;
     private List<GetBdsInstancesBdsInstanceMasterNode> masterNodes;
+    private Integer moveInstancesIntoCapacityReservationTrigger;
+    private Integer moveInstancesOutOfCapacityReservationTrigger;
     /**
      * @return Additional configuration of the user&#39;s network.
      * 
@@ -348,6 +350,12 @@ public final class GetBdsInstancesBdsInstance {
     public List<GetBdsInstancesBdsInstanceMasterNode> masterNodes() {
         return this.masterNodes;
     }
+    public Integer moveInstancesIntoCapacityReservationTrigger() {
+        return this.moveInstancesIntoCapacityReservationTrigger;
+    }
+    public Integer moveInstancesOutOfCapacityReservationTrigger() {
+        return this.moveInstancesOutOfCapacityReservationTrigger;
+    }
     /**
      * @return Additional configuration of the user&#39;s network.
      * 
@@ -468,6 +476,8 @@ public final class GetBdsInstancesBdsInstance {
         private String kerberosRealmName;
         private String kmsKeyId;
         private List<GetBdsInstancesBdsInstanceMasterNode> masterNodes;
+        private Integer moveInstancesIntoCapacityReservationTrigger;
+        private Integer moveInstancesOutOfCapacityReservationTrigger;
         private List<GetBdsInstancesBdsInstanceNetworkConfig> networkConfigs;
         private List<GetBdsInstancesBdsInstanceNode> nodes;
         private Integer numberOfNodes;
@@ -515,6 +525,8 @@ public final class GetBdsInstancesBdsInstance {
     	      this.kerberosRealmName = defaults.kerberosRealmName;
     	      this.kmsKeyId = defaults.kmsKeyId;
     	      this.masterNodes = defaults.masterNodes;
+    	      this.moveInstancesIntoCapacityReservationTrigger = defaults.moveInstancesIntoCapacityReservationTrigger;
+    	      this.moveInstancesOutOfCapacityReservationTrigger = defaults.moveInstancesOutOfCapacityReservationTrigger;
     	      this.networkConfigs = defaults.networkConfigs;
     	      this.nodes = defaults.nodes;
     	      this.numberOfNodes = defaults.numberOfNodes;
@@ -792,6 +804,22 @@ public final class GetBdsInstancesBdsInstance {
             return masterNodes(List.of(masterNodes));
         }
         @CustomType.Setter
+        public Builder moveInstancesIntoCapacityReservationTrigger(Integer moveInstancesIntoCapacityReservationTrigger) {
+            if (moveInstancesIntoCapacityReservationTrigger == null) {
+              throw new MissingRequiredPropertyException("GetBdsInstancesBdsInstance", "moveInstancesIntoCapacityReservationTrigger");
+            }
+            this.moveInstancesIntoCapacityReservationTrigger = moveInstancesIntoCapacityReservationTrigger;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder moveInstancesOutOfCapacityReservationTrigger(Integer moveInstancesOutOfCapacityReservationTrigger) {
+            if (moveInstancesOutOfCapacityReservationTrigger == null) {
+              throw new MissingRequiredPropertyException("GetBdsInstancesBdsInstance", "moveInstancesOutOfCapacityReservationTrigger");
+            }
+            this.moveInstancesOutOfCapacityReservationTrigger = moveInstancesOutOfCapacityReservationTrigger;
+            return this;
+        }
+        @CustomType.Setter
         public Builder networkConfigs(List<GetBdsInstancesBdsInstanceNetworkConfig> networkConfigs) {
             if (networkConfigs == null) {
               throw new MissingRequiredPropertyException("GetBdsInstancesBdsInstance", "networkConfigs");
@@ -960,6 +988,8 @@ public final class GetBdsInstancesBdsInstance {
             _resultValue.kerberosRealmName = kerberosRealmName;
             _resultValue.kmsKeyId = kmsKeyId;
             _resultValue.masterNodes = masterNodes;
+            _resultValue.moveInstancesIntoCapacityReservationTrigger = moveInstancesIntoCapacityReservationTrigger;
+            _resultValue.moveInstancesOutOfCapacityReservationTrigger = moveInstancesOutOfCapacityReservationTrigger;
             _resultValue.networkConfigs = networkConfigs;
             _resultValue.nodes = nodes;
             _resultValue.numberOfNodes = numberOfNodes;

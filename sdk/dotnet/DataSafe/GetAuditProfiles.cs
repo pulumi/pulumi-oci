@@ -371,7 +371,7 @@ namespace Pulumi.Oci.DataSafe
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+        /// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings or  audit retention settings set at target database group level override the global settings.
         /// </summary>
         public readonly bool? IsOverrideGlobalRetentionSetting;
         /// <summary>

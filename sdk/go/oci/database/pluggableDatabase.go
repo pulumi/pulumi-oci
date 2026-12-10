@@ -86,6 +86,8 @@ type PluggableDatabase struct {
 	TdeWalletPassword pulumi.StringOutput `pulumi:"tdeWalletPassword"`
 	// The date and time the pluggable database was created.
 	TimeCreated pulumi.StringOutput `pulumi:"timeCreated"`
+	// (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+	WorkloadIdentityConfig PluggableDatabaseWorkloadIdentityConfigOutput `pulumi:"workloadIdentityConfig"`
 }
 
 // NewPluggableDatabase registers a new resource with the given unique name, arguments, and options.
@@ -194,6 +196,8 @@ type pluggableDatabaseState struct {
 	TdeWalletPassword *string `pulumi:"tdeWalletPassword"`
 	// The date and time the pluggable database was created.
 	TimeCreated *string `pulumi:"timeCreated"`
+	// (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+	WorkloadIdentityConfig *PluggableDatabaseWorkloadIdentityConfig `pulumi:"workloadIdentityConfig"`
 }
 
 type PluggableDatabaseState struct {
@@ -252,6 +256,8 @@ type PluggableDatabaseState struct {
 	TdeWalletPassword pulumi.StringPtrInput
 	// The date and time the pluggable database was created.
 	TimeCreated pulumi.StringPtrInput
+	// (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+	WorkloadIdentityConfig PluggableDatabaseWorkloadIdentityConfigPtrInput
 }
 
 func (PluggableDatabaseState) ElementType() reflect.Type {
@@ -296,6 +302,8 @@ type pluggableDatabaseArgs struct {
 	ShouldPdbAdminAccountBeLocked *bool `pulumi:"shouldPdbAdminAccountBeLocked"`
 	// The existing TDE wallet password of the CDB.
 	TdeWalletPassword *string `pulumi:"tdeWalletPassword"`
+	// (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+	WorkloadIdentityConfig *PluggableDatabaseWorkloadIdentityConfig `pulumi:"workloadIdentityConfig"`
 }
 
 // The set of arguments for constructing a PluggableDatabase resource.
@@ -331,6 +339,8 @@ type PluggableDatabaseArgs struct {
 	ShouldPdbAdminAccountBeLocked pulumi.BoolPtrInput
 	// The existing TDE wallet password of the CDB.
 	TdeWalletPassword pulumi.StringPtrInput
+	// (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+	WorkloadIdentityConfig PluggableDatabaseWorkloadIdentityConfigPtrInput
 }
 
 func (PluggableDatabaseArgs) ElementType() reflect.Type {
@@ -559,6 +569,13 @@ func (o PluggableDatabaseOutput) TdeWalletPassword() pulumi.StringOutput {
 // The date and time the pluggable database was created.
 func (o PluggableDatabaseOutput) TimeCreated() pulumi.StringOutput {
 	return o.ApplyT(func(v *PluggableDatabase) pulumi.StringOutput { return v.TimeCreated }).(pulumi.StringOutput)
+}
+
+// (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+func (o PluggableDatabaseOutput) WorkloadIdentityConfig() PluggableDatabaseWorkloadIdentityConfigOutput {
+	return o.ApplyT(func(v *PluggableDatabase) PluggableDatabaseWorkloadIdentityConfigOutput {
+		return v.WorkloadIdentityConfig
+	}).(PluggableDatabaseWorkloadIdentityConfigOutput)
 }
 
 type PluggableDatabaseArrayOutput struct{ *pulumi.OutputState }

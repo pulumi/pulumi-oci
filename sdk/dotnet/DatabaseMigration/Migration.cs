@@ -56,6 +56,8 @@ namespace Pulumi.Oci.DatabaseMigration
     ///         {
     ///             Type = migrationDataTransferMediumDetailsType,
     ///             AccessKeyId = testKey.Id,
+    ///             Bucket = migrationDataTransferMediumDetailsBucket,
+    ///             ContainerName = migrationDataTransferMediumDetailsContainerName,
     ///             Name = migrationDataTransferMediumDetailsName,
     ///             ObjectStorageBucket = new Oci.DatabaseMigration.Inputs.MigrationDataTransferMediumDetailsObjectStorageBucketArgs
     ///             {
@@ -64,6 +66,7 @@ namespace Pulumi.Oci.DatabaseMigration
     ///             },
     ///             Region = migrationDataTransferMediumDetailsRegion,
     ///             SecretAccessKey = migrationDataTransferMediumDetailsSecretAccessKey,
+    ///             SecretAccessKeySecretId = testSecret.Id,
     ///             SharedStorageMountTargetId = testMountTarget.Id,
     ///             Source = new Oci.DatabaseMigration.Inputs.MigrationDataTransferMediumDetailsSourceArgs
     ///             {
@@ -71,6 +74,8 @@ namespace Pulumi.Oci.DatabaseMigration
     ///                 OciHome = migrationDataTransferMediumDetailsSourceOciHome,
     ///                 WalletLocation = migrationDataTransferMediumDetailsSourceWalletLocation,
     ///             },
+    ///             StorageAccountKeySecretId = testSecret.Id,
+    ///             StorageAccountName = migrationDataTransferMediumDetailsStorageAccountName,
     ///             Target = new Oci.DatabaseMigration.Inputs.MigrationDataTransferMediumDetailsTargetArgs
     ///             {
     ///                 Kind = migrationDataTransferMediumDetailsTargetKind,
@@ -318,6 +323,12 @@ namespace Pulumi.Oci.DatabaseMigration
         public Output<string> LifecycleDetails { get; private set; } = null!;
 
         /// <summary>
+        /// (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+        /// </summary>
+        [Output("runDataVerificationTrigger")]
+        public Output<int?> RunDataVerificationTrigger { get; private set; } = null!;
+
+        /// <summary>
         /// (Updatable) The OCID of the resource being referenced.
         /// </summary>
         [Output("sourceContainerDatabaseConnectionId")]
@@ -559,6 +570,12 @@ namespace Pulumi.Oci.DatabaseMigration
         public Input<Inputs.MigrationInitialLoadSettingsArgs>? InitialLoadSettings { get; set; }
 
         /// <summary>
+        /// (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+        /// </summary>
+        [Input("runDataVerificationTrigger")]
+        public Input<int>? RunDataVerificationTrigger { get; set; }
+
+        /// <summary>
         /// (Updatable) The OCID of the resource being referenced.
         /// </summary>
         [Input("sourceContainerDatabaseConnectionId")]
@@ -736,6 +753,12 @@ namespace Pulumi.Oci.DatabaseMigration
         /// </summary>
         [Input("lifecycleDetails")]
         public Input<string>? LifecycleDetails { get; set; }
+
+        /// <summary>
+        /// (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+        /// </summary>
+        [Input("runDataVerificationTrigger")]
+        public Input<int>? RunDataVerificationTrigger { get; set; }
 
         /// <summary>
         /// (Updatable) The OCID of the resource being referenced.

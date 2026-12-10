@@ -58,6 +58,13 @@ public final class Config {
         return Codegen.objectProp("ignoreDefinedTags", TypeShape.<List<String>>builder(List.class).addParameter(String.class).build()).config(config).get();
     }
 /**
+ * (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+ * 
+ */
+    public Optional<String> okeWorkloadIdentityTokenPath() {
+        return Codegen.stringProp("okeWorkloadIdentityTokenPath").config(config).get();
+    }
+/**
  * (Optional) A PEM formatted RSA private key for the user.
  * A privateKey or a privateKeyPath must be provided if auth is set to &#39;ApiKey&#39;, ignored otherwise.
  * 

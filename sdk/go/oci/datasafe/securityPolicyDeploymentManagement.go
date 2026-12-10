@@ -46,6 +46,7 @@ import (
 //				FreeformTags: pulumi.StringMap{
 //					"Department": pulumi.String("Finance"),
 //				},
+//				OverridePolicyConditions: pulumi.Any(securityPolicyDeploymentManagementOverridePolicyConditions),
 //			})
 //			if err != nil {
 //				return err
@@ -76,6 +77,8 @@ type SecurityPolicyDeploymentManagement struct {
 	FreeformTags pulumi.StringMapOutput `pulumi:"freeformTags"`
 	// Details about the current state of the security policy deployment in Data Safe.
 	LifecycleDetails pulumi.StringOutput `pulumi:"lifecycleDetails"`
+	// (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+	OverridePolicyConditions pulumi.StringArrayOutput `pulumi:"overridePolicyConditions"`
 	// (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.
 	//
 	// ** IMPORTANT **
@@ -155,6 +158,8 @@ type securityPolicyDeploymentManagementState struct {
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// Details about the current state of the security policy deployment in Data Safe.
 	LifecycleDetails *string `pulumi:"lifecycleDetails"`
+	// (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+	OverridePolicyConditions []string `pulumi:"overridePolicyConditions"`
 	// (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.
 	//
 	// ** IMPORTANT **
@@ -193,6 +198,8 @@ type SecurityPolicyDeploymentManagementState struct {
 	FreeformTags pulumi.StringMapInput
 	// Details about the current state of the security policy deployment in Data Safe.
 	LifecycleDetails pulumi.StringPtrInput
+	// (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+	OverridePolicyConditions pulumi.StringArrayInput
 	// (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.
 	//
 	// ** IMPORTANT **
@@ -239,6 +246,8 @@ type securityPolicyDeploymentManagementArgs struct {
 	DisplayName *string `pulumi:"displayName"`
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
+	// (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+	OverridePolicyConditions []string `pulumi:"overridePolicyConditions"`
 	// (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.
 	//
 	// ** IMPORTANT **
@@ -266,6 +275,8 @@ type SecurityPolicyDeploymentManagementArgs struct {
 	DisplayName pulumi.StringPtrInput
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapInput
+	// (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+	OverridePolicyConditions pulumi.StringArrayInput
 	// (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.
 	//
 	// ** IMPORTANT **
@@ -399,6 +410,13 @@ func (o SecurityPolicyDeploymentManagementOutput) FreeformTags() pulumi.StringMa
 // Details about the current state of the security policy deployment in Data Safe.
 func (o SecurityPolicyDeploymentManagementOutput) LifecycleDetails() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecurityPolicyDeploymentManagement) pulumi.StringOutput { return v.LifecycleDetails }).(pulumi.StringOutput)
+}
+
+// (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+func (o SecurityPolicyDeploymentManagementOutput) OverridePolicyConditions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SecurityPolicyDeploymentManagement) pulumi.StringArrayOutput {
+		return v.OverridePolicyConditions
+	}).(pulumi.StringArrayOutput)
 }
 
 // (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.

@@ -48,6 +48,7 @@ __all__ = [
     'MaskingPoliciesMaskingColumnMaskingFormatFormatEntry',
     'MaskingPolicyColumnSource',
     'RegistrationPolicyConnectionOption',
+    'ReportDefinitionAttestation',
     'ReportDefinitionColumnFilter',
     'ReportDefinitionColumnInfo',
     'ReportDefinitionColumnSorting',
@@ -155,6 +156,10 @@ __all__ = [
     'GetAuditProfilesFilterResult',
     'GetAuditTrailAnalyticItemResult',
     'GetAuditTrailAnalyticItemDimensionResult',
+    'GetAuditTrailTrailDeviationsFilterResult',
+    'GetAuditTrailTrailDeviationsTrailDeviationCollectionResult',
+    'GetAuditTrailTrailDeviationsTrailDeviationCollectionItemResult',
+    'GetAuditTrailTrailDeviationsTrailDeviationCollectionItemDeviationItemResult',
     'GetAuditTrailsAuditTrailCollectionResult',
     'GetAuditTrailsAuditTrailCollectionItemResult',
     'GetAuditTrailsFilterResult',
@@ -292,6 +297,7 @@ __all__ = [
     'GetRegistrationPolicyTargetDatabasesFilterResult',
     'GetRegistrationPolicyTargetDatabasesRegistrationPolicyTargetDatabaseSummaryCollectionResult',
     'GetRegistrationPolicyTargetDatabasesRegistrationPolicyTargetDatabaseSummaryCollectionItemResult',
+    'GetReportDefinitionAttestationResult',
     'GetReportDefinitionColumnFilterResult',
     'GetReportDefinitionColumnInfoResult',
     'GetReportDefinitionColumnSortingResult',
@@ -299,6 +305,7 @@ __all__ = [
     'GetReportDefinitionsFilterResult',
     'GetReportDefinitionsReportDefinitionCollectionResult',
     'GetReportDefinitionsReportDefinitionCollectionItemResult',
+    'GetReportDefinitionsReportDefinitionCollectionItemAttestationResult',
     'GetReportDefinitionsReportDefinitionCollectionItemColumnFilterResult',
     'GetReportDefinitionsReportDefinitionCollectionItemColumnInfoResult',
     'GetReportDefinitionsReportDefinitionCollectionItemColumnSortingResult',
@@ -1449,6 +1456,8 @@ class AuditProfileAuditTrail(dict):
             suggest = "system_tags"
         elif key == "targetId":
             suggest = "target_id"
+        elif key == "targetType":
+            suggest = "target_type"
         elif key == "timeCreated":
             suggest = "time_created"
         elif key == "timeLastCollected":
@@ -1493,6 +1502,7 @@ class AuditProfileAuditTrail(dict):
                  status: Optional[_builtins.str] = None,
                  system_tags: Optional[Mapping[str, _builtins.str]] = None,
                  target_id: Optional[_builtins.str] = None,
+                 target_type: Optional[_builtins.str] = None,
                  time_created: Optional[_builtins.str] = None,
                  time_last_collected: Optional[_builtins.str] = None,
                  time_updated: Optional[_builtins.str] = None,
@@ -1519,6 +1529,7 @@ class AuditProfileAuditTrail(dict):
         :param _builtins.str status: The current sub-state of the audit trail.
         :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param _builtins.str target_id: The OCID of the target database or target database group for which the audit profile is created.
+        :param _builtins.str target_type: The resource type that is represented by the audit profile.
         :param _builtins.str time_created: The date and time the audit profile was created, in the format defined by RFC3339.
         :param _builtins.str time_last_collected: The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
         :param _builtins.str time_updated: The date and time the audit profile was updated, in the format defined by RFC3339.
@@ -1564,6 +1575,8 @@ class AuditProfileAuditTrail(dict):
             pulumi.set(__self__, "system_tags", system_tags)
         if target_id is not None:
             pulumi.set(__self__, "target_id", target_id)
+        if target_type is not None:
+            pulumi.set(__self__, "target_type", target_type)
         if time_created is not None:
             pulumi.set(__self__, "time_created", time_created)
         if time_last_collected is not None:
@@ -1728,6 +1741,14 @@ class AuditProfileAuditTrail(dict):
         The OCID of the target database or target database group for which the audit profile is created.
         """
         return pulumi.get(self, "target_id")
+
+    @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> Optional[_builtins.str]:
+        """
+        The resource type that is represented by the audit profile.
+        """
+        return pulumi.get(self, "target_type")
 
     @_builtins.property
     @pulumi.getter(name="timeCreated")
@@ -1813,6 +1834,8 @@ class AuditProfileManagementAuditTrail(dict):
             suggest = "system_tags"
         elif key == "targetId":
             suggest = "target_id"
+        elif key == "targetType":
+            suggest = "target_type"
         elif key == "timeCreated":
             suggest = "time_created"
         elif key == "timeLastCollected":
@@ -1857,6 +1880,7 @@ class AuditProfileManagementAuditTrail(dict):
                  status: Optional[_builtins.str] = None,
                  system_tags: Optional[Mapping[str, _builtins.str]] = None,
                  target_id: Optional[_builtins.str] = None,
+                 target_type: Optional[_builtins.str] = None,
                  time_created: Optional[_builtins.str] = None,
                  time_last_collected: Optional[_builtins.str] = None,
                  time_updated: Optional[_builtins.str] = None,
@@ -1883,6 +1907,7 @@ class AuditProfileManagementAuditTrail(dict):
         :param _builtins.str status: The current sub-state of the audit trail.
         :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param _builtins.str target_id: The OCID of the target database or target database group for which the audit profile is created.
+        :param _builtins.str target_type: The resource type that is represented by the audit profile.
         :param _builtins.str time_created: The date and time the audit profile was created, in the format defined by RFC3339.
         :param _builtins.str time_last_collected: The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
         :param _builtins.str time_updated: The date and time the audit profile was updated, in the format defined by RFC3339.
@@ -1928,6 +1953,8 @@ class AuditProfileManagementAuditTrail(dict):
             pulumi.set(__self__, "system_tags", system_tags)
         if target_id is not None:
             pulumi.set(__self__, "target_id", target_id)
+        if target_type is not None:
+            pulumi.set(__self__, "target_type", target_type)
         if time_created is not None:
             pulumi.set(__self__, "time_created", time_created)
         if time_last_collected is not None:
@@ -2092,6 +2119,14 @@ class AuditProfileManagementAuditTrail(dict):
         The OCID of the target database or target database group for which the audit profile is created.
         """
         return pulumi.get(self, "target_id")
+
+    @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> Optional[_builtins.str]:
+        """
+        The resource type that is represented by the audit profile.
+        """
+        return pulumi.get(self, "target_type")
 
     @_builtins.property
     @pulumi.getter(name="timeCreated")
@@ -4787,6 +4822,24 @@ class RegistrationPolicyConnectionOption(dict):
         * For `ONPREM_CONNECTOR`, provide the OCID(s) of on-premises connector(s).
         """
         return pulumi.get(self, "identifiers")
+
+
+@pulumi.output_type
+class ReportDefinitionAttestation(dict):
+    def __init__(__self__, *,
+                 text: _builtins.str):
+        """
+        :param _builtins.str text: (Updatable) The attestation text.
+        """
+        pulumi.set(__self__, "text", text)
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> _builtins.str:
+        """
+        (Updatable) The attestation text.
+        """
+        return pulumi.get(self, "text")
 
 
 @pulumi.output_type
@@ -12537,6 +12590,7 @@ class GetAuditProfileAuditTrailResult(dict):
                  status: _builtins.str,
                  system_tags: Mapping[str, _builtins.str],
                  target_id: _builtins.str,
+                 target_type: _builtins.str,
                  time_created: _builtins.str,
                  time_last_collected: _builtins.str,
                  time_updated: _builtins.str,
@@ -12563,6 +12617,7 @@ class GetAuditProfileAuditTrailResult(dict):
         :param _builtins.str status: The current sub-state of the audit trail.
         :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param _builtins.str target_id: The OCID of the target database or target database group for which the audit profile is created.
+        :param _builtins.str target_type: The resource type that is represented by the audit profile.
         :param _builtins.str time_created: The date and time the audit profile was created, in the format defined by RFC3339.
         :param _builtins.str time_last_collected: The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
         :param _builtins.str time_updated: The date and time the audit profile was updated, in the format defined by RFC3339.
@@ -12589,6 +12644,7 @@ class GetAuditProfileAuditTrailResult(dict):
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "system_tags", system_tags)
         pulumi.set(__self__, "target_id", target_id)
+        pulumi.set(__self__, "target_type", target_type)
         pulumi.set(__self__, "time_created", time_created)
         pulumi.set(__self__, "time_last_collected", time_last_collected)
         pulumi.set(__self__, "time_updated", time_updated)
@@ -12747,6 +12803,14 @@ class GetAuditProfileAuditTrailResult(dict):
         The OCID of the target database or target database group for which the audit profile is created.
         """
         return pulumi.get(self, "target_id")
+
+    @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> _builtins.str:
+        """
+        The resource type that is represented by the audit profile.
+        """
+        return pulumi.get(self, "target_type")
 
     @_builtins.property
     @pulumi.getter(name="timeCreated")
@@ -13365,6 +13429,7 @@ class GetAuditProfilesAuditProfileCollectionItemResult(dict):
                  display_name: _builtins.str,
                  freeform_tags: Mapping[str, _builtins.str],
                  id: _builtins.str,
+                 is_audit_trail_collection_continued_after_member_removal: _builtins.bool,
                  is_override_global_paid_usage: _builtins.bool,
                  is_override_global_retention_setting: _builtins.bool,
                  is_paid_usage_enabled: _builtins.bool,
@@ -13389,6 +13454,7 @@ class GetAuditProfilesAuditProfileCollectionItemResult(dict):
         :param _builtins.str display_name: A filter to return only resources that match the specified display name.
         :param Mapping[str, _builtins.str] freeform_tags: Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
         :param _builtins.str id: The OCID of the audit profile.
+        :param _builtins.bool is_audit_trail_collection_continued_after_member_removal: Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
         :param _builtins.bool is_override_global_paid_usage: Indicates whether audit paid usage settings specified at the target database level override both the global settings and the target group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
         :param _builtins.bool is_override_global_retention_setting: A optional filter to return only resources that match the specified retention configured value.
         :param _builtins.bool is_paid_usage_enabled: Indicates if you want to continue audit record collection beyond the free limit of one million audit records per month per target database, incurring additional charges. The default value is inherited from the global settings. You can change at the global level or at the target level.
@@ -13414,6 +13480,7 @@ class GetAuditProfilesAuditProfileCollectionItemResult(dict):
         pulumi.set(__self__, "display_name", display_name)
         pulumi.set(__self__, "freeform_tags", freeform_tags)
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "is_audit_trail_collection_continued_after_member_removal", is_audit_trail_collection_continued_after_member_removal)
         pulumi.set(__self__, "is_override_global_paid_usage", is_override_global_paid_usage)
         pulumi.set(__self__, "is_override_global_retention_setting", is_override_global_retention_setting)
         pulumi.set(__self__, "is_paid_usage_enabled", is_paid_usage_enabled)
@@ -13498,6 +13565,14 @@ class GetAuditProfilesAuditProfileCollectionItemResult(dict):
         The OCID of the audit profile.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="isAuditTrailCollectionContinuedAfterMemberRemoval")
+    def is_audit_trail_collection_continued_after_member_removal(self) -> _builtins.bool:
+        """
+        Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+        """
+        return pulumi.get(self, "is_audit_trail_collection_continued_after_member_removal")
 
     @_builtins.property
     @pulumi.getter(name="isOverrideGlobalPaidUsage")
@@ -13642,6 +13717,7 @@ class GetAuditProfilesAuditProfileCollectionItemAuditTrailResult(dict):
                  status: _builtins.str,
                  system_tags: Mapping[str, _builtins.str],
                  target_id: _builtins.str,
+                 target_type: _builtins.str,
                  time_created: _builtins.str,
                  time_last_collected: _builtins.str,
                  time_updated: _builtins.str,
@@ -13668,6 +13744,7 @@ class GetAuditProfilesAuditProfileCollectionItemAuditTrailResult(dict):
         :param _builtins.str status: The current sub-state of the audit trail.
         :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param _builtins.str target_id: A filter to return only items related to a specific target OCID.
+        :param _builtins.str target_type: A optional filter to return only resources that belong to the specified audit profile type.
         :param _builtins.str time_created: The date and time the audit profile was created, in the format defined by RFC3339.
         :param _builtins.str time_last_collected: The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
         :param _builtins.str time_updated: The date and time the audit profile was updated, in the format defined by RFC3339.
@@ -13694,6 +13771,7 @@ class GetAuditProfilesAuditProfileCollectionItemAuditTrailResult(dict):
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "system_tags", system_tags)
         pulumi.set(__self__, "target_id", target_id)
+        pulumi.set(__self__, "target_type", target_type)
         pulumi.set(__self__, "time_created", time_created)
         pulumi.set(__self__, "time_last_collected", time_last_collected)
         pulumi.set(__self__, "time_updated", time_updated)
@@ -13854,6 +13932,14 @@ class GetAuditProfilesAuditProfileCollectionItemAuditTrailResult(dict):
         return pulumi.get(self, "target_id")
 
     @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> _builtins.str:
+        """
+        A optional filter to return only resources that belong to the specified audit profile type.
+        """
+        return pulumi.get(self, "target_type")
+
+    @_builtins.property
     @pulumi.getter(name="timeCreated")
     def time_created(self) -> _builtins.str:
         """
@@ -14010,6 +14096,208 @@ class GetAuditTrailAnalyticItemDimensionResult(dict):
 
 
 @pulumi.output_type
+class GetAuditTrailTrailDeviationsFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 regex: Optional[_builtins.bool] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "regex")
+
+
+@pulumi.output_type
+class GetAuditTrailTrailDeviationsTrailDeviationCollectionResult(dict):
+    def __init__(__self__, *,
+                 items: Sequence['outputs.GetAuditTrailTrailDeviationsTrailDeviationCollectionItemResult']):
+        """
+        :param Sequence['GetAuditTrailTrailDeviationsTrailDeviationCollectionItemArgs'] items: Array of trail deviation summaries.
+        """
+        pulumi.set(__self__, "items", items)
+
+    @_builtins.property
+    @pulumi.getter
+    def items(self) -> Sequence['outputs.GetAuditTrailTrailDeviationsTrailDeviationCollectionItemResult']:
+        """
+        Array of trail deviation summaries.
+        """
+        return pulumi.get(self, "items")
+
+
+@pulumi.output_type
+class GetAuditTrailTrailDeviationsTrailDeviationCollectionItemResult(dict):
+    def __init__(__self__, *,
+                 deviation_items: Sequence['outputs.GetAuditTrailTrailDeviationsTrailDeviationCollectionItemDeviationItemResult'],
+                 target_audit_trail_id: _builtins.str,
+                 target_database_id: _builtins.str):
+        """
+        :param Sequence['GetAuditTrailTrailDeviationsTrailDeviationCollectionItemDeviationItemArgs'] deviation_items: The list of deviations detected for the target database audit trail.
+        :param _builtins.str target_audit_trail_id: The OCID of the target database audit trail.
+        :param _builtins.str target_database_id: An optional filter to return trail deviations for the specified target database.
+        """
+        pulumi.set(__self__, "deviation_items", deviation_items)
+        pulumi.set(__self__, "target_audit_trail_id", target_audit_trail_id)
+        pulumi.set(__self__, "target_database_id", target_database_id)
+
+    @_builtins.property
+    @pulumi.getter(name="deviationItems")
+    def deviation_items(self) -> Sequence['outputs.GetAuditTrailTrailDeviationsTrailDeviationCollectionItemDeviationItemResult']:
+        """
+        The list of deviations detected for the target database audit trail.
+        """
+        return pulumi.get(self, "deviation_items")
+
+    @_builtins.property
+    @pulumi.getter(name="targetAuditTrailId")
+    def target_audit_trail_id(self) -> _builtins.str:
+        """
+        The OCID of the target database audit trail.
+        """
+        return pulumi.get(self, "target_audit_trail_id")
+
+    @_builtins.property
+    @pulumi.getter(name="targetDatabaseId")
+    def target_database_id(self) -> _builtins.str:
+        """
+        An optional filter to return trail deviations for the specified target database.
+        """
+        return pulumi.get(self, "target_database_id")
+
+
+@pulumi.output_type
+class GetAuditTrailTrailDeviationsTrailDeviationCollectionItemDeviationItemResult(dict):
+    def __init__(__self__, *,
+                 audit_collection_start_time: _builtins.str,
+                 audit_collection_start_time_sources: Sequence[_builtins.str],
+                 auto_purge_sources: Sequence[_builtins.str],
+                 can_update_last_archive_time_on_target: _builtins.bool,
+                 deviation_details: _builtins.str,
+                 deviation_type: _builtins.str,
+                 is_auto_purge_enabled: _builtins.bool,
+                 status: _builtins.str,
+                 status_sources: Sequence[_builtins.str],
+                 update_last_archive_time_sources: Sequence[_builtins.str]):
+        """
+        :param _builtins.str audit_collection_start_time: The effective audit collection start time on the target database audit trail, in the format defined by RFC3339.
+        :param Sequence[_builtins.str] audit_collection_start_time_sources: The OCIDs of the target database group audit trails whose intent matches the effective audit collection start time.
+        :param Sequence[_builtins.str] auto_purge_sources: The OCIDs of the target database group audit trails whose intent matches the effective auto purge setting.
+        :param _builtins.bool can_update_last_archive_time_on_target: Indicates whether Data Safe updates the last archive time on the target database.
+        :param _builtins.str deviation_details: Details about the deviation.
+        :param _builtins.str deviation_type: An optional filter to return trail deviations matching the specified deviation type.
+        :param _builtins.bool is_auto_purge_enabled: Indicates whether auto purge is enabled on the target database audit trail.
+        :param _builtins.str status: The effective status of the target database audit trail.
+        :param Sequence[_builtins.str] status_sources: The OCIDs of the target database group audit trails whose intent matches the effective audit trail status.
+        :param Sequence[_builtins.str] update_last_archive_time_sources: The OCIDs of the target database group audit trails whose intent matches the effective last archive time update setting.
+        """
+        pulumi.set(__self__, "audit_collection_start_time", audit_collection_start_time)
+        pulumi.set(__self__, "audit_collection_start_time_sources", audit_collection_start_time_sources)
+        pulumi.set(__self__, "auto_purge_sources", auto_purge_sources)
+        pulumi.set(__self__, "can_update_last_archive_time_on_target", can_update_last_archive_time_on_target)
+        pulumi.set(__self__, "deviation_details", deviation_details)
+        pulumi.set(__self__, "deviation_type", deviation_type)
+        pulumi.set(__self__, "is_auto_purge_enabled", is_auto_purge_enabled)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "status_sources", status_sources)
+        pulumi.set(__self__, "update_last_archive_time_sources", update_last_archive_time_sources)
+
+    @_builtins.property
+    @pulumi.getter(name="auditCollectionStartTime")
+    def audit_collection_start_time(self) -> _builtins.str:
+        """
+        The effective audit collection start time on the target database audit trail, in the format defined by RFC3339.
+        """
+        return pulumi.get(self, "audit_collection_start_time")
+
+    @_builtins.property
+    @pulumi.getter(name="auditCollectionStartTimeSources")
+    def audit_collection_start_time_sources(self) -> Sequence[_builtins.str]:
+        """
+        The OCIDs of the target database group audit trails whose intent matches the effective audit collection start time.
+        """
+        return pulumi.get(self, "audit_collection_start_time_sources")
+
+    @_builtins.property
+    @pulumi.getter(name="autoPurgeSources")
+    def auto_purge_sources(self) -> Sequence[_builtins.str]:
+        """
+        The OCIDs of the target database group audit trails whose intent matches the effective auto purge setting.
+        """
+        return pulumi.get(self, "auto_purge_sources")
+
+    @_builtins.property
+    @pulumi.getter(name="canUpdateLastArchiveTimeOnTarget")
+    def can_update_last_archive_time_on_target(self) -> _builtins.bool:
+        """
+        Indicates whether Data Safe updates the last archive time on the target database.
+        """
+        return pulumi.get(self, "can_update_last_archive_time_on_target")
+
+    @_builtins.property
+    @pulumi.getter(name="deviationDetails")
+    def deviation_details(self) -> _builtins.str:
+        """
+        Details about the deviation.
+        """
+        return pulumi.get(self, "deviation_details")
+
+    @_builtins.property
+    @pulumi.getter(name="deviationType")
+    def deviation_type(self) -> _builtins.str:
+        """
+        An optional filter to return trail deviations matching the specified deviation type.
+        """
+        return pulumi.get(self, "deviation_type")
+
+    @_builtins.property
+    @pulumi.getter(name="isAutoPurgeEnabled")
+    def is_auto_purge_enabled(self) -> _builtins.bool:
+        """
+        Indicates whether auto purge is enabled on the target database audit trail.
+        """
+        return pulumi.get(self, "is_auto_purge_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The effective status of the target database audit trail.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="statusSources")
+    def status_sources(self) -> Sequence[_builtins.str]:
+        """
+        The OCIDs of the target database group audit trails whose intent matches the effective audit trail status.
+        """
+        return pulumi.get(self, "status_sources")
+
+    @_builtins.property
+    @pulumi.getter(name="updateLastArchiveTimeSources")
+    def update_last_archive_time_sources(self) -> Sequence[_builtins.str]:
+        """
+        The OCIDs of the target database group audit trails whose intent matches the effective last archive time update setting.
+        """
+        return pulumi.get(self, "update_last_archive_time_sources")
+
+
+@pulumi.output_type
 class GetAuditTrailsAuditTrailCollectionResult(dict):
     def __init__(__self__, *,
                  items: Sequence['outputs.GetAuditTrailsAuditTrailCollectionItemResult']):
@@ -14045,6 +14333,7 @@ class GetAuditTrailsAuditTrailCollectionItemResult(dict):
                  status: _builtins.str,
                  system_tags: Mapping[str, _builtins.str],
                  target_id: _builtins.str,
+                 target_type: _builtins.str,
                  time_created: _builtins.str,
                  time_last_collected: _builtins.str,
                  time_updated: _builtins.str,
@@ -14072,6 +14361,7 @@ class GetAuditTrailsAuditTrailCollectionItemResult(dict):
         :param _builtins.str status: A optional filter to return only resources that match the specified sub-state of audit trail.
         :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param _builtins.str target_id: A filter to return only items related to a specific target OCID.
+        :param _builtins.str target_type: An optional filter to return audit trails for the specified target type.
         :param _builtins.str time_created: The date and time the audit trail was created, in the format defined by RFC3339.
         :param _builtins.str time_last_collected: The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
         :param _builtins.str time_updated: The date and time the audit trail was updated, in the format defined by RFC3339.
@@ -14100,6 +14390,7 @@ class GetAuditTrailsAuditTrailCollectionItemResult(dict):
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "system_tags", system_tags)
         pulumi.set(__self__, "target_id", target_id)
+        pulumi.set(__self__, "target_type", target_type)
         pulumi.set(__self__, "time_created", time_created)
         pulumi.set(__self__, "time_last_collected", time_last_collected)
         pulumi.set(__self__, "time_updated", time_updated)
@@ -14271,6 +14562,14 @@ class GetAuditTrailsAuditTrailCollectionItemResult(dict):
         A filter to return only items related to a specific target OCID.
         """
         return pulumi.get(self, "target_id")
+
+    @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> _builtins.str:
+        """
+        An optional filter to return audit trails for the specified target type.
+        """
+        return pulumi.get(self, "target_type")
 
     @_builtins.property
     @pulumi.getter(name="timeCreated")
@@ -23219,6 +23518,24 @@ class GetRegistrationPolicyTargetDatabasesRegistrationPolicyTargetDatabaseSummar
 
 
 @pulumi.output_type
+class GetReportDefinitionAttestationResult(dict):
+    def __init__(__self__, *,
+                 text: _builtins.str):
+        """
+        :param _builtins.str text: The attestation text.
+        """
+        pulumi.set(__self__, "text", text)
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> _builtins.str:
+        """
+        The attestation text.
+        """
+        return pulumi.get(self, "text")
+
+
+@pulumi.output_type
 class GetReportDefinitionColumnFilterResult(dict):
     def __init__(__self__, *,
                  expressions: Sequence[_builtins.str],
@@ -23525,6 +23842,7 @@ class GetReportDefinitionsReportDefinitionCollectionResult(dict):
 @pulumi.output_type
 class GetReportDefinitionsReportDefinitionCollectionItemResult(dict):
     def __init__(__self__, *,
+                 attestations: Sequence['outputs.GetReportDefinitionsReportDefinitionCollectionItemAttestationResult'],
                  category: _builtins.str,
                  column_filters: Sequence['outputs.GetReportDefinitionsReportDefinitionCollectionItemColumnFilterResult'],
                  column_infos: Sequence['outputs.GetReportDefinitionsReportDefinitionCollectionItemColumnInfoResult'],
@@ -23555,6 +23873,7 @@ class GetReportDefinitionsReportDefinitionCollectionItemResult(dict):
                  time_created: _builtins.str,
                  time_updated: _builtins.str):
         """
+        :param Sequence['GetReportDefinitionsReportDefinitionCollectionItemAttestationArgs'] attestations: Ordered attestation statements to persist with the report definition.
         :param _builtins.str category: An optional filter to return only resources that match the specified category.
         :param Sequence['GetReportDefinitionsReportDefinitionCollectionItemColumnFilterArgs'] column_filters: An array of columnFilter objects. A columnFilter object stores all information about a column filter including field name, an operator, one or more expressions, if the filter is enabled, or if the filter is hidden.
         :param Sequence['GetReportDefinitionsReportDefinitionCollectionItemColumnInfoArgs'] column_infos: An array of column objects in the order (left to right) displayed in the report. A column object stores all information about a column, including the name displayed on the UI, corresponding field name in the data source, data type of the column, and column visibility (if the column is visible to the user).
@@ -23585,6 +23904,7 @@ class GetReportDefinitionsReportDefinitionCollectionItemResult(dict):
         :param _builtins.str time_created: Specifies the date and time the report definition was created.
         :param _builtins.str time_updated: The date and time the report definition was updated.
         """
+        pulumi.set(__self__, "attestations", attestations)
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "column_filters", column_filters)
         pulumi.set(__self__, "column_infos", column_infos)
@@ -23614,6 +23934,14 @@ class GetReportDefinitionsReportDefinitionCollectionItemResult(dict):
         pulumi.set(__self__, "system_tags", system_tags)
         pulumi.set(__self__, "time_created", time_created)
         pulumi.set(__self__, "time_updated", time_updated)
+
+    @_builtins.property
+    @pulumi.getter
+    def attestations(self) -> Sequence['outputs.GetReportDefinitionsReportDefinitionCollectionItemAttestationResult']:
+        """
+        Ordered attestation statements to persist with the report definition.
+        """
+        return pulumi.get(self, "attestations")
 
     @_builtins.property
     @pulumi.getter
@@ -23846,6 +24174,24 @@ class GetReportDefinitionsReportDefinitionCollectionItemResult(dict):
         The date and time the report definition was updated.
         """
         return pulumi.get(self, "time_updated")
+
+
+@pulumi.output_type
+class GetReportDefinitionsReportDefinitionCollectionItemAttestationResult(dict):
+    def __init__(__self__, *,
+                 text: _builtins.str):
+        """
+        :param _builtins.str text: The attestation text.
+        """
+        pulumi.set(__self__, "text", text)
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> _builtins.str:
+        """
+        The attestation text.
+        """
+        return pulumi.get(self, "text")
 
 
 @pulumi.output_type
@@ -24793,16 +25139,19 @@ class GetSecurityAssessmentCheckReferenceResult(dict):
                  cis: _builtins.str,
                  gdpr: _builtins.str,
                  obp: _builtins.str,
+                 orp: _builtins.str,
                  stig: _builtins.str):
         """
         :param _builtins.str cis: Relevant section from CIS.
         :param _builtins.str gdpr: Relevant section from GDPR.
         :param _builtins.str obp: Relevant section from OBP.
+        :param _builtins.str orp: Relevant section from ORP.
         :param _builtins.str stig: Relevant section from STIG.
         """
         pulumi.set(__self__, "cis", cis)
         pulumi.set(__self__, "gdpr", gdpr)
         pulumi.set(__self__, "obp", obp)
+        pulumi.set(__self__, "orp", orp)
         pulumi.set(__self__, "stig", stig)
 
     @_builtins.property
@@ -24828,6 +25177,14 @@ class GetSecurityAssessmentCheckReferenceResult(dict):
         Relevant section from OBP.
         """
         return pulumi.get(self, "obp")
+
+    @_builtins.property
+    @pulumi.getter
+    def orp(self) -> _builtins.str:
+        """
+        Relevant section from ORP.
+        """
+        return pulumi.get(self, "orp")
 
     @_builtins.property
     @pulumi.getter
@@ -34375,16 +34732,19 @@ class GetSecurityAssessmentsSecurityAssessmentCheckReferenceResult(dict):
                  cis: _builtins.str,
                  gdpr: _builtins.str,
                  obp: _builtins.str,
+                 orp: _builtins.str,
                  stig: _builtins.str):
         """
         :param _builtins.str cis: Relevant section from CIS.
         :param _builtins.str gdpr: Relevant section from GDPR.
         :param _builtins.str obp: Relevant section from OBP.
+        :param _builtins.str orp: Relevant section from ORP.
         :param _builtins.str stig: Relevant section from STIG.
         """
         pulumi.set(__self__, "cis", cis)
         pulumi.set(__self__, "gdpr", gdpr)
         pulumi.set(__self__, "obp", obp)
+        pulumi.set(__self__, "orp", orp)
         pulumi.set(__self__, "stig", stig)
 
     @_builtins.property
@@ -34410,6 +34770,14 @@ class GetSecurityAssessmentsSecurityAssessmentCheckReferenceResult(dict):
         Relevant section from OBP.
         """
         return pulumi.get(self, "obp")
+
+    @_builtins.property
+    @pulumi.getter
+    def orp(self) -> _builtins.str:
+        """
+        Relevant section from ORP.
+        """
+        return pulumi.get(self, "orp")
 
     @_builtins.property
     @pulumi.getter
@@ -36022,6 +36390,7 @@ class GetSecurityPolicyDeploymentsSecurityPolicyDeploymentCollectionItemResult(d
                  freeform_tags: Mapping[str, _builtins.str],
                  id: _builtins.str,
                  lifecycle_details: _builtins.str,
+                 override_policy_conditions: Sequence[_builtins.str],
                  refresh_trigger: _builtins.int,
                  security_policy_id: _builtins.str,
                  state: _builtins.str,
@@ -36039,6 +36408,7 @@ class GetSecurityPolicyDeploymentsSecurityPolicyDeploymentCollectionItemResult(d
         :param Mapping[str, _builtins.str] freeform_tags: Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
         :param _builtins.str id: The OCID of the security policy deployment.
         :param _builtins.str lifecycle_details: Details about the current state of the security policy deployment in Data Safe.
+        :param Sequence[_builtins.str] override_policy_conditions: Specifies the policy conditions that can be overridden on the target during deployment.
         :param _builtins.str security_policy_id: An optional filter to return only resources that match the specified OCID of the security policy resource.
         :param _builtins.str state: The current state of the security policy deployment.
         :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
@@ -36056,6 +36426,7 @@ class GetSecurityPolicyDeploymentsSecurityPolicyDeploymentCollectionItemResult(d
         pulumi.set(__self__, "freeform_tags", freeform_tags)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "lifecycle_details", lifecycle_details)
+        pulumi.set(__self__, "override_policy_conditions", override_policy_conditions)
         pulumi.set(__self__, "refresh_trigger", refresh_trigger)
         pulumi.set(__self__, "security_policy_id", security_policy_id)
         pulumi.set(__self__, "state", state)
@@ -36126,6 +36497,14 @@ class GetSecurityPolicyDeploymentsSecurityPolicyDeploymentCollectionItemResult(d
         Details about the current state of the security policy deployment in Data Safe.
         """
         return pulumi.get(self, "lifecycle_details")
+
+    @_builtins.property
+    @pulumi.getter(name="overridePolicyConditions")
+    def override_policy_conditions(self) -> Sequence[_builtins.str]:
+        """
+        Specifies the policy conditions that can be overridden on the target during deployment.
+        """
+        return pulumi.get(self, "override_policy_conditions")
 
     @_builtins.property
     @pulumi.getter(name="refreshTrigger")

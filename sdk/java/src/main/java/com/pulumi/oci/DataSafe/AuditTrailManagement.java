@@ -11,6 +11,7 @@ import com.pulumi.oci.DataSafe.AuditTrailManagementArgs;
 import com.pulumi.oci.DataSafe.inputs.AuditTrailManagementState;
 import com.pulumi.oci.Utilities;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Map;
 import java.util.Optional;
@@ -105,6 +106,20 @@ public class AuditTrailManagement extends com.pulumi.resources.CustomResource {
      */
     public Output<String> auditProfileId() {
         return this.auditProfileId;
+    }
+    /**
+     * The OCID of the audit trail.
+     * 
+     */
+    @Export(name="auditTrailId", refs={String.class}, tree="[0]")
+    private Output<String> auditTrailId;
+
+    /**
+     * @return The OCID of the audit trail.
+     * 
+     */
+    public Output<String> auditTrailId() {
+        return this.auditTrailId;
     }
     /**
      * (Updatable) Indicates if the Datasafe updates last archive time on target database. If isAutoPurgeEnabled field is enabled, this field must be true.
@@ -219,6 +234,62 @@ public class AuditTrailManagement extends com.pulumi.resources.CustomResource {
         return this.lifecycleDetails;
     }
     /**
+     * The secondary id assigned for the peer database registered with Data Safe.
+     * 
+     */
+    @Export(name="peerTargetDatabaseKey", refs={Integer.class}, tree="[0]")
+    private Output<Integer> peerTargetDatabaseKey;
+
+    /**
+     * @return The secondary id assigned for the peer database registered with Data Safe.
+     * 
+     */
+    public Output<Integer> peerTargetDatabaseKey() {
+        return this.peerTargetDatabaseKey;
+    }
+    /**
+     * The details of the audit trail purge job that ran at the time specified by `purgeJobTime`.
+     * 
+     */
+    @Export(name="purgeJobDetails", refs={String.class}, tree="[0]")
+    private Output<String> purgeJobDetails;
+
+    /**
+     * @return The details of the audit trail purge job that ran at the time specified by `purgeJobTime`.
+     * 
+     */
+    public Output<String> purgeJobDetails() {
+        return this.purgeJobDetails;
+    }
+    /**
+     * The current status of the audit trail purge job.
+     * 
+     */
+    @Export(name="purgeJobStatus", refs={String.class}, tree="[0]")
+    private Output<String> purgeJobStatus;
+
+    /**
+     * @return The current status of the audit trail purge job.
+     * 
+     */
+    public Output<String> purgeJobStatus() {
+        return this.purgeJobStatus;
+    }
+    /**
+     * The date and time of the last purge job, in the format defined by RFC3339.
+     * 
+     */
+    @Export(name="purgeJobTime", refs={String.class}, tree="[0]")
+    private Output<String> purgeJobTime;
+
+    /**
+     * @return The date and time of the last purge job, in the format defined by RFC3339.
+     * 
+     */
+    public Output<String> purgeJobTime() {
+        return this.purgeJobTime;
+    }
+    /**
      * (Updatable) An optional property when set to true triggers Resume.
      * 
      */
@@ -317,6 +388,20 @@ public class AuditTrailManagement extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.targetId);
     }
     /**
+     * The resource type that is represented by the audit trail.
+     * 
+     */
+    @Export(name="targetType", refs={String.class}, tree="[0]")
+    private Output<String> targetType;
+
+    /**
+     * @return The resource type that is represented by the audit trail.
+     * 
+     */
+    public Output<String> targetType() {
+        return this.targetType;
+    }
+    /**
      * The date and time the audit trail was created, in the format defined by RFC3339.
      * 
      */
@@ -371,6 +456,20 @@ public class AuditTrailManagement extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<String>> trailLocation() {
         return Codegen.optional(this.trailLocation);
+    }
+    /**
+     * The underlying source of unified audit trail.
+     * 
+     */
+    @Export(name="trailSource", refs={String.class}, tree="[0]")
+    private Output<String> trailSource;
+
+    /**
+     * @return The underlying source of unified audit trail.
+     * 
+     */
+    public Output<String> trailSource() {
+        return this.trailSource;
     }
     /**
      * The OCID of the workrequest for audit trail which collects audit records.

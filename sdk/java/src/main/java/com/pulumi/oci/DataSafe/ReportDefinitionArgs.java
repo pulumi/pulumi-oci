@@ -6,6 +6,7 @@ package com.pulumi.oci.DataSafe;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.DataSafe.inputs.ReportDefinitionAttestationArgs;
 import com.pulumi.oci.DataSafe.inputs.ReportDefinitionColumnFilterArgs;
 import com.pulumi.oci.DataSafe.inputs.ReportDefinitionColumnInfoArgs;
 import com.pulumi.oci.DataSafe.inputs.ReportDefinitionColumnSortingArgs;
@@ -21,6 +22,21 @@ import javax.annotation.Nullable;
 public final class ReportDefinitionArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final ReportDefinitionArgs Empty = new ReportDefinitionArgs();
+
+    /**
+     * (Updatable) Ordered attestation statements to persist with the report definition.
+     * 
+     */
+    @Import(name="attestations")
+    private @Nullable Output<List<ReportDefinitionAttestationArgs>> attestations;
+
+    /**
+     * @return (Updatable) Ordered attestation statements to persist with the report definition.
+     * 
+     */
+    public Optional<Output<List<ReportDefinitionAttestationArgs>>> attestations() {
+        return Optional.ofNullable(this.attestations);
+    }
 
     /**
      * (Updatable) An array of column filter objects. A column Filter object stores all information about a column filter including field name, an operator, one or more expressions, if the filter is enabled, or if the filter is hidden.
@@ -175,6 +191,7 @@ public final class ReportDefinitionArgs extends com.pulumi.resources.ResourceArg
     private ReportDefinitionArgs() {}
 
     private ReportDefinitionArgs(ReportDefinitionArgs $) {
+        this.attestations = $.attestations;
         this.columnFilters = $.columnFilters;
         this.columnInfos = $.columnInfos;
         this.columnSortings = $.columnSortings;
@@ -203,6 +220,37 @@ public final class ReportDefinitionArgs extends com.pulumi.resources.ResourceArg
 
         public Builder(ReportDefinitionArgs defaults) {
             $ = new ReportDefinitionArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param attestations (Updatable) Ordered attestation statements to persist with the report definition.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder attestations(@Nullable Output<List<ReportDefinitionAttestationArgs>> attestations) {
+            $.attestations = attestations;
+            return this;
+        }
+
+        /**
+         * @param attestations (Updatable) Ordered attestation statements to persist with the report definition.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder attestations(List<ReportDefinitionAttestationArgs> attestations) {
+            return attestations(Output.of(attestations));
+        }
+
+        /**
+         * @param attestations (Updatable) Ordered attestation statements to persist with the report definition.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder attestations(ReportDefinitionAttestationArgs... attestations) {
+            return attestations(List.of(attestations));
         }
 
         /**

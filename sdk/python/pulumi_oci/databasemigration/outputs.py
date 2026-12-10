@@ -1673,12 +1673,20 @@ class MigrationDataTransferMediumDetails(dict):
         suggest = None
         if key == "accessKeyId":
             suggest = "access_key_id"
+        elif key == "containerName":
+            suggest = "container_name"
         elif key == "objectStorageBucket":
             suggest = "object_storage_bucket"
         elif key == "secretAccessKey":
             suggest = "secret_access_key"
+        elif key == "secretAccessKeySecretId":
+            suggest = "secret_access_key_secret_id"
         elif key == "sharedStorageMountTargetId":
             suggest = "shared_storage_mount_target_id"
+        elif key == "storageAccountKeySecretId":
+            suggest = "storage_account_key_secret_id"
+        elif key == "storageAccountName":
+            suggest = "storage_account_name"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in MigrationDataTransferMediumDetails. Access the value via the '{suggest}' property getter instead.")
@@ -1694,27 +1702,41 @@ class MigrationDataTransferMediumDetails(dict):
     def __init__(__self__, *,
                  type: _builtins.str,
                  access_key_id: Optional[_builtins.str] = None,
+                 bucket: Optional[_builtins.str] = None,
+                 container_name: Optional[_builtins.str] = None,
                  name: Optional[_builtins.str] = None,
                  object_storage_bucket: Optional['outputs.MigrationDataTransferMediumDetailsObjectStorageBucket'] = None,
                  region: Optional[_builtins.str] = None,
                  secret_access_key: Optional[_builtins.str] = None,
+                 secret_access_key_secret_id: Optional[_builtins.str] = None,
                  shared_storage_mount_target_id: Optional[_builtins.str] = None,
                  source: Optional['outputs.MigrationDataTransferMediumDetailsSource'] = None,
+                 storage_account_key_secret_id: Optional[_builtins.str] = None,
+                 storage_account_name: Optional[_builtins.str] = None,
                  target: Optional['outputs.MigrationDataTransferMediumDetailsTarget'] = None):
         """
         :param _builtins.str type: (Updatable) Type of the data transfer medium to use.
         :param _builtins.str access_key_id: (Updatable) AWS access key credentials identifier Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
+        :param _builtins.str bucket: (Updatable) Google Cloud Storage bucket name.
+        :param _builtins.str container_name: (Updatable) Azure Blob container name.
         :param _builtins.str name: (Updatable) Name of database link from Oracle Cloud Infrastructure database to on-premise database. ODMS will create link,  if the link does not already exist.
         :param 'MigrationDataTransferMediumDetailsObjectStorageBucketArgs' object_storage_bucket: (Updatable) In lieu of a network database link, Oracle Cloud Infrastructure Object Storage bucket will be used to store Data Pump dump files for the migration. Additionally, it can be specified alongside a database link data transfer medium.
         :param _builtins.str region: (Updatable) AWS region code where the S3 bucket is located. Region code should match the documented available regions: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-available-regions
         :param _builtins.str secret_access_key: (Updatable) AWS secret access key credentials Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
+        :param _builtins.str secret_access_key_secret_id: (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
         :param _builtins.str shared_storage_mount_target_id: (Updatable) OCID of the shared storage mount target
         :param 'MigrationDataTransferMediumDetailsSourceArgs' source: (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
+        :param _builtins.str storage_account_key_secret_id: (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+        :param _builtins.str storage_account_name: (Updatable) Azure Storage account name.
         :param 'MigrationDataTransferMediumDetailsTargetArgs' target: (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
         """
         pulumi.set(__self__, "type", type)
         if access_key_id is not None:
             pulumi.set(__self__, "access_key_id", access_key_id)
+        if bucket is not None:
+            pulumi.set(__self__, "bucket", bucket)
+        if container_name is not None:
+            pulumi.set(__self__, "container_name", container_name)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if object_storage_bucket is not None:
@@ -1723,10 +1745,16 @@ class MigrationDataTransferMediumDetails(dict):
             pulumi.set(__self__, "region", region)
         if secret_access_key is not None:
             pulumi.set(__self__, "secret_access_key", secret_access_key)
+        if secret_access_key_secret_id is not None:
+            pulumi.set(__self__, "secret_access_key_secret_id", secret_access_key_secret_id)
         if shared_storage_mount_target_id is not None:
             pulumi.set(__self__, "shared_storage_mount_target_id", shared_storage_mount_target_id)
         if source is not None:
             pulumi.set(__self__, "source", source)
+        if storage_account_key_secret_id is not None:
+            pulumi.set(__self__, "storage_account_key_secret_id", storage_account_key_secret_id)
+        if storage_account_name is not None:
+            pulumi.set(__self__, "storage_account_name", storage_account_name)
         if target is not None:
             pulumi.set(__self__, "target", target)
 
@@ -1745,6 +1773,22 @@ class MigrationDataTransferMediumDetails(dict):
         (Updatable) AWS access key credentials identifier Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
         """
         return pulumi.get(self, "access_key_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Google Cloud Storage bucket name.
+        """
+        return pulumi.get(self, "bucket")
+
+    @_builtins.property
+    @pulumi.getter(name="containerName")
+    def container_name(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Azure Blob container name.
+        """
+        return pulumi.get(self, "container_name")
 
     @_builtins.property
     @pulumi.getter
@@ -1779,6 +1823,14 @@ class MigrationDataTransferMediumDetails(dict):
         return pulumi.get(self, "secret_access_key")
 
     @_builtins.property
+    @pulumi.getter(name="secretAccessKeySecretId")
+    def secret_access_key_secret_id(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+        """
+        return pulumi.get(self, "secret_access_key_secret_id")
+
+    @_builtins.property
     @pulumi.getter(name="sharedStorageMountTargetId")
     def shared_storage_mount_target_id(self) -> Optional[_builtins.str]:
         """
@@ -1793,6 +1845,22 @@ class MigrationDataTransferMediumDetails(dict):
         (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
         """
         return pulumi.get(self, "source")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAccountKeySecretId")
+    def storage_account_key_secret_id(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+        """
+        return pulumi.get(self, "storage_account_key_secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAccountName")
+    def storage_account_name(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Azure Storage account name.
+        """
+        return pulumi.get(self, "storage_account_name")
 
     @_builtins.property
     @pulumi.getter
@@ -8018,32 +8086,47 @@ class GetMigrationAdvisorSettingResult(dict):
 class GetMigrationDataTransferMediumDetailResult(dict):
     def __init__(__self__, *,
                  access_key_id: _builtins.str,
+                 bucket: _builtins.str,
+                 container_name: _builtins.str,
                  name: _builtins.str,
                  object_storage_buckets: Sequence['outputs.GetMigrationDataTransferMediumDetailObjectStorageBucketResult'],
                  region: _builtins.str,
                  secret_access_key: _builtins.str,
+                 secret_access_key_secret_id: _builtins.str,
                  shared_storage_mount_target_id: _builtins.str,
                  sources: Sequence['outputs.GetMigrationDataTransferMediumDetailSourceResult'],
+                 storage_account_key_secret_id: _builtins.str,
+                 storage_account_name: _builtins.str,
                  targets: Sequence['outputs.GetMigrationDataTransferMediumDetailTargetResult'],
                  type: _builtins.str):
         """
         :param _builtins.str access_key_id: AWS access key credentials identifier Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
+        :param _builtins.str bucket: Bucket name.
+        :param _builtins.str container_name: Azure Blob container name.
         :param _builtins.str name: Name of directory object in database
         :param Sequence['GetMigrationDataTransferMediumDetailObjectStorageBucketArgs'] object_storage_buckets: In lieu of a network database link, Oracle Cloud Infrastructure Object Storage bucket will be used to store Data Pump dump files for the migration. Additionally, it can be specified alongside a database link data transfer medium.
         :param _builtins.str region: AWS region code where the S3 bucket is located. Region code should match the documented available regions: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-available-regions
         :param _builtins.str secret_access_key: AWS secret access key credentials Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
+        :param _builtins.str secret_access_key_secret_id: [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
         :param _builtins.str shared_storage_mount_target_id: OCID of the shared storage mount target
         :param Sequence['GetMigrationDataTransferMediumDetailSourceArgs'] sources: Optional additional properties for dump transfer in source or target host. Default kind is CURL.
+        :param _builtins.str storage_account_key_secret_id: [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+        :param _builtins.str storage_account_name: Azure Storage account name.
         :param Sequence['GetMigrationDataTransferMediumDetailTargetArgs'] targets: Optional additional properties for dump transfer in source or target host. Default kind is CURL.
         :param _builtins.str type: The type of the migration to be performed. Example: ONLINE if no downtime is preferred for a migration. This method uses Oracle GoldenGate for replication.
         """
         pulumi.set(__self__, "access_key_id", access_key_id)
+        pulumi.set(__self__, "bucket", bucket)
+        pulumi.set(__self__, "container_name", container_name)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "object_storage_buckets", object_storage_buckets)
         pulumi.set(__self__, "region", region)
         pulumi.set(__self__, "secret_access_key", secret_access_key)
+        pulumi.set(__self__, "secret_access_key_secret_id", secret_access_key_secret_id)
         pulumi.set(__self__, "shared_storage_mount_target_id", shared_storage_mount_target_id)
         pulumi.set(__self__, "sources", sources)
+        pulumi.set(__self__, "storage_account_key_secret_id", storage_account_key_secret_id)
+        pulumi.set(__self__, "storage_account_name", storage_account_name)
         pulumi.set(__self__, "targets", targets)
         pulumi.set(__self__, "type", type)
 
@@ -8054,6 +8137,22 @@ class GetMigrationDataTransferMediumDetailResult(dict):
         AWS access key credentials identifier Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
         """
         return pulumi.get(self, "access_key_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> _builtins.str:
+        """
+        Bucket name.
+        """
+        return pulumi.get(self, "bucket")
+
+    @_builtins.property
+    @pulumi.getter(name="containerName")
+    def container_name(self) -> _builtins.str:
+        """
+        Azure Blob container name.
+        """
+        return pulumi.get(self, "container_name")
 
     @_builtins.property
     @pulumi.getter
@@ -8088,6 +8187,14 @@ class GetMigrationDataTransferMediumDetailResult(dict):
         return pulumi.get(self, "secret_access_key")
 
     @_builtins.property
+    @pulumi.getter(name="secretAccessKeySecretId")
+    def secret_access_key_secret_id(self) -> _builtins.str:
+        """
+        [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+        """
+        return pulumi.get(self, "secret_access_key_secret_id")
+
+    @_builtins.property
     @pulumi.getter(name="sharedStorageMountTargetId")
     def shared_storage_mount_target_id(self) -> _builtins.str:
         """
@@ -8102,6 +8209,22 @@ class GetMigrationDataTransferMediumDetailResult(dict):
         Optional additional properties for dump transfer in source or target host. Default kind is CURL.
         """
         return pulumi.get(self, "sources")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAccountKeySecretId")
+    def storage_account_key_secret_id(self) -> _builtins.str:
+        """
+        [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+        """
+        return pulumi.get(self, "storage_account_key_secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAccountName")
+    def storage_account_name(self) -> _builtins.str:
+        """
+        Azure Storage account name.
+        """
+        return pulumi.get(self, "storage_account_name")
 
     @_builtins.property
     @pulumi.getter
@@ -9593,32 +9716,47 @@ class GetMigrationsAdvisorSettingResult(dict):
 class GetMigrationsDataTransferMediumDetailResult(dict):
     def __init__(__self__, *,
                  access_key_id: _builtins.str,
+                 bucket: _builtins.str,
+                 container_name: _builtins.str,
                  name: _builtins.str,
                  object_storage_buckets: Sequence['outputs.GetMigrationsDataTransferMediumDetailObjectStorageBucketResult'],
                  region: _builtins.str,
                  secret_access_key: _builtins.str,
+                 secret_access_key_secret_id: _builtins.str,
                  shared_storage_mount_target_id: _builtins.str,
                  sources: Sequence['outputs.GetMigrationsDataTransferMediumDetailSourceResult'],
+                 storage_account_key_secret_id: _builtins.str,
+                 storage_account_name: _builtins.str,
                  targets: Sequence['outputs.GetMigrationsDataTransferMediumDetailTargetResult'],
                  type: _builtins.str):
         """
         :param _builtins.str access_key_id: AWS access key credentials identifier Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
+        :param _builtins.str bucket: Bucket name.
+        :param _builtins.str container_name: Azure Blob container name.
         :param _builtins.str name: Name of directory object in database
         :param Sequence['GetMigrationsDataTransferMediumDetailObjectStorageBucketArgs'] object_storage_buckets: In lieu of a network database link, Oracle Cloud Infrastructure Object Storage bucket will be used to store Data Pump dump files for the migration. Additionally, it can be specified alongside a database link data transfer medium.
         :param _builtins.str region: AWS region code where the S3 bucket is located. Region code should match the documented available regions: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-available-regions
         :param _builtins.str secret_access_key: AWS secret access key credentials Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
+        :param _builtins.str secret_access_key_secret_id: [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
         :param _builtins.str shared_storage_mount_target_id: OCID of the shared storage mount target
         :param Sequence['GetMigrationsDataTransferMediumDetailSourceArgs'] sources: Optional additional properties for dump transfer in source or target host. Default kind is CURL.
+        :param _builtins.str storage_account_key_secret_id: [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+        :param _builtins.str storage_account_name: Azure Storage account name.
         :param Sequence['GetMigrationsDataTransferMediumDetailTargetArgs'] targets: Optional additional properties for dump transfer in source or target host. Default kind is CURL.
         :param _builtins.str type: The type of the migration to be performed. Example: ONLINE if no downtime is preferred for a migration. This method uses Oracle GoldenGate for replication.
         """
         pulumi.set(__self__, "access_key_id", access_key_id)
+        pulumi.set(__self__, "bucket", bucket)
+        pulumi.set(__self__, "container_name", container_name)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "object_storage_buckets", object_storage_buckets)
         pulumi.set(__self__, "region", region)
         pulumi.set(__self__, "secret_access_key", secret_access_key)
+        pulumi.set(__self__, "secret_access_key_secret_id", secret_access_key_secret_id)
         pulumi.set(__self__, "shared_storage_mount_target_id", shared_storage_mount_target_id)
         pulumi.set(__self__, "sources", sources)
+        pulumi.set(__self__, "storage_account_key_secret_id", storage_account_key_secret_id)
+        pulumi.set(__self__, "storage_account_name", storage_account_name)
         pulumi.set(__self__, "targets", targets)
         pulumi.set(__self__, "type", type)
 
@@ -9629,6 +9767,22 @@ class GetMigrationsDataTransferMediumDetailResult(dict):
         AWS access key credentials identifier Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
         """
         return pulumi.get(self, "access_key_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> _builtins.str:
+        """
+        Bucket name.
+        """
+        return pulumi.get(self, "bucket")
+
+    @_builtins.property
+    @pulumi.getter(name="containerName")
+    def container_name(self) -> _builtins.str:
+        """
+        Azure Blob container name.
+        """
+        return pulumi.get(self, "container_name")
 
     @_builtins.property
     @pulumi.getter
@@ -9663,6 +9817,14 @@ class GetMigrationsDataTransferMediumDetailResult(dict):
         return pulumi.get(self, "secret_access_key")
 
     @_builtins.property
+    @pulumi.getter(name="secretAccessKeySecretId")
+    def secret_access_key_secret_id(self) -> _builtins.str:
+        """
+        [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+        """
+        return pulumi.get(self, "secret_access_key_secret_id")
+
+    @_builtins.property
     @pulumi.getter(name="sharedStorageMountTargetId")
     def shared_storage_mount_target_id(self) -> _builtins.str:
         """
@@ -9677,6 +9839,22 @@ class GetMigrationsDataTransferMediumDetailResult(dict):
         Optional additional properties for dump transfer in source or target host. Default kind is CURL.
         """
         return pulumi.get(self, "sources")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAccountKeySecretId")
+    def storage_account_key_secret_id(self) -> _builtins.str:
+        """
+        [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+        """
+        return pulumi.get(self, "storage_account_key_secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAccountName")
+    def storage_account_name(self) -> _builtins.str:
+        """
+        Azure Storage account name.
+        """
+        return pulumi.get(self, "storage_account_name")
 
     @_builtins.property
     @pulumi.getter

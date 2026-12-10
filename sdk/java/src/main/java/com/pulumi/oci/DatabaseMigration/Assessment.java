@@ -340,14 +340,14 @@ public class Assessment extends com.pulumi.resources.CustomResource {
         return this.migrationId;
     }
     /**
-     * (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+     * (Updatable) Assessment migration scope.
      * 
      */
     @Export(name="migrationScope", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> migrationScope;
 
     /**
-     * @return (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+     * @return (Updatable) Assessment migration scope.
      * 
      */
     public Output<Optional<String>> migrationScope() {

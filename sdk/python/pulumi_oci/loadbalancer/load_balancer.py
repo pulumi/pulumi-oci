@@ -392,6 +392,8 @@ class _LoadBalancerState:
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 icmp_backend_set_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 icmp_configs: pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerIcmpConfigArgs']]]] = None,
                  ip_address_details: pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerIpAddressDetailArgs']]]] = None,
                  ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  ip_mode: pulumi.Input[Optional[_builtins.str]] = None,
@@ -401,6 +403,7 @@ class _LoadBalancerState:
                  is_request_id_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  network_security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  request_id_header: pulumi.Input[Optional[_builtins.str]] = None,
+                 reserved_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerReservedIpAddressArgs']]]] = None,
                  reserved_ips: pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerReservedIpArgs']]]] = None,
                  security_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  shape: pulumi.Input[Optional[_builtins.str]] = None,
@@ -416,9 +419,10 @@ class _LoadBalancerState:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
         :param pulumi.Input[_builtins.str] display_name: (Updatable) A user-friendly name. It does not have to be unique, and it is changeable. Avoid entering confidential information.  Example: `example_load_balancer`
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] icmp_backend_set_names: The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+        :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerIcmpConfigArgs']]] icmp_configs: The ICMP ping response configuration for the load balancer.
         :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerIpAddressDetailArgs']]] ip_address_details: An array of IP addresses.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_addresses: An array of IP addresses. Deprecated: use ip_address_details instead
-               *
         :param pulumi.Input[_builtins.str] ip_mode: IPv6 is currently supported only in the Government Cloud. Whether the load balancer has an IPv4 or IPv6 IP address.
                
                If "IPV4", the service assigns an IPv4 address and the load balancer supports IPv4 traffic.
@@ -476,6 +480,7 @@ class _LoadBalancerState:
                **Notes:**
                * Unless the header name is "" it must start with "X-" prefix.
                * Setting the header name to "" will set it to the default: X-Request-Id.
+        :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerReservedIpAddressArgs']]] reserved_ip_addresses: An array of reservedIP addresses.
         :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerReservedIpArgs']]] reserved_ips: (Updatable) An array of reserved Ips. Pre-created public or private IP that will be used as the IP of this load balancer. This reserved IP will not be deleted when load balancer is deleted. This ip should not be already mapped to any other resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] security_attributes: (Updatable) Extended Defined tags for ZPR for this resource. Each key is predefined and scoped to a namespace.  Example: `{"Oracle-ZPR": {"MaxEgressCount": {"value":"42","mode":"audit", "usagetype" : "zpr"}}}`
         :param pulumi.Input[_builtins.str] shape: (Updatable) A template that determines the total pre-provisioned bandwidth (ingress plus egress). To get a list of available shapes, use the [ListShapes](https://docs.cloud.oracle.com/iaas/api/#/en/loadbalancer/20170115/LoadBalancerShape/ListShapes) operation.  Example: `flexible` NOTE: After May 2023, Fixed shapes - 10Mbps, 100Mbps, 400Mbps, 8000Mbps would be deprecated and only shape allowed would be `Flexible` *Note: When updating shape for a load balancer, all existing connections to the load balancer will be reset during the update process. Also `10Mbps-Micro` shape cannot be updated to any other shape nor can any other shape be updated to `10Mbps-Micro`.
@@ -496,6 +501,10 @@ class _LoadBalancerState:
             pulumi.set(__self__, "display_name", display_name)
         if freeform_tags is not None:
             pulumi.set(__self__, "freeform_tags", freeform_tags)
+        if icmp_backend_set_names is not None:
+            pulumi.set(__self__, "icmp_backend_set_names", icmp_backend_set_names)
+        if icmp_configs is not None:
+            pulumi.set(__self__, "icmp_configs", icmp_configs)
         if ip_address_details is not None:
             pulumi.set(__self__, "ip_address_details", ip_address_details)
         if ip_addresses is not None:
@@ -517,6 +526,8 @@ class _LoadBalancerState:
             pulumi.set(__self__, "network_security_group_ids", network_security_group_ids)
         if request_id_header is not None:
             pulumi.set(__self__, "request_id_header", request_id_header)
+        if reserved_ip_addresses is not None:
+            pulumi.set(__self__, "reserved_ip_addresses", reserved_ip_addresses)
         if reserved_ips is not None:
             pulumi.set(__self__, "reserved_ips", reserved_ips)
         if security_attributes is not None:
@@ -583,6 +594,30 @@ class _LoadBalancerState:
         pulumi.set(self, "freeform_tags", value)
 
     @_builtins.property
+    @pulumi.getter(name="icmpBackendSetNames")
+    def icmp_backend_set_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+        """
+        return pulumi.get(self, "icmp_backend_set_names")
+
+    @icmp_backend_set_names.setter
+    def icmp_backend_set_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "icmp_backend_set_names", value)
+
+    @_builtins.property
+    @pulumi.getter(name="icmpConfigs")
+    def icmp_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerIcmpConfigArgs']]]]:
+        """
+        The ICMP ping response configuration for the load balancer.
+        """
+        return pulumi.get(self, "icmp_configs")
+
+    @icmp_configs.setter
+    def icmp_configs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerIcmpConfigArgs']]]]):
+        pulumi.set(self, "icmp_configs", value)
+
+    @_builtins.property
     @pulumi.getter(name="ipAddressDetails")
     def ip_address_details(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerIpAddressDetailArgs']]]]:
         """
@@ -600,7 +635,6 @@ class _LoadBalancerState:
     def ip_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         An array of IP addresses. Deprecated: use ip_address_details instead
-        *
         """
         return pulumi.get(self, "ip_addresses")
 
@@ -741,6 +775,18 @@ class _LoadBalancerState:
     @request_id_header.setter
     def request_id_header(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "request_id_header", value)
+
+    @_builtins.property
+    @pulumi.getter(name="reservedIpAddresses")
+    def reserved_ip_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerReservedIpAddressArgs']]]]:
+        """
+        An array of reservedIP addresses.
+        """
+        return pulumi.get(self, "reserved_ip_addresses")
+
+    @reserved_ip_addresses.setter
+    def reserved_ip_addresses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['LoadBalancerReservedIpAddressArgs']]]]):
+        pulumi.set(self, "reserved_ip_addresses", value)
 
     @_builtins.property
     @pulumi.getter(name="reservedIps")
@@ -1163,8 +1209,11 @@ class LoadBalancer(pulumi.CustomResource):
             if subnet_ids is None and not opts.urn:
                 raise TypeError("Missing required property 'subnet_ids'")
             __props__.__dict__["subnet_ids"] = subnet_ids
+            __props__.__dict__["icmp_backend_set_names"] = None
+            __props__.__dict__["icmp_configs"] = None
             __props__.__dict__["ip_address_details"] = None
             __props__.__dict__["ip_addresses"] = None
+            __props__.__dict__["reserved_ip_addresses"] = None
             __props__.__dict__["state"] = None
             __props__.__dict__["system_tags"] = None
             __props__.__dict__["time_created"] = None
@@ -1182,6 +1231,8 @@ class LoadBalancer(pulumi.CustomResource):
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            icmp_backend_set_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            icmp_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerIcmpConfigArgs', 'LoadBalancerIcmpConfigArgsDict', 'outputs.LoadBalancerIcmpConfig']]]]] = None,
             ip_address_details: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerIpAddressDetailArgs', 'LoadBalancerIpAddressDetailArgsDict', 'outputs.LoadBalancerIpAddressDetail']]]]] = None,
             ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             ip_mode: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1191,6 +1242,7 @@ class LoadBalancer(pulumi.CustomResource):
             is_request_id_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             network_security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             request_id_header: pulumi.Input[Optional[_builtins.str]] = None,
+            reserved_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerReservedIpAddressArgs', 'LoadBalancerReservedIpAddressArgsDict', 'outputs.LoadBalancerReservedIpAddress']]]]] = None,
             reserved_ips: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerReservedIpArgs', 'LoadBalancerReservedIpArgsDict', 'outputs.LoadBalancerReservedIp']]]]] = None,
             security_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             shape: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1210,9 +1262,10 @@ class LoadBalancer(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
         :param pulumi.Input[_builtins.str] display_name: (Updatable) A user-friendly name. It does not have to be unique, and it is changeable. Avoid entering confidential information.  Example: `example_load_balancer`
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] icmp_backend_set_names: The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerIcmpConfigArgs', 'LoadBalancerIcmpConfigArgsDict', 'outputs.LoadBalancerIcmpConfig']]]] icmp_configs: The ICMP ping response configuration for the load balancer.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerIpAddressDetailArgs', 'LoadBalancerIpAddressDetailArgsDict', 'outputs.LoadBalancerIpAddressDetail']]]] ip_address_details: An array of IP addresses.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ip_addresses: An array of IP addresses. Deprecated: use ip_address_details instead
-               *
         :param pulumi.Input[_builtins.str] ip_mode: IPv6 is currently supported only in the Government Cloud. Whether the load balancer has an IPv4 or IPv6 IP address.
                
                If "IPV4", the service assigns an IPv4 address and the load balancer supports IPv4 traffic.
@@ -1270,6 +1323,7 @@ class LoadBalancer(pulumi.CustomResource):
                **Notes:**
                * Unless the header name is "" it must start with "X-" prefix.
                * Setting the header name to "" will set it to the default: X-Request-Id.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerReservedIpAddressArgs', 'LoadBalancerReservedIpAddressArgsDict', 'outputs.LoadBalancerReservedIpAddress']]]] reserved_ip_addresses: An array of reservedIP addresses.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerReservedIpArgs', 'LoadBalancerReservedIpArgsDict', 'outputs.LoadBalancerReservedIp']]]] reserved_ips: (Updatable) An array of reserved Ips. Pre-created public or private IP that will be used as the IP of this load balancer. This reserved IP will not be deleted when load balancer is deleted. This ip should not be already mapped to any other resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] security_attributes: (Updatable) Extended Defined tags for ZPR for this resource. Each key is predefined and scoped to a namespace.  Example: `{"Oracle-ZPR": {"MaxEgressCount": {"value":"42","mode":"audit", "usagetype" : "zpr"}}}`
         :param pulumi.Input[_builtins.str] shape: (Updatable) A template that determines the total pre-provisioned bandwidth (ingress plus egress). To get a list of available shapes, use the [ListShapes](https://docs.cloud.oracle.com/iaas/api/#/en/loadbalancer/20170115/LoadBalancerShape/ListShapes) operation.  Example: `flexible` NOTE: After May 2023, Fixed shapes - 10Mbps, 100Mbps, 400Mbps, 8000Mbps would be deprecated and only shape allowed would be `Flexible` *Note: When updating shape for a load balancer, all existing connections to the load balancer will be reset during the update process. Also `10Mbps-Micro` shape cannot be updated to any other shape nor can any other shape be updated to `10Mbps-Micro`.
@@ -1290,6 +1344,8 @@ class LoadBalancer(pulumi.CustomResource):
         __props__.__dict__["defined_tags"] = defined_tags
         __props__.__dict__["display_name"] = display_name
         __props__.__dict__["freeform_tags"] = freeform_tags
+        __props__.__dict__["icmp_backend_set_names"] = icmp_backend_set_names
+        __props__.__dict__["icmp_configs"] = icmp_configs
         __props__.__dict__["ip_address_details"] = ip_address_details
         __props__.__dict__["ip_addresses"] = ip_addresses
         __props__.__dict__["ip_mode"] = ip_mode
@@ -1299,6 +1355,7 @@ class LoadBalancer(pulumi.CustomResource):
         __props__.__dict__["is_request_id_enabled"] = is_request_id_enabled
         __props__.__dict__["network_security_group_ids"] = network_security_group_ids
         __props__.__dict__["request_id_header"] = request_id_header
+        __props__.__dict__["reserved_ip_addresses"] = reserved_ip_addresses
         __props__.__dict__["reserved_ips"] = reserved_ips
         __props__.__dict__["security_attributes"] = security_attributes
         __props__.__dict__["shape"] = shape
@@ -1316,6 +1373,8 @@ class LoadBalancer(pulumi.CustomResource):
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            icmp_backend_set_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            icmp_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerIcmpConfigArgs', 'LoadBalancerIcmpConfigArgsDict', 'outputs.LoadBalancerIcmpConfig']]]]] = None,
             ip_address_details: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerIpAddressDetailArgs', 'LoadBalancerIpAddressDetailArgsDict', 'outputs.LoadBalancerIpAddressDetail']]]]] = None,
             ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             ip_mode: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1325,6 +1384,7 @@ class LoadBalancer(pulumi.CustomResource):
             is_request_id_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             network_security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             request_id_header: pulumi.Input[Optional[_builtins.str]] = None,
+            reserved_ip_addresses: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerReservedIpAddressArgs', 'LoadBalancerReservedIpAddressArgsDict', 'outputs.LoadBalancerReservedIpAddress']]]]] = None,
             reserved_ips: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LoadBalancerReservedIpArgs', 'LoadBalancerReservedIpArgsDict', 'outputs.LoadBalancerReservedIp']]]]] = None,
             security_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             shape: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1338,6 +1398,8 @@ class LoadBalancer(pulumi.CustomResource):
         __props__["definedTags"] = defined_tags
         __props__["displayName"] = display_name
         __props__["freeformTags"] = freeform_tags
+        __props__["icmpBackendSetNames"] = icmp_backend_set_names
+        __props__["icmpConfigs"] = icmp_configs
         __props__["ipAddressDetails"] = ip_address_details
         __props__["ipAddresses"] = ip_addresses
         __props__["ipMode"] = ip_mode
@@ -1347,6 +1409,7 @@ class LoadBalancer(pulumi.CustomResource):
         __props__["isRequestIdEnabled"] = is_request_id_enabled
         __props__["networkSecurityGroupIds"] = network_security_group_ids
         __props__["requestIdHeader"] = request_id_header
+        __props__["reservedIpAddresses"] = reserved_ip_addresses
         __props__["reservedIps"] = reserved_ips
         __props__["securityAttributes"] = security_attributes
         __props__["shape"] = shape
@@ -1390,6 +1453,22 @@ class LoadBalancer(pulumi.CustomResource):
         return pulumi.get(self, "freeform_tags")
 
     @_builtins.property
+    @pulumi.getter(name="icmpBackendSetNames")
+    def icmp_backend_set_names(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+        """
+        return pulumi.get(self, "icmp_backend_set_names")
+
+    @_builtins.property
+    @pulumi.getter(name="icmpConfigs")
+    def icmp_configs(self) -> pulumi.Output[Sequence['outputs.LoadBalancerIcmpConfig']]:
+        """
+        The ICMP ping response configuration for the load balancer.
+        """
+        return pulumi.get(self, "icmp_configs")
+
+    @_builtins.property
     @pulumi.getter(name="ipAddressDetails")
     def ip_address_details(self) -> pulumi.Output[Sequence['outputs.LoadBalancerIpAddressDetail']]:
         """
@@ -1403,7 +1482,6 @@ class LoadBalancer(pulumi.CustomResource):
     def ip_addresses(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
         An array of IP addresses. Deprecated: use ip_address_details instead
-        *
         """
         return pulumi.get(self, "ip_addresses")
 
@@ -1512,6 +1590,14 @@ class LoadBalancer(pulumi.CustomResource):
         * Setting the header name to "" will set it to the default: X-Request-Id.
         """
         return pulumi.get(self, "request_id_header")
+
+    @_builtins.property
+    @pulumi.getter(name="reservedIpAddresses")
+    def reserved_ip_addresses(self) -> pulumi.Output[Sequence['outputs.LoadBalancerReservedIpAddress']]:
+        """
+        An array of reservedIP addresses.
+        """
+        return pulumi.get(self, "reserved_ip_addresses")
 
     @_builtins.property
     @pulumi.getter(name="reservedIps")

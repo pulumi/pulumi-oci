@@ -147,14 +147,29 @@ public final class AuditProfileManagementState extends com.pulumi.resources.Reso
     }
 
     /**
-     * Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
+     * (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+     * 
+     */
+    @Import(name="isAuditTrailCollectionContinuedAfterMemberRemoval")
+    private @Nullable Output<Boolean> isAuditTrailCollectionContinuedAfterMemberRemoval;
+
+    /**
+     * @return (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+     * 
+     */
+    public Optional<Output<Boolean>> isAuditTrailCollectionContinuedAfterMemberRemoval() {
+        return Optional.ofNullable(this.isAuditTrailCollectionContinuedAfterMemberRemoval);
+    }
+
+    /**
+     * (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
      * 
      */
     @Import(name="isOverrideGlobalPaidUsage")
     private @Nullable Output<Boolean> isOverrideGlobalPaidUsage;
 
     /**
-     * @return Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
+     * @return (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
      * 
      */
     public Optional<Output<Boolean>> isOverrideGlobalPaidUsage() {
@@ -162,14 +177,14 @@ public final class AuditProfileManagementState extends com.pulumi.resources.Reso
     }
 
     /**
-     * Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+     * Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
      * 
      */
     @Import(name="isOverrideGlobalRetentionSetting")
     private @Nullable Output<Boolean> isOverrideGlobalRetentionSetting;
 
     /**
-     * @return Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+     * @return Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
      * 
      */
     public Optional<Output<Boolean>> isOverrideGlobalRetentionSetting() {
@@ -382,6 +397,7 @@ public final class AuditProfileManagementState extends com.pulumi.resources.Reso
         this.description = $.description;
         this.displayName = $.displayName;
         this.freeformTags = $.freeformTags;
+        this.isAuditTrailCollectionContinuedAfterMemberRemoval = $.isAuditTrailCollectionContinuedAfterMemberRemoval;
         this.isOverrideGlobalPaidUsage = $.isOverrideGlobalPaidUsage;
         this.isOverrideGlobalRetentionSetting = $.isOverrideGlobalRetentionSetting;
         this.isPaidUsageEnabled = $.isPaidUsageEnabled;
@@ -602,7 +618,28 @@ public final class AuditProfileManagementState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param isOverrideGlobalPaidUsage Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
+         * @param isAuditTrailCollectionContinuedAfterMemberRemoval (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder isAuditTrailCollectionContinuedAfterMemberRemoval(@Nullable Output<Boolean> isAuditTrailCollectionContinuedAfterMemberRemoval) {
+            $.isAuditTrailCollectionContinuedAfterMemberRemoval = isAuditTrailCollectionContinuedAfterMemberRemoval;
+            return this;
+        }
+
+        /**
+         * @param isAuditTrailCollectionContinuedAfterMemberRemoval (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder isAuditTrailCollectionContinuedAfterMemberRemoval(Boolean isAuditTrailCollectionContinuedAfterMemberRemoval) {
+            return isAuditTrailCollectionContinuedAfterMemberRemoval(Output.of(isAuditTrailCollectionContinuedAfterMemberRemoval));
+        }
+
+        /**
+         * @param isOverrideGlobalPaidUsage (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
          * 
          * @return builder
          * 
@@ -613,7 +650,7 @@ public final class AuditProfileManagementState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param isOverrideGlobalPaidUsage Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
+         * @param isOverrideGlobalPaidUsage (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
          * 
          * @return builder
          * 
@@ -623,7 +660,7 @@ public final class AuditProfileManagementState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param isOverrideGlobalRetentionSetting Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+         * @param isOverrideGlobalRetentionSetting Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
          * 
          * @return builder
          * 
@@ -634,7 +671,7 @@ public final class AuditProfileManagementState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param isOverrideGlobalRetentionSetting Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+         * @param isOverrideGlobalRetentionSetting Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
          * 
          * @return builder
          * 

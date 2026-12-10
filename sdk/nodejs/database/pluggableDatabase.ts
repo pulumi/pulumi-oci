@@ -170,6 +170,10 @@ export class PluggableDatabase extends pulumi.CustomResource {
      * The date and time the pluggable database was created.
      */
     declare public /*out*/ readonly timeCreated: pulumi.Output<string>;
+    /**
+     * (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+     */
+    declare public readonly workloadIdentityConfig: pulumi.Output<outputs.Database.PluggableDatabaseWorkloadIdentityConfig>;
 
     /**
      * Create a PluggableDatabase resource with the given unique name, arguments, and options.
@@ -210,6 +214,7 @@ export class PluggableDatabase extends pulumi.CustomResource {
             resourceInputs["systemTags"] = state?.systemTags;
             resourceInputs["tdeWalletPassword"] = state?.tdeWalletPassword;
             resourceInputs["timeCreated"] = state?.timeCreated;
+            resourceInputs["workloadIdentityConfig"] = state?.workloadIdentityConfig;
         } else {
             const args = argsOrState as PluggableDatabaseArgs | undefined;
             if (args?.containerDatabaseId === undefined && !opts.urn) {
@@ -232,6 +237,7 @@ export class PluggableDatabase extends pulumi.CustomResource {
             resourceInputs["shouldCreatePdbBackup"] = args?.shouldCreatePdbBackup;
             resourceInputs["shouldPdbAdminAccountBeLocked"] = args?.shouldPdbAdminAccountBeLocked;
             resourceInputs["tdeWalletPassword"] = args?.tdeWalletPassword ? pulumi.secret(args.tdeWalletPassword) : undefined;
+            resourceInputs["workloadIdentityConfig"] = args?.workloadIdentityConfig;
             resourceInputs["compartmentId"] = undefined /*out*/;
             resourceInputs["connectionStrings"] = undefined /*out*/;
             resourceInputs["isRestricted"] = undefined /*out*/;
@@ -363,6 +369,10 @@ export interface PluggableDatabaseState {
      * The date and time the pluggable database was created.
      */
     timeCreated?: pulumi.Input<string | undefined>;
+    /**
+     * (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+     */
+    workloadIdentityConfig?: pulumi.Input<inputs.Database.PluggableDatabaseWorkloadIdentityConfig | undefined>;
 }
 
 /**
@@ -428,4 +438,8 @@ export interface PluggableDatabaseArgs {
      * The existing TDE wallet password of the CDB.
      */
     tdeWalletPassword?: pulumi.Input<string | undefined>;
+    /**
+     * (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+     */
+    workloadIdentityConfig?: pulumi.Input<inputs.Database.PluggableDatabaseWorkloadIdentityConfig | undefined>;
 }

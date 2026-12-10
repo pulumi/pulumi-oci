@@ -21,6 +21,16 @@ public final class MigrationDataTransferMediumDetails {
      */
     private @Nullable String accessKeyId;
     /**
+     * @return (Updatable) Google Cloud Storage bucket name.
+     * 
+     */
+    private @Nullable String bucket;
+    /**
+     * @return (Updatable) Azure Blob container name.
+     * 
+     */
+    private @Nullable String containerName;
+    /**
      * @return (Updatable) Name of database link from Oracle Cloud Infrastructure database to on-premise database. ODMS will create link,  if the link does not already exist.
      * 
      */
@@ -41,6 +51,11 @@ public final class MigrationDataTransferMediumDetails {
      */
     private @Nullable String secretAccessKey;
     /**
+     * @return (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+     * 
+     */
+    private @Nullable String secretAccessKeySecretId;
+    /**
      * @return (Updatable) OCID of the shared storage mount target
      * 
      */
@@ -50,6 +65,16 @@ public final class MigrationDataTransferMediumDetails {
      * 
      */
     private @Nullable MigrationDataTransferMediumDetailsSource source;
+    /**
+     * @return (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+     * 
+     */
+    private @Nullable String storageAccountKeySecretId;
+    /**
+     * @return (Updatable) Azure Storage account name.
+     * 
+     */
+    private @Nullable String storageAccountName;
     /**
      * @return (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
      * 
@@ -68,6 +93,20 @@ public final class MigrationDataTransferMediumDetails {
      */
     public Optional<String> accessKeyId() {
         return Optional.ofNullable(this.accessKeyId);
+    }
+    /**
+     * @return (Updatable) Google Cloud Storage bucket name.
+     * 
+     */
+    public Optional<String> bucket() {
+        return Optional.ofNullable(this.bucket);
+    }
+    /**
+     * @return (Updatable) Azure Blob container name.
+     * 
+     */
+    public Optional<String> containerName() {
+        return Optional.ofNullable(this.containerName);
     }
     /**
      * @return (Updatable) Name of database link from Oracle Cloud Infrastructure database to on-premise database. ODMS will create link,  if the link does not already exist.
@@ -98,6 +137,13 @@ public final class MigrationDataTransferMediumDetails {
         return Optional.ofNullable(this.secretAccessKey);
     }
     /**
+     * @return (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+     * 
+     */
+    public Optional<String> secretAccessKeySecretId() {
+        return Optional.ofNullable(this.secretAccessKeySecretId);
+    }
+    /**
      * @return (Updatable) OCID of the shared storage mount target
      * 
      */
@@ -110,6 +156,20 @@ public final class MigrationDataTransferMediumDetails {
      */
     public Optional<MigrationDataTransferMediumDetailsSource> source() {
         return Optional.ofNullable(this.source);
+    }
+    /**
+     * @return (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+     * 
+     */
+    public Optional<String> storageAccountKeySecretId() {
+        return Optional.ofNullable(this.storageAccountKeySecretId);
+    }
+    /**
+     * @return (Updatable) Azure Storage account name.
+     * 
+     */
+    public Optional<String> storageAccountName() {
+        return Optional.ofNullable(this.storageAccountName);
     }
     /**
      * @return (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
@@ -136,24 +196,34 @@ public final class MigrationDataTransferMediumDetails {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String accessKeyId;
+        private @Nullable String bucket;
+        private @Nullable String containerName;
         private @Nullable String name;
         private @Nullable MigrationDataTransferMediumDetailsObjectStorageBucket objectStorageBucket;
         private @Nullable String region;
         private @Nullable String secretAccessKey;
+        private @Nullable String secretAccessKeySecretId;
         private @Nullable String sharedStorageMountTargetId;
         private @Nullable MigrationDataTransferMediumDetailsSource source;
+        private @Nullable String storageAccountKeySecretId;
+        private @Nullable String storageAccountName;
         private @Nullable MigrationDataTransferMediumDetailsTarget target;
         private String type;
         public Builder() {}
         public Builder(MigrationDataTransferMediumDetails defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.accessKeyId = defaults.accessKeyId;
+    	      this.bucket = defaults.bucket;
+    	      this.containerName = defaults.containerName;
     	      this.name = defaults.name;
     	      this.objectStorageBucket = defaults.objectStorageBucket;
     	      this.region = defaults.region;
     	      this.secretAccessKey = defaults.secretAccessKey;
+    	      this.secretAccessKeySecretId = defaults.secretAccessKeySecretId;
     	      this.sharedStorageMountTargetId = defaults.sharedStorageMountTargetId;
     	      this.source = defaults.source;
+    	      this.storageAccountKeySecretId = defaults.storageAccountKeySecretId;
+    	      this.storageAccountName = defaults.storageAccountName;
     	      this.target = defaults.target;
     	      this.type = defaults.type;
         }
@@ -162,6 +232,18 @@ public final class MigrationDataTransferMediumDetails {
         public Builder accessKeyId(@Nullable String accessKeyId) {
 
             this.accessKeyId = accessKeyId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder bucket(@Nullable String bucket) {
+
+            this.bucket = bucket;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder containerName(@Nullable String containerName) {
+
+            this.containerName = containerName;
             return this;
         }
         @CustomType.Setter
@@ -189,6 +271,12 @@ public final class MigrationDataTransferMediumDetails {
             return this;
         }
         @CustomType.Setter
+        public Builder secretAccessKeySecretId(@Nullable String secretAccessKeySecretId) {
+
+            this.secretAccessKeySecretId = secretAccessKeySecretId;
+            return this;
+        }
+        @CustomType.Setter
         public Builder sharedStorageMountTargetId(@Nullable String sharedStorageMountTargetId) {
 
             this.sharedStorageMountTargetId = sharedStorageMountTargetId;
@@ -198,6 +286,18 @@ public final class MigrationDataTransferMediumDetails {
         public Builder source(@Nullable MigrationDataTransferMediumDetailsSource source) {
 
             this.source = source;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder storageAccountKeySecretId(@Nullable String storageAccountKeySecretId) {
+
+            this.storageAccountKeySecretId = storageAccountKeySecretId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder storageAccountName(@Nullable String storageAccountName) {
+
+            this.storageAccountName = storageAccountName;
             return this;
         }
         @CustomType.Setter
@@ -217,12 +317,17 @@ public final class MigrationDataTransferMediumDetails {
         public MigrationDataTransferMediumDetails build() {
             final var _resultValue = new MigrationDataTransferMediumDetails();
             _resultValue.accessKeyId = accessKeyId;
+            _resultValue.bucket = bucket;
+            _resultValue.containerName = containerName;
             _resultValue.name = name;
             _resultValue.objectStorageBucket = objectStorageBucket;
             _resultValue.region = region;
             _resultValue.secretAccessKey = secretAccessKey;
+            _resultValue.secretAccessKeySecretId = secretAccessKeySecretId;
             _resultValue.sharedStorageMountTargetId = sharedStorageMountTargetId;
             _resultValue.source = source;
+            _resultValue.storageAccountKeySecretId = storageAccountKeySecretId;
+            _resultValue.storageAccountName = storageAccountName;
             _resultValue.target = target;
             _resultValue.type = type;
             return _resultValue;

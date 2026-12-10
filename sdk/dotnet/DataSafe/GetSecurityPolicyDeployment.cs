@@ -152,6 +152,10 @@ namespace Pulumi.Oci.DataSafe
         /// Details about the current state of the security policy deployment in Data Safe.
         /// </summary>
         public readonly string LifecycleDetails;
+        /// <summary>
+        /// Specifies the policy conditions that can be overridden on the target during deployment.
+        /// </summary>
+        public readonly ImmutableArray<string> OverridePolicyConditions;
         public readonly int RefreshTrigger;
         public readonly string SecurityPolicyDeploymentId;
         /// <summary>
@@ -205,6 +209,8 @@ namespace Pulumi.Oci.DataSafe
 
             string lifecycleDetails,
 
+            ImmutableArray<string> overridePolicyConditions,
+
             int refreshTrigger,
 
             string securityPolicyDeploymentId,
@@ -233,6 +239,7 @@ namespace Pulumi.Oci.DataSafe
             FreeformTags = freeformTags;
             Id = id;
             LifecycleDetails = lifecycleDetails;
+            OverridePolicyConditions = overridePolicyConditions;
             RefreshTrigger = refreshTrigger;
             SecurityPolicyDeploymentId = securityPolicyDeploymentId;
             SecurityPolicyId = securityPolicyId;

@@ -69,6 +69,8 @@ type AuditTrailManagement struct {
 	AuditCollectionStartTime pulumi.StringPtrOutput `pulumi:"auditCollectionStartTime"`
 	// The OCID of the  parent audit.
 	AuditProfileId pulumi.StringOutput `pulumi:"auditProfileId"`
+	// The OCID of the audit trail.
+	AuditTrailId pulumi.StringOutput `pulumi:"auditTrailId"`
 	// (Updatable) Indicates if the Datasafe updates last archive time on target database. If isAutoPurgeEnabled field is enabled, this field must be true.
 	CanUpdateLastArchiveTimeOnTarget pulumi.BoolOutput `pulumi:"canUpdateLastArchiveTimeOnTarget"`
 	// The OCID of the compartment that contains the target.
@@ -85,6 +87,14 @@ type AuditTrailManagement struct {
 	IsAutoPurgeEnabled pulumi.BoolOutput `pulumi:"isAutoPurgeEnabled"`
 	// Details about the current state of the audit trail in Data Safe.
 	LifecycleDetails pulumi.StringOutput `pulumi:"lifecycleDetails"`
+	// The secondary id assigned for the peer database registered with Data Safe.
+	PeerTargetDatabaseKey pulumi.IntOutput `pulumi:"peerTargetDatabaseKey"`
+	// The details of the audit trail purge job that ran at the time specified by `purgeJobTime`.
+	PurgeJobDetails pulumi.StringOutput `pulumi:"purgeJobDetails"`
+	// The current status of the audit trail purge job.
+	PurgeJobStatus pulumi.StringOutput `pulumi:"purgeJobStatus"`
+	// The date and time of the last purge job, in the format defined by RFC3339.
+	PurgeJobTime pulumi.StringOutput `pulumi:"purgeJobTime"`
 	// (Updatable) An optional property when set to true triggers Resume.
 	ResumeTrigger pulumi.BoolPtrOutput `pulumi:"resumeTrigger"`
 	// (Updatable) An optional property when set to true triggers Start.
@@ -99,6 +109,8 @@ type AuditTrailManagement struct {
 	SystemTags pulumi.StringMapOutput `pulumi:"systemTags"`
 	// The OCID of the target.
 	TargetId pulumi.StringPtrOutput `pulumi:"targetId"`
+	// The resource type that is represented by the audit trail.
+	TargetType pulumi.StringOutput `pulumi:"targetType"`
 	// The date and time the audit trail was created, in the format defined by RFC3339.
 	TimeCreated pulumi.StringOutput `pulumi:"timeCreated"`
 	// The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
@@ -107,6 +119,8 @@ type AuditTrailManagement struct {
 	TimeUpdated pulumi.StringOutput `pulumi:"timeUpdated"`
 	// An audit trail location represents the source of audit records that provides documentary evidence of the sequence of activities in the target database.
 	TrailLocation pulumi.StringPtrOutput `pulumi:"trailLocation"`
+	// The underlying source of unified audit trail.
+	TrailSource pulumi.StringOutput `pulumi:"trailSource"`
 	// The OCID of the workrequest for audit trail which collects audit records.
 	WorkRequestId pulumi.StringOutput `pulumi:"workRequestId"`
 }
@@ -148,6 +162,8 @@ type auditTrailManagementState struct {
 	AuditCollectionStartTime *string `pulumi:"auditCollectionStartTime"`
 	// The OCID of the  parent audit.
 	AuditProfileId *string `pulumi:"auditProfileId"`
+	// The OCID of the audit trail.
+	AuditTrailId *string `pulumi:"auditTrailId"`
 	// (Updatable) Indicates if the Datasafe updates last archive time on target database. If isAutoPurgeEnabled field is enabled, this field must be true.
 	CanUpdateLastArchiveTimeOnTarget *bool `pulumi:"canUpdateLastArchiveTimeOnTarget"`
 	// The OCID of the compartment that contains the target.
@@ -164,6 +180,14 @@ type auditTrailManagementState struct {
 	IsAutoPurgeEnabled *bool `pulumi:"isAutoPurgeEnabled"`
 	// Details about the current state of the audit trail in Data Safe.
 	LifecycleDetails *string `pulumi:"lifecycleDetails"`
+	// The secondary id assigned for the peer database registered with Data Safe.
+	PeerTargetDatabaseKey *int `pulumi:"peerTargetDatabaseKey"`
+	// The details of the audit trail purge job that ran at the time specified by `purgeJobTime`.
+	PurgeJobDetails *string `pulumi:"purgeJobDetails"`
+	// The current status of the audit trail purge job.
+	PurgeJobStatus *string `pulumi:"purgeJobStatus"`
+	// The date and time of the last purge job, in the format defined by RFC3339.
+	PurgeJobTime *string `pulumi:"purgeJobTime"`
 	// (Updatable) An optional property when set to true triggers Resume.
 	ResumeTrigger *bool `pulumi:"resumeTrigger"`
 	// (Updatable) An optional property when set to true triggers Start.
@@ -178,6 +202,8 @@ type auditTrailManagementState struct {
 	SystemTags map[string]string `pulumi:"systemTags"`
 	// The OCID of the target.
 	TargetId *string `pulumi:"targetId"`
+	// The resource type that is represented by the audit trail.
+	TargetType *string `pulumi:"targetType"`
 	// The date and time the audit trail was created, in the format defined by RFC3339.
 	TimeCreated *string `pulumi:"timeCreated"`
 	// The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
@@ -186,6 +212,8 @@ type auditTrailManagementState struct {
 	TimeUpdated *string `pulumi:"timeUpdated"`
 	// An audit trail location represents the source of audit records that provides documentary evidence of the sequence of activities in the target database.
 	TrailLocation *string `pulumi:"trailLocation"`
+	// The underlying source of unified audit trail.
+	TrailSource *string `pulumi:"trailSource"`
 	// The OCID of the workrequest for audit trail which collects audit records.
 	WorkRequestId *string `pulumi:"workRequestId"`
 }
@@ -198,6 +226,8 @@ type AuditTrailManagementState struct {
 	AuditCollectionStartTime pulumi.StringPtrInput
 	// The OCID of the  parent audit.
 	AuditProfileId pulumi.StringPtrInput
+	// The OCID of the audit trail.
+	AuditTrailId pulumi.StringPtrInput
 	// (Updatable) Indicates if the Datasafe updates last archive time on target database. If isAutoPurgeEnabled field is enabled, this field must be true.
 	CanUpdateLastArchiveTimeOnTarget pulumi.BoolPtrInput
 	// The OCID of the compartment that contains the target.
@@ -214,6 +244,14 @@ type AuditTrailManagementState struct {
 	IsAutoPurgeEnabled pulumi.BoolPtrInput
 	// Details about the current state of the audit trail in Data Safe.
 	LifecycleDetails pulumi.StringPtrInput
+	// The secondary id assigned for the peer database registered with Data Safe.
+	PeerTargetDatabaseKey pulumi.IntPtrInput
+	// The details of the audit trail purge job that ran at the time specified by `purgeJobTime`.
+	PurgeJobDetails pulumi.StringPtrInput
+	// The current status of the audit trail purge job.
+	PurgeJobStatus pulumi.StringPtrInput
+	// The date and time of the last purge job, in the format defined by RFC3339.
+	PurgeJobTime pulumi.StringPtrInput
 	// (Updatable) An optional property when set to true triggers Resume.
 	ResumeTrigger pulumi.BoolPtrInput
 	// (Updatable) An optional property when set to true triggers Start.
@@ -228,6 +266,8 @@ type AuditTrailManagementState struct {
 	SystemTags pulumi.StringMapInput
 	// The OCID of the target.
 	TargetId pulumi.StringPtrInput
+	// The resource type that is represented by the audit trail.
+	TargetType pulumi.StringPtrInput
 	// The date and time the audit trail was created, in the format defined by RFC3339.
 	TimeCreated pulumi.StringPtrInput
 	// The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
@@ -236,6 +276,8 @@ type AuditTrailManagementState struct {
 	TimeUpdated pulumi.StringPtrInput
 	// An audit trail location represents the source of audit records that provides documentary evidence of the sequence of activities in the target database.
 	TrailLocation pulumi.StringPtrInput
+	// The underlying source of unified audit trail.
+	TrailSource pulumi.StringPtrInput
 	// The OCID of the workrequest for audit trail which collects audit records.
 	WorkRequestId pulumi.StringPtrInput
 }
@@ -419,6 +461,11 @@ func (o AuditTrailManagementOutput) AuditProfileId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AuditTrailManagement) pulumi.StringOutput { return v.AuditProfileId }).(pulumi.StringOutput)
 }
 
+// The OCID of the audit trail.
+func (o AuditTrailManagementOutput) AuditTrailId() pulumi.StringOutput {
+	return o.ApplyT(func(v *AuditTrailManagement) pulumi.StringOutput { return v.AuditTrailId }).(pulumi.StringOutput)
+}
+
 // (Updatable) Indicates if the Datasafe updates last archive time on target database. If isAutoPurgeEnabled field is enabled, this field must be true.
 func (o AuditTrailManagementOutput) CanUpdateLastArchiveTimeOnTarget() pulumi.BoolOutput {
 	return o.ApplyT(func(v *AuditTrailManagement) pulumi.BoolOutput { return v.CanUpdateLastArchiveTimeOnTarget }).(pulumi.BoolOutput)
@@ -459,6 +506,26 @@ func (o AuditTrailManagementOutput) LifecycleDetails() pulumi.StringOutput {
 	return o.ApplyT(func(v *AuditTrailManagement) pulumi.StringOutput { return v.LifecycleDetails }).(pulumi.StringOutput)
 }
 
+// The secondary id assigned for the peer database registered with Data Safe.
+func (o AuditTrailManagementOutput) PeerTargetDatabaseKey() pulumi.IntOutput {
+	return o.ApplyT(func(v *AuditTrailManagement) pulumi.IntOutput { return v.PeerTargetDatabaseKey }).(pulumi.IntOutput)
+}
+
+// The details of the audit trail purge job that ran at the time specified by `purgeJobTime`.
+func (o AuditTrailManagementOutput) PurgeJobDetails() pulumi.StringOutput {
+	return o.ApplyT(func(v *AuditTrailManagement) pulumi.StringOutput { return v.PurgeJobDetails }).(pulumi.StringOutput)
+}
+
+// The current status of the audit trail purge job.
+func (o AuditTrailManagementOutput) PurgeJobStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v *AuditTrailManagement) pulumi.StringOutput { return v.PurgeJobStatus }).(pulumi.StringOutput)
+}
+
+// The date and time of the last purge job, in the format defined by RFC3339.
+func (o AuditTrailManagementOutput) PurgeJobTime() pulumi.StringOutput {
+	return o.ApplyT(func(v *AuditTrailManagement) pulumi.StringOutput { return v.PurgeJobTime }).(pulumi.StringOutput)
+}
+
 // (Updatable) An optional property when set to true triggers Resume.
 func (o AuditTrailManagementOutput) ResumeTrigger() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *AuditTrailManagement) pulumi.BoolPtrOutput { return v.ResumeTrigger }).(pulumi.BoolPtrOutput)
@@ -494,6 +561,11 @@ func (o AuditTrailManagementOutput) TargetId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AuditTrailManagement) pulumi.StringPtrOutput { return v.TargetId }).(pulumi.StringPtrOutput)
 }
 
+// The resource type that is represented by the audit trail.
+func (o AuditTrailManagementOutput) TargetType() pulumi.StringOutput {
+	return o.ApplyT(func(v *AuditTrailManagement) pulumi.StringOutput { return v.TargetType }).(pulumi.StringOutput)
+}
+
 // The date and time the audit trail was created, in the format defined by RFC3339.
 func (o AuditTrailManagementOutput) TimeCreated() pulumi.StringOutput {
 	return o.ApplyT(func(v *AuditTrailManagement) pulumi.StringOutput { return v.TimeCreated }).(pulumi.StringOutput)
@@ -512,6 +584,11 @@ func (o AuditTrailManagementOutput) TimeUpdated() pulumi.StringOutput {
 // An audit trail location represents the source of audit records that provides documentary evidence of the sequence of activities in the target database.
 func (o AuditTrailManagementOutput) TrailLocation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AuditTrailManagement) pulumi.StringPtrOutput { return v.TrailLocation }).(pulumi.StringPtrOutput)
+}
+
+// The underlying source of unified audit trail.
+func (o AuditTrailManagementOutput) TrailSource() pulumi.StringOutput {
+	return o.ApplyT(func(v *AuditTrailManagement) pulumi.StringOutput { return v.TrailSource }).(pulumi.StringOutput)
 }
 
 // The OCID of the workrequest for audit trail which collects audit records.

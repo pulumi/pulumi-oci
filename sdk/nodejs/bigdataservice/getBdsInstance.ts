@@ -133,6 +133,8 @@ export interface GetBdsInstanceResult {
      */
     readonly kmsKeyId: string;
     readonly masterNodes: outputs.BigDataService.GetBdsInstanceMasterNode[];
+    readonly moveInstancesIntoCapacityReservationTrigger: number;
+    readonly moveInstancesOutOfCapacityReservationTrigger: number;
     /**
      * Additional configuration of the user's network.
      */

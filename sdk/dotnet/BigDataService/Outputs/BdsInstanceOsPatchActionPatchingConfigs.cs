@@ -18,7 +18,11 @@ namespace Pulumi.Oci.BigDataService.Outputs
         /// </summary>
         public readonly int? BatchSize;
         /// <summary>
-        /// Type of strategy used for detailed patching configuration
+        /// A list containing exactly one node's Compute instance OCID. This field is only supported with `NODE_BASED`.
+        /// </summary>
+        public readonly ImmutableArray<string> NodeIds;
+        /// <summary>
+        /// Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
         /// </summary>
         public readonly string PatchingConfigStrategy;
         /// <summary>
@@ -42,6 +46,8 @@ namespace Pulumi.Oci.BigDataService.Outputs
         private BdsInstanceOsPatchActionPatchingConfigs(
             int? batchSize,
 
+            ImmutableArray<string> nodeIds,
+
             string patchingConfigStrategy,
 
             int? toleranceThresholdPerBatch,
@@ -53,6 +59,7 @@ namespace Pulumi.Oci.BigDataService.Outputs
             int? waitTimeBetweenDomainInSeconds)
         {
             BatchSize = batchSize;
+            NodeIds = nodeIds;
             PatchingConfigStrategy = patchingConfigStrategy;
             ToleranceThresholdPerBatch = toleranceThresholdPerBatch;
             ToleranceThresholdPerDomain = toleranceThresholdPerDomain;

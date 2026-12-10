@@ -31,6 +31,13 @@ __all__ = [
     'DbSystemKerberosAuthDetailsBackupCredential',
     'DbSystemKerberosAuthDetailsCredential',
     'DbSystemManagementPolicy',
+    'DbSystemManagementPolicyAutoscalingPolicy',
+    'DbSystemManagementPolicyAutoscalingPolicyTarget',
+    'DbSystemManagementPolicyAutoscalingPolicyTargetCapacity',
+    'DbSystemManagementPolicyAutoscalingPolicyTargetPolicy',
+    'DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule',
+    'DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric',
+    'DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule',
     'DbSystemManagementPolicyBackupPolicy',
     'DbSystemManagementPolicyBackupPolicyCopyPolicy',
     'DbSystemManagementPolicyPitrPolicy',
@@ -73,6 +80,13 @@ __all__ = [
     'GetDbSystemKerberosAuthDetailBackupCredentialResult',
     'GetDbSystemKerberosAuthDetailCredentialResult',
     'GetDbSystemManagementPolicyResult',
+    'GetDbSystemManagementPolicyAutoscalingPolicyResult',
+    'GetDbSystemManagementPolicyAutoscalingPolicyTargetResult',
+    'GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityResult',
+    'GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyResult',
+    'GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleResult',
+    'GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricResult',
+    'GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleResult',
     'GetDbSystemManagementPolicyBackupPolicyResult',
     'GetDbSystemManagementPolicyBackupPolicyCopyPolicyResult',
     'GetDbSystemManagementPolicyPitrPolicyResult',
@@ -97,6 +111,13 @@ __all__ = [
     'GetDbSystemsDbSystemCollectionItemKerberosAuthDetailBackupCredentialResult',
     'GetDbSystemsDbSystemCollectionItemKerberosAuthDetailCredentialResult',
     'GetDbSystemsDbSystemCollectionItemManagementPolicyResult',
+    'GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyResult',
+    'GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetResult',
+    'GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityResult',
+    'GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyResult',
+    'GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleResult',
+    'GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricResult',
+    'GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleResult',
     'GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyResult',
     'GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyResult',
     'GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyResult',
@@ -1046,7 +1067,9 @@ class DbSystemManagementPolicy(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "backupPolicy":
+        if key == "autoscalingPolicy":
+            suggest = "autoscaling_policy"
+        elif key == "backupPolicy":
             suggest = "backup_policy"
         elif key == "maintenanceWindowStart":
             suggest = "maintenance_window_start"
@@ -1065,22 +1088,34 @@ class DbSystemManagementPolicy(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 autoscaling_policy: Optional['outputs.DbSystemManagementPolicyAutoscalingPolicy'] = None,
                  backup_policy: Optional['outputs.DbSystemManagementPolicyBackupPolicy'] = None,
                  maintenance_window_start: Optional[_builtins.str] = None,
                  pitr_policy: Optional['outputs.DbSystemManagementPolicyPitrPolicy'] = None):
         """
+        :param 'DbSystemManagementPolicyAutoscalingPolicyArgs' autoscaling_policy: (Updatable) Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration. See Read replica autoscaling for Terraform lifecycle guidance.
         :param 'DbSystemManagementPolicyBackupPolicyArgs' backup_policy: (Updatable) PostgreSQL database system backup policy.
         :param _builtins.str maintenance_window_start: (Updatable) The start of the maintenance window in UTC.
                
                This string is of the format: "{day-of-week} {time-of-day}". "{day-of-week}" is a case-insensitive string like "mon", "tue", &c. "{time-of-day}" is the "Time" portion of an RFC3339-formatted timestamp. Any second or sub-second time data will be truncated to zero.
         :param 'DbSystemManagementPolicyPitrPolicyArgs' pitr_policy: (Updatable) Point-in-time recovery policy.
         """
+        if autoscaling_policy is not None:
+            pulumi.set(__self__, "autoscaling_policy", autoscaling_policy)
         if backup_policy is not None:
             pulumi.set(__self__, "backup_policy", backup_policy)
         if maintenance_window_start is not None:
             pulumi.set(__self__, "maintenance_window_start", maintenance_window_start)
         if pitr_policy is not None:
             pulumi.set(__self__, "pitr_policy", pitr_policy)
+
+    @_builtins.property
+    @pulumi.getter(name="autoscalingPolicy")
+    def autoscaling_policy(self) -> Optional['outputs.DbSystemManagementPolicyAutoscalingPolicy']:
+        """
+        (Updatable) Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration. See Read replica autoscaling for Terraform lifecycle guidance.
+        """
+        return pulumi.get(self, "autoscaling_policy")
 
     @_builtins.property
     @pulumi.getter(name="backupPolicy")
@@ -1107,6 +1142,435 @@ class DbSystemManagementPolicy(dict):
         (Updatable) Point-in-time recovery policy.
         """
         return pulumi.get(self, "pitr_policy")
+
+
+@pulumi.output_type
+class DbSystemManagementPolicyAutoscalingPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isEnabled":
+            suggest = "is_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DbSystemManagementPolicyAutoscalingPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DbSystemManagementPolicyAutoscalingPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DbSystemManagementPolicyAutoscalingPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 is_enabled: _builtins.bool,
+                 targets: Sequence['outputs.DbSystemManagementPolicyAutoscalingPolicyTarget']):
+        """
+        :param _builtins.bool is_enabled: (Updatable) Specifies whether autoscaling policy evaluation is enabled for the database system.
+        :param Sequence['DbSystemManagementPolicyAutoscalingPolicyTargetArgs'] targets: (Updatable) Autoscaling targets configured for the database system. The service supports the READ_REPLICAS scaling target.
+        """
+        pulumi.set(__self__, "is_enabled", is_enabled)
+        pulumi.set(__self__, "targets", targets)
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> _builtins.bool:
+        """
+        (Updatable) Specifies whether autoscaling policy evaluation is enabled for the database system.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def targets(self) -> Sequence['outputs.DbSystemManagementPolicyAutoscalingPolicyTarget']:
+        """
+        (Updatable) Autoscaling targets configured for the database system. The service supports the READ_REPLICAS scaling target.
+        """
+        return pulumi.get(self, "targets")
+
+
+@pulumi.output_type
+class DbSystemManagementPolicyAutoscalingPolicyTarget(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "scalingTarget":
+            suggest = "scaling_target"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DbSystemManagementPolicyAutoscalingPolicyTarget. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DbSystemManagementPolicyAutoscalingPolicyTarget.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DbSystemManagementPolicyAutoscalingPolicyTarget.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 capacity: 'outputs.DbSystemManagementPolicyAutoscalingPolicyTargetCapacity',
+                 scaling_target: _builtins.str,
+                 policies: Optional[Sequence['outputs.DbSystemManagementPolicyAutoscalingPolicyTargetPolicy']] = None):
+        """
+        :param 'DbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs' capacity: (Updatable) Minimum and maximum read replica capacity for an autoscaling target. All read replicas, including customer-created replicas, count toward these bounds. The minimum count must not exceed the maximum count.
+        :param _builtins.str scaling_target: (Updatable) The database system resource dimension that is autoscaled.
+        :param Sequence['DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs'] policies: (Updatable) Threshold and scheduled policies for this target. Each supported metric (`CPU_UTILIZATION` or `DATABASE_CONNECTIONS`) can have one threshold policy. On update, this list replaces the existing policies. Remove all `policies` blocks from the configured target to clear its policies and stop scaling actions.
+        """
+        pulumi.set(__self__, "capacity", capacity)
+        pulumi.set(__self__, "scaling_target", scaling_target)
+        if policies is not None:
+            pulumi.set(__self__, "policies", policies)
+
+    @_builtins.property
+    @pulumi.getter
+    def capacity(self) -> 'outputs.DbSystemManagementPolicyAutoscalingPolicyTargetCapacity':
+        """
+        (Updatable) Minimum and maximum read replica capacity for an autoscaling target. All read replicas, including customer-created replicas, count toward these bounds. The minimum count must not exceed the maximum count.
+        """
+        return pulumi.get(self, "capacity")
+
+    @_builtins.property
+    @pulumi.getter(name="scalingTarget")
+    def scaling_target(self) -> _builtins.str:
+        """
+        (Updatable) The database system resource dimension that is autoscaled.
+        """
+        return pulumi.get(self, "scaling_target")
+
+    @_builtins.property
+    @pulumi.getter
+    def policies(self) -> Optional[Sequence['outputs.DbSystemManagementPolicyAutoscalingPolicyTargetPolicy']]:
+        """
+        (Updatable) Threshold and scheduled policies for this target. Each supported metric (`CPU_UTILIZATION` or `DATABASE_CONNECTIONS`) can have one threshold policy. On update, this list replaces the existing policies. Remove all `policies` blocks from the configured target to clear its policies and stop scaling actions.
+        """
+        return pulumi.get(self, "policies")
+
+
+@pulumi.output_type
+class DbSystemManagementPolicyAutoscalingPolicyTargetCapacity(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "maximumCount":
+            suggest = "maximum_count"
+        elif key == "minimumCount":
+            suggest = "minimum_count"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DbSystemManagementPolicyAutoscalingPolicyTargetCapacity. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DbSystemManagementPolicyAutoscalingPolicyTargetCapacity.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DbSystemManagementPolicyAutoscalingPolicyTargetCapacity.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 maximum_count: _builtins.int,
+                 minimum_count: _builtins.int):
+        """
+        :param _builtins.int maximum_count: (Updatable) The maximum read replica capacity used for future autoscaling actions. A database system may already have more read replicas than this value; in that case, autoscaling does not add replicas while the current count is at or above the maximum. Scale-in removes only autoscaling-created replicas and never removes customer-created replicas.
+        :param _builtins.int minimum_count: (Updatable) The minimum read replica count for this target. Autoscaling does not scale in below this count.
+        """
+        pulumi.set(__self__, "maximum_count", maximum_count)
+        pulumi.set(__self__, "minimum_count", minimum_count)
+
+    @_builtins.property
+    @pulumi.getter(name="maximumCount")
+    def maximum_count(self) -> _builtins.int:
+        """
+        (Updatable) The maximum read replica capacity used for future autoscaling actions. A database system may already have more read replicas than this value; in that case, autoscaling does not add replicas while the current count is at or above the maximum. Scale-in removes only autoscaling-created replicas and never removes customer-created replicas.
+        """
+        return pulumi.get(self, "maximum_count")
+
+    @_builtins.property
+    @pulumi.getter(name="minimumCount")
+    def minimum_count(self) -> _builtins.int:
+        """
+        (Updatable) The minimum read replica count for this target. Autoscaling does not scale in below this count.
+        """
+        return pulumi.get(self, "minimum_count")
+
+
+@pulumi.output_type
+class DbSystemManagementPolicyAutoscalingPolicyTargetPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "policyType":
+            suggest = "policy_type"
+        elif key == "displayName":
+            suggest = "display_name"
+        elif key == "executionSchedule":
+            suggest = "execution_schedule"
+        elif key == "isEnabled":
+            suggest = "is_enabled"
+        elif key == "targetCapacity":
+            suggest = "target_capacity"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DbSystemManagementPolicyAutoscalingPolicyTargetPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DbSystemManagementPolicyAutoscalingPolicyTargetPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DbSystemManagementPolicyAutoscalingPolicyTargetPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 policy_type: _builtins.str,
+                 display_name: Optional[_builtins.str] = None,
+                 execution_schedule: Optional['outputs.DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule'] = None,
+                 is_enabled: Optional[_builtins.bool] = None,
+                 metric: Optional['outputs.DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric'] = None,
+                 rules: Optional[Sequence['outputs.DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule']] = None,
+                 target_capacity: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str policy_type: (Updatable) The type of autoscaling policy: `SCHEDULED` or `THRESHOLD`.
+        :param _builtins.str display_name: (Updatable) A user-friendly name for the autoscaling policy.
+        :param 'DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs' execution_schedule: (Updatable) The cron schedule for a point-in-time autoscaling action.
+        :param _builtins.bool is_enabled: (Updatable) Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+        :param 'DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs' metric: (Updatable) A service-defined read replica metric evaluated by a threshold autoscaling policy.
+        :param Sequence['DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs'] rules: (Updatable) Direction-specific threshold rules for this policy. Exactly one SCALE_OUT rule is required and one SCALE_IN rule is optional. Duplicate directions are not allowed. When both rules are present, the SCALE_IN threshold must be strictly less than the SCALE_OUT threshold. Scheduled policies do not use rules.
+        :param _builtins.int target_capacity: (Updatable) The read replica count applied when this policy fires. The value must be within the target's configured minimumCount and maximumCount, inclusive.
+        """
+        pulumi.set(__self__, "policy_type", policy_type)
+        if display_name is not None:
+            pulumi.set(__self__, "display_name", display_name)
+        if execution_schedule is not None:
+            pulumi.set(__self__, "execution_schedule", execution_schedule)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if metric is not None:
+            pulumi.set(__self__, "metric", metric)
+        if rules is not None:
+            pulumi.set(__self__, "rules", rules)
+        if target_capacity is not None:
+            pulumi.set(__self__, "target_capacity", target_capacity)
+
+    @_builtins.property
+    @pulumi.getter(name="policyType")
+    def policy_type(self) -> _builtins.str:
+        """
+        (Updatable) The type of autoscaling policy: `SCHEDULED` or `THRESHOLD`.
+        """
+        return pulumi.get(self, "policy_type")
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) A user-friendly name for the autoscaling policy.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="executionSchedule")
+    def execution_schedule(self) -> Optional['outputs.DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule']:
+        """
+        (Updatable) The cron schedule for a point-in-time autoscaling action.
+        """
+        return pulumi.get(self, "execution_schedule")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        (Updatable) Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def metric(self) -> Optional['outputs.DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric']:
+        """
+        (Updatable) A service-defined read replica metric evaluated by a threshold autoscaling policy.
+        """
+        return pulumi.get(self, "metric")
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Optional[Sequence['outputs.DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule']]:
+        """
+        (Updatable) Direction-specific threshold rules for this policy. Exactly one SCALE_OUT rule is required and one SCALE_IN rule is optional. Duplicate directions are not allowed. When both rules are present, the SCALE_IN threshold must be strictly less than the SCALE_OUT threshold. Scheduled policies do not use rules.
+        """
+        return pulumi.get(self, "rules")
+
+    @_builtins.property
+    @pulumi.getter(name="targetCapacity")
+    def target_capacity(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) The read replica count applied when this policy fires. The value must be within the target's configured minimumCount and maximumCount, inclusive.
+        """
+        return pulumi.get(self, "target_capacity")
+
+
+@pulumi.output_type
+class DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule(dict):
+    def __init__(__self__, *,
+                 expression: Optional[_builtins.str] = None,
+                 timezone: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str expression: (Updatable) A Quartz cron expression that defines when the scheduled policy fires.
+        :param _builtins.str timezone: (Updatable) The IANA time zone identifier used to evaluate the expression. Defaults to UTC on creation. When omitted on update, retains the existing timezone for a policy uniquely matched by type and display name. Specify it explicitly when adding, renaming, or reordering policies that cannot be uniquely matched.
+        """
+        if expression is not None:
+            pulumi.set(__self__, "expression", expression)
+        if timezone is not None:
+            pulumi.set(__self__, "timezone", timezone)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) A Quartz cron expression that defines when the scheduled policy fires.
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def timezone(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) The IANA time zone identifier used to evaluate the expression. Defaults to UTC on creation. When omitted on update, retains the existing timezone for a policy uniquely matched by type and display name. Specify it explicitly when adding, renaming, or reordering policies that cannot be uniquely matched.
+        """
+        return pulumi.get(self, "timezone")
+
+
+@pulumi.output_type
+class DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric(dict):
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 source: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: (Updatable) The predefined read replica metric evaluated by the threshold policy.
+        :param _builtins.str source: (Updatable) The metric source. Currently supports only `PREDEFINED`, meaning a service-defined PostgreSQL metric.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if source is not None:
+            pulumi.set(__self__, "source", source)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) The predefined read replica metric evaluated by the threshold policy.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) The metric source. Currently supports only `PREDEFINED`, meaning a service-defined PostgreSQL metric.
+        """
+        return pulumi.get(self, "source")
+
+
+@pulumi.output_type
+class DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "adjustmentCount":
+            suggest = "adjustment_count"
+        elif key == "coolDownInSeconds":
+            suggest = "cool_down_in_seconds"
+        elif key == "evaluationWindowInSeconds":
+            suggest = "evaluation_window_in_seconds"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 adjustment_count: Optional[_builtins.int] = None,
+                 cool_down_in_seconds: Optional[_builtins.int] = None,
+                 direction: Optional[_builtins.str] = None,
+                 evaluation_window_in_seconds: Optional[_builtins.int] = None,
+                 operator: Optional[_builtins.str] = None,
+                 threshold: Optional[_builtins.float] = None):
+        """
+        :param _builtins.int adjustment_count: (Updatable) The number of read replicas to add or remove when this rule fires.
+        :param _builtins.int cool_down_in_seconds: (Updatable) The direction-specific interval after a successful scaling workflow during which this rule cannot trigger another action. Cooldown in one direction does not block the other direction, and scheduled policies do not use cooldown.
+        :param _builtins.str direction: (Updatable) The direction in which read replica capacity changes when this rule fires.
+        :param _builtins.int evaluation_window_in_seconds: (Updatable) The duration for which the threshold condition must remain true before the rule is eligible to fire. This duration maps to the Oracle Cloud Infrastructure Monitoring alarm pending duration.
+        :param _builtins.str operator: (Updatable) The comparison applied between the metric value and threshold.
+        :param _builtins.float threshold: (Updatable) The metric value at which this rule becomes eligible to fire.
+        """
+        if adjustment_count is not None:
+            pulumi.set(__self__, "adjustment_count", adjustment_count)
+        if cool_down_in_seconds is not None:
+            pulumi.set(__self__, "cool_down_in_seconds", cool_down_in_seconds)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if evaluation_window_in_seconds is not None:
+            pulumi.set(__self__, "evaluation_window_in_seconds", evaluation_window_in_seconds)
+        if operator is not None:
+            pulumi.set(__self__, "operator", operator)
+        if threshold is not None:
+            pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="adjustmentCount")
+    def adjustment_count(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) The number of read replicas to add or remove when this rule fires.
+        """
+        return pulumi.get(self, "adjustment_count")
+
+    @_builtins.property
+    @pulumi.getter(name="coolDownInSeconds")
+    def cool_down_in_seconds(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) The direction-specific interval after a successful scaling workflow during which this rule cannot trigger another action. Cooldown in one direction does not block the other direction, and scheduled policies do not use cooldown.
+        """
+        return pulumi.get(self, "cool_down_in_seconds")
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) The direction in which read replica capacity changes when this rule fires.
+        """
+        return pulumi.get(self, "direction")
+
+    @_builtins.property
+    @pulumi.getter(name="evaluationWindowInSeconds")
+    def evaluation_window_in_seconds(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) The duration for which the threshold condition must remain true before the rule is eligible to fire. This duration maps to the Oracle Cloud Infrastructure Monitoring alarm pending duration.
+        """
+        return pulumi.get(self, "evaluation_window_in_seconds")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) The comparison applied between the metric value and threshold.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> Optional[_builtins.float]:
+        """
+        (Updatable) The metric value at which this rule becomes eligible to fire.
+        """
+        return pulumi.get(self, "threshold")
 
 
 @pulumi.output_type
@@ -3172,7 +3636,7 @@ class GetDbSystemInstanceResult(dict):
         """
         :param _builtins.str availability_domain: Specifies the availability domain of AD-local storage. If `isRegionallyDurable` is set to true, `availabilityDomain` should not be specified. If `isRegionallyDurable` is set to false, `availabilityDomain` must be specified.
         :param _builtins.str description: Description of the database instance node.
-        :param _builtins.str display_name: A user-friendly display name for the database instance node. Avoid entering confidential information.
+        :param _builtins.str display_name: A user-friendly name for the autoscaling policy.
         :param _builtins.str id: A unique identifier for the database instance node. Immutable on creation.
         :param _builtins.str lifecycle_details: A message describing the current state in more detail. For example, can be used to provide actionable information for a resource in Failed state.
         :param _builtins.str state: The current state of the database system.
@@ -3208,7 +3672,7 @@ class GetDbSystemInstanceResult(dict):
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        A user-friendly display name for the database instance node. Avoid entering confidential information.
+        A user-friendly name for the autoscaling policy.
         """
         return pulumi.get(self, "display_name")
 
@@ -3261,7 +3725,7 @@ class GetDbSystemInstancesDetailResult(dict):
                  private_ip: _builtins.str):
         """
         :param _builtins.str description: Description of the database instance node.
-        :param _builtins.str display_name: A user-friendly display name for the database instance node. Avoid entering confidential information.
+        :param _builtins.str display_name: A user-friendly name for the autoscaling policy.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "display_name", display_name)
@@ -3279,7 +3743,7 @@ class GetDbSystemInstancesDetailResult(dict):
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        A user-friendly display name for the database instance node. Avoid entering confidential information.
+        A user-friendly name for the autoscaling policy.
         """
         return pulumi.get(self, "display_name")
 
@@ -3412,17 +3876,28 @@ class GetDbSystemKerberosAuthDetailCredentialResult(dict):
 @pulumi.output_type
 class GetDbSystemManagementPolicyResult(dict):
     def __init__(__self__, *,
+                 autoscaling_policies: Sequence['outputs.GetDbSystemManagementPolicyAutoscalingPolicyResult'],
                  backup_policies: Sequence['outputs.GetDbSystemManagementPolicyBackupPolicyResult'],
                  maintenance_window_start: _builtins.str,
                  pitr_policies: Sequence['outputs.GetDbSystemManagementPolicyPitrPolicyResult']):
         """
+        :param Sequence['GetDbSystemManagementPolicyAutoscalingPolicyArgs'] autoscaling_policies: Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration.
         :param Sequence['GetDbSystemManagementPolicyBackupPolicyArgs'] backup_policies: PostgreSQL database system backup policy.
         :param _builtins.str maintenance_window_start: The start of the maintenance window.
         :param Sequence['GetDbSystemManagementPolicyPitrPolicyArgs'] pitr_policies: Point-in-time recovery policy.
         """
+        pulumi.set(__self__, "autoscaling_policies", autoscaling_policies)
         pulumi.set(__self__, "backup_policies", backup_policies)
         pulumi.set(__self__, "maintenance_window_start", maintenance_window_start)
         pulumi.set(__self__, "pitr_policies", pitr_policies)
+
+    @_builtins.property
+    @pulumi.getter(name="autoscalingPolicies")
+    def autoscaling_policies(self) -> Sequence['outputs.GetDbSystemManagementPolicyAutoscalingPolicyResult']:
+        """
+        Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration.
+        """
+        return pulumi.get(self, "autoscaling_policies")
 
     @_builtins.property
     @pulumi.getter(name="backupPolicies")
@@ -3447,6 +3922,319 @@ class GetDbSystemManagementPolicyResult(dict):
         Point-in-time recovery policy.
         """
         return pulumi.get(self, "pitr_policies")
+
+
+@pulumi.output_type
+class GetDbSystemManagementPolicyAutoscalingPolicyResult(dict):
+    def __init__(__self__, *,
+                 is_enabled: _builtins.bool,
+                 targets: Sequence['outputs.GetDbSystemManagementPolicyAutoscalingPolicyTargetResult']):
+        """
+        :param _builtins.bool is_enabled: Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+        :param Sequence['GetDbSystemManagementPolicyAutoscalingPolicyTargetArgs'] targets: Autoscaling targets configured for the database system. The service supports the READ_REPLICAS scaling target.
+        """
+        pulumi.set(__self__, "is_enabled", is_enabled)
+        pulumi.set(__self__, "targets", targets)
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> _builtins.bool:
+        """
+        Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def targets(self) -> Sequence['outputs.GetDbSystemManagementPolicyAutoscalingPolicyTargetResult']:
+        """
+        Autoscaling targets configured for the database system. The service supports the READ_REPLICAS scaling target.
+        """
+        return pulumi.get(self, "targets")
+
+
+@pulumi.output_type
+class GetDbSystemManagementPolicyAutoscalingPolicyTargetResult(dict):
+    def __init__(__self__, *,
+                 capacities: Sequence['outputs.GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityResult'],
+                 policies: Sequence['outputs.GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyResult'],
+                 scaling_target: _builtins.str):
+        """
+        :param Sequence['GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs'] capacities: Minimum and maximum read replica capacity for an autoscaling target. All read replicas, including customer-created replicas, count toward these bounds. The minimum count must not exceed the maximum count.
+        :param Sequence['GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs'] policies: Threshold and scheduled policies for this target. Each supported metric (`CPU_UTILIZATION` or `DATABASE_CONNECTIONS`) can have one threshold policy. On update, this list replaces the existing policies. An empty list removes all policies for the target and causes no scaling actions.
+        :param _builtins.str scaling_target: The database system resource dimension that is autoscaled.
+        """
+        pulumi.set(__self__, "capacities", capacities)
+        pulumi.set(__self__, "policies", policies)
+        pulumi.set(__self__, "scaling_target", scaling_target)
+
+    @_builtins.property
+    @pulumi.getter
+    def capacities(self) -> Sequence['outputs.GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityResult']:
+        """
+        Minimum and maximum read replica capacity for an autoscaling target. All read replicas, including customer-created replicas, count toward these bounds. The minimum count must not exceed the maximum count.
+        """
+        return pulumi.get(self, "capacities")
+
+    @_builtins.property
+    @pulumi.getter
+    def policies(self) -> Sequence['outputs.GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyResult']:
+        """
+        Threshold and scheduled policies for this target. Each supported metric (`CPU_UTILIZATION` or `DATABASE_CONNECTIONS`) can have one threshold policy. On update, this list replaces the existing policies. An empty list removes all policies for the target and causes no scaling actions.
+        """
+        return pulumi.get(self, "policies")
+
+    @_builtins.property
+    @pulumi.getter(name="scalingTarget")
+    def scaling_target(self) -> _builtins.str:
+        """
+        The database system resource dimension that is autoscaled.
+        """
+        return pulumi.get(self, "scaling_target")
+
+
+@pulumi.output_type
+class GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityResult(dict):
+    def __init__(__self__, *,
+                 maximum_count: _builtins.int,
+                 minimum_count: _builtins.int):
+        """
+        :param _builtins.int maximum_count: The maximum read replica capacity used for future autoscaling actions. A database system may already have more read replicas than this value; in that case, autoscaling does not add replicas while the current count is at or above the maximum. Scale-in removes only autoscaling-created replicas and never removes customer-created replicas.
+        :param _builtins.int minimum_count: The minimum read replica count for this target. Autoscaling does not scale in below this count.
+        """
+        pulumi.set(__self__, "maximum_count", maximum_count)
+        pulumi.set(__self__, "minimum_count", minimum_count)
+
+    @_builtins.property
+    @pulumi.getter(name="maximumCount")
+    def maximum_count(self) -> _builtins.int:
+        """
+        The maximum read replica capacity used for future autoscaling actions. A database system may already have more read replicas than this value; in that case, autoscaling does not add replicas while the current count is at or above the maximum. Scale-in removes only autoscaling-created replicas and never removes customer-created replicas.
+        """
+        return pulumi.get(self, "maximum_count")
+
+    @_builtins.property
+    @pulumi.getter(name="minimumCount")
+    def minimum_count(self) -> _builtins.int:
+        """
+        The minimum read replica count for this target. Autoscaling does not scale in below this count.
+        """
+        return pulumi.get(self, "minimum_count")
+
+
+@pulumi.output_type
+class GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyResult(dict):
+    def __init__(__self__, *,
+                 display_name: _builtins.str,
+                 execution_schedules: Sequence['outputs.GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleResult'],
+                 is_enabled: _builtins.bool,
+                 metrics: Sequence['outputs.GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricResult'],
+                 policy_type: _builtins.str,
+                 rules: Sequence['outputs.GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleResult'],
+                 target_capacity: _builtins.int):
+        """
+        :param _builtins.str display_name: A user-friendly name for the autoscaling policy.
+        :param Sequence['GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs'] execution_schedules: (`SCHEDULED` only) The cron schedule for a point-in-time autoscaling action.
+        :param _builtins.bool is_enabled: Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+        :param Sequence['GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs'] metrics: (`THRESHOLD` only) A service-defined read replica metric evaluated by a threshold autoscaling policy.
+        :param _builtins.str policy_type: The type of autoscaling policy: `SCHEDULED` or `THRESHOLD`.
+        :param Sequence['GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs'] rules: (`THRESHOLD` only) Direction-specific threshold rules for this policy. Exactly one SCALE_OUT rule is required and one SCALE_IN rule is optional. Duplicate directions are not allowed. When both rules are present, the SCALE_IN threshold must be strictly less than the SCALE_OUT threshold. Scheduled policies do not use rules.
+        :param _builtins.int target_capacity: (`SCHEDULED` only) The read replica count applied when this policy fires. The value must be within the target's configured minimumCount and maximumCount, inclusive.
+        """
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "execution_schedules", execution_schedules)
+        pulumi.set(__self__, "is_enabled", is_enabled)
+        pulumi.set(__self__, "metrics", metrics)
+        pulumi.set(__self__, "policy_type", policy_type)
+        pulumi.set(__self__, "rules", rules)
+        pulumi.set(__self__, "target_capacity", target_capacity)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> _builtins.str:
+        """
+        A user-friendly name for the autoscaling policy.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="executionSchedules")
+    def execution_schedules(self) -> Sequence['outputs.GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleResult']:
+        """
+        (`SCHEDULED` only) The cron schedule for a point-in-time autoscaling action.
+        """
+        return pulumi.get(self, "execution_schedules")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> _builtins.bool:
+        """
+        Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def metrics(self) -> Sequence['outputs.GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricResult']:
+        """
+        (`THRESHOLD` only) A service-defined read replica metric evaluated by a threshold autoscaling policy.
+        """
+        return pulumi.get(self, "metrics")
+
+    @_builtins.property
+    @pulumi.getter(name="policyType")
+    def policy_type(self) -> _builtins.str:
+        """
+        The type of autoscaling policy: `SCHEDULED` or `THRESHOLD`.
+        """
+        return pulumi.get(self, "policy_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Sequence['outputs.GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleResult']:
+        """
+        (`THRESHOLD` only) Direction-specific threshold rules for this policy. Exactly one SCALE_OUT rule is required and one SCALE_IN rule is optional. Duplicate directions are not allowed. When both rules are present, the SCALE_IN threshold must be strictly less than the SCALE_OUT threshold. Scheduled policies do not use rules.
+        """
+        return pulumi.get(self, "rules")
+
+    @_builtins.property
+    @pulumi.getter(name="targetCapacity")
+    def target_capacity(self) -> _builtins.int:
+        """
+        (`SCHEDULED` only) The read replica count applied when this policy fires. The value must be within the target's configured minimumCount and maximumCount, inclusive.
+        """
+        return pulumi.get(self, "target_capacity")
+
+
+@pulumi.output_type
+class GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleResult(dict):
+    def __init__(__self__, *,
+                 expression: _builtins.str,
+                 timezone: _builtins.str):
+        """
+        :param _builtins.str expression: A Quartz cron expression that defines when the scheduled policy fires.
+        :param _builtins.str timezone: The IANA time zone identifier used to evaluate the expression. The default is UTC.
+        """
+        pulumi.set(__self__, "expression", expression)
+        pulumi.set(__self__, "timezone", timezone)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> _builtins.str:
+        """
+        A Quartz cron expression that defines when the scheduled policy fires.
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def timezone(self) -> _builtins.str:
+        """
+        The IANA time zone identifier used to evaluate the expression. The default is UTC.
+        """
+        return pulumi.get(self, "timezone")
+
+
+@pulumi.output_type
+class GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 source: _builtins.str):
+        """
+        :param _builtins.str name: The predefined read replica metric evaluated by the threshold policy.
+        :param _builtins.str source: The source of the database system.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "source", source)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The predefined read replica metric evaluated by the threshold policy.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> _builtins.str:
+        """
+        The source of the database system.
+        """
+        return pulumi.get(self, "source")
+
+
+@pulumi.output_type
+class GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleResult(dict):
+    def __init__(__self__, *,
+                 adjustment_count: _builtins.int,
+                 cool_down_in_seconds: _builtins.int,
+                 direction: _builtins.str,
+                 evaluation_window_in_seconds: _builtins.int,
+                 operator: _builtins.str,
+                 threshold: _builtins.float):
+        """
+        :param _builtins.int adjustment_count: The number of read replicas to add or remove when this rule fires.
+        :param _builtins.int cool_down_in_seconds: The direction-specific interval after a successful scaling workflow during which this rule cannot trigger another action. Cooldown in one direction does not block the other direction, and scheduled policies do not use cooldown.
+        :param _builtins.str direction: The direction in which read replica capacity changes when this rule fires.
+        :param _builtins.int evaluation_window_in_seconds: The duration for which the threshold condition must remain true before the rule is eligible to fire. This duration maps to the Oracle Cloud Infrastructure Monitoring alarm pending duration.
+        :param _builtins.str operator: The comparison applied between the metric value and threshold.
+        :param _builtins.float threshold: The metric value at which this rule becomes eligible to fire.
+        """
+        pulumi.set(__self__, "adjustment_count", adjustment_count)
+        pulumi.set(__self__, "cool_down_in_seconds", cool_down_in_seconds)
+        pulumi.set(__self__, "direction", direction)
+        pulumi.set(__self__, "evaluation_window_in_seconds", evaluation_window_in_seconds)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="adjustmentCount")
+    def adjustment_count(self) -> _builtins.int:
+        """
+        The number of read replicas to add or remove when this rule fires.
+        """
+        return pulumi.get(self, "adjustment_count")
+
+    @_builtins.property
+    @pulumi.getter(name="coolDownInSeconds")
+    def cool_down_in_seconds(self) -> _builtins.int:
+        """
+        The direction-specific interval after a successful scaling workflow during which this rule cannot trigger another action. Cooldown in one direction does not block the other direction, and scheduled policies do not use cooldown.
+        """
+        return pulumi.get(self, "cool_down_in_seconds")
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> _builtins.str:
+        """
+        The direction in which read replica capacity changes when this rule fires.
+        """
+        return pulumi.get(self, "direction")
+
+    @_builtins.property
+    @pulumi.getter(name="evaluationWindowInSeconds")
+    def evaluation_window_in_seconds(self) -> _builtins.int:
+        """
+        The duration for which the threshold condition must remain true before the rule is eligible to fire. This duration maps to the Oracle Cloud Infrastructure Monitoring alarm pending duration.
+        """
+        return pulumi.get(self, "evaluation_window_in_seconds")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        The comparison applied between the metric value and threshold.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> _builtins.float:
+        """
+        The metric value at which this rule becomes eligible to fire.
+        """
+        return pulumi.get(self, "threshold")
 
 
 @pulumi.output_type
@@ -4093,7 +4881,6 @@ class GetDbSystemsDbSystemCollectionItemResult(dict):
         :param Sequence['GetDbSystemsDbSystemCollectionItemInstanceArgs'] instances: The list of instances, or nodes, in the database system.
         :param Sequence['GetDbSystemsDbSystemCollectionItemKerberosAuthDetailArgs'] kerberos_auth_details: Kerberos Authentication details for the database system.
         :param _builtins.str lifecycle_details: A message describing the current state in more detail. For example, can be used to provide actionable information for a resource in Failed state.
-        :param Sequence['GetDbSystemsDbSystemCollectionItemManagementPolicyArgs'] management_policies: PostgreSQL database system management policy.
         :param Sequence['GetDbSystemsDbSystemCollectionItemNetworkDetailArgs'] network_details: Network details for the database system.
         :param Sequence['GetDbSystemsDbSystemCollectionItemOdspInsightDetailArgs'] odsp_insight_details: ODSP Insight details for the database system.
         :param Sequence['GetDbSystemsDbSystemCollectionItemReplicationConfigArgs'] replication_configs: Replication configuration that is applicable on database systems with the PRIMARY_DB_SYSTEM  role.
@@ -4298,9 +5085,6 @@ class GetDbSystemsDbSystemCollectionItemResult(dict):
     @_builtins.property
     @pulumi.getter(name="managementPolicies")
     def management_policies(self) -> Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyResult']:
-        """
-        PostgreSQL database system management policy.
-        """
         return pulumi.get(self, "management_policies")
 
     @_builtins.property
@@ -4719,41 +5503,249 @@ class GetDbSystemsDbSystemCollectionItemKerberosAuthDetailCredentialResult(dict)
 @pulumi.output_type
 class GetDbSystemsDbSystemCollectionItemManagementPolicyResult(dict):
     def __init__(__self__, *,
+                 autoscaling_policies: Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyResult'],
                  backup_policies: Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyResult'],
                  maintenance_window_start: _builtins.str,
                  pitr_policies: Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyResult']):
-        """
-        :param Sequence['GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyArgs'] backup_policies: PostgreSQL database system backup policy.
-        :param _builtins.str maintenance_window_start: The start of the maintenance window.
-        :param Sequence['GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyArgs'] pitr_policies: Point-in-time recovery policy.
-        """
+        pulumi.set(__self__, "autoscaling_policies", autoscaling_policies)
         pulumi.set(__self__, "backup_policies", backup_policies)
         pulumi.set(__self__, "maintenance_window_start", maintenance_window_start)
         pulumi.set(__self__, "pitr_policies", pitr_policies)
 
     @_builtins.property
+    @pulumi.getter(name="autoscalingPolicies")
+    def autoscaling_policies(self) -> Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyResult']:
+        return pulumi.get(self, "autoscaling_policies")
+
+    @_builtins.property
     @pulumi.getter(name="backupPolicies")
     def backup_policies(self) -> Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyResult']:
-        """
-        PostgreSQL database system backup policy.
-        """
         return pulumi.get(self, "backup_policies")
 
     @_builtins.property
     @pulumi.getter(name="maintenanceWindowStart")
     def maintenance_window_start(self) -> _builtins.str:
-        """
-        The start of the maintenance window.
-        """
         return pulumi.get(self, "maintenance_window_start")
 
     @_builtins.property
     @pulumi.getter(name="pitrPolicies")
     def pitr_policies(self) -> Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyResult']:
-        """
-        Point-in-time recovery policy.
-        """
         return pulumi.get(self, "pitr_policies")
+
+
+@pulumi.output_type
+class GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyResult(dict):
+    def __init__(__self__, *,
+                 is_enabled: _builtins.bool,
+                 targets: Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetResult']):
+        pulumi.set(__self__, "is_enabled", is_enabled)
+        pulumi.set(__self__, "targets", targets)
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> _builtins.bool:
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def targets(self) -> Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetResult']:
+        return pulumi.get(self, "targets")
+
+
+@pulumi.output_type
+class GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetResult(dict):
+    def __init__(__self__, *,
+                 capacities: Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityResult'],
+                 policies: Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyResult'],
+                 scaling_target: _builtins.str):
+        pulumi.set(__self__, "capacities", capacities)
+        pulumi.set(__self__, "policies", policies)
+        pulumi.set(__self__, "scaling_target", scaling_target)
+
+    @_builtins.property
+    @pulumi.getter
+    def capacities(self) -> Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityResult']:
+        return pulumi.get(self, "capacities")
+
+    @_builtins.property
+    @pulumi.getter
+    def policies(self) -> Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyResult']:
+        return pulumi.get(self, "policies")
+
+    @_builtins.property
+    @pulumi.getter(name="scalingTarget")
+    def scaling_target(self) -> _builtins.str:
+        return pulumi.get(self, "scaling_target")
+
+
+@pulumi.output_type
+class GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityResult(dict):
+    def __init__(__self__, *,
+                 maximum_count: _builtins.int,
+                 minimum_count: _builtins.int):
+        pulumi.set(__self__, "maximum_count", maximum_count)
+        pulumi.set(__self__, "minimum_count", minimum_count)
+
+    @_builtins.property
+    @pulumi.getter(name="maximumCount")
+    def maximum_count(self) -> _builtins.int:
+        return pulumi.get(self, "maximum_count")
+
+    @_builtins.property
+    @pulumi.getter(name="minimumCount")
+    def minimum_count(self) -> _builtins.int:
+        return pulumi.get(self, "minimum_count")
+
+
+@pulumi.output_type
+class GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyResult(dict):
+    def __init__(__self__, *,
+                 display_name: _builtins.str,
+                 execution_schedules: Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleResult'],
+                 is_enabled: _builtins.bool,
+                 metrics: Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricResult'],
+                 policy_type: _builtins.str,
+                 rules: Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleResult'],
+                 target_capacity: _builtins.int):
+        """
+        :param _builtins.str display_name: A filter to return only resources that match the entire display name given.
+        """
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "execution_schedules", execution_schedules)
+        pulumi.set(__self__, "is_enabled", is_enabled)
+        pulumi.set(__self__, "metrics", metrics)
+        pulumi.set(__self__, "policy_type", policy_type)
+        pulumi.set(__self__, "rules", rules)
+        pulumi.set(__self__, "target_capacity", target_capacity)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> _builtins.str:
+        """
+        A filter to return only resources that match the entire display name given.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="executionSchedules")
+    def execution_schedules(self) -> Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleResult']:
+        return pulumi.get(self, "execution_schedules")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> _builtins.bool:
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def metrics(self) -> Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricResult']:
+        return pulumi.get(self, "metrics")
+
+    @_builtins.property
+    @pulumi.getter(name="policyType")
+    def policy_type(self) -> _builtins.str:
+        return pulumi.get(self, "policy_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleResult']:
+        return pulumi.get(self, "rules")
+
+    @_builtins.property
+    @pulumi.getter(name="targetCapacity")
+    def target_capacity(self) -> _builtins.int:
+        return pulumi.get(self, "target_capacity")
+
+
+@pulumi.output_type
+class GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleResult(dict):
+    def __init__(__self__, *,
+                 expression: _builtins.str,
+                 timezone: _builtins.str):
+        pulumi.set(__self__, "expression", expression)
+        pulumi.set(__self__, "timezone", timezone)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> _builtins.str:
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def timezone(self) -> _builtins.str:
+        return pulumi.get(self, "timezone")
+
+
+@pulumi.output_type
+class GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 source: _builtins.str):
+        """
+        :param _builtins.str source: The source of the database system.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "source", source)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> _builtins.str:
+        """
+        The source of the database system.
+        """
+        return pulumi.get(self, "source")
+
+
+@pulumi.output_type
+class GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleResult(dict):
+    def __init__(__self__, *,
+                 adjustment_count: _builtins.int,
+                 cool_down_in_seconds: _builtins.int,
+                 direction: _builtins.str,
+                 evaluation_window_in_seconds: _builtins.int,
+                 operator: _builtins.str,
+                 threshold: _builtins.float):
+        pulumi.set(__self__, "adjustment_count", adjustment_count)
+        pulumi.set(__self__, "cool_down_in_seconds", cool_down_in_seconds)
+        pulumi.set(__self__, "direction", direction)
+        pulumi.set(__self__, "evaluation_window_in_seconds", evaluation_window_in_seconds)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="adjustmentCount")
+    def adjustment_count(self) -> _builtins.int:
+        return pulumi.get(self, "adjustment_count")
+
+    @_builtins.property
+    @pulumi.getter(name="coolDownInSeconds")
+    def cool_down_in_seconds(self) -> _builtins.int:
+        return pulumi.get(self, "cool_down_in_seconds")
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> _builtins.str:
+        return pulumi.get(self, "direction")
+
+    @_builtins.property
+    @pulumi.getter(name="evaluationWindowInSeconds")
+    def evaluation_window_in_seconds(self) -> _builtins.int:
+        return pulumi.get(self, "evaluation_window_in_seconds")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> _builtins.float:
+        return pulumi.get(self, "threshold")
 
 
 @pulumi.output_type
@@ -4766,12 +5758,7 @@ class GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyResult(dict)
                  kind: _builtins.str,
                  retention_days: _builtins.int):
         """
-        :param _builtins.str backup_start: Hour of the day when the backup starts.
-        :param Sequence['GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyArgs'] copy_policies: Backup copy details
-        :param Sequence[_builtins.int] days_of_the_months: Day of the month when the backup should start. To ensure that the backup runs monthly, the latest day of the month that you can use to schedule a backup is the the 28th day.
-        :param Sequence[_builtins.str] days_of_the_weeks: The day of the week that the backup starts.
         :param _builtins.str kind: Specifies the management of Insight for the dbSystem.
-        :param _builtins.int retention_days: How many days the data should be stored after the database system deletion.
         """
         pulumi.set(__self__, "backup_start", backup_start)
         pulumi.set(__self__, "copy_policies", copy_policies)
@@ -4783,33 +5770,21 @@ class GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyResult(dict)
     @_builtins.property
     @pulumi.getter(name="backupStart")
     def backup_start(self) -> _builtins.str:
-        """
-        Hour of the day when the backup starts.
-        """
         return pulumi.get(self, "backup_start")
 
     @_builtins.property
     @pulumi.getter(name="copyPolicies")
     def copy_policies(self) -> Sequence['outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyResult']:
-        """
-        Backup copy details
-        """
         return pulumi.get(self, "copy_policies")
 
     @_builtins.property
     @pulumi.getter(name="daysOfTheMonths")
     def days_of_the_months(self) -> Sequence[_builtins.int]:
-        """
-        Day of the month when the backup should start. To ensure that the backup runs monthly, the latest day of the month that you can use to schedule a backup is the the 28th day.
-        """
         return pulumi.get(self, "days_of_the_months")
 
     @_builtins.property
     @pulumi.getter(name="daysOfTheWeeks")
     def days_of_the_weeks(self) -> Sequence[_builtins.str]:
-        """
-        The day of the week that the backup starts.
-        """
         return pulumi.get(self, "days_of_the_weeks")
 
     @_builtins.property
@@ -4823,9 +5798,6 @@ class GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyResult(dict)
     @_builtins.property
     @pulumi.getter(name="retentionDays")
     def retention_days(self) -> _builtins.int:
-        """
-        How many days the data should be stored after the database system deletion.
-        """
         return pulumi.get(self, "retention_days")
 
 
@@ -4838,9 +5810,6 @@ class GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyRe
                  retention_period: _builtins.int):
         """
         :param _builtins.str compartment_id: The ID of the compartment in which to list resources.
-        :param Sequence[_builtins.str] kms_key_ids: List of key ids of the remote regions
-        :param Sequence[_builtins.str] regions: List of region names of the remote region
-        :param _builtins.int retention_period: Retention period in days of the backup copy.
         """
         pulumi.set(__self__, "compartment_id", compartment_id)
         pulumi.set(__self__, "kms_key_ids", kms_key_ids)
@@ -4858,25 +5827,16 @@ class GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyRe
     @_builtins.property
     @pulumi.getter(name="kmsKeyIds")
     def kms_key_ids(self) -> Sequence[_builtins.str]:
-        """
-        List of key ids of the remote regions
-        """
         return pulumi.get(self, "kms_key_ids")
 
     @_builtins.property
     @pulumi.getter
     def regions(self) -> Sequence[_builtins.str]:
-        """
-        List of region names of the remote region
-        """
         return pulumi.get(self, "regions")
 
     @_builtins.property
     @pulumi.getter(name="retentionPeriod")
     def retention_period(self) -> _builtins.int:
-        """
-        Retention period in days of the backup copy.
-        """
         return pulumi.get(self, "retention_period")
 
 
@@ -4887,7 +5847,6 @@ class GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyResult(dict):
                  restore_days: _builtins.int):
         """
         :param _builtins.str kind: Specifies the management of Insight for the dbSystem.
-        :param _builtins.int restore_days: The number of days the database system retains backups required for point-in-time recovery.
         """
         pulumi.set(__self__, "kind", kind)
         pulumi.set(__self__, "restore_days", restore_days)
@@ -4903,9 +5862,6 @@ class GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyResult(dict):
     @_builtins.property
     @pulumi.getter(name="restoreDays")
     def restore_days(self) -> _builtins.int:
-        """
-        The number of days the database system retains backups required for point-in-time recovery.
-        """
         return pulumi.get(self, "restore_days")
 
 

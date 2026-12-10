@@ -2225,7 +2225,7 @@ public final class PsqlFunctions {
     /**
      * This data source provides the list of Db Systems in Oracle Cloud Infrastructure Psql service.
      * 
-     * Returns a list of database systems.
+     * Returns database system summaries without `managementPolicy`. Use the oci.Psql.DbSystem data source to read management policies, including autoscaling settings.
      * 
      * ## Example Usage
      * 
@@ -2271,7 +2271,7 @@ public final class PsqlFunctions {
     /**
      * This data source provides the list of Db Systems in Oracle Cloud Infrastructure Psql service.
      * 
-     * Returns a list of database systems.
+     * Returns database system summaries without `managementPolicy`. Use the oci.Psql.DbSystem data source to read management policies, including autoscaling settings.
      * 
      * ## Example Usage
      * 
@@ -2317,7 +2317,7 @@ public final class PsqlFunctions {
     /**
      * This data source provides the list of Db Systems in Oracle Cloud Infrastructure Psql service.
      * 
-     * Returns a list of database systems.
+     * Returns database system summaries without `managementPolicy`. Use the oci.Psql.DbSystem data source to read management policies, including autoscaling settings.
      * 
      * ## Example Usage
      * 
@@ -2363,7 +2363,7 @@ public final class PsqlFunctions {
     /**
      * This data source provides the list of Db Systems in Oracle Cloud Infrastructure Psql service.
      * 
-     * Returns a list of database systems.
+     * Returns database system summaries without `managementPolicy`. Use the oci.Psql.DbSystem data source to read management policies, including autoscaling settings.
      * 
      * ## Example Usage
      * 
@@ -2409,7 +2409,7 @@ public final class PsqlFunctions {
     /**
      * This data source provides the list of Db Systems in Oracle Cloud Infrastructure Psql service.
      * 
-     * Returns a list of database systems.
+     * Returns database system summaries without `managementPolicy`. Use the oci.Psql.DbSystem data source to read management policies, including autoscaling settings.
      * 
      * ## Example Usage
      * 
@@ -2455,7 +2455,7 @@ public final class PsqlFunctions {
     /**
      * This data source provides the list of Db Systems in Oracle Cloud Infrastructure Psql service.
      * 
-     * Returns a list of database systems.
+     * Returns database system summaries without `managementPolicy`. Use the oci.Psql.DbSystem data source to read management policies, including autoscaling settings.
      * 
      * ## Example Usage
      * 
@@ -2501,7 +2501,7 @@ public final class PsqlFunctions {
     /**
      * This data source provides the list of Db Systems in Oracle Cloud Infrastructure Psql service.
      * 
-     * Returns a list of database systems.
+     * Returns database system summaries without `managementPolicy`. Use the oci.Psql.DbSystem data source to read management policies, including autoscaling settings.
      * 
      * ## Example Usage
      * 

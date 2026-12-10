@@ -14,7 +14,7 @@ namespace Pulumi.Oci.Redis.Outputs
     public sealed class OciCacheConfigSetConfigurationDetails
     {
         /// <summary>
-        /// List of ConfigurationInfo objects.
+        /// Set of ConfigurationInfo objects. Item ordering is not significant.
         /// </summary>
         public readonly ImmutableArray<Outputs.OciCacheConfigSetConfigurationDetailsItem> Items;
 

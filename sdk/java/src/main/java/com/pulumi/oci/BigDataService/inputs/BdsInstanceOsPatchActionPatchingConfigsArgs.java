@@ -8,6 +8,7 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -33,14 +34,29 @@ public final class BdsInstanceOsPatchActionPatchingConfigsArgs extends com.pulum
     }
 
     /**
-     * Type of strategy used for detailed patching configuration
+     * A list containing exactly one node&#39;s Compute instance OCID. This field is only supported with `NODE_BASED`.
+     * 
+     */
+    @Import(name="nodeIds")
+    private @Nullable Output<List<String>> nodeIds;
+
+    /**
+     * @return A list containing exactly one node&#39;s Compute instance OCID. This field is only supported with `NODE_BASED`.
+     * 
+     */
+    public Optional<Output<List<String>>> nodeIds() {
+        return Optional.ofNullable(this.nodeIds);
+    }
+
+    /**
+     * Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
      * 
      */
     @Import(name="patchingConfigStrategy", required=true)
     private Output<String> patchingConfigStrategy;
 
     /**
-     * @return Type of strategy used for detailed patching configuration
+     * @return Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
      * 
      */
     public Output<String> patchingConfigStrategy() {
@@ -111,6 +127,7 @@ public final class BdsInstanceOsPatchActionPatchingConfigsArgs extends com.pulum
 
     private BdsInstanceOsPatchActionPatchingConfigsArgs(BdsInstanceOsPatchActionPatchingConfigsArgs $) {
         this.batchSize = $.batchSize;
+        this.nodeIds = $.nodeIds;
         this.patchingConfigStrategy = $.patchingConfigStrategy;
         this.toleranceThresholdPerBatch = $.toleranceThresholdPerBatch;
         this.toleranceThresholdPerDomain = $.toleranceThresholdPerDomain;
@@ -158,7 +175,38 @@ public final class BdsInstanceOsPatchActionPatchingConfigsArgs extends com.pulum
         }
 
         /**
-         * @param patchingConfigStrategy Type of strategy used for detailed patching configuration
+         * @param nodeIds A list containing exactly one node&#39;s Compute instance OCID. This field is only supported with `NODE_BASED`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nodeIds(@Nullable Output<List<String>> nodeIds) {
+            $.nodeIds = nodeIds;
+            return this;
+        }
+
+        /**
+         * @param nodeIds A list containing exactly one node&#39;s Compute instance OCID. This field is only supported with `NODE_BASED`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nodeIds(List<String> nodeIds) {
+            return nodeIds(Output.of(nodeIds));
+        }
+
+        /**
+         * @param nodeIds A list containing exactly one node&#39;s Compute instance OCID. This field is only supported with `NODE_BASED`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nodeIds(String... nodeIds) {
+            return nodeIds(List.of(nodeIds));
+        }
+
+        /**
+         * @param patchingConfigStrategy Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
          * 
          * @return builder
          * 
@@ -169,7 +217,7 @@ public final class BdsInstanceOsPatchActionPatchingConfigsArgs extends com.pulum
         }
 
         /**
-         * @param patchingConfigStrategy Type of strategy used for detailed patching configuration
+         * @param patchingConfigStrategy Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
          * 
          * @return builder
          * 

@@ -40,6 +40,19 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
+ * ### Configuration item ordering
+ *
+ * `configuration_details[0].items` is an unordered set. Reordering the same items does not recreate the config set. Adding, removing, or changing an item still requires replacement because configuration parameters cannot be updated in place.
+ *
+ * To read a specific value, use `configKey` instead of a numeric item index:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ *
+ * const configValues = .reduce((__obj, item) => ({ ...__obj, [String(item.configKey)]: item.configValue }), {});
+ * export const evictionPolicy = configValues["maxmemory-policy"];
+ * ```
+ *
  * ## Import
  *
  * OciCacheConfigSets can be imported using the `id`, e.g.

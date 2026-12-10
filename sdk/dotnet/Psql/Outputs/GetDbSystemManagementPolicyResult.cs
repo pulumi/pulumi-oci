@@ -14,6 +14,10 @@ namespace Pulumi.Oci.Psql.Outputs
     public sealed class GetDbSystemManagementPolicyResult
     {
         /// <summary>
+        /// Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDbSystemManagementPolicyAutoscalingPolicyResult> AutoscalingPolicies;
+        /// <summary>
         /// PostgreSQL database system backup policy.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDbSystemManagementPolicyBackupPolicyResult> BackupPolicies;
@@ -28,12 +32,15 @@ namespace Pulumi.Oci.Psql.Outputs
 
         [OutputConstructor]
         private GetDbSystemManagementPolicyResult(
+            ImmutableArray<Outputs.GetDbSystemManagementPolicyAutoscalingPolicyResult> autoscalingPolicies,
+
             ImmutableArray<Outputs.GetDbSystemManagementPolicyBackupPolicyResult> backupPolicies,
 
             string maintenanceWindowStart,
 
             ImmutableArray<Outputs.GetDbSystemManagementPolicyPitrPolicyResult> pitrPolicies)
         {
+            AutoscalingPolicies = autoscalingPolicies;
             BackupPolicies = backupPolicies;
             MaintenanceWindowStart = maintenanceWindowStart;
             PitrPolicies = pitrPolicies;

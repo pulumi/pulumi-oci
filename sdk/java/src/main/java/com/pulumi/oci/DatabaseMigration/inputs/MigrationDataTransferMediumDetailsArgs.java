@@ -35,6 +35,36 @@ public final class MigrationDataTransferMediumDetailsArgs extends com.pulumi.res
     }
 
     /**
+     * (Updatable) Google Cloud Storage bucket name.
+     * 
+     */
+    @Import(name="bucket")
+    private @Nullable Output<String> bucket;
+
+    /**
+     * @return (Updatable) Google Cloud Storage bucket name.
+     * 
+     */
+    public Optional<Output<String>> bucket() {
+        return Optional.ofNullable(this.bucket);
+    }
+
+    /**
+     * (Updatable) Azure Blob container name.
+     * 
+     */
+    @Import(name="containerName")
+    private @Nullable Output<String> containerName;
+
+    /**
+     * @return (Updatable) Azure Blob container name.
+     * 
+     */
+    public Optional<Output<String>> containerName() {
+        return Optional.ofNullable(this.containerName);
+    }
+
+    /**
      * (Updatable) Name of database link from Oracle Cloud Infrastructure database to on-premise database. ODMS will create link,  if the link does not already exist.
      * 
      */
@@ -95,6 +125,21 @@ public final class MigrationDataTransferMediumDetailsArgs extends com.pulumi.res
     }
 
     /**
+     * (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+     * 
+     */
+    @Import(name="secretAccessKeySecretId")
+    private @Nullable Output<String> secretAccessKeySecretId;
+
+    /**
+     * @return (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+     * 
+     */
+    public Optional<Output<String>> secretAccessKeySecretId() {
+        return Optional.ofNullable(this.secretAccessKeySecretId);
+    }
+
+    /**
      * (Updatable) OCID of the shared storage mount target
      * 
      */
@@ -122,6 +167,36 @@ public final class MigrationDataTransferMediumDetailsArgs extends com.pulumi.res
      */
     public Optional<Output<MigrationDataTransferMediumDetailsSourceArgs>> source() {
         return Optional.ofNullable(this.source);
+    }
+
+    /**
+     * (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+     * 
+     */
+    @Import(name="storageAccountKeySecretId")
+    private @Nullable Output<String> storageAccountKeySecretId;
+
+    /**
+     * @return (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+     * 
+     */
+    public Optional<Output<String>> storageAccountKeySecretId() {
+        return Optional.ofNullable(this.storageAccountKeySecretId);
+    }
+
+    /**
+     * (Updatable) Azure Storage account name.
+     * 
+     */
+    @Import(name="storageAccountName")
+    private @Nullable Output<String> storageAccountName;
+
+    /**
+     * @return (Updatable) Azure Storage account name.
+     * 
+     */
+    public Optional<Output<String>> storageAccountName() {
+        return Optional.ofNullable(this.storageAccountName);
     }
 
     /**
@@ -158,12 +233,17 @@ public final class MigrationDataTransferMediumDetailsArgs extends com.pulumi.res
 
     private MigrationDataTransferMediumDetailsArgs(MigrationDataTransferMediumDetailsArgs $) {
         this.accessKeyId = $.accessKeyId;
+        this.bucket = $.bucket;
+        this.containerName = $.containerName;
         this.name = $.name;
         this.objectStorageBucket = $.objectStorageBucket;
         this.region = $.region;
         this.secretAccessKey = $.secretAccessKey;
+        this.secretAccessKeySecretId = $.secretAccessKeySecretId;
         this.sharedStorageMountTargetId = $.sharedStorageMountTargetId;
         this.source = $.source;
+        this.storageAccountKeySecretId = $.storageAccountKeySecretId;
+        this.storageAccountName = $.storageAccountName;
         this.target = $.target;
         this.type = $.type;
     }
@@ -205,6 +285,48 @@ public final class MigrationDataTransferMediumDetailsArgs extends com.pulumi.res
          */
         public Builder accessKeyId(String accessKeyId) {
             return accessKeyId(Output.of(accessKeyId));
+        }
+
+        /**
+         * @param bucket (Updatable) Google Cloud Storage bucket name.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder bucket(@Nullable Output<String> bucket) {
+            $.bucket = bucket;
+            return this;
+        }
+
+        /**
+         * @param bucket (Updatable) Google Cloud Storage bucket name.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder bucket(String bucket) {
+            return bucket(Output.of(bucket));
+        }
+
+        /**
+         * @param containerName (Updatable) Azure Blob container name.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder containerName(@Nullable Output<String> containerName) {
+            $.containerName = containerName;
+            return this;
+        }
+
+        /**
+         * @param containerName (Updatable) Azure Blob container name.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder containerName(String containerName) {
+            return containerName(Output.of(containerName));
         }
 
         /**
@@ -292,6 +414,27 @@ public final class MigrationDataTransferMediumDetailsArgs extends com.pulumi.res
         }
 
         /**
+         * @param secretAccessKeySecretId (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretAccessKeySecretId(@Nullable Output<String> secretAccessKeySecretId) {
+            $.secretAccessKeySecretId = secretAccessKeySecretId;
+            return this;
+        }
+
+        /**
+         * @param secretAccessKeySecretId (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder secretAccessKeySecretId(String secretAccessKeySecretId) {
+            return secretAccessKeySecretId(Output.of(secretAccessKeySecretId));
+        }
+
+        /**
          * @param sharedStorageMountTargetId (Updatable) OCID of the shared storage mount target
          * 
          * @return builder
@@ -331,6 +474,48 @@ public final class MigrationDataTransferMediumDetailsArgs extends com.pulumi.res
          */
         public Builder source(MigrationDataTransferMediumDetailsSourceArgs source) {
             return source(Output.of(source));
+        }
+
+        /**
+         * @param storageAccountKeySecretId (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder storageAccountKeySecretId(@Nullable Output<String> storageAccountKeySecretId) {
+            $.storageAccountKeySecretId = storageAccountKeySecretId;
+            return this;
+        }
+
+        /**
+         * @param storageAccountKeySecretId (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder storageAccountKeySecretId(String storageAccountKeySecretId) {
+            return storageAccountKeySecretId(Output.of(storageAccountKeySecretId));
+        }
+
+        /**
+         * @param storageAccountName (Updatable) Azure Storage account name.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder storageAccountName(@Nullable Output<String> storageAccountName) {
+            $.storageAccountName = storageAccountName;
+            return this;
+        }
+
+        /**
+         * @param storageAccountName (Updatable) Azure Storage account name.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder storageAccountName(String storageAccountName) {
+            return storageAccountName(Output.of(storageAccountName));
         }
 
         /**

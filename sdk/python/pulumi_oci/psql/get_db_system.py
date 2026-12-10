@@ -223,7 +223,7 @@ class GetDbSystemResult:
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        A user-friendly display name for the database instance node. Avoid entering confidential information.
+        A user-friendly name for the autoscaling policy.
         """
         return pulumi.get(self, "display_name")
 

@@ -9,8 +9,10 @@ import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import com.pulumi.oci.LoadBalancer.LoadBalancerArgs;
 import com.pulumi.oci.LoadBalancer.inputs.LoadBalancerState;
+import com.pulumi.oci.LoadBalancer.outputs.LoadBalancerIcmpConfig;
 import com.pulumi.oci.LoadBalancer.outputs.LoadBalancerIpAddressDetail;
 import com.pulumi.oci.LoadBalancer.outputs.LoadBalancerReservedIp;
+import com.pulumi.oci.LoadBalancer.outputs.LoadBalancerReservedIpAddress;
 import com.pulumi.oci.LoadBalancer.outputs.LoadBalancerShapeDetails;
 import com.pulumi.oci.Utilities;
 import java.lang.Boolean;
@@ -178,6 +180,34 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
         return this.freeformTags;
     }
     /**
+     * The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+     * 
+     */
+    @Export(name="icmpBackendSetNames", refs={List.class,String.class}, tree="[0,1]")
+    private Output<List<String>> icmpBackendSetNames;
+
+    /**
+     * @return The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+     * 
+     */
+    public Output<List<String>> icmpBackendSetNames() {
+        return this.icmpBackendSetNames;
+    }
+    /**
+     * The ICMP ping response configuration for the load balancer.
+     * 
+     */
+    @Export(name="icmpConfigs", refs={List.class,LoadBalancerIcmpConfig.class}, tree="[0,1]")
+    private Output<List<LoadBalancerIcmpConfig>> icmpConfigs;
+
+    /**
+     * @return The ICMP ping response configuration for the load balancer.
+     * 
+     */
+    public Output<List<LoadBalancerIcmpConfig>> icmpConfigs() {
+        return this.icmpConfigs;
+    }
+    /**
      * An array of IP addresses.
      * 
      */
@@ -193,7 +223,6 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
     }
     /**
      * An array of IP addresses. Deprecated: use ipAddressDetails instead
-     * *
      * 
      * @deprecated The &#39;ip_addresses&#39; field has been deprecated. Please use &#39;ip_address_details&#39; instead.
      * 
@@ -204,7 +233,6 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
 
     /**
      * @return An array of IP addresses. Deprecated: use ipAddressDetails instead
-     * *
      * 
      */
     public Output<List<String>> ipAddresses() {
@@ -407,6 +435,20 @@ public class LoadBalancer extends com.pulumi.resources.CustomResource {
      */
     public Output<String> requestIdHeader() {
         return this.requestIdHeader;
+    }
+    /**
+     * An array of reservedIP addresses.
+     * 
+     */
+    @Export(name="reservedIpAddresses", refs={List.class,LoadBalancerReservedIpAddress.class}, tree="[0,1]")
+    private Output<List<LoadBalancerReservedIpAddress>> reservedIpAddresses;
+
+    /**
+     * @return An array of reservedIP addresses.
+     * 
+     */
+    public Output<List<LoadBalancerReservedIpAddress>> reservedIpAddresses() {
+        return this.reservedIpAddresses;
     }
     /**
      * (Updatable) An array of reserved Ips. Pre-created public or private IP that will be used as the IP of this load balancer. This reserved IP will not be deleted when load balancer is deleted. This ip should not be already mapped to any other resource.

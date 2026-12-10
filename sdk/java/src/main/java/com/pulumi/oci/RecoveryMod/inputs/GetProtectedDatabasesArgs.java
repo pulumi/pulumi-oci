@@ -6,6 +6,7 @@ package com.pulumi.oci.RecoveryMod.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.oci.RecoveryMod.inputs.GetProtectedDatabasesFilterArgs;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -55,6 +56,21 @@ public final class GetProtectedDatabasesArgs extends com.pulumi.resources.Invoke
     }
 
     /**
+     * A filter to return only the resources that match the specified health.
+     * 
+     */
+    @Import(name="health")
+    private @Nullable Output<String> health;
+
+    /**
+     * @return A filter to return only the resources that match the specified health.
+     * 
+     */
+    public Optional<Output<String>> health() {
+        return Optional.ofNullable(this.health);
+    }
+
+    /**
      * The protected database OCID.
      * 
      */
@@ -67,6 +83,21 @@ public final class GetProtectedDatabasesArgs extends com.pulumi.resources.Invoke
      */
     public Optional<Output<String>> id() {
         return Optional.ofNullable(this.id);
+    }
+
+    /**
+     * Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
+     * 
+     */
+    @Import(name="isRedoLogsEnabled")
+    private @Nullable Output<Boolean> isRedoLogsEnabled;
+
+    /**
+     * @return Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
+     * 
+     */
+    public Optional<Output<Boolean>> isRedoLogsEnabled() {
+        return Optional.ofNullable(this.isRedoLogsEnabled);
     }
 
     /**
@@ -120,7 +151,9 @@ public final class GetProtectedDatabasesArgs extends com.pulumi.resources.Invoke
         this.compartmentId = $.compartmentId;
         this.displayName = $.displayName;
         this.filters = $.filters;
+        this.health = $.health;
         this.id = $.id;
+        this.isRedoLogsEnabled = $.isRedoLogsEnabled;
         this.protectionPolicyId = $.protectionPolicyId;
         this.recoveryServiceSubnetId = $.recoveryServiceSubnetId;
         this.state = $.state;
@@ -200,6 +233,27 @@ public final class GetProtectedDatabasesArgs extends com.pulumi.resources.Invoke
         }
 
         /**
+         * @param health A filter to return only the resources that match the specified health.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder health(@Nullable Output<String> health) {
+            $.health = health;
+            return this;
+        }
+
+        /**
+         * @param health A filter to return only the resources that match the specified health.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder health(String health) {
+            return health(Output.of(health));
+        }
+
+        /**
          * @param id The protected database OCID.
          * 
          * @return builder
@@ -218,6 +272,27 @@ public final class GetProtectedDatabasesArgs extends com.pulumi.resources.Invoke
          */
         public Builder id(String id) {
             return id(Output.of(id));
+        }
+
+        /**
+         * @param isRedoLogsEnabled Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder isRedoLogsEnabled(@Nullable Output<Boolean> isRedoLogsEnabled) {
+            $.isRedoLogsEnabled = isRedoLogsEnabled;
+            return this;
+        }
+
+        /**
+         * @param isRedoLogsEnabled Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder isRedoLogsEnabled(Boolean isRedoLogsEnabled) {
+            return isRedoLogsEnabled(Output.of(isRedoLogsEnabled));
         }
 
         /**

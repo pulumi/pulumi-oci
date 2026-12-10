@@ -79,14 +79,14 @@ public final class AutonomousDatabaseBackupSourceDatabaseDetailArgs extends com.
     }
 
     /**
-     * Customer Contacts for the Autonomous Database.
+     * Customer Contacts for the Autonomous AI Database.
      * 
      */
     @Import(name="autonomousDatabaseCustomerContacts")
     private @Nullable Output<List<AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContactArgs>> autonomousDatabaseCustomerContacts;
 
     /**
-     * @return Customer Contacts for the Autonomous Database.
+     * @return Customer Contacts for the Autonomous AI Database.
      * 
      */
     public Optional<Output<List<AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContactArgs>>> autonomousDatabaseCustomerContacts() {
@@ -94,14 +94,14 @@ public final class AutonomousDatabaseBackupSourceDatabaseDetailArgs extends com.
     }
 
     /**
-     * Autonomous Database&#39;s name.
+     * Autonomous AI Database&#39;s name.
      * 
      */
     @Import(name="autonomousDatabaseName")
     private @Nullable Output<String> autonomousDatabaseName;
 
     /**
-     * @return Autonomous Database&#39;s name.
+     * @return Autonomous AI Database&#39;s name.
      * 
      */
     public Optional<Output<String>> autonomousDatabaseName() {
@@ -124,22 +124,26 @@ public final class AutonomousDatabaseBackupSourceDatabaseDetailArgs extends com.
     }
 
     /**
-     * The Autonomous Database workload type. The following values are valid:
-     * * OLTP - indicates an Autonomous Transaction Processing database
-     * * DW - indicates an Autonomous Data Warehouse database
-     * * AJD - indicates an Autonomous JSON Database
-     * * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+     * The Autonomous AI Database workload type. The following values are valid:
+     * * OLTP - indicates an Autonomous AI Transaction Processing database
+     * * DW - indicates an Autonomous AI Lakehouse database
+     * * AJD - indicates an Autonomous AI JSON Database
+     * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+     * * LH - indicates an Oracle Autonomous AI Lakehouse database
+     * * VEC - indicates an Autonomous AI Vector Database
      * 
      */
     @Import(name="dbWorkload")
     private @Nullable Output<String> dbWorkload;
 
     /**
-     * @return The Autonomous Database workload type. The following values are valid:
-     * * OLTP - indicates an Autonomous Transaction Processing database
-     * * DW - indicates an Autonomous Data Warehouse database
-     * * AJD - indicates an Autonomous JSON Database
-     * * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+     * @return The Autonomous AI Database workload type. The following values are valid:
+     * * OLTP - indicates an Autonomous AI Transaction Processing database
+     * * DW - indicates an Autonomous AI Lakehouse database
+     * * AJD - indicates an Autonomous AI JSON Database
+     * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+     * * LH - indicates an Oracle Autonomous AI Lakehouse database
+     * * VEC - indicates an Autonomous AI Vector Database
      * 
      */
     public Optional<Output<String>> dbWorkload() {
@@ -272,7 +276,7 @@ public final class AutonomousDatabaseBackupSourceDatabaseDetailArgs extends com.
         }
 
         /**
-         * @param autonomousDatabaseCustomerContacts Customer Contacts for the Autonomous Database.
+         * @param autonomousDatabaseCustomerContacts Customer Contacts for the Autonomous AI Database.
          * 
          * @return builder
          * 
@@ -283,7 +287,7 @@ public final class AutonomousDatabaseBackupSourceDatabaseDetailArgs extends com.
         }
 
         /**
-         * @param autonomousDatabaseCustomerContacts Customer Contacts for the Autonomous Database.
+         * @param autonomousDatabaseCustomerContacts Customer Contacts for the Autonomous AI Database.
          * 
          * @return builder
          * 
@@ -293,7 +297,7 @@ public final class AutonomousDatabaseBackupSourceDatabaseDetailArgs extends com.
         }
 
         /**
-         * @param autonomousDatabaseCustomerContacts Customer Contacts for the Autonomous Database.
+         * @param autonomousDatabaseCustomerContacts Customer Contacts for the Autonomous AI Database.
          * 
          * @return builder
          * 
@@ -303,7 +307,7 @@ public final class AutonomousDatabaseBackupSourceDatabaseDetailArgs extends com.
         }
 
         /**
-         * @param autonomousDatabaseName Autonomous Database&#39;s name.
+         * @param autonomousDatabaseName Autonomous AI Database&#39;s name.
          * 
          * @return builder
          * 
@@ -314,7 +318,7 @@ public final class AutonomousDatabaseBackupSourceDatabaseDetailArgs extends com.
         }
 
         /**
-         * @param autonomousDatabaseName Autonomous Database&#39;s name.
+         * @param autonomousDatabaseName Autonomous AI Database&#39;s name.
          * 
          * @return builder
          * 
@@ -345,11 +349,13 @@ public final class AutonomousDatabaseBackupSourceDatabaseDetailArgs extends com.
         }
 
         /**
-         * @param dbWorkload The Autonomous Database workload type. The following values are valid:
-         * * OLTP - indicates an Autonomous Transaction Processing database
-         * * DW - indicates an Autonomous Data Warehouse database
-         * * AJD - indicates an Autonomous JSON Database
-         * * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+         * @param dbWorkload The Autonomous AI Database workload type. The following values are valid:
+         * * OLTP - indicates an Autonomous AI Transaction Processing database
+         * * DW - indicates an Autonomous AI Lakehouse database
+         * * AJD - indicates an Autonomous AI JSON Database
+         * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+         * * LH - indicates an Oracle Autonomous AI Lakehouse database
+         * * VEC - indicates an Autonomous AI Vector Database
          * 
          * @return builder
          * 
@@ -360,11 +366,13 @@ public final class AutonomousDatabaseBackupSourceDatabaseDetailArgs extends com.
         }
 
         /**
-         * @param dbWorkload The Autonomous Database workload type. The following values are valid:
-         * * OLTP - indicates an Autonomous Transaction Processing database
-         * * DW - indicates an Autonomous Data Warehouse database
-         * * AJD - indicates an Autonomous JSON Database
-         * * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+         * @param dbWorkload The Autonomous AI Database workload type. The following values are valid:
+         * * OLTP - indicates an Autonomous AI Transaction Processing database
+         * * DW - indicates an Autonomous AI Lakehouse database
+         * * AJD - indicates an Autonomous AI JSON Database
+         * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+         * * LH - indicates an Oracle Autonomous AI Lakehouse database
+         * * VEC - indicates an Autonomous AI Vector Database
          * 
          * @return builder
          * 

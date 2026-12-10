@@ -46,7 +46,7 @@ public final class GetAuditProfilesResult {
      */
     private String id;
     /**
-     * @return Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+     * @return Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings or  audit retention settings set at target database group level override the global settings.
      * 
      */
     private @Nullable Boolean isOverrideGlobalRetentionSetting;
@@ -121,7 +121,7 @@ public final class GetAuditProfilesResult {
         return this.id;
     }
     /**
-     * @return Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+     * @return Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings or  audit retention settings set at target database group level override the global settings.
      * 
      */
     public Optional<Boolean> isOverrideGlobalRetentionSetting() {

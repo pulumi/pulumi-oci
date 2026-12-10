@@ -17,9 +17,6 @@ namespace Pulumi.Oci.Psql.Outputs
         /// Specifies the management of Insight for the dbSystem.
         /// </summary>
         public readonly string Kind;
-        /// <summary>
-        /// The number of days the database system retains backups required for point-in-time recovery.
-        /// </summary>
         public readonly int RestoreDays;
 
         [OutputConstructor]

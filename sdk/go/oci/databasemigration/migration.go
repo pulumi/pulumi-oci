@@ -55,21 +55,26 @@ import (
 //				AssessmentId:           pulumi.Any(testAssessment.Id),
 //				BulkIncludeExcludeData: pulumi.Any(migrationBulkIncludeExcludeData),
 //				DataTransferMediumDetails: &databasemigration.MigrationDataTransferMediumDetailsArgs{
-//					Type:        pulumi.Any(migrationDataTransferMediumDetailsType),
-//					AccessKeyId: pulumi.Any(testKey.Id),
-//					Name:        pulumi.Any(migrationDataTransferMediumDetailsName),
+//					Type:          pulumi.Any(migrationDataTransferMediumDetailsType),
+//					AccessKeyId:   pulumi.Any(testKey.Id),
+//					Bucket:        pulumi.Any(migrationDataTransferMediumDetailsBucket),
+//					ContainerName: pulumi.Any(migrationDataTransferMediumDetailsContainerName),
+//					Name:          pulumi.Any(migrationDataTransferMediumDetailsName),
 //					ObjectStorageBucket: &databasemigration.MigrationDataTransferMediumDetailsObjectStorageBucketArgs{
 //						Bucket:    pulumi.Any(migrationDataTransferMediumDetailsObjectStorageBucketBucket),
 //						Namespace: pulumi.Any(migrationDataTransferMediumDetailsObjectStorageBucketNamespace),
 //					},
 //					Region:                     pulumi.Any(migrationDataTransferMediumDetailsRegion),
 //					SecretAccessKey:            pulumi.Any(migrationDataTransferMediumDetailsSecretAccessKey),
+//					SecretAccessKeySecretId:    pulumi.Any(testSecret.Id),
 //					SharedStorageMountTargetId: pulumi.Any(testMountTarget.Id),
 //					Source: &databasemigration.MigrationDataTransferMediumDetailsSourceArgs{
 //						Kind:           pulumi.Any(migrationDataTransferMediumDetailsSourceKind),
 //						OciHome:        pulumi.Any(migrationDataTransferMediumDetailsSourceOciHome),
 //						WalletLocation: pulumi.Any(migrationDataTransferMediumDetailsSourceWalletLocation),
 //					},
+//					StorageAccountKeySecretId: pulumi.Any(testSecret.Id),
+//					StorageAccountName:        pulumi.Any(migrationDataTransferMediumDetailsStorageAccountName),
 //					Target: &databasemigration.MigrationDataTransferMediumDetailsTargetArgs{
 //						Kind:           pulumi.Any(migrationDataTransferMediumDetailsTargetKind),
 //						OciHome:        pulumi.Any(migrationDataTransferMediumDetailsTargetOciHome),
@@ -228,6 +233,8 @@ type Migration struct {
 	InitialLoadSettings MigrationInitialLoadSettingsOutput `pulumi:"initialLoadSettings"`
 	// Additional status related to the execution and current state of the Migration.
 	LifecycleDetails pulumi.StringOutput `pulumi:"lifecycleDetails"`
+	// (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+	RunDataVerificationTrigger pulumi.IntPtrOutput `pulumi:"runDataVerificationTrigger"`
 	// (Updatable) The OCID of the resource being referenced.
 	SourceContainerDatabaseConnectionId pulumi.StringOutput `pulumi:"sourceContainerDatabaseConnectionId"`
 	// (Updatable) The OCID of the resource being referenced.
@@ -330,6 +337,8 @@ type migrationState struct {
 	InitialLoadSettings *MigrationInitialLoadSettings `pulumi:"initialLoadSettings"`
 	// Additional status related to the execution and current state of the Migration.
 	LifecycleDetails *string `pulumi:"lifecycleDetails"`
+	// (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+	RunDataVerificationTrigger *int `pulumi:"runDataVerificationTrigger"`
 	// (Updatable) The OCID of the resource being referenced.
 	SourceContainerDatabaseConnectionId *string `pulumi:"sourceContainerDatabaseConnectionId"`
 	// (Updatable) The OCID of the resource being referenced.
@@ -394,6 +403,8 @@ type MigrationState struct {
 	InitialLoadSettings MigrationInitialLoadSettingsPtrInput
 	// Additional status related to the execution and current state of the Migration.
 	LifecycleDetails pulumi.StringPtrInput
+	// (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+	RunDataVerificationTrigger pulumi.IntPtrInput
 	// (Updatable) The OCID of the resource being referenced.
 	SourceContainerDatabaseConnectionId pulumi.StringPtrInput
 	// (Updatable) The OCID of the resource being referenced.
@@ -464,6 +475,8 @@ type migrationArgs struct {
 	IncludeObjects []MigrationIncludeObject `pulumi:"includeObjects"`
 	// (Updatable) Optional settings for Data Pump Export and Import jobs
 	InitialLoadSettings *MigrationInitialLoadSettings `pulumi:"initialLoadSettings"`
+	// (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+	RunDataVerificationTrigger *int `pulumi:"runDataVerificationTrigger"`
 	// (Updatable) The OCID of the resource being referenced.
 	SourceContainerDatabaseConnectionId *string `pulumi:"sourceContainerDatabaseConnectionId"`
 	// (Updatable) The OCID of the resource being referenced.
@@ -513,6 +526,8 @@ type MigrationArgs struct {
 	IncludeObjects MigrationIncludeObjectArrayInput
 	// (Updatable) Optional settings for Data Pump Export and Import jobs
 	InitialLoadSettings MigrationInitialLoadSettingsPtrInput
+	// (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+	RunDataVerificationTrigger pulumi.IntPtrInput
 	// (Updatable) The OCID of the resource being referenced.
 	SourceContainerDatabaseConnectionId pulumi.StringPtrInput
 	// (Updatable) The OCID of the resource being referenced.
@@ -703,6 +718,11 @@ func (o MigrationOutput) InitialLoadSettings() MigrationInitialLoadSettingsOutpu
 // Additional status related to the execution and current state of the Migration.
 func (o MigrationOutput) LifecycleDetails() pulumi.StringOutput {
 	return o.ApplyT(func(v *Migration) pulumi.StringOutput { return v.LifecycleDetails }).(pulumi.StringOutput)
+}
+
+// (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+func (o MigrationOutput) RunDataVerificationTrigger() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *Migration) pulumi.IntPtrOutput { return v.RunDataVerificationTrigger }).(pulumi.IntPtrOutput)
 }
 
 // (Updatable) The OCID of the resource being referenced.

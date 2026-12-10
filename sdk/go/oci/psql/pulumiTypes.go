@@ -1952,6 +1952,8 @@ func (o DbSystemKerberosAuthDetailsCredentialArrayOutput) Index(i pulumi.IntInpu
 }
 
 type DbSystemManagementPolicy struct {
+	// (Updatable) Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration. See Read replica autoscaling for Terraform lifecycle guidance.
+	AutoscalingPolicy *DbSystemManagementPolicyAutoscalingPolicy `pulumi:"autoscalingPolicy"`
 	// (Updatable) PostgreSQL database system backup policy.
 	BackupPolicy *DbSystemManagementPolicyBackupPolicy `pulumi:"backupPolicy"`
 	// (Updatable) The start of the maintenance window in UTC.
@@ -1974,6 +1976,8 @@ type DbSystemManagementPolicyInput interface {
 }
 
 type DbSystemManagementPolicyArgs struct {
+	// (Updatable) Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration. See Read replica autoscaling for Terraform lifecycle guidance.
+	AutoscalingPolicy DbSystemManagementPolicyAutoscalingPolicyPtrInput `pulumi:"autoscalingPolicy"`
 	// (Updatable) PostgreSQL database system backup policy.
 	BackupPolicy DbSystemManagementPolicyBackupPolicyPtrInput `pulumi:"backupPolicy"`
 	// (Updatable) The start of the maintenance window in UTC.
@@ -2061,6 +2065,13 @@ func (o DbSystemManagementPolicyOutput) ToDbSystemManagementPolicyPtrOutputWithC
 	}).(DbSystemManagementPolicyPtrOutput)
 }
 
+// (Updatable) Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration. See Read replica autoscaling for Terraform lifecycle guidance.
+func (o DbSystemManagementPolicyOutput) AutoscalingPolicy() DbSystemManagementPolicyAutoscalingPolicyPtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicy) *DbSystemManagementPolicyAutoscalingPolicy {
+		return v.AutoscalingPolicy
+	}).(DbSystemManagementPolicyAutoscalingPolicyPtrOutput)
+}
+
 // (Updatable) PostgreSQL database system backup policy.
 func (o DbSystemManagementPolicyOutput) BackupPolicy() DbSystemManagementPolicyBackupPolicyPtrOutput {
 	return o.ApplyT(func(v DbSystemManagementPolicy) *DbSystemManagementPolicyBackupPolicy { return v.BackupPolicy }).(DbSystemManagementPolicyBackupPolicyPtrOutput)
@@ -2102,6 +2113,16 @@ func (o DbSystemManagementPolicyPtrOutput) Elem() DbSystemManagementPolicyOutput
 	}).(DbSystemManagementPolicyOutput)
 }
 
+// (Updatable) Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration. See Read replica autoscaling for Terraform lifecycle guidance.
+func (o DbSystemManagementPolicyPtrOutput) AutoscalingPolicy() DbSystemManagementPolicyAutoscalingPolicyPtrOutput {
+	return o.ApplyT(func(v *DbSystemManagementPolicy) *DbSystemManagementPolicyAutoscalingPolicy {
+		if v == nil {
+			return nil
+		}
+		return v.AutoscalingPolicy
+	}).(DbSystemManagementPolicyAutoscalingPolicyPtrOutput)
+}
+
 // (Updatable) PostgreSQL database system backup policy.
 func (o DbSystemManagementPolicyPtrOutput) BackupPolicy() DbSystemManagementPolicyBackupPolicyPtrOutput {
 	return o.ApplyT(func(v *DbSystemManagementPolicy) *DbSystemManagementPolicyBackupPolicy {
@@ -2132,6 +2153,961 @@ func (o DbSystemManagementPolicyPtrOutput) PitrPolicy() DbSystemManagementPolicy
 		}
 		return v.PitrPolicy
 	}).(DbSystemManagementPolicyPitrPolicyPtrOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicy struct {
+	// (Updatable) Specifies whether autoscaling policy evaluation is enabled for the database system.
+	IsEnabled bool `pulumi:"isEnabled"`
+	// (Updatable) Autoscaling targets configured for the database system. The service supports the READ_REPLICAS scaling target.
+	Targets []DbSystemManagementPolicyAutoscalingPolicyTarget `pulumi:"targets"`
+}
+
+// DbSystemManagementPolicyAutoscalingPolicyInput is an input type that accepts DbSystemManagementPolicyAutoscalingPolicyArgs and DbSystemManagementPolicyAutoscalingPolicyOutput values.
+// You can construct a concrete instance of `DbSystemManagementPolicyAutoscalingPolicyInput` via:
+//
+//	DbSystemManagementPolicyAutoscalingPolicyArgs{...}
+type DbSystemManagementPolicyAutoscalingPolicyInput interface {
+	pulumi.Input
+
+	ToDbSystemManagementPolicyAutoscalingPolicyOutput() DbSystemManagementPolicyAutoscalingPolicyOutput
+	ToDbSystemManagementPolicyAutoscalingPolicyOutputWithContext(context.Context) DbSystemManagementPolicyAutoscalingPolicyOutput
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyArgs struct {
+	// (Updatable) Specifies whether autoscaling policy evaluation is enabled for the database system.
+	IsEnabled pulumi.BoolInput `pulumi:"isEnabled"`
+	// (Updatable) Autoscaling targets configured for the database system. The service supports the READ_REPLICAS scaling target.
+	Targets DbSystemManagementPolicyAutoscalingPolicyTargetArrayInput `pulumi:"targets"`
+}
+
+func (DbSystemManagementPolicyAutoscalingPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicy)(nil)).Elem()
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyArgs) ToDbSystemManagementPolicyAutoscalingPolicyOutput() DbSystemManagementPolicyAutoscalingPolicyOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyOutputWithContext(context.Background())
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyArgs) ToDbSystemManagementPolicyAutoscalingPolicyOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyOutput)
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyArgs) ToDbSystemManagementPolicyAutoscalingPolicyPtrOutput() DbSystemManagementPolicyAutoscalingPolicyPtrOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyArgs) ToDbSystemManagementPolicyAutoscalingPolicyPtrOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyOutput).ToDbSystemManagementPolicyAutoscalingPolicyPtrOutputWithContext(ctx)
+}
+
+// DbSystemManagementPolicyAutoscalingPolicyPtrInput is an input type that accepts DbSystemManagementPolicyAutoscalingPolicyArgs, DbSystemManagementPolicyAutoscalingPolicyPtr and DbSystemManagementPolicyAutoscalingPolicyPtrOutput values.
+// You can construct a concrete instance of `DbSystemManagementPolicyAutoscalingPolicyPtrInput` via:
+//
+//	        DbSystemManagementPolicyAutoscalingPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type DbSystemManagementPolicyAutoscalingPolicyPtrInput interface {
+	pulumi.Input
+
+	ToDbSystemManagementPolicyAutoscalingPolicyPtrOutput() DbSystemManagementPolicyAutoscalingPolicyPtrOutput
+	ToDbSystemManagementPolicyAutoscalingPolicyPtrOutputWithContext(context.Context) DbSystemManagementPolicyAutoscalingPolicyPtrOutput
+}
+
+type dbSystemManagementPolicyAutoscalingPolicyPtrType DbSystemManagementPolicyAutoscalingPolicyArgs
+
+func DbSystemManagementPolicyAutoscalingPolicyPtr(v *DbSystemManagementPolicyAutoscalingPolicyArgs) DbSystemManagementPolicyAutoscalingPolicyPtrInput {
+	return (*dbSystemManagementPolicyAutoscalingPolicyPtrType)(v)
+}
+
+func (*dbSystemManagementPolicyAutoscalingPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbSystemManagementPolicyAutoscalingPolicy)(nil)).Elem()
+}
+
+func (i *dbSystemManagementPolicyAutoscalingPolicyPtrType) ToDbSystemManagementPolicyAutoscalingPolicyPtrOutput() DbSystemManagementPolicyAutoscalingPolicyPtrOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *dbSystemManagementPolicyAutoscalingPolicyPtrType) ToDbSystemManagementPolicyAutoscalingPolicyPtrOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyPtrOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyOutput struct{ *pulumi.OutputState }
+
+func (DbSystemManagementPolicyAutoscalingPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicy)(nil)).Elem()
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyOutput) ToDbSystemManagementPolicyAutoscalingPolicyOutput() DbSystemManagementPolicyAutoscalingPolicyOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyOutput) ToDbSystemManagementPolicyAutoscalingPolicyOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyOutput) ToDbSystemManagementPolicyAutoscalingPolicyPtrOutput() DbSystemManagementPolicyAutoscalingPolicyPtrOutput {
+	return o.ToDbSystemManagementPolicyAutoscalingPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyOutput) ToDbSystemManagementPolicyAutoscalingPolicyPtrOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DbSystemManagementPolicyAutoscalingPolicy) *DbSystemManagementPolicyAutoscalingPolicy {
+		return &v
+	}).(DbSystemManagementPolicyAutoscalingPolicyPtrOutput)
+}
+
+// (Updatable) Specifies whether autoscaling policy evaluation is enabled for the database system.
+func (o DbSystemManagementPolicyAutoscalingPolicyOutput) IsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicy) bool { return v.IsEnabled }).(pulumi.BoolOutput)
+}
+
+// (Updatable) Autoscaling targets configured for the database system. The service supports the READ_REPLICAS scaling target.
+func (o DbSystemManagementPolicyAutoscalingPolicyOutput) Targets() DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicy) []DbSystemManagementPolicyAutoscalingPolicyTarget {
+		return v.Targets
+	}).(DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (DbSystemManagementPolicyAutoscalingPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbSystemManagementPolicyAutoscalingPolicy)(nil)).Elem()
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyPtrOutput) ToDbSystemManagementPolicyAutoscalingPolicyPtrOutput() DbSystemManagementPolicyAutoscalingPolicyPtrOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyPtrOutput) ToDbSystemManagementPolicyAutoscalingPolicyPtrOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyPtrOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyPtrOutput) Elem() DbSystemManagementPolicyAutoscalingPolicyOutput {
+	return o.ApplyT(func(v *DbSystemManagementPolicyAutoscalingPolicy) DbSystemManagementPolicyAutoscalingPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret DbSystemManagementPolicyAutoscalingPolicy
+		return ret
+	}).(DbSystemManagementPolicyAutoscalingPolicyOutput)
+}
+
+// (Updatable) Specifies whether autoscaling policy evaluation is enabled for the database system.
+func (o DbSystemManagementPolicyAutoscalingPolicyPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *DbSystemManagementPolicyAutoscalingPolicy) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// (Updatable) Autoscaling targets configured for the database system. The service supports the READ_REPLICAS scaling target.
+func (o DbSystemManagementPolicyAutoscalingPolicyPtrOutput) Targets() DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return o.ApplyT(func(v *DbSystemManagementPolicyAutoscalingPolicy) []DbSystemManagementPolicyAutoscalingPolicyTarget {
+		if v == nil {
+			return nil
+		}
+		return v.Targets
+	}).(DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTarget struct {
+	// (Updatable) Minimum and maximum read replica capacity for an autoscaling target. All read replicas, including customer-created replicas, count toward these bounds. The minimum count must not exceed the maximum count.
+	Capacity DbSystemManagementPolicyAutoscalingPolicyTargetCapacity `pulumi:"capacity"`
+	// (Updatable) Threshold and scheduled policies for this target. Each supported metric (`CPU_UTILIZATION` or `DATABASE_CONNECTIONS`) can have one threshold policy. On update, this list replaces the existing policies. Remove all `policies` blocks from the configured target to clear its policies and stop scaling actions.
+	Policies []DbSystemManagementPolicyAutoscalingPolicyTargetPolicy `pulumi:"policies"`
+	// (Updatable) The database system resource dimension that is autoscaled.
+	ScalingTarget string `pulumi:"scalingTarget"`
+}
+
+// DbSystemManagementPolicyAutoscalingPolicyTargetInput is an input type that accepts DbSystemManagementPolicyAutoscalingPolicyTargetArgs and DbSystemManagementPolicyAutoscalingPolicyTargetOutput values.
+// You can construct a concrete instance of `DbSystemManagementPolicyAutoscalingPolicyTargetInput` via:
+//
+//	DbSystemManagementPolicyAutoscalingPolicyTargetArgs{...}
+type DbSystemManagementPolicyAutoscalingPolicyTargetInput interface {
+	pulumi.Input
+
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetOutput() DbSystemManagementPolicyAutoscalingPolicyTargetOutput
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetOutputWithContext(context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetOutput
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetArgs struct {
+	// (Updatable) Minimum and maximum read replica capacity for an autoscaling target. All read replicas, including customer-created replicas, count toward these bounds. The minimum count must not exceed the maximum count.
+	Capacity DbSystemManagementPolicyAutoscalingPolicyTargetCapacityInput `pulumi:"capacity"`
+	// (Updatable) Threshold and scheduled policies for this target. Each supported metric (`CPU_UTILIZATION` or `DATABASE_CONNECTIONS`) can have one threshold policy. On update, this list replaces the existing policies. Remove all `policies` blocks from the configured target to clear its policies and stop scaling actions.
+	Policies DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayInput `pulumi:"policies"`
+	// (Updatable) The database system resource dimension that is autoscaled.
+	ScalingTarget pulumi.StringInput `pulumi:"scalingTarget"`
+}
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTarget)(nil)).Elem()
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetOutput() DbSystemManagementPolicyAutoscalingPolicyTargetOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyTargetOutputWithContext(context.Background())
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyTargetOutput)
+}
+
+// DbSystemManagementPolicyAutoscalingPolicyTargetArrayInput is an input type that accepts DbSystemManagementPolicyAutoscalingPolicyTargetArray and DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput values.
+// You can construct a concrete instance of `DbSystemManagementPolicyAutoscalingPolicyTargetArrayInput` via:
+//
+//	DbSystemManagementPolicyAutoscalingPolicyTargetArray{ DbSystemManagementPolicyAutoscalingPolicyTargetArgs{...} }
+type DbSystemManagementPolicyAutoscalingPolicyTargetArrayInput interface {
+	pulumi.Input
+
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput() DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutputWithContext(context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetArray []DbSystemManagementPolicyAutoscalingPolicyTargetInput
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbSystemManagementPolicyAutoscalingPolicyTarget)(nil)).Elem()
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetArray) ToDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput() DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutputWithContext(context.Background())
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetArray) ToDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetOutput struct{ *pulumi.OutputState }
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTarget)(nil)).Elem()
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetOutput() DbSystemManagementPolicyAutoscalingPolicyTargetOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetOutput {
+	return o
+}
+
+// (Updatable) Minimum and maximum read replica capacity for an autoscaling target. All read replicas, including customer-created replicas, count toward these bounds. The minimum count must not exceed the maximum count.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetOutput) Capacity() DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTarget) DbSystemManagementPolicyAutoscalingPolicyTargetCapacity {
+		return v.Capacity
+	}).(DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput)
+}
+
+// (Updatable) Threshold and scheduled policies for this target. Each supported metric (`CPU_UTILIZATION` or `DATABASE_CONNECTIONS`) can have one threshold policy. On update, this list replaces the existing policies. Remove all `policies` blocks from the configured target to clear its policies and stop scaling actions.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetOutput) Policies() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTarget) []DbSystemManagementPolicyAutoscalingPolicyTargetPolicy {
+		return v.Policies
+	}).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput)
+}
+
+// (Updatable) The database system resource dimension that is autoscaled.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetOutput) ScalingTarget() pulumi.StringOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTarget) string { return v.ScalingTarget }).(pulumi.StringOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput struct{ *pulumi.OutputState }
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbSystemManagementPolicyAutoscalingPolicyTarget)(nil)).Elem()
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput() DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput) Index(i pulumi.IntInput) DbSystemManagementPolicyAutoscalingPolicyTargetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DbSystemManagementPolicyAutoscalingPolicyTarget {
+		return vs[0].([]DbSystemManagementPolicyAutoscalingPolicyTarget)[vs[1].(int)]
+	}).(DbSystemManagementPolicyAutoscalingPolicyTargetOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetCapacity struct {
+	// (Updatable) The maximum read replica capacity used for future autoscaling actions. A database system may already have more read replicas than this value; in that case, autoscaling does not add replicas while the current count is at or above the maximum. Scale-in removes only autoscaling-created replicas and never removes customer-created replicas.
+	MaximumCount int `pulumi:"maximumCount"`
+	// (Updatable) The minimum read replica count for this target. Autoscaling does not scale in below this count.
+	MinimumCount int `pulumi:"minimumCount"`
+}
+
+// DbSystemManagementPolicyAutoscalingPolicyTargetCapacityInput is an input type that accepts DbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs and DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput values.
+// You can construct a concrete instance of `DbSystemManagementPolicyAutoscalingPolicyTargetCapacityInput` via:
+//
+//	DbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs{...}
+type DbSystemManagementPolicyAutoscalingPolicyTargetCapacityInput interface {
+	pulumi.Input
+
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput() DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutputWithContext(context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs struct {
+	// (Updatable) The maximum read replica capacity used for future autoscaling actions. A database system may already have more read replicas than this value; in that case, autoscaling does not add replicas while the current count is at or above the maximum. Scale-in removes only autoscaling-created replicas and never removes customer-created replicas.
+	MaximumCount pulumi.IntInput `pulumi:"maximumCount"`
+	// (Updatable) The minimum read replica count for this target. Autoscaling does not scale in below this count.
+	MinimumCount pulumi.IntInput `pulumi:"minimumCount"`
+}
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetCapacity)(nil)).Elem()
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput() DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutputWithContext(context.Background())
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput struct{ *pulumi.OutputState }
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetCapacity)(nil)).Elem()
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput() DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput {
+	return o
+}
+
+// (Updatable) The maximum read replica capacity used for future autoscaling actions. A database system may already have more read replicas than this value; in that case, autoscaling does not add replicas while the current count is at or above the maximum. Scale-in removes only autoscaling-created replicas and never removes customer-created replicas.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput) MaximumCount() pulumi.IntOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetCapacity) int { return v.MaximumCount }).(pulumi.IntOutput)
+}
+
+// (Updatable) The minimum read replica count for this target. Autoscaling does not scale in below this count.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput) MinimumCount() pulumi.IntOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetCapacity) int { return v.MinimumCount }).(pulumi.IntOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicy struct {
+	// (Updatable) A user-friendly name for the autoscaling policy.
+	DisplayName *string `pulumi:"displayName"`
+	// (Updatable) The cron schedule for a point-in-time autoscaling action.
+	ExecutionSchedule *DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule `pulumi:"executionSchedule"`
+	// (Updatable) Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+	IsEnabled *bool `pulumi:"isEnabled"`
+	// (Updatable) A service-defined read replica metric evaluated by a threshold autoscaling policy.
+	Metric *DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric `pulumi:"metric"`
+	// (Updatable) The type of autoscaling policy: `SCHEDULED` or `THRESHOLD`.
+	PolicyType string `pulumi:"policyType"`
+	// (Updatable) Direction-specific threshold rules for this policy. Exactly one SCALE_OUT rule is required and one SCALE_IN rule is optional. Duplicate directions are not allowed. When both rules are present, the SCALE_IN threshold must be strictly less than the SCALE_OUT threshold. Scheduled policies do not use rules.
+	Rules []DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule `pulumi:"rules"`
+	// (Updatable) The read replica count applied when this policy fires. The value must be within the target's configured minimumCount and maximumCount, inclusive.
+	TargetCapacity *int `pulumi:"targetCapacity"`
+}
+
+// DbSystemManagementPolicyAutoscalingPolicyTargetPolicyInput is an input type that accepts DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs and DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput values.
+// You can construct a concrete instance of `DbSystemManagementPolicyAutoscalingPolicyTargetPolicyInput` via:
+//
+//	DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs{...}
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyInput interface {
+	pulumi.Input
+
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutputWithContext(context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs struct {
+	// (Updatable) A user-friendly name for the autoscaling policy.
+	DisplayName pulumi.StringPtrInput `pulumi:"displayName"`
+	// (Updatable) The cron schedule for a point-in-time autoscaling action.
+	ExecutionSchedule DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrInput `pulumi:"executionSchedule"`
+	// (Updatable) Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+	// (Updatable) A service-defined read replica metric evaluated by a threshold autoscaling policy.
+	Metric DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrInput `pulumi:"metric"`
+	// (Updatable) The type of autoscaling policy: `SCHEDULED` or `THRESHOLD`.
+	PolicyType pulumi.StringInput `pulumi:"policyType"`
+	// (Updatable) Direction-specific threshold rules for this policy. Exactly one SCALE_OUT rule is required and one SCALE_IN rule is optional. Duplicate directions are not allowed. When both rules are present, the SCALE_IN threshold must be strictly less than the SCALE_OUT threshold. Scheduled policies do not use rules.
+	Rules DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayInput `pulumi:"rules"`
+	// (Updatable) The read replica count applied when this policy fires. The value must be within the target's configured minimumCount and maximumCount, inclusive.
+	TargetCapacity pulumi.IntPtrInput `pulumi:"targetCapacity"`
+}
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicy)(nil)).Elem()
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutputWithContext(context.Background())
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput)
+}
+
+// DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayInput is an input type that accepts DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArray and DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput values.
+// You can construct a concrete instance of `DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayInput` via:
+//
+//	DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArray{ DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs{...} }
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayInput interface {
+	pulumi.Input
+
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutputWithContext(context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArray []DbSystemManagementPolicyAutoscalingPolicyTargetPolicyInput
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbSystemManagementPolicyAutoscalingPolicyTargetPolicy)(nil)).Elem()
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArray) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArray) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput struct{ *pulumi.OutputState }
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicy)(nil)).Elem()
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput {
+	return o
+}
+
+// (Updatable) A user-friendly name for the autoscaling policy.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) DisplayName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicy) *string { return v.DisplayName }).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) The cron schedule for a point-in-time autoscaling action.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) ExecutionSchedule() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicy) *DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule {
+		return v.ExecutionSchedule
+	}).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput)
+}
+
+// (Updatable) Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicy) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// (Updatable) A service-defined read replica metric evaluated by a threshold autoscaling policy.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) Metric() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicy) *DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric {
+		return v.Metric
+	}).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput)
+}
+
+// (Updatable) The type of autoscaling policy: `SCHEDULED` or `THRESHOLD`.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) PolicyType() pulumi.StringOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicy) string { return v.PolicyType }).(pulumi.StringOutput)
+}
+
+// (Updatable) Direction-specific threshold rules for this policy. Exactly one SCALE_OUT rule is required and one SCALE_IN rule is optional. Duplicate directions are not allowed. When both rules are present, the SCALE_IN threshold must be strictly less than the SCALE_OUT threshold. Scheduled policies do not use rules.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) Rules() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicy) []DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule {
+		return v.Rules
+	}).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput)
+}
+
+// (Updatable) The read replica count applied when this policy fires. The value must be within the target's configured minimumCount and maximumCount, inclusive.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) TargetCapacity() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicy) *int { return v.TargetCapacity }).(pulumi.IntPtrOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbSystemManagementPolicyAutoscalingPolicyTargetPolicy)(nil)).Elem()
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput) Index(i pulumi.IntInput) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DbSystemManagementPolicyAutoscalingPolicyTargetPolicy {
+		return vs[0].([]DbSystemManagementPolicyAutoscalingPolicyTargetPolicy)[vs[1].(int)]
+	}).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule struct {
+	// (Updatable) A Quartz cron expression that defines when the scheduled policy fires.
+	Expression *string `pulumi:"expression"`
+	// (Updatable) The IANA time zone identifier used to evaluate the expression. Defaults to UTC on creation. When omitted on update, retains the existing timezone for a policy uniquely matched by type and display name. Specify it explicitly when adding, renaming, or reordering policies that cannot be uniquely matched.
+	Timezone *string `pulumi:"timezone"`
+}
+
+// DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleInput is an input type that accepts DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs and DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput values.
+// You can construct a concrete instance of `DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleInput` via:
+//
+//	DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs{...}
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleInput interface {
+	pulumi.Input
+
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutputWithContext(context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs struct {
+	// (Updatable) A Quartz cron expression that defines when the scheduled policy fires.
+	Expression pulumi.StringPtrInput `pulumi:"expression"`
+	// (Updatable) The IANA time zone identifier used to evaluate the expression. Defaults to UTC on creation. When omitted on update, retains the existing timezone for a policy uniquely matched by type and display name. Specify it explicitly when adding, renaming, or reordering policies that cannot be uniquely matched.
+	Timezone pulumi.StringPtrInput `pulumi:"timezone"`
+}
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule)(nil)).Elem()
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutputWithContext(context.Background())
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput)
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutputWithContext(context.Background())
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput).ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutputWithContext(ctx)
+}
+
+// DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrInput is an input type that accepts DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs, DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtr and DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput values.
+// You can construct a concrete instance of `DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrInput` via:
+//
+//	        DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs{...}
+//
+//	or:
+//
+//	        nil
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrInput interface {
+	pulumi.Input
+
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutputWithContext(context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput
+}
+
+type dbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrType DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs
+
+func DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtr(v *DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrInput {
+	return (*dbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrType)(v)
+}
+
+func (*dbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule)(nil)).Elem()
+}
+
+func (i *dbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrType) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutputWithContext(context.Background())
+}
+
+func (i *dbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrType) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput struct{ *pulumi.OutputState }
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule)(nil)).Elem()
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput {
+	return o.ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutputWithContext(context.Background())
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule) *DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule {
+		return &v
+	}).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput)
+}
+
+// (Updatable) A Quartz cron expression that defines when the scheduled policy fires.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule) *string {
+		return v.Expression
+	}).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) The IANA time zone identifier used to evaluate the expression. Defaults to UTC on creation. When omitted on update, retains the existing timezone for a policy uniquely matched by type and display name. Specify it explicitly when adding, renaming, or reordering policies that cannot be uniquely matched.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) Timezone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule) *string {
+		return v.Timezone
+	}).(pulumi.StringPtrOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput struct{ *pulumi.OutputState }
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule)(nil)).Elem()
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput) Elem() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput {
+	return o.ApplyT(func(v *DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule {
+		if v != nil {
+			return *v
+		}
+		var ret DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule
+		return ret
+	}).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput)
+}
+
+// (Updatable) A Quartz cron expression that defines when the scheduled policy fires.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Expression
+	}).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) The IANA time zone identifier used to evaluate the expression. Defaults to UTC on creation. When omitted on update, retains the existing timezone for a policy uniquely matched by type and display name. Specify it explicitly when adding, renaming, or reordering policies that cannot be uniquely matched.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput) Timezone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Timezone
+	}).(pulumi.StringPtrOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric struct {
+	// (Updatable) The predefined read replica metric evaluated by the threshold policy.
+	Name *string `pulumi:"name"`
+	// (Updatable) The metric source. Currently supports only `PREDEFINED`, meaning a service-defined PostgreSQL metric.
+	Source *string `pulumi:"source"`
+}
+
+// DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricInput is an input type that accepts DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs and DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput values.
+// You can construct a concrete instance of `DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricInput` via:
+//
+//	DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs{...}
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricInput interface {
+	pulumi.Input
+
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutputWithContext(context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs struct {
+	// (Updatable) The predefined read replica metric evaluated by the threshold policy.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// (Updatable) The metric source. Currently supports only `PREDEFINED`, meaning a service-defined PostgreSQL metric.
+	Source pulumi.StringPtrInput `pulumi:"source"`
+}
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric)(nil)).Elem()
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutputWithContext(context.Background())
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput)
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutputWithContext(context.Background())
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput).ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutputWithContext(ctx)
+}
+
+// DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrInput is an input type that accepts DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs, DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtr and DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput values.
+// You can construct a concrete instance of `DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrInput` via:
+//
+//	        DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs{...}
+//
+//	or:
+//
+//	        nil
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrInput interface {
+	pulumi.Input
+
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutputWithContext(context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput
+}
+
+type dbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrType DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs
+
+func DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtr(v *DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrInput {
+	return (*dbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrType)(v)
+}
+
+func (*dbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric)(nil)).Elem()
+}
+
+func (i *dbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrType) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutputWithContext(context.Background())
+}
+
+func (i *dbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrType) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput struct{ *pulumi.OutputState }
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric)(nil)).Elem()
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput {
+	return o.ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutputWithContext(context.Background())
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric) *DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric {
+		return &v
+	}).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput)
+}
+
+// (Updatable) The predefined read replica metric evaluated by the threshold policy.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) The metric source. Currently supports only `PREDEFINED`, meaning a service-defined PostgreSQL metric.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric) *string { return v.Source }).(pulumi.StringPtrOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput struct{ *pulumi.OutputState }
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric)(nil)).Elem()
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput) Elem() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput {
+	return o.ApplyT(func(v *DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric {
+		if v != nil {
+			return *v
+		}
+		var ret DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric
+		return ret
+	}).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput)
+}
+
+// (Updatable) The predefined read replica metric evaluated by the threshold policy.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) The metric source. Currently supports only `PREDEFINED`, meaning a service-defined PostgreSQL metric.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Source
+	}).(pulumi.StringPtrOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule struct {
+	// (Updatable) The number of read replicas to add or remove when this rule fires.
+	AdjustmentCount *int `pulumi:"adjustmentCount"`
+	// (Updatable) The direction-specific interval after a successful scaling workflow during which this rule cannot trigger another action. Cooldown in one direction does not block the other direction, and scheduled policies do not use cooldown.
+	CoolDownInSeconds *int `pulumi:"coolDownInSeconds"`
+	// (Updatable) The direction in which read replica capacity changes when this rule fires.
+	Direction *string `pulumi:"direction"`
+	// (Updatable) The duration for which the threshold condition must remain true before the rule is eligible to fire. This duration maps to the Oracle Cloud Infrastructure Monitoring alarm pending duration.
+	EvaluationWindowInSeconds *int `pulumi:"evaluationWindowInSeconds"`
+	// (Updatable) The comparison applied between the metric value and threshold.
+	Operator *string `pulumi:"operator"`
+	// (Updatable) The metric value at which this rule becomes eligible to fire.
+	Threshold *float64 `pulumi:"threshold"`
+}
+
+// DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleInput is an input type that accepts DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs and DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput values.
+// You can construct a concrete instance of `DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleInput` via:
+//
+//	DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs{...}
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleInput interface {
+	pulumi.Input
+
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutputWithContext(context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs struct {
+	// (Updatable) The number of read replicas to add or remove when this rule fires.
+	AdjustmentCount pulumi.IntPtrInput `pulumi:"adjustmentCount"`
+	// (Updatable) The direction-specific interval after a successful scaling workflow during which this rule cannot trigger another action. Cooldown in one direction does not block the other direction, and scheduled policies do not use cooldown.
+	CoolDownInSeconds pulumi.IntPtrInput `pulumi:"coolDownInSeconds"`
+	// (Updatable) The direction in which read replica capacity changes when this rule fires.
+	Direction pulumi.StringPtrInput `pulumi:"direction"`
+	// (Updatable) The duration for which the threshold condition must remain true before the rule is eligible to fire. This duration maps to the Oracle Cloud Infrastructure Monitoring alarm pending duration.
+	EvaluationWindowInSeconds pulumi.IntPtrInput `pulumi:"evaluationWindowInSeconds"`
+	// (Updatable) The comparison applied between the metric value and threshold.
+	Operator pulumi.StringPtrInput `pulumi:"operator"`
+	// (Updatable) The metric value at which this rule becomes eligible to fire.
+	Threshold pulumi.Float64PtrInput `pulumi:"threshold"`
+}
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule)(nil)).Elem()
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutputWithContext(context.Background())
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput)
+}
+
+// DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayInput is an input type that accepts DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray and DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput values.
+// You can construct a concrete instance of `DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayInput` via:
+//
+//	DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray{ DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs{...} }
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayInput interface {
+	pulumi.Input
+
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput
+	ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutputWithContext(context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray []DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleInput
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule)(nil)).Elem()
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput {
+	return i.ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutputWithContext(context.Background())
+}
+
+func (i DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput struct{ *pulumi.OutputState }
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule)(nil)).Elem()
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput {
+	return o
+}
+
+// (Updatable) The number of read replicas to add or remove when this rule fires.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) AdjustmentCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule) *int { return v.AdjustmentCount }).(pulumi.IntPtrOutput)
+}
+
+// (Updatable) The direction-specific interval after a successful scaling workflow during which this rule cannot trigger another action. Cooldown in one direction does not block the other direction, and scheduled policies do not use cooldown.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) CoolDownInSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule) *int { return v.CoolDownInSeconds }).(pulumi.IntPtrOutput)
+}
+
+// (Updatable) The direction in which read replica capacity changes when this rule fires.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) The duration for which the threshold condition must remain true before the rule is eligible to fire. This duration maps to the Oracle Cloud Infrastructure Monitoring alarm pending duration.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) EvaluationWindowInSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule) *int {
+		return v.EvaluationWindowInSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// (Updatable) The comparison applied between the metric value and threshold.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) Operator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule) *string { return v.Operator }).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) The metric value at which this rule becomes eligible to fire.
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) Threshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule) *float64 { return v.Threshold }).(pulumi.Float64PtrOutput)
+}
+
+type DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule)(nil)).Elem()
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput() DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput) ToDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutputWithContext(ctx context.Context) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput {
+	return o
+}
+
+func (o DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput) Index(i pulumi.IntInput) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule {
+		return vs[0].([]DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule)[vs[1].(int)]
+	}).(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput)
 }
 
 type DbSystemManagementPolicyBackupPolicy struct {
@@ -7186,7 +8162,7 @@ type GetDbSystemInstance struct {
 	AvailabilityDomain string `pulumi:"availabilityDomain"`
 	// Description of the database instance node.
 	Description string `pulumi:"description"`
-	// A user-friendly display name for the database instance node. Avoid entering confidential information.
+	// A user-friendly name for the autoscaling policy.
 	DisplayName string `pulumi:"displayName"`
 	// A unique identifier for the database instance node. Immutable on creation.
 	Id string `pulumi:"id"`
@@ -7216,7 +8192,7 @@ type GetDbSystemInstanceArgs struct {
 	AvailabilityDomain pulumi.StringInput `pulumi:"availabilityDomain"`
 	// Description of the database instance node.
 	Description pulumi.StringInput `pulumi:"description"`
-	// A user-friendly display name for the database instance node. Avoid entering confidential information.
+	// A user-friendly name for the autoscaling policy.
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
 	// A unique identifier for the database instance node. Immutable on creation.
 	Id pulumi.StringInput `pulumi:"id"`
@@ -7291,7 +8267,7 @@ func (o GetDbSystemInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbSystemInstance) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// A user-friendly display name for the database instance node. Avoid entering confidential information.
+// A user-friendly name for the autoscaling policy.
 func (o GetDbSystemInstanceOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbSystemInstance) string { return v.DisplayName }).(pulumi.StringOutput)
 }
@@ -7344,7 +8320,7 @@ func (o GetDbSystemInstanceArrayOutput) Index(i pulumi.IntInput) GetDbSystemInst
 type GetDbSystemInstancesDetail struct {
 	// Description of the database instance node.
 	Description string `pulumi:"description"`
-	// A user-friendly display name for the database instance node. Avoid entering confidential information.
+	// A user-friendly name for the autoscaling policy.
 	DisplayName string `pulumi:"displayName"`
 	PrivateIp   string `pulumi:"privateIp"`
 }
@@ -7363,7 +8339,7 @@ type GetDbSystemInstancesDetailInput interface {
 type GetDbSystemInstancesDetailArgs struct {
 	// Description of the database instance node.
 	Description pulumi.StringInput `pulumi:"description"`
-	// A user-friendly display name for the database instance node. Avoid entering confidential information.
+	// A user-friendly name for the autoscaling policy.
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
 	PrivateIp   pulumi.StringInput `pulumi:"privateIp"`
 }
@@ -7424,7 +8400,7 @@ func (o GetDbSystemInstancesDetailOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbSystemInstancesDetail) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// A user-friendly display name for the database instance node. Avoid entering confidential information.
+// A user-friendly name for the autoscaling policy.
 func (o GetDbSystemInstancesDetailOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbSystemInstancesDetail) string { return v.DisplayName }).(pulumi.StringOutput)
 }
@@ -7801,6 +8777,8 @@ func (o GetDbSystemKerberosAuthDetailCredentialArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetDbSystemManagementPolicy struct {
+	// Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration.
+	AutoscalingPolicies []GetDbSystemManagementPolicyAutoscalingPolicy `pulumi:"autoscalingPolicies"`
 	// PostgreSQL database system backup policy.
 	BackupPolicies []GetDbSystemManagementPolicyBackupPolicy `pulumi:"backupPolicies"`
 	// The start of the maintenance window.
@@ -7821,6 +8799,8 @@ type GetDbSystemManagementPolicyInput interface {
 }
 
 type GetDbSystemManagementPolicyArgs struct {
+	// Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration.
+	AutoscalingPolicies GetDbSystemManagementPolicyAutoscalingPolicyArrayInput `pulumi:"autoscalingPolicies"`
 	// PostgreSQL database system backup policy.
 	BackupPolicies GetDbSystemManagementPolicyBackupPolicyArrayInput `pulumi:"backupPolicies"`
 	// The start of the maintenance window.
@@ -7880,6 +8860,13 @@ func (o GetDbSystemManagementPolicyOutput) ToGetDbSystemManagementPolicyOutputWi
 	return o
 }
 
+// Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration.
+func (o GetDbSystemManagementPolicyOutput) AutoscalingPolicies() GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicy) []GetDbSystemManagementPolicyAutoscalingPolicy {
+		return v.AutoscalingPolicies
+	}).(GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput)
+}
+
 // PostgreSQL database system backup policy.
 func (o GetDbSystemManagementPolicyOutput) BackupPolicies() GetDbSystemManagementPolicyBackupPolicyArrayOutput {
 	return o.ApplyT(func(v GetDbSystemManagementPolicy) []GetDbSystemManagementPolicyBackupPolicy { return v.BackupPolicies }).(GetDbSystemManagementPolicyBackupPolicyArrayOutput)
@@ -7913,6 +8900,856 @@ func (o GetDbSystemManagementPolicyArrayOutput) Index(i pulumi.IntInput) GetDbSy
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbSystemManagementPolicy {
 		return vs[0].([]GetDbSystemManagementPolicy)[vs[1].(int)]
 	}).(GetDbSystemManagementPolicyOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicy struct {
+	// Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+	IsEnabled bool `pulumi:"isEnabled"`
+	// Autoscaling targets configured for the database system. The service supports the READ_REPLICAS scaling target.
+	Targets []GetDbSystemManagementPolicyAutoscalingPolicyTarget `pulumi:"targets"`
+}
+
+// GetDbSystemManagementPolicyAutoscalingPolicyInput is an input type that accepts GetDbSystemManagementPolicyAutoscalingPolicyArgs and GetDbSystemManagementPolicyAutoscalingPolicyOutput values.
+// You can construct a concrete instance of `GetDbSystemManagementPolicyAutoscalingPolicyInput` via:
+//
+//	GetDbSystemManagementPolicyAutoscalingPolicyArgs{...}
+type GetDbSystemManagementPolicyAutoscalingPolicyInput interface {
+	pulumi.Input
+
+	ToGetDbSystemManagementPolicyAutoscalingPolicyOutput() GetDbSystemManagementPolicyAutoscalingPolicyOutput
+	ToGetDbSystemManagementPolicyAutoscalingPolicyOutputWithContext(context.Context) GetDbSystemManagementPolicyAutoscalingPolicyOutput
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyArgs struct {
+	// Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+	IsEnabled pulumi.BoolInput `pulumi:"isEnabled"`
+	// Autoscaling targets configured for the database system. The service supports the READ_REPLICAS scaling target.
+	Targets GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayInput `pulumi:"targets"`
+}
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicy)(nil)).Elem()
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyArgs) ToGetDbSystemManagementPolicyAutoscalingPolicyOutput() GetDbSystemManagementPolicyAutoscalingPolicyOutput {
+	return i.ToGetDbSystemManagementPolicyAutoscalingPolicyOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyArgs) ToGetDbSystemManagementPolicyAutoscalingPolicyOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemManagementPolicyAutoscalingPolicyOutput)
+}
+
+// GetDbSystemManagementPolicyAutoscalingPolicyArrayInput is an input type that accepts GetDbSystemManagementPolicyAutoscalingPolicyArray and GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput values.
+// You can construct a concrete instance of `GetDbSystemManagementPolicyAutoscalingPolicyArrayInput` via:
+//
+//	GetDbSystemManagementPolicyAutoscalingPolicyArray{ GetDbSystemManagementPolicyAutoscalingPolicyArgs{...} }
+type GetDbSystemManagementPolicyAutoscalingPolicyArrayInput interface {
+	pulumi.Input
+
+	ToGetDbSystemManagementPolicyAutoscalingPolicyArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput
+	ToGetDbSystemManagementPolicyAutoscalingPolicyArrayOutputWithContext(context.Context) GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyArray []GetDbSystemManagementPolicyAutoscalingPolicyInput
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemManagementPolicyAutoscalingPolicy)(nil)).Elem()
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyArray) ToGetDbSystemManagementPolicyAutoscalingPolicyArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput {
+	return i.ToGetDbSystemManagementPolicyAutoscalingPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyArray) ToGetDbSystemManagementPolicyAutoscalingPolicyArrayOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicy)(nil)).Elem()
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyOutput() GetDbSystemManagementPolicyAutoscalingPolicyOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyOutput {
+	return o
+}
+
+// Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyOutput) IsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicy) bool { return v.IsEnabled }).(pulumi.BoolOutput)
+}
+
+// Autoscaling targets configured for the database system. The service supports the READ_REPLICAS scaling target.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyOutput) Targets() GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicy) []GetDbSystemManagementPolicyAutoscalingPolicyTarget {
+		return v.Targets
+	}).(GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemManagementPolicyAutoscalingPolicy)(nil)).Elem()
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyArrayOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput) Index(i pulumi.IntInput) GetDbSystemManagementPolicyAutoscalingPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbSystemManagementPolicyAutoscalingPolicy {
+		return vs[0].([]GetDbSystemManagementPolicyAutoscalingPolicy)[vs[1].(int)]
+	}).(GetDbSystemManagementPolicyAutoscalingPolicyOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTarget struct {
+	// Minimum and maximum read replica capacity for an autoscaling target. All read replicas, including customer-created replicas, count toward these bounds. The minimum count must not exceed the maximum count.
+	Capacities []GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacity `pulumi:"capacities"`
+	// Threshold and scheduled policies for this target. Each supported metric (`CPU_UTILIZATION` or `DATABASE_CONNECTIONS`) can have one threshold policy. On update, this list replaces the existing policies. An empty list removes all policies for the target and causes no scaling actions.
+	Policies []GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy `pulumi:"policies"`
+	// The database system resource dimension that is autoscaled.
+	ScalingTarget string `pulumi:"scalingTarget"`
+}
+
+// GetDbSystemManagementPolicyAutoscalingPolicyTargetInput is an input type that accepts GetDbSystemManagementPolicyAutoscalingPolicyTargetArgs and GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput values.
+// You can construct a concrete instance of `GetDbSystemManagementPolicyAutoscalingPolicyTargetInput` via:
+//
+//	GetDbSystemManagementPolicyAutoscalingPolicyTargetArgs{...}
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetInput interface {
+	pulumi.Input
+
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetOutputWithContext(context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetArgs struct {
+	// Minimum and maximum read replica capacity for an autoscaling target. All read replicas, including customer-created replicas, count toward these bounds. The minimum count must not exceed the maximum count.
+	Capacities GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayInput `pulumi:"capacities"`
+	// Threshold and scheduled policies for this target. Each supported metric (`CPU_UTILIZATION` or `DATABASE_CONNECTIONS`) can have one threshold policy. On update, this list replaces the existing policies. An empty list removes all policies for the target and causes no scaling actions.
+	Policies GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayInput `pulumi:"policies"`
+	// The database system resource dimension that is autoscaled.
+	ScalingTarget pulumi.StringInput `pulumi:"scalingTarget"`
+}
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTarget)(nil)).Elem()
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetArgs) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput {
+	return i.ToGetDbSystemManagementPolicyAutoscalingPolicyTargetOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetArgs) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput)
+}
+
+// GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayInput is an input type that accepts GetDbSystemManagementPolicyAutoscalingPolicyTargetArray and GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput values.
+// You can construct a concrete instance of `GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayInput` via:
+//
+//	GetDbSystemManagementPolicyAutoscalingPolicyTargetArray{ GetDbSystemManagementPolicyAutoscalingPolicyTargetArgs{...} }
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayInput interface {
+	pulumi.Input
+
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutputWithContext(context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetArray []GetDbSystemManagementPolicyAutoscalingPolicyTargetInput
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemManagementPolicyAutoscalingPolicyTarget)(nil)).Elem()
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetArray) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return i.ToGetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetArray) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTarget)(nil)).Elem()
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput {
+	return o
+}
+
+// Minimum and maximum read replica capacity for an autoscaling target. All read replicas, including customer-created replicas, count toward these bounds. The minimum count must not exceed the maximum count.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput) Capacities() GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTarget) []GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacity {
+		return v.Capacities
+	}).(GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput)
+}
+
+// Threshold and scheduled policies for this target. Each supported metric (`CPU_UTILIZATION` or `DATABASE_CONNECTIONS`) can have one threshold policy. On update, this list replaces the existing policies. An empty list removes all policies for the target and causes no scaling actions.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput) Policies() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTarget) []GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy {
+		return v.Policies
+	}).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput)
+}
+
+// The database system resource dimension that is autoscaled.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput) ScalingTarget() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTarget) string { return v.ScalingTarget }).(pulumi.StringOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemManagementPolicyAutoscalingPolicyTarget)(nil)).Elem()
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput) Index(i pulumi.IntInput) GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbSystemManagementPolicyAutoscalingPolicyTarget {
+		return vs[0].([]GetDbSystemManagementPolicyAutoscalingPolicyTarget)[vs[1].(int)]
+	}).(GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacity struct {
+	// The maximum read replica capacity used for future autoscaling actions. A database system may already have more read replicas than this value; in that case, autoscaling does not add replicas while the current count is at or above the maximum. Scale-in removes only autoscaling-created replicas and never removes customer-created replicas.
+	MaximumCount int `pulumi:"maximumCount"`
+	// The minimum read replica count for this target. Autoscaling does not scale in below this count.
+	MinimumCount int `pulumi:"minimumCount"`
+}
+
+// GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityInput is an input type that accepts GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs and GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput values.
+// You can construct a concrete instance of `GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityInput` via:
+//
+//	GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs{...}
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityInput interface {
+	pulumi.Input
+
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutputWithContext(context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs struct {
+	// The maximum read replica capacity used for future autoscaling actions. A database system may already have more read replicas than this value; in that case, autoscaling does not add replicas while the current count is at or above the maximum. Scale-in removes only autoscaling-created replicas and never removes customer-created replicas.
+	MaximumCount pulumi.IntInput `pulumi:"maximumCount"`
+	// The minimum read replica count for this target. Autoscaling does not scale in below this count.
+	MinimumCount pulumi.IntInput `pulumi:"minimumCount"`
+}
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacity)(nil)).Elem()
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput {
+	return i.ToGetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput)
+}
+
+// GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayInput is an input type that accepts GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArray and GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput values.
+// You can construct a concrete instance of `GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayInput` via:
+//
+//	GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArray{ GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs{...} }
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayInput interface {
+	pulumi.Input
+
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutputWithContext(context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArray []GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityInput
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacity)(nil)).Elem()
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArray) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput {
+	return i.ToGetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArray) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacity)(nil)).Elem()
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput {
+	return o
+}
+
+// The maximum read replica capacity used for future autoscaling actions. A database system may already have more read replicas than this value; in that case, autoscaling does not add replicas while the current count is at or above the maximum. Scale-in removes only autoscaling-created replicas and never removes customer-created replicas.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput) MaximumCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacity) int { return v.MaximumCount }).(pulumi.IntOutput)
+}
+
+// The minimum read replica count for this target. Autoscaling does not scale in below this count.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput) MinimumCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacity) int { return v.MinimumCount }).(pulumi.IntOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacity)(nil)).Elem()
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput) Index(i pulumi.IntInput) GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacity {
+		return vs[0].([]GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacity)[vs[1].(int)]
+	}).(GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy struct {
+	// A user-friendly name for the autoscaling policy.
+	DisplayName string `pulumi:"displayName"`
+	// (`SCHEDULED` only) The cron schedule for a point-in-time autoscaling action.
+	ExecutionSchedules []GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule `pulumi:"executionSchedules"`
+	// Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+	IsEnabled bool `pulumi:"isEnabled"`
+	// (`THRESHOLD` only) A service-defined read replica metric evaluated by a threshold autoscaling policy.
+	Metrics []GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric `pulumi:"metrics"`
+	// The type of autoscaling policy: `SCHEDULED` or `THRESHOLD`.
+	PolicyType string `pulumi:"policyType"`
+	// (`THRESHOLD` only) Direction-specific threshold rules for this policy. Exactly one SCALE_OUT rule is required and one SCALE_IN rule is optional. Duplicate directions are not allowed. When both rules are present, the SCALE_IN threshold must be strictly less than the SCALE_OUT threshold. Scheduled policies do not use rules.
+	Rules []GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule `pulumi:"rules"`
+	// (`SCHEDULED` only) The read replica count applied when this policy fires. The value must be within the target's configured minimumCount and maximumCount, inclusive.
+	TargetCapacity int `pulumi:"targetCapacity"`
+}
+
+// GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyInput is an input type that accepts GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs and GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput values.
+// You can construct a concrete instance of `GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyInput` via:
+//
+//	GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs{...}
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyInput interface {
+	pulumi.Input
+
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutputWithContext(context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs struct {
+	// A user-friendly name for the autoscaling policy.
+	DisplayName pulumi.StringInput `pulumi:"displayName"`
+	// (`SCHEDULED` only) The cron schedule for a point-in-time autoscaling action.
+	ExecutionSchedules GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayInput `pulumi:"executionSchedules"`
+	// Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+	IsEnabled pulumi.BoolInput `pulumi:"isEnabled"`
+	// (`THRESHOLD` only) A service-defined read replica metric evaluated by a threshold autoscaling policy.
+	Metrics GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayInput `pulumi:"metrics"`
+	// The type of autoscaling policy: `SCHEDULED` or `THRESHOLD`.
+	PolicyType pulumi.StringInput `pulumi:"policyType"`
+	// (`THRESHOLD` only) Direction-specific threshold rules for this policy. Exactly one SCALE_OUT rule is required and one SCALE_IN rule is optional. Duplicate directions are not allowed. When both rules are present, the SCALE_IN threshold must be strictly less than the SCALE_OUT threshold. Scheduled policies do not use rules.
+	Rules GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayInput `pulumi:"rules"`
+	// (`SCHEDULED` only) The read replica count applied when this policy fires. The value must be within the target's configured minimumCount and maximumCount, inclusive.
+	TargetCapacity pulumi.IntInput `pulumi:"targetCapacity"`
+}
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy)(nil)).Elem()
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput {
+	return i.ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput)
+}
+
+// GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayInput is an input type that accepts GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArray and GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput values.
+// You can construct a concrete instance of `GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayInput` via:
+//
+//	GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArray{ GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs{...} }
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayInput interface {
+	pulumi.Input
+
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutputWithContext(context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArray []GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyInput
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy)(nil)).Elem()
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArray) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput {
+	return i.ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArray) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy)(nil)).Elem()
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput {
+	return o
+}
+
+// A user-friendly name for the autoscaling policy.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) DisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy) string { return v.DisplayName }).(pulumi.StringOutput)
+}
+
+// (`SCHEDULED` only) The cron schedule for a point-in-time autoscaling action.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) ExecutionSchedules() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy) []GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule {
+		return v.ExecutionSchedules
+	}).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput)
+}
+
+// Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) IsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy) bool { return v.IsEnabled }).(pulumi.BoolOutput)
+}
+
+// (`THRESHOLD` only) A service-defined read replica metric evaluated by a threshold autoscaling policy.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) Metrics() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy) []GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric {
+		return v.Metrics
+	}).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput)
+}
+
+// The type of autoscaling policy: `SCHEDULED` or `THRESHOLD`.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) PolicyType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy) string { return v.PolicyType }).(pulumi.StringOutput)
+}
+
+// (`THRESHOLD` only) Direction-specific threshold rules for this policy. Exactly one SCALE_OUT rule is required and one SCALE_IN rule is optional. Duplicate directions are not allowed. When both rules are present, the SCALE_IN threshold must be strictly less than the SCALE_OUT threshold. Scheduled policies do not use rules.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) Rules() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy) []GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule {
+		return v.Rules
+	}).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput)
+}
+
+// (`SCHEDULED` only) The read replica count applied when this policy fires. The value must be within the target's configured minimumCount and maximumCount, inclusive.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput) TargetCapacity() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy) int { return v.TargetCapacity }).(pulumi.IntOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy)(nil)).Elem()
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput) Index(i pulumi.IntInput) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy {
+		return vs[0].([]GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy)[vs[1].(int)]
+	}).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule struct {
+	// A Quartz cron expression that defines when the scheduled policy fires.
+	Expression string `pulumi:"expression"`
+	// The IANA time zone identifier used to evaluate the expression. The default is UTC.
+	Timezone string `pulumi:"timezone"`
+}
+
+// GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleInput is an input type that accepts GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs and GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput values.
+// You can construct a concrete instance of `GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleInput` via:
+//
+//	GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs{...}
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleInput interface {
+	pulumi.Input
+
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutputWithContext(context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs struct {
+	// A Quartz cron expression that defines when the scheduled policy fires.
+	Expression pulumi.StringInput `pulumi:"expression"`
+	// The IANA time zone identifier used to evaluate the expression. The default is UTC.
+	Timezone pulumi.StringInput `pulumi:"timezone"`
+}
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule)(nil)).Elem()
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput {
+	return i.ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput)
+}
+
+// GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayInput is an input type that accepts GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArray and GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput values.
+// You can construct a concrete instance of `GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayInput` via:
+//
+//	GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArray{ GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs{...} }
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayInput interface {
+	pulumi.Input
+
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutputWithContext(context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArray []GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleInput
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule)(nil)).Elem()
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArray) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput {
+	return i.ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArray) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule)(nil)).Elem()
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput {
+	return o
+}
+
+// A Quartz cron expression that defines when the scheduled policy fires.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) Expression() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule) string {
+		return v.Expression
+	}).(pulumi.StringOutput)
+}
+
+// The IANA time zone identifier used to evaluate the expression. The default is UTC.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) Timezone() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule) string {
+		return v.Timezone
+	}).(pulumi.StringOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule)(nil)).Elem()
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput) Index(i pulumi.IntInput) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule {
+		return vs[0].([]GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule)[vs[1].(int)]
+	}).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric struct {
+	// The predefined read replica metric evaluated by the threshold policy.
+	Name string `pulumi:"name"`
+	// The source of the database system.
+	Source string `pulumi:"source"`
+}
+
+// GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricInput is an input type that accepts GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs and GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput values.
+// You can construct a concrete instance of `GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricInput` via:
+//
+//	GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs{...}
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricInput interface {
+	pulumi.Input
+
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutputWithContext(context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs struct {
+	// The predefined read replica metric evaluated by the threshold policy.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The source of the database system.
+	Source pulumi.StringInput `pulumi:"source"`
+}
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric)(nil)).Elem()
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput {
+	return i.ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput)
+}
+
+// GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayInput is an input type that accepts GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArray and GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput values.
+// You can construct a concrete instance of `GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayInput` via:
+//
+//	GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArray{ GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs{...} }
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayInput interface {
+	pulumi.Input
+
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutputWithContext(context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArray []GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricInput
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric)(nil)).Elem()
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArray) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput {
+	return i.ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArray) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric)(nil)).Elem()
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput {
+	return o
+}
+
+// The predefined read replica metric evaluated by the threshold policy.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The source of the database system.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) Source() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric) string { return v.Source }).(pulumi.StringOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric)(nil)).Elem()
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput) Index(i pulumi.IntInput) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric {
+		return vs[0].([]GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric)[vs[1].(int)]
+	}).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule struct {
+	// The number of read replicas to add or remove when this rule fires.
+	AdjustmentCount int `pulumi:"adjustmentCount"`
+	// The direction-specific interval after a successful scaling workflow during which this rule cannot trigger another action. Cooldown in one direction does not block the other direction, and scheduled policies do not use cooldown.
+	CoolDownInSeconds int `pulumi:"coolDownInSeconds"`
+	// The direction in which read replica capacity changes when this rule fires.
+	Direction string `pulumi:"direction"`
+	// The duration for which the threshold condition must remain true before the rule is eligible to fire. This duration maps to the Oracle Cloud Infrastructure Monitoring alarm pending duration.
+	EvaluationWindowInSeconds int `pulumi:"evaluationWindowInSeconds"`
+	// The comparison applied between the metric value and threshold.
+	Operator string `pulumi:"operator"`
+	// The metric value at which this rule becomes eligible to fire.
+	Threshold float64 `pulumi:"threshold"`
+}
+
+// GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleInput is an input type that accepts GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs and GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput values.
+// You can construct a concrete instance of `GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleInput` via:
+//
+//	GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs{...}
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleInput interface {
+	pulumi.Input
+
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutputWithContext(context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs struct {
+	// The number of read replicas to add or remove when this rule fires.
+	AdjustmentCount pulumi.IntInput `pulumi:"adjustmentCount"`
+	// The direction-specific interval after a successful scaling workflow during which this rule cannot trigger another action. Cooldown in one direction does not block the other direction, and scheduled policies do not use cooldown.
+	CoolDownInSeconds pulumi.IntInput `pulumi:"coolDownInSeconds"`
+	// The direction in which read replica capacity changes when this rule fires.
+	Direction pulumi.StringInput `pulumi:"direction"`
+	// The duration for which the threshold condition must remain true before the rule is eligible to fire. This duration maps to the Oracle Cloud Infrastructure Monitoring alarm pending duration.
+	EvaluationWindowInSeconds pulumi.IntInput `pulumi:"evaluationWindowInSeconds"`
+	// The comparison applied between the metric value and threshold.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// The metric value at which this rule becomes eligible to fire.
+	Threshold pulumi.Float64Input `pulumi:"threshold"`
+}
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule)(nil)).Elem()
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput {
+	return i.ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput)
+}
+
+// GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayInput is an input type that accepts GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray and GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput values.
+// You can construct a concrete instance of `GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayInput` via:
+//
+//	GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray{ GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs{...} }
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput
+	ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutputWithContext(context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray []GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleInput
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule)(nil)).Elem()
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput {
+	return i.ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule)(nil)).Elem()
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput {
+	return o
+}
+
+// The number of read replicas to add or remove when this rule fires.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) AdjustmentCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule) int { return v.AdjustmentCount }).(pulumi.IntOutput)
+}
+
+// The direction-specific interval after a successful scaling workflow during which this rule cannot trigger another action. Cooldown in one direction does not block the other direction, and scheduled policies do not use cooldown.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) CoolDownInSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule) int { return v.CoolDownInSeconds }).(pulumi.IntOutput)
+}
+
+// The direction in which read replica capacity changes when this rule fires.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) Direction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule) string { return v.Direction }).(pulumi.StringOutput)
+}
+
+// The duration for which the threshold condition must remain true before the rule is eligible to fire. This duration maps to the Oracle Cloud Infrastructure Monitoring alarm pending duration.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) EvaluationWindowInSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule) int {
+		return v.EvaluationWindowInSeconds
+	}).(pulumi.IntOutput)
+}
+
+// The comparison applied between the metric value and threshold.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// The metric value at which this rule becomes eligible to fire.
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) Threshold() pulumi.Float64Output {
+	return o.ApplyT(func(v GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule) float64 { return v.Threshold }).(pulumi.Float64Output)
+}
+
+type GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule)(nil)).Elem()
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput() GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput) ToGetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutputWithContext(ctx context.Context) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput {
+	return o
+}
+
+func (o GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput) Index(i pulumi.IntInput) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule {
+		return vs[0].([]GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule)[vs[1].(int)]
+	}).(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput)
 }
 
 type GetDbSystemManagementPolicyBackupPolicy struct {
@@ -9680,8 +11517,7 @@ type GetDbSystemsDbSystemCollectionItem struct {
 	// Kerberos Authentication details for the database system.
 	KerberosAuthDetails []GetDbSystemsDbSystemCollectionItemKerberosAuthDetail `pulumi:"kerberosAuthDetails"`
 	// A message describing the current state in more detail. For example, can be used to provide actionable information for a resource in Failed state.
-	LifecycleDetails string `pulumi:"lifecycleDetails"`
-	// PostgreSQL database system management policy.
+	LifecycleDetails   string                                               `pulumi:"lifecycleDetails"`
 	ManagementPolicies []GetDbSystemsDbSystemCollectionItemManagementPolicy `pulumi:"managementPolicies"`
 	// Network details for the database system.
 	NetworkDetails []GetDbSystemsDbSystemCollectionItemNetworkDetail `pulumi:"networkDetails"`
@@ -9760,8 +11596,7 @@ type GetDbSystemsDbSystemCollectionItemArgs struct {
 	// Kerberos Authentication details for the database system.
 	KerberosAuthDetails GetDbSystemsDbSystemCollectionItemKerberosAuthDetailArrayInput `pulumi:"kerberosAuthDetails"`
 	// A message describing the current state in more detail. For example, can be used to provide actionable information for a resource in Failed state.
-	LifecycleDetails pulumi.StringInput `pulumi:"lifecycleDetails"`
-	// PostgreSQL database system management policy.
+	LifecycleDetails   pulumi.StringInput                                           `pulumi:"lifecycleDetails"`
 	ManagementPolicies GetDbSystemsDbSystemCollectionItemManagementPolicyArrayInput `pulumi:"managementPolicies"`
 	// Network details for the database system.
 	NetworkDetails GetDbSystemsDbSystemCollectionItemNetworkDetailArrayInput `pulumi:"networkDetails"`
@@ -9948,7 +11783,6 @@ func (o GetDbSystemsDbSystemCollectionItemOutput) LifecycleDetails() pulumi.Stri
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItem) string { return v.LifecycleDetails }).(pulumi.StringOutput)
 }
 
-// PostgreSQL database system management policy.
 func (o GetDbSystemsDbSystemCollectionItemOutput) ManagementPolicies() GetDbSystemsDbSystemCollectionItemManagementPolicyArrayOutput {
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItem) []GetDbSystemsDbSystemCollectionItemManagementPolicy {
 		return v.ManagementPolicies
@@ -10900,12 +12734,10 @@ func (o GetDbSystemsDbSystemCollectionItemKerberosAuthDetailCredentialArrayOutpu
 }
 
 type GetDbSystemsDbSystemCollectionItemManagementPolicy struct {
-	// PostgreSQL database system backup policy.
-	BackupPolicies []GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy `pulumi:"backupPolicies"`
-	// The start of the maintenance window.
-	MaintenanceWindowStart string `pulumi:"maintenanceWindowStart"`
-	// Point-in-time recovery policy.
-	PitrPolicies []GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicy `pulumi:"pitrPolicies"`
+	AutoscalingPolicies    []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy `pulumi:"autoscalingPolicies"`
+	BackupPolicies         []GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy      `pulumi:"backupPolicies"`
+	MaintenanceWindowStart string                                                                `pulumi:"maintenanceWindowStart"`
+	PitrPolicies           []GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicy        `pulumi:"pitrPolicies"`
 }
 
 // GetDbSystemsDbSystemCollectionItemManagementPolicyInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyArgs and GetDbSystemsDbSystemCollectionItemManagementPolicyOutput values.
@@ -10920,12 +12752,10 @@ type GetDbSystemsDbSystemCollectionItemManagementPolicyInput interface {
 }
 
 type GetDbSystemsDbSystemCollectionItemManagementPolicyArgs struct {
-	// PostgreSQL database system backup policy.
-	BackupPolicies GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyArrayInput `pulumi:"backupPolicies"`
-	// The start of the maintenance window.
-	MaintenanceWindowStart pulumi.StringInput `pulumi:"maintenanceWindowStart"`
-	// Point-in-time recovery policy.
-	PitrPolicies GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyArrayInput `pulumi:"pitrPolicies"`
+	AutoscalingPolicies    GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayInput `pulumi:"autoscalingPolicies"`
+	BackupPolicies         GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyArrayInput      `pulumi:"backupPolicies"`
+	MaintenanceWindowStart pulumi.StringInput                                                            `pulumi:"maintenanceWindowStart"`
+	PitrPolicies           GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyArrayInput        `pulumi:"pitrPolicies"`
 }
 
 func (GetDbSystemsDbSystemCollectionItemManagementPolicyArgs) ElementType() reflect.Type {
@@ -10979,19 +12809,22 @@ func (o GetDbSystemsDbSystemCollectionItemManagementPolicyOutput) ToGetDbSystems
 	return o
 }
 
-// PostgreSQL database system backup policy.
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyOutput) AutoscalingPolicies() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicy) []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy {
+		return v.AutoscalingPolicies
+	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput)
+}
+
 func (o GetDbSystemsDbSystemCollectionItemManagementPolicyOutput) BackupPolicies() GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyArrayOutput {
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicy) []GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy {
 		return v.BackupPolicies
 	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyArrayOutput)
 }
 
-// The start of the maintenance window.
 func (o GetDbSystemsDbSystemCollectionItemManagementPolicyOutput) MaintenanceWindowStart() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicy) string { return v.MaintenanceWindowStart }).(pulumi.StringOutput)
 }
 
-// Point-in-time recovery policy.
 func (o GetDbSystemsDbSystemCollectionItemManagementPolicyOutput) PitrPolicies() GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyArrayOutput {
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicy) []GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicy {
 		return v.PitrPolicies
@@ -11018,19 +12851,826 @@ func (o GetDbSystemsDbSystemCollectionItemManagementPolicyArrayOutput) Index(i p
 	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyOutput)
 }
 
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy struct {
+	IsEnabled bool                                                                        `pulumi:"isEnabled"`
+	Targets   []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTarget `pulumi:"targets"`
+}
+
+// GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArgs and GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput values.
+// You can construct a concrete instance of `GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyInput` via:
+//
+//	GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArgs{...}
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyInput interface {
+	pulumi.Input
+
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutputWithContext(context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArgs struct {
+	IsEnabled pulumi.BoolInput                                                                    `pulumi:"isEnabled"`
+	Targets   GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayInput `pulumi:"targets"`
+}
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy)(nil)).Elem()
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArgs) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput {
+	return i.ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArgs) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput)
+}
+
+// GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArray and GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput values.
+// You can construct a concrete instance of `GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayInput` via:
+//
+//	GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArray{ GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArgs{...} }
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayInput interface {
+	pulumi.Input
+
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutputWithContext(context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArray []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyInput
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy)(nil)).Elem()
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArray) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput {
+	return i.ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArray) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy)(nil)).Elem()
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput) IsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy) bool { return v.IsEnabled }).(pulumi.BoolOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput) Targets() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy) []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTarget {
+		return v.Targets
+	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy)(nil)).Elem()
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput) Index(i pulumi.IntInput) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy {
+		return vs[0].([]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy)[vs[1].(int)]
+	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTarget struct {
+	Capacities    []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacity `pulumi:"capacities"`
+	Policies      []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy   `pulumi:"policies"`
+	ScalingTarget string                                                                              `pulumi:"scalingTarget"`
+}
+
+// GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArgs and GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput values.
+// You can construct a concrete instance of `GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetInput` via:
+//
+//	GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArgs{...}
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetInput interface {
+	pulumi.Input
+
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutputWithContext(context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArgs struct {
+	Capacities    GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayInput `pulumi:"capacities"`
+	Policies      GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayInput   `pulumi:"policies"`
+	ScalingTarget pulumi.StringInput                                                                          `pulumi:"scalingTarget"`
+}
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTarget)(nil)).Elem()
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArgs) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput {
+	return i.ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArgs) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput)
+}
+
+// GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArray and GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput values.
+// You can construct a concrete instance of `GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayInput` via:
+//
+//	GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArray{ GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArgs{...} }
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayInput interface {
+	pulumi.Input
+
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutputWithContext(context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArray []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetInput
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTarget)(nil)).Elem()
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArray) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return i.ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArray) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTarget)(nil)).Elem()
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput) Capacities() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTarget) []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacity {
+		return v.Capacities
+	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput) Policies() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTarget) []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy {
+		return v.Policies
+	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput) ScalingTarget() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTarget) string {
+		return v.ScalingTarget
+	}).(pulumi.StringOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTarget)(nil)).Elem()
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput) Index(i pulumi.IntInput) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTarget {
+		return vs[0].([]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTarget)[vs[1].(int)]
+	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacity struct {
+	MaximumCount int `pulumi:"maximumCount"`
+	MinimumCount int `pulumi:"minimumCount"`
+}
+
+// GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArgs and GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput values.
+// You can construct a concrete instance of `GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityInput` via:
+//
+//	GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArgs{...}
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityInput interface {
+	pulumi.Input
+
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutputWithContext(context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArgs struct {
+	MaximumCount pulumi.IntInput `pulumi:"maximumCount"`
+	MinimumCount pulumi.IntInput `pulumi:"minimumCount"`
+}
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacity)(nil)).Elem()
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArgs) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput {
+	return i.ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArgs) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput)
+}
+
+// GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArray and GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput values.
+// You can construct a concrete instance of `GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayInput` via:
+//
+//	GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArray{ GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArgs{...} }
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayInput interface {
+	pulumi.Input
+
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutputWithContext(context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArray []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityInput
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacity)(nil)).Elem()
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArray) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput {
+	return i.ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArray) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacity)(nil)).Elem()
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput) MaximumCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacity) int {
+		return v.MaximumCount
+	}).(pulumi.IntOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput) MinimumCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacity) int {
+		return v.MinimumCount
+	}).(pulumi.IntOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacity)(nil)).Elem()
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput) Index(i pulumi.IntInput) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacity {
+		return vs[0].([]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacity)[vs[1].(int)]
+	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy struct {
+	// A filter to return only resources that match the entire display name given.
+	DisplayName        string                                                                                             `pulumi:"displayName"`
+	ExecutionSchedules []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule `pulumi:"executionSchedules"`
+	IsEnabled          bool                                                                                               `pulumi:"isEnabled"`
+	Metrics            []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetric            `pulumi:"metrics"`
+	PolicyType         string                                                                                             `pulumi:"policyType"`
+	Rules              []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule              `pulumi:"rules"`
+	TargetCapacity     int                                                                                                `pulumi:"targetCapacity"`
+}
+
+// GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArgs and GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput values.
+// You can construct a concrete instance of `GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyInput` via:
+//
+//	GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArgs{...}
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyInput interface {
+	pulumi.Input
+
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutputWithContext(context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArgs struct {
+	// A filter to return only resources that match the entire display name given.
+	DisplayName        pulumi.StringInput                                                                                         `pulumi:"displayName"`
+	ExecutionSchedules GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayInput `pulumi:"executionSchedules"`
+	IsEnabled          pulumi.BoolInput                                                                                           `pulumi:"isEnabled"`
+	Metrics            GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayInput            `pulumi:"metrics"`
+	PolicyType         pulumi.StringInput                                                                                         `pulumi:"policyType"`
+	Rules              GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayInput              `pulumi:"rules"`
+	TargetCapacity     pulumi.IntInput                                                                                            `pulumi:"targetCapacity"`
+}
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy)(nil)).Elem()
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArgs) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput {
+	return i.ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArgs) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput)
+}
+
+// GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArray and GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput values.
+// You can construct a concrete instance of `GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayInput` via:
+//
+//	GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArray{ GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArgs{...} }
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayInput interface {
+	pulumi.Input
+
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutputWithContext(context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArray []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyInput
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy)(nil)).Elem()
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArray) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput {
+	return i.ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArray) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy)(nil)).Elem()
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput {
+	return o
+}
+
+// A filter to return only resources that match the entire display name given.
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput) DisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy) string {
+		return v.DisplayName
+	}).(pulumi.StringOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput) ExecutionSchedules() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy) []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule {
+		return v.ExecutionSchedules
+	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput) IsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy) bool {
+		return v.IsEnabled
+	}).(pulumi.BoolOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput) Metrics() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy) []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetric {
+		return v.Metrics
+	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput) PolicyType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy) string {
+		return v.PolicyType
+	}).(pulumi.StringOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput) Rules() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy) []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule {
+		return v.Rules
+	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput) TargetCapacity() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy) int {
+		return v.TargetCapacity
+	}).(pulumi.IntOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy)(nil)).Elem()
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput) Index(i pulumi.IntInput) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy {
+		return vs[0].([]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy)[vs[1].(int)]
+	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule struct {
+	Expression string `pulumi:"expression"`
+	Timezone   string `pulumi:"timezone"`
+}
+
+// GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs and GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput values.
+// You can construct a concrete instance of `GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleInput` via:
+//
+//	GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs{...}
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleInput interface {
+	pulumi.Input
+
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutputWithContext(context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs struct {
+	Expression pulumi.StringInput `pulumi:"expression"`
+	Timezone   pulumi.StringInput `pulumi:"timezone"`
+}
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule)(nil)).Elem()
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput {
+	return i.ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput)
+}
+
+// GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArray and GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput values.
+// You can construct a concrete instance of `GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayInput` via:
+//
+//	GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArray{ GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs{...} }
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayInput interface {
+	pulumi.Input
+
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutputWithContext(context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArray []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleInput
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule)(nil)).Elem()
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArray) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput {
+	return i.ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArray) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule)(nil)).Elem()
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) Expression() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule) string {
+		return v.Expression
+	}).(pulumi.StringOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput) Timezone() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule) string {
+		return v.Timezone
+	}).(pulumi.StringOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule)(nil)).Elem()
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput) Index(i pulumi.IntInput) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule {
+		return vs[0].([]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule)[vs[1].(int)]
+	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetric struct {
+	Name string `pulumi:"name"`
+	// The source of the database system.
+	Source string `pulumi:"source"`
+}
+
+// GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs and GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput values.
+// You can construct a concrete instance of `GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricInput` via:
+//
+//	GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs{...}
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricInput interface {
+	pulumi.Input
+
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutputWithContext(context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs struct {
+	Name pulumi.StringInput `pulumi:"name"`
+	// The source of the database system.
+	Source pulumi.StringInput `pulumi:"source"`
+}
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetric)(nil)).Elem()
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput {
+	return i.ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput)
+}
+
+// GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArray and GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput values.
+// You can construct a concrete instance of `GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayInput` via:
+//
+//	GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArray{ GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs{...} }
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayInput interface {
+	pulumi.Input
+
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutputWithContext(context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArray []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricInput
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetric)(nil)).Elem()
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArray) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput {
+	return i.ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArray) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetric)(nil)).Elem()
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetric) string {
+		return v.Name
+	}).(pulumi.StringOutput)
+}
+
+// The source of the database system.
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput) Source() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetric) string {
+		return v.Source
+	}).(pulumi.StringOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetric)(nil)).Elem()
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput) Index(i pulumi.IntInput) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetric {
+		return vs[0].([]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetric)[vs[1].(int)]
+	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule struct {
+	AdjustmentCount           int     `pulumi:"adjustmentCount"`
+	CoolDownInSeconds         int     `pulumi:"coolDownInSeconds"`
+	Direction                 string  `pulumi:"direction"`
+	EvaluationWindowInSeconds int     `pulumi:"evaluationWindowInSeconds"`
+	Operator                  string  `pulumi:"operator"`
+	Threshold                 float64 `pulumi:"threshold"`
+}
+
+// GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs and GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput values.
+// You can construct a concrete instance of `GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleInput` via:
+//
+//	GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs{...}
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleInput interface {
+	pulumi.Input
+
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutputWithContext(context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs struct {
+	AdjustmentCount           pulumi.IntInput     `pulumi:"adjustmentCount"`
+	CoolDownInSeconds         pulumi.IntInput     `pulumi:"coolDownInSeconds"`
+	Direction                 pulumi.StringInput  `pulumi:"direction"`
+	EvaluationWindowInSeconds pulumi.IntInput     `pulumi:"evaluationWindowInSeconds"`
+	Operator                  pulumi.StringInput  `pulumi:"operator"`
+	Threshold                 pulumi.Float64Input `pulumi:"threshold"`
+}
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule)(nil)).Elem()
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput {
+	return i.ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput)
+}
+
+// GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray and GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput values.
+// You can construct a concrete instance of `GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayInput` via:
+//
+//	GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray{ GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs{...} }
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput
+	ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutputWithContext(context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray []GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleInput
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule)(nil)).Elem()
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput {
+	return i.ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule)(nil)).Elem()
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) AdjustmentCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule) int {
+		return v.AdjustmentCount
+	}).(pulumi.IntOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) CoolDownInSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule) int {
+		return v.CoolDownInSeconds
+	}).(pulumi.IntOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) Direction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule) string {
+		return v.Direction
+	}).(pulumi.StringOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) EvaluationWindowInSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule) int {
+		return v.EvaluationWindowInSeconds
+	}).(pulumi.IntOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule) string {
+		return v.Operator
+	}).(pulumi.StringOutput)
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput) Threshold() pulumi.Float64Output {
+	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule) float64 {
+		return v.Threshold
+	}).(pulumi.Float64Output)
+}
+
+type GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule)(nil)).Elem()
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput() GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput) ToGetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutputWithContext(ctx context.Context) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput {
+	return o
+}
+
+func (o GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput) Index(i pulumi.IntInput) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule {
+		return vs[0].([]GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule)[vs[1].(int)]
+	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput)
+}
+
 type GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy struct {
-	// Hour of the day when the backup starts.
-	BackupStart string `pulumi:"backupStart"`
-	// Backup copy details
-	CopyPolicies []GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicy `pulumi:"copyPolicies"`
-	// Day of the month when the backup should start. To ensure that the backup runs monthly, the latest day of the month that you can use to schedule a backup is the the 28th day.
-	DaysOfTheMonths []int `pulumi:"daysOfTheMonths"`
-	// The day of the week that the backup starts.
-	DaysOfTheWeeks []string `pulumi:"daysOfTheWeeks"`
+	BackupStart     string                                                                     `pulumi:"backupStart"`
+	CopyPolicies    []GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicy `pulumi:"copyPolicies"`
+	DaysOfTheMonths []int                                                                      `pulumi:"daysOfTheMonths"`
+	DaysOfTheWeeks  []string                                                                   `pulumi:"daysOfTheWeeks"`
 	// Specifies the management of Insight for the dbSystem.
-	Kind string `pulumi:"kind"`
-	// How many days the data should be stored after the database system deletion.
-	RetentionDays int `pulumi:"retentionDays"`
+	Kind          string `pulumi:"kind"`
+	RetentionDays int    `pulumi:"retentionDays"`
 }
 
 // GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyArgs and GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyOutput values.
@@ -11045,18 +13685,13 @@ type GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyInput interfa
 }
 
 type GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyArgs struct {
-	// Hour of the day when the backup starts.
-	BackupStart pulumi.StringInput `pulumi:"backupStart"`
-	// Backup copy details
-	CopyPolicies GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyArrayInput `pulumi:"copyPolicies"`
-	// Day of the month when the backup should start. To ensure that the backup runs monthly, the latest day of the month that you can use to schedule a backup is the the 28th day.
-	DaysOfTheMonths pulumi.IntArrayInput `pulumi:"daysOfTheMonths"`
-	// The day of the week that the backup starts.
-	DaysOfTheWeeks pulumi.StringArrayInput `pulumi:"daysOfTheWeeks"`
+	BackupStart     pulumi.StringInput                                                                 `pulumi:"backupStart"`
+	CopyPolicies    GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyArrayInput `pulumi:"copyPolicies"`
+	DaysOfTheMonths pulumi.IntArrayInput                                                               `pulumi:"daysOfTheMonths"`
+	DaysOfTheWeeks  pulumi.StringArrayInput                                                            `pulumi:"daysOfTheWeeks"`
 	// Specifies the management of Insight for the dbSystem.
-	Kind pulumi.StringInput `pulumi:"kind"`
-	// How many days the data should be stored after the database system deletion.
-	RetentionDays pulumi.IntInput `pulumi:"retentionDays"`
+	Kind          pulumi.StringInput `pulumi:"kind"`
+	RetentionDays pulumi.IntInput    `pulumi:"retentionDays"`
 }
 
 func (GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyArgs) ElementType() reflect.Type {
@@ -11110,24 +13745,20 @@ func (o GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyOutput) To
 	return o
 }
 
-// Hour of the day when the backup starts.
 func (o GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyOutput) BackupStart() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy) string { return v.BackupStart }).(pulumi.StringOutput)
 }
 
-// Backup copy details
 func (o GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyOutput) CopyPolicies() GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyArrayOutput {
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy) []GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicy {
 		return v.CopyPolicies
 	}).(GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyArrayOutput)
 }
 
-// Day of the month when the backup should start. To ensure that the backup runs monthly, the latest day of the month that you can use to schedule a backup is the the 28th day.
 func (o GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyOutput) DaysOfTheMonths() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy) []int { return v.DaysOfTheMonths }).(pulumi.IntArrayOutput)
 }
 
-// The day of the week that the backup starts.
 func (o GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyOutput) DaysOfTheWeeks() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy) []string {
 		return v.DaysOfTheWeeks
@@ -11139,7 +13770,6 @@ func (o GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyOutput) Ki
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy) string { return v.Kind }).(pulumi.StringOutput)
 }
 
-// How many days the data should be stored after the database system deletion.
 func (o GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyOutput) RetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy) int { return v.RetentionDays }).(pulumi.IntOutput)
 }
@@ -11166,13 +13796,10 @@ func (o GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyArrayOutpu
 
 type GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicy struct {
 	// The ID of the compartment in which to list resources.
-	CompartmentId string `pulumi:"compartmentId"`
-	// List of key ids of the remote regions
-	KmsKeyIds []string `pulumi:"kmsKeyIds"`
-	// List of region names of the remote region
-	Regions []string `pulumi:"regions"`
-	// Retention period in days of the backup copy.
-	RetentionPeriod int `pulumi:"retentionPeriod"`
+	CompartmentId   string   `pulumi:"compartmentId"`
+	KmsKeyIds       []string `pulumi:"kmsKeyIds"`
+	Regions         []string `pulumi:"regions"`
+	RetentionPeriod int      `pulumi:"retentionPeriod"`
 }
 
 // GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyArgs and GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyOutput values.
@@ -11188,13 +13815,10 @@ type GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyInp
 
 type GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyArgs struct {
 	// The ID of the compartment in which to list resources.
-	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
-	// List of key ids of the remote regions
-	KmsKeyIds pulumi.StringArrayInput `pulumi:"kmsKeyIds"`
-	// List of region names of the remote region
-	Regions pulumi.StringArrayInput `pulumi:"regions"`
-	// Retention period in days of the backup copy.
-	RetentionPeriod pulumi.IntInput `pulumi:"retentionPeriod"`
+	CompartmentId   pulumi.StringInput      `pulumi:"compartmentId"`
+	KmsKeyIds       pulumi.StringArrayInput `pulumi:"kmsKeyIds"`
+	Regions         pulumi.StringArrayInput `pulumi:"regions"`
+	RetentionPeriod pulumi.IntInput         `pulumi:"retentionPeriod"`
 }
 
 func (GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyArgs) ElementType() reflect.Type {
@@ -11255,21 +13879,18 @@ func (o GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicy
 	}).(pulumi.StringOutput)
 }
 
-// List of key ids of the remote regions
 func (o GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyOutput) KmsKeyIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicy) []string {
 		return v.KmsKeyIds
 	}).(pulumi.StringArrayOutput)
 }
 
-// List of region names of the remote region
 func (o GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyOutput) Regions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicy) []string {
 		return v.Regions
 	}).(pulumi.StringArrayOutput)
 }
 
-// Retention period in days of the backup copy.
 func (o GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyOutput) RetentionPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicy) int {
 		return v.RetentionPeriod
@@ -11298,9 +13919,8 @@ func (o GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicy
 
 type GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicy struct {
 	// Specifies the management of Insight for the dbSystem.
-	Kind string `pulumi:"kind"`
-	// The number of days the database system retains backups required for point-in-time recovery.
-	RestoreDays int `pulumi:"restoreDays"`
+	Kind        string `pulumi:"kind"`
+	RestoreDays int    `pulumi:"restoreDays"`
 }
 
 // GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyInput is an input type that accepts GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyArgs and GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyOutput values.
@@ -11316,9 +13936,8 @@ type GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyInput interface
 
 type GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyArgs struct {
 	// Specifies the management of Insight for the dbSystem.
-	Kind pulumi.StringInput `pulumi:"kind"`
-	// The number of days the database system retains backups required for point-in-time recovery.
-	RestoreDays pulumi.IntInput `pulumi:"restoreDays"`
+	Kind        pulumi.StringInput `pulumi:"kind"`
+	RestoreDays pulumi.IntInput    `pulumi:"restoreDays"`
 }
 
 func (GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyArgs) ElementType() reflect.Type {
@@ -11377,7 +13996,6 @@ func (o GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyOutput) Kind
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicy) string { return v.Kind }).(pulumi.StringOutput)
 }
 
-// The number of days the database system retains backups required for point-in-time recovery.
 func (o GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyOutput) RestoreDays() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicy) int { return v.RestoreDays }).(pulumi.IntOutput)
 }
@@ -15350,6 +17968,19 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemKerberosAuthDetailsCredentialArrayInput)(nil)).Elem(), DbSystemKerberosAuthDetailsCredentialArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyInput)(nil)).Elem(), DbSystemManagementPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyPtrInput)(nil)).Elem(), DbSystemManagementPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyInput)(nil)).Elem(), DbSystemManagementPolicyAutoscalingPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyPtrInput)(nil)).Elem(), DbSystemManagementPolicyAutoscalingPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetInput)(nil)).Elem(), DbSystemManagementPolicyAutoscalingPolicyTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetArrayInput)(nil)).Elem(), DbSystemManagementPolicyAutoscalingPolicyTargetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetCapacityInput)(nil)).Elem(), DbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicyInput)(nil)).Elem(), DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayInput)(nil)).Elem(), DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleInput)(nil)).Elem(), DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrInput)(nil)).Elem(), DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricInput)(nil)).Elem(), DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrInput)(nil)).Elem(), DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleInput)(nil)).Elem(), DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayInput)(nil)).Elem(), DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyBackupPolicyInput)(nil)).Elem(), DbSystemManagementPolicyBackupPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyBackupPolicyPtrInput)(nil)).Elem(), DbSystemManagementPolicyBackupPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbSystemManagementPolicyBackupPolicyCopyPolicyInput)(nil)).Elem(), DbSystemManagementPolicyBackupPolicyCopyPolicyArgs{})
@@ -15434,6 +18065,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemKerberosAuthDetailCredentialArrayInput)(nil)).Elem(), GetDbSystemKerberosAuthDetailCredentialArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyInput)(nil)).Elem(), GetDbSystemManagementPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyArrayInput)(nil)).Elem(), GetDbSystemManagementPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyInput)(nil)).Elem(), GetDbSystemManagementPolicyAutoscalingPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyArrayInput)(nil)).Elem(), GetDbSystemManagementPolicyAutoscalingPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetInput)(nil)).Elem(), GetDbSystemManagementPolicyAutoscalingPolicyTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayInput)(nil)).Elem(), GetDbSystemManagementPolicyAutoscalingPolicyTargetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityInput)(nil)).Elem(), GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayInput)(nil)).Elem(), GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyInput)(nil)).Elem(), GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayInput)(nil)).Elem(), GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleInput)(nil)).Elem(), GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayInput)(nil)).Elem(), GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricInput)(nil)).Elem(), GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayInput)(nil)).Elem(), GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleInput)(nil)).Elem(), GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayInput)(nil)).Elem(), GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyBackupPolicyInput)(nil)).Elem(), GetDbSystemManagementPolicyBackupPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyBackupPolicyArrayInput)(nil)).Elem(), GetDbSystemManagementPolicyBackupPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemManagementPolicyBackupPolicyCopyPolicyInput)(nil)).Elem(), GetDbSystemManagementPolicyBackupPolicyCopyPolicyArgs{})
@@ -15482,6 +18127,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemKerberosAuthDetailCredentialArrayInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemKerberosAuthDetailCredentialArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyArrayInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyArrayInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyInput)(nil)).Elem(), GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyArgs{})
@@ -15582,6 +18241,19 @@ func init() {
 	pulumi.RegisterOutputType(DbSystemKerberosAuthDetailsCredentialArrayOutput{})
 	pulumi.RegisterOutputType(DbSystemManagementPolicyOutput{})
 	pulumi.RegisterOutputType(DbSystemManagementPolicyPtrOutput{})
+	pulumi.RegisterOutputType(DbSystemManagementPolicyAutoscalingPolicyOutput{})
+	pulumi.RegisterOutputType(DbSystemManagementPolicyAutoscalingPolicyPtrOutput{})
+	pulumi.RegisterOutputType(DbSystemManagementPolicyAutoscalingPolicyTargetOutput{})
+	pulumi.RegisterOutputType(DbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput{})
+	pulumi.RegisterOutputType(DbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput{})
+	pulumi.RegisterOutputType(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput{})
+	pulumi.RegisterOutputType(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput{})
+	pulumi.RegisterOutputType(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput{})
+	pulumi.RegisterOutputType(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedulePtrOutput{})
+	pulumi.RegisterOutputType(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput{})
+	pulumi.RegisterOutputType(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricPtrOutput{})
+	pulumi.RegisterOutputType(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput{})
+	pulumi.RegisterOutputType(DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput{})
 	pulumi.RegisterOutputType(DbSystemManagementPolicyBackupPolicyOutput{})
 	pulumi.RegisterOutputType(DbSystemManagementPolicyBackupPolicyPtrOutput{})
 	pulumi.RegisterOutputType(DbSystemManagementPolicyBackupPolicyCopyPolicyOutput{})
@@ -15666,6 +18338,20 @@ func init() {
 	pulumi.RegisterOutputType(GetDbSystemKerberosAuthDetailCredentialArrayOutput{})
 	pulumi.RegisterOutputType(GetDbSystemManagementPolicyOutput{})
 	pulumi.RegisterOutputType(GetDbSystemManagementPolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetDbSystemManagementPolicyAutoscalingPolicyOutput{})
+	pulumi.RegisterOutputType(GetDbSystemManagementPolicyAutoscalingPolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetDbSystemManagementPolicyAutoscalingPolicyTargetOutput{})
+	pulumi.RegisterOutputType(GetDbSystemManagementPolicyAutoscalingPolicyTargetArrayOutput{})
+	pulumi.RegisterOutputType(GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityOutput{})
+	pulumi.RegisterOutputType(GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput{})
+	pulumi.RegisterOutputType(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyOutput{})
+	pulumi.RegisterOutputType(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput{})
+	pulumi.RegisterOutputType(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput{})
+	pulumi.RegisterOutputType(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput{})
+	pulumi.RegisterOutputType(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput{})
+	pulumi.RegisterOutputType(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput{})
+	pulumi.RegisterOutputType(GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetDbSystemManagementPolicyBackupPolicyOutput{})
 	pulumi.RegisterOutputType(GetDbSystemManagementPolicyBackupPolicyArrayOutput{})
 	pulumi.RegisterOutputType(GetDbSystemManagementPolicyBackupPolicyCopyPolicyOutput{})
@@ -15714,6 +18400,20 @@ func init() {
 	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemKerberosAuthDetailCredentialArrayOutput{})
 	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyOutput{})
 	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyOutput{})
+	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetOutput{})
+	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetArrayOutput{})
+	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityOutput{})
+	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacityArrayOutput{})
+	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyOutput{})
+	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleOutput{})
+	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionScheduleArrayOutput{})
+	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricOutput{})
+	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetricArrayOutput{})
+	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleOutput{})
+	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyOutput{})
 	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyArrayOutput{})
 	pulumi.RegisterOutputType(GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyOutput{})

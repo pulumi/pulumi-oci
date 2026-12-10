@@ -13,63 +13,27 @@ import java.util.Objects;
 
 @CustomType
 public final class GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy {
-    /**
-     * @return Hour of the day when the backup starts.
-     * 
-     */
     private String backupStart;
-    /**
-     * @return Backup copy details
-     * 
-     */
     private List<GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicy> copyPolicies;
-    /**
-     * @return Day of the month when the backup should start. To ensure that the backup runs monthly, the latest day of the month that you can use to schedule a backup is the the 28th day.
-     * 
-     */
     private List<Integer> daysOfTheMonths;
-    /**
-     * @return The day of the week that the backup starts.
-     * 
-     */
     private List<String> daysOfTheWeeks;
     /**
      * @return Specifies the management of Insight for the dbSystem.
      * 
      */
     private String kind;
-    /**
-     * @return How many days the data should be stored after the database system deletion.
-     * 
-     */
     private Integer retentionDays;
 
     private GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy() {}
-    /**
-     * @return Hour of the day when the backup starts.
-     * 
-     */
     public String backupStart() {
         return this.backupStart;
     }
-    /**
-     * @return Backup copy details
-     * 
-     */
     public List<GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicy> copyPolicies() {
         return this.copyPolicies;
     }
-    /**
-     * @return Day of the month when the backup should start. To ensure that the backup runs monthly, the latest day of the month that you can use to schedule a backup is the the 28th day.
-     * 
-     */
     public List<Integer> daysOfTheMonths() {
         return this.daysOfTheMonths;
     }
-    /**
-     * @return The day of the week that the backup starts.
-     * 
-     */
     public List<String> daysOfTheWeeks() {
         return this.daysOfTheWeeks;
     }
@@ -80,10 +44,6 @@ public final class GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolic
     public String kind() {
         return this.kind;
     }
-    /**
-     * @return How many days the data should be stored after the database system deletion.
-     * 
-     */
     public Integer retentionDays() {
         return this.retentionDays;
     }

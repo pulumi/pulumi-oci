@@ -142,6 +142,11 @@ public final class GetInstancesInstance {
      */
     private Boolean isCrossNumaNode;
     /**
+     * @return Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Applies to state DIAGNOSTICREBOOT. Back up required data before setting this to true.
+     * 
+     */
+    private Boolean isLocalNvmeDataLossAcknowledged;
+    /**
      * @return Deprecated. Use `isEncryptionInTransitEnabled` instead.
      * 
      */
@@ -415,6 +420,13 @@ public final class GetInstancesInstance {
         return this.isCrossNumaNode;
     }
     /**
+     * @return Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Applies to state DIAGNOSTICREBOOT. Back up required data before setting this to true.
+     * 
+     */
+    public Boolean isLocalNvmeDataLossAcknowledged() {
+        return this.isLocalNvmeDataLossAcknowledged;
+    }
+    /**
      * @return Deprecated. Use `isEncryptionInTransitEnabled` instead.
      * 
      */
@@ -605,6 +617,7 @@ public final class GetInstancesInstance {
         private String ipxeScript;
         private Boolean isAiEnterpriseEnabled;
         private Boolean isCrossNumaNode;
+        private Boolean isLocalNvmeDataLossAcknowledged;
         private Boolean isPvEncryptionInTransitEnabled;
         private String launchMode;
         private List<GetInstancesInstanceLaunchOption> launchOptions;
@@ -657,6 +670,7 @@ public final class GetInstancesInstance {
     	      this.ipxeScript = defaults.ipxeScript;
     	      this.isAiEnterpriseEnabled = defaults.isAiEnterpriseEnabled;
     	      this.isCrossNumaNode = defaults.isCrossNumaNode;
+    	      this.isLocalNvmeDataLossAcknowledged = defaults.isLocalNvmeDataLossAcknowledged;
     	      this.isPvEncryptionInTransitEnabled = defaults.isPvEncryptionInTransitEnabled;
     	      this.launchMode = defaults.launchMode;
     	      this.launchOptions = defaults.launchOptions;
@@ -886,6 +900,14 @@ public final class GetInstancesInstance {
               throw new MissingRequiredPropertyException("GetInstancesInstance", "isCrossNumaNode");
             }
             this.isCrossNumaNode = isCrossNumaNode;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder isLocalNvmeDataLossAcknowledged(Boolean isLocalNvmeDataLossAcknowledged) {
+            if (isLocalNvmeDataLossAcknowledged == null) {
+              throw new MissingRequiredPropertyException("GetInstancesInstance", "isLocalNvmeDataLossAcknowledged");
+            }
+            this.isLocalNvmeDataLossAcknowledged = isLocalNvmeDataLossAcknowledged;
             return this;
         }
         @CustomType.Setter
@@ -1138,6 +1160,7 @@ public final class GetInstancesInstance {
             _resultValue.ipxeScript = ipxeScript;
             _resultValue.isAiEnterpriseEnabled = isAiEnterpriseEnabled;
             _resultValue.isCrossNumaNode = isCrossNumaNode;
+            _resultValue.isLocalNvmeDataLossAcknowledged = isLocalNvmeDataLossAcknowledged;
             _resultValue.isPvEncryptionInTransitEnabled = isPvEncryptionInTransitEnabled;
             _resultValue.launchMode = launchMode;
             _resultValue.launchOptions = launchOptions;

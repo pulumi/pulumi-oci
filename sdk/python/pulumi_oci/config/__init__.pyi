@@ -45,6 +45,11 @@ ignoreDefinedTags: Optional[str]
 (Optional) List of defined tags keys that Terraform should ignore when planning creates and updates to the associated remote object
 """
 
+okeWorkloadIdentityTokenPath: Optional[str]
+"""
+(Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+"""
+
 privateKey: Optional[str]
 """
 (Optional) A PEM formatted RSA private key for the user.

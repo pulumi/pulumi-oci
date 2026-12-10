@@ -85,7 +85,7 @@ namespace Pulumi.Oci.BigDataService.Inputs
         public Input<int>? MemoryInGbs { get; set; }
 
         /// <summary>
-        /// The Big Data Service cluster node type.
+        /// Cluster node type.
         /// </summary>
         [Input("nodeType")]
         public Input<string>? NodeType { get; set; }
@@ -115,7 +115,7 @@ namespace Pulumi.Oci.BigDataService.Inputs
         public Input<string>? OsVersion { get; set; }
 
         /// <summary>
-        /// (Updatable) Shape of the node.
+        /// Shape of the node.
         /// </summary>
         [Input("shape")]
         public Input<string>? Shape { get; set; }
@@ -127,13 +127,13 @@ namespace Pulumi.Oci.BigDataService.Inputs
         public Input<string>? SshFingerprint { get; set; }
 
         /// <summary>
-        /// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+        /// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
         /// </summary>
         [Input("state")]
         public Input<string>? State { get; set; }
 
         /// <summary>
-        /// The OCID of the subnet in which the node will be created.
+        /// The OCID of the subnet in which the node is to be created.
         /// </summary>
         [Input("subnetId")]
         public Input<string>? SubnetId { get; set; }

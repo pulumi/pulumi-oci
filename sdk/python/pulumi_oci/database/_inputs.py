@@ -139,6 +139,8 @@ __all__ = [
     'AutonomousDatabaseVanityConnectionUrlArgsDict',
     'AutonomousDatabaseVanityUrlDetailArgs',
     'AutonomousDatabaseVanityUrlDetailArgsDict',
+    'AutonomousDatabaseVectorUserConfigArgs',
+    'AutonomousDatabaseVectorUserConfigArgsDict',
     'AutonomousExadataInfrastructureMaintenanceWindowArgs',
     'AutonomousExadataInfrastructureMaintenanceWindowArgsDict',
     'AutonomousExadataInfrastructureMaintenanceWindowDaysOfWeekArgs',
@@ -501,6 +503,10 @@ __all__ = [
     'PluggableDatabasePluggableDatabaseManagementConfigArgsDict',
     'PluggableDatabaseRefreshableCloneConfigArgs',
     'PluggableDatabaseRefreshableCloneConfigArgsDict',
+    'PluggableDatabaseWorkloadIdentityConfigArgs',
+    'PluggableDatabaseWorkloadIdentityConfigArgsDict',
+    'PluggableDatabaseWorkloadIdentityConfigProviderConfigArgs',
+    'PluggableDatabaseWorkloadIdentityConfigProviderConfigArgsDict',
     'PluggableDatabasesLocalCloneConnectionStringArgs',
     'PluggableDatabasesLocalCloneConnectionStringArgsDict',
     'PluggableDatabasesLocalClonePdbNodeLevelDetailArgs',
@@ -5135,7 +5141,7 @@ class AutonomousDatabaseBackupBackupDestinationDetailsArgsDict(TypedDict):
     """
     backup_retention_policy_on_terminate: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Defines the automatic and manual backup retention policy for the Autonomous Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
+    Defines the automatic and manual backup retention policy for the Autonomous AI Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
     """
     id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5180,7 +5186,7 @@ class AutonomousDatabaseBackupBackupDestinationDetailsArgs:
                  vpc_user: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] type: Type of the database backup destination.
-        :param pulumi.Input[_builtins.str] backup_retention_policy_on_terminate: Defines the automatic and manual backup retention policy for the Autonomous Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
+        :param pulumi.Input[_builtins.str] backup_retention_policy_on_terminate: Defines the automatic and manual backup retention policy for the Autonomous AI Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
         :param pulumi.Input[_builtins.str] id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the backup destination.
         :param pulumi.Input[_builtins.str] internet_proxy: Proxy URL to connect to object store.
         :param pulumi.Input[_builtins.bool] is_remote: Indicates whether the backup destination is cross-region or local.
@@ -5223,7 +5229,7 @@ class AutonomousDatabaseBackupBackupDestinationDetailsArgs:
     @pulumi.getter(name="backupRetentionPolicyOnTerminate")
     def backup_retention_policy_on_terminate(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Defines the automatic and manual backup retention policy for the Autonomous Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
+        Defines the automatic and manual backup retention policy for the Autonomous AI Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
         """
         return pulumi.get(self, "backup_retention_policy_on_terminate")
 
@@ -5368,11 +5374,11 @@ class AutonomousDatabaseBackupSourceDatabaseDetailArgsDict(TypedDict):
     """
     autonomous_database_customer_contacts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContactArgsDict']]]]]
     """
-    Customer Contacts for the Autonomous Database.
+    Customer Contacts for the Autonomous AI Database.
     """
     autonomous_database_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Autonomous Database's name.
+    Autonomous AI Database's name.
     """
     autonomous_vm_cluster_display_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5380,11 +5386,13 @@ class AutonomousDatabaseBackupSourceDatabaseDetailArgsDict(TypedDict):
     """
     db_workload: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Autonomous Database workload type. The following values are valid:
-    * OLTP - indicates an Autonomous Transaction Processing database
-    * DW - indicates an Autonomous Data Warehouse database
-    * AJD - indicates an Autonomous JSON Database
-    * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+    The Autonomous AI Database workload type. The following values are valid:
+    * OLTP - indicates an Autonomous AI Transaction Processing database
+    * DW - indicates an Autonomous AI Lakehouse database
+    * AJD - indicates an Autonomous AI JSON Database
+    * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+    * LH - indicates an Oracle Autonomous AI Lakehouse database
+    * VEC - indicates an Autonomous AI Vector Database
     """
 
 @pulumi.input_type
@@ -5403,14 +5411,16 @@ class AutonomousDatabaseBackupSourceDatabaseDetailArgs:
         :param pulumi.Input[_builtins.str] autonomous_container_database_display_name: The user-provided name for the Autonomous Container Database.
         :param pulumi.Input[_builtins.str] autonomous_container_database_dst_file_version: DST Time-Zone File version of the Autonomous Container Database.
         :param pulumi.Input[_builtins.str] autonomous_container_database_name: Autonomous Container Database name.
-        :param pulumi.Input[Sequence[pulumi.Input['AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContactArgs']]] autonomous_database_customer_contacts: Customer Contacts for the Autonomous Database.
-        :param pulumi.Input[_builtins.str] autonomous_database_name: Autonomous Database's name.
+        :param pulumi.Input[Sequence[pulumi.Input['AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContactArgs']]] autonomous_database_customer_contacts: Customer Contacts for the Autonomous AI Database.
+        :param pulumi.Input[_builtins.str] autonomous_database_name: Autonomous AI Database's name.
         :param pulumi.Input[_builtins.str] autonomous_vm_cluster_display_name: Autonomous VM cluster's user-friendly name.
-        :param pulumi.Input[_builtins.str] db_workload: The Autonomous Database workload type. The following values are valid:
-               * OLTP - indicates an Autonomous Transaction Processing database
-               * DW - indicates an Autonomous Data Warehouse database
-               * AJD - indicates an Autonomous JSON Database
-               * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+        :param pulumi.Input[_builtins.str] db_workload: The Autonomous AI Database workload type. The following values are valid:
+               * OLTP - indicates an Autonomous AI Transaction Processing database
+               * DW - indicates an Autonomous AI Lakehouse database
+               * AJD - indicates an Autonomous AI JSON Database
+               * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+               * LH - indicates an Oracle Autonomous AI Lakehouse database
+               * VEC - indicates an Autonomous AI Vector Database
         """
         if autonomous_container_database_customer_contacts is not None:
             pulumi.set(__self__, "autonomous_container_database_customer_contacts", autonomous_container_database_customer_contacts)
@@ -5481,7 +5491,7 @@ class AutonomousDatabaseBackupSourceDatabaseDetailArgs:
     @pulumi.getter(name="autonomousDatabaseCustomerContacts")
     def autonomous_database_customer_contacts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContactArgs']]]]:
         """
-        Customer Contacts for the Autonomous Database.
+        Customer Contacts for the Autonomous AI Database.
         """
         return pulumi.get(self, "autonomous_database_customer_contacts")
 
@@ -5493,7 +5503,7 @@ class AutonomousDatabaseBackupSourceDatabaseDetailArgs:
     @pulumi.getter(name="autonomousDatabaseName")
     def autonomous_database_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Autonomous Database's name.
+        Autonomous AI Database's name.
         """
         return pulumi.get(self, "autonomous_database_name")
 
@@ -5517,11 +5527,13 @@ class AutonomousDatabaseBackupSourceDatabaseDetailArgs:
     @pulumi.getter(name="dbWorkload")
     def db_workload(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Autonomous Database workload type. The following values are valid:
-        * OLTP - indicates an Autonomous Transaction Processing database
-        * DW - indicates an Autonomous Data Warehouse database
-        * AJD - indicates an Autonomous JSON Database
-        * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+        The Autonomous AI Database workload type. The following values are valid:
+        * OLTP - indicates an Autonomous AI Transaction Processing database
+        * DW - indicates an Autonomous AI Lakehouse database
+        * AJD - indicates an Autonomous AI JSON Database
+        * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+        * LH - indicates an Oracle Autonomous AI Lakehouse database
+        * VEC - indicates an Autonomous AI Vector Database
         """
         return pulumi.get(self, "db_workload")
 
@@ -8795,6 +8807,95 @@ class AutonomousDatabaseVanityUrlDetailArgs:
     @vanity_url_host_name.setter
     def vanity_url_host_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "vanity_url_host_name", value)
+
+
+class AutonomousDatabaseVectorUserConfigArgsDict(TypedDict):
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The password for the vector user. It must be 12–30 characters long and include at least one uppercase letter, lowercase letter, and number. It cannot contain a double quote (`"`) or the username `admin` in any casing. Do not set this with `secret_id` or `secret_version_number`.
+    """
+    secret_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure Vault secret that contains the vector-user password. Do not set this with `password`.
+    """
+    secret_version_number: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The version of `secret_id` to use. If omitted, the latest version is used. Do not set this with `password`.
+    """
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The vector-user name.
+    """
+
+@pulumi.input_type
+class AutonomousDatabaseVectorUserConfigArgs:
+    def __init__(__self__, *,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_version_number: pulumi.Input[Optional[_builtins.int]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] password: The password for the vector user. It must be 12–30 characters long and include at least one uppercase letter, lowercase letter, and number. It cannot contain a double quote (`"`) or the username `admin` in any casing. Do not set this with `secret_id` or `secret_version_number`.
+        :param pulumi.Input[_builtins.str] secret_id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure Vault secret that contains the vector-user password. Do not set this with `password`.
+        :param pulumi.Input[_builtins.int] secret_version_number: The version of `secret_id` to use. If omitted, the latest version is used. Do not set this with `password`.
+        :param pulumi.Input[_builtins.str] username: The vector-user name.
+        """
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if secret_id is not None:
+            pulumi.set(__self__, "secret_id", secret_id)
+        if secret_version_number is not None:
+            pulumi.set(__self__, "secret_version_number", secret_version_number)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The password for the vector user. It must be 12–30 characters long and include at least one uppercase letter, lowercase letter, and number. It cannot contain a double quote (`"`) or the username `admin` in any casing. Do not set this with `secret_id` or `secret_version_number`.
+        """
+        return pulumi.get(self, "password")
+
+    @password.setter
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretId")
+    def secret_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure Vault secret that contains the vector-user password. Do not set this with `password`.
+        """
+        return pulumi.get(self, "secret_id")
+
+    @secret_id.setter
+    def secret_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "secret_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretVersionNumber")
+    def secret_version_number(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The version of `secret_id` to use. If omitted, the latest version is used. Do not set this with `password`.
+        """
+        return pulumi.get(self, "secret_version_number")
+
+    @secret_version_number.setter
+    def secret_version_number(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "secret_version_number", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The vector-user name.
+        """
+        return pulumi.get(self, "username")
+
+    @username.setter
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "username", value)
 
 
 class AutonomousExadataInfrastructureMaintenanceWindowArgsDict(TypedDict):
@@ -26870,6 +26971,82 @@ class PluggableDatabaseRefreshableCloneConfigArgs:
     @is_refreshable_clone.setter
     def is_refreshable_clone(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "is_refreshable_clone", value)
+
+
+class PluggableDatabaseWorkloadIdentityConfigArgsDict(TypedDict):
+    provider_configs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PluggableDatabaseWorkloadIdentityConfigProviderConfigArgsDict']]]]]
+    """
+    (Updatable) Zero or more cloud provider workload identity configurations for this PDB.
+    """
+
+@pulumi.input_type
+class PluggableDatabaseWorkloadIdentityConfigArgs:
+    def __init__(__self__, *,
+                 provider_configs: pulumi.Input[Optional[Sequence[pulumi.Input['PluggableDatabaseWorkloadIdentityConfigProviderConfigArgs']]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['PluggableDatabaseWorkloadIdentityConfigProviderConfigArgs']]] provider_configs: (Updatable) Zero or more cloud provider workload identity configurations for this PDB.
+        """
+        if provider_configs is not None:
+            pulumi.set(__self__, "provider_configs", provider_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="providerConfigs")
+    def provider_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PluggableDatabaseWorkloadIdentityConfigProviderConfigArgs']]]]:
+        """
+        (Updatable) Zero or more cloud provider workload identity configurations for this PDB.
+        """
+        return pulumi.get(self, "provider_configs")
+
+    @provider_configs.setter
+    def provider_configs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['PluggableDatabaseWorkloadIdentityConfigProviderConfigArgs']]]]):
+        pulumi.set(self, "provider_configs", value)
+
+
+class PluggableDatabaseWorkloadIdentityConfigProviderConfigArgsDict(TypedDict):
+    desired_state: pulumi.Input[_builtins.str]
+    """
+    (Updatable) Whether workload identity configuration must be enabled or not.
+    """
+    pluggable_database_provider: pulumi.Input[_builtins.str]
+    """
+    (Updatable) Cloud provider for the workload identity configuration.
+    """
+
+@pulumi.input_type
+class PluggableDatabaseWorkloadIdentityConfigProviderConfigArgs:
+    def __init__(__self__, *,
+                 desired_state: pulumi.Input[_builtins.str],
+                 pluggable_database_provider: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] desired_state: (Updatable) Whether workload identity configuration must be enabled or not.
+        :param pulumi.Input[_builtins.str] pluggable_database_provider: (Updatable) Cloud provider for the workload identity configuration.
+        """
+        pulumi.set(__self__, "desired_state", desired_state)
+        pulumi.set(__self__, "pluggable_database_provider", pluggable_database_provider)
+
+    @_builtins.property
+    @pulumi.getter(name="desiredState")
+    def desired_state(self) -> pulumi.Input[_builtins.str]:
+        """
+        (Updatable) Whether workload identity configuration must be enabled or not.
+        """
+        return pulumi.get(self, "desired_state")
+
+    @desired_state.setter
+    def desired_state(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "desired_state", value)
+
+    @_builtins.property
+    @pulumi.getter(name="pluggableDatabaseProvider")
+    def pluggable_database_provider(self) -> pulumi.Input[_builtins.str]:
+        """
+        (Updatable) Cloud provider for the workload identity configuration.
+        """
+        return pulumi.get(self, "pluggable_database_provider")
+
+    @pluggable_database_provider.setter
+    def pluggable_database_provider(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "pluggable_database_provider", value)
 
 
 class PluggableDatabasesLocalCloneConnectionStringArgsDict(TypedDict):

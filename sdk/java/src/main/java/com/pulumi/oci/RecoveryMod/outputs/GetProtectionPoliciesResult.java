@@ -33,7 +33,7 @@ public final class GetProtectionPoliciesResult {
      */
     private String id;
     /**
-     * @return Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned.
+     * @return In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
      * 
      */
     private @Nullable Boolean mustEnforceCloudLocality;
@@ -76,7 +76,7 @@ public final class GetProtectionPoliciesResult {
         return this.id;
     }
     /**
-     * @return Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned.
+     * @return In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
      * 
      */
     public Optional<Boolean> mustEnforceCloudLocality() {

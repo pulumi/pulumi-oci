@@ -139,7 +139,7 @@ class GetAuditProfilesResult:
     @pulumi.getter(name="isOverrideGlobalRetentionSetting")
     def is_override_global_retention_setting(self) -> Optional[_builtins.bool]:
         """
-        Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+        Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings or  audit retention settings set at target database group level override the global settings.
         """
         return pulumi.get(self, "is_override_global_retention_setting")
 

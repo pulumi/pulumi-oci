@@ -13,6 +13,418 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail struct {
+	// If true, ACDs within this Cluster cannot use a different key management system than what is configured in AVM Cluster.
+	IsExclusive bool `pulumi:"isExclusive"`
+	// The type of key management system used.
+	KeyManagementSystem string `pulumi:"keyManagementSystem"`
+	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the key store of Oracle Vault.
+	KeyStoreId string `pulumi:"keyStoreId"`
+	// Thales HSM Port. Default is 9000.
+	ThalesHsmPort int `pulumi:"thalesHsmPort"`
+}
+
+// GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailInput is an input type that accepts GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs and GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput values.
+// You can construct a concrete instance of `GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailInput` via:
+//
+//	GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs{...}
+type GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailInput interface {
+	pulumi.Input
+
+	ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput() GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput
+	ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutputWithContext(context.Context) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput
+}
+
+type GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs struct {
+	// If true, ACDs within this Cluster cannot use a different key management system than what is configured in AVM Cluster.
+	IsExclusive pulumi.BoolInput `pulumi:"isExclusive"`
+	// The type of key management system used.
+	KeyManagementSystem pulumi.StringInput `pulumi:"keyManagementSystem"`
+	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the key store of Oracle Vault.
+	KeyStoreId pulumi.StringInput `pulumi:"keyStoreId"`
+	// Thales HSM Port. Default is 9000.
+	ThalesHsmPort pulumi.IntInput `pulumi:"thalesHsmPort"`
+}
+
+func (GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail)(nil)).Elem()
+}
+
+func (i GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput() GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput {
+	return i.ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutputWithContext(context.Background())
+}
+
+func (i GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput)
+}
+
+// GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayInput is an input type that accepts GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArray and GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput values.
+// You can construct a concrete instance of `GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayInput` via:
+//
+//	GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArray{ GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs{...} }
+type GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayInput interface {
+	pulumi.Input
+
+	ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput() GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput
+	ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutputWithContext(context.Context) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput
+}
+
+type GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArray []GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailInput
+
+func (GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail)(nil)).Elem()
+}
+
+func (i GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArray) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput() GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput {
+	return i.ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArray) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput)
+}
+
+type GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput struct{ *pulumi.OutputState }
+
+func (GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail)(nil)).Elem()
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput() GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput {
+	return o
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput {
+	return o
+}
+
+// If true, ACDs within this Cluster cannot use a different key management system than what is configured in AVM Cluster.
+func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput) IsExclusive() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail) bool { return v.IsExclusive }).(pulumi.BoolOutput)
+}
+
+// The type of key management system used.
+func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput) KeyManagementSystem() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail) string {
+		return v.KeyManagementSystem
+	}).(pulumi.StringOutput)
+}
+
+// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the key store of Oracle Vault.
+func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput) KeyStoreId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail) string {
+		return v.KeyStoreId
+	}).(pulumi.StringOutput)
+}
+
+// Thales HSM Port. Default is 9000.
+func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput) ThalesHsmPort() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail) int {
+		return v.ThalesHsmPort
+	}).(pulumi.IntOutput)
+}
+
+type GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail)(nil)).Elem()
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput() GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput {
+	return o
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput {
+	return o
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput) Index(i pulumi.IntInput) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail {
+		return vs[0].([]GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail)[vs[1].(int)]
+	}).(GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput)
+}
+
+type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow struct {
+	CustomActionTimeoutInMins int `pulumi:"customActionTimeoutInMins"`
+	// Days during the week when maintenance should be performed.
+	DaysOfWeeks []GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek `pulumi:"daysOfWeeks"`
+	// The window of hours during the day when maintenance should be performed. The window is a 4 hour slot. Valid values are
+	// * 0 - represents time slot 0:00 - 3:59 UTC - 4 - represents time slot 4:00 - 7:59 UTC - 8 - represents time slot 8:00 - 11:59 UTC - 12 - represents time slot 12:00 - 15:59 UTC - 16 - represents time slot 16:00 - 19:59 UTC - 20 - represents time slot 20:00 - 23:59 UTC
+	HoursOfDays                  []int `pulumi:"hoursOfDays"`
+	IsCustomActionTimeoutEnabled bool  `pulumi:"isCustomActionTimeoutEnabled"`
+	IsMonthlyPatchingEnabled     bool  `pulumi:"isMonthlyPatchingEnabled"`
+	// Lead time window allows user to set a lead time to prepare for a down time. The lead time is in weeks and valid value is between 1 to 4.
+	LeadTimeInWeeks int `pulumi:"leadTimeInWeeks"`
+	// Months during the year when maintenance should be performed.
+	Months       []GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowMonth `pulumi:"months"`
+	PatchingMode string                                                             `pulumi:"patchingMode"`
+	// The maintenance window scheduling preference.
+	Preference string `pulumi:"preference"`
+	SkipRus    []bool `pulumi:"skipRus"`
+	// Weeks during the month when maintenance should be performed. Weeks start on the 1st, 8th, 15th, and 22nd days of the month, and have a duration of 7 days. Weeks start and end based on calendar dates, not days of the week. For example, to allow maintenance during the 2nd week of the month (from the 8th day to the 14th day of the month), use the value 2. Maintenance cannot be scheduled for the fifth week of months that contain more than 28 days. Note that this parameter works in conjunction with the  daysOfWeek and hoursOfDay parameters to allow you to specify specific days of the week and hours that maintenance will be performed.
+	WeeksOfMonths []int `pulumi:"weeksOfMonths"`
+}
+
+// GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowInput is an input type that accepts GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs and GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput values.
+// You can construct a concrete instance of `GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowInput` via:
+//
+//	GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs{...}
+type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowInput interface {
+	pulumi.Input
+
+	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput
+	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutputWithContext(context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput
+}
+
+type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs struct {
+	CustomActionTimeoutInMins pulumi.IntInput `pulumi:"customActionTimeoutInMins"`
+	// Days during the week when maintenance should be performed.
+	DaysOfWeeks GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayInput `pulumi:"daysOfWeeks"`
+	// The window of hours during the day when maintenance should be performed. The window is a 4 hour slot. Valid values are
+	// * 0 - represents time slot 0:00 - 3:59 UTC - 4 - represents time slot 4:00 - 7:59 UTC - 8 - represents time slot 8:00 - 11:59 UTC - 12 - represents time slot 12:00 - 15:59 UTC - 16 - represents time slot 16:00 - 19:59 UTC - 20 - represents time slot 20:00 - 23:59 UTC
+	HoursOfDays                  pulumi.IntArrayInput `pulumi:"hoursOfDays"`
+	IsCustomActionTimeoutEnabled pulumi.BoolInput     `pulumi:"isCustomActionTimeoutEnabled"`
+	IsMonthlyPatchingEnabled     pulumi.BoolInput     `pulumi:"isMonthlyPatchingEnabled"`
+	// Lead time window allows user to set a lead time to prepare for a down time. The lead time is in weeks and valid value is between 1 to 4.
+	LeadTimeInWeeks pulumi.IntInput `pulumi:"leadTimeInWeeks"`
+	// Months during the year when maintenance should be performed.
+	Months       GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowMonthArrayInput `pulumi:"months"`
+	PatchingMode pulumi.StringInput                                                         `pulumi:"patchingMode"`
+	// The maintenance window scheduling preference.
+	Preference pulumi.StringInput    `pulumi:"preference"`
+	SkipRus    pulumi.BoolArrayInput `pulumi:"skipRus"`
+	// Weeks during the month when maintenance should be performed. Weeks start on the 1st, 8th, 15th, and 22nd days of the month, and have a duration of 7 days. Weeks start and end based on calendar dates, not days of the week. For example, to allow maintenance during the 2nd week of the month (from the 8th day to the 14th day of the month), use the value 2. Maintenance cannot be scheduled for the fifth week of months that contain more than 28 days. Note that this parameter works in conjunction with the  daysOfWeek and hoursOfDay parameters to allow you to specify specific days of the week and hours that maintenance will be performed.
+	WeeksOfMonths pulumi.IntArrayInput `pulumi:"weeksOfMonths"`
+}
+
+func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow)(nil)).Elem()
+}
+
+func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput {
+	return i.ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutputWithContext(context.Background())
+}
+
+func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput)
+}
+
+// GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayInput is an input type that accepts GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArray and GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput values.
+// You can construct a concrete instance of `GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayInput` via:
+//
+//	GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArray{ GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs{...} }
+type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayInput interface {
+	pulumi.Input
+
+	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput
+	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutputWithContext(context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput
+}
+
+type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArray []GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowInput
+
+func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow)(nil)).Elem()
+}
+
+func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArray) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput {
+	return i.ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArray) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput)
+}
+
+type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput struct{ *pulumi.OutputState }
+
+func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow)(nil)).Elem()
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput {
+	return o
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput {
+	return o
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) CustomActionTimeoutInMins() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) int {
+		return v.CustomActionTimeoutInMins
+	}).(pulumi.IntOutput)
+}
+
+// Days during the week when maintenance should be performed.
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) DaysOfWeeks() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) []GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek {
+		return v.DaysOfWeeks
+	}).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput)
+}
+
+// The window of hours during the day when maintenance should be performed. The window is a 4 hour slot. Valid values are
+// * 0 - represents time slot 0:00 - 3:59 UTC - 4 - represents time slot 4:00 - 7:59 UTC - 8 - represents time slot 8:00 - 11:59 UTC - 12 - represents time slot 12:00 - 15:59 UTC - 16 - represents time slot 16:00 - 19:59 UTC - 20 - represents time slot 20:00 - 23:59 UTC
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) HoursOfDays() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) []int { return v.HoursOfDays }).(pulumi.IntArrayOutput)
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) IsCustomActionTimeoutEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) bool {
+		return v.IsCustomActionTimeoutEnabled
+	}).(pulumi.BoolOutput)
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) IsMonthlyPatchingEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) bool {
+		return v.IsMonthlyPatchingEnabled
+	}).(pulumi.BoolOutput)
+}
+
+// Lead time window allows user to set a lead time to prepare for a down time. The lead time is in weeks and valid value is between 1 to 4.
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) LeadTimeInWeeks() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) int { return v.LeadTimeInWeeks }).(pulumi.IntOutput)
+}
+
+// Months during the year when maintenance should be performed.
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) Months() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowMonthArrayOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) []GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowMonth {
+		return v.Months
+	}).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowMonthArrayOutput)
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) PatchingMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) string { return v.PatchingMode }).(pulumi.StringOutput)
+}
+
+// The maintenance window scheduling preference.
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) Preference() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) string { return v.Preference }).(pulumi.StringOutput)
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) SkipRus() pulumi.BoolArrayOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) []bool { return v.SkipRus }).(pulumi.BoolArrayOutput)
+}
+
+// Weeks during the month when maintenance should be performed. Weeks start on the 1st, 8th, 15th, and 22nd days of the month, and have a duration of 7 days. Weeks start and end based on calendar dates, not days of the week. For example, to allow maintenance during the 2nd week of the month (from the 8th day to the 14th day of the month), use the value 2. Maintenance cannot be scheduled for the fifth week of months that contain more than 28 days. Note that this parameter works in conjunction with the  daysOfWeek and hoursOfDay parameters to allow you to specify specific days of the week and hours that maintenance will be performed.
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) WeeksOfMonths() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) []int { return v.WeeksOfMonths }).(pulumi.IntArrayOutput)
+}
+
+type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow)(nil)).Elem()
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput {
+	return o
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput {
+	return o
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput) Index(i pulumi.IntInput) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow {
+		return vs[0].([]GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow)[vs[1].(int)]
+	}).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput)
+}
+
+type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek struct {
+	// Name of the month of the year.
+	Name string `pulumi:"name"`
+}
+
+// GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekInput is an input type that accepts GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs and GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput values.
+// You can construct a concrete instance of `GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekInput` via:
+//
+//	GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs{...}
+type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekInput interface {
+	pulumi.Input
+
+	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput
+	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutputWithContext(context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput
+}
+
+type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs struct {
+	// Name of the month of the year.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek)(nil)).Elem()
+}
+
+func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput {
+	return i.ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutputWithContext(context.Background())
+}
+
+func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput)
+}
+
+// GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayInput is an input type that accepts GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArray and GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput values.
+// You can construct a concrete instance of `GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayInput` via:
+//
+//	GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArray{ GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs{...} }
+type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayInput interface {
+	pulumi.Input
+
+	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput
+	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutputWithContext(context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput
+}
+
+type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArray []GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekInput
+
+func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek)(nil)).Elem()
+}
+
+func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArray) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput {
+	return i.ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutputWithContext(context.Background())
+}
+
+func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArray) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput)
+}
+
+type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput struct{ *pulumi.OutputState }
+
+func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek)(nil)).Elem()
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput {
+	return o
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput {
+	return o
+}
+
+// Name of the month of the year.
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek)(nil)).Elem()
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput {
+	return o
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput {
+	return o
+}
+
+func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput) Index(i pulumi.IntInput) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek {
+		return vs[0].([]GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek)[vs[1].(int)]
+	}).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput)
+}
+
 type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDetail struct {
 	CustomActionTimeoutInMins int `pulumi:"customActionTimeoutInMins"`
 	// Days during the week when maintenance should be performed.
@@ -54625,6 +55037,213 @@ func (o GetPluggableDatabaseSnapshotsPluggableDatabaseSnapshotArrayOutput) Index
 	}).(GetPluggableDatabaseSnapshotsPluggableDatabaseSnapshotOutput)
 }
 
+type GetPluggableDatabaseWorkloadIdentityConfig struct {
+	// Zero or more cloud provider workload identity configurations for this PDB.
+	ProviderConfigs []GetPluggableDatabaseWorkloadIdentityConfigProviderConfig `pulumi:"providerConfigs"`
+}
+
+// GetPluggableDatabaseWorkloadIdentityConfigInput is an input type that accepts GetPluggableDatabaseWorkloadIdentityConfigArgs and GetPluggableDatabaseWorkloadIdentityConfigOutput values.
+// You can construct a concrete instance of `GetPluggableDatabaseWorkloadIdentityConfigInput` via:
+//
+//	GetPluggableDatabaseWorkloadIdentityConfigArgs{...}
+type GetPluggableDatabaseWorkloadIdentityConfigInput interface {
+	pulumi.Input
+
+	ToGetPluggableDatabaseWorkloadIdentityConfigOutput() GetPluggableDatabaseWorkloadIdentityConfigOutput
+	ToGetPluggableDatabaseWorkloadIdentityConfigOutputWithContext(context.Context) GetPluggableDatabaseWorkloadIdentityConfigOutput
+}
+
+type GetPluggableDatabaseWorkloadIdentityConfigArgs struct {
+	// Zero or more cloud provider workload identity configurations for this PDB.
+	ProviderConfigs GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayInput `pulumi:"providerConfigs"`
+}
+
+func (GetPluggableDatabaseWorkloadIdentityConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPluggableDatabaseWorkloadIdentityConfig)(nil)).Elem()
+}
+
+func (i GetPluggableDatabaseWorkloadIdentityConfigArgs) ToGetPluggableDatabaseWorkloadIdentityConfigOutput() GetPluggableDatabaseWorkloadIdentityConfigOutput {
+	return i.ToGetPluggableDatabaseWorkloadIdentityConfigOutputWithContext(context.Background())
+}
+
+func (i GetPluggableDatabaseWorkloadIdentityConfigArgs) ToGetPluggableDatabaseWorkloadIdentityConfigOutputWithContext(ctx context.Context) GetPluggableDatabaseWorkloadIdentityConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPluggableDatabaseWorkloadIdentityConfigOutput)
+}
+
+// GetPluggableDatabaseWorkloadIdentityConfigArrayInput is an input type that accepts GetPluggableDatabaseWorkloadIdentityConfigArray and GetPluggableDatabaseWorkloadIdentityConfigArrayOutput values.
+// You can construct a concrete instance of `GetPluggableDatabaseWorkloadIdentityConfigArrayInput` via:
+//
+//	GetPluggableDatabaseWorkloadIdentityConfigArray{ GetPluggableDatabaseWorkloadIdentityConfigArgs{...} }
+type GetPluggableDatabaseWorkloadIdentityConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetPluggableDatabaseWorkloadIdentityConfigArrayOutput() GetPluggableDatabaseWorkloadIdentityConfigArrayOutput
+	ToGetPluggableDatabaseWorkloadIdentityConfigArrayOutputWithContext(context.Context) GetPluggableDatabaseWorkloadIdentityConfigArrayOutput
+}
+
+type GetPluggableDatabaseWorkloadIdentityConfigArray []GetPluggableDatabaseWorkloadIdentityConfigInput
+
+func (GetPluggableDatabaseWorkloadIdentityConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPluggableDatabaseWorkloadIdentityConfig)(nil)).Elem()
+}
+
+func (i GetPluggableDatabaseWorkloadIdentityConfigArray) ToGetPluggableDatabaseWorkloadIdentityConfigArrayOutput() GetPluggableDatabaseWorkloadIdentityConfigArrayOutput {
+	return i.ToGetPluggableDatabaseWorkloadIdentityConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetPluggableDatabaseWorkloadIdentityConfigArray) ToGetPluggableDatabaseWorkloadIdentityConfigArrayOutputWithContext(ctx context.Context) GetPluggableDatabaseWorkloadIdentityConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPluggableDatabaseWorkloadIdentityConfigArrayOutput)
+}
+
+type GetPluggableDatabaseWorkloadIdentityConfigOutput struct{ *pulumi.OutputState }
+
+func (GetPluggableDatabaseWorkloadIdentityConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPluggableDatabaseWorkloadIdentityConfig)(nil)).Elem()
+}
+
+func (o GetPluggableDatabaseWorkloadIdentityConfigOutput) ToGetPluggableDatabaseWorkloadIdentityConfigOutput() GetPluggableDatabaseWorkloadIdentityConfigOutput {
+	return o
+}
+
+func (o GetPluggableDatabaseWorkloadIdentityConfigOutput) ToGetPluggableDatabaseWorkloadIdentityConfigOutputWithContext(ctx context.Context) GetPluggableDatabaseWorkloadIdentityConfigOutput {
+	return o
+}
+
+// Zero or more cloud provider workload identity configurations for this PDB.
+func (o GetPluggableDatabaseWorkloadIdentityConfigOutput) ProviderConfigs() GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return o.ApplyT(func(v GetPluggableDatabaseWorkloadIdentityConfig) []GetPluggableDatabaseWorkloadIdentityConfigProviderConfig {
+		return v.ProviderConfigs
+	}).(GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput)
+}
+
+type GetPluggableDatabaseWorkloadIdentityConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPluggableDatabaseWorkloadIdentityConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPluggableDatabaseWorkloadIdentityConfig)(nil)).Elem()
+}
+
+func (o GetPluggableDatabaseWorkloadIdentityConfigArrayOutput) ToGetPluggableDatabaseWorkloadIdentityConfigArrayOutput() GetPluggableDatabaseWorkloadIdentityConfigArrayOutput {
+	return o
+}
+
+func (o GetPluggableDatabaseWorkloadIdentityConfigArrayOutput) ToGetPluggableDatabaseWorkloadIdentityConfigArrayOutputWithContext(ctx context.Context) GetPluggableDatabaseWorkloadIdentityConfigArrayOutput {
+	return o
+}
+
+func (o GetPluggableDatabaseWorkloadIdentityConfigArrayOutput) Index(i pulumi.IntInput) GetPluggableDatabaseWorkloadIdentityConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPluggableDatabaseWorkloadIdentityConfig {
+		return vs[0].([]GetPluggableDatabaseWorkloadIdentityConfig)[vs[1].(int)]
+	}).(GetPluggableDatabaseWorkloadIdentityConfigOutput)
+}
+
+type GetPluggableDatabaseWorkloadIdentityConfigProviderConfig struct {
+	// Whether workload identity configuration must be enabled or not.
+	DesiredState string `pulumi:"desiredState"`
+	// Cloud provider for the workload identity configuration.
+	PluggableDatabaseProvider string `pulumi:"pluggableDatabaseProvider"`
+}
+
+// GetPluggableDatabaseWorkloadIdentityConfigProviderConfigInput is an input type that accepts GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs and GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput values.
+// You can construct a concrete instance of `GetPluggableDatabaseWorkloadIdentityConfigProviderConfigInput` via:
+//
+//	GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs{...}
+type GetPluggableDatabaseWorkloadIdentityConfigProviderConfigInput interface {
+	pulumi.Input
+
+	ToGetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput() GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput
+	ToGetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutputWithContext(context.Context) GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput
+}
+
+type GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs struct {
+	// Whether workload identity configuration must be enabled or not.
+	DesiredState pulumi.StringInput `pulumi:"desiredState"`
+	// Cloud provider for the workload identity configuration.
+	PluggableDatabaseProvider pulumi.StringInput `pulumi:"pluggableDatabaseProvider"`
+}
+
+func (GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPluggableDatabaseWorkloadIdentityConfigProviderConfig)(nil)).Elem()
+}
+
+func (i GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs) ToGetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput() GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput {
+	return i.ToGetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutputWithContext(context.Background())
+}
+
+func (i GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs) ToGetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutputWithContext(ctx context.Context) GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput)
+}
+
+// GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayInput is an input type that accepts GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArray and GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput values.
+// You can construct a concrete instance of `GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayInput` via:
+//
+//	GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArray{ GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs{...} }
+type GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput() GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput
+	ToGetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutputWithContext(context.Context) GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput
+}
+
+type GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArray []GetPluggableDatabaseWorkloadIdentityConfigProviderConfigInput
+
+func (GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPluggableDatabaseWorkloadIdentityConfigProviderConfig)(nil)).Elem()
+}
+
+func (i GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArray) ToGetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput() GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return i.ToGetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArray) ToGetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutputWithContext(ctx context.Context) GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput)
+}
+
+type GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput struct{ *pulumi.OutputState }
+
+func (GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPluggableDatabaseWorkloadIdentityConfigProviderConfig)(nil)).Elem()
+}
+
+func (o GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput) ToGetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput() GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput {
+	return o
+}
+
+func (o GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput) ToGetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutputWithContext(ctx context.Context) GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput {
+	return o
+}
+
+// Whether workload identity configuration must be enabled or not.
+func (o GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput) DesiredState() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPluggableDatabaseWorkloadIdentityConfigProviderConfig) string { return v.DesiredState }).(pulumi.StringOutput)
+}
+
+// Cloud provider for the workload identity configuration.
+func (o GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput) PluggableDatabaseProvider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPluggableDatabaseWorkloadIdentityConfigProviderConfig) string {
+		return v.PluggableDatabaseProvider
+	}).(pulumi.StringOutput)
+}
+
+type GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPluggableDatabaseWorkloadIdentityConfigProviderConfig)(nil)).Elem()
+}
+
+func (o GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput) ToGetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput() GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return o
+}
+
+func (o GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput) ToGetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutputWithContext(ctx context.Context) GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return o
+}
+
+func (o GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput) Index(i pulumi.IntInput) GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPluggableDatabaseWorkloadIdentityConfigProviderConfig {
+		return vs[0].([]GetPluggableDatabaseWorkloadIdentityConfigProviderConfig)[vs[1].(int)]
+	}).(GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput)
+}
+
 type GetPluggableDatabasesFilter struct {
 	Name   string   `pulumi:"name"`
 	Regex  *bool    `pulumi:"regex"`
@@ -54777,6 +55396,8 @@ type GetPluggableDatabasesPluggableDatabase struct {
 	TdeWalletPassword string            `pulumi:"tdeWalletPassword"`
 	// The date and time the pluggable database was created.
 	TimeCreated string `pulumi:"timeCreated"`
+	// The Workload Identity Configuration details to enable on the DB layer.
+	WorkloadIdentityConfigs []GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig `pulumi:"workloadIdentityConfigs"`
 }
 
 // GetPluggableDatabasesPluggableDatabaseInput is an input type that accepts GetPluggableDatabasesPluggableDatabaseArgs and GetPluggableDatabasesPluggableDatabaseOutput values.
@@ -54836,6 +55457,8 @@ type GetPluggableDatabasesPluggableDatabaseArgs struct {
 	TdeWalletPassword pulumi.StringInput    `pulumi:"tdeWalletPassword"`
 	// The date and time the pluggable database was created.
 	TimeCreated pulumi.StringInput `pulumi:"timeCreated"`
+	// The Workload Identity Configuration details to enable on the DB layer.
+	WorkloadIdentityConfigs GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayInput `pulumi:"workloadIdentityConfigs"`
 }
 
 func (GetPluggableDatabasesPluggableDatabaseArgs) ElementType() reflect.Type {
@@ -55023,6 +55646,13 @@ func (o GetPluggableDatabasesPluggableDatabaseOutput) TdeWalletPassword() pulumi
 // The date and time the pluggable database was created.
 func (o GetPluggableDatabasesPluggableDatabaseOutput) TimeCreated() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluggableDatabasesPluggableDatabase) string { return v.TimeCreated }).(pulumi.StringOutput)
+}
+
+// The Workload Identity Configuration details to enable on the DB layer.
+func (o GetPluggableDatabasesPluggableDatabaseOutput) WorkloadIdentityConfigs() GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput {
+	return o.ApplyT(func(v GetPluggableDatabasesPluggableDatabase) []GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig {
+		return v.WorkloadIdentityConfigs
+	}).(GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput)
 }
 
 type GetPluggableDatabasesPluggableDatabaseArrayOutput struct{ *pulumi.OutputState }
@@ -55707,6 +56337,215 @@ func (o GetPluggableDatabasesPluggableDatabaseRefreshableCloneConfigArrayOutput)
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPluggableDatabasesPluggableDatabaseRefreshableCloneConfig {
 		return vs[0].([]GetPluggableDatabasesPluggableDatabaseRefreshableCloneConfig)[vs[1].(int)]
 	}).(GetPluggableDatabasesPluggableDatabaseRefreshableCloneConfigOutput)
+}
+
+type GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig struct {
+	// Zero or more cloud provider workload identity configurations for this PDB.
+	ProviderConfigs []GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfig `pulumi:"providerConfigs"`
+}
+
+// GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigInput is an input type that accepts GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArgs and GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput values.
+// You can construct a concrete instance of `GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigInput` via:
+//
+//	GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArgs{...}
+type GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigInput interface {
+	pulumi.Input
+
+	ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput() GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput
+	ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutputWithContext(context.Context) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput
+}
+
+type GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArgs struct {
+	// Zero or more cloud provider workload identity configurations for this PDB.
+	ProviderConfigs GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayInput `pulumi:"providerConfigs"`
+}
+
+func (GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig)(nil)).Elem()
+}
+
+func (i GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArgs) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput() GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput {
+	return i.ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutputWithContext(context.Background())
+}
+
+func (i GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArgs) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutputWithContext(ctx context.Context) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput)
+}
+
+// GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayInput is an input type that accepts GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArray and GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput values.
+// You can construct a concrete instance of `GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayInput` via:
+//
+//	GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArray{ GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArgs{...} }
+type GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput() GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput
+	ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutputWithContext(context.Context) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput
+}
+
+type GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArray []GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigInput
+
+func (GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig)(nil)).Elem()
+}
+
+func (i GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArray) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput() GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput {
+	return i.ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArray) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutputWithContext(ctx context.Context) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput)
+}
+
+type GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput struct{ *pulumi.OutputState }
+
+func (GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig)(nil)).Elem()
+}
+
+func (o GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput() GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput {
+	return o
+}
+
+func (o GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutputWithContext(ctx context.Context) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput {
+	return o
+}
+
+// Zero or more cloud provider workload identity configurations for this PDB.
+func (o GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput) ProviderConfigs() GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return o.ApplyT(func(v GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig) []GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfig {
+		return v.ProviderConfigs
+	}).(GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput)
+}
+
+type GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig)(nil)).Elem()
+}
+
+func (o GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput() GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput {
+	return o
+}
+
+func (o GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutputWithContext(ctx context.Context) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput {
+	return o
+}
+
+func (o GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput) Index(i pulumi.IntInput) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig {
+		return vs[0].([]GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig)[vs[1].(int)]
+	}).(GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput)
+}
+
+type GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfig struct {
+	// Whether workload identity configuration must be enabled or not.
+	DesiredState string `pulumi:"desiredState"`
+	// Cloud provider for the workload identity configuration.
+	PluggableDatabaseProvider string `pulumi:"pluggableDatabaseProvider"`
+}
+
+// GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigInput is an input type that accepts GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs and GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput values.
+// You can construct a concrete instance of `GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigInput` via:
+//
+//	GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs{...}
+type GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigInput interface {
+	pulumi.Input
+
+	ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput() GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput
+	ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutputWithContext(context.Context) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput
+}
+
+type GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs struct {
+	// Whether workload identity configuration must be enabled or not.
+	DesiredState pulumi.StringInput `pulumi:"desiredState"`
+	// Cloud provider for the workload identity configuration.
+	PluggableDatabaseProvider pulumi.StringInput `pulumi:"pluggableDatabaseProvider"`
+}
+
+func (GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfig)(nil)).Elem()
+}
+
+func (i GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput() GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput {
+	return i.ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutputWithContext(context.Background())
+}
+
+func (i GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutputWithContext(ctx context.Context) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput)
+}
+
+// GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayInput is an input type that accepts GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArray and GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput values.
+// You can construct a concrete instance of `GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayInput` via:
+//
+//	GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArray{ GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs{...} }
+type GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput() GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput
+	ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutputWithContext(context.Context) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput
+}
+
+type GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArray []GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigInput
+
+func (GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfig)(nil)).Elem()
+}
+
+func (i GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArray) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput() GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return i.ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArray) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutputWithContext(ctx context.Context) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput)
+}
+
+type GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput struct{ *pulumi.OutputState }
+
+func (GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfig)(nil)).Elem()
+}
+
+func (o GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput() GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput {
+	return o
+}
+
+func (o GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutputWithContext(ctx context.Context) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput {
+	return o
+}
+
+// Whether workload identity configuration must be enabled or not.
+func (o GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput) DesiredState() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfig) string {
+		return v.DesiredState
+	}).(pulumi.StringOutput)
+}
+
+// Cloud provider for the workload identity configuration.
+func (o GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput) PluggableDatabaseProvider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfig) string {
+		return v.PluggableDatabaseProvider
+	}).(pulumi.StringOutput)
+}
+
+type GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfig)(nil)).Elem()
+}
+
+func (o GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput() GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return o
+}
+
+func (o GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput) ToGetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutputWithContext(ctx context.Context) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return o
+}
+
+func (o GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput) Index(i pulumi.IntInput) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfig {
+		return vs[0].([]GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfig)[vs[1].(int)]
+	}).(GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput)
 }
 
 type GetScheduledActionActionMember struct {
@@ -65198,6 +66037,12 @@ func (o GetVmClustersVmClusterUpdateDetailArrayOutput) Index(i pulumi.IntInput) 
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDetailInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDetailArrayInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDetailDaysOfWeekInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDetailDaysOfWeekArgs{})
@@ -65930,6 +66775,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabaseSnapshotsFilterArrayInput)(nil)).Elem(), GetPluggableDatabaseSnapshotsFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabaseSnapshotsPluggableDatabaseSnapshotInput)(nil)).Elem(), GetPluggableDatabaseSnapshotsPluggableDatabaseSnapshotArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabaseSnapshotsPluggableDatabaseSnapshotArrayInput)(nil)).Elem(), GetPluggableDatabaseSnapshotsPluggableDatabaseSnapshotArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabaseWorkloadIdentityConfigInput)(nil)).Elem(), GetPluggableDatabaseWorkloadIdentityConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabaseWorkloadIdentityConfigArrayInput)(nil)).Elem(), GetPluggableDatabaseWorkloadIdentityConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabaseWorkloadIdentityConfigProviderConfigInput)(nil)).Elem(), GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayInput)(nil)).Elem(), GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabasesFilterInput)(nil)).Elem(), GetPluggableDatabasesFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabasesFilterArrayInput)(nil)).Elem(), GetPluggableDatabasesFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabasesPluggableDatabaseInput)(nil)).Elem(), GetPluggableDatabasesPluggableDatabaseArgs{})
@@ -65946,6 +66795,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabasesPluggableDatabasePluggableDatabaseManagementConfigArrayInput)(nil)).Elem(), GetPluggableDatabasesPluggableDatabasePluggableDatabaseManagementConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabasesPluggableDatabaseRefreshableCloneConfigInput)(nil)).Elem(), GetPluggableDatabasesPluggableDatabaseRefreshableCloneConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabasesPluggableDatabaseRefreshableCloneConfigArrayInput)(nil)).Elem(), GetPluggableDatabasesPluggableDatabaseRefreshableCloneConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigInput)(nil)).Elem(), GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayInput)(nil)).Elem(), GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigInput)(nil)).Elem(), GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayInput)(nil)).Elem(), GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduledActionActionMemberInput)(nil)).Elem(), GetScheduledActionActionMemberArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduledActionActionMemberArrayInput)(nil)).Elem(), GetScheduledActionActionMemberArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduledActionParamsActionParamValuesCollectionInput)(nil)).Elem(), GetScheduledActionParamsActionParamValuesCollectionArgs{})
@@ -66090,6 +66943,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVmClustersVmClusterLiveImageVersionDetailArrayInput)(nil)).Elem(), GetVmClustersVmClusterLiveImageVersionDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVmClustersVmClusterUpdateDetailInput)(nil)).Elem(), GetVmClustersVmClusterUpdateDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVmClustersVmClusterUpdateDetailArrayInput)(nil)).Elem(), GetVmClustersVmClusterUpdateDetailArray{})
+	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput{})
+	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput{})
+	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput{})
+	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput{})
+	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput{})
+	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput{})
 	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDetailOutput{})
 	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDetailArrayOutput{})
 	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDetailDaysOfWeekOutput{})
@@ -66822,6 +67681,10 @@ func init() {
 	pulumi.RegisterOutputType(GetPluggableDatabaseSnapshotsFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetPluggableDatabaseSnapshotsPluggableDatabaseSnapshotOutput{})
 	pulumi.RegisterOutputType(GetPluggableDatabaseSnapshotsPluggableDatabaseSnapshotArrayOutput{})
+	pulumi.RegisterOutputType(GetPluggableDatabaseWorkloadIdentityConfigOutput{})
+	pulumi.RegisterOutputType(GetPluggableDatabaseWorkloadIdentityConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput{})
+	pulumi.RegisterOutputType(GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetPluggableDatabasesFilterOutput{})
 	pulumi.RegisterOutputType(GetPluggableDatabasesFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetPluggableDatabasesPluggableDatabaseOutput{})
@@ -66838,6 +67701,10 @@ func init() {
 	pulumi.RegisterOutputType(GetPluggableDatabasesPluggableDatabasePluggableDatabaseManagementConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetPluggableDatabasesPluggableDatabaseRefreshableCloneConfigOutput{})
 	pulumi.RegisterOutputType(GetPluggableDatabasesPluggableDatabaseRefreshableCloneConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigOutput{})
+	pulumi.RegisterOutputType(GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput{})
+	pulumi.RegisterOutputType(GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetScheduledActionActionMemberOutput{})
 	pulumi.RegisterOutputType(GetScheduledActionActionMemberArrayOutput{})
 	pulumi.RegisterOutputType(GetScheduledActionParamsActionParamValuesCollectionOutput{})

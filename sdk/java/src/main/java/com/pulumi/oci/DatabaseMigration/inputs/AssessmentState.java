@@ -263,14 +263,14 @@ public final class AssessmentState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+     * (Updatable) Assessment migration scope.
      * 
      */
     @Import(name="migrationScope")
     private @Nullable Output<String> migrationScope;
 
     /**
-     * @return (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+     * @return (Updatable) Assessment migration scope.
      * 
      */
     public Optional<Output<String>> migrationScope() {
@@ -786,7 +786,7 @@ public final class AssessmentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param migrationScope (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+         * @param migrationScope (Updatable) Assessment migration scope.
          * 
          * @return builder
          * 
@@ -797,7 +797,7 @@ public final class AssessmentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param migrationScope (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+         * @param migrationScope (Updatable) Assessment migration scope.
          * 
          * @return builder
          * 

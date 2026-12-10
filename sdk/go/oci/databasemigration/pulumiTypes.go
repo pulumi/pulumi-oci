@@ -2738,6 +2738,10 @@ func (o MigrationAdvisorSettingsPtrOutput) IsSkipAdvisor() pulumi.BoolPtrOutput 
 type MigrationDataTransferMediumDetails struct {
 	// (Updatable) AWS access key credentials identifier Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
 	AccessKeyId *string `pulumi:"accessKeyId"`
+	// (Updatable) Google Cloud Storage bucket name.
+	Bucket *string `pulumi:"bucket"`
+	// (Updatable) Azure Blob container name.
+	ContainerName *string `pulumi:"containerName"`
 	// (Updatable) Name of database link from Oracle Cloud Infrastructure database to on-premise database. ODMS will create link,  if the link does not already exist.
 	Name *string `pulumi:"name"`
 	// (Updatable) In lieu of a network database link, Oracle Cloud Infrastructure Object Storage bucket will be used to store Data Pump dump files for the migration. Additionally, it can be specified alongside a database link data transfer medium.
@@ -2746,10 +2750,16 @@ type MigrationDataTransferMediumDetails struct {
 	Region *string `pulumi:"region"`
 	// (Updatable) AWS secret access key credentials Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
 	SecretAccessKey *string `pulumi:"secretAccessKey"`
+	// (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+	SecretAccessKeySecretId *string `pulumi:"secretAccessKeySecretId"`
 	// (Updatable) OCID of the shared storage mount target
 	SharedStorageMountTargetId *string `pulumi:"sharedStorageMountTargetId"`
 	// (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
 	Source *MigrationDataTransferMediumDetailsSource `pulumi:"source"`
+	// (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+	StorageAccountKeySecretId *string `pulumi:"storageAccountKeySecretId"`
+	// (Updatable) Azure Storage account name.
+	StorageAccountName *string `pulumi:"storageAccountName"`
 	// (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
 	Target *MigrationDataTransferMediumDetailsTarget `pulumi:"target"`
 	// (Updatable) Type of the data transfer medium to use.
@@ -2770,6 +2780,10 @@ type MigrationDataTransferMediumDetailsInput interface {
 type MigrationDataTransferMediumDetailsArgs struct {
 	// (Updatable) AWS access key credentials identifier Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
 	AccessKeyId pulumi.StringPtrInput `pulumi:"accessKeyId"`
+	// (Updatable) Google Cloud Storage bucket name.
+	Bucket pulumi.StringPtrInput `pulumi:"bucket"`
+	// (Updatable) Azure Blob container name.
+	ContainerName pulumi.StringPtrInput `pulumi:"containerName"`
 	// (Updatable) Name of database link from Oracle Cloud Infrastructure database to on-premise database. ODMS will create link,  if the link does not already exist.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// (Updatable) In lieu of a network database link, Oracle Cloud Infrastructure Object Storage bucket will be used to store Data Pump dump files for the migration. Additionally, it can be specified alongside a database link data transfer medium.
@@ -2778,10 +2792,16 @@ type MigrationDataTransferMediumDetailsArgs struct {
 	Region pulumi.StringPtrInput `pulumi:"region"`
 	// (Updatable) AWS secret access key credentials Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
 	SecretAccessKey pulumi.StringPtrInput `pulumi:"secretAccessKey"`
+	// (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+	SecretAccessKeySecretId pulumi.StringPtrInput `pulumi:"secretAccessKeySecretId"`
 	// (Updatable) OCID of the shared storage mount target
 	SharedStorageMountTargetId pulumi.StringPtrInput `pulumi:"sharedStorageMountTargetId"`
 	// (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
 	Source MigrationDataTransferMediumDetailsSourcePtrInput `pulumi:"source"`
+	// (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+	StorageAccountKeySecretId pulumi.StringPtrInput `pulumi:"storageAccountKeySecretId"`
+	// (Updatable) Azure Storage account name.
+	StorageAccountName pulumi.StringPtrInput `pulumi:"storageAccountName"`
 	// (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
 	Target MigrationDataTransferMediumDetailsTargetPtrInput `pulumi:"target"`
 	// (Updatable) Type of the data transfer medium to use.
@@ -2870,6 +2890,16 @@ func (o MigrationDataTransferMediumDetailsOutput) AccessKeyId() pulumi.StringPtr
 	return o.ApplyT(func(v MigrationDataTransferMediumDetails) *string { return v.AccessKeyId }).(pulumi.StringPtrOutput)
 }
 
+// (Updatable) Google Cloud Storage bucket name.
+func (o MigrationDataTransferMediumDetailsOutput) Bucket() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MigrationDataTransferMediumDetails) *string { return v.Bucket }).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) Azure Blob container name.
+func (o MigrationDataTransferMediumDetailsOutput) ContainerName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MigrationDataTransferMediumDetails) *string { return v.ContainerName }).(pulumi.StringPtrOutput)
+}
+
 // (Updatable) Name of database link from Oracle Cloud Infrastructure database to on-premise database. ODMS will create link,  if the link does not already exist.
 func (o MigrationDataTransferMediumDetailsOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v MigrationDataTransferMediumDetails) *string { return v.Name }).(pulumi.StringPtrOutput)
@@ -2892,6 +2922,11 @@ func (o MigrationDataTransferMediumDetailsOutput) SecretAccessKey() pulumi.Strin
 	return o.ApplyT(func(v MigrationDataTransferMediumDetails) *string { return v.SecretAccessKey }).(pulumi.StringPtrOutput)
 }
 
+// (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+func (o MigrationDataTransferMediumDetailsOutput) SecretAccessKeySecretId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MigrationDataTransferMediumDetails) *string { return v.SecretAccessKeySecretId }).(pulumi.StringPtrOutput)
+}
+
 // (Updatable) OCID of the shared storage mount target
 func (o MigrationDataTransferMediumDetailsOutput) SharedStorageMountTargetId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v MigrationDataTransferMediumDetails) *string { return v.SharedStorageMountTargetId }).(pulumi.StringPtrOutput)
@@ -2900,6 +2935,16 @@ func (o MigrationDataTransferMediumDetailsOutput) SharedStorageMountTargetId() p
 // (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
 func (o MigrationDataTransferMediumDetailsOutput) Source() MigrationDataTransferMediumDetailsSourcePtrOutput {
 	return o.ApplyT(func(v MigrationDataTransferMediumDetails) *MigrationDataTransferMediumDetailsSource { return v.Source }).(MigrationDataTransferMediumDetailsSourcePtrOutput)
+}
+
+// (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+func (o MigrationDataTransferMediumDetailsOutput) StorageAccountKeySecretId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MigrationDataTransferMediumDetails) *string { return v.StorageAccountKeySecretId }).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) Azure Storage account name.
+func (o MigrationDataTransferMediumDetailsOutput) StorageAccountName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MigrationDataTransferMediumDetails) *string { return v.StorageAccountName }).(pulumi.StringPtrOutput)
 }
 
 // (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
@@ -2946,6 +2991,26 @@ func (o MigrationDataTransferMediumDetailsPtrOutput) AccessKeyId() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
+// (Updatable) Google Cloud Storage bucket name.
+func (o MigrationDataTransferMediumDetailsPtrOutput) Bucket() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MigrationDataTransferMediumDetails) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Bucket
+	}).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) Azure Blob container name.
+func (o MigrationDataTransferMediumDetailsPtrOutput) ContainerName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MigrationDataTransferMediumDetails) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ContainerName
+	}).(pulumi.StringPtrOutput)
+}
+
 // (Updatable) Name of database link from Oracle Cloud Infrastructure database to on-premise database. ODMS will create link,  if the link does not already exist.
 func (o MigrationDataTransferMediumDetailsPtrOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MigrationDataTransferMediumDetails) *string {
@@ -2986,6 +3051,16 @@ func (o MigrationDataTransferMediumDetailsPtrOutput) SecretAccessKey() pulumi.St
 	}).(pulumi.StringPtrOutput)
 }
 
+// (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+func (o MigrationDataTransferMediumDetailsPtrOutput) SecretAccessKeySecretId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MigrationDataTransferMediumDetails) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SecretAccessKeySecretId
+	}).(pulumi.StringPtrOutput)
+}
+
 // (Updatable) OCID of the shared storage mount target
 func (o MigrationDataTransferMediumDetailsPtrOutput) SharedStorageMountTargetId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MigrationDataTransferMediumDetails) *string {
@@ -3004,6 +3079,26 @@ func (o MigrationDataTransferMediumDetailsPtrOutput) Source() MigrationDataTrans
 		}
 		return v.Source
 	}).(MigrationDataTransferMediumDetailsSourcePtrOutput)
+}
+
+// (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+func (o MigrationDataTransferMediumDetailsPtrOutput) StorageAccountKeySecretId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MigrationDataTransferMediumDetails) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StorageAccountKeySecretId
+	}).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) Azure Storage account name.
+func (o MigrationDataTransferMediumDetailsPtrOutput) StorageAccountName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MigrationDataTransferMediumDetails) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StorageAccountName
+	}).(pulumi.StringPtrOutput)
 }
 
 // (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
@@ -17738,6 +17833,10 @@ func (o GetMigrationAdvisorSettingArrayOutput) Index(i pulumi.IntInput) GetMigra
 type GetMigrationDataTransferMediumDetail struct {
 	// AWS access key credentials identifier Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
 	AccessKeyId string `pulumi:"accessKeyId"`
+	// Bucket name.
+	Bucket string `pulumi:"bucket"`
+	// Azure Blob container name.
+	ContainerName string `pulumi:"containerName"`
 	// Name of directory object in database
 	Name string `pulumi:"name"`
 	// In lieu of a network database link, Oracle Cloud Infrastructure Object Storage bucket will be used to store Data Pump dump files for the migration. Additionally, it can be specified alongside a database link data transfer medium.
@@ -17746,10 +17845,16 @@ type GetMigrationDataTransferMediumDetail struct {
 	Region string `pulumi:"region"`
 	// AWS secret access key credentials Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
 	SecretAccessKey string `pulumi:"secretAccessKey"`
+	// [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+	SecretAccessKeySecretId string `pulumi:"secretAccessKeySecretId"`
 	// OCID of the shared storage mount target
 	SharedStorageMountTargetId string `pulumi:"sharedStorageMountTargetId"`
 	// Optional additional properties for dump transfer in source or target host. Default kind is CURL.
 	Sources []GetMigrationDataTransferMediumDetailSource `pulumi:"sources"`
+	// [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+	StorageAccountKeySecretId string `pulumi:"storageAccountKeySecretId"`
+	// Azure Storage account name.
+	StorageAccountName string `pulumi:"storageAccountName"`
 	// Optional additional properties for dump transfer in source or target host. Default kind is CURL.
 	Targets []GetMigrationDataTransferMediumDetailTarget `pulumi:"targets"`
 	// The type of the migration to be performed. Example: ONLINE if no downtime is preferred for a migration. This method uses Oracle GoldenGate for replication.
@@ -17770,6 +17875,10 @@ type GetMigrationDataTransferMediumDetailInput interface {
 type GetMigrationDataTransferMediumDetailArgs struct {
 	// AWS access key credentials identifier Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
 	AccessKeyId pulumi.StringInput `pulumi:"accessKeyId"`
+	// Bucket name.
+	Bucket pulumi.StringInput `pulumi:"bucket"`
+	// Azure Blob container name.
+	ContainerName pulumi.StringInput `pulumi:"containerName"`
 	// Name of directory object in database
 	Name pulumi.StringInput `pulumi:"name"`
 	// In lieu of a network database link, Oracle Cloud Infrastructure Object Storage bucket will be used to store Data Pump dump files for the migration. Additionally, it can be specified alongside a database link data transfer medium.
@@ -17778,10 +17887,16 @@ type GetMigrationDataTransferMediumDetailArgs struct {
 	Region pulumi.StringInput `pulumi:"region"`
 	// AWS secret access key credentials Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
 	SecretAccessKey pulumi.StringInput `pulumi:"secretAccessKey"`
+	// [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+	SecretAccessKeySecretId pulumi.StringInput `pulumi:"secretAccessKeySecretId"`
 	// OCID of the shared storage mount target
 	SharedStorageMountTargetId pulumi.StringInput `pulumi:"sharedStorageMountTargetId"`
 	// Optional additional properties for dump transfer in source or target host. Default kind is CURL.
 	Sources GetMigrationDataTransferMediumDetailSourceArrayInput `pulumi:"sources"`
+	// [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+	StorageAccountKeySecretId pulumi.StringInput `pulumi:"storageAccountKeySecretId"`
+	// Azure Storage account name.
+	StorageAccountName pulumi.StringInput `pulumi:"storageAccountName"`
 	// Optional additional properties for dump transfer in source or target host. Default kind is CURL.
 	Targets GetMigrationDataTransferMediumDetailTargetArrayInput `pulumi:"targets"`
 	// The type of the migration to be performed. Example: ONLINE if no downtime is preferred for a migration. This method uses Oracle GoldenGate for replication.
@@ -17844,6 +17959,16 @@ func (o GetMigrationDataTransferMediumDetailOutput) AccessKeyId() pulumi.StringO
 	return o.ApplyT(func(v GetMigrationDataTransferMediumDetail) string { return v.AccessKeyId }).(pulumi.StringOutput)
 }
 
+// Bucket name.
+func (o GetMigrationDataTransferMediumDetailOutput) Bucket() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMigrationDataTransferMediumDetail) string { return v.Bucket }).(pulumi.StringOutput)
+}
+
+// Azure Blob container name.
+func (o GetMigrationDataTransferMediumDetailOutput) ContainerName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMigrationDataTransferMediumDetail) string { return v.ContainerName }).(pulumi.StringOutput)
+}
+
 // Name of directory object in database
 func (o GetMigrationDataTransferMediumDetailOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationDataTransferMediumDetail) string { return v.Name }).(pulumi.StringOutput)
@@ -17866,6 +17991,11 @@ func (o GetMigrationDataTransferMediumDetailOutput) SecretAccessKey() pulumi.Str
 	return o.ApplyT(func(v GetMigrationDataTransferMediumDetail) string { return v.SecretAccessKey }).(pulumi.StringOutput)
 }
 
+// [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+func (o GetMigrationDataTransferMediumDetailOutput) SecretAccessKeySecretId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMigrationDataTransferMediumDetail) string { return v.SecretAccessKeySecretId }).(pulumi.StringOutput)
+}
+
 // OCID of the shared storage mount target
 func (o GetMigrationDataTransferMediumDetailOutput) SharedStorageMountTargetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationDataTransferMediumDetail) string { return v.SharedStorageMountTargetId }).(pulumi.StringOutput)
@@ -17876,6 +18006,16 @@ func (o GetMigrationDataTransferMediumDetailOutput) Sources() GetMigrationDataTr
 	return o.ApplyT(func(v GetMigrationDataTransferMediumDetail) []GetMigrationDataTransferMediumDetailSource {
 		return v.Sources
 	}).(GetMigrationDataTransferMediumDetailSourceArrayOutput)
+}
+
+// [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+func (o GetMigrationDataTransferMediumDetailOutput) StorageAccountKeySecretId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMigrationDataTransferMediumDetail) string { return v.StorageAccountKeySecretId }).(pulumi.StringOutput)
+}
+
+// Azure Storage account name.
+func (o GetMigrationDataTransferMediumDetailOutput) StorageAccountName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMigrationDataTransferMediumDetail) string { return v.StorageAccountName }).(pulumi.StringOutput)
 }
 
 // Optional additional properties for dump transfer in source or target host. Default kind is CURL.
@@ -21916,6 +22056,10 @@ func (o GetMigrationsAdvisorSettingArrayOutput) Index(i pulumi.IntInput) GetMigr
 type GetMigrationsDataTransferMediumDetail struct {
 	// AWS access key credentials identifier Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
 	AccessKeyId string `pulumi:"accessKeyId"`
+	// Bucket name.
+	Bucket string `pulumi:"bucket"`
+	// Azure Blob container name.
+	ContainerName string `pulumi:"containerName"`
 	// Name of directory object in database
 	Name string `pulumi:"name"`
 	// In lieu of a network database link, Oracle Cloud Infrastructure Object Storage bucket will be used to store Data Pump dump files for the migration. Additionally, it can be specified alongside a database link data transfer medium.
@@ -21924,10 +22068,16 @@ type GetMigrationsDataTransferMediumDetail struct {
 	Region string `pulumi:"region"`
 	// AWS secret access key credentials Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
 	SecretAccessKey string `pulumi:"secretAccessKey"`
+	// [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+	SecretAccessKeySecretId string `pulumi:"secretAccessKeySecretId"`
 	// OCID of the shared storage mount target
 	SharedStorageMountTargetId string `pulumi:"sharedStorageMountTargetId"`
 	// Optional additional properties for dump transfer in source or target host. Default kind is CURL.
 	Sources []GetMigrationsDataTransferMediumDetailSource `pulumi:"sources"`
+	// [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+	StorageAccountKeySecretId string `pulumi:"storageAccountKeySecretId"`
+	// Azure Storage account name.
+	StorageAccountName string `pulumi:"storageAccountName"`
 	// Optional additional properties for dump transfer in source or target host. Default kind is CURL.
 	Targets []GetMigrationsDataTransferMediumDetailTarget `pulumi:"targets"`
 	// The type of the migration to be performed. Example: ONLINE if no downtime is preferred for a migration. This method uses Oracle GoldenGate for replication.
@@ -21948,6 +22098,10 @@ type GetMigrationsDataTransferMediumDetailInput interface {
 type GetMigrationsDataTransferMediumDetailArgs struct {
 	// AWS access key credentials identifier Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
 	AccessKeyId pulumi.StringInput `pulumi:"accessKeyId"`
+	// Bucket name.
+	Bucket pulumi.StringInput `pulumi:"bucket"`
+	// Azure Blob container name.
+	ContainerName pulumi.StringInput `pulumi:"containerName"`
 	// Name of directory object in database
 	Name pulumi.StringInput `pulumi:"name"`
 	// In lieu of a network database link, Oracle Cloud Infrastructure Object Storage bucket will be used to store Data Pump dump files for the migration. Additionally, it can be specified alongside a database link data transfer medium.
@@ -21956,10 +22110,16 @@ type GetMigrationsDataTransferMediumDetailArgs struct {
 	Region pulumi.StringInput `pulumi:"region"`
 	// AWS secret access key credentials Details: https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys
 	SecretAccessKey pulumi.StringInput `pulumi:"secretAccessKey"`
+	// [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+	SecretAccessKeySecretId pulumi.StringInput `pulumi:"secretAccessKeySecretId"`
 	// OCID of the shared storage mount target
 	SharedStorageMountTargetId pulumi.StringInput `pulumi:"sharedStorageMountTargetId"`
 	// Optional additional properties for dump transfer in source or target host. Default kind is CURL.
 	Sources GetMigrationsDataTransferMediumDetailSourceArrayInput `pulumi:"sources"`
+	// [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+	StorageAccountKeySecretId pulumi.StringInput `pulumi:"storageAccountKeySecretId"`
+	// Azure Storage account name.
+	StorageAccountName pulumi.StringInput `pulumi:"storageAccountName"`
 	// Optional additional properties for dump transfer in source or target host. Default kind is CURL.
 	Targets GetMigrationsDataTransferMediumDetailTargetArrayInput `pulumi:"targets"`
 	// The type of the migration to be performed. Example: ONLINE if no downtime is preferred for a migration. This method uses Oracle GoldenGate for replication.
@@ -22022,6 +22182,16 @@ func (o GetMigrationsDataTransferMediumDetailOutput) AccessKeyId() pulumi.String
 	return o.ApplyT(func(v GetMigrationsDataTransferMediumDetail) string { return v.AccessKeyId }).(pulumi.StringOutput)
 }
 
+// Bucket name.
+func (o GetMigrationsDataTransferMediumDetailOutput) Bucket() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMigrationsDataTransferMediumDetail) string { return v.Bucket }).(pulumi.StringOutput)
+}
+
+// Azure Blob container name.
+func (o GetMigrationsDataTransferMediumDetailOutput) ContainerName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMigrationsDataTransferMediumDetail) string { return v.ContainerName }).(pulumi.StringOutput)
+}
+
 // Name of directory object in database
 func (o GetMigrationsDataTransferMediumDetailOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationsDataTransferMediumDetail) string { return v.Name }).(pulumi.StringOutput)
@@ -22044,6 +22214,11 @@ func (o GetMigrationsDataTransferMediumDetailOutput) SecretAccessKey() pulumi.St
 	return o.ApplyT(func(v GetMigrationsDataTransferMediumDetail) string { return v.SecretAccessKey }).(pulumi.StringOutput)
 }
 
+// [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+func (o GetMigrationsDataTransferMediumDetailOutput) SecretAccessKeySecretId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMigrationsDataTransferMediumDetail) string { return v.SecretAccessKeySecretId }).(pulumi.StringOutput)
+}
+
 // OCID of the shared storage mount target
 func (o GetMigrationsDataTransferMediumDetailOutput) SharedStorageMountTargetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMigrationsDataTransferMediumDetail) string { return v.SharedStorageMountTargetId }).(pulumi.StringOutput)
@@ -22054,6 +22229,16 @@ func (o GetMigrationsDataTransferMediumDetailOutput) Sources() GetMigrationsData
 	return o.ApplyT(func(v GetMigrationsDataTransferMediumDetail) []GetMigrationsDataTransferMediumDetailSource {
 		return v.Sources
 	}).(GetMigrationsDataTransferMediumDetailSourceArrayOutput)
+}
+
+// [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+func (o GetMigrationsDataTransferMediumDetailOutput) StorageAccountKeySecretId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMigrationsDataTransferMediumDetail) string { return v.StorageAccountKeySecretId }).(pulumi.StringOutput)
+}
+
+// Azure Storage account name.
+func (o GetMigrationsDataTransferMediumDetailOutput) StorageAccountName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetMigrationsDataTransferMediumDetail) string { return v.StorageAccountName }).(pulumi.StringOutput)
 }
 
 // Optional additional properties for dump transfer in source or target host. Default kind is CURL.

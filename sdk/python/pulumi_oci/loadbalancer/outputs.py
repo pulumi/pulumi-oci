@@ -23,9 +23,11 @@ __all__ = [
     'BackendSetSslConfiguration',
     'ListenerConnectionConfiguration',
     'ListenerSslConfiguration',
+    'LoadBalancerIcmpConfig',
     'LoadBalancerIpAddressDetail',
     'LoadBalancerIpAddressDetailReservedIp',
     'LoadBalancerReservedIp',
+    'LoadBalancerReservedIpAddress',
     'LoadBalancerRoutingPolicyRule',
     'LoadBalancerRoutingPolicyRuleAction',
     'LoadBalancerShapeDetails',
@@ -63,9 +65,11 @@ __all__ = [
     'GetLoadBalancerRoutingPolicyRuleActionResult',
     'GetLoadBalancersFilterResult',
     'GetLoadBalancersLoadBalancerResult',
+    'GetLoadBalancersLoadBalancerIcmpConfigResult',
     'GetLoadBalancersLoadBalancerIpAddressDetailResult',
     'GetLoadBalancersLoadBalancerIpAddressDetailReservedIpResult',
     'GetLoadBalancersLoadBalancerReservedIpResult',
+    'GetLoadBalancersLoadBalancerReservedIpAddressResult',
     'GetLoadBalancersLoadBalancerShapeDetailResult',
     'GetPathRouteSetsFilterResult',
     'GetPathRouteSetsPathRouteSetResult',
@@ -1175,6 +1179,60 @@ class ListenerSslConfiguration(dict):
 
 
 @pulumi.output_type
+class LoadBalancerIcmpConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "icmpBackendSetNames":
+            suggest = "icmp_backend_set_names"
+        elif key == "icmpResponseBasedOn":
+            suggest = "icmp_response_based_on"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in LoadBalancerIcmpConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        LoadBalancerIcmpConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        LoadBalancerIcmpConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 icmp_backend_set_names: Optional[Sequence[_builtins.str]] = None,
+                 icmp_response_based_on: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] icmp_backend_set_names: The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+        :param _builtins.str icmp_response_based_on: The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+               * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+               * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+        """
+        if icmp_backend_set_names is not None:
+            pulumi.set(__self__, "icmp_backend_set_names", icmp_backend_set_names)
+        if icmp_response_based_on is not None:
+            pulumi.set(__self__, "icmp_response_based_on", icmp_response_based_on)
+
+    @_builtins.property
+    @pulumi.getter(name="icmpBackendSetNames")
+    def icmp_backend_set_names(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+        """
+        return pulumi.get(self, "icmp_backend_set_names")
+
+    @_builtins.property
+    @pulumi.getter(name="icmpResponseBasedOn")
+    def icmp_response_based_on(self) -> Optional[_builtins.str]:
+        """
+        The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+        * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+        * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+        """
+        return pulumi.get(self, "icmp_response_based_on")
+
+
+@pulumi.output_type
 class LoadBalancerIpAddressDetail(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -1294,6 +1352,25 @@ class LoadBalancerReservedIp(dict):
         Private IP Example: "ocid1.privateip.oc1.phx.unique_ID"
 
         IPV6 example: "ocid1.ipv6.oc1.phx.unique_ID" Ocid of the pre-created public IP that should be attached to this load balancer. The public IP will be attached to a private IP. **Note** If public IP resource is present in the config, the pulumi preview will throw `After applying this step and refreshing, the plan was not empty` error, and `private_ip_id` needs to be added as an input argument to the public IP resource block or ignore from its lifecycle as shown in examples to resolve this error.
+        """
+        return pulumi.get(self, "id")
+
+
+@pulumi.output_type
+class LoadBalancerReservedIpAddress(dict):
+    def __init__(__self__, *,
+                 id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str id: Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> Optional[_builtins.str]:
+        """
+        Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
         """
         return pulumi.get(self, "id")
 
@@ -3830,6 +3907,8 @@ class GetLoadBalancersLoadBalancerResult(dict):
                  defined_tags: Mapping[str, _builtins.str],
                  display_name: _builtins.str,
                  freeform_tags: Mapping[str, _builtins.str],
+                 icmp_backend_set_names: Sequence[_builtins.str],
+                 icmp_configs: Sequence['outputs.GetLoadBalancersLoadBalancerIcmpConfigResult'],
                  id: _builtins.str,
                  ip_address_details: Sequence['outputs.GetLoadBalancersLoadBalancerIpAddressDetailResult'],
                  ip_addresses: Sequence[_builtins.str],
@@ -3840,6 +3919,7 @@ class GetLoadBalancersLoadBalancerResult(dict):
                  is_request_id_enabled: _builtins.bool,
                  network_security_group_ids: Sequence[_builtins.str],
                  request_id_header: _builtins.str,
+                 reserved_ip_addresses: Sequence['outputs.GetLoadBalancersLoadBalancerReservedIpAddressResult'],
                  reserved_ips: Sequence['outputs.GetLoadBalancersLoadBalancerReservedIpResult'],
                  security_attributes: Mapping[str, _builtins.str],
                  shape: _builtins.str,
@@ -3853,6 +3933,8 @@ class GetLoadBalancersLoadBalancerResult(dict):
         :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
         :param _builtins.str display_name: A filter to return only resources that match the given display name exactly.  Example: `example_load_balancer`
         :param Mapping[str, _builtins.str] freeform_tags: Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
+        :param Sequence[_builtins.str] icmp_backend_set_names: The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+        :param Sequence['GetLoadBalancersLoadBalancerIcmpConfigArgs'] icmp_configs: The ICMP ping response configuration for the load balancer.
         :param _builtins.str id: Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
         :param Sequence['GetLoadBalancersLoadBalancerIpAddressDetailArgs'] ip_address_details: An array of IP addresses.
         :param Sequence[_builtins.str] ip_addresses: An array of IP addresses. Deprecated: use ip_address_details instead.
@@ -3861,6 +3943,7 @@ class GetLoadBalancersLoadBalancerResult(dict):
         :param _builtins.bool is_request_id_enabled: Whether or not the load balancer has the Request Id feature enabled for HTTP listeners.
         :param Sequence[_builtins.str] network_security_group_ids: An array of NSG [OCIDs](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) associated with the load balancer.
         :param _builtins.str request_id_header: If isRequestIdEnabled is true then this field contains the name of the header field that contains the unique request id that is attached to every request from the load balancer to the load balancer backends and to every response from the load balancer.
+        :param Sequence['GetLoadBalancersLoadBalancerReservedIpAddressArgs'] reserved_ip_addresses: An array of reservedIP addresses.
         :param Mapping[str, _builtins.str] security_attributes: Extended Defined tags for ZPR for this resource. Each key is predefined and scoped to a namespace.  Example: `{"Oracle-ZPR": {"MaxEgressCount": {"value":"42","mode":"audit", "usagetype" : "zpr"}}}`
         :param _builtins.str shape: A template that determines the total pre-provisioned bandwidth (ingress plus egress). To get a list of available shapes, use the [ListShapes](https://docs.cloud.oracle.com/iaas/api/#/en/loadbalancer/20170115/LoadBalancerShape/ListShapes) operation.  Example: `100Mbps`
         :param Sequence['GetLoadBalancersLoadBalancerShapeDetailArgs'] shape_details: The configuration details to update load balancer to a different shape.
@@ -3873,6 +3956,8 @@ class GetLoadBalancersLoadBalancerResult(dict):
         pulumi.set(__self__, "defined_tags", defined_tags)
         pulumi.set(__self__, "display_name", display_name)
         pulumi.set(__self__, "freeform_tags", freeform_tags)
+        pulumi.set(__self__, "icmp_backend_set_names", icmp_backend_set_names)
+        pulumi.set(__self__, "icmp_configs", icmp_configs)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "ip_address_details", ip_address_details)
         pulumi.set(__self__, "ip_addresses", ip_addresses)
@@ -3883,6 +3968,7 @@ class GetLoadBalancersLoadBalancerResult(dict):
         pulumi.set(__self__, "is_request_id_enabled", is_request_id_enabled)
         pulumi.set(__self__, "network_security_group_ids", network_security_group_ids)
         pulumi.set(__self__, "request_id_header", request_id_header)
+        pulumi.set(__self__, "reserved_ip_addresses", reserved_ip_addresses)
         pulumi.set(__self__, "reserved_ips", reserved_ips)
         pulumi.set(__self__, "security_attributes", security_attributes)
         pulumi.set(__self__, "shape", shape)
@@ -3923,6 +4009,22 @@ class GetLoadBalancersLoadBalancerResult(dict):
         Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
         """
         return pulumi.get(self, "freeform_tags")
+
+    @_builtins.property
+    @pulumi.getter(name="icmpBackendSetNames")
+    def icmp_backend_set_names(self) -> Sequence[_builtins.str]:
+        """
+        The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+        """
+        return pulumi.get(self, "icmp_backend_set_names")
+
+    @_builtins.property
+    @pulumi.getter(name="icmpConfigs")
+    def icmp_configs(self) -> Sequence['outputs.GetLoadBalancersLoadBalancerIcmpConfigResult']:
+        """
+        The ICMP ping response configuration for the load balancer.
+        """
+        return pulumi.get(self, "icmp_configs")
 
     @_builtins.property
     @pulumi.getter
@@ -4000,6 +4102,14 @@ class GetLoadBalancersLoadBalancerResult(dict):
         return pulumi.get(self, "request_id_header")
 
     @_builtins.property
+    @pulumi.getter(name="reservedIpAddresses")
+    def reserved_ip_addresses(self) -> Sequence['outputs.GetLoadBalancersLoadBalancerReservedIpAddressResult']:
+        """
+        An array of reservedIP addresses.
+        """
+        return pulumi.get(self, "reserved_ip_addresses")
+
+    @_builtins.property
     @pulumi.getter(name="reservedIps")
     def reserved_ips(self) -> Sequence['outputs.GetLoadBalancersLoadBalancerReservedIpResult']:
         return pulumi.get(self, "reserved_ips")
@@ -4062,6 +4172,39 @@ class GetLoadBalancersLoadBalancerResult(dict):
 
 
 @pulumi.output_type
+class GetLoadBalancersLoadBalancerIcmpConfigResult(dict):
+    def __init__(__self__, *,
+                 icmp_backend_set_names: Sequence[_builtins.str],
+                 icmp_response_based_on: _builtins.str):
+        """
+        :param Sequence[_builtins.str] icmp_backend_set_names: The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+        :param _builtins.str icmp_response_based_on: The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+               * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+               * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+        """
+        pulumi.set(__self__, "icmp_backend_set_names", icmp_backend_set_names)
+        pulumi.set(__self__, "icmp_response_based_on", icmp_response_based_on)
+
+    @_builtins.property
+    @pulumi.getter(name="icmpBackendSetNames")
+    def icmp_backend_set_names(self) -> Sequence[_builtins.str]:
+        """
+        The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+        """
+        return pulumi.get(self, "icmp_backend_set_names")
+
+    @_builtins.property
+    @pulumi.getter(name="icmpResponseBasedOn")
+    def icmp_response_based_on(self) -> _builtins.str:
+        """
+        The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+        * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+        * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+        """
+        return pulumi.get(self, "icmp_response_based_on")
+
+
+@pulumi.output_type
 class GetLoadBalancersLoadBalancerIpAddressDetailResult(dict):
     def __init__(__self__, *,
                  ip_address: _builtins.str,
@@ -4117,6 +4260,24 @@ class GetLoadBalancersLoadBalancerIpAddressDetailReservedIpResult(dict):
 
 @pulumi.output_type
 class GetLoadBalancersLoadBalancerReservedIpResult(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str):
+        """
+        :param _builtins.str id: Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
+        """
+        pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
+        """
+        return pulumi.get(self, "id")
+
+
+@pulumi.output_type
+class GetLoadBalancersLoadBalancerReservedIpAddressResult(dict):
     def __init__(__self__, *,
                  id: _builtins.str):
         """

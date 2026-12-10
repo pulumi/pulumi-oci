@@ -49,6 +49,8 @@ class BdsInstanceArgs:
                  kafka_broker_node: pulumi.Input[Optional['BdsInstanceKafkaBrokerNodeArgs']] = None,
                  kerberos_realm_name: pulumi.Input[Optional[_builtins.str]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 move_instances_into_capacity_reservation_trigger: pulumi.Input[Optional[_builtins.int]] = None,
+                 move_instances_out_of_capacity_reservation_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  network_config: pulumi.Input[Optional['BdsInstanceNetworkConfigArgs']] = None,
                  os_patch_version: pulumi.Input[Optional[_builtins.str]] = None,
                  remove_node: pulumi.Input[Optional[_builtins.str]] = None,
@@ -60,7 +62,7 @@ class BdsInstanceArgs:
         The set of arguments for constructing a BdsInstance resource.
 
         :param pulumi.Input[_builtins.str] cluster_public_key: The SSH public key used to authenticate the cluster connection.
-        :param pulumi.Input[_builtins.str] cluster_version: Version of the Hadoop distribution
+        :param pulumi.Input[_builtins.str] cluster_version: Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bds_cluster_version_summary` values supported by the service.
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) The OCID of the compartment
         :param pulumi.Input[_builtins.str] display_name: (Updatable) Name of the BDS instance
         :param pulumi.Input[_builtins.bool] is_high_availability: Boolean flag specifying whether or not the cluster is HA
@@ -81,15 +83,18 @@ class BdsInstanceArgs:
         :param pulumi.Input[_builtins.bool] is_cloud_sql_configured: (Updatable) Boolean flag specifying whether we configure Cloud SQL or not
         :param pulumi.Input[_builtins.bool] is_force_stop_jobs: (Updatable) When setting state as `INACTIVE` for stopping a cluster, setting this flag to true forcefully stops the bds instance.
         :param pulumi.Input[_builtins.bool] is_kafka_configured: Boolean flag specifying whether or not Kafka should be configured.
-        :param pulumi.Input[_builtins.bool] is_secret_reused: Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+        :param pulumi.Input[_builtins.bool] is_secret_reused: (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
         :param pulumi.Input['BdsInstanceKafkaBrokerNodeArgs'] kafka_broker_node: The kafka broker node in the BDS instance
         :param pulumi.Input[_builtins.str] kerberos_realm_name: The user-defined kerberos realm name.
         :param pulumi.Input[_builtins.str] kms_key_id: (Updatable) The OCID of the Key Management master encryption key.
+        :param pulumi.Input[_builtins.int] move_instances_into_capacity_reservation_trigger: (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+        :param pulumi.Input[_builtins.int] move_instances_out_of_capacity_reservation_trigger: (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
         :param pulumi.Input['BdsInstanceNetworkConfigArgs'] network_config: Additional configuration of the user's network.
-        :param pulumi.Input[_builtins.str] os_patch_version: (Updatable) The version of the patch to be updated.
+        :param pulumi.Input[_builtins.str] os_patch_version: (Updatable) The version of the patch to be updated. To patch a selected node, use `BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `node_ids`.
         :param pulumi.Input[_builtins.str] remove_node: (Updatable) An optional property when used triggers Remove Node from an Active Cluster. Takes the node ocid as input
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] remove_nodes: (Updatable) A list of node OCIDs to remove from an active cluster.
         :param pulumi.Input[_builtins.str] secret_id: (Updatable) The secretId for the clusterAdminPassword.
-        :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+        :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
         """
         pulumi.set(__self__, "cluster_public_key", cluster_public_key)
         pulumi.set(__self__, "cluster_version", cluster_version)
@@ -138,6 +143,10 @@ class BdsInstanceArgs:
             pulumi.set(__self__, "kerberos_realm_name", kerberos_realm_name)
         if kms_key_id is not None:
             pulumi.set(__self__, "kms_key_id", kms_key_id)
+        if move_instances_into_capacity_reservation_trigger is not None:
+            pulumi.set(__self__, "move_instances_into_capacity_reservation_trigger", move_instances_into_capacity_reservation_trigger)
+        if move_instances_out_of_capacity_reservation_trigger is not None:
+            pulumi.set(__self__, "move_instances_out_of_capacity_reservation_trigger", move_instances_out_of_capacity_reservation_trigger)
         if network_config is not None:
             pulumi.set(__self__, "network_config", network_config)
         if os_patch_version is not None:
@@ -169,7 +178,7 @@ class BdsInstanceArgs:
     @pulumi.getter(name="clusterVersion")
     def cluster_version(self) -> pulumi.Input[_builtins.str]:
         """
-        Version of the Hadoop distribution
+        Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bds_cluster_version_summary` values supported by the service.
         """
         return pulumi.get(self, "cluster_version")
 
@@ -439,7 +448,7 @@ class BdsInstanceArgs:
     @pulumi.getter(name="isSecretReused")
     def is_secret_reused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+        (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
         """
         return pulumi.get(self, "is_secret_reused")
 
@@ -484,6 +493,30 @@ class BdsInstanceArgs:
         pulumi.set(self, "kms_key_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="moveInstancesIntoCapacityReservationTrigger")
+    def move_instances_into_capacity_reservation_trigger(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+        """
+        return pulumi.get(self, "move_instances_into_capacity_reservation_trigger")
+
+    @move_instances_into_capacity_reservation_trigger.setter
+    def move_instances_into_capacity_reservation_trigger(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "move_instances_into_capacity_reservation_trigger", value)
+
+    @_builtins.property
+    @pulumi.getter(name="moveInstancesOutOfCapacityReservationTrigger")
+    def move_instances_out_of_capacity_reservation_trigger(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+        """
+        return pulumi.get(self, "move_instances_out_of_capacity_reservation_trigger")
+
+    @move_instances_out_of_capacity_reservation_trigger.setter
+    def move_instances_out_of_capacity_reservation_trigger(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "move_instances_out_of_capacity_reservation_trigger", value)
+
+    @_builtins.property
     @pulumi.getter(name="networkConfig")
     def network_config(self) -> pulumi.Input[Optional['BdsInstanceNetworkConfigArgs']]:
         """
@@ -499,7 +532,7 @@ class BdsInstanceArgs:
     @pulumi.getter(name="osPatchVersion")
     def os_patch_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Updatable) The version of the patch to be updated.
+        (Updatable) The version of the patch to be updated. To patch a selected node, use `BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `node_ids`.
         """
         return pulumi.get(self, "os_patch_version")
 
@@ -522,6 +555,9 @@ class BdsInstanceArgs:
     @_builtins.property
     @pulumi.getter(name="removeNodes")
     def remove_nodes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) A list of node OCIDs to remove from an active cluster.
+        """
         return pulumi.get(self, "remove_nodes")
 
     @remove_nodes.setter
@@ -553,7 +589,7 @@ class BdsInstanceArgs:
     @pulumi.getter
     def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+        (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
         """
         return pulumi.get(self, "state")
 
@@ -593,6 +629,8 @@ class _BdsInstanceState:
                  kerberos_realm_name: pulumi.Input[Optional[_builtins.str]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  master_node: pulumi.Input[Optional['BdsInstanceMasterNodeArgs']] = None,
+                 move_instances_into_capacity_reservation_trigger: pulumi.Input[Optional[_builtins.int]] = None,
+                 move_instances_out_of_capacity_reservation_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  network_config: pulumi.Input[Optional['BdsInstanceNetworkConfigArgs']] = None,
                  nodes: pulumi.Input[Optional[Sequence[pulumi.Input['BdsInstanceNodeArgs']]]] = None,
                  number_of_nodes: pulumi.Input[Optional[_builtins.int]] = None,
@@ -619,7 +657,7 @@ class _BdsInstanceState:
         :param pulumi.Input[Sequence[pulumi.Input['BdsInstanceClusterDetailArgs']]] cluster_details: Specific info about a Hadoop cluster
         :param pulumi.Input[_builtins.str] cluster_profile: Profile of the Big Data Service cluster.
         :param pulumi.Input[_builtins.str] cluster_public_key: The SSH public key used to authenticate the cluster connection.
-        :param pulumi.Input[_builtins.str] cluster_version: Version of the Hadoop distribution
+        :param pulumi.Input[_builtins.str] cluster_version: Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bds_cluster_version_summary` values supported by the service.
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) The OCID of the compartment
         :param pulumi.Input['BdsInstanceComputeOnlyWorkerNodeArgs'] compute_only_worker_node: The compute-only worker node in the BDS instance
         :param pulumi.Input[_builtins.str] created_by: The user who created the cluster.
@@ -631,20 +669,23 @@ class _BdsInstanceState:
         :param pulumi.Input[_builtins.bool] is_force_stop_jobs: (Updatable) When setting state as `INACTIVE` for stopping a cluster, setting this flag to true forcefully stops the bds instance.
         :param pulumi.Input[_builtins.bool] is_high_availability: Boolean flag specifying whether or not the cluster is HA
         :param pulumi.Input[_builtins.bool] is_kafka_configured: Boolean flag specifying whether or not Kafka should be configured.
-        :param pulumi.Input[_builtins.bool] is_secret_reused: Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+        :param pulumi.Input[_builtins.bool] is_secret_reused: (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
         :param pulumi.Input[_builtins.bool] is_secure: Boolean flag specifying whether or not the cluster should be setup as secure.
         :param pulumi.Input['BdsInstanceKafkaBrokerNodeArgs'] kafka_broker_node: The kafka broker node in the BDS instance
         :param pulumi.Input[_builtins.str] kerberos_realm_name: The user-defined kerberos realm name.
         :param pulumi.Input[_builtins.str] kms_key_id: (Updatable) The OCID of the Key Management master encryption key.
         :param pulumi.Input['BdsInstanceMasterNodeArgs'] master_node: The master node in the BDS instance
+        :param pulumi.Input[_builtins.int] move_instances_into_capacity_reservation_trigger: (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+        :param pulumi.Input[_builtins.int] move_instances_out_of_capacity_reservation_trigger: (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
         :param pulumi.Input['BdsInstanceNetworkConfigArgs'] network_config: Additional configuration of the user's network.
-        :param pulumi.Input[Sequence[pulumi.Input['BdsInstanceNodeArgs']]] nodes: The list of nodes in the Big Data Service cluster.
+        :param pulumi.Input[Sequence[pulumi.Input['BdsInstanceNodeArgs']]] nodes: The list of nodes in the cluster.
         :param pulumi.Input[_builtins.int] number_of_nodes: The number of nodes that form the cluster.
         :param pulumi.Input[_builtins.int] number_of_nodes_requiring_maintenance_reboot: Number of nodes that require a maintenance reboot
-        :param pulumi.Input[_builtins.str] os_patch_version: (Updatable) The version of the patch to be updated.
+        :param pulumi.Input[_builtins.str] os_patch_version: (Updatable) The version of the patch to be updated. To patch a selected node, use `BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `node_ids`.
         :param pulumi.Input[_builtins.str] remove_node: (Updatable) An optional property when used triggers Remove Node from an Active Cluster. Takes the node ocid as input
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] remove_nodes: (Updatable) A list of node OCIDs to remove from an active cluster.
         :param pulumi.Input[_builtins.str] secret_id: (Updatable) The secretId for the clusterAdminPassword.
-        :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+        :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
         :param pulumi.Input[_builtins.str] time_created: The time the cluster was created, shown as an RFC 3339 formatted datetime string.
         :param pulumi.Input[_builtins.str] time_earliest_certificate_expiration: The earliest time of certificate expiration date across the certificates of all current nodes under this cluster.
         :param pulumi.Input[_builtins.str] time_updated: The time the cluster was updated, shown as an RFC 3339 formatted datetime string.
@@ -707,6 +748,10 @@ class _BdsInstanceState:
             pulumi.set(__self__, "kms_key_id", kms_key_id)
         if master_node is not None:
             pulumi.set(__self__, "master_node", master_node)
+        if move_instances_into_capacity_reservation_trigger is not None:
+            pulumi.set(__self__, "move_instances_into_capacity_reservation_trigger", move_instances_into_capacity_reservation_trigger)
+        if move_instances_out_of_capacity_reservation_trigger is not None:
+            pulumi.set(__self__, "move_instances_out_of_capacity_reservation_trigger", move_instances_out_of_capacity_reservation_trigger)
         if network_config is not None:
             pulumi.set(__self__, "network_config", network_config)
         if nodes is not None:
@@ -838,7 +883,7 @@ class _BdsInstanceState:
     @pulumi.getter(name="clusterVersion")
     def cluster_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Version of the Hadoop distribution
+        Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bds_cluster_version_summary` values supported by the service.
         """
         return pulumi.get(self, "cluster_version")
 
@@ -1000,7 +1045,7 @@ class _BdsInstanceState:
     @pulumi.getter(name="isSecretReused")
     def is_secret_reused(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+        (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
         """
         return pulumi.get(self, "is_secret_reused")
 
@@ -1069,6 +1114,30 @@ class _BdsInstanceState:
         pulumi.set(self, "master_node", value)
 
     @_builtins.property
+    @pulumi.getter(name="moveInstancesIntoCapacityReservationTrigger")
+    def move_instances_into_capacity_reservation_trigger(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+        """
+        return pulumi.get(self, "move_instances_into_capacity_reservation_trigger")
+
+    @move_instances_into_capacity_reservation_trigger.setter
+    def move_instances_into_capacity_reservation_trigger(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "move_instances_into_capacity_reservation_trigger", value)
+
+    @_builtins.property
+    @pulumi.getter(name="moveInstancesOutOfCapacityReservationTrigger")
+    def move_instances_out_of_capacity_reservation_trigger(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+        """
+        return pulumi.get(self, "move_instances_out_of_capacity_reservation_trigger")
+
+    @move_instances_out_of_capacity_reservation_trigger.setter
+    def move_instances_out_of_capacity_reservation_trigger(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "move_instances_out_of_capacity_reservation_trigger", value)
+
+    @_builtins.property
     @pulumi.getter(name="networkConfig")
     def network_config(self) -> pulumi.Input[Optional['BdsInstanceNetworkConfigArgs']]:
         """
@@ -1084,7 +1153,7 @@ class _BdsInstanceState:
     @pulumi.getter
     def nodes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['BdsInstanceNodeArgs']]]]:
         """
-        The list of nodes in the Big Data Service cluster.
+        The list of nodes in the cluster.
         """
         return pulumi.get(self, "nodes")
 
@@ -1120,7 +1189,7 @@ class _BdsInstanceState:
     @pulumi.getter(name="osPatchVersion")
     def os_patch_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Updatable) The version of the patch to be updated.
+        (Updatable) The version of the patch to be updated. To patch a selected node, use `BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `node_ids`.
         """
         return pulumi.get(self, "os_patch_version")
 
@@ -1143,6 +1212,9 @@ class _BdsInstanceState:
     @_builtins.property
     @pulumi.getter(name="removeNodes")
     def remove_nodes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) A list of node OCIDs to remove from an active cluster.
+        """
         return pulumi.get(self, "remove_nodes")
 
     @remove_nodes.setter
@@ -1174,7 +1246,7 @@ class _BdsInstanceState:
     @pulumi.getter
     def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+        (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
         """
         return pulumi.get(self, "state")
 
@@ -1275,6 +1347,8 @@ class BdsInstance(pulumi.CustomResource):
                  kerberos_realm_name: pulumi.Input[Optional[_builtins.str]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  master_node: pulumi.Input[Optional[Union['BdsInstanceMasterNodeArgs', 'BdsInstanceMasterNodeArgsDict', 'outputs.BdsInstanceMasterNode']]] = None,
+                 move_instances_into_capacity_reservation_trigger: pulumi.Input[Optional[_builtins.int]] = None,
+                 move_instances_out_of_capacity_reservation_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  network_config: pulumi.Input[Optional[Union['BdsInstanceNetworkConfigArgs', 'BdsInstanceNetworkConfigArgsDict', 'outputs.BdsInstanceNetworkConfig']]] = None,
                  os_patch_version: pulumi.Input[Optional[_builtins.str]] = None,
                  remove_node: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1381,6 +1455,8 @@ class BdsInstance(pulumi.CustomResource):
                 "bds_version": bds_instance_bds_cluster_version_summary_bds_version,
                 "odh_version": bds_instance_bds_cluster_version_summary_odh_version,
             },
+            move_instances_into_capacity_reservation_trigger=0,
+            move_instances_out_of_capacity_reservation_trigger=0,
             bootstrap_script_url=bds_instance_bootstrap_script_url,
             cluster_profile=bds_instance_cluster_profile,
             defined_tags=bds_instance_defined_tags,
@@ -1413,7 +1489,7 @@ class BdsInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cluster_admin_password: (Updatable) Base-64 encoded password for the cluster (and Cloudera Manager) admin user. Not required if the secretId is specified.
         :param pulumi.Input[_builtins.str] cluster_profile: Profile of the Big Data Service cluster.
         :param pulumi.Input[_builtins.str] cluster_public_key: The SSH public key used to authenticate the cluster connection.
-        :param pulumi.Input[_builtins.str] cluster_version: Version of the Hadoop distribution
+        :param pulumi.Input[_builtins.str] cluster_version: Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bds_cluster_version_summary` values supported by the service.
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) The OCID of the compartment
         :param pulumi.Input[Union['BdsInstanceComputeOnlyWorkerNodeArgs', 'BdsInstanceComputeOnlyWorkerNodeArgsDict', 'outputs.BdsInstanceComputeOnlyWorkerNode']] compute_only_worker_node: The compute-only worker node in the BDS instance
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
@@ -1424,17 +1500,20 @@ class BdsInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] is_force_stop_jobs: (Updatable) When setting state as `INACTIVE` for stopping a cluster, setting this flag to true forcefully stops the bds instance.
         :param pulumi.Input[_builtins.bool] is_high_availability: Boolean flag specifying whether or not the cluster is HA
         :param pulumi.Input[_builtins.bool] is_kafka_configured: Boolean flag specifying whether or not Kafka should be configured.
-        :param pulumi.Input[_builtins.bool] is_secret_reused: Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+        :param pulumi.Input[_builtins.bool] is_secret_reused: (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
         :param pulumi.Input[_builtins.bool] is_secure: Boolean flag specifying whether or not the cluster should be setup as secure.
         :param pulumi.Input[Union['BdsInstanceKafkaBrokerNodeArgs', 'BdsInstanceKafkaBrokerNodeArgsDict', 'outputs.BdsInstanceKafkaBrokerNode']] kafka_broker_node: The kafka broker node in the BDS instance
         :param pulumi.Input[_builtins.str] kerberos_realm_name: The user-defined kerberos realm name.
         :param pulumi.Input[_builtins.str] kms_key_id: (Updatable) The OCID of the Key Management master encryption key.
         :param pulumi.Input[Union['BdsInstanceMasterNodeArgs', 'BdsInstanceMasterNodeArgsDict', 'outputs.BdsInstanceMasterNode']] master_node: The master node in the BDS instance
+        :param pulumi.Input[_builtins.int] move_instances_into_capacity_reservation_trigger: (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+        :param pulumi.Input[_builtins.int] move_instances_out_of_capacity_reservation_trigger: (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
         :param pulumi.Input[Union['BdsInstanceNetworkConfigArgs', 'BdsInstanceNetworkConfigArgsDict', 'outputs.BdsInstanceNetworkConfig']] network_config: Additional configuration of the user's network.
-        :param pulumi.Input[_builtins.str] os_patch_version: (Updatable) The version of the patch to be updated.
+        :param pulumi.Input[_builtins.str] os_patch_version: (Updatable) The version of the patch to be updated. To patch a selected node, use `BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `node_ids`.
         :param pulumi.Input[_builtins.str] remove_node: (Updatable) An optional property when used triggers Remove Node from an Active Cluster. Takes the node ocid as input
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] remove_nodes: (Updatable) A list of node OCIDs to remove from an active cluster.
         :param pulumi.Input[_builtins.str] secret_id: (Updatable) The secretId for the clusterAdminPassword.
-        :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+        :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
         :param pulumi.Input[Union['BdsInstanceUtilNodeArgs', 'BdsInstanceUtilNodeArgsDict', 'outputs.BdsInstanceUtilNode']] util_node: The utility node in the BDS instance
         :param pulumi.Input[Union['BdsInstanceWorkerNodeArgs', 'BdsInstanceWorkerNodeArgsDict', 'outputs.BdsInstanceWorkerNode']] worker_node: The worker node in the BDS instance
         """
@@ -1540,6 +1619,8 @@ class BdsInstance(pulumi.CustomResource):
                 "bds_version": bds_instance_bds_cluster_version_summary_bds_version,
                 "odh_version": bds_instance_bds_cluster_version_summary_odh_version,
             },
+            move_instances_into_capacity_reservation_trigger=0,
+            move_instances_out_of_capacity_reservation_trigger=0,
             bootstrap_script_url=bds_instance_bootstrap_script_url,
             cluster_profile=bds_instance_cluster_profile,
             defined_tags=bds_instance_defined_tags,
@@ -1604,6 +1685,8 @@ class BdsInstance(pulumi.CustomResource):
                  kerberos_realm_name: pulumi.Input[Optional[_builtins.str]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  master_node: pulumi.Input[Optional[Union['BdsInstanceMasterNodeArgs', 'BdsInstanceMasterNodeArgsDict', 'outputs.BdsInstanceMasterNode']]] = None,
+                 move_instances_into_capacity_reservation_trigger: pulumi.Input[Optional[_builtins.int]] = None,
+                 move_instances_out_of_capacity_reservation_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  network_config: pulumi.Input[Optional[Union['BdsInstanceNetworkConfigArgs', 'BdsInstanceNetworkConfigArgsDict', 'outputs.BdsInstanceNetworkConfig']]] = None,
                  os_patch_version: pulumi.Input[Optional[_builtins.str]] = None,
                  remove_node: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1662,6 +1745,8 @@ class BdsInstance(pulumi.CustomResource):
             if master_node is None and not opts.urn:
                 raise TypeError("Missing required property 'master_node'")
             __props__.__dict__["master_node"] = master_node
+            __props__.__dict__["move_instances_into_capacity_reservation_trigger"] = move_instances_into_capacity_reservation_trigger
+            __props__.__dict__["move_instances_out_of_capacity_reservation_trigger"] = move_instances_out_of_capacity_reservation_trigger
             __props__.__dict__["network_config"] = network_config
             __props__.__dict__["os_patch_version"] = os_patch_version
             __props__.__dict__["remove_node"] = remove_node
@@ -1723,6 +1808,8 @@ class BdsInstance(pulumi.CustomResource):
             kerberos_realm_name: pulumi.Input[Optional[_builtins.str]] = None,
             kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
             master_node: pulumi.Input[Optional[Union['BdsInstanceMasterNodeArgs', 'BdsInstanceMasterNodeArgsDict', 'outputs.BdsInstanceMasterNode']]] = None,
+            move_instances_into_capacity_reservation_trigger: pulumi.Input[Optional[_builtins.int]] = None,
+            move_instances_out_of_capacity_reservation_trigger: pulumi.Input[Optional[_builtins.int]] = None,
             network_config: pulumi.Input[Optional[Union['BdsInstanceNetworkConfigArgs', 'BdsInstanceNetworkConfigArgsDict', 'outputs.BdsInstanceNetworkConfig']]] = None,
             nodes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BdsInstanceNodeArgs', 'BdsInstanceNodeArgsDict', 'outputs.BdsInstanceNode']]]]] = None,
             number_of_nodes: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1753,7 +1840,7 @@ class BdsInstance(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['BdsInstanceClusterDetailArgs', 'BdsInstanceClusterDetailArgsDict', 'outputs.BdsInstanceClusterDetail']]]] cluster_details: Specific info about a Hadoop cluster
         :param pulumi.Input[_builtins.str] cluster_profile: Profile of the Big Data Service cluster.
         :param pulumi.Input[_builtins.str] cluster_public_key: The SSH public key used to authenticate the cluster connection.
-        :param pulumi.Input[_builtins.str] cluster_version: Version of the Hadoop distribution
+        :param pulumi.Input[_builtins.str] cluster_version: Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bds_cluster_version_summary` values supported by the service.
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) The OCID of the compartment
         :param pulumi.Input[Union['BdsInstanceComputeOnlyWorkerNodeArgs', 'BdsInstanceComputeOnlyWorkerNodeArgsDict', 'outputs.BdsInstanceComputeOnlyWorkerNode']] compute_only_worker_node: The compute-only worker node in the BDS instance
         :param pulumi.Input[_builtins.str] created_by: The user who created the cluster.
@@ -1765,20 +1852,23 @@ class BdsInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] is_force_stop_jobs: (Updatable) When setting state as `INACTIVE` for stopping a cluster, setting this flag to true forcefully stops the bds instance.
         :param pulumi.Input[_builtins.bool] is_high_availability: Boolean flag specifying whether or not the cluster is HA
         :param pulumi.Input[_builtins.bool] is_kafka_configured: Boolean flag specifying whether or not Kafka should be configured.
-        :param pulumi.Input[_builtins.bool] is_secret_reused: Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+        :param pulumi.Input[_builtins.bool] is_secret_reused: (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
         :param pulumi.Input[_builtins.bool] is_secure: Boolean flag specifying whether or not the cluster should be setup as secure.
         :param pulumi.Input[Union['BdsInstanceKafkaBrokerNodeArgs', 'BdsInstanceKafkaBrokerNodeArgsDict', 'outputs.BdsInstanceKafkaBrokerNode']] kafka_broker_node: The kafka broker node in the BDS instance
         :param pulumi.Input[_builtins.str] kerberos_realm_name: The user-defined kerberos realm name.
         :param pulumi.Input[_builtins.str] kms_key_id: (Updatable) The OCID of the Key Management master encryption key.
         :param pulumi.Input[Union['BdsInstanceMasterNodeArgs', 'BdsInstanceMasterNodeArgsDict', 'outputs.BdsInstanceMasterNode']] master_node: The master node in the BDS instance
+        :param pulumi.Input[_builtins.int] move_instances_into_capacity_reservation_trigger: (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+        :param pulumi.Input[_builtins.int] move_instances_out_of_capacity_reservation_trigger: (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
         :param pulumi.Input[Union['BdsInstanceNetworkConfigArgs', 'BdsInstanceNetworkConfigArgsDict', 'outputs.BdsInstanceNetworkConfig']] network_config: Additional configuration of the user's network.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['BdsInstanceNodeArgs', 'BdsInstanceNodeArgsDict', 'outputs.BdsInstanceNode']]]] nodes: The list of nodes in the Big Data Service cluster.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['BdsInstanceNodeArgs', 'BdsInstanceNodeArgsDict', 'outputs.BdsInstanceNode']]]] nodes: The list of nodes in the cluster.
         :param pulumi.Input[_builtins.int] number_of_nodes: The number of nodes that form the cluster.
         :param pulumi.Input[_builtins.int] number_of_nodes_requiring_maintenance_reboot: Number of nodes that require a maintenance reboot
-        :param pulumi.Input[_builtins.str] os_patch_version: (Updatable) The version of the patch to be updated.
+        :param pulumi.Input[_builtins.str] os_patch_version: (Updatable) The version of the patch to be updated. To patch a selected node, use `BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `node_ids`.
         :param pulumi.Input[_builtins.str] remove_node: (Updatable) An optional property when used triggers Remove Node from an Active Cluster. Takes the node ocid as input
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] remove_nodes: (Updatable) A list of node OCIDs to remove from an active cluster.
         :param pulumi.Input[_builtins.str] secret_id: (Updatable) The secretId for the clusterAdminPassword.
-        :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+        :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
         :param pulumi.Input[_builtins.str] time_created: The time the cluster was created, shown as an RFC 3339 formatted datetime string.
         :param pulumi.Input[_builtins.str] time_earliest_certificate_expiration: The earliest time of certificate expiration date across the certificates of all current nodes under this cluster.
         :param pulumi.Input[_builtins.str] time_updated: The time the cluster was updated, shown as an RFC 3339 formatted datetime string.
@@ -1817,6 +1907,8 @@ class BdsInstance(pulumi.CustomResource):
         __props__.__dict__["kerberos_realm_name"] = kerberos_realm_name
         __props__.__dict__["kms_key_id"] = kms_key_id
         __props__.__dict__["master_node"] = master_node
+        __props__.__dict__["move_instances_into_capacity_reservation_trigger"] = move_instances_into_capacity_reservation_trigger
+        __props__.__dict__["move_instances_out_of_capacity_reservation_trigger"] = move_instances_out_of_capacity_reservation_trigger
         __props__.__dict__["network_config"] = network_config
         __props__.__dict__["nodes"] = nodes
         __props__.__dict__["number_of_nodes"] = number_of_nodes
@@ -1865,6 +1957,8 @@ class BdsInstance(pulumi.CustomResource):
             kerberos_realm_name: pulumi.Input[Optional[_builtins.str]] = None,
             kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
             master_node: pulumi.Input[Optional[Union['BdsInstanceMasterNodeArgs', 'BdsInstanceMasterNodeArgsDict', 'outputs.BdsInstanceMasterNode']]] = None,
+            move_instances_into_capacity_reservation_trigger: pulumi.Input[Optional[_builtins.int]] = None,
+            move_instances_out_of_capacity_reservation_trigger: pulumi.Input[Optional[_builtins.int]] = None,
             network_config: pulumi.Input[Optional[Union['BdsInstanceNetworkConfigArgs', 'BdsInstanceNetworkConfigArgsDict', 'outputs.BdsInstanceNetworkConfig']]] = None,
             nodes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BdsInstanceNodeArgs', 'BdsInstanceNodeArgsDict', 'outputs.BdsInstanceNode']]]]] = None,
             number_of_nodes: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1909,6 +2003,8 @@ class BdsInstance(pulumi.CustomResource):
         __props__["kerberosRealmName"] = kerberos_realm_name
         __props__["kmsKeyId"] = kms_key_id
         __props__["masterNode"] = master_node
+        __props__["moveInstancesIntoCapacityReservationTrigger"] = move_instances_into_capacity_reservation_trigger
+        __props__["moveInstancesOutOfCapacityReservationTrigger"] = move_instances_out_of_capacity_reservation_trigger
         __props__["networkConfig"] = network_config
         __props__["nodes"] = nodes
         __props__["numberOfNodes"] = number_of_nodes
@@ -1994,7 +2090,7 @@ class BdsInstance(pulumi.CustomResource):
     @pulumi.getter(name="clusterVersion")
     def cluster_version(self) -> pulumi.Output[_builtins.str]:
         """
-        Version of the Hadoop distribution
+        Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bds_cluster_version_summary` values supported by the service.
         """
         return pulumi.get(self, "cluster_version")
 
@@ -2100,7 +2196,7 @@ class BdsInstance(pulumi.CustomResource):
     @pulumi.getter(name="isSecretReused")
     def is_secret_reused(self) -> pulumi.Output[_builtins.bool]:
         """
-        Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+        (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
         """
         return pulumi.get(self, "is_secret_reused")
 
@@ -2145,6 +2241,22 @@ class BdsInstance(pulumi.CustomResource):
         return pulumi.get(self, "master_node")
 
     @_builtins.property
+    @pulumi.getter(name="moveInstancesIntoCapacityReservationTrigger")
+    def move_instances_into_capacity_reservation_trigger(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+        """
+        return pulumi.get(self, "move_instances_into_capacity_reservation_trigger")
+
+    @_builtins.property
+    @pulumi.getter(name="moveInstancesOutOfCapacityReservationTrigger")
+    def move_instances_out_of_capacity_reservation_trigger(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+        """
+        return pulumi.get(self, "move_instances_out_of_capacity_reservation_trigger")
+
+    @_builtins.property
     @pulumi.getter(name="networkConfig")
     def network_config(self) -> pulumi.Output['outputs.BdsInstanceNetworkConfig']:
         """
@@ -2156,7 +2268,7 @@ class BdsInstance(pulumi.CustomResource):
     @pulumi.getter
     def nodes(self) -> pulumi.Output[Sequence['outputs.BdsInstanceNode']]:
         """
-        The list of nodes in the Big Data Service cluster.
+        The list of nodes in the cluster.
         """
         return pulumi.get(self, "nodes")
 
@@ -2180,7 +2292,7 @@ class BdsInstance(pulumi.CustomResource):
     @pulumi.getter(name="osPatchVersion")
     def os_patch_version(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        (Updatable) The version of the patch to be updated.
+        (Updatable) The version of the patch to be updated. To patch a selected node, use `BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `node_ids`.
         """
         return pulumi.get(self, "os_patch_version")
 
@@ -2195,6 +2307,9 @@ class BdsInstance(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="removeNodes")
     def remove_nodes(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        (Updatable) A list of node OCIDs to remove from an active cluster.
+        """
         return pulumi.get(self, "remove_nodes")
 
     @_builtins.property
@@ -2214,7 +2329,7 @@ class BdsInstance(pulumi.CustomResource):
     @pulumi.getter
     def state(self) -> pulumi.Output[_builtins.str]:
         """
-        (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+        (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
         """
         return pulumi.get(self, "state")
 

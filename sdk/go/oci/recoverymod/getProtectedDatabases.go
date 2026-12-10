@@ -33,7 +33,9 @@ import (
 //				BackupCloudLocation:     protectedDatabaseBackupCloudLocation,
 //				CompartmentId:           pulumi.StringRef(compartmentId),
 //				DisplayName:             pulumi.StringRef(protectedDatabaseDisplayName),
+//				Health:                  pulumi.StringRef(protectedDatabaseHealth),
 //				Id:                      pulumi.StringRef(protectedDatabaseId),
+//				IsRedoLogsEnabled:       pulumi.BoolRef(protectedDatabaseIsRedoLogsEnabled),
 //				ProtectionPolicyId:      pulumi.StringRef(testProtectionPolicy.Id),
 //				RecoveryServiceSubnetId: pulumi.StringRef(testRecoveryServiceSubnet.Id),
 //				State:                   pulumi.StringRef(protectedDatabaseState),
@@ -63,8 +65,12 @@ type GetProtectedDatabasesArgs struct {
 	// A filter to return only resources that match the entire 'displayname' given.
 	DisplayName *string                       `pulumi:"displayName"`
 	Filters     []GetProtectedDatabasesFilter `pulumi:"filters"`
+	// A filter to return only the resources that match the specified health.
+	Health *string `pulumi:"health"`
 	// The protected database OCID.
 	Id *string `pulumi:"id"`
+	// Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
+	IsRedoLogsEnabled *bool `pulumi:"isRedoLogsEnabled"`
 	// The protection policy OCID.
 	ProtectionPolicyId *string `pulumi:"protectionPolicyId"`
 	// The recovery service subnet OCID.
@@ -80,8 +86,12 @@ type GetProtectedDatabasesResult struct {
 	// The protected database name. You can change the displayName. Avoid entering confidential information.
 	DisplayName *string                       `pulumi:"displayName"`
 	Filters     []GetProtectedDatabasesFilter `pulumi:"filters"`
+	// Indicates the protection status of the database.
+	Health *string `pulumi:"health"`
 	// The OCID of the protected database.
 	Id *string `pulumi:"id"`
+	// The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+	IsRedoLogsEnabled *bool `pulumi:"isRedoLogsEnabled"`
 	// The list of protected_database_collection.
 	ProtectedDatabaseCollections []GetProtectedDatabasesProtectedDatabaseCollection `pulumi:"protectedDatabaseCollections"`
 	// The OCID of the protection policy associated with the protected database.
@@ -104,8 +114,12 @@ type GetProtectedDatabasesOutputArgs struct {
 	// A filter to return only resources that match the entire 'displayname' given.
 	DisplayName pulumi.StringPtrInput                 `pulumi:"displayName"`
 	Filters     GetProtectedDatabasesFilterArrayInput `pulumi:"filters"`
+	// A filter to return only the resources that match the specified health.
+	Health pulumi.StringPtrInput `pulumi:"health"`
 	// The protected database OCID.
 	Id pulumi.StringPtrInput `pulumi:"id"`
+	// Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
+	IsRedoLogsEnabled pulumi.BoolPtrInput `pulumi:"isRedoLogsEnabled"`
 	// The protection policy OCID.
 	ProtectionPolicyId pulumi.StringPtrInput `pulumi:"protectionPolicyId"`
 	// The recovery service subnet OCID.
@@ -147,9 +161,19 @@ func (o GetProtectedDatabasesResultOutput) Filters() GetProtectedDatabasesFilter
 	return o.ApplyT(func(v GetProtectedDatabasesResult) []GetProtectedDatabasesFilter { return v.Filters }).(GetProtectedDatabasesFilterArrayOutput)
 }
 
+// Indicates the protection status of the database.
+func (o GetProtectedDatabasesResultOutput) Health() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetProtectedDatabasesResult) *string { return v.Health }).(pulumi.StringPtrOutput)
+}
+
 // The OCID of the protected database.
 func (o GetProtectedDatabasesResultOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetProtectedDatabasesResult) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+func (o GetProtectedDatabasesResultOutput) IsRedoLogsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetProtectedDatabasesResult) *bool { return v.IsRedoLogsEnabled }).(pulumi.BoolPtrOutput)
 }
 
 // The list of protected_database_collection.

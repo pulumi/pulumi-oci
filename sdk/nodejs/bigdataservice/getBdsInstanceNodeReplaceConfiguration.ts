@@ -19,7 +19,7 @@ import * as utilities from "../utilities";
  *
  * const testBdsInstanceNodeReplaceConfiguration = oci.bigdataservice.getBdsInstanceNodeReplaceConfiguration({
  *     bdsInstanceId: testBdsInstance.id,
- *     nodeReplaceConfigurationId: testConfiguration.id,
+ *     nodeReplaceConfigurationId: nodeReplaceConfigurationId,
  * });
  * ```
  */
@@ -40,7 +40,7 @@ export interface GetBdsInstanceNodeReplaceConfigurationArgs {
      */
     bdsInstanceId: string;
     /**
-     * Unique Oracle-assigned identifier of the  NodeReplaceConfiguration.
+     * Unique Oracle-assigned identifier of the BDS node-replacement configuration. Supply the configuration ID returned by the BDS API, not an Audit configuration ID or the composite Terraform import ID.
      */
     nodeReplaceConfigurationId: string;
 }
@@ -80,6 +80,10 @@ export interface GetBdsInstanceNodeReplaceConfigurationResult {
      */
     readonly secretId: string;
     /**
+     * Shape used for node replacement, including the generic shape name when configured.
+     */
+    readonly shape: string;
+    /**
      * The state of the NodeReplaceConfiguration.
      */
     readonly state: string;
@@ -105,7 +109,7 @@ export interface GetBdsInstanceNodeReplaceConfigurationResult {
  *
  * const testBdsInstanceNodeReplaceConfiguration = oci.bigdataservice.getBdsInstanceNodeReplaceConfiguration({
  *     bdsInstanceId: testBdsInstance.id,
- *     nodeReplaceConfigurationId: testConfiguration.id,
+ *     nodeReplaceConfigurationId: nodeReplaceConfigurationId,
  * });
  * ```
  */
@@ -126,7 +130,7 @@ export interface GetBdsInstanceNodeReplaceConfigurationOutputArgs {
      */
     bdsInstanceId: pulumi.Input<string>;
     /**
-     * Unique Oracle-assigned identifier of the  NodeReplaceConfiguration.
+     * Unique Oracle-assigned identifier of the BDS node-replacement configuration. Supply the configuration ID returned by the BDS API, not an Audit configuration ID or the composite Terraform import ID.
      */
     nodeReplaceConfigurationId: pulumi.Input<string>;
 }

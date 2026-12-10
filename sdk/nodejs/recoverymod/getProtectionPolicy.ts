@@ -58,7 +58,7 @@ export interface GetProtectionPolicyResult {
      */
     readonly displayName: string;
     /**
-     * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+     * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
      */
     readonly freeformTags: {[key: string]: string};
     /**
@@ -74,7 +74,7 @@ export interface GetProtectionPolicyResult {
      */
     readonly lifecycleDetails: string;
     /**
-     * Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned.
+     * In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
      */
     readonly mustEnforceCloudLocality: boolean;
     /**

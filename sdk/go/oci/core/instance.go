@@ -335,6 +335,8 @@ type Instance struct {
 	IsAiEnterpriseEnabled pulumi.BoolOutput `pulumi:"isAiEnterpriseEnabled"`
 	// Whether the instance’s OCPUs and memory are distributed across multiple NUMA nodes.
 	IsCrossNumaNode pulumi.BoolOutput `pulumi:"isCrossNumaNode"`
+	// (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+	IsLocalNvmeDataLossAcknowledged pulumi.BoolPtrOutput `pulumi:"isLocalNvmeDataLossAcknowledged"`
 	// Whether to enable in-transit encryption for the data volume's paravirtualized attachment. The default value is false. Use this field only during create. To update use `isPvEncryptionInTransitEnabled` under `launchOptions` instead.
 	IsPvEncryptionInTransitEnabled pulumi.BoolOutput `pulumi:"isPvEncryptionInTransitEnabled"`
 	// Specifies the configuration mode for launching virtual machine (VM) instances. The configuration modes are:
@@ -415,10 +417,7 @@ type Instance struct {
 	ShapeConfig InstanceShapeConfigOutput `pulumi:"shapeConfig"`
 	// (Updatable)
 	SourceDetails InstanceSourceDetailsOutput `pulumi:"sourceDetails"`
-	// (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-	//
-	// ** IMPORTANT **
-	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	// (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
 	State pulumi.StringOutput `pulumi:"state"`
 	// Deprecated. Instead use `subnetId` in [CreateVnicDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVnicDetails/). At least one of them is required; if you provide both, the values must match.
 	//
@@ -547,6 +546,8 @@ type instanceState struct {
 	IsAiEnterpriseEnabled *bool `pulumi:"isAiEnterpriseEnabled"`
 	// Whether the instance’s OCPUs and memory are distributed across multiple NUMA nodes.
 	IsCrossNumaNode *bool `pulumi:"isCrossNumaNode"`
+	// (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+	IsLocalNvmeDataLossAcknowledged *bool `pulumi:"isLocalNvmeDataLossAcknowledged"`
 	// Whether to enable in-transit encryption for the data volume's paravirtualized attachment. The default value is false. Use this field only during create. To update use `isPvEncryptionInTransitEnabled` under `launchOptions` instead.
 	IsPvEncryptionInTransitEnabled *bool `pulumi:"isPvEncryptionInTransitEnabled"`
 	// Specifies the configuration mode for launching virtual machine (VM) instances. The configuration modes are:
@@ -627,10 +628,7 @@ type instanceState struct {
 	ShapeConfig *InstanceShapeConfig `pulumi:"shapeConfig"`
 	// (Updatable)
 	SourceDetails *InstanceSourceDetails `pulumi:"sourceDetails"`
-	// (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-	//
-	// ** IMPORTANT **
-	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	// (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
 	State *string `pulumi:"state"`
 	// Deprecated. Instead use `subnetId` in [CreateVnicDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVnicDetails/). At least one of them is required; if you provide both, the values must match.
 	//
@@ -724,6 +722,8 @@ type InstanceState struct {
 	IsAiEnterpriseEnabled pulumi.BoolPtrInput
 	// Whether the instance’s OCPUs and memory are distributed across multiple NUMA nodes.
 	IsCrossNumaNode pulumi.BoolPtrInput
+	// (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+	IsLocalNvmeDataLossAcknowledged pulumi.BoolPtrInput
 	// Whether to enable in-transit encryption for the data volume's paravirtualized attachment. The default value is false. Use this field only during create. To update use `isPvEncryptionInTransitEnabled` under `launchOptions` instead.
 	IsPvEncryptionInTransitEnabled pulumi.BoolPtrInput
 	// Specifies the configuration mode for launching virtual machine (VM) instances. The configuration modes are:
@@ -804,10 +804,7 @@ type InstanceState struct {
 	ShapeConfig InstanceShapeConfigPtrInput
 	// (Updatable)
 	SourceDetails InstanceSourceDetailsPtrInput
-	// (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-	//
-	// ** IMPORTANT **
-	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	// (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
 	State pulumi.StringPtrInput
 	// Deprecated. Instead use `subnetId` in [CreateVnicDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVnicDetails/). At least one of them is required; if you provide both, the values must match.
 	//
@@ -907,6 +904,8 @@ type instanceArgs struct {
 	IpxeScript *string `pulumi:"ipxeScript"`
 	// (Updatable) Whether to enable AI enterprise on the instance.
 	IsAiEnterpriseEnabled *bool `pulumi:"isAiEnterpriseEnabled"`
+	// (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+	IsLocalNvmeDataLossAcknowledged *bool `pulumi:"isLocalNvmeDataLossAcknowledged"`
 	// Whether to enable in-transit encryption for the data volume's paravirtualized attachment. The default value is false. Use this field only during create. To update use `isPvEncryptionInTransitEnabled` under `launchOptions` instead.
 	IsPvEncryptionInTransitEnabled *bool `pulumi:"isPvEncryptionInTransitEnabled"`
 	// (Updatable) Options for tuning the compatibility and performance of VM shapes. The values that you specify override any default values.
@@ -972,10 +971,7 @@ type instanceArgs struct {
 	ShapeConfig *InstanceShapeConfig `pulumi:"shapeConfig"`
 	// (Updatable)
 	SourceDetails *InstanceSourceDetails `pulumi:"sourceDetails"`
-	// (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-	//
-	// ** IMPORTANT **
-	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	// (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
 	State *string `pulumi:"state"`
 	// Deprecated. Instead use `subnetId` in [CreateVnicDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVnicDetails/). At least one of them is required; if you provide both, the values must match.
 	//
@@ -1060,6 +1056,8 @@ type InstanceArgs struct {
 	IpxeScript pulumi.StringPtrInput
 	// (Updatable) Whether to enable AI enterprise on the instance.
 	IsAiEnterpriseEnabled pulumi.BoolPtrInput
+	// (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+	IsLocalNvmeDataLossAcknowledged pulumi.BoolPtrInput
 	// Whether to enable in-transit encryption for the data volume's paravirtualized attachment. The default value is false. Use this field only during create. To update use `isPvEncryptionInTransitEnabled` under `launchOptions` instead.
 	IsPvEncryptionInTransitEnabled pulumi.BoolPtrInput
 	// (Updatable) Options for tuning the compatibility and performance of VM shapes. The values that you specify override any default values.
@@ -1125,10 +1123,7 @@ type InstanceArgs struct {
 	ShapeConfig InstanceShapeConfigPtrInput
 	// (Updatable)
 	SourceDetails InstanceSourceDetailsPtrInput
-	// (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-	//
-	// ** IMPORTANT **
-	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	// (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
 	State pulumi.StringPtrInput
 	// Deprecated. Instead use `subnetId` in [CreateVnicDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVnicDetails/). At least one of them is required; if you provide both, the values must match.
 	//
@@ -1371,6 +1366,11 @@ func (o InstanceOutput) IsCrossNumaNode() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.IsCrossNumaNode }).(pulumi.BoolOutput)
 }
 
+// (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+func (o InstanceOutput) IsLocalNvmeDataLossAcknowledged() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.IsLocalNvmeDataLossAcknowledged }).(pulumi.BoolPtrOutput)
+}
+
 // Whether to enable in-transit encryption for the data volume's paravirtualized attachment. The default value is false. Use this field only during create. To update use `isPvEncryptionInTransitEnabled` under `launchOptions` instead.
 func (o InstanceOutput) IsPvEncryptionInTransitEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolOutput { return v.IsPvEncryptionInTransitEnabled }).(pulumi.BoolOutput)
@@ -1508,10 +1508,7 @@ func (o InstanceOutput) SourceDetails() InstanceSourceDetailsOutput {
 	return o.ApplyT(func(v *Instance) InstanceSourceDetailsOutput { return v.SourceDetails }).(InstanceSourceDetailsOutput)
 }
 
-// (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-//
-// ** IMPORTANT **
-// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+// (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
 func (o InstanceOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.State }).(pulumi.StringOutput)
 }

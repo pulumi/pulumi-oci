@@ -66,6 +66,20 @@ public class Provider extends com.pulumi.resources.ProviderResource {
         return Codegen.optional(this.fingerprint);
     }
     /**
+     * (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+     * 
+     */
+    @Export(name="okeWorkloadIdentityTokenPath", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> okeWorkloadIdentityTokenPath;
+
+    /**
+     * @return (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+     * 
+     */
+    public Output<Optional<String>> okeWorkloadIdentityTokenPath() {
+        return Codegen.optional(this.okeWorkloadIdentityTokenPath);
+    }
+    /**
      * (Optional) A PEM formatted RSA private key for the user.
      * A privateKey or a privateKeyPath must be provided if auth is set to &#39;ApiKey&#39;, ignored otherwise.
      * 

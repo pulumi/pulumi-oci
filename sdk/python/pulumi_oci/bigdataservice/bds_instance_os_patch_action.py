@@ -31,12 +31,12 @@ class BdsInstanceOsPatchActionArgs:
 
         :param pulumi.Input[_builtins.str] bds_instance_id: The OCID of the cluster.
         :param pulumi.Input[_builtins.str] cluster_admin_password: Base-64 encoded password for the cluster admin user.
-               * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
         :param pulumi.Input[_builtins.str] os_patch_version: The version of the OS patch to be installed.
                
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
-        :param pulumi.Input['BdsInstanceOsPatchActionPatchingConfigsArgs'] patching_configs: Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+        :param pulumi.Input[_builtins.bool] is_dry_run: Perform dry run for the patch and stop without actually patching the cluster.
+        :param pulumi.Input['BdsInstanceOsPatchActionPatchingConfigsArgs'] patching_configs: Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
         """
         pulumi.set(__self__, "bds_instance_id", bds_instance_id)
         pulumi.set(__self__, "cluster_admin_password", cluster_admin_password)
@@ -63,7 +63,6 @@ class BdsInstanceOsPatchActionArgs:
     def cluster_admin_password(self) -> pulumi.Input[_builtins.str]:
         """
         Base-64 encoded password for the cluster admin user.
-        * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
         """
         return pulumi.get(self, "cluster_admin_password")
 
@@ -89,6 +88,9 @@ class BdsInstanceOsPatchActionArgs:
     @_builtins.property
     @pulumi.getter(name="isDryRun")
     def is_dry_run(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Perform dry run for the patch and stop without actually patching the cluster.
+        """
         return pulumi.get(self, "is_dry_run")
 
     @is_dry_run.setter
@@ -99,7 +101,7 @@ class BdsInstanceOsPatchActionArgs:
     @pulumi.getter(name="patchingConfigs")
     def patching_configs(self) -> pulumi.Input[Optional['BdsInstanceOsPatchActionPatchingConfigsArgs']]:
         """
-        Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+        Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
         """
         return pulumi.get(self, "patching_configs")
 
@@ -121,12 +123,12 @@ class _BdsInstanceOsPatchActionState:
 
         :param pulumi.Input[_builtins.str] bds_instance_id: The OCID of the cluster.
         :param pulumi.Input[_builtins.str] cluster_admin_password: Base-64 encoded password for the cluster admin user.
-               * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
+        :param pulumi.Input[_builtins.bool] is_dry_run: Perform dry run for the patch and stop without actually patching the cluster.
         :param pulumi.Input[_builtins.str] os_patch_version: The version of the OS patch to be installed.
                
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
-        :param pulumi.Input['BdsInstanceOsPatchActionPatchingConfigsArgs'] patching_configs: Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+        :param pulumi.Input['BdsInstanceOsPatchActionPatchingConfigsArgs'] patching_configs: Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
         """
         if bds_instance_id is not None:
             pulumi.set(__self__, "bds_instance_id", bds_instance_id)
@@ -156,7 +158,6 @@ class _BdsInstanceOsPatchActionState:
     def cluster_admin_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Base-64 encoded password for the cluster admin user.
-        * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
         """
         return pulumi.get(self, "cluster_admin_password")
 
@@ -167,6 +168,9 @@ class _BdsInstanceOsPatchActionState:
     @_builtins.property
     @pulumi.getter(name="isDryRun")
     def is_dry_run(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Perform dry run for the patch and stop without actually patching the cluster.
+        """
         return pulumi.get(self, "is_dry_run")
 
     @is_dry_run.setter
@@ -192,7 +196,7 @@ class _BdsInstanceOsPatchActionState:
     @pulumi.getter(name="patchingConfigs")
     def patching_configs(self) -> pulumi.Input[Optional['BdsInstanceOsPatchActionPatchingConfigsArgs']]:
         """
-        Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+        Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
         """
         return pulumi.get(self, "patching_configs")
 
@@ -216,11 +220,11 @@ class BdsInstanceOsPatchAction(pulumi.CustomResource):
         """
         This resource provides the Bds Instance OS Patch Action resource in Oracle Cloud Infrastructure Big Data Service service.
 
-        Install the specified OS patch to this cluster nodes.
+        Installs the specified OS patch on cluster nodes. Use the `NODE_BASED` strategy to patch a single selected node.
 
         Api doc link for the resource: https://docs.oracle.com/en-us/iaas/api/#/en/bigdata/20190531/BdsInstance/InstallOsPatch
 
-        Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/GetOsPatch
+        Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/bds_instance_os_patch
 
         ## Example Usage
 
@@ -234,14 +238,33 @@ class BdsInstanceOsPatchAction(pulumi.CustomResource):
             os_patch_version=bds_instance_os_patch_action_os_patch_version,
             is_dry_run=is_dry_run,
             patching_configs={
-                "patching_config_strategy": bds_instance_os_patch_action_patching_config_strategy,
+                "patching_config_strategy": "BATCHING_BASED",
                 "batch_size": bds_instance_os_patch_action_batch_size,
                 "wait_time_between_batch_in_seconds": bds_instance_os_patch_action_wait_time_between_batch_in_seconds,
                 "tolerance_threshold_per_batch": bds_instance_os_patch_action_tolerance_threshold_per_batch,
-                "wait_time_between_domain_in_seconds": bds_instance_os_patch_action_wait_time_between_domain_in_seconds,
-                "tolerance_threshold_per_domain": bds_instance_os_patch_action_tolerance_threshold_per_domain,
             })
         ```
+
+        ### Patch a single selected node
+
+        Provide exactly one node's Compute instance OCID in `node_id`, not its hostname. The node must belong to the specified cluster, and the requested OS patch must be available for that cluster. Do not supply batch or domain settings for this strategy.
+
+        ```python
+        import pulumi
+        import pulumi_oci as oci
+
+        single_node = oci.bigdataservice.BdsInstanceOsPatchAction("single_node",
+            bds_instance_id=bds_instance_id,
+            cluster_admin_password=bds_instance_os_patch_action_cluster_admin_password,
+            os_patch_version=bds_instance_os_patch_action_os_patch_version,
+            is_dry_run=False,
+            patching_configs={
+                "patching_config_strategy": "NODE_BASED",
+                "node_id": [bds_node_id],
+            })
+        ```
+
+        This example installs the patch on the selected node. This action resource does not support import; destroying it removes its Terraform state and does not roll back the installed patch. Recreating the action submits another patch request.
 
         ## Import
 
@@ -252,12 +275,12 @@ class BdsInstanceOsPatchAction(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bds_instance_id: The OCID of the cluster.
         :param pulumi.Input[_builtins.str] cluster_admin_password: Base-64 encoded password for the cluster admin user.
-               * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
+        :param pulumi.Input[_builtins.bool] is_dry_run: Perform dry run for the patch and stop without actually patching the cluster.
         :param pulumi.Input[_builtins.str] os_patch_version: The version of the OS patch to be installed.
                
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
-        :param pulumi.Input[Union['BdsInstanceOsPatchActionPatchingConfigsArgs', 'BdsInstanceOsPatchActionPatchingConfigsArgsDict', 'outputs.BdsInstanceOsPatchActionPatchingConfigs']] patching_configs: Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+        :param pulumi.Input[Union['BdsInstanceOsPatchActionPatchingConfigsArgs', 'BdsInstanceOsPatchActionPatchingConfigsArgsDict', 'outputs.BdsInstanceOsPatchActionPatchingConfigs']] patching_configs: Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
         """
         ...
     @overload
@@ -268,11 +291,11 @@ class BdsInstanceOsPatchAction(pulumi.CustomResource):
         """
         This resource provides the Bds Instance OS Patch Action resource in Oracle Cloud Infrastructure Big Data Service service.
 
-        Install the specified OS patch to this cluster nodes.
+        Installs the specified OS patch on cluster nodes. Use the `NODE_BASED` strategy to patch a single selected node.
 
         Api doc link for the resource: https://docs.oracle.com/en-us/iaas/api/#/en/bigdata/20190531/BdsInstance/InstallOsPatch
 
-        Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/GetOsPatch
+        Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/bds_instance_os_patch
 
         ## Example Usage
 
@@ -286,14 +309,33 @@ class BdsInstanceOsPatchAction(pulumi.CustomResource):
             os_patch_version=bds_instance_os_patch_action_os_patch_version,
             is_dry_run=is_dry_run,
             patching_configs={
-                "patching_config_strategy": bds_instance_os_patch_action_patching_config_strategy,
+                "patching_config_strategy": "BATCHING_BASED",
                 "batch_size": bds_instance_os_patch_action_batch_size,
                 "wait_time_between_batch_in_seconds": bds_instance_os_patch_action_wait_time_between_batch_in_seconds,
                 "tolerance_threshold_per_batch": bds_instance_os_patch_action_tolerance_threshold_per_batch,
-                "wait_time_between_domain_in_seconds": bds_instance_os_patch_action_wait_time_between_domain_in_seconds,
-                "tolerance_threshold_per_domain": bds_instance_os_patch_action_tolerance_threshold_per_domain,
             })
         ```
+
+        ### Patch a single selected node
+
+        Provide exactly one node's Compute instance OCID in `node_id`, not its hostname. The node must belong to the specified cluster, and the requested OS patch must be available for that cluster. Do not supply batch or domain settings for this strategy.
+
+        ```python
+        import pulumi
+        import pulumi_oci as oci
+
+        single_node = oci.bigdataservice.BdsInstanceOsPatchAction("single_node",
+            bds_instance_id=bds_instance_id,
+            cluster_admin_password=bds_instance_os_patch_action_cluster_admin_password,
+            os_patch_version=bds_instance_os_patch_action_os_patch_version,
+            is_dry_run=False,
+            patching_configs={
+                "patching_config_strategy": "NODE_BASED",
+                "node_id": [bds_node_id],
+            })
+        ```
+
+        This example installs the patch on the selected node. This action resource does not support import; destroying it removes its Terraform state and does not roll back the installed patch. Recreating the action submits another patch request.
 
         ## Import
 
@@ -366,12 +408,12 @@ class BdsInstanceOsPatchAction(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bds_instance_id: The OCID of the cluster.
         :param pulumi.Input[_builtins.str] cluster_admin_password: Base-64 encoded password for the cluster admin user.
-               * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
+        :param pulumi.Input[_builtins.bool] is_dry_run: Perform dry run for the patch and stop without actually patching the cluster.
         :param pulumi.Input[_builtins.str] os_patch_version: The version of the OS patch to be installed.
                
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
-        :param pulumi.Input[Union['BdsInstanceOsPatchActionPatchingConfigsArgs', 'BdsInstanceOsPatchActionPatchingConfigsArgsDict', 'outputs.BdsInstanceOsPatchActionPatchingConfigs']] patching_configs: Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+        :param pulumi.Input[Union['BdsInstanceOsPatchActionPatchingConfigsArgs', 'BdsInstanceOsPatchActionPatchingConfigsArgsDict', 'outputs.BdsInstanceOsPatchActionPatchingConfigs']] patching_configs: Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -413,13 +455,15 @@ class BdsInstanceOsPatchAction(pulumi.CustomResource):
     def cluster_admin_password(self) -> pulumi.Output[_builtins.str]:
         """
         Base-64 encoded password for the cluster admin user.
-        * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
         """
         return pulumi.get(self, "cluster_admin_password")
 
     @_builtins.property
     @pulumi.getter(name="isDryRun")
     def is_dry_run(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Perform dry run for the patch and stop without actually patching the cluster.
+        """
         return pulumi.get(self, "is_dry_run")
 
     @_builtins.property
@@ -437,7 +481,7 @@ class BdsInstanceOsPatchAction(pulumi.CustomResource):
     @pulumi.getter(name="patchingConfigs")
     def patching_configs(self) -> pulumi.Output['outputs.BdsInstanceOsPatchActionPatchingConfigs']:
         """
-        Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+        Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
         """
         return pulumi.get(self, "patching_configs")
 

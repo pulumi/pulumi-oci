@@ -13,7 +13,7 @@ import (
 
 // This data source provides the list of Db Systems in Oracle Cloud Infrastructure Psql service.
 //
-// Returns a list of database systems.
+// Returns database system summaries without `managementPolicy`. Use the Psql.DbSystem data source to read management policies, including autoscaling settings.
 //
 // ## Example Usage
 //
@@ -71,7 +71,7 @@ type GetDbSystemsArgs struct {
 
 // A collection of values returned by getDbSystems.
 type GetDbSystemsResult struct {
-	// target compartment to place a new backup
+	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment that contains the database system.
 	CompartmentId *string `pulumi:"compartmentId"`
 	// The list of db_system_collection.
 	DbSystemCollections []GetDbSystemsDbSystemCollection `pulumi:"dbSystemCollections"`
@@ -125,7 +125,7 @@ func (o GetDbSystemsResultOutput) ToGetDbSystemsResultOutputWithContext(ctx cont
 	return o
 }
 
-// target compartment to place a new backup
+// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment that contains the database system.
 func (o GetDbSystemsResultOutput) CompartmentId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDbSystemsResult) *string { return v.CompartmentId }).(pulumi.StringPtrOutput)
 }

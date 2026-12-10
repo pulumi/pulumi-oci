@@ -40,6 +40,7 @@ import * as utilities from "../utilities";
  *     status: auditTrailStatus,
  *     targetDatabaseGroupId: testTargetDatabaseGroup.id,
  *     targetId: testTarget.id,
+ *     targetType: auditTrailTargetType,
  * });
  * ```
  */
@@ -56,6 +57,7 @@ export function getAuditTrails(args: GetAuditTrailsArgs, opts?: pulumi.InvokeOpt
         "status": args.status,
         "targetDatabaseGroupId": args.targetDatabaseGroupId,
         "targetId": args.targetId,
+        "targetType": args.targetType,
     }, opts);
 }
 
@@ -100,6 +102,10 @@ export interface GetAuditTrailsArgs {
      * A filter to return only items related to a specific target OCID.
      */
     targetId?: string;
+    /**
+     * An optional filter to return audit trails for the specified target type.
+     */
+    targetType?: string;
 }
 
 /**
@@ -136,9 +142,13 @@ export interface GetAuditTrailsResult {
     readonly status?: string;
     readonly targetDatabaseGroupId?: string;
     /**
-     * The OCID of the Data Safe target for which the audit trail is created.
+     * The OCID of the target database or target database group for which the audit trail is created.
      */
     readonly targetId?: string;
+    /**
+     * The resource type that is represented by the audit trail.
+     */
+    readonly targetType?: string;
 }
 /**
  * This data source provides the list of Audit Trails in Oracle Cloud Infrastructure Data Safe service.
@@ -174,6 +184,7 @@ export interface GetAuditTrailsResult {
  *     status: auditTrailStatus,
  *     targetDatabaseGroupId: testTargetDatabaseGroup.id,
  *     targetId: testTarget.id,
+ *     targetType: auditTrailTargetType,
  * });
  * ```
  */
@@ -190,6 +201,7 @@ export function getAuditTrailsOutput(args: GetAuditTrailsOutputArgs, opts?: pulu
         "status": args.status,
         "targetDatabaseGroupId": args.targetDatabaseGroupId,
         "targetId": args.targetId,
+        "targetType": args.targetType,
     }, opts);
 }
 
@@ -234,4 +246,8 @@ export interface GetAuditTrailsOutputArgs {
      * A filter to return only items related to a specific target OCID.
      */
     targetId?: pulumi.Input<string | undefined>;
+    /**
+     * An optional filter to return audit trails for the specified target type.
+     */
+    targetType?: pulumi.Input<string | undefined>;
 }

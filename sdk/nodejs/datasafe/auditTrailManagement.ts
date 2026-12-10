@@ -90,6 +90,10 @@ export class AuditTrailManagement extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly auditProfileId: pulumi.Output<string>;
     /**
+     * The OCID of the audit trail.
+     */
+    declare public /*out*/ readonly auditTrailId: pulumi.Output<string>;
+    /**
      * (Updatable) Indicates if the Datasafe updates last archive time on target database. If isAutoPurgeEnabled field is enabled, this field must be true.
      */
     declare public readonly canUpdateLastArchiveTimeOnTarget: pulumi.Output<boolean>;
@@ -122,6 +126,22 @@ export class AuditTrailManagement extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lifecycleDetails: pulumi.Output<string>;
     /**
+     * The secondary id assigned for the peer database registered with Data Safe.
+     */
+    declare public /*out*/ readonly peerTargetDatabaseKey: pulumi.Output<number>;
+    /**
+     * The details of the audit trail purge job that ran at the time specified by `purgeJobTime`.
+     */
+    declare public /*out*/ readonly purgeJobDetails: pulumi.Output<string>;
+    /**
+     * The current status of the audit trail purge job.
+     */
+    declare public /*out*/ readonly purgeJobStatus: pulumi.Output<string>;
+    /**
+     * The date and time of the last purge job, in the format defined by RFC3339.
+     */
+    declare public /*out*/ readonly purgeJobTime: pulumi.Output<string>;
+    /**
      * (Updatable) An optional property when set to true triggers Resume.
      */
     declare public readonly resumeTrigger: pulumi.Output<boolean | undefined>;
@@ -150,6 +170,10 @@ export class AuditTrailManagement extends pulumi.CustomResource {
      */
     declare public readonly targetId: pulumi.Output<string | undefined>;
     /**
+     * The resource type that is represented by the audit trail.
+     */
+    declare public /*out*/ readonly targetType: pulumi.Output<string>;
+    /**
      * The date and time the audit trail was created, in the format defined by RFC3339.
      */
     declare public /*out*/ readonly timeCreated: pulumi.Output<string>;
@@ -165,6 +189,10 @@ export class AuditTrailManagement extends pulumi.CustomResource {
      * An audit trail location represents the source of audit records that provides documentary evidence of the sequence of activities in the target database.
      */
     declare public readonly trailLocation: pulumi.Output<string | undefined>;
+    /**
+     * The underlying source of unified audit trail.
+     */
+    declare public /*out*/ readonly trailSource: pulumi.Output<string>;
     /**
      * The OCID of the workrequest for audit trail which collects audit records.
      */
@@ -185,6 +213,7 @@ export class AuditTrailManagement extends pulumi.CustomResource {
             const state = argsOrState as AuditTrailManagementState | undefined;
             resourceInputs["auditCollectionStartTime"] = state?.auditCollectionStartTime;
             resourceInputs["auditProfileId"] = state?.auditProfileId;
+            resourceInputs["auditTrailId"] = state?.auditTrailId;
             resourceInputs["canUpdateLastArchiveTimeOnTarget"] = state?.canUpdateLastArchiveTimeOnTarget;
             resourceInputs["compartmentId"] = state?.compartmentId;
             resourceInputs["definedTags"] = state?.definedTags;
@@ -193,6 +222,10 @@ export class AuditTrailManagement extends pulumi.CustomResource {
             resourceInputs["freeformTags"] = state?.freeformTags;
             resourceInputs["isAutoPurgeEnabled"] = state?.isAutoPurgeEnabled;
             resourceInputs["lifecycleDetails"] = state?.lifecycleDetails;
+            resourceInputs["peerTargetDatabaseKey"] = state?.peerTargetDatabaseKey;
+            resourceInputs["purgeJobDetails"] = state?.purgeJobDetails;
+            resourceInputs["purgeJobStatus"] = state?.purgeJobStatus;
+            resourceInputs["purgeJobTime"] = state?.purgeJobTime;
             resourceInputs["resumeTrigger"] = state?.resumeTrigger;
             resourceInputs["startTrigger"] = state?.startTrigger;
             resourceInputs["state"] = state?.state;
@@ -200,10 +233,12 @@ export class AuditTrailManagement extends pulumi.CustomResource {
             resourceInputs["stopTrigger"] = state?.stopTrigger;
             resourceInputs["systemTags"] = state?.systemTags;
             resourceInputs["targetId"] = state?.targetId;
+            resourceInputs["targetType"] = state?.targetType;
             resourceInputs["timeCreated"] = state?.timeCreated;
             resourceInputs["timeLastCollected"] = state?.timeLastCollected;
             resourceInputs["timeUpdated"] = state?.timeUpdated;
             resourceInputs["trailLocation"] = state?.trailLocation;
+            resourceInputs["trailSource"] = state?.trailSource;
             resourceInputs["workRequestId"] = state?.workRequestId;
         } else {
             const args = argsOrState as AuditTrailManagementArgs | undefined;
@@ -222,12 +257,19 @@ export class AuditTrailManagement extends pulumi.CustomResource {
             resourceInputs["targetId"] = args?.targetId;
             resourceInputs["trailLocation"] = args?.trailLocation;
             resourceInputs["auditProfileId"] = undefined /*out*/;
+            resourceInputs["auditTrailId"] = undefined /*out*/;
             resourceInputs["lifecycleDetails"] = undefined /*out*/;
+            resourceInputs["peerTargetDatabaseKey"] = undefined /*out*/;
+            resourceInputs["purgeJobDetails"] = undefined /*out*/;
+            resourceInputs["purgeJobStatus"] = undefined /*out*/;
+            resourceInputs["purgeJobTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["systemTags"] = undefined /*out*/;
+            resourceInputs["targetType"] = undefined /*out*/;
             resourceInputs["timeCreated"] = undefined /*out*/;
             resourceInputs["timeLastCollected"] = undefined /*out*/;
             resourceInputs["timeUpdated"] = undefined /*out*/;
+            resourceInputs["trailSource"] = undefined /*out*/;
             resourceInputs["workRequestId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -250,6 +292,10 @@ export interface AuditTrailManagementState {
      * The OCID of the  parent audit.
      */
     auditProfileId?: pulumi.Input<string | undefined>;
+    /**
+     * The OCID of the audit trail.
+     */
+    auditTrailId?: pulumi.Input<string | undefined>;
     /**
      * (Updatable) Indicates if the Datasafe updates last archive time on target database. If isAutoPurgeEnabled field is enabled, this field must be true.
      */
@@ -283,6 +329,22 @@ export interface AuditTrailManagementState {
      */
     lifecycleDetails?: pulumi.Input<string | undefined>;
     /**
+     * The secondary id assigned for the peer database registered with Data Safe.
+     */
+    peerTargetDatabaseKey?: pulumi.Input<number | undefined>;
+    /**
+     * The details of the audit trail purge job that ran at the time specified by `purgeJobTime`.
+     */
+    purgeJobDetails?: pulumi.Input<string | undefined>;
+    /**
+     * The current status of the audit trail purge job.
+     */
+    purgeJobStatus?: pulumi.Input<string | undefined>;
+    /**
+     * The date and time of the last purge job, in the format defined by RFC3339.
+     */
+    purgeJobTime?: pulumi.Input<string | undefined>;
+    /**
      * (Updatable) An optional property when set to true triggers Resume.
      */
     resumeTrigger?: pulumi.Input<boolean | undefined>;
@@ -311,6 +373,10 @@ export interface AuditTrailManagementState {
      */
     targetId?: pulumi.Input<string | undefined>;
     /**
+     * The resource type that is represented by the audit trail.
+     */
+    targetType?: pulumi.Input<string | undefined>;
+    /**
      * The date and time the audit trail was created, in the format defined by RFC3339.
      */
     timeCreated?: pulumi.Input<string | undefined>;
@@ -326,6 +392,10 @@ export interface AuditTrailManagementState {
      * An audit trail location represents the source of audit records that provides documentary evidence of the sequence of activities in the target database.
      */
     trailLocation?: pulumi.Input<string | undefined>;
+    /**
+     * The underlying source of unified audit trail.
+     */
+    trailSource?: pulumi.Input<string | undefined>;
     /**
      * The OCID of the workrequest for audit trail which collects audit records.
      */

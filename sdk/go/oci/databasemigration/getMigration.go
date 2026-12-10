@@ -94,8 +94,9 @@ type LookupMigrationResult struct {
 	// Optional settings for Data Pump Export and Import jobs
 	InitialLoadSettings []GetMigrationInitialLoadSetting `pulumi:"initialLoadSettings"`
 	// Additional status related to the execution and current state of the Migration.
-	LifecycleDetails string `pulumi:"lifecycleDetails"`
-	MigrationId      string `pulumi:"migrationId"`
+	LifecycleDetails           string `pulumi:"lifecycleDetails"`
+	MigrationId                string `pulumi:"migrationId"`
+	RunDataVerificationTrigger int    `pulumi:"runDataVerificationTrigger"`
 	// The OCID of the resource being referenced.
 	SourceContainerDatabaseConnectionId string `pulumi:"sourceContainerDatabaseConnectionId"`
 	// The OCID of the resource being referenced.
@@ -246,6 +247,10 @@ func (o LookupMigrationResultOutput) LifecycleDetails() pulumi.StringOutput {
 
 func (o LookupMigrationResultOutput) MigrationId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMigrationResult) string { return v.MigrationId }).(pulumi.StringOutput)
+}
+
+func (o LookupMigrationResultOutput) RunDataVerificationTrigger() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupMigrationResult) int { return v.RunDataVerificationTrigger }).(pulumi.IntOutput)
 }
 
 // The OCID of the resource being referenced.

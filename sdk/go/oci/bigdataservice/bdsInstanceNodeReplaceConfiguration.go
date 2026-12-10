@@ -15,7 +15,7 @@ import (
 // This resource provides the Bds Instance Node Replace Configuration resource in Oracle Cloud Infrastructure Big Data Service service.
 // Api doc link for the resource: https://docs.oracle.com/iaas/api/#/en/bigdata/latest/BdsInstanceNodeReplaceConfiguration
 //
-// Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service
+// Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/NodeReplaceConfiguration
 //
 // Add a nodeReplaceConfigurations to the cluster.
 //
@@ -45,6 +45,7 @@ import (
 //				ClusterAdminPassword: pulumi.Any(bdsInstanceNodeReplaceConfigurationClusterAdminPassword),
 //				DisplayName:          pulumi.Any(bdsInstanceNodeReplaceConfigurationDisplayName),
 //				SecretId:             pulumi.Any(testSecret.Id),
+//				Shape:                pulumi.Any(bdsInstanceNodeReplaceConfigurationShape),
 //			})
 //			if err != nil {
 //				return err
@@ -79,6 +80,11 @@ type BdsInstanceNodeReplaceConfiguration struct {
 	MetricType pulumi.StringOutput `pulumi:"metricType"`
 	// The secretId for the clusterAdminPassword.
 	SecretId pulumi.StringOutput `pulumi:"secretId"`
+	// (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+	//
+	// ** IMPORTANT **
+	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	Shape pulumi.StringOutput `pulumi:"shape"`
 	// The state of the NodeReplaceConfiguration.
 	State pulumi.StringOutput `pulumi:"state"`
 	// The time the NodeReplaceConfiguration was created, shown as an RFC 3339 formatted datetime string.
@@ -150,6 +156,11 @@ type bdsInstanceNodeReplaceConfigurationState struct {
 	MetricType *string `pulumi:"metricType"`
 	// The secretId for the clusterAdminPassword.
 	SecretId *string `pulumi:"secretId"`
+	// (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+	//
+	// ** IMPORTANT **
+	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	Shape *string `pulumi:"shape"`
 	// The state of the NodeReplaceConfiguration.
 	State *string `pulumi:"state"`
 	// The time the NodeReplaceConfiguration was created, shown as an RFC 3339 formatted datetime string.
@@ -173,6 +184,11 @@ type BdsInstanceNodeReplaceConfigurationState struct {
 	MetricType pulumi.StringPtrInput
 	// The secretId for the clusterAdminPassword.
 	SecretId pulumi.StringPtrInput
+	// (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+	//
+	// ** IMPORTANT **
+	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	Shape pulumi.StringPtrInput
 	// The state of the NodeReplaceConfiguration.
 	State pulumi.StringPtrInput
 	// The time the NodeReplaceConfiguration was created, shown as an RFC 3339 formatted datetime string.
@@ -206,6 +222,11 @@ type bdsInstanceNodeReplaceConfigurationArgs struct {
 	MetricType string `pulumi:"metricType"`
 	// The secretId for the clusterAdminPassword.
 	SecretId *string `pulumi:"secretId"`
+	// (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+	//
+	// ** IMPORTANT **
+	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	Shape *string `pulumi:"shape"`
 }
 
 // The set of arguments for constructing a BdsInstanceNodeReplaceConfiguration resource.
@@ -224,6 +245,11 @@ type BdsInstanceNodeReplaceConfigurationArgs struct {
 	MetricType pulumi.StringInput
 	// The secretId for the clusterAdminPassword.
 	SecretId pulumi.StringPtrInput
+	// (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+	//
+	// ** IMPORTANT **
+	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	Shape pulumi.StringPtrInput
 }
 
 func (BdsInstanceNodeReplaceConfigurationArgs) ElementType() reflect.Type {
@@ -348,6 +374,14 @@ func (o BdsInstanceNodeReplaceConfigurationOutput) MetricType() pulumi.StringOut
 // The secretId for the clusterAdminPassword.
 func (o BdsInstanceNodeReplaceConfigurationOutput) SecretId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BdsInstanceNodeReplaceConfiguration) pulumi.StringOutput { return v.SecretId }).(pulumi.StringOutput)
+}
+
+// (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+//
+// ** IMPORTANT **
+// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+func (o BdsInstanceNodeReplaceConfigurationOutput) Shape() pulumi.StringOutput {
+	return o.ApplyT(func(v *BdsInstanceNodeReplaceConfiguration) pulumi.StringOutput { return v.Shape }).(pulumi.StringOutput)
 }
 
 // The state of the NodeReplaceConfiguration.

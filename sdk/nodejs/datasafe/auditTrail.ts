@@ -139,9 +139,13 @@ export class AuditTrail extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly systemTags: pulumi.Output<{[key: string]: string}>;
     /**
-     * The OCID of the Data Safe target for which the audit trail is created.
+     * The OCID of the target database or target database group for which the audit trail is created.
      */
     declare public /*out*/ readonly targetId: pulumi.Output<string>;
+    /**
+     * The resource type that is represented by the audit trail.
+     */
+    declare public /*out*/ readonly targetType: pulumi.Output<string>;
     /**
      * The date and time the audit trail was created, in the format defined by RFC3339.
      */
@@ -200,6 +204,7 @@ export class AuditTrail extends pulumi.CustomResource {
             resourceInputs["status"] = state?.status;
             resourceInputs["systemTags"] = state?.systemTags;
             resourceInputs["targetId"] = state?.targetId;
+            resourceInputs["targetType"] = state?.targetType;
             resourceInputs["timeCreated"] = state?.timeCreated;
             resourceInputs["timeLastCollected"] = state?.timeLastCollected;
             resourceInputs["timeUpdated"] = state?.timeUpdated;
@@ -231,6 +236,7 @@ export class AuditTrail extends pulumi.CustomResource {
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["systemTags"] = undefined /*out*/;
             resourceInputs["targetId"] = undefined /*out*/;
+            resourceInputs["targetType"] = undefined /*out*/;
             resourceInputs["timeCreated"] = undefined /*out*/;
             resourceInputs["timeLastCollected"] = undefined /*out*/;
             resourceInputs["timeUpdated"] = undefined /*out*/;
@@ -327,9 +333,13 @@ export interface AuditTrailState {
      */
     systemTags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The OCID of the Data Safe target for which the audit trail is created.
+     * The OCID of the target database or target database group for which the audit trail is created.
      */
     targetId?: pulumi.Input<string | undefined>;
+    /**
+     * The resource type that is represented by the audit trail.
+     */
+    targetType?: pulumi.Input<string | undefined>;
     /**
      * The date and time the audit trail was created, in the format defined by RFC3339.
      */

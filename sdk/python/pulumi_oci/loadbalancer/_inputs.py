@@ -29,12 +29,16 @@ __all__ = [
     'ListenerConnectionConfigurationArgsDict',
     'ListenerSslConfigurationArgs',
     'ListenerSslConfigurationArgsDict',
+    'LoadBalancerIcmpConfigArgs',
+    'LoadBalancerIcmpConfigArgsDict',
     'LoadBalancerIpAddressDetailArgs',
     'LoadBalancerIpAddressDetailArgsDict',
     'LoadBalancerIpAddressDetailReservedIpArgs',
     'LoadBalancerIpAddressDetailReservedIpArgsDict',
     'LoadBalancerReservedIpArgs',
     'LoadBalancerReservedIpArgsDict',
+    'LoadBalancerReservedIpAddressArgs',
+    'LoadBalancerReservedIpAddressArgsDict',
     'LoadBalancerRoutingPolicyRuleArgs',
     'LoadBalancerRoutingPolicyRuleArgsDict',
     'LoadBalancerRoutingPolicyRuleActionArgs',
@@ -1531,6 +1535,61 @@ class ListenerSslConfigurationArgs:
         pulumi.set(self, "verify_peer_certificate", value)
 
 
+class LoadBalancerIcmpConfigArgsDict(TypedDict):
+    icmp_backend_set_names: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+    """
+    icmp_response_based_on: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+    * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+    * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+    """
+
+@pulumi.input_type
+class LoadBalancerIcmpConfigArgs:
+    def __init__(__self__, *,
+                 icmp_backend_set_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 icmp_response_based_on: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] icmp_backend_set_names: The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+        :param pulumi.Input[_builtins.str] icmp_response_based_on: The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+               * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+               * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+        """
+        if icmp_backend_set_names is not None:
+            pulumi.set(__self__, "icmp_backend_set_names", icmp_backend_set_names)
+        if icmp_response_based_on is not None:
+            pulumi.set(__self__, "icmp_response_based_on", icmp_response_based_on)
+
+    @_builtins.property
+    @pulumi.getter(name="icmpBackendSetNames")
+    def icmp_backend_set_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+        """
+        return pulumi.get(self, "icmp_backend_set_names")
+
+    @icmp_backend_set_names.setter
+    def icmp_backend_set_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "icmp_backend_set_names", value)
+
+    @_builtins.property
+    @pulumi.getter(name="icmpResponseBasedOn")
+    def icmp_response_based_on(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+        * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+        * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+        """
+        return pulumi.get(self, "icmp_response_based_on")
+
+    @icmp_response_based_on.setter
+    def icmp_response_based_on(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "icmp_response_based_on", value)
+
+
 class LoadBalancerIpAddressDetailArgsDict(TypedDict):
     ip_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1682,6 +1741,35 @@ class LoadBalancerReservedIpArgs:
         Private IP Example: "ocid1.privateip.oc1.phx.unique_ID"
 
         IPV6 example: "ocid1.ipv6.oc1.phx.unique_ID" Ocid of the pre-created public IP that should be attached to this load balancer. The public IP will be attached to a private IP. **Note** If public IP resource is present in the config, the pulumi preview will throw `After applying this step and refreshing, the plan was not empty` error, and `private_ip_id` needs to be added as an input argument to the public IP resource block or ignore from its lifecycle as shown in examples to resolve this error.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+
+class LoadBalancerReservedIpAddressArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
+    """
+
+@pulumi.input_type
+class LoadBalancerReservedIpAddressArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
         """
         return pulumi.get(self, "id")
 

@@ -94,6 +94,10 @@ namespace Pulumi.Oci.Database.Outputs
         /// The date and time the pluggable database was created.
         /// </summary>
         public readonly string TimeCreated;
+        /// <summary>
+        /// The Workload Identity Configuration details to enable on the DB layer.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigResult> WorkloadIdentityConfigs;
 
         [OutputConstructor]
         private GetPluggableDatabasesPluggableDatabaseResult(
@@ -149,7 +153,9 @@ namespace Pulumi.Oci.Database.Outputs
 
             string tdeWalletPassword,
 
-            string timeCreated)
+            string timeCreated,
+
+            ImmutableArray<Outputs.GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigResult> workloadIdentityConfigs)
         {
             CompartmentId = compartmentId;
             ConnectionStrings = connectionStrings;
@@ -178,6 +184,7 @@ namespace Pulumi.Oci.Database.Outputs
             SystemTags = systemTags;
             TdeWalletPassword = tdeWalletPassword;
             TimeCreated = timeCreated;
+            WorkloadIdentityConfigs = workloadIdentityConfigs;
         }
     }
 }

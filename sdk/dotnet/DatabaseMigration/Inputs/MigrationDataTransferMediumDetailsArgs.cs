@@ -19,6 +19,18 @@ namespace Pulumi.Oci.DatabaseMigration.Inputs
         public Input<string>? AccessKeyId { get; set; }
 
         /// <summary>
+        /// (Updatable) Google Cloud Storage bucket name.
+        /// </summary>
+        [Input("bucket")]
+        public Input<string>? Bucket { get; set; }
+
+        /// <summary>
+        /// (Updatable) Azure Blob container name.
+        /// </summary>
+        [Input("containerName")]
+        public Input<string>? ContainerName { get; set; }
+
+        /// <summary>
         /// (Updatable) Name of database link from Oracle Cloud Infrastructure database to on-premise database. ODMS will create link,  if the link does not already exist.
         /// </summary>
         [Input("name")]
@@ -53,6 +65,12 @@ namespace Pulumi.Oci.DatabaseMigration.Inputs
         }
 
         /// <summary>
+        /// (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+        /// </summary>
+        [Input("secretAccessKeySecretId")]
+        public Input<string>? SecretAccessKeySecretId { get; set; }
+
+        /// <summary>
         /// (Updatable) OCID of the shared storage mount target
         /// </summary>
         [Input("sharedStorageMountTargetId")]
@@ -63,6 +81,18 @@ namespace Pulumi.Oci.DatabaseMigration.Inputs
         /// </summary>
         [Input("source")]
         public Input<Inputs.MigrationDataTransferMediumDetailsSourceArgs>? Source { get; set; }
+
+        /// <summary>
+        /// (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+        /// </summary>
+        [Input("storageAccountKeySecretId")]
+        public Input<string>? StorageAccountKeySecretId { get; set; }
+
+        /// <summary>
+        /// (Updatable) Azure Storage account name.
+        /// </summary>
+        [Input("storageAccountName")]
+        public Input<string>? StorageAccountName { get; set; }
 
         /// <summary>
         /// (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.

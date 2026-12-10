@@ -38,6 +38,10 @@ export class Provider extends pulumi.ProviderResource {
      */
     declare public readonly fingerprint: pulumi.Output<string | undefined>;
     /**
+     * (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+     */
+    declare public readonly okeWorkloadIdentityTokenPath: pulumi.Output<string | undefined>;
+    /**
      * (Optional) A PEM formatted RSA private key for the user.
      * A privateKey or a privateKeyPath must be provided if auth is set to 'ApiKey', ignored otherwise.
      */
@@ -126,6 +130,7 @@ export class Provider extends pulumi.ProviderResource {
             resourceInputs["dualStackEndpointEnabled"] = pulumi.output(args?.dualStackEndpointEnabled).apply(JSON.stringify);
             resourceInputs["fingerprint"] = args?.fingerprint;
             resourceInputs["ignoreDefinedTags"] = pulumi.output(args?.ignoreDefinedTags).apply(JSON.stringify);
+            resourceInputs["okeWorkloadIdentityTokenPath"] = args?.okeWorkloadIdentityTokenPath;
             resourceInputs["privateKey"] = args?.privateKey ? pulumi.secret(args.privateKey) : undefined;
             resourceInputs["privateKeyPassword"] = args?.privateKeyPassword ? pulumi.secret(args.privateKeyPassword) : undefined;
             resourceInputs["privateKeyPath"] = args?.privateKeyPath;
@@ -192,6 +197,10 @@ export interface ProviderArgs {
      * (Optional) List of defined tags keys that Terraform should ignore when planning creates and updates to the associated remote object
      */
     ignoreDefinedTags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+     */
+    okeWorkloadIdentityTokenPath?: pulumi.Input<string | undefined>;
     /**
      * (Optional) A PEM formatted RSA private key for the user.
      * A privateKey or a privateKeyPath must be provided if auth is set to 'ApiKey', ignored otherwise.

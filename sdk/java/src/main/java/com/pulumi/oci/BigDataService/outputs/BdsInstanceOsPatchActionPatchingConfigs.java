@@ -7,6 +7,7 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -19,7 +20,12 @@ public final class BdsInstanceOsPatchActionPatchingConfigs {
      */
     private @Nullable Integer batchSize;
     /**
-     * @return Type of strategy used for detailed patching configuration
+     * @return A list containing exactly one node&#39;s Compute instance OCID. This field is only supported with `NODE_BASED`.
+     * 
+     */
+    private @Nullable List<String> nodeIds;
+    /**
+     * @return Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
      * 
      */
     private String patchingConfigStrategy;
@@ -53,7 +59,14 @@ public final class BdsInstanceOsPatchActionPatchingConfigs {
         return Optional.ofNullable(this.batchSize);
     }
     /**
-     * @return Type of strategy used for detailed patching configuration
+     * @return A list containing exactly one node&#39;s Compute instance OCID. This field is only supported with `NODE_BASED`.
+     * 
+     */
+    public List<String> nodeIds() {
+        return this.nodeIds == null ? List.of() : this.nodeIds;
+    }
+    /**
+     * @return Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
      * 
      */
     public String patchingConfigStrategy() {
@@ -98,6 +111,7 @@ public final class BdsInstanceOsPatchActionPatchingConfigs {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable Integer batchSize;
+        private @Nullable List<String> nodeIds;
         private String patchingConfigStrategy;
         private @Nullable Integer toleranceThresholdPerBatch;
         private @Nullable Integer toleranceThresholdPerDomain;
@@ -107,6 +121,7 @@ public final class BdsInstanceOsPatchActionPatchingConfigs {
         public Builder(BdsInstanceOsPatchActionPatchingConfigs defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.batchSize = defaults.batchSize;
+    	      this.nodeIds = defaults.nodeIds;
     	      this.patchingConfigStrategy = defaults.patchingConfigStrategy;
     	      this.toleranceThresholdPerBatch = defaults.toleranceThresholdPerBatch;
     	      this.toleranceThresholdPerDomain = defaults.toleranceThresholdPerDomain;
@@ -119,6 +134,15 @@ public final class BdsInstanceOsPatchActionPatchingConfigs {
 
             this.batchSize = batchSize;
             return this;
+        }
+        @CustomType.Setter
+        public Builder nodeIds(@Nullable List<String> nodeIds) {
+
+            this.nodeIds = nodeIds;
+            return this;
+        }
+        public Builder nodeIds(String... nodeIds) {
+            return nodeIds(List.of(nodeIds));
         }
         @CustomType.Setter
         public Builder patchingConfigStrategy(String patchingConfigStrategy) {
@@ -155,6 +179,7 @@ public final class BdsInstanceOsPatchActionPatchingConfigs {
         public BdsInstanceOsPatchActionPatchingConfigs build() {
             final var _resultValue = new BdsInstanceOsPatchActionPatchingConfigs();
             _resultValue.batchSize = batchSize;
+            _resultValue.nodeIds = nodeIds;
             _resultValue.patchingConfigStrategy = patchingConfigStrategy;
             _resultValue.toleranceThresholdPerBatch = toleranceThresholdPerBatch;
             _resultValue.toleranceThresholdPerDomain = toleranceThresholdPerDomain;

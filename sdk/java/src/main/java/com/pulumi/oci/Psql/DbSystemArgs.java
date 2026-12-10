@@ -196,14 +196,14 @@ public final class DbSystemArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Count of database instances nodes to be created in the database system.
+     * Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
      * 
      */
     @Import(name="instanceCount")
     private @Nullable Output<Integer> instanceCount;
 
     /**
-     * @return Count of database instances nodes to be created in the database system.
+     * @return Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
      * 
      */
     public Optional<Output<Integer>> instanceCount() {
@@ -316,14 +316,14 @@ public final class DbSystemArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+     * (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
      * 
      */
     @Import(name="patchOperations")
     private @Nullable Output<List<DbSystemPatchOperationArgs>> patchOperations;
 
     /**
-     * @return (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+     * @return (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
      * 
      */
     public Optional<Output<List<DbSystemPatchOperationArgs>>> patchOperations() {
@@ -797,7 +797,7 @@ public final class DbSystemArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceCount Count of database instances nodes to be created in the database system.
+         * @param instanceCount Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
          * 
          * @return builder
          * 
@@ -808,7 +808,7 @@ public final class DbSystemArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceCount Count of database instances nodes to be created in the database system.
+         * @param instanceCount Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
          * 
          * @return builder
          * 
@@ -975,7 +975,7 @@ public final class DbSystemArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param patchOperations (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+         * @param patchOperations (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
          * 
          * @return builder
          * 
@@ -986,7 +986,7 @@ public final class DbSystemArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param patchOperations (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+         * @param patchOperations (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
          * 
          * @return builder
          * 
@@ -996,7 +996,7 @@ public final class DbSystemArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param patchOperations (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+         * @param patchOperations (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
          * 
          * @return builder
          * 

@@ -29,7 +29,7 @@ namespace Pulumi.Oci.BigDataService
         ///     var testBdsInstanceNodeReplaceConfiguration = Oci.BigDataService.GetBdsInstanceNodeReplaceConfiguration.Invoke(new()
         ///     {
         ///         BdsInstanceId = testBdsInstance.Id,
-        ///         NodeReplaceConfigurationId = testConfiguration.Id,
+        ///         NodeReplaceConfigurationId = nodeReplaceConfigurationId,
         ///     });
         /// 
         /// });
@@ -56,7 +56,7 @@ namespace Pulumi.Oci.BigDataService
         ///     var testBdsInstanceNodeReplaceConfiguration = Oci.BigDataService.GetBdsInstanceNodeReplaceConfiguration.Invoke(new()
         ///     {
         ///         BdsInstanceId = testBdsInstance.Id,
-        ///         NodeReplaceConfigurationId = testConfiguration.Id,
+        ///         NodeReplaceConfigurationId = nodeReplaceConfigurationId,
         ///     });
         /// 
         /// });
@@ -83,7 +83,7 @@ namespace Pulumi.Oci.BigDataService
         ///     var testBdsInstanceNodeReplaceConfiguration = Oci.BigDataService.GetBdsInstanceNodeReplaceConfiguration.Invoke(new()
         ///     {
         ///         BdsInstanceId = testBdsInstance.Id,
-        ///         NodeReplaceConfigurationId = testConfiguration.Id,
+        ///         NodeReplaceConfigurationId = nodeReplaceConfigurationId,
         ///     });
         /// 
         /// });
@@ -103,7 +103,7 @@ namespace Pulumi.Oci.BigDataService
         public string BdsInstanceId { get; set; } = null!;
 
         /// <summary>
-        /// Unique Oracle-assigned identifier of the  NodeReplaceConfiguration.
+        /// Unique Oracle-assigned identifier of the BDS node-replacement configuration. Supply the configuration ID returned by the BDS API, not an Audit configuration ID or the composite Terraform import ID.
         /// </summary>
         [Input("nodeReplaceConfigurationId", required: true)]
         public string NodeReplaceConfigurationId { get; set; } = null!;
@@ -123,7 +123,7 @@ namespace Pulumi.Oci.BigDataService
         public Input<string> BdsInstanceId { get; set; } = null!;
 
         /// <summary>
-        /// Unique Oracle-assigned identifier of the  NodeReplaceConfiguration.
+        /// Unique Oracle-assigned identifier of the BDS node-replacement configuration. Supply the configuration ID returned by the BDS API, not an Audit configuration ID or the composite Terraform import ID.
         /// </summary>
         [Input("nodeReplaceConfigurationId", required: true)]
         public Input<string> NodeReplaceConfigurationId { get; set; } = null!;
@@ -169,6 +169,10 @@ namespace Pulumi.Oci.BigDataService
         /// </summary>
         public readonly string SecretId;
         /// <summary>
+        /// Shape used for node replacement, including the generic shape name when configured.
+        /// </summary>
+        public readonly string Shape;
+        /// <summary>
         /// The state of the NodeReplaceConfiguration.
         /// </summary>
         public readonly string State;
@@ -201,6 +205,8 @@ namespace Pulumi.Oci.BigDataService
 
             string secretId,
 
+            string shape,
+
             string state,
 
             string timeCreated,
@@ -216,6 +222,7 @@ namespace Pulumi.Oci.BigDataService
             MetricType = metricType;
             NodeReplaceConfigurationId = nodeReplaceConfigurationId;
             SecretId = secretId;
+            Shape = shape;
             State = state;
             TimeCreated = timeCreated;
             TimeUpdated = timeUpdated;

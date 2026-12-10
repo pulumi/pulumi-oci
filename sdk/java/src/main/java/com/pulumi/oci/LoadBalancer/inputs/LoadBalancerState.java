@@ -5,7 +5,9 @@ package com.pulumi.oci.LoadBalancer.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.oci.LoadBalancer.inputs.LoadBalancerIcmpConfigArgs;
 import com.pulumi.oci.LoadBalancer.inputs.LoadBalancerIpAddressDetailArgs;
+import com.pulumi.oci.LoadBalancer.inputs.LoadBalancerReservedIpAddressArgs;
 import com.pulumi.oci.LoadBalancer.inputs.LoadBalancerReservedIpArgs;
 import com.pulumi.oci.LoadBalancer.inputs.LoadBalancerShapeDetailsArgs;
 import java.lang.Boolean;
@@ -82,6 +84,36 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+     * 
+     */
+    @Import(name="icmpBackendSetNames")
+    private @Nullable Output<List<String>> icmpBackendSetNames;
+
+    /**
+     * @return The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+     * 
+     */
+    public Optional<Output<List<String>>> icmpBackendSetNames() {
+        return Optional.ofNullable(this.icmpBackendSetNames);
+    }
+
+    /**
+     * The ICMP ping response configuration for the load balancer.
+     * 
+     */
+    @Import(name="icmpConfigs")
+    private @Nullable Output<List<LoadBalancerIcmpConfigArgs>> icmpConfigs;
+
+    /**
+     * @return The ICMP ping response configuration for the load balancer.
+     * 
+     */
+    public Optional<Output<List<LoadBalancerIcmpConfigArgs>>> icmpConfigs() {
+        return Optional.ofNullable(this.icmpConfigs);
+    }
+
+    /**
      * An array of IP addresses.
      * 
      */
@@ -98,7 +130,6 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * An array of IP addresses. Deprecated: use ipAddressDetails instead
-     * *
      * 
      * @deprecated The &#39;ip_addresses&#39; field has been deprecated. Please use &#39;ip_address_details&#39; instead.
      * 
@@ -109,7 +140,6 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return An array of IP addresses. Deprecated: use ipAddressDetails instead
-     * *
      * 
      * @deprecated The &#39;ip_addresses&#39; field has been deprecated. Please use &#39;ip_address_details&#39; instead.
      * 
@@ -325,6 +355,21 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * An array of reservedIP addresses.
+     * 
+     */
+    @Import(name="reservedIpAddresses")
+    private @Nullable Output<List<LoadBalancerReservedIpAddressArgs>> reservedIpAddresses;
+
+    /**
+     * @return An array of reservedIP addresses.
+     * 
+     */
+    public Optional<Output<List<LoadBalancerReservedIpAddressArgs>>> reservedIpAddresses() {
+        return Optional.ofNullable(this.reservedIpAddresses);
+    }
+
+    /**
      * (Updatable) An array of reserved Ips. Pre-created public or private IP that will be used as the IP of this load balancer. This reserved IP will not be deleted when load balancer is deleted. This ip should not be already mapped to any other resource.
      * 
      */
@@ -457,6 +502,8 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         this.definedTags = $.definedTags;
         this.displayName = $.displayName;
         this.freeformTags = $.freeformTags;
+        this.icmpBackendSetNames = $.icmpBackendSetNames;
+        this.icmpConfigs = $.icmpConfigs;
         this.ipAddressDetails = $.ipAddressDetails;
         this.ipAddresses = $.ipAddresses;
         this.ipMode = $.ipMode;
@@ -466,6 +513,7 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         this.isRequestIdEnabled = $.isRequestIdEnabled;
         this.networkSecurityGroupIds = $.networkSecurityGroupIds;
         this.requestIdHeader = $.requestIdHeader;
+        this.reservedIpAddresses = $.reservedIpAddresses;
         this.reservedIps = $.reservedIps;
         this.securityAttributes = $.securityAttributes;
         this.shape = $.shape;
@@ -579,6 +627,68 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param icmpBackendSetNames The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder icmpBackendSetNames(@Nullable Output<List<String>> icmpBackendSetNames) {
+            $.icmpBackendSetNames = icmpBackendSetNames;
+            return this;
+        }
+
+        /**
+         * @param icmpBackendSetNames The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder icmpBackendSetNames(List<String> icmpBackendSetNames) {
+            return icmpBackendSetNames(Output.of(icmpBackendSetNames));
+        }
+
+        /**
+         * @param icmpBackendSetNames The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder icmpBackendSetNames(String... icmpBackendSetNames) {
+            return icmpBackendSetNames(List.of(icmpBackendSetNames));
+        }
+
+        /**
+         * @param icmpConfigs The ICMP ping response configuration for the load balancer.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder icmpConfigs(@Nullable Output<List<LoadBalancerIcmpConfigArgs>> icmpConfigs) {
+            $.icmpConfigs = icmpConfigs;
+            return this;
+        }
+
+        /**
+         * @param icmpConfigs The ICMP ping response configuration for the load balancer.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder icmpConfigs(List<LoadBalancerIcmpConfigArgs> icmpConfigs) {
+            return icmpConfigs(Output.of(icmpConfigs));
+        }
+
+        /**
+         * @param icmpConfigs The ICMP ping response configuration for the load balancer.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder icmpConfigs(LoadBalancerIcmpConfigArgs... icmpConfigs) {
+            return icmpConfigs(List.of(icmpConfigs));
+        }
+
+        /**
          * @param ipAddressDetails An array of IP addresses.
          * 
          * @return builder
@@ -611,7 +721,6 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipAddresses An array of IP addresses. Deprecated: use ipAddressDetails instead
-         * *
          * 
          * @return builder
          * 
@@ -626,7 +735,6 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipAddresses An array of IP addresses. Deprecated: use ipAddressDetails instead
-         * *
          * 
          * @return builder
          * 
@@ -640,7 +748,6 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipAddresses An array of IP addresses. Deprecated: use ipAddressDetails instead
-         * *
          * 
          * @return builder
          * 
@@ -915,6 +1022,37 @@ public final class LoadBalancerState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder requestIdHeader(String requestIdHeader) {
             return requestIdHeader(Output.of(requestIdHeader));
+        }
+
+        /**
+         * @param reservedIpAddresses An array of reservedIP addresses.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder reservedIpAddresses(@Nullable Output<List<LoadBalancerReservedIpAddressArgs>> reservedIpAddresses) {
+            $.reservedIpAddresses = reservedIpAddresses;
+            return this;
+        }
+
+        /**
+         * @param reservedIpAddresses An array of reservedIP addresses.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder reservedIpAddresses(List<LoadBalancerReservedIpAddressArgs> reservedIpAddresses) {
+            return reservedIpAddresses(Output.of(reservedIpAddresses));
+        }
+
+        /**
+         * @param reservedIpAddresses An array of reservedIP addresses.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder reservedIpAddresses(LoadBalancerReservedIpAddressArgs... reservedIpAddresses) {
+            return reservedIpAddresses(List.of(reservedIpAddresses));
         }
 
         /**

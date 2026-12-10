@@ -279,6 +279,474 @@ func (o ProtectedDatabaseRecoveryServiceSubnetArrayOutput) Index(i pulumi.IntInp
 	}).(ProtectedDatabaseRecoveryServiceSubnetOutput)
 }
 
+type GetProtectedDatabaseAnalyticsFilter struct {
+	Name   string   `pulumi:"name"`
+	Regex  *bool    `pulumi:"regex"`
+	Values []string `pulumi:"values"`
+}
+
+// GetProtectedDatabaseAnalyticsFilterInput is an input type that accepts GetProtectedDatabaseAnalyticsFilterArgs and GetProtectedDatabaseAnalyticsFilterOutput values.
+// You can construct a concrete instance of `GetProtectedDatabaseAnalyticsFilterInput` via:
+//
+//	GetProtectedDatabaseAnalyticsFilterArgs{...}
+type GetProtectedDatabaseAnalyticsFilterInput interface {
+	pulumi.Input
+
+	ToGetProtectedDatabaseAnalyticsFilterOutput() GetProtectedDatabaseAnalyticsFilterOutput
+	ToGetProtectedDatabaseAnalyticsFilterOutputWithContext(context.Context) GetProtectedDatabaseAnalyticsFilterOutput
+}
+
+type GetProtectedDatabaseAnalyticsFilterArgs struct {
+	Name   pulumi.StringInput      `pulumi:"name"`
+	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetProtectedDatabaseAnalyticsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedDatabaseAnalyticsFilter)(nil)).Elem()
+}
+
+func (i GetProtectedDatabaseAnalyticsFilterArgs) ToGetProtectedDatabaseAnalyticsFilterOutput() GetProtectedDatabaseAnalyticsFilterOutput {
+	return i.ToGetProtectedDatabaseAnalyticsFilterOutputWithContext(context.Background())
+}
+
+func (i GetProtectedDatabaseAnalyticsFilterArgs) ToGetProtectedDatabaseAnalyticsFilterOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedDatabaseAnalyticsFilterOutput)
+}
+
+// GetProtectedDatabaseAnalyticsFilterArrayInput is an input type that accepts GetProtectedDatabaseAnalyticsFilterArray and GetProtectedDatabaseAnalyticsFilterArrayOutput values.
+// You can construct a concrete instance of `GetProtectedDatabaseAnalyticsFilterArrayInput` via:
+//
+//	GetProtectedDatabaseAnalyticsFilterArray{ GetProtectedDatabaseAnalyticsFilterArgs{...} }
+type GetProtectedDatabaseAnalyticsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetProtectedDatabaseAnalyticsFilterArrayOutput() GetProtectedDatabaseAnalyticsFilterArrayOutput
+	ToGetProtectedDatabaseAnalyticsFilterArrayOutputWithContext(context.Context) GetProtectedDatabaseAnalyticsFilterArrayOutput
+}
+
+type GetProtectedDatabaseAnalyticsFilterArray []GetProtectedDatabaseAnalyticsFilterInput
+
+func (GetProtectedDatabaseAnalyticsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetProtectedDatabaseAnalyticsFilter)(nil)).Elem()
+}
+
+func (i GetProtectedDatabaseAnalyticsFilterArray) ToGetProtectedDatabaseAnalyticsFilterArrayOutput() GetProtectedDatabaseAnalyticsFilterArrayOutput {
+	return i.ToGetProtectedDatabaseAnalyticsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetProtectedDatabaseAnalyticsFilterArray) ToGetProtectedDatabaseAnalyticsFilterArrayOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedDatabaseAnalyticsFilterArrayOutput)
+}
+
+type GetProtectedDatabaseAnalyticsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedDatabaseAnalyticsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedDatabaseAnalyticsFilter)(nil)).Elem()
+}
+
+func (o GetProtectedDatabaseAnalyticsFilterOutput) ToGetProtectedDatabaseAnalyticsFilterOutput() GetProtectedDatabaseAnalyticsFilterOutput {
+	return o
+}
+
+func (o GetProtectedDatabaseAnalyticsFilterOutput) ToGetProtectedDatabaseAnalyticsFilterOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsFilterOutput {
+	return o
+}
+
+func (o GetProtectedDatabaseAnalyticsFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedDatabaseAnalyticsFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetProtectedDatabaseAnalyticsFilterOutput) Regex() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetProtectedDatabaseAnalyticsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
+}
+
+func (o GetProtectedDatabaseAnalyticsFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetProtectedDatabaseAnalyticsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetProtectedDatabaseAnalyticsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedDatabaseAnalyticsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetProtectedDatabaseAnalyticsFilter)(nil)).Elem()
+}
+
+func (o GetProtectedDatabaseAnalyticsFilterArrayOutput) ToGetProtectedDatabaseAnalyticsFilterArrayOutput() GetProtectedDatabaseAnalyticsFilterArrayOutput {
+	return o
+}
+
+func (o GetProtectedDatabaseAnalyticsFilterArrayOutput) ToGetProtectedDatabaseAnalyticsFilterArrayOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsFilterArrayOutput {
+	return o
+}
+
+func (o GetProtectedDatabaseAnalyticsFilterArrayOutput) Index(i pulumi.IntInput) GetProtectedDatabaseAnalyticsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetProtectedDatabaseAnalyticsFilter {
+		return vs[0].([]GetProtectedDatabaseAnalyticsFilter)[vs[1].(int)]
+	}).(GetProtectedDatabaseAnalyticsFilterOutput)
+}
+
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollection struct {
+	// An array of aggregated metric entries, with each entry corresponding to a specified `groupBy` dimension, as shown in this example:  `{ "items": [ { "dimensions": { "health": "PROTECTED", "isRedoLogsEnabled": "true" }, "metricName": "count", "value": 14 }, { "dimensions": { "health": "WARNING", "isRedoLogsEnabled": "true" }, "metricName": "count", "value": 2 }, .... ] }`
+	Items []GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItem `pulumi:"items"`
+}
+
+// GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionInput is an input type that accepts GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArgs and GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput values.
+// You can construct a concrete instance of `GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionInput` via:
+//
+//	GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArgs{...}
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionInput interface {
+	pulumi.Input
+
+	ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput
+	ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutputWithContext(context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput
+}
+
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArgs struct {
+	// An array of aggregated metric entries, with each entry corresponding to a specified `groupBy` dimension, as shown in this example:  `{ "items": [ { "dimensions": { "health": "PROTECTED", "isRedoLogsEnabled": "true" }, "metricName": "count", "value": 14 }, { "dimensions": { "health": "WARNING", "isRedoLogsEnabled": "true" }, "metricName": "count", "value": 2 }, .... ] }`
+	Items GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayInput `pulumi:"items"`
+}
+
+func (GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollection)(nil)).Elem()
+}
+
+func (i GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArgs) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput {
+	return i.ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutputWithContext(context.Background())
+}
+
+func (i GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArgs) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput)
+}
+
+// GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayInput is an input type that accepts GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArray and GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput values.
+// You can construct a concrete instance of `GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayInput` via:
+//
+//	GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArray{ GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArgs{...} }
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayInput interface {
+	pulumi.Input
+
+	ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput
+	ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutputWithContext(context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput
+}
+
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArray []GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionInput
+
+func (GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollection)(nil)).Elem()
+}
+
+func (i GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArray) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput {
+	return i.ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutputWithContext(context.Background())
+}
+
+func (i GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArray) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput)
+}
+
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollection)(nil)).Elem()
+}
+
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput {
+	return o
+}
+
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput {
+	return o
+}
+
+// An array of aggregated metric entries, with each entry corresponding to a specified `groupBy` dimension, as shown in this example:  `{ "items": [ { "dimensions": { "health": "PROTECTED", "isRedoLogsEnabled": "true" }, "metricName": "count", "value": 14 }, { "dimensions": { "health": "WARNING", "isRedoLogsEnabled": "true" }, "metricName": "count", "value": 2 }, .... ] }`
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput) Items() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput {
+	return o.ApplyT(func(v GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollection) []GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItem {
+		return v.Items
+	}).(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput)
+}
+
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollection)(nil)).Elem()
+}
+
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput {
+	return o
+}
+
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput {
+	return o
+}
+
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput) Index(i pulumi.IntInput) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollection {
+		return vs[0].([]GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollection)[vs[1].(int)]
+	}).(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput)
+}
+
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItem struct {
+	// A key value pair that maps the requested `groupBy` dimensions and values. For example:  `{ "health" : "PROTECTED", "isRedoLogsEnabled": "true" }`
+	Dimensions map[string]string `pulumi:"dimensions"`
+	// Additional protection policy information returned when `groupBy` includes `protectionPolicyId`. For example: `{"displayName": "Silver", "retentionDays": 35, "isPredefinedPolicy": true}`.
+	Metadatas []GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadata `pulumi:"metadatas"`
+	// The protected database metric. You can specify either one or both of these metric names.
+	//
+	// Allowed values are:
+	// * `COUNT`
+	// * `BACKUP_SPACE_USED_IN_GBS`
+	MetricName string `pulumi:"metricName"`
+	// The aggregated value of the requested metricName.
+	Value float64 `pulumi:"value"`
+}
+
+// GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemInput is an input type that accepts GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArgs and GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput values.
+// You can construct a concrete instance of `GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemInput` via:
+//
+//	GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArgs{...}
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemInput interface {
+	pulumi.Input
+
+	ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput
+	ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutputWithContext(context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput
+}
+
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArgs struct {
+	// A key value pair that maps the requested `groupBy` dimensions and values. For example:  `{ "health" : "PROTECTED", "isRedoLogsEnabled": "true" }`
+	Dimensions pulumi.StringMapInput `pulumi:"dimensions"`
+	// Additional protection policy information returned when `groupBy` includes `protectionPolicyId`. For example: `{"displayName": "Silver", "retentionDays": 35, "isPredefinedPolicy": true}`.
+	Metadatas GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayInput `pulumi:"metadatas"`
+	// The protected database metric. You can specify either one or both of these metric names.
+	//
+	// Allowed values are:
+	// * `COUNT`
+	// * `BACKUP_SPACE_USED_IN_GBS`
+	MetricName pulumi.StringInput `pulumi:"metricName"`
+	// The aggregated value of the requested metricName.
+	Value pulumi.Float64Input `pulumi:"value"`
+}
+
+func (GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItem)(nil)).Elem()
+}
+
+func (i GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArgs) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput {
+	return i.ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutputWithContext(context.Background())
+}
+
+func (i GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArgs) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput)
+}
+
+// GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayInput is an input type that accepts GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArray and GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput values.
+// You can construct a concrete instance of `GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayInput` via:
+//
+//	GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArray{ GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArgs{...} }
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayInput interface {
+	pulumi.Input
+
+	ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput
+	ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutputWithContext(context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput
+}
+
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArray []GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemInput
+
+func (GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItem)(nil)).Elem()
+}
+
+func (i GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArray) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput {
+	return i.ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArray) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput)
+}
+
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItem)(nil)).Elem()
+}
+
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput {
+	return o
+}
+
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput {
+	return o
+}
+
+// A key value pair that maps the requested `groupBy` dimensions and values. For example:  `{ "health" : "PROTECTED", "isRedoLogsEnabled": "true" }`
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput) Dimensions() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItem) map[string]string {
+		return v.Dimensions
+	}).(pulumi.StringMapOutput)
+}
+
+// Additional protection policy information returned when `groupBy` includes `protectionPolicyId`. For example: `{"displayName": "Silver", "retentionDays": 35, "isPredefinedPolicy": true}`.
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput) Metadatas() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput {
+	return o.ApplyT(func(v GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItem) []GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadata {
+		return v.Metadatas
+	}).(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput)
+}
+
+// The protected database metric. You can specify either one or both of these metric names.
+//
+// Allowed values are:
+// * `COUNT`
+// * `BACKUP_SPACE_USED_IN_GBS`
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput) MetricName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItem) string {
+		return v.MetricName
+	}).(pulumi.StringOutput)
+}
+
+// The aggregated value of the requested metricName.
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput) Value() pulumi.Float64Output {
+	return o.ApplyT(func(v GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItem) float64 { return v.Value }).(pulumi.Float64Output)
+}
+
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItem)(nil)).Elem()
+}
+
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput) Index(i pulumi.IntInput) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItem {
+		return vs[0].([]GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItem)[vs[1].(int)]
+	}).(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput)
+}
+
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadata struct {
+	// The display name of the protection policy.
+	DisplayName string `pulumi:"displayName"`
+	// Whether the protection policy is Oracle-defined.
+	IsPredefinedPolicy bool `pulumi:"isPredefinedPolicy"`
+	// The number of days the protection policy retains backups.
+	RetentionDays int `pulumi:"retentionDays"`
+}
+
+// GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataInput is an input type that accepts GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArgs and GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput values.
+// You can construct a concrete instance of `GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataInput` via:
+//
+//	GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArgs{...}
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataInput interface {
+	pulumi.Input
+
+	ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput
+	ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutputWithContext(context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput
+}
+
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArgs struct {
+	// The display name of the protection policy.
+	DisplayName pulumi.StringInput `pulumi:"displayName"`
+	// Whether the protection policy is Oracle-defined.
+	IsPredefinedPolicy pulumi.BoolInput `pulumi:"isPredefinedPolicy"`
+	// The number of days the protection policy retains backups.
+	RetentionDays pulumi.IntInput `pulumi:"retentionDays"`
+}
+
+func (GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadata)(nil)).Elem()
+}
+
+func (i GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArgs) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput {
+	return i.ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutputWithContext(context.Background())
+}
+
+func (i GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArgs) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput)
+}
+
+// GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayInput is an input type that accepts GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArray and GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput values.
+// You can construct a concrete instance of `GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayInput` via:
+//
+//	GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArray{ GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArgs{...} }
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayInput interface {
+	pulumi.Input
+
+	ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput
+	ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutputWithContext(context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput
+}
+
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArray []GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataInput
+
+func (GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadata)(nil)).Elem()
+}
+
+func (i GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArray) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput {
+	return i.ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutputWithContext(context.Background())
+}
+
+func (i GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArray) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput)
+}
+
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadata)(nil)).Elem()
+}
+
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput {
+	return o
+}
+
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput {
+	return o
+}
+
+// The display name of the protection policy.
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput) DisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadata) string {
+		return v.DisplayName
+	}).(pulumi.StringOutput)
+}
+
+// Whether the protection policy is Oracle-defined.
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput) IsPredefinedPolicy() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadata) bool {
+		return v.IsPredefinedPolicy
+	}).(pulumi.BoolOutput)
+}
+
+// The number of days the protection policy retains backups.
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput) RetentionDays() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadata) int {
+		return v.RetentionDays
+	}).(pulumi.IntOutput)
+}
+
+type GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadata)(nil)).Elem()
+}
+
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput() GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput {
+	return o
+}
+
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput) ToGetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutputWithContext(ctx context.Context) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput {
+	return o
+}
+
+func (o GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput) Index(i pulumi.IntInput) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadata {
+		return vs[0].([]GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadata)[vs[1].(int)]
+	}).(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput)
+}
+
 type GetProtectedDatabaseMetric struct {
 	// The estimated backup storage space, in gigabytes, required to meet the recovery window goal, including foot print and backups for the protected database.
 	BackupSpaceEstimateInGbs float64 `pulumi:"backupSpaceEstimateInGbs"`
@@ -761,9 +1229,9 @@ type GetProtectedDatabasesProtectedDatabaseCollectionItem struct {
 	DeletionSchedule string            `pulumi:"deletionSchedule"`
 	// A filter to return only resources that match the entire 'displayname' given.
 	DisplayName string `pulumi:"displayName"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
-	// Indicates the protection status of the database.
+	// A filter to return only the resources that match the specified health.
 	Health string `pulumi:"health"`
 	// A message describing the current health of the protected database.
 	HealthDetails string `pulumi:"healthDetails"`
@@ -823,9 +1291,9 @@ type GetProtectedDatabasesProtectedDatabaseCollectionItemArgs struct {
 	DeletionSchedule pulumi.StringInput    `pulumi:"deletionSchedule"`
 	// A filter to return only resources that match the entire 'displayname' given.
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
-	// Indicates the protection status of the database.
+	// A filter to return only the resources that match the specified health.
 	Health pulumi.StringInput `pulumi:"health"`
 	// A message describing the current health of the protected database.
 	HealthDetails pulumi.StringInput `pulumi:"healthDetails"`
@@ -945,12 +1413,12 @@ func (o GetProtectedDatabasesProtectedDatabaseCollectionItemOutput) DisplayName(
 	return o.ApplyT(func(v GetProtectedDatabasesProtectedDatabaseCollectionItem) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 func (o GetProtectedDatabasesProtectedDatabaseCollectionItemOutput) FreeformTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetProtectedDatabasesProtectedDatabaseCollectionItem) map[string]string { return v.FreeformTags }).(pulumi.StringMapOutput)
 }
 
-// Indicates the protection status of the database.
+// A filter to return only the resources that match the specified health.
 func (o GetProtectedDatabasesProtectedDatabaseCollectionItemOutput) Health() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProtectedDatabasesProtectedDatabaseCollectionItem) string { return v.Health }).(pulumi.StringOutput)
 }
@@ -1067,7 +1535,7 @@ type GetProtectedDatabasesProtectedDatabaseCollectionItemMetric struct {
 	CurrentRetentionPeriodInSeconds float64 `pulumi:"currentRetentionPeriodInSeconds"`
 	// The estimated space, in gigabytes, consumed by the protected database. The database size is based on the size of the data files in the catalog, and does not include archive logs.
 	DbSizeInGbs float64 `pulumi:"dbSizeInGbs"`
-	// The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+	// Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
 	IsRedoLogsEnabled bool `pulumi:"isRedoLogsEnabled"`
 	// Number of days of redo/archive to be applied to recover database.
 	MinimumRecoveryNeededInDays float64 `pulumi:"minimumRecoveryNeededInDays"`
@@ -1097,7 +1565,7 @@ type GetProtectedDatabasesProtectedDatabaseCollectionItemMetricArgs struct {
 	CurrentRetentionPeriodInSeconds pulumi.Float64Input `pulumi:"currentRetentionPeriodInSeconds"`
 	// The estimated space, in gigabytes, consumed by the protected database. The database size is based on the size of the data files in the catalog, and does not include archive logs.
 	DbSizeInGbs pulumi.Float64Input `pulumi:"dbSizeInGbs"`
-	// The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+	// Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
 	IsRedoLogsEnabled pulumi.BoolInput `pulumi:"isRedoLogsEnabled"`
 	// Number of days of redo/archive to be applied to recover database.
 	MinimumRecoveryNeededInDays pulumi.Float64Input `pulumi:"minimumRecoveryNeededInDays"`
@@ -1184,7 +1652,7 @@ func (o GetProtectedDatabasesProtectedDatabaseCollectionItemMetricOutput) DbSize
 	return o.ApplyT(func(v GetProtectedDatabasesProtectedDatabaseCollectionItemMetric) float64 { return v.DbSizeInGbs }).(pulumi.Float64Output)
 }
 
-// The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+// Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
 func (o GetProtectedDatabasesProtectedDatabaseCollectionItemMetricOutput) IsRedoLogsEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetProtectedDatabasesProtectedDatabaseCollectionItemMetric) bool { return v.IsRedoLogsEnabled }).(pulumi.BoolOutput)
 }
@@ -1551,7 +2019,7 @@ type GetProtectionPoliciesProtectionPolicyCollectionItem struct {
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// A filter to return only resources that match the entire 'displayname' given.
 	DisplayName string `pulumi:"displayName"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// The protection policy OCID.
 	Id string `pulumi:"id"`
@@ -1593,7 +2061,7 @@ type GetProtectionPoliciesProtectionPolicyCollectionItemArgs struct {
 	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
 	// A filter to return only resources that match the entire 'displayname' given.
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
 	// The protection policy OCID.
 	Id pulumi.StringInput `pulumi:"id"`
@@ -1686,7 +2154,7 @@ func (o GetProtectionPoliciesProtectionPolicyCollectionItemOutput) DisplayName()
 	return o.ApplyT(func(v GetProtectionPoliciesProtectionPolicyCollectionItem) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 func (o GetProtectionPoliciesProtectionPolicyCollectionItemOutput) FreeformTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetProtectionPoliciesProtectionPolicyCollectionItem) map[string]string { return v.FreeformTags }).(pulumi.StringMapOutput)
 }
@@ -1965,7 +2433,7 @@ type GetRecoveryServiceSubnetsRecoveryServiceSubnetCollectionItem struct {
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// A filter to return only resources that match the entire 'displayname' given.
 	DisplayName string `pulumi:"displayName"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// The recovery service subnet OCID.
 	Id string `pulumi:"id"`
@@ -2011,7 +2479,7 @@ type GetRecoveryServiceSubnetsRecoveryServiceSubnetCollectionItemArgs struct {
 	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
 	// A filter to return only resources that match the entire 'displayname' given.
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
 	// The recovery service subnet OCID.
 	Id pulumi.StringInput `pulumi:"id"`
@@ -2107,7 +2575,7 @@ func (o GetRecoveryServiceSubnetsRecoveryServiceSubnetCollectionItemOutput) Disp
 	return o.ApplyT(func(v GetRecoveryServiceSubnetsRecoveryServiceSubnetCollectionItem) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 func (o GetRecoveryServiceSubnetsRecoveryServiceSubnetCollectionItemOutput) FreeformTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetRecoveryServiceSubnetsRecoveryServiceSubnetCollectionItem) map[string]string {
 		return v.FreeformTags
@@ -2200,6 +2668,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ProtectedDatabaseMetricArrayInput)(nil)).Elem(), ProtectedDatabaseMetricArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProtectedDatabaseRecoveryServiceSubnetInput)(nil)).Elem(), ProtectedDatabaseRecoveryServiceSubnetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProtectedDatabaseRecoveryServiceSubnetArrayInput)(nil)).Elem(), ProtectedDatabaseRecoveryServiceSubnetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedDatabaseAnalyticsFilterInput)(nil)).Elem(), GetProtectedDatabaseAnalyticsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedDatabaseAnalyticsFilterArrayInput)(nil)).Elem(), GetProtectedDatabaseAnalyticsFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionInput)(nil)).Elem(), GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayInput)(nil)).Elem(), GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemInput)(nil)).Elem(), GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayInput)(nil)).Elem(), GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataInput)(nil)).Elem(), GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayInput)(nil)).Elem(), GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedDatabaseMetricInput)(nil)).Elem(), GetProtectedDatabaseMetricArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedDatabaseMetricArrayInput)(nil)).Elem(), GetProtectedDatabaseMetricArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedDatabaseRecoveryServiceSubnetInput)(nil)).Elem(), GetProtectedDatabaseRecoveryServiceSubnetArgs{})
@@ -2230,6 +2706,14 @@ func init() {
 	pulumi.RegisterOutputType(ProtectedDatabaseMetricArrayOutput{})
 	pulumi.RegisterOutputType(ProtectedDatabaseRecoveryServiceSubnetOutput{})
 	pulumi.RegisterOutputType(ProtectedDatabaseRecoveryServiceSubnetArrayOutput{})
+	pulumi.RegisterOutputType(GetProtectedDatabaseAnalyticsFilterOutput{})
+	pulumi.RegisterOutputType(GetProtectedDatabaseAnalyticsFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionOutput{})
+	pulumi.RegisterOutputType(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionArrayOutput{})
+	pulumi.RegisterOutputType(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemOutput{})
+	pulumi.RegisterOutputType(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataOutput{})
+	pulumi.RegisterOutputType(GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArrayOutput{})
 	pulumi.RegisterOutputType(GetProtectedDatabaseMetricOutput{})
 	pulumi.RegisterOutputType(GetProtectedDatabaseMetricArrayOutput{})
 	pulumi.RegisterOutputType(GetProtectedDatabaseRecoveryServiceSubnetOutput{})

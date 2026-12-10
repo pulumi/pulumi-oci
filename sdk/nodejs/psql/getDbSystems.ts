@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the list of Db Systems in Oracle Cloud Infrastructure Psql service.
  *
- * Returns a list of database systems.
+ * Returns database system summaries without `managementPolicy`. Use the oci.Psql.DbSystem data source to read management policies, including autoscaling settings.
  *
  * ## Example Usage
  *
@@ -71,7 +71,7 @@ export interface GetDbSystemsArgs {
  */
 export interface GetDbSystemsResult {
     /**
-     * target compartment to place a new backup
+     * The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment that contains the database system.
      */
     readonly compartmentId?: string;
     /**
@@ -99,7 +99,7 @@ export interface GetDbSystemsResult {
 /**
  * This data source provides the list of Db Systems in Oracle Cloud Infrastructure Psql service.
  *
- * Returns a list of database systems.
+ * Returns database system summaries without `managementPolicy`. Use the oci.Psql.DbSystem data source to read management policies, including autoscaling settings.
  *
  * ## Example Usage
  *

@@ -72,7 +72,7 @@ public final class BdsInstanceNode {
      */
     private @Nullable Integer memoryInGbs;
     /**
-     * @return The Big Data Service cluster node type.
+     * @return Cluster node type.
      * 
      */
     private @Nullable String nodeType;
@@ -97,7 +97,7 @@ public final class BdsInstanceNode {
      */
     private @Nullable String osVersion;
     /**
-     * @return (Updatable) Shape of the node.
+     * @return Shape of the node.
      * 
      */
     private @Nullable String shape;
@@ -107,12 +107,12 @@ public final class BdsInstanceNode {
      */
     private @Nullable String sshFingerprint;
     /**
-     * @return (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+     * @return (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
      * 
      */
     private @Nullable String state;
     /**
-     * @return The OCID of the subnet in which the node will be created.
+     * @return The OCID of the subnet in which the node is to be created.
      * 
      */
     private @Nullable String subnetId;
@@ -206,7 +206,7 @@ public final class BdsInstanceNode {
         return Optional.ofNullable(this.memoryInGbs);
     }
     /**
-     * @return The Big Data Service cluster node type.
+     * @return Cluster node type.
      * 
      */
     public Optional<String> nodeType() {
@@ -241,7 +241,7 @@ public final class BdsInstanceNode {
         return Optional.ofNullable(this.osVersion);
     }
     /**
-     * @return (Updatable) Shape of the node.
+     * @return Shape of the node.
      * 
      */
     public Optional<String> shape() {
@@ -255,14 +255,14 @@ public final class BdsInstanceNode {
         return Optional.ofNullable(this.sshFingerprint);
     }
     /**
-     * @return (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+     * @return (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
      * 
      */
     public Optional<String> state() {
         return Optional.ofNullable(this.state);
     }
     /**
-     * @return The OCID of the subnet in which the node will be created.
+     * @return The OCID of the subnet in which the node is to be created.
      * 
      */
     public Optional<String> subnetId() {

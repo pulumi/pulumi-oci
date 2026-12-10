@@ -30,6 +30,14 @@ namespace Pulumi.Oci.LoadBalancer.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> FreeformTags;
         /// <summary>
+        /// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+        /// </summary>
+        public readonly ImmutableArray<string> IcmpBackendSetNames;
+        /// <summary>
+        /// The ICMP ping response configuration for the load balancer.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetLoadBalancersLoadBalancerIcmpConfigResult> IcmpConfigs;
+        /// <summary>
         /// Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
         /// </summary>
         public readonly string Id;
@@ -64,6 +72,10 @@ namespace Pulumi.Oci.LoadBalancer.Outputs
         /// If isRequestIdEnabled is true then this field contains the name of the header field that contains the unique request id that is attached to every request from the load balancer to the load balancer backends and to every response from the load balancer.
         /// </summary>
         public readonly string RequestIdHeader;
+        /// <summary>
+        /// An array of reservedIP addresses.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetLoadBalancersLoadBalancerReservedIpAddressResult> ReservedIpAddresses;
         public readonly ImmutableArray<Outputs.GetLoadBalancersLoadBalancerReservedIpResult> ReservedIps;
         /// <summary>
         /// Extended Defined tags for ZPR for this resource. Each key is predefined and scoped to a namespace.  Example: `{"Oracle-ZPR": {"MaxEgressCount": {"value":"42","mode":"audit", "usagetype" : "zpr"}}}`
@@ -104,6 +116,10 @@ namespace Pulumi.Oci.LoadBalancer.Outputs
 
             ImmutableDictionary<string, string> freeformTags,
 
+            ImmutableArray<string> icmpBackendSetNames,
+
+            ImmutableArray<Outputs.GetLoadBalancersLoadBalancerIcmpConfigResult> icmpConfigs,
+
             string id,
 
             ImmutableArray<Outputs.GetLoadBalancersLoadBalancerIpAddressDetailResult> ipAddressDetails,
@@ -123,6 +139,8 @@ namespace Pulumi.Oci.LoadBalancer.Outputs
             ImmutableArray<string> networkSecurityGroupIds,
 
             string requestIdHeader,
+
+            ImmutableArray<Outputs.GetLoadBalancersLoadBalancerReservedIpAddressResult> reservedIpAddresses,
 
             ImmutableArray<Outputs.GetLoadBalancersLoadBalancerReservedIpResult> reservedIps,
 
@@ -144,6 +162,8 @@ namespace Pulumi.Oci.LoadBalancer.Outputs
             DefinedTags = definedTags;
             DisplayName = displayName;
             FreeformTags = freeformTags;
+            IcmpBackendSetNames = icmpBackendSetNames;
+            IcmpConfigs = icmpConfigs;
             Id = id;
             IpAddressDetails = ipAddressDetails;
 #pragma warning disable CS0618
@@ -156,6 +176,7 @@ namespace Pulumi.Oci.LoadBalancer.Outputs
             IsRequestIdEnabled = isRequestIdEnabled;
             NetworkSecurityGroupIds = networkSecurityGroupIds;
             RequestIdHeader = requestIdHeader;
+            ReservedIpAddresses = reservedIpAddresses;
             ReservedIps = reservedIps;
             SecurityAttributes = securityAttributes;
             Shape = shape;

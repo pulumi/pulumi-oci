@@ -310,18 +310,33 @@ public final class AuditTrailState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The OCID of the Data Safe target for which the audit trail is created.
+     * The OCID of the target database or target database group for which the audit trail is created.
      * 
      */
     @Import(name="targetId")
     private @Nullable Output<String> targetId;
 
     /**
-     * @return The OCID of the Data Safe target for which the audit trail is created.
+     * @return The OCID of the target database or target database group for which the audit trail is created.
      * 
      */
     public Optional<Output<String>> targetId() {
         return Optional.ofNullable(this.targetId);
+    }
+
+    /**
+     * The resource type that is represented by the audit trail.
+     * 
+     */
+    @Import(name="targetType")
+    private @Nullable Output<String> targetType;
+
+    /**
+     * @return The resource type that is represented by the audit trail.
+     * 
+     */
+    public Optional<Output<String>> targetType() {
+        return Optional.ofNullable(this.targetType);
     }
 
     /**
@@ -437,6 +452,7 @@ public final class AuditTrailState extends com.pulumi.resources.ResourceArgs {
         this.status = $.status;
         this.systemTags = $.systemTags;
         this.targetId = $.targetId;
+        this.targetType = $.targetType;
         this.timeCreated = $.timeCreated;
         this.timeLastCollected = $.timeLastCollected;
         this.timeUpdated = $.timeUpdated;
@@ -869,7 +885,7 @@ public final class AuditTrailState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targetId The OCID of the Data Safe target for which the audit trail is created.
+         * @param targetId The OCID of the target database or target database group for which the audit trail is created.
          * 
          * @return builder
          * 
@@ -880,13 +896,34 @@ public final class AuditTrailState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targetId The OCID of the Data Safe target for which the audit trail is created.
+         * @param targetId The OCID of the target database or target database group for which the audit trail is created.
          * 
          * @return builder
          * 
          */
         public Builder targetId(String targetId) {
             return targetId(Output.of(targetId));
+        }
+
+        /**
+         * @param targetType The resource type that is represented by the audit trail.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder targetType(@Nullable Output<String> targetType) {
+            $.targetType = targetType;
+            return this;
+        }
+
+        /**
+         * @param targetType The resource type that is represented by the audit trail.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder targetType(String targetType) {
+            return targetType(Output.of(targetType));
         }
 
         /**

@@ -33,7 +33,7 @@ public final class BdsInstanceBdsCapacityReservationConfiguration {
      */
     private @Nullable String id;
     /**
-     * @return (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+     * @return (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
      * 
      */
     private @Nullable String state;
@@ -78,7 +78,7 @@ public final class BdsInstanceBdsCapacityReservationConfiguration {
         return Optional.ofNullable(this.id);
     }
     /**
-     * @return (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+     * @return (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
      * 
      */
     public Optional<String> state() {

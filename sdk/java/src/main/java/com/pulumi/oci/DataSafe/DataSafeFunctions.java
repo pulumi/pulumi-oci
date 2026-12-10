@@ -62,6 +62,8 @@ import com.pulumi.oci.DataSafe.inputs.GetAuditTrailAnalyticArgs;
 import com.pulumi.oci.DataSafe.inputs.GetAuditTrailAnalyticPlainArgs;
 import com.pulumi.oci.DataSafe.inputs.GetAuditTrailArgs;
 import com.pulumi.oci.DataSafe.inputs.GetAuditTrailPlainArgs;
+import com.pulumi.oci.DataSafe.inputs.GetAuditTrailTrailDeviationsArgs;
+import com.pulumi.oci.DataSafe.inputs.GetAuditTrailTrailDeviationsPlainArgs;
 import com.pulumi.oci.DataSafe.inputs.GetAuditTrailsArgs;
 import com.pulumi.oci.DataSafe.inputs.GetAuditTrailsPlainArgs;
 import com.pulumi.oci.DataSafe.inputs.GetCompatibleFormatsForSensitiveTypeArgs;
@@ -411,6 +413,7 @@ import com.pulumi.oci.DataSafe.outputs.GetAuditProfileTargetOverridesResult;
 import com.pulumi.oci.DataSafe.outputs.GetAuditProfilesResult;
 import com.pulumi.oci.DataSafe.outputs.GetAuditTrailAnalyticResult;
 import com.pulumi.oci.DataSafe.outputs.GetAuditTrailResult;
+import com.pulumi.oci.DataSafe.outputs.GetAuditTrailTrailDeviationsResult;
 import com.pulumi.oci.DataSafe.outputs.GetAuditTrailsResult;
 import com.pulumi.oci.DataSafe.outputs.GetCompatibleFormatsForDataTypeResult;
 import com.pulumi.oci.DataSafe.outputs.GetCompatibleFormatsForSensitiveTypeResult;
@@ -7199,6 +7202,226 @@ public final class DataSafeFunctions {
         return Deployment.getInstance().invokeAsync("oci:DataSafe/getAuditTrailAnalytic:getAuditTrailAnalytic", TypeShape.of(GetAuditTrailAnalyticResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * This data source provides the list of Audit Trail Trail Deviations in Oracle Cloud Infrastructure Data Safe service.
+     * 
+     * Gets differences between the target database group audit trail intent and target-level audit trail state or configuration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.DataSafe.DataSafeFunctions;
+     * import com.pulumi.oci.DataSafe.inputs.GetAuditTrailTrailDeviationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testAuditTrailTrailDeviations = DataSafeFunctions.getAuditTrailTrailDeviations(GetAuditTrailTrailDeviationsArgs.builder()
+     *             .auditTrailId(testAuditTrail.get("id"))
+     *             .deviationType(auditTrailTrailDeviationDeviationType)
+     *             .targetDatabaseId(testTargetDatabase.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAuditTrailTrailDeviationsResult> getAuditTrailTrailDeviations(GetAuditTrailTrailDeviationsArgs args) {
+        return getAuditTrailTrailDeviations(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Audit Trail Trail Deviations in Oracle Cloud Infrastructure Data Safe service.
+     * 
+     * Gets differences between the target database group audit trail intent and target-level audit trail state or configuration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.DataSafe.DataSafeFunctions;
+     * import com.pulumi.oci.DataSafe.inputs.GetAuditTrailTrailDeviationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testAuditTrailTrailDeviations = DataSafeFunctions.getAuditTrailTrailDeviations(GetAuditTrailTrailDeviationsArgs.builder()
+     *             .auditTrailId(testAuditTrail.get("id"))
+     *             .deviationType(auditTrailTrailDeviationDeviationType)
+     *             .targetDatabaseId(testTargetDatabase.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAuditTrailTrailDeviationsResult> getAuditTrailTrailDeviationsPlain(GetAuditTrailTrailDeviationsPlainArgs args) {
+        return getAuditTrailTrailDeviationsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Audit Trail Trail Deviations in Oracle Cloud Infrastructure Data Safe service.
+     * 
+     * Gets differences between the target database group audit trail intent and target-level audit trail state or configuration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.DataSafe.DataSafeFunctions;
+     * import com.pulumi.oci.DataSafe.inputs.GetAuditTrailTrailDeviationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testAuditTrailTrailDeviations = DataSafeFunctions.getAuditTrailTrailDeviations(GetAuditTrailTrailDeviationsArgs.builder()
+     *             .auditTrailId(testAuditTrail.get("id"))
+     *             .deviationType(auditTrailTrailDeviationDeviationType)
+     *             .targetDatabaseId(testTargetDatabase.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAuditTrailTrailDeviationsResult> getAuditTrailTrailDeviations(GetAuditTrailTrailDeviationsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:DataSafe/getAuditTrailTrailDeviations:getAuditTrailTrailDeviations", TypeShape.of(GetAuditTrailTrailDeviationsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Audit Trail Trail Deviations in Oracle Cloud Infrastructure Data Safe service.
+     * 
+     * Gets differences between the target database group audit trail intent and target-level audit trail state or configuration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.DataSafe.DataSafeFunctions;
+     * import com.pulumi.oci.DataSafe.inputs.GetAuditTrailTrailDeviationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testAuditTrailTrailDeviations = DataSafeFunctions.getAuditTrailTrailDeviations(GetAuditTrailTrailDeviationsArgs.builder()
+     *             .auditTrailId(testAuditTrail.get("id"))
+     *             .deviationType(auditTrailTrailDeviationDeviationType)
+     *             .targetDatabaseId(testTargetDatabase.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAuditTrailTrailDeviationsResult> getAuditTrailTrailDeviations(GetAuditTrailTrailDeviationsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:DataSafe/getAuditTrailTrailDeviations:getAuditTrailTrailDeviations", TypeShape.of(GetAuditTrailTrailDeviationsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Audit Trail Trail Deviations in Oracle Cloud Infrastructure Data Safe service.
+     * 
+     * Gets differences between the target database group audit trail intent and target-level audit trail state or configuration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.DataSafe.DataSafeFunctions;
+     * import com.pulumi.oci.DataSafe.inputs.GetAuditTrailTrailDeviationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testAuditTrailTrailDeviations = DataSafeFunctions.getAuditTrailTrailDeviations(GetAuditTrailTrailDeviationsArgs.builder()
+     *             .auditTrailId(testAuditTrail.get("id"))
+     *             .deviationType(auditTrailTrailDeviationDeviationType)
+     *             .targetDatabaseId(testTargetDatabase.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAuditTrailTrailDeviationsResult> getAuditTrailTrailDeviationsPlain(GetAuditTrailTrailDeviationsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:DataSafe/getAuditTrailTrailDeviations:getAuditTrailTrailDeviations", TypeShape.of(GetAuditTrailTrailDeviationsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides the list of Audit Trails in Oracle Cloud Infrastructure Data Safe service.
      * 
      * Gets a list of all audit trails.
@@ -7250,6 +7473,7 @@ public final class DataSafeFunctions {
      *             .status(auditTrailStatus)
      *             .targetDatabaseGroupId(testTargetDatabaseGroup.get("id"))
      *             .targetId(testTarget.get("id"))
+     *             .targetType(auditTrailTargetType)
      *             .build());
      * 
      *     }
@@ -7313,6 +7537,7 @@ public final class DataSafeFunctions {
      *             .status(auditTrailStatus)
      *             .targetDatabaseGroupId(testTargetDatabaseGroup.get("id"))
      *             .targetId(testTarget.get("id"))
+     *             .targetType(auditTrailTargetType)
      *             .build());
      * 
      *     }
@@ -7376,6 +7601,7 @@ public final class DataSafeFunctions {
      *             .status(auditTrailStatus)
      *             .targetDatabaseGroupId(testTargetDatabaseGroup.get("id"))
      *             .targetId(testTarget.get("id"))
+     *             .targetType(auditTrailTargetType)
      *             .build());
      * 
      *     }
@@ -7439,6 +7665,7 @@ public final class DataSafeFunctions {
      *             .status(auditTrailStatus)
      *             .targetDatabaseGroupId(testTargetDatabaseGroup.get("id"))
      *             .targetId(testTarget.get("id"))
+     *             .targetType(auditTrailTargetType)
      *             .build());
      * 
      *     }
@@ -7502,6 +7729,7 @@ public final class DataSafeFunctions {
      *             .status(auditTrailStatus)
      *             .targetDatabaseGroupId(testTargetDatabaseGroup.get("id"))
      *             .targetId(testTarget.get("id"))
+     *             .targetType(auditTrailTargetType)
      *             .build());
      * 
      *     }

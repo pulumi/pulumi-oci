@@ -18,10 +18,26 @@ import * as utilities from "../utilities";
  * import * as oci from "@pulumi/oci";
  *
  * const testAutoScalingConfiguration = oci.bigdataservice.getAutoScalingConfiguration({
- *     autoScalingConfigurationId: testAutoScalingConfigurationOciAutoscalingAutoScalingConfiguration.id,
+ *     autoScalingConfigurationId: autoScalingConfigurationId,
  *     bdsInstanceId: testBdsInstance.id,
  * });
  * ```
+ *
+ * ## Listing autoscaling configurations
+ *
+ * Use the plural `oci.BigDataService.getAutoScalingConfigurations` data source to list configurations for a BDS cluster and compartment. The returned `autoScalingConfigurations` items include `shape` when supplied by the service, including a configured generic shape.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as oci from "@pulumi/oci";
+ *
+ * const testAutoScalingConfigurations = oci.bigdataservice.getAutoScalingConfigurations({
+ *     bdsInstanceId: bdsInstanceId,
+ *     compartmentId: compartmentId,
+ * });
+ * ```
+ *
+ * The list also returns each configuration's `id`, `displayName`, `nodeType`, `state`, `timeCreated`, and `timeUpdated`. For full policy details, use the singular data source above with a configuration ID from the list.
  */
 export function getAutoScalingConfiguration(args: GetAutoScalingConfigurationArgs, opts?: pulumi.InvokeOptions): Promise<GetAutoScalingConfigurationResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -36,7 +52,7 @@ export function getAutoScalingConfiguration(args: GetAutoScalingConfigurationArg
  */
 export interface GetAutoScalingConfigurationArgs {
     /**
-     * Unique Oracle-assigned identifier of the autoscale configuration.
+     * Unique Oracle-assigned identifier of the BDS autoscale configuration. Supply the configuration ID returned by the BDS API, not an OCI Compute autoscaling configuration ID.
      */
     autoScalingConfigurationId: string;
     /**
@@ -78,6 +94,10 @@ export interface GetAutoScalingConfigurationResult {
      */
     readonly secretId: string;
     /**
+     * Shape used for autoscaling, including the generic shape name when configured.
+     */
+    readonly shape: string;
+    /**
      * The state of the autoscale configuration.
      */
     readonly state: string;
@@ -102,10 +122,26 @@ export interface GetAutoScalingConfigurationResult {
  * import * as oci from "@pulumi/oci";
  *
  * const testAutoScalingConfiguration = oci.bigdataservice.getAutoScalingConfiguration({
- *     autoScalingConfigurationId: testAutoScalingConfigurationOciAutoscalingAutoScalingConfiguration.id,
+ *     autoScalingConfigurationId: autoScalingConfigurationId,
  *     bdsInstanceId: testBdsInstance.id,
  * });
  * ```
+ *
+ * ## Listing autoscaling configurations
+ *
+ * Use the plural `oci.BigDataService.getAutoScalingConfigurations` data source to list configurations for a BDS cluster and compartment. The returned `autoScalingConfigurations` items include `shape` when supplied by the service, including a configured generic shape.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as oci from "@pulumi/oci";
+ *
+ * const testAutoScalingConfigurations = oci.bigdataservice.getAutoScalingConfigurations({
+ *     bdsInstanceId: bdsInstanceId,
+ *     compartmentId: compartmentId,
+ * });
+ * ```
+ *
+ * The list also returns each configuration's `id`, `displayName`, `nodeType`, `state`, `timeCreated`, and `timeUpdated`. For full policy details, use the singular data source above with a configuration ID from the list.
  */
 export function getAutoScalingConfigurationOutput(args: GetAutoScalingConfigurationOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetAutoScalingConfigurationResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -120,7 +156,7 @@ export function getAutoScalingConfigurationOutput(args: GetAutoScalingConfigurat
  */
 export interface GetAutoScalingConfigurationOutputArgs {
     /**
-     * Unique Oracle-assigned identifier of the autoscale configuration.
+     * Unique Oracle-assigned identifier of the BDS autoscale configuration. Supply the configuration ID returned by the BDS API, not an OCI Compute autoscaling configuration ID.
      */
     autoScalingConfigurationId: pulumi.Input<string>;
     /**

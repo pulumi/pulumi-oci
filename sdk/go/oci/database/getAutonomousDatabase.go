@@ -136,8 +136,9 @@ type LookupAutonomousDatabaseResult struct {
 	// * OLTP - indicates an Autonomous AI Transaction Processing database
 	// * DW - indicates an Autonomous AI Lakehouse database
 	// * AJD - indicates an Autonomous AI JSON Database
-	// * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+	// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
 	// * LH - indicates an Oracle Autonomous AI Lakehouse database
+	// * VEC - indicates an Autonomous AI Vector Database
 	DbWorkload string `pulumi:"dbWorkload"`
 	// Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
 	DefinedTags map[string]string `pulumi:"definedTags"`
@@ -617,8 +618,9 @@ func (o LookupAutonomousDatabaseResultOutput) DbVersion() pulumi.StringOutput {
 // * OLTP - indicates an Autonomous AI Transaction Processing database
 // * DW - indicates an Autonomous AI Lakehouse database
 // * AJD - indicates an Autonomous AI JSON Database
-// * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
 // * LH - indicates an Oracle Autonomous AI Lakehouse database
+// * VEC - indicates an Autonomous AI Vector Database
 func (o LookupAutonomousDatabaseResultOutput) DbWorkload() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAutonomousDatabaseResult) string { return v.DbWorkload }).(pulumi.StringOutput)
 }

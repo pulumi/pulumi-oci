@@ -71,6 +71,7 @@ import (
 //					},
 //				},
 //				SecretId: pulumi.Any(testSecret.Id),
+//				Shape:    pulumi.Any(autoScalingConfigurationShape),
 //			})
 //			if err != nil {
 //				return err
@@ -116,10 +117,12 @@ type AutoScalingConfiguration struct {
 	// An autoscaling configuration can have one of above supported policies.
 	PolicyDetails AutoScalingConfigurationPolicyDetailsOutput `pulumi:"policyDetails"`
 	// (Updatable) The secretId for the clusterAdminPassword.
+	SecretId pulumi.StringOutput `pulumi:"secretId"`
+	// (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `targetShape`; it does not replace the `policyDetails` definition. The service validates shape compatibility with the cluster and node type.
 	//
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
-	SecretId pulumi.StringOutput `pulumi:"secretId"`
+	Shape pulumi.StringOutput `pulumi:"shape"`
 	// The state of the autoscale configuration.
 	State pulumi.StringOutput `pulumi:"state"`
 	// The time the cluster was created, shown as an RFC 3339 formatted datetime string.
@@ -199,10 +202,12 @@ type autoScalingConfigurationState struct {
 	// An autoscaling configuration can have one of above supported policies.
 	PolicyDetails *AutoScalingConfigurationPolicyDetails `pulumi:"policyDetails"`
 	// (Updatable) The secretId for the clusterAdminPassword.
+	SecretId *string `pulumi:"secretId"`
+	// (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `targetShape`; it does not replace the `policyDetails` definition. The service validates shape compatibility with the cluster and node type.
 	//
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
-	SecretId *string `pulumi:"secretId"`
+	Shape *string `pulumi:"shape"`
 	// The state of the autoscale configuration.
 	State *string `pulumi:"state"`
 	// The time the cluster was created, shown as an RFC 3339 formatted datetime string.
@@ -237,10 +242,12 @@ type AutoScalingConfigurationState struct {
 	// An autoscaling configuration can have one of above supported policies.
 	PolicyDetails AutoScalingConfigurationPolicyDetailsPtrInput
 	// (Updatable) The secretId for the clusterAdminPassword.
+	SecretId pulumi.StringPtrInput
+	// (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `targetShape`; it does not replace the `policyDetails` definition. The service validates shape compatibility with the cluster and node type.
 	//
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
-	SecretId pulumi.StringPtrInput
+	Shape pulumi.StringPtrInput
 	// The state of the autoscale configuration.
 	State pulumi.StringPtrInput
 	// The time the cluster was created, shown as an RFC 3339 formatted datetime string.
@@ -285,10 +292,12 @@ type autoScalingConfigurationArgs struct {
 	// An autoscaling configuration can have one of above supported policies.
 	PolicyDetails *AutoScalingConfigurationPolicyDetails `pulumi:"policyDetails"`
 	// (Updatable) The secretId for the clusterAdminPassword.
+	SecretId *string `pulumi:"secretId"`
+	// (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `targetShape`; it does not replace the `policyDetails` definition. The service validates shape compatibility with the cluster and node type.
 	//
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
-	SecretId *string `pulumi:"secretId"`
+	Shape *string `pulumi:"shape"`
 }
 
 // The set of arguments for constructing a AutoScalingConfiguration resource.
@@ -318,10 +327,12 @@ type AutoScalingConfigurationArgs struct {
 	// An autoscaling configuration can have one of above supported policies.
 	PolicyDetails AutoScalingConfigurationPolicyDetailsPtrInput
 	// (Updatable) The secretId for the clusterAdminPassword.
+	SecretId pulumi.StringPtrInput
+	// (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `targetShape`; it does not replace the `policyDetails` definition. The service validates shape compatibility with the cluster and node type.
 	//
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
-	SecretId pulumi.StringPtrInput
+	Shape pulumi.StringPtrInput
 }
 
 func (AutoScalingConfigurationArgs) ElementType() reflect.Type {
@@ -457,11 +468,16 @@ func (o AutoScalingConfigurationOutput) PolicyDetails() AutoScalingConfiguration
 }
 
 // (Updatable) The secretId for the clusterAdminPassword.
+func (o AutoScalingConfigurationOutput) SecretId() pulumi.StringOutput {
+	return o.ApplyT(func(v *AutoScalingConfiguration) pulumi.StringOutput { return v.SecretId }).(pulumi.StringOutput)
+}
+
+// (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `targetShape`; it does not replace the `policyDetails` definition. The service validates shape compatibility with the cluster and node type.
 //
 // ** IMPORTANT **
 // Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
-func (o AutoScalingConfigurationOutput) SecretId() pulumi.StringOutput {
-	return o.ApplyT(func(v *AutoScalingConfiguration) pulumi.StringOutput { return v.SecretId }).(pulumi.StringOutput)
+func (o AutoScalingConfigurationOutput) Shape() pulumi.StringOutput {
+	return o.ApplyT(func(v *AutoScalingConfiguration) pulumi.StringOutput { return v.Shape }).(pulumi.StringOutput)
 }
 
 // The state of the autoscale configuration.

@@ -117,14 +117,16 @@ import (
 //					BdsVersion: pulumi.Any(bdsInstanceBdsClusterVersionSummaryBdsVersion),
 //					OdhVersion: pulumi.Any(bdsInstanceBdsClusterVersionSummaryOdhVersion),
 //				},
-//				BootstrapScriptUrl:        pulumi.Any(bdsInstanceBootstrapScriptUrl),
-//				ClusterProfile:            pulumi.Any(bdsInstanceClusterProfile),
-//				DefinedTags:               pulumi.Any(bdsInstanceDefinedTags),
-//				FreeformTags:              pulumi.Any(bdsInstanceFreeformTags),
-//				IsSecretReused:            pulumi.Any(bdsInstanceIsSecretReused),
-//				KerberosRealmName:         pulumi.Any(bdsInstanceKerberosRealmName),
-//				KmsKeyId:                  pulumi.Any(bdsInstanceKmsKeyId),
-//				IgnoreExistingNodesShapes: pulumi.Any(ignoreExistingNodesShape),
+//				MoveInstancesIntoCapacityReservationTrigger:  pulumi.Int(0),
+//				MoveInstancesOutOfCapacityReservationTrigger: pulumi.Int(0),
+//				BootstrapScriptUrl:                           pulumi.Any(bdsInstanceBootstrapScriptUrl),
+//				ClusterProfile:                               pulumi.Any(bdsInstanceClusterProfile),
+//				DefinedTags:                                  pulumi.Any(bdsInstanceDefinedTags),
+//				FreeformTags:                                 pulumi.Any(bdsInstanceFreeformTags),
+//				IsSecretReused:                               pulumi.Any(bdsInstanceIsSecretReused),
+//				KerberosRealmName:                            pulumi.Any(bdsInstanceKerberosRealmName),
+//				KmsKeyId:                                     pulumi.Any(bdsInstanceKmsKeyId),
+//				IgnoreExistingNodesShapes:                    pulumi.Any(ignoreExistingNodesShape),
 //				NetworkConfig: &bigdataservice.BdsInstanceNetworkConfigArgs{
 //					CidrBlock:            pulumi.Any(bdsInstanceNetworkConfigCidrBlock),
 //					IsNatGatewayRequired: pulumi.Any(bdsInstanceNetworkConfigIsNatGatewayRequired),
@@ -165,7 +167,7 @@ type BdsInstance struct {
 	ClusterProfile pulumi.StringOutput `pulumi:"clusterProfile"`
 	// The SSH public key used to authenticate the cluster connection.
 	ClusterPublicKey pulumi.StringOutput `pulumi:"clusterPublicKey"`
-	// Version of the Hadoop distribution
+	// Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bdsClusterVersionSummary` values supported by the service.
 	ClusterVersion pulumi.StringOutput `pulumi:"clusterVersion"`
 	// (Updatable) The OCID of the compartment
 	CompartmentId pulumi.StringOutput `pulumi:"compartmentId"`
@@ -191,7 +193,7 @@ type BdsInstance struct {
 	IsHighAvailability pulumi.BoolOutput `pulumi:"isHighAvailability"`
 	// Boolean flag specifying whether or not Kafka should be configured.
 	IsKafkaConfigured pulumi.BoolPtrOutput `pulumi:"isKafkaConfigured"`
-	// Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+	// (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
 	IsSecretReused pulumi.BoolOutput `pulumi:"isSecretReused"`
 	// Boolean flag specifying whether or not the cluster should be setup as secure.
 	IsSecure pulumi.BoolOutput `pulumi:"isSecure"`
@@ -203,23 +205,28 @@ type BdsInstance struct {
 	KmsKeyId pulumi.StringOutput `pulumi:"kmsKeyId"`
 	// The master node in the BDS instance
 	MasterNode BdsInstanceMasterNodeOutput `pulumi:"masterNode"`
+	// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+	MoveInstancesIntoCapacityReservationTrigger pulumi.IntPtrOutput `pulumi:"moveInstancesIntoCapacityReservationTrigger"`
+	// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+	MoveInstancesOutOfCapacityReservationTrigger pulumi.IntPtrOutput `pulumi:"moveInstancesOutOfCapacityReservationTrigger"`
 	// Additional configuration of the user's network.
 	NetworkConfig BdsInstanceNetworkConfigOutput `pulumi:"networkConfig"`
-	// The list of nodes in the Big Data Service cluster.
+	// The list of nodes in the cluster.
 	Nodes BdsInstanceNodeArrayOutput `pulumi:"nodes"`
 	// The number of nodes that form the cluster.
 	NumberOfNodes pulumi.IntOutput `pulumi:"numberOfNodes"`
 	// Number of nodes that require a maintenance reboot
 	NumberOfNodesRequiringMaintenanceReboot pulumi.IntOutput `pulumi:"numberOfNodesRequiringMaintenanceReboot"`
-	// (Updatable) The version of the patch to be updated.
+	// (Updatable) The version of the patch to be updated. To patch a selected node, use `BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `nodeIds`.
 	OsPatchVersion pulumi.StringPtrOutput `pulumi:"osPatchVersion"`
 	// (Updatable) An optional property when used triggers Remove Node from an Active Cluster. Takes the node ocid as input
-	RemoveNode  pulumi.StringPtrOutput   `pulumi:"removeNode"`
+	RemoveNode pulumi.StringPtrOutput `pulumi:"removeNode"`
+	// (Updatable) A list of node OCIDs to remove from an active cluster.
 	RemoveNodes pulumi.StringArrayOutput `pulumi:"removeNodes"`
 	// (Updatable) The secretId for the clusterAdminPassword.
 	SecretId                 pulumi.StringOutput                           `pulumi:"secretId"`
 	StartClusterShapeConfigs BdsInstanceStartClusterShapeConfigArrayOutput `pulumi:"startClusterShapeConfigs"`
-	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
 	State pulumi.StringOutput `pulumi:"state"`
 	// The time the cluster was created, shown as an RFC 3339 formatted datetime string.
 	TimeCreated pulumi.StringOutput `pulumi:"timeCreated"`
@@ -313,7 +320,7 @@ type bdsInstanceState struct {
 	ClusterProfile *string `pulumi:"clusterProfile"`
 	// The SSH public key used to authenticate the cluster connection.
 	ClusterPublicKey *string `pulumi:"clusterPublicKey"`
-	// Version of the Hadoop distribution
+	// Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bdsClusterVersionSummary` values supported by the service.
 	ClusterVersion *string `pulumi:"clusterVersion"`
 	// (Updatable) The OCID of the compartment
 	CompartmentId *string `pulumi:"compartmentId"`
@@ -339,7 +346,7 @@ type bdsInstanceState struct {
 	IsHighAvailability *bool `pulumi:"isHighAvailability"`
 	// Boolean flag specifying whether or not Kafka should be configured.
 	IsKafkaConfigured *bool `pulumi:"isKafkaConfigured"`
-	// Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+	// (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
 	IsSecretReused *bool `pulumi:"isSecretReused"`
 	// Boolean flag specifying whether or not the cluster should be setup as secure.
 	IsSecure *bool `pulumi:"isSecure"`
@@ -351,23 +358,28 @@ type bdsInstanceState struct {
 	KmsKeyId *string `pulumi:"kmsKeyId"`
 	// The master node in the BDS instance
 	MasterNode *BdsInstanceMasterNode `pulumi:"masterNode"`
+	// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+	MoveInstancesIntoCapacityReservationTrigger *int `pulumi:"moveInstancesIntoCapacityReservationTrigger"`
+	// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+	MoveInstancesOutOfCapacityReservationTrigger *int `pulumi:"moveInstancesOutOfCapacityReservationTrigger"`
 	// Additional configuration of the user's network.
 	NetworkConfig *BdsInstanceNetworkConfig `pulumi:"networkConfig"`
-	// The list of nodes in the Big Data Service cluster.
+	// The list of nodes in the cluster.
 	Nodes []BdsInstanceNode `pulumi:"nodes"`
 	// The number of nodes that form the cluster.
 	NumberOfNodes *int `pulumi:"numberOfNodes"`
 	// Number of nodes that require a maintenance reboot
 	NumberOfNodesRequiringMaintenanceReboot *int `pulumi:"numberOfNodesRequiringMaintenanceReboot"`
-	// (Updatable) The version of the patch to be updated.
+	// (Updatable) The version of the patch to be updated. To patch a selected node, use `BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `nodeIds`.
 	OsPatchVersion *string `pulumi:"osPatchVersion"`
 	// (Updatable) An optional property when used triggers Remove Node from an Active Cluster. Takes the node ocid as input
-	RemoveNode  *string  `pulumi:"removeNode"`
+	RemoveNode *string `pulumi:"removeNode"`
+	// (Updatable) A list of node OCIDs to remove from an active cluster.
 	RemoveNodes []string `pulumi:"removeNodes"`
 	// (Updatable) The secretId for the clusterAdminPassword.
 	SecretId                 *string                              `pulumi:"secretId"`
 	StartClusterShapeConfigs []BdsInstanceStartClusterShapeConfig `pulumi:"startClusterShapeConfigs"`
-	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
 	State *string `pulumi:"state"`
 	// The time the cluster was created, shown as an RFC 3339 formatted datetime string.
 	TimeCreated *string `pulumi:"timeCreated"`
@@ -398,7 +410,7 @@ type BdsInstanceState struct {
 	ClusterProfile pulumi.StringPtrInput
 	// The SSH public key used to authenticate the cluster connection.
 	ClusterPublicKey pulumi.StringPtrInput
-	// Version of the Hadoop distribution
+	// Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bdsClusterVersionSummary` values supported by the service.
 	ClusterVersion pulumi.StringPtrInput
 	// (Updatable) The OCID of the compartment
 	CompartmentId pulumi.StringPtrInput
@@ -424,7 +436,7 @@ type BdsInstanceState struct {
 	IsHighAvailability pulumi.BoolPtrInput
 	// Boolean flag specifying whether or not Kafka should be configured.
 	IsKafkaConfigured pulumi.BoolPtrInput
-	// Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+	// (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
 	IsSecretReused pulumi.BoolPtrInput
 	// Boolean flag specifying whether or not the cluster should be setup as secure.
 	IsSecure pulumi.BoolPtrInput
@@ -436,23 +448,28 @@ type BdsInstanceState struct {
 	KmsKeyId pulumi.StringPtrInput
 	// The master node in the BDS instance
 	MasterNode BdsInstanceMasterNodePtrInput
+	// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+	MoveInstancesIntoCapacityReservationTrigger pulumi.IntPtrInput
+	// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+	MoveInstancesOutOfCapacityReservationTrigger pulumi.IntPtrInput
 	// Additional configuration of the user's network.
 	NetworkConfig BdsInstanceNetworkConfigPtrInput
-	// The list of nodes in the Big Data Service cluster.
+	// The list of nodes in the cluster.
 	Nodes BdsInstanceNodeArrayInput
 	// The number of nodes that form the cluster.
 	NumberOfNodes pulumi.IntPtrInput
 	// Number of nodes that require a maintenance reboot
 	NumberOfNodesRequiringMaintenanceReboot pulumi.IntPtrInput
-	// (Updatable) The version of the patch to be updated.
+	// (Updatable) The version of the patch to be updated. To patch a selected node, use `BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `nodeIds`.
 	OsPatchVersion pulumi.StringPtrInput
 	// (Updatable) An optional property when used triggers Remove Node from an Active Cluster. Takes the node ocid as input
-	RemoveNode  pulumi.StringPtrInput
+	RemoveNode pulumi.StringPtrInput
+	// (Updatable) A list of node OCIDs to remove from an active cluster.
 	RemoveNodes pulumi.StringArrayInput
 	// (Updatable) The secretId for the clusterAdminPassword.
 	SecretId                 pulumi.StringPtrInput
 	StartClusterShapeConfigs BdsInstanceStartClusterShapeConfigArrayInput
-	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
 	State pulumi.StringPtrInput
 	// The time the cluster was created, shown as an RFC 3339 formatted datetime string.
 	TimeCreated pulumi.StringPtrInput
@@ -491,7 +508,7 @@ type bdsInstanceArgs struct {
 	ClusterProfile *string `pulumi:"clusterProfile"`
 	// The SSH public key used to authenticate the cluster connection.
 	ClusterPublicKey string `pulumi:"clusterPublicKey"`
-	// Version of the Hadoop distribution
+	// Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bdsClusterVersionSummary` values supported by the service.
 	ClusterVersion string `pulumi:"clusterVersion"`
 	// (Updatable) The OCID of the compartment
 	CompartmentId string `pulumi:"compartmentId"`
@@ -515,7 +532,7 @@ type bdsInstanceArgs struct {
 	IsHighAvailability bool `pulumi:"isHighAvailability"`
 	// Boolean flag specifying whether or not Kafka should be configured.
 	IsKafkaConfigured *bool `pulumi:"isKafkaConfigured"`
-	// Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+	// (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
 	IsSecretReused *bool `pulumi:"isSecretReused"`
 	// Boolean flag specifying whether or not the cluster should be setup as secure.
 	IsSecure bool `pulumi:"isSecure"`
@@ -527,17 +544,22 @@ type bdsInstanceArgs struct {
 	KmsKeyId *string `pulumi:"kmsKeyId"`
 	// The master node in the BDS instance
 	MasterNode BdsInstanceMasterNode `pulumi:"masterNode"`
+	// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+	MoveInstancesIntoCapacityReservationTrigger *int `pulumi:"moveInstancesIntoCapacityReservationTrigger"`
+	// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+	MoveInstancesOutOfCapacityReservationTrigger *int `pulumi:"moveInstancesOutOfCapacityReservationTrigger"`
 	// Additional configuration of the user's network.
 	NetworkConfig *BdsInstanceNetworkConfig `pulumi:"networkConfig"`
-	// (Updatable) The version of the patch to be updated.
+	// (Updatable) The version of the patch to be updated. To patch a selected node, use `BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `nodeIds`.
 	OsPatchVersion *string `pulumi:"osPatchVersion"`
 	// (Updatable) An optional property when used triggers Remove Node from an Active Cluster. Takes the node ocid as input
-	RemoveNode  *string  `pulumi:"removeNode"`
+	RemoveNode *string `pulumi:"removeNode"`
+	// (Updatable) A list of node OCIDs to remove from an active cluster.
 	RemoveNodes []string `pulumi:"removeNodes"`
 	// (Updatable) The secretId for the clusterAdminPassword.
 	SecretId                 *string                              `pulumi:"secretId"`
 	StartClusterShapeConfigs []BdsInstanceStartClusterShapeConfig `pulumi:"startClusterShapeConfigs"`
-	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
 	State *string `pulumi:"state"`
 	// The utility node in the BDS instance
 	UtilNode BdsInstanceUtilNode `pulumi:"utilNode"`
@@ -561,7 +583,7 @@ type BdsInstanceArgs struct {
 	ClusterProfile pulumi.StringPtrInput
 	// The SSH public key used to authenticate the cluster connection.
 	ClusterPublicKey pulumi.StringInput
-	// Version of the Hadoop distribution
+	// Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bdsClusterVersionSummary` values supported by the service.
 	ClusterVersion pulumi.StringInput
 	// (Updatable) The OCID of the compartment
 	CompartmentId pulumi.StringInput
@@ -585,7 +607,7 @@ type BdsInstanceArgs struct {
 	IsHighAvailability pulumi.BoolInput
 	// Boolean flag specifying whether or not Kafka should be configured.
 	IsKafkaConfigured pulumi.BoolPtrInput
-	// Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+	// (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
 	IsSecretReused pulumi.BoolPtrInput
 	// Boolean flag specifying whether or not the cluster should be setup as secure.
 	IsSecure pulumi.BoolInput
@@ -597,17 +619,22 @@ type BdsInstanceArgs struct {
 	KmsKeyId pulumi.StringPtrInput
 	// The master node in the BDS instance
 	MasterNode BdsInstanceMasterNodeInput
+	// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+	MoveInstancesIntoCapacityReservationTrigger pulumi.IntPtrInput
+	// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+	MoveInstancesOutOfCapacityReservationTrigger pulumi.IntPtrInput
 	// Additional configuration of the user's network.
 	NetworkConfig BdsInstanceNetworkConfigPtrInput
-	// (Updatable) The version of the patch to be updated.
+	// (Updatable) The version of the patch to be updated. To patch a selected node, use `BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `nodeIds`.
 	OsPatchVersion pulumi.StringPtrInput
 	// (Updatable) An optional property when used triggers Remove Node from an Active Cluster. Takes the node ocid as input
-	RemoveNode  pulumi.StringPtrInput
+	RemoveNode pulumi.StringPtrInput
+	// (Updatable) A list of node OCIDs to remove from an active cluster.
 	RemoveNodes pulumi.StringArrayInput
 	// (Updatable) The secretId for the clusterAdminPassword.
 	SecretId                 pulumi.StringPtrInput
 	StartClusterShapeConfigs BdsInstanceStartClusterShapeConfigArrayInput
-	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
 	State pulumi.StringPtrInput
 	// The utility node in the BDS instance
 	UtilNode BdsInstanceUtilNodeInput
@@ -744,7 +771,7 @@ func (o BdsInstanceOutput) ClusterPublicKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *BdsInstance) pulumi.StringOutput { return v.ClusterPublicKey }).(pulumi.StringOutput)
 }
 
-// Version of the Hadoop distribution
+// Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bdsClusterVersionSummary` values supported by the service.
 func (o BdsInstanceOutput) ClusterVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *BdsInstance) pulumi.StringOutput { return v.ClusterVersion }).(pulumi.StringOutput)
 }
@@ -812,7 +839,7 @@ func (o BdsInstanceOutput) IsKafkaConfigured() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *BdsInstance) pulumi.BoolPtrOutput { return v.IsKafkaConfigured }).(pulumi.BoolPtrOutput)
 }
 
-// Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+// (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
 func (o BdsInstanceOutput) IsSecretReused() pulumi.BoolOutput {
 	return o.ApplyT(func(v *BdsInstance) pulumi.BoolOutput { return v.IsSecretReused }).(pulumi.BoolOutput)
 }
@@ -842,12 +869,22 @@ func (o BdsInstanceOutput) MasterNode() BdsInstanceMasterNodeOutput {
 	return o.ApplyT(func(v *BdsInstance) BdsInstanceMasterNodeOutput { return v.MasterNode }).(BdsInstanceMasterNodeOutput)
 }
 
+// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+func (o BdsInstanceOutput) MoveInstancesIntoCapacityReservationTrigger() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *BdsInstance) pulumi.IntPtrOutput { return v.MoveInstancesIntoCapacityReservationTrigger }).(pulumi.IntPtrOutput)
+}
+
+// (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+func (o BdsInstanceOutput) MoveInstancesOutOfCapacityReservationTrigger() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *BdsInstance) pulumi.IntPtrOutput { return v.MoveInstancesOutOfCapacityReservationTrigger }).(pulumi.IntPtrOutput)
+}
+
 // Additional configuration of the user's network.
 func (o BdsInstanceOutput) NetworkConfig() BdsInstanceNetworkConfigOutput {
 	return o.ApplyT(func(v *BdsInstance) BdsInstanceNetworkConfigOutput { return v.NetworkConfig }).(BdsInstanceNetworkConfigOutput)
 }
 
-// The list of nodes in the Big Data Service cluster.
+// The list of nodes in the cluster.
 func (o BdsInstanceOutput) Nodes() BdsInstanceNodeArrayOutput {
 	return o.ApplyT(func(v *BdsInstance) BdsInstanceNodeArrayOutput { return v.Nodes }).(BdsInstanceNodeArrayOutput)
 }
@@ -862,7 +899,7 @@ func (o BdsInstanceOutput) NumberOfNodesRequiringMaintenanceReboot() pulumi.IntO
 	return o.ApplyT(func(v *BdsInstance) pulumi.IntOutput { return v.NumberOfNodesRequiringMaintenanceReboot }).(pulumi.IntOutput)
 }
 
-// (Updatable) The version of the patch to be updated.
+// (Updatable) The version of the patch to be updated. To patch a selected node, use `BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `nodeIds`.
 func (o BdsInstanceOutput) OsPatchVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BdsInstance) pulumi.StringPtrOutput { return v.OsPatchVersion }).(pulumi.StringPtrOutput)
 }
@@ -872,6 +909,7 @@ func (o BdsInstanceOutput) RemoveNode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BdsInstance) pulumi.StringPtrOutput { return v.RemoveNode }).(pulumi.StringPtrOutput)
 }
 
+// (Updatable) A list of node OCIDs to remove from an active cluster.
 func (o BdsInstanceOutput) RemoveNodes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *BdsInstance) pulumi.StringArrayOutput { return v.RemoveNodes }).(pulumi.StringArrayOutput)
 }
@@ -885,7 +923,7 @@ func (o BdsInstanceOutput) StartClusterShapeConfigs() BdsInstanceStartClusterSha
 	return o.ApplyT(func(v *BdsInstance) BdsInstanceStartClusterShapeConfigArrayOutput { return v.StartClusterShapeConfigs }).(BdsInstanceStartClusterShapeConfigArrayOutput)
 }
 
-// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
 func (o BdsInstanceOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v *BdsInstance) pulumi.StringOutput { return v.State }).(pulumi.StringOutput)
 }

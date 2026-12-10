@@ -13,6 +13,7 @@ import com.pulumi.oci.DatabaseMigration.outputs.GetMigrationsGgsDetail;
 import com.pulumi.oci.DatabaseMigration.outputs.GetMigrationsHubDetail;
 import com.pulumi.oci.DatabaseMigration.outputs.GetMigrationsIncludeObject;
 import com.pulumi.oci.DatabaseMigration.outputs.GetMigrationsInitialLoadSetting;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -104,6 +105,7 @@ public final class GetMigrationsResult {
      */
     private String lifecycleDetails;
     private String migrationId;
+    private Integer runDataVerificationTrigger;
     /**
      * @return The OCID of the resource being referenced.
      * 
@@ -285,6 +287,9 @@ public final class GetMigrationsResult {
     public String migrationId() {
         return this.migrationId;
     }
+    public Integer runDataVerificationTrigger() {
+        return this.runDataVerificationTrigger;
+    }
     /**
      * @return The OCID of the resource being referenced.
      * 
@@ -392,6 +397,7 @@ public final class GetMigrationsResult {
         private List<GetMigrationsInitialLoadSetting> initialLoadSettings;
         private String lifecycleDetails;
         private String migrationId;
+        private Integer runDataVerificationTrigger;
         private String sourceContainerDatabaseConnectionId;
         private String sourceDatabaseConnectionId;
         private String sourceStandbyDatabaseConnectionId;
@@ -426,6 +432,7 @@ public final class GetMigrationsResult {
     	      this.initialLoadSettings = defaults.initialLoadSettings;
     	      this.lifecycleDetails = defaults.lifecycleDetails;
     	      this.migrationId = defaults.migrationId;
+    	      this.runDataVerificationTrigger = defaults.runDataVerificationTrigger;
     	      this.sourceContainerDatabaseConnectionId = defaults.sourceContainerDatabaseConnectionId;
     	      this.sourceDatabaseConnectionId = defaults.sourceDatabaseConnectionId;
     	      this.sourceStandbyDatabaseConnectionId = defaults.sourceStandbyDatabaseConnectionId;
@@ -624,6 +631,14 @@ public final class GetMigrationsResult {
             return this;
         }
         @CustomType.Setter
+        public Builder runDataVerificationTrigger(Integer runDataVerificationTrigger) {
+            if (runDataVerificationTrigger == null) {
+              throw new MissingRequiredPropertyException("GetMigrationsResult", "runDataVerificationTrigger");
+            }
+            this.runDataVerificationTrigger = runDataVerificationTrigger;
+            return this;
+        }
+        @CustomType.Setter
         public Builder sourceContainerDatabaseConnectionId(String sourceContainerDatabaseConnectionId) {
             if (sourceContainerDatabaseConnectionId == null) {
               throw new MissingRequiredPropertyException("GetMigrationsResult", "sourceContainerDatabaseConnectionId");
@@ -733,6 +748,7 @@ public final class GetMigrationsResult {
             _resultValue.initialLoadSettings = initialLoadSettings;
             _resultValue.lifecycleDetails = lifecycleDetails;
             _resultValue.migrationId = migrationId;
+            _resultValue.runDataVerificationTrigger = runDataVerificationTrigger;
             _resultValue.sourceContainerDatabaseConnectionId = sourceContainerDatabaseConnectionId;
             _resultValue.sourceDatabaseConnectionId = sourceDatabaseConnectionId;
             _resultValue.sourceStandbyDatabaseConnectionId = sourceStandbyDatabaseConnectionId;

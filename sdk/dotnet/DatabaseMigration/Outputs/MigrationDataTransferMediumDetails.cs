@@ -18,6 +18,14 @@ namespace Pulumi.Oci.DatabaseMigration.Outputs
         /// </summary>
         public readonly string? AccessKeyId;
         /// <summary>
+        /// (Updatable) Google Cloud Storage bucket name.
+        /// </summary>
+        public readonly string? Bucket;
+        /// <summary>
+        /// (Updatable) Azure Blob container name.
+        /// </summary>
+        public readonly string? ContainerName;
+        /// <summary>
         /// (Updatable) Name of database link from Oracle Cloud Infrastructure database to on-premise database. ODMS will create link,  if the link does not already exist.
         /// </summary>
         public readonly string? Name;
@@ -34,6 +42,10 @@ namespace Pulumi.Oci.DatabaseMigration.Outputs
         /// </summary>
         public readonly string? SecretAccessKey;
         /// <summary>
+        /// (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+        /// </summary>
+        public readonly string? SecretAccessKeySecretId;
+        /// <summary>
         /// (Updatable) OCID of the shared storage mount target
         /// </summary>
         public readonly string? SharedStorageMountTargetId;
@@ -41,6 +53,14 @@ namespace Pulumi.Oci.DatabaseMigration.Outputs
         /// (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
         /// </summary>
         public readonly Outputs.MigrationDataTransferMediumDetailsSource? Source;
+        /// <summary>
+        /// (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+        /// </summary>
+        public readonly string? StorageAccountKeySecretId;
+        /// <summary>
+        /// (Updatable) Azure Storage account name.
+        /// </summary>
+        public readonly string? StorageAccountName;
         /// <summary>
         /// (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
         /// </summary>
@@ -54,6 +74,10 @@ namespace Pulumi.Oci.DatabaseMigration.Outputs
         private MigrationDataTransferMediumDetails(
             string? accessKeyId,
 
+            string? bucket,
+
+            string? containerName,
+
             string? name,
 
             Outputs.MigrationDataTransferMediumDetailsObjectStorageBucket? objectStorageBucket,
@@ -62,21 +86,32 @@ namespace Pulumi.Oci.DatabaseMigration.Outputs
 
             string? secretAccessKey,
 
+            string? secretAccessKeySecretId,
+
             string? sharedStorageMountTargetId,
 
             Outputs.MigrationDataTransferMediumDetailsSource? source,
+
+            string? storageAccountKeySecretId,
+
+            string? storageAccountName,
 
             Outputs.MigrationDataTransferMediumDetailsTarget? target,
 
             string type)
         {
             AccessKeyId = accessKeyId;
+            Bucket = bucket;
+            ContainerName = containerName;
             Name = name;
             ObjectStorageBucket = objectStorageBucket;
             Region = region;
             SecretAccessKey = secretAccessKey;
+            SecretAccessKeySecretId = secretAccessKeySecretId;
             SharedStorageMountTargetId = sharedStorageMountTargetId;
             Source = source;
+            StorageAccountKeySecretId = storageAccountKeySecretId;
+            StorageAccountName = storageAccountName;
             Target = target;
             Type = type;
         }

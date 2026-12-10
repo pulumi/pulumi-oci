@@ -177,7 +177,7 @@ export class Assessment extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly migrationId: pulumi.Output<string>;
     /**
-     * (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+     * (Updatable) Assessment migration scope.
      */
     declare public readonly migrationScope: pulumi.Output<string | undefined>;
     /**
@@ -371,7 +371,7 @@ export interface AssessmentState {
      */
     migrationId?: pulumi.Input<string | undefined>;
     /**
-     * (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+     * (Updatable) Assessment migration scope.
      */
     migrationScope?: pulumi.Input<string | undefined>;
     /**
@@ -461,7 +461,7 @@ export interface AssessmentArgs {
      */
     includeObjects?: pulumi.Input<pulumi.Input<inputs.DatabaseMigration.AssessmentIncludeObject>[] | undefined>;
     /**
-     * (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+     * (Updatable) Assessment migration scope.
      */
     migrationScope?: pulumi.Input<string | undefined>;
     /**

@@ -20,6 +20,16 @@ public final class GetMigrationsDataTransferMediumDetail {
      */
     private String accessKeyId;
     /**
+     * @return Bucket name.
+     * 
+     */
+    private String bucket;
+    /**
+     * @return Azure Blob container name.
+     * 
+     */
+    private String containerName;
+    /**
      * @return Name of directory object in database
      * 
      */
@@ -40,6 +50,11 @@ public final class GetMigrationsDataTransferMediumDetail {
      */
     private String secretAccessKey;
     /**
+     * @return [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+     * 
+     */
+    private String secretAccessKeySecretId;
+    /**
      * @return OCID of the shared storage mount target
      * 
      */
@@ -49,6 +64,16 @@ public final class GetMigrationsDataTransferMediumDetail {
      * 
      */
     private List<GetMigrationsDataTransferMediumDetailSource> sources;
+    /**
+     * @return [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+     * 
+     */
+    private String storageAccountKeySecretId;
+    /**
+     * @return Azure Storage account name.
+     * 
+     */
+    private String storageAccountName;
     /**
      * @return Optional additional properties for dump transfer in source or target host. Default kind is CURL.
      * 
@@ -67,6 +92,20 @@ public final class GetMigrationsDataTransferMediumDetail {
      */
     public String accessKeyId() {
         return this.accessKeyId;
+    }
+    /**
+     * @return Bucket name.
+     * 
+     */
+    public String bucket() {
+        return this.bucket;
+    }
+    /**
+     * @return Azure Blob container name.
+     * 
+     */
+    public String containerName() {
+        return this.containerName;
     }
     /**
      * @return Name of directory object in database
@@ -97,6 +136,13 @@ public final class GetMigrationsDataTransferMediumDetail {
         return this.secretAccessKey;
     }
     /**
+     * @return [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+     * 
+     */
+    public String secretAccessKeySecretId() {
+        return this.secretAccessKeySecretId;
+    }
+    /**
      * @return OCID of the shared storage mount target
      * 
      */
@@ -109,6 +155,20 @@ public final class GetMigrationsDataTransferMediumDetail {
      */
     public List<GetMigrationsDataTransferMediumDetailSource> sources() {
         return this.sources;
+    }
+    /**
+     * @return [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+     * 
+     */
+    public String storageAccountKeySecretId() {
+        return this.storageAccountKeySecretId;
+    }
+    /**
+     * @return Azure Storage account name.
+     * 
+     */
+    public String storageAccountName() {
+        return this.storageAccountName;
     }
     /**
      * @return Optional additional properties for dump transfer in source or target host. Default kind is CURL.
@@ -135,24 +195,34 @@ public final class GetMigrationsDataTransferMediumDetail {
     @CustomType.Builder
     public static final class Builder {
         private String accessKeyId;
+        private String bucket;
+        private String containerName;
         private String name;
         private List<GetMigrationsDataTransferMediumDetailObjectStorageBucket> objectStorageBuckets;
         private String region;
         private String secretAccessKey;
+        private String secretAccessKeySecretId;
         private String sharedStorageMountTargetId;
         private List<GetMigrationsDataTransferMediumDetailSource> sources;
+        private String storageAccountKeySecretId;
+        private String storageAccountName;
         private List<GetMigrationsDataTransferMediumDetailTarget> targets;
         private String type;
         public Builder() {}
         public Builder(GetMigrationsDataTransferMediumDetail defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.accessKeyId = defaults.accessKeyId;
+    	      this.bucket = defaults.bucket;
+    	      this.containerName = defaults.containerName;
     	      this.name = defaults.name;
     	      this.objectStorageBuckets = defaults.objectStorageBuckets;
     	      this.region = defaults.region;
     	      this.secretAccessKey = defaults.secretAccessKey;
+    	      this.secretAccessKeySecretId = defaults.secretAccessKeySecretId;
     	      this.sharedStorageMountTargetId = defaults.sharedStorageMountTargetId;
     	      this.sources = defaults.sources;
+    	      this.storageAccountKeySecretId = defaults.storageAccountKeySecretId;
+    	      this.storageAccountName = defaults.storageAccountName;
     	      this.targets = defaults.targets;
     	      this.type = defaults.type;
         }
@@ -163,6 +233,22 @@ public final class GetMigrationsDataTransferMediumDetail {
               throw new MissingRequiredPropertyException("GetMigrationsDataTransferMediumDetail", "accessKeyId");
             }
             this.accessKeyId = accessKeyId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder bucket(String bucket) {
+            if (bucket == null) {
+              throw new MissingRequiredPropertyException("GetMigrationsDataTransferMediumDetail", "bucket");
+            }
+            this.bucket = bucket;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder containerName(String containerName) {
+            if (containerName == null) {
+              throw new MissingRequiredPropertyException("GetMigrationsDataTransferMediumDetail", "containerName");
+            }
+            this.containerName = containerName;
             return this;
         }
         @CustomType.Setter
@@ -201,6 +287,14 @@ public final class GetMigrationsDataTransferMediumDetail {
             return this;
         }
         @CustomType.Setter
+        public Builder secretAccessKeySecretId(String secretAccessKeySecretId) {
+            if (secretAccessKeySecretId == null) {
+              throw new MissingRequiredPropertyException("GetMigrationsDataTransferMediumDetail", "secretAccessKeySecretId");
+            }
+            this.secretAccessKeySecretId = secretAccessKeySecretId;
+            return this;
+        }
+        @CustomType.Setter
         public Builder sharedStorageMountTargetId(String sharedStorageMountTargetId) {
             if (sharedStorageMountTargetId == null) {
               throw new MissingRequiredPropertyException("GetMigrationsDataTransferMediumDetail", "sharedStorageMountTargetId");
@@ -218,6 +312,22 @@ public final class GetMigrationsDataTransferMediumDetail {
         }
         public Builder sources(GetMigrationsDataTransferMediumDetailSource... sources) {
             return sources(List.of(sources));
+        }
+        @CustomType.Setter
+        public Builder storageAccountKeySecretId(String storageAccountKeySecretId) {
+            if (storageAccountKeySecretId == null) {
+              throw new MissingRequiredPropertyException("GetMigrationsDataTransferMediumDetail", "storageAccountKeySecretId");
+            }
+            this.storageAccountKeySecretId = storageAccountKeySecretId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder storageAccountName(String storageAccountName) {
+            if (storageAccountName == null) {
+              throw new MissingRequiredPropertyException("GetMigrationsDataTransferMediumDetail", "storageAccountName");
+            }
+            this.storageAccountName = storageAccountName;
+            return this;
         }
         @CustomType.Setter
         public Builder targets(List<GetMigrationsDataTransferMediumDetailTarget> targets) {
@@ -241,12 +351,17 @@ public final class GetMigrationsDataTransferMediumDetail {
         public GetMigrationsDataTransferMediumDetail build() {
             final var _resultValue = new GetMigrationsDataTransferMediumDetail();
             _resultValue.accessKeyId = accessKeyId;
+            _resultValue.bucket = bucket;
+            _resultValue.containerName = containerName;
             _resultValue.name = name;
             _resultValue.objectStorageBuckets = objectStorageBuckets;
             _resultValue.region = region;
             _resultValue.secretAccessKey = secretAccessKey;
+            _resultValue.secretAccessKeySecretId = secretAccessKeySecretId;
             _resultValue.sharedStorageMountTargetId = sharedStorageMountTargetId;
             _resultValue.sources = sources;
+            _resultValue.storageAccountKeySecretId = storageAccountKeySecretId;
+            _resultValue.storageAccountName = storageAccountName;
             _resultValue.targets = targets;
             _resultValue.type = type;
             return _resultValue;

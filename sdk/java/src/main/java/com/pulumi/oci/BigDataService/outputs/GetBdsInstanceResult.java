@@ -137,6 +137,8 @@ public final class GetBdsInstanceResult {
      */
     private String kmsKeyId;
     private List<GetBdsInstanceMasterNode> masterNodes;
+    private Integer moveInstancesIntoCapacityReservationTrigger;
+    private Integer moveInstancesOutOfCapacityReservationTrigger;
     /**
      * @return Additional configuration of the user&#39;s network.
      * 
@@ -360,6 +362,12 @@ public final class GetBdsInstanceResult {
     public List<GetBdsInstanceMasterNode> masterNodes() {
         return this.masterNodes;
     }
+    public Integer moveInstancesIntoCapacityReservationTrigger() {
+        return this.moveInstancesIntoCapacityReservationTrigger;
+    }
+    public Integer moveInstancesOutOfCapacityReservationTrigger() {
+        return this.moveInstancesOutOfCapacityReservationTrigger;
+    }
     /**
      * @return Additional configuration of the user&#39;s network.
      * 
@@ -481,6 +489,8 @@ public final class GetBdsInstanceResult {
         private String kerberosRealmName;
         private String kmsKeyId;
         private List<GetBdsInstanceMasterNode> masterNodes;
+        private Integer moveInstancesIntoCapacityReservationTrigger;
+        private Integer moveInstancesOutOfCapacityReservationTrigger;
         private List<GetBdsInstanceNetworkConfig> networkConfigs;
         private List<GetBdsInstanceNode> nodes;
         private Integer numberOfNodes;
@@ -529,6 +539,8 @@ public final class GetBdsInstanceResult {
     	      this.kerberosRealmName = defaults.kerberosRealmName;
     	      this.kmsKeyId = defaults.kmsKeyId;
     	      this.masterNodes = defaults.masterNodes;
+    	      this.moveInstancesIntoCapacityReservationTrigger = defaults.moveInstancesIntoCapacityReservationTrigger;
+    	      this.moveInstancesOutOfCapacityReservationTrigger = defaults.moveInstancesOutOfCapacityReservationTrigger;
     	      this.networkConfigs = defaults.networkConfigs;
     	      this.nodes = defaults.nodes;
     	      this.numberOfNodes = defaults.numberOfNodes;
@@ -814,6 +826,22 @@ public final class GetBdsInstanceResult {
             return masterNodes(List.of(masterNodes));
         }
         @CustomType.Setter
+        public Builder moveInstancesIntoCapacityReservationTrigger(Integer moveInstancesIntoCapacityReservationTrigger) {
+            if (moveInstancesIntoCapacityReservationTrigger == null) {
+              throw new MissingRequiredPropertyException("GetBdsInstanceResult", "moveInstancesIntoCapacityReservationTrigger");
+            }
+            this.moveInstancesIntoCapacityReservationTrigger = moveInstancesIntoCapacityReservationTrigger;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder moveInstancesOutOfCapacityReservationTrigger(Integer moveInstancesOutOfCapacityReservationTrigger) {
+            if (moveInstancesOutOfCapacityReservationTrigger == null) {
+              throw new MissingRequiredPropertyException("GetBdsInstanceResult", "moveInstancesOutOfCapacityReservationTrigger");
+            }
+            this.moveInstancesOutOfCapacityReservationTrigger = moveInstancesOutOfCapacityReservationTrigger;
+            return this;
+        }
+        @CustomType.Setter
         public Builder networkConfigs(List<GetBdsInstanceNetworkConfig> networkConfigs) {
             if (networkConfigs == null) {
               throw new MissingRequiredPropertyException("GetBdsInstanceResult", "networkConfigs");
@@ -983,6 +1011,8 @@ public final class GetBdsInstanceResult {
             _resultValue.kerberosRealmName = kerberosRealmName;
             _resultValue.kmsKeyId = kmsKeyId;
             _resultValue.masterNodes = masterNodes;
+            _resultValue.moveInstancesIntoCapacityReservationTrigger = moveInstancesIntoCapacityReservationTrigger;
+            _resultValue.moveInstancesOutOfCapacityReservationTrigger = moveInstancesOutOfCapacityReservationTrigger;
             _resultValue.networkConfigs = networkConfigs;
             _resultValue.nodes = nodes;
             _resultValue.numberOfNodes = numberOfNodes;

@@ -27,7 +27,7 @@ class GetAutoScalingConfigurationResult:
     """
     A collection of values returned by getAutoScalingConfiguration.
     """
-    def __init__(__self__, auto_scaling_configuration_id=None, bds_instance_id=None, cluster_admin_password=None, display_name=None, id=None, is_enabled=None, node_type=None, policies=None, policy_details=None, secret_id=None, state=None, time_created=None, time_updated=None):
+    def __init__(__self__, auto_scaling_configuration_id=None, bds_instance_id=None, cluster_admin_password=None, display_name=None, id=None, is_enabled=None, node_type=None, policies=None, policy_details=None, secret_id=None, shape=None, state=None, time_created=None, time_updated=None):
         if auto_scaling_configuration_id and not isinstance(auto_scaling_configuration_id, str):
             raise TypeError("Expected argument 'auto_scaling_configuration_id' to be a str")
         pulumi.set(__self__, "auto_scaling_configuration_id", auto_scaling_configuration_id)
@@ -58,6 +58,9 @@ class GetAutoScalingConfigurationResult:
         if secret_id and not isinstance(secret_id, str):
             raise TypeError("Expected argument 'secret_id' to be a str")
         pulumi.set(__self__, "secret_id", secret_id)
+        if shape and not isinstance(shape, str):
+            raise TypeError("Expected argument 'shape' to be a str")
+        pulumi.set(__self__, "shape", shape)
         if state and not isinstance(state, str):
             raise TypeError("Expected argument 'state' to be a str")
         pulumi.set(__self__, "state", state)
@@ -138,6 +141,14 @@ class GetAutoScalingConfigurationResult:
 
     @_builtins.property
     @pulumi.getter
+    def shape(self) -> _builtins.str:
+        """
+        Shape used for autoscaling, including the generic shape name when configured.
+        """
+        return pulumi.get(self, "shape")
+
+    @_builtins.property
+    @pulumi.getter
     def state(self) -> _builtins.str:
         """
         The state of the autoscale configuration.
@@ -177,6 +188,7 @@ class AwaitableGetAutoScalingConfigurationResult(GetAutoScalingConfigurationResu
             policies=self.policies,
             policy_details=self.policy_details,
             secret_id=self.secret_id,
+            shape=self.shape,
             state=self.state,
             time_created=self.time_created,
             time_updated=self.time_updated)
@@ -196,12 +208,26 @@ def get_auto_scaling_configuration(auto_scaling_configuration_id: Optional[_buil
     import pulumi
     import pulumi_oci as oci
 
-    test_auto_scaling_configuration = oci.bigdataservice.get_auto_scaling_configuration(auto_scaling_configuration_id=test_auto_scaling_configuration_oci_autoscaling_auto_scaling_configuration["id"],
+    test_auto_scaling_configuration = oci.bigdataservice.get_auto_scaling_configuration(auto_scaling_configuration_id=auto_scaling_configuration_id,
         bds_instance_id=test_bds_instance["id"])
     ```
 
+    ## Listing autoscaling configurations
 
-    :param _builtins.str auto_scaling_configuration_id: Unique Oracle-assigned identifier of the autoscale configuration.
+    Use the plural `big_data_service_get_auto_scaling_configurations` data source to list configurations for a BDS cluster and compartment. The returned `auto_scaling_configurations` items include `shape` when supplied by the service, including a configured generic shape.
+
+    ```python
+    import pulumi
+    import pulumi_oci as oci
+
+    test_auto_scaling_configurations = oci.bigdataservice.get_auto_scaling_configurations(bds_instance_id=bds_instance_id,
+        compartment_id=compartment_id)
+    ```
+
+    The list also returns each configuration's `id`, `display_name`, `node_type`, `state`, `time_created`, and `time_updated`. For full policy details, use the singular data source above with a configuration ID from the list.
+
+
+    :param _builtins.str auto_scaling_configuration_id: Unique Oracle-assigned identifier of the BDS autoscale configuration. Supply the configuration ID returned by the BDS API, not an OCI Compute autoscaling configuration ID.
     :param _builtins.str bds_instance_id: The OCID of the cluster.
     """
     __args__ = dict()
@@ -221,6 +247,7 @@ def get_auto_scaling_configuration(auto_scaling_configuration_id: Optional[_buil
         policies=pulumi.get(__ret__, 'policies'),
         policy_details=pulumi.get(__ret__, 'policy_details'),
         secret_id=pulumi.get(__ret__, 'secret_id'),
+        shape=pulumi.get(__ret__, 'shape'),
         state=pulumi.get(__ret__, 'state'),
         time_created=pulumi.get(__ret__, 'time_created'),
         time_updated=pulumi.get(__ret__, 'time_updated'))
@@ -238,12 +265,26 @@ def get_auto_scaling_configuration_output(auto_scaling_configuration_id: pulumi.
     import pulumi
     import pulumi_oci as oci
 
-    test_auto_scaling_configuration = oci.bigdataservice.get_auto_scaling_configuration(auto_scaling_configuration_id=test_auto_scaling_configuration_oci_autoscaling_auto_scaling_configuration["id"],
+    test_auto_scaling_configuration = oci.bigdataservice.get_auto_scaling_configuration(auto_scaling_configuration_id=auto_scaling_configuration_id,
         bds_instance_id=test_bds_instance["id"])
     ```
 
+    ## Listing autoscaling configurations
 
-    :param _builtins.str auto_scaling_configuration_id: Unique Oracle-assigned identifier of the autoscale configuration.
+    Use the plural `big_data_service_get_auto_scaling_configurations` data source to list configurations for a BDS cluster and compartment. The returned `auto_scaling_configurations` items include `shape` when supplied by the service, including a configured generic shape.
+
+    ```python
+    import pulumi
+    import pulumi_oci as oci
+
+    test_auto_scaling_configurations = oci.bigdataservice.get_auto_scaling_configurations(bds_instance_id=bds_instance_id,
+        compartment_id=compartment_id)
+    ```
+
+    The list also returns each configuration's `id`, `display_name`, `node_type`, `state`, `time_created`, and `time_updated`. For full policy details, use the singular data source above with a configuration ID from the list.
+
+
+    :param _builtins.str auto_scaling_configuration_id: Unique Oracle-assigned identifier of the BDS autoscale configuration. Supply the configuration ID returned by the BDS API, not an OCI Compute autoscaling configuration ID.
     :param _builtins.str bds_instance_id: The OCID of the cluster.
     """
     __args__ = dict()
@@ -262,6 +303,7 @@ def get_auto_scaling_configuration_output(auto_scaling_configuration_id: pulumi.
         policies=pulumi.get(__response__, 'policies'),
         policy_details=pulumi.get(__response__, 'policy_details'),
         secret_id=pulumi.get(__response__, 'secret_id'),
+        shape=pulumi.get(__response__, 'shape'),
         state=pulumi.get(__response__, 'state'),
         time_created=pulumi.get(__response__, 'time_created'),
         time_updated=pulumi.get(__response__, 'time_updated')))

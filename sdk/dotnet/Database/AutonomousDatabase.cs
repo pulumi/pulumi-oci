@@ -285,12 +285,15 @@ namespace Pulumi.Oci.Database
         /// * OLTP - indicates an Autonomous AI Transaction Processing database
         /// * DW - indicates an Autonomous AI Lakehouse database
         /// * AJD - indicates an Autonomous AI JSON Database
-        /// * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+        /// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
         /// * LH - indicates an Oracle Autonomous AI Lakehouse database
+        /// * VEC - indicates an Autonomous AI Vector Database
         /// 
         /// **Note** Starting December 2026, DW will not be supported as a valid value for this parameter. When creating an Autonomous AI Database, if this parameter is not specified, the default value is `OLTP`.
         /// 
-        /// This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier. *Note: `DbWorkload` can only be updated from AJD to OLTP or from a free OLTP to AJD.
+        /// This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier.
+        /// 
+        /// **Note:** `DbWorkload` can only be updated from AJD to OLTP, from a free OLTP database to AJD, or from VEC to OLTP. A Developer Tier or Always Free VEC database can be upgraded to a paid VEC database, or upgraded and converted to a paid OLTP database in one update. Paid VEC databases require the `LICENSE_INCLUDED` license model; `BRING_YOUR_OWN_LICENSE` is not supported.
         /// </summary>
         [Output("dbWorkload")]
         public Output<string> DbWorkload { get; private set; } = null!;
@@ -1094,6 +1097,12 @@ namespace Pulumi.Oci.Database
         public Output<string> VaultId { get; private set; } = null!;
 
         /// <summary>
+        /// Details for the Autonomous AI Vector Database user. `Username` and exactly one of `Password` or `SecretId` are required.
+        /// </summary>
+        [Output("vectorUserConfig")]
+        public Output<Outputs.AutonomousDatabaseVectorUserConfig?> VectorUserConfig { get; private set; } = null!;
+
+        /// <summary>
         /// (Updatable) The client IP access control list (ACL). This feature is available for [Autonomous AI Database Serverless] (https://docs.oracle.com/en/cloud/paas/autonomous-database/index.html) and on Exadata Cloud@Customer. Only clients connecting from an IP address included in the ACL may access the Autonomous AI Database instance. If `arePrimaryWhitelistedIpsUsed` is 'TRUE' then Autonomous AI Database uses this primary's IP access control list (ACL) for the disaster recovery peer called `Standbywhitelistedips`.
         /// 
         /// For Autonomous AI Database Serverless, this is an array of CIDR (classless inter-domain routing) notations for a subnet or VCN OCID (virtual cloud network Oracle Cloud ID). Multiple IPs and VCN OCIDs should be separate strings separated by commas, but if it’s other configurations that need multiple pieces of information then its each piece is connected with semicolon (;) as a delimiter. Example: `["1.1.1.1","1.1.1.0/24","ocid1.vcn.oc1.sea.&lt;unique_id&gt;","ocid1.vcn.oc1.sea.&lt;unique_id1&gt;;1.1.1.1","ocid1.vcn.oc1.sea.&lt;unique_id2&gt;;1.1.0.0/16"]` For Exadata Cloud@Customer, this is an array of IP addresses or CIDR notations. Example: `["1.1.1.1","1.1.1.0/24","1.1.2.25"]`
@@ -1131,6 +1140,7 @@ namespace Pulumi.Oci.Database
                 AdditionalSecretOutputs =
                 {
                     "adminPassword",
+                    "vectorUserConfig",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -1374,12 +1384,15 @@ namespace Pulumi.Oci.Database
         /// * OLTP - indicates an Autonomous AI Transaction Processing database
         /// * DW - indicates an Autonomous AI Lakehouse database
         /// * AJD - indicates an Autonomous AI JSON Database
-        /// * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+        /// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
         /// * LH - indicates an Oracle Autonomous AI Lakehouse database
+        /// * VEC - indicates an Autonomous AI Vector Database
         /// 
         /// **Note** Starting December 2026, DW will not be supported as a valid value for this parameter. When creating an Autonomous AI Database, if this parameter is not specified, the default value is `OLTP`.
         /// 
-        /// This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier. *Note: `DbWorkload` can only be updated from AJD to OLTP or from a free OLTP to AJD.
+        /// This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier.
+        /// 
+        /// **Note:** `DbWorkload` can only be updated from AJD to OLTP, from a free OLTP database to AJD, or from VEC to OLTP. A Developer Tier or Always Free VEC database can be upgraded to a paid VEC database, or upgraded and converted to a paid OLTP database in one update. Paid VEC databases require the `LICENSE_INCLUDED` license model; `BRING_YOUR_OWN_LICENSE` is not supported.
         /// </summary>
         [Input("dbWorkload")]
         public Input<string>? DbWorkload { get; set; }
@@ -1876,6 +1889,22 @@ namespace Pulumi.Oci.Database
         [Input("vaultId")]
         public Input<string>? VaultId { get; set; }
 
+        [Input("vectorUserConfig")]
+        private Input<Inputs.AutonomousDatabaseVectorUserConfigArgs>? _vectorUserConfig;
+
+        /// <summary>
+        /// Details for the Autonomous AI Vector Database user. `Username` and exactly one of `Password` or `SecretId` are required.
+        /// </summary>
+        public Input<Inputs.AutonomousDatabaseVectorUserConfigArgs>? VectorUserConfig
+        {
+            get => _vectorUserConfig;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _vectorUserConfig = Output.Tuple<Input<Inputs.AutonomousDatabaseVectorUserConfigArgs>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
         [Input("whitelistedIps")]
         private InputList<string>? _whitelistedIps;
 
@@ -2223,12 +2252,15 @@ namespace Pulumi.Oci.Database
         /// * OLTP - indicates an Autonomous AI Transaction Processing database
         /// * DW - indicates an Autonomous AI Lakehouse database
         /// * AJD - indicates an Autonomous AI JSON Database
-        /// * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+        /// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
         /// * LH - indicates an Oracle Autonomous AI Lakehouse database
+        /// * VEC - indicates an Autonomous AI Vector Database
         /// 
         /// **Note** Starting December 2026, DW will not be supported as a valid value for this parameter. When creating an Autonomous AI Database, if this parameter is not specified, the default value is `OLTP`.
         /// 
-        /// This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier. *Note: `DbWorkload` can only be updated from AJD to OLTP or from a free OLTP to AJD.
+        /// This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier.
+        /// 
+        /// **Note:** `DbWorkload` can only be updated from AJD to OLTP, from a free OLTP database to AJD, or from VEC to OLTP. A Developer Tier or Always Free VEC database can be upgraded to a paid VEC database, or upgraded and converted to a paid OLTP database in one update. Paid VEC databases require the `LICENSE_INCLUDED` license model; `BRING_YOUR_OWN_LICENSE` is not supported.
         /// </summary>
         [Input("dbWorkload")]
         public Input<string>? DbWorkload { get; set; }
@@ -3150,6 +3182,22 @@ namespace Pulumi.Oci.Database
         /// </summary>
         [Input("vaultId")]
         public Input<string>? VaultId { get; set; }
+
+        [Input("vectorUserConfig")]
+        private Input<Inputs.AutonomousDatabaseVectorUserConfigGetArgs>? _vectorUserConfig;
+
+        /// <summary>
+        /// Details for the Autonomous AI Vector Database user. `Username` and exactly one of `Password` or `SecretId` are required.
+        /// </summary>
+        public Input<Inputs.AutonomousDatabaseVectorUserConfigGetArgs>? VectorUserConfig
+        {
+            get => _vectorUserConfig;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _vectorUserConfig = Output.Tuple<Input<Inputs.AutonomousDatabaseVectorUserConfigGetArgs>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         [Input("whitelistedIps")]
         private InputList<string>? _whitelistedIps;

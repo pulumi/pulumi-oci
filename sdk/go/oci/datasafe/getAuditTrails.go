@@ -52,6 +52,7 @@ import (
 //				Status:                 pulumi.StringRef(auditTrailStatus),
 //				TargetDatabaseGroupId:  pulumi.StringRef(testTargetDatabaseGroup.Id),
 //				TargetId:               pulumi.StringRef(testTarget.Id),
+//				TargetType:             pulumi.StringRef(auditTrailTargetType),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -92,6 +93,8 @@ type GetAuditTrailsArgs struct {
 	TargetDatabaseGroupId *string `pulumi:"targetDatabaseGroupId"`
 	// A filter to return only items related to a specific target OCID.
 	TargetId *string `pulumi:"targetId"`
+	// An optional filter to return audit trails for the specified target type.
+	TargetType *string `pulumi:"targetType"`
 }
 
 // A collection of values returned by getAuditTrails.
@@ -113,8 +116,10 @@ type GetAuditTrailsResult struct {
 	// The current sub-state of the audit trail.
 	Status                *string `pulumi:"status"`
 	TargetDatabaseGroupId *string `pulumi:"targetDatabaseGroupId"`
-	// The OCID of the Data Safe target for which the audit trail is created.
+	// The OCID of the target database or target database group for which the audit trail is created.
 	TargetId *string `pulumi:"targetId"`
+	// The resource type that is represented by the audit trail.
+	TargetType *string `pulumi:"targetType"`
 }
 
 func GetAuditTrailsOutput(ctx *pulumi.Context, args GetAuditTrailsOutputArgs, opts ...pulumi.InvokeOption) GetAuditTrailsResultOutput {
@@ -143,6 +148,8 @@ type GetAuditTrailsOutputArgs struct {
 	TargetDatabaseGroupId pulumi.StringPtrInput `pulumi:"targetDatabaseGroupId"`
 	// A filter to return only items related to a specific target OCID.
 	TargetId pulumi.StringPtrInput `pulumi:"targetId"`
+	// An optional filter to return audit trails for the specified target type.
+	TargetType pulumi.StringPtrInput `pulumi:"targetType"`
 }
 
 func (GetAuditTrailsOutputArgs) ElementType() reflect.Type {
@@ -214,9 +221,14 @@ func (o GetAuditTrailsResultOutput) TargetDatabaseGroupId() pulumi.StringPtrOutp
 	return o.ApplyT(func(v GetAuditTrailsResult) *string { return v.TargetDatabaseGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The OCID of the Data Safe target for which the audit trail is created.
+// The OCID of the target database or target database group for which the audit trail is created.
 func (o GetAuditTrailsResultOutput) TargetId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAuditTrailsResult) *string { return v.TargetId }).(pulumi.StringPtrOutput)
+}
+
+// The resource type that is represented by the audit trail.
+func (o GetAuditTrailsResultOutput) TargetType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetAuditTrailsResult) *string { return v.TargetType }).(pulumi.StringPtrOutput)
 }
 
 func init() {

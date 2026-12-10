@@ -2205,6 +2205,118 @@ func (o ListenerSslConfigurationPtrOutput) VerifyPeerCertificate() pulumi.BoolPt
 	}).(pulumi.BoolPtrOutput)
 }
 
+type LoadBalancerIcmpConfigType struct {
+	// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+	IcmpBackendSetNames []string `pulumi:"icmpBackendSetNames"`
+	// The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+	// * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+	// * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+	IcmpResponseBasedOn *string `pulumi:"icmpResponseBasedOn"`
+}
+
+// LoadBalancerIcmpConfigTypeInput is an input type that accepts LoadBalancerIcmpConfigTypeArgs and LoadBalancerIcmpConfigTypeOutput values.
+// You can construct a concrete instance of `LoadBalancerIcmpConfigTypeInput` via:
+//
+//	LoadBalancerIcmpConfigTypeArgs{...}
+type LoadBalancerIcmpConfigTypeInput interface {
+	pulumi.Input
+
+	ToLoadBalancerIcmpConfigTypeOutput() LoadBalancerIcmpConfigTypeOutput
+	ToLoadBalancerIcmpConfigTypeOutputWithContext(context.Context) LoadBalancerIcmpConfigTypeOutput
+}
+
+type LoadBalancerIcmpConfigTypeArgs struct {
+	// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+	IcmpBackendSetNames pulumi.StringArrayInput `pulumi:"icmpBackendSetNames"`
+	// The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+	// * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+	// * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+	IcmpResponseBasedOn pulumi.StringPtrInput `pulumi:"icmpResponseBasedOn"`
+}
+
+func (LoadBalancerIcmpConfigTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerIcmpConfigType)(nil)).Elem()
+}
+
+func (i LoadBalancerIcmpConfigTypeArgs) ToLoadBalancerIcmpConfigTypeOutput() LoadBalancerIcmpConfigTypeOutput {
+	return i.ToLoadBalancerIcmpConfigTypeOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerIcmpConfigTypeArgs) ToLoadBalancerIcmpConfigTypeOutputWithContext(ctx context.Context) LoadBalancerIcmpConfigTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerIcmpConfigTypeOutput)
+}
+
+// LoadBalancerIcmpConfigTypeArrayInput is an input type that accepts LoadBalancerIcmpConfigTypeArray and LoadBalancerIcmpConfigTypeArrayOutput values.
+// You can construct a concrete instance of `LoadBalancerIcmpConfigTypeArrayInput` via:
+//
+//	LoadBalancerIcmpConfigTypeArray{ LoadBalancerIcmpConfigTypeArgs{...} }
+type LoadBalancerIcmpConfigTypeArrayInput interface {
+	pulumi.Input
+
+	ToLoadBalancerIcmpConfigTypeArrayOutput() LoadBalancerIcmpConfigTypeArrayOutput
+	ToLoadBalancerIcmpConfigTypeArrayOutputWithContext(context.Context) LoadBalancerIcmpConfigTypeArrayOutput
+}
+
+type LoadBalancerIcmpConfigTypeArray []LoadBalancerIcmpConfigTypeInput
+
+func (LoadBalancerIcmpConfigTypeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerIcmpConfigType)(nil)).Elem()
+}
+
+func (i LoadBalancerIcmpConfigTypeArray) ToLoadBalancerIcmpConfigTypeArrayOutput() LoadBalancerIcmpConfigTypeArrayOutput {
+	return i.ToLoadBalancerIcmpConfigTypeArrayOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerIcmpConfigTypeArray) ToLoadBalancerIcmpConfigTypeArrayOutputWithContext(ctx context.Context) LoadBalancerIcmpConfigTypeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerIcmpConfigTypeArrayOutput)
+}
+
+type LoadBalancerIcmpConfigTypeOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerIcmpConfigTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerIcmpConfigType)(nil)).Elem()
+}
+
+func (o LoadBalancerIcmpConfigTypeOutput) ToLoadBalancerIcmpConfigTypeOutput() LoadBalancerIcmpConfigTypeOutput {
+	return o
+}
+
+func (o LoadBalancerIcmpConfigTypeOutput) ToLoadBalancerIcmpConfigTypeOutputWithContext(ctx context.Context) LoadBalancerIcmpConfigTypeOutput {
+	return o
+}
+
+// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+func (o LoadBalancerIcmpConfigTypeOutput) IcmpBackendSetNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LoadBalancerIcmpConfigType) []string { return v.IcmpBackendSetNames }).(pulumi.StringArrayOutput)
+}
+
+// The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+// * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+// * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+func (o LoadBalancerIcmpConfigTypeOutput) IcmpResponseBasedOn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerIcmpConfigType) *string { return v.IcmpResponseBasedOn }).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerIcmpConfigTypeArrayOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerIcmpConfigTypeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerIcmpConfigType)(nil)).Elem()
+}
+
+func (o LoadBalancerIcmpConfigTypeArrayOutput) ToLoadBalancerIcmpConfigTypeArrayOutput() LoadBalancerIcmpConfigTypeArrayOutput {
+	return o
+}
+
+func (o LoadBalancerIcmpConfigTypeArrayOutput) ToLoadBalancerIcmpConfigTypeArrayOutputWithContext(ctx context.Context) LoadBalancerIcmpConfigTypeArrayOutput {
+	return o
+}
+
+func (o LoadBalancerIcmpConfigTypeArrayOutput) Index(i pulumi.IntInput) LoadBalancerIcmpConfigTypeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadBalancerIcmpConfigType {
+		return vs[0].([]LoadBalancerIcmpConfigType)[vs[1].(int)]
+	}).(LoadBalancerIcmpConfigTypeOutput)
+}
+
 type LoadBalancerIpAddressDetail struct {
 	// An IP address.  Example: `192.168.0.3`
 	IpAddress *string `pulumi:"ipAddress"`
@@ -2548,6 +2660,103 @@ func (o LoadBalancerReservedIpArrayOutput) Index(i pulumi.IntInput) LoadBalancer
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadBalancerReservedIp {
 		return vs[0].([]LoadBalancerReservedIp)[vs[1].(int)]
 	}).(LoadBalancerReservedIpOutput)
+}
+
+type LoadBalancerReservedIpAddress struct {
+	// Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
+	Id *string `pulumi:"id"`
+}
+
+// LoadBalancerReservedIpAddressInput is an input type that accepts LoadBalancerReservedIpAddressArgs and LoadBalancerReservedIpAddressOutput values.
+// You can construct a concrete instance of `LoadBalancerReservedIpAddressInput` via:
+//
+//	LoadBalancerReservedIpAddressArgs{...}
+type LoadBalancerReservedIpAddressInput interface {
+	pulumi.Input
+
+	ToLoadBalancerReservedIpAddressOutput() LoadBalancerReservedIpAddressOutput
+	ToLoadBalancerReservedIpAddressOutputWithContext(context.Context) LoadBalancerReservedIpAddressOutput
+}
+
+type LoadBalancerReservedIpAddressArgs struct {
+	// Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+}
+
+func (LoadBalancerReservedIpAddressArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerReservedIpAddress)(nil)).Elem()
+}
+
+func (i LoadBalancerReservedIpAddressArgs) ToLoadBalancerReservedIpAddressOutput() LoadBalancerReservedIpAddressOutput {
+	return i.ToLoadBalancerReservedIpAddressOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerReservedIpAddressArgs) ToLoadBalancerReservedIpAddressOutputWithContext(ctx context.Context) LoadBalancerReservedIpAddressOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerReservedIpAddressOutput)
+}
+
+// LoadBalancerReservedIpAddressArrayInput is an input type that accepts LoadBalancerReservedIpAddressArray and LoadBalancerReservedIpAddressArrayOutput values.
+// You can construct a concrete instance of `LoadBalancerReservedIpAddressArrayInput` via:
+//
+//	LoadBalancerReservedIpAddressArray{ LoadBalancerReservedIpAddressArgs{...} }
+type LoadBalancerReservedIpAddressArrayInput interface {
+	pulumi.Input
+
+	ToLoadBalancerReservedIpAddressArrayOutput() LoadBalancerReservedIpAddressArrayOutput
+	ToLoadBalancerReservedIpAddressArrayOutputWithContext(context.Context) LoadBalancerReservedIpAddressArrayOutput
+}
+
+type LoadBalancerReservedIpAddressArray []LoadBalancerReservedIpAddressInput
+
+func (LoadBalancerReservedIpAddressArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerReservedIpAddress)(nil)).Elem()
+}
+
+func (i LoadBalancerReservedIpAddressArray) ToLoadBalancerReservedIpAddressArrayOutput() LoadBalancerReservedIpAddressArrayOutput {
+	return i.ToLoadBalancerReservedIpAddressArrayOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerReservedIpAddressArray) ToLoadBalancerReservedIpAddressArrayOutputWithContext(ctx context.Context) LoadBalancerReservedIpAddressArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerReservedIpAddressArrayOutput)
+}
+
+type LoadBalancerReservedIpAddressOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerReservedIpAddressOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerReservedIpAddress)(nil)).Elem()
+}
+
+func (o LoadBalancerReservedIpAddressOutput) ToLoadBalancerReservedIpAddressOutput() LoadBalancerReservedIpAddressOutput {
+	return o
+}
+
+func (o LoadBalancerReservedIpAddressOutput) ToLoadBalancerReservedIpAddressOutputWithContext(ctx context.Context) LoadBalancerReservedIpAddressOutput {
+	return o
+}
+
+// Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
+func (o LoadBalancerReservedIpAddressOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerReservedIpAddress) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerReservedIpAddressArrayOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerReservedIpAddressArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]LoadBalancerReservedIpAddress)(nil)).Elem()
+}
+
+func (o LoadBalancerReservedIpAddressArrayOutput) ToLoadBalancerReservedIpAddressArrayOutput() LoadBalancerReservedIpAddressArrayOutput {
+	return o
+}
+
+func (o LoadBalancerReservedIpAddressArrayOutput) ToLoadBalancerReservedIpAddressArrayOutputWithContext(ctx context.Context) LoadBalancerReservedIpAddressArrayOutput {
+	return o
+}
+
+func (o LoadBalancerReservedIpAddressArrayOutput) Index(i pulumi.IntInput) LoadBalancerReservedIpAddressOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LoadBalancerReservedIpAddress {
+		return vs[0].([]LoadBalancerReservedIpAddress)[vs[1].(int)]
+	}).(LoadBalancerReservedIpAddressOutput)
 }
 
 type LoadBalancerRoutingPolicyRule struct {
@@ -7825,6 +8034,10 @@ type GetLoadBalancersLoadBalancer struct {
 	DisplayName string `pulumi:"displayName"`
 	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
+	// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+	IcmpBackendSetNames []string `pulumi:"icmpBackendSetNames"`
+	// The ICMP ping response configuration for the load balancer.
+	IcmpConfigs []GetLoadBalancersLoadBalancerIcmpConfig `pulumi:"icmpConfigs"`
 	// Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
 	Id string `pulumi:"id"`
 	// An array of IP addresses.
@@ -7844,8 +8057,10 @@ type GetLoadBalancersLoadBalancer struct {
 	// An array of NSG [OCIDs](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) associated with the load balancer.
 	NetworkSecurityGroupIds []string `pulumi:"networkSecurityGroupIds"`
 	// If isRequestIdEnabled is true then this field contains the name of the header field that contains the unique request id that is attached to every request from the load balancer to the load balancer backends and to every response from the load balancer.
-	RequestIdHeader string                                   `pulumi:"requestIdHeader"`
-	ReservedIps     []GetLoadBalancersLoadBalancerReservedIp `pulumi:"reservedIps"`
+	RequestIdHeader string `pulumi:"requestIdHeader"`
+	// An array of reservedIP addresses.
+	ReservedIpAddresses []GetLoadBalancersLoadBalancerReservedIpAddress `pulumi:"reservedIpAddresses"`
+	ReservedIps         []GetLoadBalancersLoadBalancerReservedIp        `pulumi:"reservedIps"`
 	// Extended Defined tags for ZPR for this resource. Each key is predefined and scoped to a namespace.  Example: `{"Oracle-ZPR": {"MaxEgressCount": {"value":"42","mode":"audit", "usagetype" : "zpr"}}}`
 	SecurityAttributes map[string]string `pulumi:"securityAttributes"`
 	// A template that determines the total pre-provisioned bandwidth (ingress plus egress). To get a list of available shapes, use the [ListShapes](https://docs.cloud.oracle.com/iaas/api/#/en/loadbalancer/20170115/LoadBalancerShape/ListShapes) operation.  Example: `100Mbps`
@@ -7882,6 +8097,10 @@ type GetLoadBalancersLoadBalancerArgs struct {
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
 	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
+	// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+	IcmpBackendSetNames pulumi.StringArrayInput `pulumi:"icmpBackendSetNames"`
+	// The ICMP ping response configuration for the load balancer.
+	IcmpConfigs GetLoadBalancersLoadBalancerIcmpConfigArrayInput `pulumi:"icmpConfigs"`
 	// Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
 	Id pulumi.StringInput `pulumi:"id"`
 	// An array of IP addresses.
@@ -7901,8 +8120,10 @@ type GetLoadBalancersLoadBalancerArgs struct {
 	// An array of NSG [OCIDs](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) associated with the load balancer.
 	NetworkSecurityGroupIds pulumi.StringArrayInput `pulumi:"networkSecurityGroupIds"`
 	// If isRequestIdEnabled is true then this field contains the name of the header field that contains the unique request id that is attached to every request from the load balancer to the load balancer backends and to every response from the load balancer.
-	RequestIdHeader pulumi.StringInput                               `pulumi:"requestIdHeader"`
-	ReservedIps     GetLoadBalancersLoadBalancerReservedIpArrayInput `pulumi:"reservedIps"`
+	RequestIdHeader pulumi.StringInput `pulumi:"requestIdHeader"`
+	// An array of reservedIP addresses.
+	ReservedIpAddresses GetLoadBalancersLoadBalancerReservedIpAddressArrayInput `pulumi:"reservedIpAddresses"`
+	ReservedIps         GetLoadBalancersLoadBalancerReservedIpArrayInput        `pulumi:"reservedIps"`
 	// Extended Defined tags for ZPR for this resource. Each key is predefined and scoped to a namespace.  Example: `{"Oracle-ZPR": {"MaxEgressCount": {"value":"42","mode":"audit", "usagetype" : "zpr"}}}`
 	SecurityAttributes pulumi.StringMapInput `pulumi:"securityAttributes"`
 	// A template that determines the total pre-provisioned bandwidth (ingress plus egress). To get a list of available shapes, use the [ListShapes](https://docs.cloud.oracle.com/iaas/api/#/en/loadbalancer/20170115/LoadBalancerShape/ListShapes) operation.  Example: `100Mbps`
@@ -7990,6 +8211,16 @@ func (o GetLoadBalancersLoadBalancerOutput) FreeformTags() pulumi.StringMapOutpu
 	return o.ApplyT(func(v GetLoadBalancersLoadBalancer) map[string]string { return v.FreeformTags }).(pulumi.StringMapOutput)
 }
 
+// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+func (o GetLoadBalancersLoadBalancerOutput) IcmpBackendSetNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetLoadBalancersLoadBalancer) []string { return v.IcmpBackendSetNames }).(pulumi.StringArrayOutput)
+}
+
+// The ICMP ping response configuration for the load balancer.
+func (o GetLoadBalancersLoadBalancerOutput) IcmpConfigs() GetLoadBalancersLoadBalancerIcmpConfigArrayOutput {
+	return o.ApplyT(func(v GetLoadBalancersLoadBalancer) []GetLoadBalancersLoadBalancerIcmpConfig { return v.IcmpConfigs }).(GetLoadBalancersLoadBalancerIcmpConfigArrayOutput)
+}
+
 // Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
 func (o GetLoadBalancersLoadBalancerOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersLoadBalancer) string { return v.Id }).(pulumi.StringOutput)
@@ -8040,6 +8271,13 @@ func (o GetLoadBalancersLoadBalancerOutput) NetworkSecurityGroupIds() pulumi.Str
 // If isRequestIdEnabled is true then this field contains the name of the header field that contains the unique request id that is attached to every request from the load balancer to the load balancer backends and to every response from the load balancer.
 func (o GetLoadBalancersLoadBalancerOutput) RequestIdHeader() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLoadBalancersLoadBalancer) string { return v.RequestIdHeader }).(pulumi.StringOutput)
+}
+
+// An array of reservedIP addresses.
+func (o GetLoadBalancersLoadBalancerOutput) ReservedIpAddresses() GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput {
+	return o.ApplyT(func(v GetLoadBalancersLoadBalancer) []GetLoadBalancersLoadBalancerReservedIpAddress {
+		return v.ReservedIpAddresses
+	}).(GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput)
 }
 
 func (o GetLoadBalancersLoadBalancerOutput) ReservedIps() GetLoadBalancersLoadBalancerReservedIpArrayOutput {
@@ -8099,6 +8337,118 @@ func (o GetLoadBalancersLoadBalancerArrayOutput) Index(i pulumi.IntInput) GetLoa
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadBalancersLoadBalancer {
 		return vs[0].([]GetLoadBalancersLoadBalancer)[vs[1].(int)]
 	}).(GetLoadBalancersLoadBalancerOutput)
+}
+
+type GetLoadBalancersLoadBalancerIcmpConfig struct {
+	// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+	IcmpBackendSetNames []string `pulumi:"icmpBackendSetNames"`
+	// The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+	// * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+	// * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+	IcmpResponseBasedOn string `pulumi:"icmpResponseBasedOn"`
+}
+
+// GetLoadBalancersLoadBalancerIcmpConfigInput is an input type that accepts GetLoadBalancersLoadBalancerIcmpConfigArgs and GetLoadBalancersLoadBalancerIcmpConfigOutput values.
+// You can construct a concrete instance of `GetLoadBalancersLoadBalancerIcmpConfigInput` via:
+//
+//	GetLoadBalancersLoadBalancerIcmpConfigArgs{...}
+type GetLoadBalancersLoadBalancerIcmpConfigInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancersLoadBalancerIcmpConfigOutput() GetLoadBalancersLoadBalancerIcmpConfigOutput
+	ToGetLoadBalancersLoadBalancerIcmpConfigOutputWithContext(context.Context) GetLoadBalancersLoadBalancerIcmpConfigOutput
+}
+
+type GetLoadBalancersLoadBalancerIcmpConfigArgs struct {
+	// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+	IcmpBackendSetNames pulumi.StringArrayInput `pulumi:"icmpBackendSetNames"`
+	// The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+	// * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+	// * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+	IcmpResponseBasedOn pulumi.StringInput `pulumi:"icmpResponseBasedOn"`
+}
+
+func (GetLoadBalancersLoadBalancerIcmpConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancersLoadBalancerIcmpConfig)(nil)).Elem()
+}
+
+func (i GetLoadBalancersLoadBalancerIcmpConfigArgs) ToGetLoadBalancersLoadBalancerIcmpConfigOutput() GetLoadBalancersLoadBalancerIcmpConfigOutput {
+	return i.ToGetLoadBalancersLoadBalancerIcmpConfigOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancersLoadBalancerIcmpConfigArgs) ToGetLoadBalancersLoadBalancerIcmpConfigOutputWithContext(ctx context.Context) GetLoadBalancersLoadBalancerIcmpConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancersLoadBalancerIcmpConfigOutput)
+}
+
+// GetLoadBalancersLoadBalancerIcmpConfigArrayInput is an input type that accepts GetLoadBalancersLoadBalancerIcmpConfigArray and GetLoadBalancersLoadBalancerIcmpConfigArrayOutput values.
+// You can construct a concrete instance of `GetLoadBalancersLoadBalancerIcmpConfigArrayInput` via:
+//
+//	GetLoadBalancersLoadBalancerIcmpConfigArray{ GetLoadBalancersLoadBalancerIcmpConfigArgs{...} }
+type GetLoadBalancersLoadBalancerIcmpConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancersLoadBalancerIcmpConfigArrayOutput() GetLoadBalancersLoadBalancerIcmpConfigArrayOutput
+	ToGetLoadBalancersLoadBalancerIcmpConfigArrayOutputWithContext(context.Context) GetLoadBalancersLoadBalancerIcmpConfigArrayOutput
+}
+
+type GetLoadBalancersLoadBalancerIcmpConfigArray []GetLoadBalancersLoadBalancerIcmpConfigInput
+
+func (GetLoadBalancersLoadBalancerIcmpConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancersLoadBalancerIcmpConfig)(nil)).Elem()
+}
+
+func (i GetLoadBalancersLoadBalancerIcmpConfigArray) ToGetLoadBalancersLoadBalancerIcmpConfigArrayOutput() GetLoadBalancersLoadBalancerIcmpConfigArrayOutput {
+	return i.ToGetLoadBalancersLoadBalancerIcmpConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancersLoadBalancerIcmpConfigArray) ToGetLoadBalancersLoadBalancerIcmpConfigArrayOutputWithContext(ctx context.Context) GetLoadBalancersLoadBalancerIcmpConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancersLoadBalancerIcmpConfigArrayOutput)
+}
+
+type GetLoadBalancersLoadBalancerIcmpConfigOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancersLoadBalancerIcmpConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancersLoadBalancerIcmpConfig)(nil)).Elem()
+}
+
+func (o GetLoadBalancersLoadBalancerIcmpConfigOutput) ToGetLoadBalancersLoadBalancerIcmpConfigOutput() GetLoadBalancersLoadBalancerIcmpConfigOutput {
+	return o
+}
+
+func (o GetLoadBalancersLoadBalancerIcmpConfigOutput) ToGetLoadBalancersLoadBalancerIcmpConfigOutputWithContext(ctx context.Context) GetLoadBalancersLoadBalancerIcmpConfigOutput {
+	return o
+}
+
+// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+func (o GetLoadBalancersLoadBalancerIcmpConfigOutput) IcmpBackendSetNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetLoadBalancersLoadBalancerIcmpConfig) []string { return v.IcmpBackendSetNames }).(pulumi.StringArrayOutput)
+}
+
+// The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+// * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+// * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+func (o GetLoadBalancersLoadBalancerIcmpConfigOutput) IcmpResponseBasedOn() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancersLoadBalancerIcmpConfig) string { return v.IcmpResponseBasedOn }).(pulumi.StringOutput)
+}
+
+type GetLoadBalancersLoadBalancerIcmpConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancersLoadBalancerIcmpConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancersLoadBalancerIcmpConfig)(nil)).Elem()
+}
+
+func (o GetLoadBalancersLoadBalancerIcmpConfigArrayOutput) ToGetLoadBalancersLoadBalancerIcmpConfigArrayOutput() GetLoadBalancersLoadBalancerIcmpConfigArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancersLoadBalancerIcmpConfigArrayOutput) ToGetLoadBalancersLoadBalancerIcmpConfigArrayOutputWithContext(ctx context.Context) GetLoadBalancersLoadBalancerIcmpConfigArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancersLoadBalancerIcmpConfigArrayOutput) Index(i pulumi.IntInput) GetLoadBalancersLoadBalancerIcmpConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadBalancersLoadBalancerIcmpConfig {
+		return vs[0].([]GetLoadBalancersLoadBalancerIcmpConfig)[vs[1].(int)]
+	}).(GetLoadBalancersLoadBalancerIcmpConfigOutput)
 }
 
 type GetLoadBalancersLoadBalancerIpAddressDetail struct {
@@ -8407,6 +8757,103 @@ func (o GetLoadBalancersLoadBalancerReservedIpArrayOutput) Index(i pulumi.IntInp
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadBalancersLoadBalancerReservedIp {
 		return vs[0].([]GetLoadBalancersLoadBalancerReservedIp)[vs[1].(int)]
 	}).(GetLoadBalancersLoadBalancerReservedIpOutput)
+}
+
+type GetLoadBalancersLoadBalancerReservedIpAddress struct {
+	// Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
+	Id string `pulumi:"id"`
+}
+
+// GetLoadBalancersLoadBalancerReservedIpAddressInput is an input type that accepts GetLoadBalancersLoadBalancerReservedIpAddressArgs and GetLoadBalancersLoadBalancerReservedIpAddressOutput values.
+// You can construct a concrete instance of `GetLoadBalancersLoadBalancerReservedIpAddressInput` via:
+//
+//	GetLoadBalancersLoadBalancerReservedIpAddressArgs{...}
+type GetLoadBalancersLoadBalancerReservedIpAddressInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancersLoadBalancerReservedIpAddressOutput() GetLoadBalancersLoadBalancerReservedIpAddressOutput
+	ToGetLoadBalancersLoadBalancerReservedIpAddressOutputWithContext(context.Context) GetLoadBalancersLoadBalancerReservedIpAddressOutput
+}
+
+type GetLoadBalancersLoadBalancerReservedIpAddressArgs struct {
+	// Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
+	Id pulumi.StringInput `pulumi:"id"`
+}
+
+func (GetLoadBalancersLoadBalancerReservedIpAddressArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancersLoadBalancerReservedIpAddress)(nil)).Elem()
+}
+
+func (i GetLoadBalancersLoadBalancerReservedIpAddressArgs) ToGetLoadBalancersLoadBalancerReservedIpAddressOutput() GetLoadBalancersLoadBalancerReservedIpAddressOutput {
+	return i.ToGetLoadBalancersLoadBalancerReservedIpAddressOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancersLoadBalancerReservedIpAddressArgs) ToGetLoadBalancersLoadBalancerReservedIpAddressOutputWithContext(ctx context.Context) GetLoadBalancersLoadBalancerReservedIpAddressOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancersLoadBalancerReservedIpAddressOutput)
+}
+
+// GetLoadBalancersLoadBalancerReservedIpAddressArrayInput is an input type that accepts GetLoadBalancersLoadBalancerReservedIpAddressArray and GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput values.
+// You can construct a concrete instance of `GetLoadBalancersLoadBalancerReservedIpAddressArrayInput` via:
+//
+//	GetLoadBalancersLoadBalancerReservedIpAddressArray{ GetLoadBalancersLoadBalancerReservedIpAddressArgs{...} }
+type GetLoadBalancersLoadBalancerReservedIpAddressArrayInput interface {
+	pulumi.Input
+
+	ToGetLoadBalancersLoadBalancerReservedIpAddressArrayOutput() GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput
+	ToGetLoadBalancersLoadBalancerReservedIpAddressArrayOutputWithContext(context.Context) GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput
+}
+
+type GetLoadBalancersLoadBalancerReservedIpAddressArray []GetLoadBalancersLoadBalancerReservedIpAddressInput
+
+func (GetLoadBalancersLoadBalancerReservedIpAddressArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancersLoadBalancerReservedIpAddress)(nil)).Elem()
+}
+
+func (i GetLoadBalancersLoadBalancerReservedIpAddressArray) ToGetLoadBalancersLoadBalancerReservedIpAddressArrayOutput() GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput {
+	return i.ToGetLoadBalancersLoadBalancerReservedIpAddressArrayOutputWithContext(context.Background())
+}
+
+func (i GetLoadBalancersLoadBalancerReservedIpAddressArray) ToGetLoadBalancersLoadBalancerReservedIpAddressArrayOutputWithContext(ctx context.Context) GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput)
+}
+
+type GetLoadBalancersLoadBalancerReservedIpAddressOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancersLoadBalancerReservedIpAddressOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetLoadBalancersLoadBalancerReservedIpAddress)(nil)).Elem()
+}
+
+func (o GetLoadBalancersLoadBalancerReservedIpAddressOutput) ToGetLoadBalancersLoadBalancerReservedIpAddressOutput() GetLoadBalancersLoadBalancerReservedIpAddressOutput {
+	return o
+}
+
+func (o GetLoadBalancersLoadBalancerReservedIpAddressOutput) ToGetLoadBalancersLoadBalancerReservedIpAddressOutputWithContext(ctx context.Context) GetLoadBalancersLoadBalancerReservedIpAddressOutput {
+	return o
+}
+
+// Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
+func (o GetLoadBalancersLoadBalancerReservedIpAddressOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetLoadBalancersLoadBalancerReservedIpAddress) string { return v.Id }).(pulumi.StringOutput)
+}
+
+type GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput struct{ *pulumi.OutputState }
+
+func (GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetLoadBalancersLoadBalancerReservedIpAddress)(nil)).Elem()
+}
+
+func (o GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput) ToGetLoadBalancersLoadBalancerReservedIpAddressArrayOutput() GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput) ToGetLoadBalancersLoadBalancerReservedIpAddressArrayOutputWithContext(ctx context.Context) GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput {
+	return o
+}
+
+func (o GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput) Index(i pulumi.IntInput) GetLoadBalancersLoadBalancerReservedIpAddressOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetLoadBalancersLoadBalancerReservedIpAddress {
+		return vs[0].([]GetLoadBalancersLoadBalancerReservedIpAddress)[vs[1].(int)]
+	}).(GetLoadBalancersLoadBalancerReservedIpAddressOutput)
 }
 
 type GetLoadBalancersLoadBalancerShapeDetail struct {
@@ -11260,12 +11707,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ListenerConnectionConfigurationPtrInput)(nil)).Elem(), ListenerConnectionConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListenerSslConfigurationInput)(nil)).Elem(), ListenerSslConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListenerSslConfigurationPtrInput)(nil)).Elem(), ListenerSslConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerIcmpConfigTypeInput)(nil)).Elem(), LoadBalancerIcmpConfigTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerIcmpConfigTypeArrayInput)(nil)).Elem(), LoadBalancerIcmpConfigTypeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerIpAddressDetailInput)(nil)).Elem(), LoadBalancerIpAddressDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerIpAddressDetailArrayInput)(nil)).Elem(), LoadBalancerIpAddressDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerIpAddressDetailReservedIpInput)(nil)).Elem(), LoadBalancerIpAddressDetailReservedIpArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerIpAddressDetailReservedIpArrayInput)(nil)).Elem(), LoadBalancerIpAddressDetailReservedIpArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerReservedIpInput)(nil)).Elem(), LoadBalancerReservedIpArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerReservedIpArrayInput)(nil)).Elem(), LoadBalancerReservedIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerReservedIpAddressInput)(nil)).Elem(), LoadBalancerReservedIpAddressArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerReservedIpAddressArrayInput)(nil)).Elem(), LoadBalancerReservedIpAddressArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerRoutingPolicyRuleInput)(nil)).Elem(), LoadBalancerRoutingPolicyRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerRoutingPolicyRuleArrayInput)(nil)).Elem(), LoadBalancerRoutingPolicyRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerRoutingPolicyRuleActionInput)(nil)).Elem(), LoadBalancerRoutingPolicyRuleActionArgs{})
@@ -11339,12 +11790,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancersFilterArrayInput)(nil)).Elem(), GetLoadBalancersFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancersLoadBalancerInput)(nil)).Elem(), GetLoadBalancersLoadBalancerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancersLoadBalancerArrayInput)(nil)).Elem(), GetLoadBalancersLoadBalancerArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancersLoadBalancerIcmpConfigInput)(nil)).Elem(), GetLoadBalancersLoadBalancerIcmpConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancersLoadBalancerIcmpConfigArrayInput)(nil)).Elem(), GetLoadBalancersLoadBalancerIcmpConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancersLoadBalancerIpAddressDetailInput)(nil)).Elem(), GetLoadBalancersLoadBalancerIpAddressDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancersLoadBalancerIpAddressDetailArrayInput)(nil)).Elem(), GetLoadBalancersLoadBalancerIpAddressDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancersLoadBalancerIpAddressDetailReservedIpInput)(nil)).Elem(), GetLoadBalancersLoadBalancerIpAddressDetailReservedIpArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancersLoadBalancerIpAddressDetailReservedIpArrayInput)(nil)).Elem(), GetLoadBalancersLoadBalancerIpAddressDetailReservedIpArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancersLoadBalancerReservedIpInput)(nil)).Elem(), GetLoadBalancersLoadBalancerReservedIpArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancersLoadBalancerReservedIpArrayInput)(nil)).Elem(), GetLoadBalancersLoadBalancerReservedIpArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancersLoadBalancerReservedIpAddressInput)(nil)).Elem(), GetLoadBalancersLoadBalancerReservedIpAddressArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancersLoadBalancerReservedIpAddressArrayInput)(nil)).Elem(), GetLoadBalancersLoadBalancerReservedIpAddressArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancersLoadBalancerShapeDetailInput)(nil)).Elem(), GetLoadBalancersLoadBalancerShapeDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLoadBalancersLoadBalancerShapeDetailArrayInput)(nil)).Elem(), GetLoadBalancersLoadBalancerShapeDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPathRouteSetsFilterInput)(nil)).Elem(), GetPathRouteSetsFilterArgs{})
@@ -11404,12 +11859,16 @@ func init() {
 	pulumi.RegisterOutputType(ListenerConnectionConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(ListenerSslConfigurationOutput{})
 	pulumi.RegisterOutputType(ListenerSslConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(LoadBalancerIcmpConfigTypeOutput{})
+	pulumi.RegisterOutputType(LoadBalancerIcmpConfigTypeArrayOutput{})
 	pulumi.RegisterOutputType(LoadBalancerIpAddressDetailOutput{})
 	pulumi.RegisterOutputType(LoadBalancerIpAddressDetailArrayOutput{})
 	pulumi.RegisterOutputType(LoadBalancerIpAddressDetailReservedIpOutput{})
 	pulumi.RegisterOutputType(LoadBalancerIpAddressDetailReservedIpArrayOutput{})
 	pulumi.RegisterOutputType(LoadBalancerReservedIpOutput{})
 	pulumi.RegisterOutputType(LoadBalancerReservedIpArrayOutput{})
+	pulumi.RegisterOutputType(LoadBalancerReservedIpAddressOutput{})
+	pulumi.RegisterOutputType(LoadBalancerReservedIpAddressArrayOutput{})
 	pulumi.RegisterOutputType(LoadBalancerRoutingPolicyRuleOutput{})
 	pulumi.RegisterOutputType(LoadBalancerRoutingPolicyRuleArrayOutput{})
 	pulumi.RegisterOutputType(LoadBalancerRoutingPolicyRuleActionOutput{})
@@ -11483,12 +11942,16 @@ func init() {
 	pulumi.RegisterOutputType(GetLoadBalancersFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetLoadBalancersLoadBalancerOutput{})
 	pulumi.RegisterOutputType(GetLoadBalancersLoadBalancerArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancersLoadBalancerIcmpConfigOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancersLoadBalancerIcmpConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetLoadBalancersLoadBalancerIpAddressDetailOutput{})
 	pulumi.RegisterOutputType(GetLoadBalancersLoadBalancerIpAddressDetailArrayOutput{})
 	pulumi.RegisterOutputType(GetLoadBalancersLoadBalancerIpAddressDetailReservedIpOutput{})
 	pulumi.RegisterOutputType(GetLoadBalancersLoadBalancerIpAddressDetailReservedIpArrayOutput{})
 	pulumi.RegisterOutputType(GetLoadBalancersLoadBalancerReservedIpOutput{})
 	pulumi.RegisterOutputType(GetLoadBalancersLoadBalancerReservedIpArrayOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancersLoadBalancerReservedIpAddressOutput{})
+	pulumi.RegisterOutputType(GetLoadBalancersLoadBalancerReservedIpAddressArrayOutput{})
 	pulumi.RegisterOutputType(GetLoadBalancersLoadBalancerShapeDetailOutput{})
 	pulumi.RegisterOutputType(GetLoadBalancersLoadBalancerShapeDetailArrayOutput{})
 	pulumi.RegisterOutputType(GetPathRouteSetsFilterOutput{})

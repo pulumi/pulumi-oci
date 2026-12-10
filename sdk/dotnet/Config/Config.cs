@@ -93,6 +93,16 @@ namespace Pulumi.Oci
             set => _ignoreDefinedTags.Set(value);
         }
 
+        private static readonly __Value<string?> _okeWorkloadIdentityTokenPath = new __Value<string?>(() => __config.Get("okeWorkloadIdentityTokenPath"));
+        /// <summary>
+        /// (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+        /// </summary>
+        public static string? OkeWorkloadIdentityTokenPath
+        {
+            get => _okeWorkloadIdentityTokenPath.Get();
+            set => _okeWorkloadIdentityTokenPath.Set(value);
+        }
+
         private static readonly __Value<string?> _privateKey = new __Value<string?>(() => __config.Get("privateKey"));
         /// <summary>
         /// (Optional) A PEM formatted RSA private key for the user.

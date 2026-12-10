@@ -5,6 +5,7 @@ package com.pulumi.oci.Psql.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.Psql.outputs.GetDbSystemManagementPolicyAutoscalingPolicy;
 import com.pulumi.oci.Psql.outputs.GetDbSystemManagementPolicyBackupPolicy;
 import com.pulumi.oci.Psql.outputs.GetDbSystemManagementPolicyPitrPolicy;
 import java.lang.String;
@@ -13,6 +14,11 @@ import java.util.Objects;
 
 @CustomType
 public final class GetDbSystemManagementPolicy {
+    /**
+     * @return Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration.
+     * 
+     */
+    private List<GetDbSystemManagementPolicyAutoscalingPolicy> autoscalingPolicies;
     /**
      * @return PostgreSQL database system backup policy.
      * 
@@ -30,6 +36,13 @@ public final class GetDbSystemManagementPolicy {
     private List<GetDbSystemManagementPolicyPitrPolicy> pitrPolicies;
 
     private GetDbSystemManagementPolicy() {}
+    /**
+     * @return Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration.
+     * 
+     */
+    public List<GetDbSystemManagementPolicyAutoscalingPolicy> autoscalingPolicies() {
+        return this.autoscalingPolicies;
+    }
     /**
      * @return PostgreSQL database system backup policy.
      * 
@@ -61,17 +74,30 @@ public final class GetDbSystemManagementPolicy {
     }
     @CustomType.Builder
     public static final class Builder {
+        private List<GetDbSystemManagementPolicyAutoscalingPolicy> autoscalingPolicies;
         private List<GetDbSystemManagementPolicyBackupPolicy> backupPolicies;
         private String maintenanceWindowStart;
         private List<GetDbSystemManagementPolicyPitrPolicy> pitrPolicies;
         public Builder() {}
         public Builder(GetDbSystemManagementPolicy defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.autoscalingPolicies = defaults.autoscalingPolicies;
     	      this.backupPolicies = defaults.backupPolicies;
     	      this.maintenanceWindowStart = defaults.maintenanceWindowStart;
     	      this.pitrPolicies = defaults.pitrPolicies;
         }
 
+        @CustomType.Setter
+        public Builder autoscalingPolicies(List<GetDbSystemManagementPolicyAutoscalingPolicy> autoscalingPolicies) {
+            if (autoscalingPolicies == null) {
+              throw new MissingRequiredPropertyException("GetDbSystemManagementPolicy", "autoscalingPolicies");
+            }
+            this.autoscalingPolicies = autoscalingPolicies;
+            return this;
+        }
+        public Builder autoscalingPolicies(GetDbSystemManagementPolicyAutoscalingPolicy... autoscalingPolicies) {
+            return autoscalingPolicies(List.of(autoscalingPolicies));
+        }
         @CustomType.Setter
         public Builder backupPolicies(List<GetDbSystemManagementPolicyBackupPolicy> backupPolicies) {
             if (backupPolicies == null) {
@@ -104,6 +130,7 @@ public final class GetDbSystemManagementPolicy {
         }
         public GetDbSystemManagementPolicy build() {
             final var _resultValue = new GetDbSystemManagementPolicy();
+            _resultValue.autoscalingPolicies = autoscalingPolicies;
             _resultValue.backupPolicies = backupPolicies;
             _resultValue.maintenanceWindowStart = maintenanceWindowStart;
             _resultValue.pitrPolicies = pitrPolicies;

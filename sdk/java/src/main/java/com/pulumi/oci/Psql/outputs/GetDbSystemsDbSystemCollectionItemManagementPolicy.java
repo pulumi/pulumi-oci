@@ -5,6 +5,7 @@ package com.pulumi.oci.Psql.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.Psql.outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy;
 import com.pulumi.oci.Psql.outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy;
 import com.pulumi.oci.Psql.outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicy;
 import java.lang.String;
@@ -13,41 +14,21 @@ import java.util.Objects;
 
 @CustomType
 public final class GetDbSystemsDbSystemCollectionItemManagementPolicy {
-    /**
-     * @return PostgreSQL database system backup policy.
-     * 
-     */
+    private List<GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy> autoscalingPolicies;
     private List<GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy> backupPolicies;
-    /**
-     * @return The start of the maintenance window.
-     * 
-     */
     private String maintenanceWindowStart;
-    /**
-     * @return Point-in-time recovery policy.
-     * 
-     */
     private List<GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicy> pitrPolicies;
 
     private GetDbSystemsDbSystemCollectionItemManagementPolicy() {}
-    /**
-     * @return PostgreSQL database system backup policy.
-     * 
-     */
+    public List<GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy> autoscalingPolicies() {
+        return this.autoscalingPolicies;
+    }
     public List<GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy> backupPolicies() {
         return this.backupPolicies;
     }
-    /**
-     * @return The start of the maintenance window.
-     * 
-     */
     public String maintenanceWindowStart() {
         return this.maintenanceWindowStart;
     }
-    /**
-     * @return Point-in-time recovery policy.
-     * 
-     */
     public List<GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicy> pitrPolicies() {
         return this.pitrPolicies;
     }
@@ -61,17 +42,30 @@ public final class GetDbSystemsDbSystemCollectionItemManagementPolicy {
     }
     @CustomType.Builder
     public static final class Builder {
+        private List<GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy> autoscalingPolicies;
         private List<GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy> backupPolicies;
         private String maintenanceWindowStart;
         private List<GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicy> pitrPolicies;
         public Builder() {}
         public Builder(GetDbSystemsDbSystemCollectionItemManagementPolicy defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.autoscalingPolicies = defaults.autoscalingPolicies;
     	      this.backupPolicies = defaults.backupPolicies;
     	      this.maintenanceWindowStart = defaults.maintenanceWindowStart;
     	      this.pitrPolicies = defaults.pitrPolicies;
         }
 
+        @CustomType.Setter
+        public Builder autoscalingPolicies(List<GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy> autoscalingPolicies) {
+            if (autoscalingPolicies == null) {
+              throw new MissingRequiredPropertyException("GetDbSystemsDbSystemCollectionItemManagementPolicy", "autoscalingPolicies");
+            }
+            this.autoscalingPolicies = autoscalingPolicies;
+            return this;
+        }
+        public Builder autoscalingPolicies(GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy... autoscalingPolicies) {
+            return autoscalingPolicies(List.of(autoscalingPolicies));
+        }
         @CustomType.Setter
         public Builder backupPolicies(List<GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy> backupPolicies) {
             if (backupPolicies == null) {
@@ -104,6 +98,7 @@ public final class GetDbSystemsDbSystemCollectionItemManagementPolicy {
         }
         public GetDbSystemsDbSystemCollectionItemManagementPolicy build() {
             final var _resultValue = new GetDbSystemsDbSystemCollectionItemManagementPolicy();
+            _resultValue.autoscalingPolicies = autoscalingPolicies;
             _resultValue.backupPolicies = backupPolicies;
             _resultValue.maintenanceWindowStart = maintenanceWindowStart;
             _resultValue.pitrPolicies = pitrPolicies;

@@ -160,6 +160,21 @@ public final class GetAuditTrailsPlainArgs extends com.pulumi.resources.InvokeAr
         return Optional.ofNullable(this.targetId);
     }
 
+    /**
+     * An optional filter to return audit trails for the specified target type.
+     * 
+     */
+    @Import(name="targetType")
+    private @Nullable String targetType;
+
+    /**
+     * @return An optional filter to return audit trails for the specified target type.
+     * 
+     */
+    public Optional<String> targetType() {
+        return Optional.ofNullable(this.targetType);
+    }
+
     private GetAuditTrailsPlainArgs() {}
 
     private GetAuditTrailsPlainArgs(GetAuditTrailsPlainArgs $) {
@@ -173,6 +188,7 @@ public final class GetAuditTrailsPlainArgs extends com.pulumi.resources.InvokeAr
         this.status = $.status;
         this.targetDatabaseGroupId = $.targetDatabaseGroupId;
         this.targetId = $.targetId;
+        this.targetType = $.targetType;
     }
 
     public static Builder builder() {
@@ -298,6 +314,17 @@ public final class GetAuditTrailsPlainArgs extends com.pulumi.resources.InvokeAr
          */
         public Builder targetId(@Nullable String targetId) {
             $.targetId = targetId;
+            return this;
+        }
+
+        /**
+         * @param targetType An optional filter to return audit trails for the specified target type.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder targetType(@Nullable String targetType) {
+            $.targetType = targetType;
             return this;
         }
 

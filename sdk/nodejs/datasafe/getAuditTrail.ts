@@ -116,9 +116,13 @@ export interface GetAuditTrailResult {
      */
     readonly systemTags: {[key: string]: string};
     /**
-     * The OCID of the Data Safe target for which the audit trail is created.
+     * The OCID of the target database or target database group for which the audit trail is created.
      */
     readonly targetId: string;
+    /**
+     * The resource type that is represented by the audit trail.
+     */
+    readonly targetType: string;
     /**
      * The date and time the audit trail was created, in the format defined by RFC3339.
      */

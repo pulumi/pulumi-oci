@@ -197,6 +197,7 @@ class _AuditTrailState:
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 target_type: pulumi.Input[Optional[_builtins.str]] = None,
                  time_created: pulumi.Input[Optional[_builtins.str]] = None,
                  time_last_collected: pulumi.Input[Optional[_builtins.str]] = None,
                  time_updated: pulumi.Input[Optional[_builtins.str]] = None,
@@ -228,7 +229,8 @@ class _AuditTrailState:
         :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the Audit Trail. Could be set to `ACTIVE` or `INACTIVE`.
         :param pulumi.Input[_builtins.str] status: The current sub-state of the audit trail.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-        :param pulumi.Input[_builtins.str] target_id: The OCID of the Data Safe target for which the audit trail is created.
+        :param pulumi.Input[_builtins.str] target_id: The OCID of the target database or target database group for which the audit trail is created.
+        :param pulumi.Input[_builtins.str] target_type: The resource type that is represented by the audit trail.
         :param pulumi.Input[_builtins.str] time_created: The date and time the audit trail was created, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.str] time_last_collected: The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.str] time_updated: The date and time the audit trail was updated, in the format defined by RFC3339.
@@ -276,6 +278,8 @@ class _AuditTrailState:
             pulumi.set(__self__, "system_tags", system_tags)
         if target_id is not None:
             pulumi.set(__self__, "target_id", target_id)
+        if target_type is not None:
+            pulumi.set(__self__, "target_type", target_type)
         if time_created is not None:
             pulumi.set(__self__, "time_created", time_created)
         if time_last_collected is not None:
@@ -524,13 +528,25 @@ class _AuditTrailState:
     @pulumi.getter(name="targetId")
     def target_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The OCID of the Data Safe target for which the audit trail is created.
+        The OCID of the target database or target database group for which the audit trail is created.
         """
         return pulumi.get(self, "target_id")
 
     @target_id.setter
     def target_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "target_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The resource type that is represented by the audit trail.
+        """
+        return pulumi.get(self, "target_type")
+
+    @target_type.setter
+    def target_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "target_type", value)
 
     @_builtins.property
     @pulumi.getter(name="timeCreated")
@@ -731,6 +747,7 @@ class AuditTrail(pulumi.CustomResource):
             __props__.__dict__["status"] = None
             __props__.__dict__["system_tags"] = None
             __props__.__dict__["target_id"] = None
+            __props__.__dict__["target_type"] = None
             __props__.__dict__["time_created"] = None
             __props__.__dict__["time_last_collected"] = None
             __props__.__dict__["time_updated"] = None
@@ -767,6 +784,7 @@ class AuditTrail(pulumi.CustomResource):
             status: pulumi.Input[Optional[_builtins.str]] = None,
             system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             target_id: pulumi.Input[Optional[_builtins.str]] = None,
+            target_type: pulumi.Input[Optional[_builtins.str]] = None,
             time_created: pulumi.Input[Optional[_builtins.str]] = None,
             time_last_collected: pulumi.Input[Optional[_builtins.str]] = None,
             time_updated: pulumi.Input[Optional[_builtins.str]] = None,
@@ -802,7 +820,8 @@ class AuditTrail(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the Audit Trail. Could be set to `ACTIVE` or `INACTIVE`.
         :param pulumi.Input[_builtins.str] status: The current sub-state of the audit trail.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-        :param pulumi.Input[_builtins.str] target_id: The OCID of the Data Safe target for which the audit trail is created.
+        :param pulumi.Input[_builtins.str] target_id: The OCID of the target database or target database group for which the audit trail is created.
+        :param pulumi.Input[_builtins.str] target_type: The resource type that is represented by the audit trail.
         :param pulumi.Input[_builtins.str] time_created: The date and time the audit trail was created, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.str] time_last_collected: The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.str] time_updated: The date and time the audit trail was updated, in the format defined by RFC3339.
@@ -834,6 +853,7 @@ class AuditTrail(pulumi.CustomResource):
         __props__.__dict__["status"] = status
         __props__.__dict__["system_tags"] = system_tags
         __props__.__dict__["target_id"] = target_id
+        __props__.__dict__["target_type"] = target_type
         __props__.__dict__["time_created"] = time_created
         __props__.__dict__["time_last_collected"] = time_last_collected
         __props__.__dict__["time_updated"] = time_updated
@@ -865,6 +885,7 @@ class AuditTrail(pulumi.CustomResource):
             status: pulumi.Input[Optional[_builtins.str]] = None,
             system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             target_id: pulumi.Input[Optional[_builtins.str]] = None,
+            target_type: pulumi.Input[Optional[_builtins.str]] = None,
             time_created: pulumi.Input[Optional[_builtins.str]] = None,
             time_last_collected: pulumi.Input[Optional[_builtins.str]] = None,
             time_updated: pulumi.Input[Optional[_builtins.str]] = None,
@@ -892,6 +913,7 @@ class AuditTrail(pulumi.CustomResource):
         __props__["status"] = status
         __props__["systemTags"] = system_tags
         __props__["targetId"] = target_id
+        __props__["targetType"] = target_type
         __props__["timeCreated"] = time_created
         __props__["timeLastCollected"] = time_last_collected
         __props__["timeUpdated"] = time_updated
@@ -1059,9 +1081,17 @@ class AuditTrail(pulumi.CustomResource):
     @pulumi.getter(name="targetId")
     def target_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The OCID of the Data Safe target for which the audit trail is created.
+        The OCID of the target database or target database group for which the audit trail is created.
         """
         return pulumi.get(self, "target_id")
+
+    @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        The resource type that is represented by the audit trail.
+        """
+        return pulumi.get(self, "target_type")
 
     @_builtins.property
     @pulumi.getter(name="timeCreated")

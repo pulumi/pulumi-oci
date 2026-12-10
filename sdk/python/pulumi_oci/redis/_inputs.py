@@ -60,7 +60,7 @@ __all__ = [
 class OciCacheConfigSetConfigurationDetailsArgsDict(TypedDict):
     items: pulumi.Input[Sequence[pulumi.Input['OciCacheConfigSetConfigurationDetailsItemArgsDict']]]
     """
-    List of ConfigurationInfo objects.
+    Set of ConfigurationInfo objects. Item ordering is not significant.
     """
 
 @pulumi.input_type
@@ -68,7 +68,7 @@ class OciCacheConfigSetConfigurationDetailsArgs:
     def __init__(__self__, *,
                  items: pulumi.Input[Sequence[pulumi.Input['OciCacheConfigSetConfigurationDetailsItemArgs']]]):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['OciCacheConfigSetConfigurationDetailsItemArgs']]] items: List of ConfigurationInfo objects.
+        :param pulumi.Input[Sequence[pulumi.Input['OciCacheConfigSetConfigurationDetailsItemArgs']]] items: Set of ConfigurationInfo objects. Item ordering is not significant.
         """
         pulumi.set(__self__, "items", items)
 
@@ -76,7 +76,7 @@ class OciCacheConfigSetConfigurationDetailsArgs:
     @pulumi.getter
     def items(self) -> pulumi.Input[Sequence[pulumi.Input['OciCacheConfigSetConfigurationDetailsItemArgs']]]:
         """
-        List of ConfigurationInfo objects.
+        Set of ConfigurationInfo objects. Item ordering is not significant.
         """
         return pulumi.get(self, "items")
 

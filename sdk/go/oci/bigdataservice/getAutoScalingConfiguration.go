@@ -30,7 +30,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := bigdataservice.GetAutoScalingConfiguration(ctx, &bigdataservice.GetAutoScalingConfigurationArgs{
-//				AutoScalingConfigurationId: testAutoScalingConfigurationOciAutoscalingAutoScalingConfiguration.Id,
+//				AutoScalingConfigurationId: autoScalingConfigurationId,
 //				BdsInstanceId:              testBdsInstance.Id,
 //			}, nil)
 //			if err != nil {
@@ -41,6 +41,37 @@ import (
 //	}
 //
 // ```
+//
+// ## Listing autoscaling configurations
+//
+// Use the plural `BigDataService.getAutoScalingConfigurations` data source to list configurations for a BDS cluster and compartment. The returned `autoScalingConfigurations` items include `shape` when supplied by the service, including a configured generic shape.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/bigdataservice"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := bigdataservice.GetAutoScalingConfigurations(ctx, &bigdataservice.GetAutoScalingConfigurationsArgs{
+//				BdsInstanceId: bdsInstanceId,
+//				CompartmentId: compartmentId,
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// The list also returns each configuration's `id`, `displayName`, `nodeType`, `state`, `timeCreated`, and `timeUpdated`. For full policy details, use the singular data source above with a configuration ID from the list.
 func LookupAutoScalingConfiguration(ctx *pulumi.Context, args *LookupAutoScalingConfigurationArgs, opts ...pulumi.InvokeOption) (*LookupAutoScalingConfigurationResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupAutoScalingConfigurationResult
@@ -53,7 +84,7 @@ func LookupAutoScalingConfiguration(ctx *pulumi.Context, args *LookupAutoScaling
 
 // A collection of arguments for invoking getAutoScalingConfiguration.
 type LookupAutoScalingConfigurationArgs struct {
-	// Unique Oracle-assigned identifier of the autoscale configuration.
+	// Unique Oracle-assigned identifier of the BDS autoscale configuration. Supply the configuration ID returned by the BDS API, not an OCI Compute autoscaling configuration ID.
 	AutoScalingConfigurationId string `pulumi:"autoScalingConfigurationId"`
 	// The OCID of the cluster.
 	BdsInstanceId string `pulumi:"bdsInstanceId"`
@@ -77,6 +108,8 @@ type LookupAutoScalingConfigurationResult struct {
 	PolicyDetails []GetAutoScalingConfigurationPolicyDetail `pulumi:"policyDetails"`
 	// The secretId for the clusterAdminPassword.
 	SecretId string `pulumi:"secretId"`
+	// Shape used for autoscaling, including the generic shape name when configured.
+	Shape string `pulumi:"shape"`
 	// The state of the autoscale configuration.
 	State string `pulumi:"state"`
 	// The time the cluster was created, shown as an RFC 3339 formatted datetime string.
@@ -92,7 +125,7 @@ func LookupAutoScalingConfigurationOutput(ctx *pulumi.Context, args LookupAutoSc
 
 // A collection of arguments for invoking getAutoScalingConfiguration.
 type LookupAutoScalingConfigurationOutputArgs struct {
-	// Unique Oracle-assigned identifier of the autoscale configuration.
+	// Unique Oracle-assigned identifier of the BDS autoscale configuration. Supply the configuration ID returned by the BDS API, not an OCI Compute autoscaling configuration ID.
 	AutoScalingConfigurationId pulumi.StringInput `pulumi:"autoScalingConfigurationId"`
 	// The OCID of the cluster.
 	BdsInstanceId pulumi.StringInput `pulumi:"bdsInstanceId"`
@@ -163,6 +196,11 @@ func (o LookupAutoScalingConfigurationResultOutput) PolicyDetails() GetAutoScali
 // The secretId for the clusterAdminPassword.
 func (o LookupAutoScalingConfigurationResultOutput) SecretId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAutoScalingConfigurationResult) string { return v.SecretId }).(pulumi.StringOutput)
+}
+
+// Shape used for autoscaling, including the generic shape name when configured.
+func (o LookupAutoScalingConfigurationResultOutput) Shape() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupAutoScalingConfigurationResult) string { return v.Shape }).(pulumi.StringOutput)
 }
 
 // The state of the autoscale configuration.

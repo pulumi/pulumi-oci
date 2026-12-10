@@ -32,7 +32,7 @@ public final class GetProtectedDatabasesProtectedDatabaseCollectionItemMetric {
      */
     private Double dbSizeInGbs;
     /**
-     * @return The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+     * @return Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
      * 
      */
     private Boolean isRedoLogsEnabled;
@@ -82,7 +82,7 @@ public final class GetProtectedDatabasesProtectedDatabaseCollectionItemMetric {
         return this.dbSizeInGbs;
     }
     /**
-     * @return The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+     * @return Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
      * 
      */
     public Boolean isRedoLogsEnabled() {

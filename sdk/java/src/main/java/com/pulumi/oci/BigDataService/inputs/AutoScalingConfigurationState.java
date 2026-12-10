@@ -146,9 +146,6 @@ public final class AutoScalingConfigurationState extends com.pulumi.resources.Re
     /**
      * (Updatable) The secretId for the clusterAdminPassword.
      * 
-     * ** IMPORTANT **
-     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
-     * 
      */
     @Import(name="secretId")
     private @Nullable Output<String> secretId;
@@ -156,12 +153,30 @@ public final class AutoScalingConfigurationState extends com.pulumi.resources.Re
     /**
      * @return (Updatable) The secretId for the clusterAdminPassword.
      * 
+     */
+    public Optional<Output<String>> secretId() {
+        return Optional.ofNullable(this.secretId);
+    }
+
+    /**
+     * (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy&#39;s `targetShape`; it does not replace the `policyDetails` definition. The service validates shape compatibility with the cluster and node type.
+     * 
      * ** IMPORTANT **
      * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
      * 
      */
-    public Optional<Output<String>> secretId() {
-        return Optional.ofNullable(this.secretId);
+    @Import(name="shape")
+    private @Nullable Output<String> shape;
+
+    /**
+     * @return (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy&#39;s `targetShape`; it does not replace the `policyDetails` definition. The service validates shape compatibility with the cluster and node type.
+     * 
+     * ** IMPORTANT **
+     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * 
+     */
+    public Optional<Output<String>> shape() {
+        return Optional.ofNullable(this.shape);
     }
 
     /**
@@ -220,6 +235,7 @@ public final class AutoScalingConfigurationState extends com.pulumi.resources.Re
         this.policy = $.policy;
         this.policyDetails = $.policyDetails;
         this.secretId = $.secretId;
+        this.shape = $.shape;
         this.state = $.state;
         this.timeCreated = $.timeCreated;
         this.timeUpdated = $.timeUpdated;
@@ -413,9 +429,6 @@ public final class AutoScalingConfigurationState extends com.pulumi.resources.Re
         /**
          * @param secretId (Updatable) The secretId for the clusterAdminPassword.
          * 
-         * ** IMPORTANT **
-         * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
-         * 
          * @return builder
          * 
          */
@@ -427,14 +440,38 @@ public final class AutoScalingConfigurationState extends com.pulumi.resources.Re
         /**
          * @param secretId (Updatable) The secretId for the clusterAdminPassword.
          * 
+         * @return builder
+         * 
+         */
+        public Builder secretId(String secretId) {
+            return secretId(Output.of(secretId));
+        }
+
+        /**
+         * @param shape (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy&#39;s `targetShape`; it does not replace the `policyDetails` definition. The service validates shape compatibility with the cluster and node type.
+         * 
          * ** IMPORTANT **
          * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
          * 
          * @return builder
          * 
          */
-        public Builder secretId(String secretId) {
-            return secretId(Output.of(secretId));
+        public Builder shape(@Nullable Output<String> shape) {
+            $.shape = shape;
+            return this;
+        }
+
+        /**
+         * @param shape (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy&#39;s `targetShape`; it does not replace the `policyDetails` definition. The service validates shape compatibility with the cluster and node type.
+         * 
+         * ** IMPORTANT **
+         * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+         * 
+         * @return builder
+         * 
+         */
+        public Builder shape(String shape) {
+            return shape(Output.of(shape));
         }
 
         /**

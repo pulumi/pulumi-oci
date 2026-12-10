@@ -12,6 +12,7 @@ import com.pulumi.oci.DataSafe.inputs.SecurityPolicyDeploymentManagementState;
 import com.pulumi.oci.Utilities;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -57,6 +58,7 @@ import javax.annotation.Nullable;
  *             .description(securityPolicyDeploymentManagementDescription)
  *             .displayName(securityPolicyDeploymentManagementDisplayName)
  *             .freeformTags(Map.of("Department", "Finance"))
+ *             .overridePolicyConditions(securityPolicyDeploymentManagementOverridePolicyConditions)
  *             .build());
  * 
  *     }
@@ -168,6 +170,20 @@ public class SecurityPolicyDeploymentManagement extends com.pulumi.resources.Cus
      */
     public Output<String> lifecycleDetails() {
         return this.lifecycleDetails;
+    }
+    /**
+     * (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+     * 
+     */
+    @Export(name="overridePolicyConditions", refs={List.class,String.class}, tree="[0,1]")
+    private Output<List<String>> overridePolicyConditions;
+
+    /**
+     * @return (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+     * 
+     */
+    public Output<List<String>> overridePolicyConditions() {
+        return this.overridePolicyConditions;
     }
     /**
      * (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.

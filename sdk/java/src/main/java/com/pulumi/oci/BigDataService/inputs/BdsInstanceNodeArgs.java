@@ -186,14 +186,14 @@ public final class BdsInstanceNodeArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The Big Data Service cluster node type.
+     * Cluster node type.
      * 
      */
     @Import(name="nodeType")
     private @Nullable Output<String> nodeType;
 
     /**
-     * @return The Big Data Service cluster node type.
+     * @return Cluster node type.
      * 
      */
     public Optional<Output<String>> nodeType() {
@@ -261,14 +261,14 @@ public final class BdsInstanceNodeArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * (Updatable) Shape of the node.
+     * Shape of the node.
      * 
      */
     @Import(name="shape")
     private @Nullable Output<String> shape;
 
     /**
-     * @return (Updatable) Shape of the node.
+     * @return Shape of the node.
      * 
      */
     public Optional<Output<String>> shape() {
@@ -291,14 +291,14 @@ public final class BdsInstanceNodeArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+     * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
      * 
      */
     @Import(name="state")
     private @Nullable Output<String> state;
 
     /**
-     * @return (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+     * @return (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
      * 
      */
     public Optional<Output<String>> state() {
@@ -306,14 +306,14 @@ public final class BdsInstanceNodeArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The OCID of the subnet in which the node will be created.
+     * The OCID of the subnet in which the node is to be created.
      * 
      */
     @Import(name="subnetId")
     private @Nullable Output<String> subnetId;
 
     /**
-     * @return The OCID of the subnet in which the node will be created.
+     * @return The OCID of the subnet in which the node is to be created.
      * 
      */
     public Optional<Output<String>> subnetId() {
@@ -637,7 +637,7 @@ public final class BdsInstanceNodeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param nodeType The Big Data Service cluster node type.
+         * @param nodeType Cluster node type.
          * 
          * @return builder
          * 
@@ -648,7 +648,7 @@ public final class BdsInstanceNodeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param nodeType The Big Data Service cluster node type.
+         * @param nodeType Cluster node type.
          * 
          * @return builder
          * 
@@ -742,7 +742,7 @@ public final class BdsInstanceNodeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param shape (Updatable) Shape of the node.
+         * @param shape Shape of the node.
          * 
          * @return builder
          * 
@@ -753,7 +753,7 @@ public final class BdsInstanceNodeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param shape (Updatable) Shape of the node.
+         * @param shape Shape of the node.
          * 
          * @return builder
          * 
@@ -784,7 +784,7 @@ public final class BdsInstanceNodeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param state (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+         * @param state (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
          * 
          * @return builder
          * 
@@ -795,7 +795,7 @@ public final class BdsInstanceNodeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param state (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+         * @param state (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
          * 
          * @return builder
          * 
@@ -805,7 +805,7 @@ public final class BdsInstanceNodeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param subnetId The OCID of the subnet in which the node will be created.
+         * @param subnetId The OCID of the subnet in which the node is to be created.
          * 
          * @return builder
          * 
@@ -816,7 +816,7 @@ public final class BdsInstanceNodeArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param subnetId The OCID of the subnet in which the node will be created.
+         * @param subnetId The OCID of the subnet in which the node is to be created.
          * 
          * @return builder
          * 

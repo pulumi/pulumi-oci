@@ -13,6 +13,7 @@ import com.pulumi.oci.DatabaseMigration.inputs.MigrationGgsDetailsArgs;
 import com.pulumi.oci.DatabaseMigration.inputs.MigrationHubDetailsArgs;
 import com.pulumi.oci.DatabaseMigration.inputs.MigrationIncludeObjectArgs;
 import com.pulumi.oci.DatabaseMigration.inputs.MigrationInitialLoadSettingsArgs;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -296,6 +297,21 @@ public final class MigrationState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+     * 
+     */
+    @Import(name="runDataVerificationTrigger")
+    private @Nullable Output<Integer> runDataVerificationTrigger;
+
+    /**
+     * @return (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+     * 
+     */
+    public Optional<Output<Integer>> runDataVerificationTrigger() {
+        return Optional.ofNullable(this.runDataVerificationTrigger);
+    }
+
+    /**
      * (Updatable) The OCID of the resource being referenced.
      * 
      */
@@ -487,6 +503,7 @@ public final class MigrationState extends com.pulumi.resources.ResourceArgs {
         this.includeObjects = $.includeObjects;
         this.initialLoadSettings = $.initialLoadSettings;
         this.lifecycleDetails = $.lifecycleDetails;
+        this.runDataVerificationTrigger = $.runDataVerificationTrigger;
         this.sourceContainerDatabaseConnectionId = $.sourceContainerDatabaseConnectionId;
         this.sourceDatabaseConnectionId = $.sourceDatabaseConnectionId;
         this.sourceStandbyDatabaseConnectionId = $.sourceStandbyDatabaseConnectionId;
@@ -924,6 +941,27 @@ public final class MigrationState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder lifecycleDetails(String lifecycleDetails) {
             return lifecycleDetails(Output.of(lifecycleDetails));
+        }
+
+        /**
+         * @param runDataVerificationTrigger (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder runDataVerificationTrigger(@Nullable Output<Integer> runDataVerificationTrigger) {
+            $.runDataVerificationTrigger = runDataVerificationTrigger;
+            return this;
+        }
+
+        /**
+         * @param runDataVerificationTrigger (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder runDataVerificationTrigger(Integer runDataVerificationTrigger) {
+            return runDataVerificationTrigger(Output.of(runDataVerificationTrigger));
         }
 
         /**

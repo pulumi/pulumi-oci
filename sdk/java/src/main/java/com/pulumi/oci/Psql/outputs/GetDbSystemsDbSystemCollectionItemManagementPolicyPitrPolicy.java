@@ -16,10 +16,6 @@ public final class GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicy 
      * 
      */
     private String kind;
-    /**
-     * @return The number of days the database system retains backups required for point-in-time recovery.
-     * 
-     */
     private Integer restoreDays;
 
     private GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicy() {}
@@ -30,10 +26,6 @@ public final class GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicy 
     public String kind() {
         return this.kind;
     }
-    /**
-     * @return The number of days the database system retains backups required for point-in-time recovery.
-     * 
-     */
     public Integer restoreDays() {
         return this.restoreDays;
     }

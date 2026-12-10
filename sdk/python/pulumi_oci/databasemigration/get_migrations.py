@@ -27,7 +27,7 @@ class GetMigrationsResult:
     """
     A collection of values returned by getMigrations.
     """
-    def __init__(__self__, advanced_parameters=None, advisor_settings=None, assessment_id=None, bulk_include_exclude_data=None, compartment_id=None, data_transfer_medium_details=None, database_combination=None, defined_tags=None, description=None, display_name=None, exclude_objects=None, executing_job_id=None, freeform_tags=None, ggs_details=None, hub_details=None, id=None, include_objects=None, initial_load_settings=None, lifecycle_details=None, migration_id=None, source_container_database_connection_id=None, source_database_connection_id=None, source_standby_database_connection_id=None, state=None, system_tags=None, target_database_connection_id=None, time_created=None, time_last_migration=None, time_updated=None, type=None, wait_after=None):
+    def __init__(__self__, advanced_parameters=None, advisor_settings=None, assessment_id=None, bulk_include_exclude_data=None, compartment_id=None, data_transfer_medium_details=None, database_combination=None, defined_tags=None, description=None, display_name=None, exclude_objects=None, executing_job_id=None, freeform_tags=None, ggs_details=None, hub_details=None, id=None, include_objects=None, initial_load_settings=None, lifecycle_details=None, migration_id=None, run_data_verification_trigger=None, source_container_database_connection_id=None, source_database_connection_id=None, source_standby_database_connection_id=None, state=None, system_tags=None, target_database_connection_id=None, time_created=None, time_last_migration=None, time_updated=None, type=None, wait_after=None):
         if advanced_parameters and not isinstance(advanced_parameters, list):
             raise TypeError("Expected argument 'advanced_parameters' to be a list")
         pulumi.set(__self__, "advanced_parameters", advanced_parameters)
@@ -88,6 +88,9 @@ class GetMigrationsResult:
         if migration_id and not isinstance(migration_id, str):
             raise TypeError("Expected argument 'migration_id' to be a str")
         pulumi.set(__self__, "migration_id", migration_id)
+        if run_data_verification_trigger and not isinstance(run_data_verification_trigger, int):
+            raise TypeError("Expected argument 'run_data_verification_trigger' to be a int")
+        pulumi.set(__self__, "run_data_verification_trigger", run_data_verification_trigger)
         if source_container_database_connection_id and not isinstance(source_container_database_connection_id, str):
             raise TypeError("Expected argument 'source_container_database_connection_id' to be a str")
         pulumi.set(__self__, "source_container_database_connection_id", source_container_database_connection_id)
@@ -271,6 +274,11 @@ class GetMigrationsResult:
         return pulumi.get(self, "migration_id")
 
     @_builtins.property
+    @pulumi.getter(name="runDataVerificationTrigger")
+    def run_data_verification_trigger(self) -> _builtins.int:
+        return pulumi.get(self, "run_data_verification_trigger")
+
+    @_builtins.property
     @pulumi.getter(name="sourceContainerDatabaseConnectionId")
     def source_container_database_connection_id(self) -> _builtins.str:
         """
@@ -385,6 +393,7 @@ class AwaitableGetMigrationsResult(GetMigrationsResult):
             initial_load_settings=self.initial_load_settings,
             lifecycle_details=self.lifecycle_details,
             migration_id=self.migration_id,
+            run_data_verification_trigger=self.run_data_verification_trigger,
             source_container_database_connection_id=self.source_container_database_connection_id,
             source_database_connection_id=self.source_database_connection_id,
             source_standby_database_connection_id=self.source_standby_database_connection_id,
@@ -445,6 +454,7 @@ def get_migrations(migration_id: Optional[_builtins.str] = None,
         initial_load_settings=pulumi.get(__ret__, 'initial_load_settings'),
         lifecycle_details=pulumi.get(__ret__, 'lifecycle_details'),
         migration_id=pulumi.get(__ret__, 'migration_id'),
+        run_data_verification_trigger=pulumi.get(__ret__, 'run_data_verification_trigger'),
         source_container_database_connection_id=pulumi.get(__ret__, 'source_container_database_connection_id'),
         source_database_connection_id=pulumi.get(__ret__, 'source_database_connection_id'),
         source_standby_database_connection_id=pulumi.get(__ret__, 'source_standby_database_connection_id'),
@@ -502,6 +512,7 @@ def get_migrations_output(migration_id: pulumi.Input[Optional[_builtins.str]] = 
         initial_load_settings=pulumi.get(__response__, 'initial_load_settings'),
         lifecycle_details=pulumi.get(__response__, 'lifecycle_details'),
         migration_id=pulumi.get(__response__, 'migration_id'),
+        run_data_verification_trigger=pulumi.get(__response__, 'run_data_verification_trigger'),
         source_container_database_connection_id=pulumi.get(__response__, 'source_container_database_connection_id'),
         source_database_connection_id=pulumi.get(__response__, 'source_database_connection_id'),
         source_standby_database_connection_id=pulumi.get(__response__, 'source_standby_database_connection_id'),

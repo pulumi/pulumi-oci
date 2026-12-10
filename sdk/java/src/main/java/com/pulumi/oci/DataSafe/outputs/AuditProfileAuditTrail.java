@@ -110,6 +110,11 @@ public final class AuditProfileAuditTrail {
      */
     private @Nullable String targetId;
     /**
+     * @return The resource type that is represented by the audit profile.
+     * 
+     */
+    private @Nullable String targetType;
+    /**
      * @return The date and time the audit profile was created, in the format defined by RFC3339.
      * 
      */
@@ -275,6 +280,13 @@ public final class AuditProfileAuditTrail {
         return Optional.ofNullable(this.targetId);
     }
     /**
+     * @return The resource type that is represented by the audit profile.
+     * 
+     */
+    public Optional<String> targetType() {
+        return Optional.ofNullable(this.targetType);
+    }
+    /**
      * @return The date and time the audit profile was created, in the format defined by RFC3339.
      * 
      */
@@ -345,6 +357,7 @@ public final class AuditProfileAuditTrail {
         private @Nullable String status;
         private @Nullable Map<String,String> systemTags;
         private @Nullable String targetId;
+        private @Nullable String targetType;
         private @Nullable String timeCreated;
         private @Nullable String timeLastCollected;
         private @Nullable String timeUpdated;
@@ -373,6 +386,7 @@ public final class AuditProfileAuditTrail {
     	      this.status = defaults.status;
     	      this.systemTags = defaults.systemTags;
     	      this.targetId = defaults.targetId;
+    	      this.targetType = defaults.targetType;
     	      this.timeCreated = defaults.timeCreated;
     	      this.timeLastCollected = defaults.timeLastCollected;
     	      this.timeUpdated = defaults.timeUpdated;
@@ -496,6 +510,12 @@ public final class AuditProfileAuditTrail {
             return this;
         }
         @CustomType.Setter
+        public Builder targetType(@Nullable String targetType) {
+
+            this.targetType = targetType;
+            return this;
+        }
+        @CustomType.Setter
         public Builder timeCreated(@Nullable String timeCreated) {
 
             this.timeCreated = timeCreated;
@@ -552,6 +572,7 @@ public final class AuditProfileAuditTrail {
             _resultValue.status = status;
             _resultValue.systemTags = systemTags;
             _resultValue.targetId = targetId;
+            _resultValue.targetType = targetType;
             _resultValue.timeCreated = timeCreated;
             _resultValue.timeLastCollected = timeLastCollected;
             _resultValue.timeUpdated = timeUpdated;

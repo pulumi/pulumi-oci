@@ -222,6 +222,7 @@ namespace Pulumi.Oci.Core
         /// Whether the instance’s OCPUs and memory are distributed across multiple NUMA nodes.
         /// </summary>
         public readonly bool IsCrossNumaNode;
+        public readonly bool IsLocalNvmeDataLossAcknowledged;
         /// <summary>
         /// Deprecated. Use `isEncryptionInTransitEnabled` instead.
         /// </summary>
@@ -366,6 +367,8 @@ namespace Pulumi.Oci.Core
 
             bool isCrossNumaNode,
 
+            bool isLocalNvmeDataLossAcknowledged,
+
             bool isPvEncryptionInTransitEnabled,
 
             string launchMode,
@@ -445,6 +448,7 @@ namespace Pulumi.Oci.Core
             IpxeScript = ipxeScript;
             IsAiEnterpriseEnabled = isAiEnterpriseEnabled;
             IsCrossNumaNode = isCrossNumaNode;
+            IsLocalNvmeDataLossAcknowledged = isLocalNvmeDataLossAcknowledged;
             IsPvEncryptionInTransitEnabled = isPvEncryptionInTransitEnabled;
             LaunchMode = launchMode;
             LaunchOptions = launchOptions;

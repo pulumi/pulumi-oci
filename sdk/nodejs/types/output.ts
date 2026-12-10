@@ -19550,7 +19550,7 @@ export namespace BigDataService {
          */
         id: string;
         /**
-         * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+         * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
          */
         state: string;
         /**
@@ -19964,7 +19964,7 @@ export namespace BigDataService {
          */
         memoryInGbs: number;
         /**
-         * The Big Data Service cluster node type.
+         * Cluster node type.
          */
         nodeType: string;
         /**
@@ -19984,7 +19984,7 @@ export namespace BigDataService {
          */
         osVersion: string;
         /**
-         * (Updatable) Shape of the node.
+         * Shape of the node.
          */
         shape: string;
         /**
@@ -19992,11 +19992,11 @@ export namespace BigDataService {
          */
         sshFingerprint: string;
         /**
-         * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+         * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
          */
         state: string;
         /**
-         * The OCID of the subnet in which the node will be created.
+         * The OCID of the subnet in which the node is to be created.
          */
         subnetId: string;
         /**
@@ -20089,7 +20089,11 @@ export namespace BigDataService {
          */
         batchSize: number;
         /**
-         * Type of strategy used for detailed patching configuration
+         * A list containing exactly one node's Compute instance OCID. This field is only supported with `NODE_BASED`.
+         */
+        nodeIds?: string[];
+        /**
+         * Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
          */
         patchingConfigStrategy: string;
         /**
@@ -20550,6 +20554,7 @@ export namespace BigDataService {
         policies: outputs.BigDataService.GetAutoScalingConfigurationsAutoScalingConfigurationPolicy[];
         policyDetails: outputs.BigDataService.GetAutoScalingConfigurationsAutoScalingConfigurationPolicyDetail[];
         secretId: string;
+        shape: string;
         state: string;
         timeCreated: string;
         timeUpdated: string;
@@ -21875,6 +21880,10 @@ export namespace BigDataService {
          */
         secretId: string;
         /**
+         * Shape used for node replacement, including the generic shape name when configured.
+         */
+        shape: string;
+        /**
          * The state of the NodeReplaceConfiguration.
          */
         state: string;
@@ -22206,6 +22215,8 @@ export namespace BigDataService {
          */
         kmsKeyId: string;
         masterNodes: outputs.BigDataService.GetBdsInstancesBdsInstanceMasterNode[];
+        moveInstancesIntoCapacityReservationTrigger: number;
+        moveInstancesOutOfCapacityReservationTrigger: number;
         /**
          * Additional configuration of the user's network.
          */
@@ -57549,6 +57560,10 @@ export namespace Core {
          */
         isCrossNumaNode: boolean;
         /**
+         * Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Applies to state DIAGNOSTICREBOOT. Back up required data before setting this to true.
+         */
+        isLocalNvmeDataLossAcknowledged: boolean;
+        /**
          * Deprecated. Use `isEncryptionInTransitEnabled` instead.
          */
         isPvEncryptionInTransitEnabled: boolean;
@@ -77082,6 +77097,10 @@ export namespace DataSafe {
          */
         targetId: string;
         /**
+         * The resource type that is represented by the audit profile.
+         */
+        targetType: string;
+        /**
          * The date and time the audit profile was created, in the format defined by RFC3339.
          */
         timeCreated: string;
@@ -77184,6 +77203,10 @@ export namespace DataSafe {
          * The OCID of the target database or target database group for which the audit profile is created.
          */
         targetId: string;
+        /**
+         * The resource type that is represented by the audit profile.
+         */
+        targetType: string;
         /**
          * The date and time the audit profile was created, in the format defined by RFC3339.
          */
@@ -78775,6 +78798,10 @@ export namespace DataSafe {
          */
         targetId: string;
         /**
+         * The resource type that is represented by the audit profile.
+         */
+        targetType: string;
+        /**
          * The date and time the audit profile was created, in the format defined by RFC3339.
          */
         timeCreated: string;
@@ -79029,6 +79056,10 @@ export namespace DataSafe {
          */
         id: string;
         /**
+         * Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+         */
+        isAuditTrailCollectionContinuedAfterMemberRemoval: boolean;
+        /**
          * Indicates whether audit paid usage settings specified at the target database level override both the global settings and the target group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
          */
         isOverrideGlobalPaidUsage: boolean;
@@ -79168,6 +79199,10 @@ export namespace DataSafe {
          */
         targetId: string;
         /**
+         * A optional filter to return only resources that belong to the specified audit profile type.
+         */
+        targetType: string;
+        /**
          * The date and time the audit profile was created, in the format defined by RFC3339.
          */
         timeCreated: string;
@@ -79227,6 +79262,77 @@ export namespace DataSafe {
          * A filter to return only items related to a specific target OCID.
          */
         targetId: string;
+    }
+
+    export interface GetAuditTrailTrailDeviationsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetAuditTrailTrailDeviationsTrailDeviationCollection {
+        /**
+         * Array of trail deviation summaries.
+         */
+        items: outputs.DataSafe.GetAuditTrailTrailDeviationsTrailDeviationCollectionItem[];
+    }
+
+    export interface GetAuditTrailTrailDeviationsTrailDeviationCollectionItem {
+        /**
+         * The list of deviations detected for the target database audit trail.
+         */
+        deviationItems: outputs.DataSafe.GetAuditTrailTrailDeviationsTrailDeviationCollectionItemDeviationItem[];
+        /**
+         * The OCID of the target database audit trail.
+         */
+        targetAuditTrailId: string;
+        /**
+         * An optional filter to return trail deviations for the specified target database.
+         */
+        targetDatabaseId: string;
+    }
+
+    export interface GetAuditTrailTrailDeviationsTrailDeviationCollectionItemDeviationItem {
+        /**
+         * The effective audit collection start time on the target database audit trail, in the format defined by RFC3339.
+         */
+        auditCollectionStartTime: string;
+        /**
+         * The OCIDs of the target database group audit trails whose intent matches the effective audit collection start time.
+         */
+        auditCollectionStartTimeSources: string[];
+        /**
+         * The OCIDs of the target database group audit trails whose intent matches the effective auto purge setting.
+         */
+        autoPurgeSources: string[];
+        /**
+         * Indicates whether Data Safe updates the last archive time on the target database.
+         */
+        canUpdateLastArchiveTimeOnTarget: boolean;
+        /**
+         * Details about the deviation.
+         */
+        deviationDetails: string;
+        /**
+         * An optional filter to return trail deviations matching the specified deviation type.
+         */
+        deviationType: string;
+        /**
+         * Indicates whether auto purge is enabled on the target database audit trail.
+         */
+        isAutoPurgeEnabled: boolean;
+        /**
+         * The effective status of the target database audit trail.
+         */
+        status: string;
+        /**
+         * The OCIDs of the target database group audit trails whose intent matches the effective audit trail status.
+         */
+        statusSources: string[];
+        /**
+         * The OCIDs of the target database group audit trails whose intent matches the effective last archive time update setting.
+         */
+        updateLastArchiveTimeSources: string[];
     }
 
     export interface GetAuditTrailsAuditTrailCollection {
@@ -79315,6 +79421,10 @@ export namespace DataSafe {
          * A filter to return only items related to a specific target OCID.
          */
         targetId: string;
+        /**
+         * An optional filter to return audit trails for the specified target type.
+         */
+        targetType: string;
         /**
          * The date and time the audit trail was created, in the format defined by RFC3339.
          */
@@ -82478,6 +82588,13 @@ export namespace DataSafe {
         targetDatabaseId: string;
     }
 
+    export interface GetReportDefinitionAttestation {
+        /**
+         * The attestation text.
+         */
+        text: string;
+    }
+
     export interface GetReportDefinitionColumnFilter {
         /**
          * An array of expressions based on the operator type. A filter may have one or more expressions.
@@ -82588,6 +82705,10 @@ export namespace DataSafe {
     }
 
     export interface GetReportDefinitionsReportDefinitionCollectionItem {
+        /**
+         * Ordered attestation statements to persist with the report definition.
+         */
+        attestations: outputs.DataSafe.GetReportDefinitionsReportDefinitionCollectionItemAttestation[];
         /**
          * An optional filter to return only resources that match the specified category.
          */
@@ -82704,6 +82825,13 @@ export namespace DataSafe {
          * The date and time the report definition was updated.
          */
         timeUpdated: string;
+    }
+
+    export interface GetReportDefinitionsReportDefinitionCollectionItemAttestation {
+        /**
+         * The attestation text.
+         */
+        text: string;
     }
 
     export interface GetReportDefinitionsReportDefinitionCollectionItemColumnFilter {
@@ -83050,6 +83178,10 @@ export namespace DataSafe {
          * Relevant section from OBP.
          */
         obp: string;
+        /**
+         * Relevant section from ORP.
+         */
+        orp: string;
         /**
          * Relevant section from STIG.
          */
@@ -86491,6 +86623,10 @@ export namespace DataSafe {
          */
         obp: string;
         /**
+         * Relevant section from ORP.
+         */
+        orp: string;
+        /**
          * Relevant section from STIG.
          */
         stig: string;
@@ -87098,6 +87234,10 @@ export namespace DataSafe {
          * Details about the current state of the security policy deployment in Data Safe.
          */
         lifecycleDetails: string;
+        /**
+         * Specifies the policy conditions that can be overridden on the target during deployment.
+         */
+        overridePolicyConditions: string[];
         refreshTrigger: number;
         /**
          * An optional filter to return only resources that match the specified OCID of the security policy resource.
@@ -91766,6 +91906,13 @@ export namespace DataSafe {
          * * For `ONPREM_CONNECTOR`, provide the OCID(s) of on-premises connector(s).
          */
         identifiers: string[];
+    }
+
+    export interface ReportDefinitionAttestation {
+        /**
+         * (Updatable) The attestation text.
+         */
+        text: string;
     }
 
     export interface ReportDefinitionColumnFilter {
@@ -107106,7 +107253,7 @@ export namespace Database {
 
     export interface AutonomousDatabaseBackupBackupDestinationDetails {
         /**
-         * Defines the automatic and manual backup retention policy for the Autonomous Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
+         * Defines the automatic and manual backup retention policy for the Autonomous AI Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
          */
         backupRetentionPolicyOnTerminate: string;
         /**
@@ -107166,11 +107313,11 @@ export namespace Database {
          */
         autonomousContainerDatabaseName: string;
         /**
-         * Customer Contacts for the Autonomous Database.
+         * Customer Contacts for the Autonomous AI Database.
          */
         autonomousDatabaseCustomerContacts: outputs.Database.AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContact[];
         /**
-         * Autonomous Database's name.
+         * Autonomous AI Database's name.
          */
         autonomousDatabaseName: string;
         /**
@@ -107178,11 +107325,13 @@ export namespace Database {
          */
         autonomousVmClusterDisplayName: string;
         /**
-         * The Autonomous Database workload type. The following values are valid:
-         * * OLTP - indicates an Autonomous Transaction Processing database
-         * * DW - indicates an Autonomous Data Warehouse database
-         * * AJD - indicates an Autonomous JSON Database
-         * * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+         * The Autonomous AI Database workload type. The following values are valid:
+         * * OLTP - indicates an Autonomous AI Transaction Processing database
+         * * DW - indicates an Autonomous AI Lakehouse database
+         * * AJD - indicates an Autonomous AI JSON Database
+         * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+         * * LH - indicates an Oracle Autonomous AI Lakehouse database
+         * * VEC - indicates an Autonomous AI Vector Database
          */
         dbWorkload: string;
     }
@@ -107866,6 +108015,25 @@ export namespace Database {
          * Custom URL prefix provided by the customer to access dbTools.
          */
         vanityUrlHostName: string;
+    }
+
+    export interface AutonomousDatabaseVectorUserConfig {
+        /**
+         * The password for the vector user. It must be 12–30 characters long and include at least one uppercase letter, lowercase letter, and number. It cannot contain a double quote (`"`) or the username `admin` in any casing. Do not set this with `secretId` or `secretVersionNumber`.
+         */
+        password?: string;
+        /**
+         * The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure Vault secret that contains the vector-user password. Do not set this with `password`.
+         */
+        secretId?: string;
+        /**
+         * The version of `secretId` to use. If omitted, the latest version is used. Do not set this with `password`.
+         */
+        secretVersionNumber?: number;
+        /**
+         * The vector-user name.
+         */
+        username?: string;
     }
 
     export interface AutonomousExadataInfrastructureMaintenanceWindow {
@@ -113509,11 +113677,13 @@ export namespace Database {
          */
         autonomousVmClusterDisplayName: string;
         /**
-         * The Autonomous Database workload type. The following values are valid:
-         * * OLTP - indicates an Autonomous Transaction Processing database
-         * * DW - indicates an Autonomous Data Warehouse database
-         * * AJD - indicates an Autonomous JSON Database
-         * * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+         * The Autonomous AI Database workload type. The following values are valid:
+         * * OLTP - indicates an Autonomous AI Transaction Processing database
+         * * DW - indicates an Autonomous AI Lakehouse database
+         * * AJD - indicates an Autonomous AI JSON Database
+         * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+         * * LH - indicates an Oracle Autonomous AI Lakehouse database
+         * * VEC - indicates an Autonomous AI Vector Database
          */
         dbWorkload: string;
     }
@@ -113705,11 +113875,13 @@ export namespace Database {
          */
         autonomousVmClusterDisplayName: string;
         /**
-         * The Autonomous Database workload type. The following values are valid:
-         * * OLTP - indicates an Autonomous Transaction Processing database
-         * * DW - indicates an Autonomous Data Warehouse database
-         * * AJD - indicates an Autonomous JSON Database
-         * * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+         * The Autonomous AI Database workload type. The following values are valid:
+         * * OLTP - indicates an Autonomous AI Transaction Processing database
+         * * DW - indicates an Autonomous AI Lakehouse database
+         * * AJD - indicates an Autonomous AI JSON Database
+         * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+         * * LH - indicates an Oracle Autonomous AI Lakehouse database
+         * * VEC - indicates an Autonomous AI Vector Database
          */
         dbWorkload: string;
     }
@@ -116091,8 +116263,9 @@ export namespace Database {
          * * OLTP - indicates an Autonomous AI Transaction Processing database
          * * DW - indicates an Autonomous AI Lakehouse database
          * * AJD - indicates an Autonomous AI JSON Database
-         * * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+         * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
          * * LH - indicates an Oracle Autonomous AI Lakehouse database
+         * * VEC - indicates an Autonomous AI Vector Database
          */
         dbWorkload: string;
         /**
@@ -117291,8 +117464,9 @@ export namespace Database {
          * * OLTP - indicates an Autonomous AI Transaction Processing database
          * * DW - indicates an Autonomous AI Lakehouse database
          * * AJD - indicates an Autonomous AI JSON Database
-         * * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+         * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
          * * LH - indicates an Oracle Autonomous AI Lakehouse database
+         * * VEC - indicates an Autonomous AI Vector Database
          */
         dbWorkload: string;
         /**
@@ -128020,6 +128194,24 @@ export namespace Database {
         timeCreated: string;
     }
 
+    export interface GetPluggableDatabaseWorkloadIdentityConfig {
+        /**
+         * Zero or more cloud provider workload identity configurations for this PDB.
+         */
+        providerConfigs: outputs.Database.GetPluggableDatabaseWorkloadIdentityConfigProviderConfig[];
+    }
+
+    export interface GetPluggableDatabaseWorkloadIdentityConfigProviderConfig {
+        /**
+         * Whether workload identity configuration must be enabled or not.
+         */
+        desiredState: string;
+        /**
+         * Cloud provider for the workload identity configuration.
+         */
+        pluggableDatabaseProvider: string;
+    }
+
     export interface GetPluggableDatabasesFilter {
         name: string;
         regex?: boolean;
@@ -128108,6 +128300,10 @@ export namespace Database {
          * The date and time the pluggable database was created.
          */
         timeCreated: string;
+        /**
+         * The Workload Identity Configuration details to enable on the DB layer.
+         */
+        workloadIdentityConfigs: outputs.Database.GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig[];
     }
 
     export interface GetPluggableDatabasesPluggableDatabaseConnectionString {
@@ -128166,6 +128362,24 @@ export namespace Database {
          * Indicates whether the Pluggable Database is a refreshable clone.
          */
         isRefreshableClone: boolean;
+    }
+
+    export interface GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfig {
+        /**
+         * Zero or more cloud provider workload identity configurations for this PDB.
+         */
+        providerConfigs: outputs.Database.GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfig[];
+    }
+
+    export interface GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfig {
+        /**
+         * Whether workload identity configuration must be enabled or not.
+         */
+        desiredState: string;
+        /**
+         * Cloud provider for the workload identity configuration.
+         */
+        pluggableDatabaseProvider: string;
     }
 
     export interface GetScheduledActionActionMember {
@@ -129884,6 +130098,24 @@ export namespace Database {
          * Indicates whether the Pluggable Database is a refreshable clone.
          */
         isRefreshableClone: boolean;
+    }
+
+    export interface PluggableDatabaseWorkloadIdentityConfig {
+        /**
+         * (Updatable) Zero or more cloud provider workload identity configurations for this PDB.
+         */
+        providerConfigs: outputs.Database.PluggableDatabaseWorkloadIdentityConfigProviderConfig[];
+    }
+
+    export interface PluggableDatabaseWorkloadIdentityConfigProviderConfig {
+        /**
+         * (Updatable) Whether workload identity configuration must be enabled or not.
+         */
+        desiredState: string;
+        /**
+         * (Updatable) Cloud provider for the workload identity configuration.
+         */
+        pluggableDatabaseProvider: string;
     }
 
     export interface PluggableDatabasesLocalCloneConnectionString {
@@ -148868,6 +149100,14 @@ export namespace DatabaseMigration {
          */
         accessKeyId: string;
         /**
+         * Bucket name.
+         */
+        bucket: string;
+        /**
+         * Azure Blob container name.
+         */
+        containerName: string;
+        /**
          * Name of directory object in database
          */
         name: string;
@@ -148884,6 +149124,10 @@ export namespace DatabaseMigration {
          */
         secretAccessKey: string;
         /**
+         * [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+         */
+        secretAccessKeySecretId: string;
+        /**
          * OCID of the shared storage mount target
          */
         sharedStorageMountTargetId: string;
@@ -148891,6 +149135,14 @@ export namespace DatabaseMigration {
          * Optional additional properties for dump transfer in source or target host. Default kind is CURL.
          */
         sources: outputs.DatabaseMigration.GetMigrationDataTransferMediumDetailSource[];
+        /**
+         * [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+         */
+        storageAccountKeySecretId: string;
+        /**
+         * Azure Storage account name.
+         */
+        storageAccountName: string;
         /**
          * Optional additional properties for dump transfer in source or target host. Default kind is CURL.
          */
@@ -149429,6 +149681,14 @@ export namespace DatabaseMigration {
          */
         accessKeyId: string;
         /**
+         * Bucket name.
+         */
+        bucket: string;
+        /**
+         * Azure Blob container name.
+         */
+        containerName: string;
+        /**
          * Name of directory object in database
          */
         name: string;
@@ -149445,6 +149705,10 @@ export namespace DatabaseMigration {
          */
         secretAccessKey: string;
         /**
+         * [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+         */
+        secretAccessKeySecretId: string;
+        /**
          * OCID of the shared storage mount target
          */
         sharedStorageMountTargetId: string;
@@ -149452,6 +149716,14 @@ export namespace DatabaseMigration {
          * Optional additional properties for dump transfer in source or target host. Default kind is CURL.
          */
         sources: outputs.DatabaseMigration.GetMigrationsDataTransferMediumDetailSource[];
+        /**
+         * [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+         */
+        storageAccountKeySecretId: string;
+        /**
+         * Azure Storage account name.
+         */
+        storageAccountName: string;
         /**
          * Optional additional properties for dump transfer in source or target host. Default kind is CURL.
          */
@@ -150078,6 +150350,14 @@ export namespace DatabaseMigration {
          */
         accessKeyId: string;
         /**
+         * (Updatable) Google Cloud Storage bucket name.
+         */
+        bucket: string;
+        /**
+         * (Updatable) Azure Blob container name.
+         */
+        containerName: string;
+        /**
          * (Updatable) Name of database link from Oracle Cloud Infrastructure database to on-premise database. ODMS will create link,  if the link does not already exist.
          */
         name: string;
@@ -150094,6 +150374,10 @@ export namespace DatabaseMigration {
          */
         secretAccessKey: string;
         /**
+         * (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+         */
+        secretAccessKeySecretId: string;
+        /**
          * (Updatable) OCID of the shared storage mount target
          */
         sharedStorageMountTargetId: string;
@@ -150101,6 +150385,14 @@ export namespace DatabaseMigration {
          * (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
          */
         source: outputs.DatabaseMigration.MigrationDataTransferMediumDetailsSource;
+        /**
+         * (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+         */
+        storageAccountKeySecretId: string;
+        /**
+         * (Updatable) Azure Storage account name.
+         */
+        storageAccountName: string;
         /**
          * (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
          */
@@ -258258,6 +258550,14 @@ export namespace LoadBalancer {
          */
         freeformTags: {[key: string]: string};
         /**
+         * The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+         */
+        icmpBackendSetNames: string[];
+        /**
+         * The ICMP ping response configuration for the load balancer.
+         */
+        icmpConfigs: outputs.LoadBalancer.GetLoadBalancersLoadBalancerIcmpConfig[];
+        /**
          * Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
          */
         id: string;
@@ -258293,6 +258593,10 @@ export namespace LoadBalancer {
          * If isRequestIdEnabled is true then this field contains the name of the header field that contains the unique request id that is attached to every request from the load balancer to the load balancer backends and to every response from the load balancer.
          */
         requestIdHeader: string;
+        /**
+         * An array of reservedIP addresses.
+         */
+        reservedIpAddresses: outputs.LoadBalancer.GetLoadBalancersLoadBalancerReservedIpAddress[];
         reservedIps: outputs.LoadBalancer.GetLoadBalancersLoadBalancerReservedIp[];
         /**
          * Extended Defined tags for ZPR for this resource. Each key is predefined and scoped to a namespace.  Example: `{"Oracle-ZPR": {"MaxEgressCount": {"value":"42","mode":"audit", "usagetype" : "zpr"}}}`
@@ -258324,6 +258628,19 @@ export namespace LoadBalancer {
         timeCreated: string;
     }
 
+    export interface GetLoadBalancersLoadBalancerIcmpConfig {
+        /**
+         * The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+         */
+        icmpBackendSetNames: string[];
+        /**
+         * The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+         * * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+         * * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+         */
+        icmpResponseBasedOn: string;
+    }
+
     export interface GetLoadBalancersLoadBalancerIpAddressDetail {
         /**
          * An IP address.  Example: `192.168.0.3`
@@ -258344,6 +258661,13 @@ export namespace LoadBalancer {
     }
 
     export interface GetLoadBalancersLoadBalancerReservedIp {
+        /**
+         * Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
+         */
+        id: string;
+    }
+
+    export interface GetLoadBalancersLoadBalancerReservedIpAddress {
         /**
          * Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
          */
@@ -258853,6 +259177,19 @@ export namespace LoadBalancer {
         verifyPeerCertificate?: boolean;
     }
 
+    export interface LoadBalancerIcmpConfig {
+        /**
+         * The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+         */
+        icmpBackendSetNames: string[];
+        /**
+         * The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+         * * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+         * * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+         */
+        icmpResponseBasedOn: string;
+    }
+
     export interface LoadBalancerIpAddressDetail {
         /**
          * An IP address.  Example: `192.168.0.3`
@@ -258888,6 +259225,13 @@ export namespace LoadBalancer {
          * Private IP Example: "ocid1.privateip.oc1.phx.unique_ID"
          *
          * IPV6 example: "ocid1.ipv6.oc1.phx.unique_ID" Ocid of the pre-created public IP that should be attached to this load balancer. The public IP will be attached to a private IP. **Note** If public IP resource is present in the config, the pulumi preview will throw `After applying this step and refreshing, the plan was not empty` error, and `privateIpId` needs to be added as an input argument to the public IP resource block or ignore from its lifecycle as shown in examples to resolve this error.
+         */
+        id: string;
+    }
+
+    export interface LoadBalancerReservedIpAddress {
+        /**
+         * Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
          */
         id: string;
     }
@@ -301950,6 +302294,10 @@ export namespace Psql {
 
     export interface DbSystemManagementPolicy {
         /**
+         * (Updatable) Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration. See Read replica autoscaling for Terraform lifecycle guidance.
+         */
+        autoscalingPolicy: outputs.Psql.DbSystemManagementPolicyAutoscalingPolicy;
+        /**
          * (Updatable) PostgreSQL database system backup policy.
          */
         backupPolicy: outputs.Psql.DbSystemManagementPolicyBackupPolicy;
@@ -301963,6 +302311,123 @@ export namespace Psql {
          * (Updatable) Point-in-time recovery policy.
          */
         pitrPolicy: outputs.Psql.DbSystemManagementPolicyPitrPolicy;
+    }
+
+    export interface DbSystemManagementPolicyAutoscalingPolicy {
+        /**
+         * (Updatable) Specifies whether autoscaling policy evaluation is enabled for the database system.
+         */
+        isEnabled: boolean;
+        /**
+         * (Updatable) Autoscaling targets configured for the database system. The service supports the READ_REPLICAS scaling target.
+         */
+        targets: outputs.Psql.DbSystemManagementPolicyAutoscalingPolicyTarget[];
+    }
+
+    export interface DbSystemManagementPolicyAutoscalingPolicyTarget {
+        /**
+         * (Updatable) Minimum and maximum read replica capacity for an autoscaling target. All read replicas, including customer-created replicas, count toward these bounds. The minimum count must not exceed the maximum count.
+         */
+        capacity: outputs.Psql.DbSystemManagementPolicyAutoscalingPolicyTargetCapacity;
+        /**
+         * (Updatable) Threshold and scheduled policies for this target. Each supported metric (`CPU_UTILIZATION` or `DATABASE_CONNECTIONS`) can have one threshold policy. On update, this list replaces the existing policies. Remove all `policies` blocks from the configured target to clear its policies and stop scaling actions.
+         */
+        policies?: outputs.Psql.DbSystemManagementPolicyAutoscalingPolicyTargetPolicy[];
+        /**
+         * (Updatable) The database system resource dimension that is autoscaled.
+         */
+        scalingTarget: string;
+    }
+
+    export interface DbSystemManagementPolicyAutoscalingPolicyTargetCapacity {
+        /**
+         * (Updatable) The maximum read replica capacity used for future autoscaling actions. A database system may already have more read replicas than this value; in that case, autoscaling does not add replicas while the current count is at or above the maximum. Scale-in removes only autoscaling-created replicas and never removes customer-created replicas.
+         */
+        maximumCount: number;
+        /**
+         * (Updatable) The minimum read replica count for this target. Autoscaling does not scale in below this count.
+         */
+        minimumCount: number;
+    }
+
+    export interface DbSystemManagementPolicyAutoscalingPolicyTargetPolicy {
+        /**
+         * (Updatable) A user-friendly name for the autoscaling policy.
+         */
+        displayName: string;
+        /**
+         * (Updatable) The cron schedule for a point-in-time autoscaling action.
+         */
+        executionSchedule: outputs.Psql.DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule;
+        /**
+         * (Updatable) Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+         */
+        isEnabled: boolean;
+        /**
+         * (Updatable) A service-defined read replica metric evaluated by a threshold autoscaling policy.
+         */
+        metric: outputs.Psql.DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric;
+        /**
+         * (Updatable) The type of autoscaling policy: `SCHEDULED` or `THRESHOLD`.
+         */
+        policyType: string;
+        /**
+         * (Updatable) Direction-specific threshold rules for this policy. Exactly one SCALE_OUT rule is required and one SCALE_IN rule is optional. Duplicate directions are not allowed. When both rules are present, the SCALE_IN threshold must be strictly less than the SCALE_OUT threshold. Scheduled policies do not use rules.
+         */
+        rules: outputs.Psql.DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule[];
+        /**
+         * (Updatable) The read replica count applied when this policy fires. The value must be within the target's configured minimumCount and maximumCount, inclusive.
+         */
+        targetCapacity: number;
+    }
+
+    export interface DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule {
+        /**
+         * (Updatable) A Quartz cron expression that defines when the scheduled policy fires.
+         */
+        expression: string;
+        /**
+         * (Updatable) The IANA time zone identifier used to evaluate the expression. Defaults to UTC on creation. When omitted on update, retains the existing timezone for a policy uniquely matched by type and display name. Specify it explicitly when adding, renaming, or reordering policies that cannot be uniquely matched.
+         */
+        timezone: string;
+    }
+
+    export interface DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric {
+        /**
+         * (Updatable) The predefined read replica metric evaluated by the threshold policy.
+         */
+        name: string;
+        /**
+         * (Updatable) The metric source. Currently supports only `PREDEFINED`, meaning a service-defined PostgreSQL metric.
+         */
+        source: string;
+    }
+
+    export interface DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule {
+        /**
+         * (Updatable) The number of read replicas to add or remove when this rule fires.
+         */
+        adjustmentCount: number;
+        /**
+         * (Updatable) The direction-specific interval after a successful scaling workflow during which this rule cannot trigger another action. Cooldown in one direction does not block the other direction, and scheduled policies do not use cooldown.
+         */
+        coolDownInSeconds: number;
+        /**
+         * (Updatable) The direction in which read replica capacity changes when this rule fires.
+         */
+        direction: string;
+        /**
+         * (Updatable) The duration for which the threshold condition must remain true before the rule is eligible to fire. This duration maps to the Oracle Cloud Infrastructure Monitoring alarm pending duration.
+         */
+        evaluationWindowInSeconds: number;
+        /**
+         * (Updatable) The comparison applied between the metric value and threshold.
+         */
+        operator: string;
+        /**
+         * (Updatable) The metric value at which this rule becomes eligible to fire.
+         */
+        threshold: number;
     }
 
     export interface DbSystemManagementPolicyBackupPolicy {
@@ -302626,7 +303091,7 @@ export namespace Psql {
          */
         description: string;
         /**
-         * A user-friendly display name for the database instance node. Avoid entering confidential information.
+         * A user-friendly name for the autoscaling policy.
          */
         displayName: string;
         /**
@@ -302657,7 +303122,7 @@ export namespace Psql {
          */
         description: string;
         /**
-         * A user-friendly display name for the database instance node. Avoid entering confidential information.
+         * A user-friendly name for the autoscaling policy.
          */
         displayName: string;
         privateIp: string;
@@ -302710,6 +303175,10 @@ export namespace Psql {
 
     export interface GetDbSystemManagementPolicy {
         /**
+         * Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration.
+         */
+        autoscalingPolicies: outputs.Psql.GetDbSystemManagementPolicyAutoscalingPolicy[];
+        /**
          * PostgreSQL database system backup policy.
          */
         backupPolicies: outputs.Psql.GetDbSystemManagementPolicyBackupPolicy[];
@@ -302721,6 +303190,123 @@ export namespace Psql {
          * Point-in-time recovery policy.
          */
         pitrPolicies: outputs.Psql.GetDbSystemManagementPolicyPitrPolicy[];
+    }
+
+    export interface GetDbSystemManagementPolicyAutoscalingPolicy {
+        /**
+         * Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+         */
+        isEnabled: boolean;
+        /**
+         * Autoscaling targets configured for the database system. The service supports the READ_REPLICAS scaling target.
+         */
+        targets: outputs.Psql.GetDbSystemManagementPolicyAutoscalingPolicyTarget[];
+    }
+
+    export interface GetDbSystemManagementPolicyAutoscalingPolicyTarget {
+        /**
+         * Minimum and maximum read replica capacity for an autoscaling target. All read replicas, including customer-created replicas, count toward these bounds. The minimum count must not exceed the maximum count.
+         */
+        capacities: outputs.Psql.GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacity[];
+        /**
+         * Threshold and scheduled policies for this target. Each supported metric (`CPU_UTILIZATION` or `DATABASE_CONNECTIONS`) can have one threshold policy. On update, this list replaces the existing policies. An empty list removes all policies for the target and causes no scaling actions.
+         */
+        policies: outputs.Psql.GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy[];
+        /**
+         * The database system resource dimension that is autoscaled.
+         */
+        scalingTarget: string;
+    }
+
+    export interface GetDbSystemManagementPolicyAutoscalingPolicyTargetCapacity {
+        /**
+         * The maximum read replica capacity used for future autoscaling actions. A database system may already have more read replicas than this value; in that case, autoscaling does not add replicas while the current count is at or above the maximum. Scale-in removes only autoscaling-created replicas and never removes customer-created replicas.
+         */
+        maximumCount: number;
+        /**
+         * The minimum read replica count for this target. Autoscaling does not scale in below this count.
+         */
+        minimumCount: number;
+    }
+
+    export interface GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicy {
+        /**
+         * A user-friendly name for the autoscaling policy.
+         */
+        displayName: string;
+        /**
+         * (`SCHEDULED` only) The cron schedule for a point-in-time autoscaling action.
+         */
+        executionSchedules: outputs.Psql.GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule[];
+        /**
+         * Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+         */
+        isEnabled: boolean;
+        /**
+         * (`THRESHOLD` only) A service-defined read replica metric evaluated by a threshold autoscaling policy.
+         */
+        metrics: outputs.Psql.GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric[];
+        /**
+         * The type of autoscaling policy: `SCHEDULED` or `THRESHOLD`.
+         */
+        policyType: string;
+        /**
+         * (`THRESHOLD` only) Direction-specific threshold rules for this policy. Exactly one SCALE_OUT rule is required and one SCALE_IN rule is optional. Duplicate directions are not allowed. When both rules are present, the SCALE_IN threshold must be strictly less than the SCALE_OUT threshold. Scheduled policies do not use rules.
+         */
+        rules: outputs.Psql.GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule[];
+        /**
+         * (`SCHEDULED` only) The read replica count applied when this policy fires. The value must be within the target's configured minimumCount and maximumCount, inclusive.
+         */
+        targetCapacity: number;
+    }
+
+    export interface GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule {
+        /**
+         * A Quartz cron expression that defines when the scheduled policy fires.
+         */
+        expression: string;
+        /**
+         * The IANA time zone identifier used to evaluate the expression. The default is UTC.
+         */
+        timezone: string;
+    }
+
+    export interface GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric {
+        /**
+         * The predefined read replica metric evaluated by the threshold policy.
+         */
+        name: string;
+        /**
+         * The source of the database system.
+         */
+        source: string;
+    }
+
+    export interface GetDbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule {
+        /**
+         * The number of read replicas to add or remove when this rule fires.
+         */
+        adjustmentCount: number;
+        /**
+         * The direction-specific interval after a successful scaling workflow during which this rule cannot trigger another action. Cooldown in one direction does not block the other direction, and scheduled policies do not use cooldown.
+         */
+        coolDownInSeconds: number;
+        /**
+         * The direction in which read replica capacity changes when this rule fires.
+         */
+        direction: string;
+        /**
+         * The duration for which the threshold condition must remain true before the rule is eligible to fire. This duration maps to the Oracle Cloud Infrastructure Monitoring alarm pending duration.
+         */
+        evaluationWindowInSeconds: number;
+        /**
+         * The comparison applied between the metric value and threshold.
+         */
+        operator: string;
+        /**
+         * The metric value at which this rule becomes eligible to fire.
+         */
+        threshold: number;
     }
 
     export interface GetDbSystemManagementPolicyBackupPolicy {
@@ -303002,9 +303588,6 @@ export namespace Psql {
          * A message describing the current state in more detail. For example, can be used to provide actionable information for a resource in Failed state.
          */
         lifecycleDetails: string;
-        /**
-         * PostgreSQL database system management policy.
-         */
         managementPolicies: outputs.Psql.GetDbSystemsDbSystemCollectionItemManagementPolicy[];
         /**
          * Network details for the database system.
@@ -303166,44 +303749,72 @@ export namespace Psql {
     }
 
     export interface GetDbSystemsDbSystemCollectionItemManagementPolicy {
-        /**
-         * PostgreSQL database system backup policy.
-         */
+        autoscalingPolicies: outputs.Psql.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy[];
         backupPolicies: outputs.Psql.GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy[];
-        /**
-         * The start of the maintenance window.
-         */
         maintenanceWindowStart: string;
-        /**
-         * Point-in-time recovery policy.
-         */
         pitrPolicies: outputs.Psql.GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicy[];
     }
 
+    export interface GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicy {
+        isEnabled: boolean;
+        targets: outputs.Psql.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTarget[];
+    }
+
+    export interface GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTarget {
+        capacities: outputs.Psql.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacity[];
+        policies: outputs.Psql.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy[];
+        scalingTarget: string;
+    }
+
+    export interface GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetCapacity {
+        maximumCount: number;
+        minimumCount: number;
+    }
+
+    export interface GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicy {
+        /**
+         * A filter to return only resources that match the entire display name given.
+         */
+        displayName: string;
+        executionSchedules: outputs.Psql.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule[];
+        isEnabled: boolean;
+        metrics: outputs.Psql.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetric[];
+        policyType: string;
+        rules: outputs.Psql.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule[];
+        targetCapacity: number;
+    }
+
+    export interface GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule {
+        expression: string;
+        timezone: string;
+    }
+
+    export interface GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyMetric {
+        name: string;
+        /**
+         * The source of the database system.
+         */
+        source: string;
+    }
+
+    export interface GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyTargetPolicyRule {
+        adjustmentCount: number;
+        coolDownInSeconds: number;
+        direction: string;
+        evaluationWindowInSeconds: number;
+        operator: string;
+        threshold: number;
+    }
+
     export interface GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicy {
-        /**
-         * Hour of the day when the backup starts.
-         */
         backupStart: string;
-        /**
-         * Backup copy details
-         */
         copyPolicies: outputs.Psql.GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicy[];
-        /**
-         * Day of the month when the backup should start. To ensure that the backup runs monthly, the latest day of the month that you can use to schedule a backup is the the 28th day.
-         */
         daysOfTheMonths: number[];
-        /**
-         * The day of the week that the backup starts.
-         */
         daysOfTheWeeks: string[];
         /**
          * Specifies the management of Insight for the dbSystem.
          */
         kind: string;
-        /**
-         * How many days the data should be stored after the database system deletion.
-         */
         retentionDays: number;
     }
 
@@ -303212,17 +303823,8 @@ export namespace Psql {
          * The ID of the compartment in which to list resources.
          */
         compartmentId: string;
-        /**
-         * List of key ids of the remote regions
-         */
         kmsKeyIds: string[];
-        /**
-         * List of region names of the remote region
-         */
         regions: string[];
-        /**
-         * Retention period in days of the backup copy.
-         */
         retentionPeriod: number;
     }
 
@@ -303231,9 +303833,6 @@ export namespace Psql {
          * Specifies the management of Insight for the dbSystem.
          */
         kind: string;
-        /**
-         * The number of days the database system retains backups required for point-in-time recovery.
-         */
         restoreDays: number;
     }
 
@@ -303954,6 +304553,57 @@ export namespace Queue {
 }
 
 export namespace RecoveryMod {
+    export interface GetProtectedDatabaseAnalyticsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollection {
+        /**
+         * An array of aggregated metric entries, with each entry corresponding to a specified `groupBy` dimension, as shown in this example:  `{ "items": [ { "dimensions": { "health": "PROTECTED", "isRedoLogsEnabled": "true" }, "metricName": "count", "value": 14 }, { "dimensions": { "health": "WARNING", "isRedoLogsEnabled": "true" }, "metricName": "count", "value": 2 }, .... ] }`
+         */
+        items: outputs.RecoveryMod.GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItem[];
+    }
+
+    export interface GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItem {
+        /**
+         * A key value pair that maps the requested `groupBy` dimensions and values. For example:  `{ "health" : "PROTECTED", "isRedoLogsEnabled": "true" }`
+         */
+        dimensions: {[key: string]: string};
+        /**
+         * Additional protection policy information returned when `groupBy` includes `protectionPolicyId`. For example: `{"displayName": "Silver", "retentionDays": 35, "isPredefinedPolicy": true}`.
+         */
+        metadatas: outputs.RecoveryMod.GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadata[];
+        /**
+         * The protected database metric. You can specify either one or both of these metric names.
+         *
+         * Allowed values are:
+         * * `COUNT`
+         * * `BACKUP_SPACE_USED_IN_GBS`
+         */
+        metricName: string;
+        /**
+         * The aggregated value of the requested metricName.
+         */
+        value: number;
+    }
+
+    export interface GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadata {
+        /**
+         * The display name of the protection policy.
+         */
+        displayName: string;
+        /**
+         * Whether the protection policy is Oracle-defined.
+         */
+        isPredefinedPolicy: boolean;
+        /**
+         * The number of days the protection policy retains backups.
+         */
+        retentionDays: number;
+    }
+
     export interface GetProtectedDatabaseMetric {
         /**
          * The estimated backup storage space, in gigabytes, required to meet the recovery window goal, including foot print and backups for the protected database.
@@ -304037,11 +304687,11 @@ export namespace RecoveryMod {
          */
         displayName: string;
         /**
-         * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+         * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
          */
         freeformTags: {[key: string]: string};
         /**
-         * Indicates the protection status of the database.
+         * A filter to return only the resources that match the specified health.
          */
         health: string;
         /**
@@ -304125,7 +304775,7 @@ export namespace RecoveryMod {
          */
         dbSizeInGbs: number;
         /**
-         * The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+         * Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
          */
         isRedoLogsEnabled: boolean;
         /**
@@ -304181,7 +304831,7 @@ export namespace RecoveryMod {
          */
         displayName: string;
         /**
-         * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+         * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
          */
         freeformTags: {[key: string]: string};
         /**
@@ -304246,7 +304896,7 @@ export namespace RecoveryMod {
          */
         displayName: string;
         /**
-         * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+         * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
          */
         freeformTags: {[key: string]: string};
         /**
@@ -305089,7 +305739,7 @@ export namespace Redis {
 
     export interface OciCacheConfigSetConfigurationDetails {
         /**
-         * List of ConfigurationInfo objects.
+         * Set of ConfigurationInfo objects. Item ordering is not significant.
          */
         items: outputs.Redis.OciCacheConfigSetConfigurationDetailsItem[];
     }

@@ -194,7 +194,7 @@ namespace Pulumi.Oci.DatabaseMigration
         public Output<string> MigrationId { get; private set; } = null!;
 
         /// <summary>
-        /// (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+        /// (Updatable) Assessment migration scope.
         /// </summary>
         [Output("migrationScope")]
         public Output<string?> MigrationScope { get; private set; } = null!;
@@ -390,7 +390,7 @@ namespace Pulumi.Oci.DatabaseMigration
         }
 
         /// <summary>
-        /// (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+        /// (Updatable) Assessment migration scope.
         /// </summary>
         [Input("migrationScope")]
         public Input<string>? MigrationScope { get; set; }
@@ -542,7 +542,7 @@ namespace Pulumi.Oci.DatabaseMigration
         public Input<string>? MigrationId { get; set; }
 
         /// <summary>
-        /// (Updatable) Assessment migration scope. Defaults to `SCHEMA`.
+        /// (Updatable) Assessment migration scope.
         /// </summary>
         [Input("migrationScope")]
         public Input<string>? MigrationScope { get; set; }

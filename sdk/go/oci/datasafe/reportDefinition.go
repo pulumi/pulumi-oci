@@ -74,6 +74,11 @@ import (
 //						ScimFilter:       pulumi.Any(reportDefinitionSummaryScimFilter),
 //					},
 //				},
+//				Attestations: datasafe.ReportDefinitionAttestationArray{
+//					&datasafe.ReportDefinitionAttestationArgs{
+//						Text: pulumi.Any(reportDefinitionAttestationsText),
+//					},
+//				},
 //				DefinedTags: pulumi.StringMap{
 //					"Operations.CostCenter": pulumi.String("42"),
 //				},
@@ -101,6 +106,8 @@ import (
 type ReportDefinition struct {
 	pulumi.CustomResourceState
 
+	// (Updatable) Ordered attestation statements to persist with the report definition.
+	Attestations ReportDefinitionAttestationArrayOutput `pulumi:"attestations"`
 	// Specifies the name of the category that this report belongs to.
 	Category pulumi.StringOutput `pulumi:"category"`
 	// (Updatable) An array of column filter objects. A column Filter object stores all information about a column filter including field name, an operator, one or more expressions, if the filter is enabled, or if the filter is hidden.
@@ -210,6 +217,8 @@ func GetReportDefinition(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ReportDefinition resources.
 type reportDefinitionState struct {
+	// (Updatable) Ordered attestation statements to persist with the report definition.
+	Attestations []ReportDefinitionAttestation `pulumi:"attestations"`
 	// Specifies the name of the category that this report belongs to.
 	Category *string `pulumi:"category"`
 	// (Updatable) An array of column filter objects. A column Filter object stores all information about a column filter including field name, an operator, one or more expressions, if the filter is enabled, or if the filter is hidden.
@@ -269,6 +278,8 @@ type reportDefinitionState struct {
 }
 
 type ReportDefinitionState struct {
+	// (Updatable) Ordered attestation statements to persist with the report definition.
+	Attestations ReportDefinitionAttestationArrayInput
 	// Specifies the name of the category that this report belongs to.
 	Category pulumi.StringPtrInput
 	// (Updatable) An array of column filter objects. A column Filter object stores all information about a column filter including field name, an operator, one or more expressions, if the filter is enabled, or if the filter is hidden.
@@ -338,6 +349,8 @@ func ReportDefinitionExists(ctx *pulumi.Context,
 }
 
 type reportDefinitionArgs struct {
+	// (Updatable) Ordered attestation statements to persist with the report definition.
+	Attestations []ReportDefinitionAttestation `pulumi:"attestations"`
 	// (Updatable) An array of column filter objects. A column Filter object stores all information about a column filter including field name, an operator, one or more expressions, if the filter is enabled, or if the filter is hidden.
 	ColumnFilters []ReportDefinitionColumnFilter `pulumi:"columnFilters"`
 	// (Updatable) An array of column objects in the order (left to right) displayed in the report. A column object stores all information about a column, including the name displayed on the UI, corresponding field name in the data source, data type of the column, and column visibility (if the column is visible to the user).
@@ -362,6 +375,8 @@ type reportDefinitionArgs struct {
 
 // The set of arguments for constructing a ReportDefinition resource.
 type ReportDefinitionArgs struct {
+	// (Updatable) Ordered attestation statements to persist with the report definition.
+	Attestations ReportDefinitionAttestationArrayInput
 	// (Updatable) An array of column filter objects. A column Filter object stores all information about a column filter including field name, an operator, one or more expressions, if the filter is enabled, or if the filter is hidden.
 	ColumnFilters ReportDefinitionColumnFilterArrayInput
 	// (Updatable) An array of column objects in the order (left to right) displayed in the report. A column object stores all information about a column, including the name displayed on the UI, corresponding field name in the data source, data type of the column, and column visibility (if the column is visible to the user).
@@ -469,6 +484,11 @@ func (o ReportDefinitionOutput) ToReportDefinitionOutput() ReportDefinitionOutpu
 
 func (o ReportDefinitionOutput) ToReportDefinitionOutputWithContext(ctx context.Context) ReportDefinitionOutput {
 	return o
+}
+
+// (Updatable) Ordered attestation statements to persist with the report definition.
+func (o ReportDefinitionOutput) Attestations() ReportDefinitionAttestationArrayOutput {
+	return o.ApplyT(func(v *ReportDefinition) ReportDefinitionAttestationArrayOutput { return v.Attestations }).(ReportDefinitionAttestationArrayOutput)
 }
 
 // Specifies the name of the category that this report belongs to.

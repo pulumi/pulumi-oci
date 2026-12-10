@@ -6,6 +6,7 @@ package com.pulumi.oci.DataSafe.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
+import java.lang.Integer;
 import java.lang.String;
 import java.util.Map;
 import java.util.Objects;
@@ -51,6 +52,21 @@ public final class AuditTrailManagementState extends com.pulumi.resources.Resour
      */
     public Optional<Output<String>> auditProfileId() {
         return Optional.ofNullable(this.auditProfileId);
+    }
+
+    /**
+     * The OCID of the audit trail.
+     * 
+     */
+    @Import(name="auditTrailId")
+    private @Nullable Output<String> auditTrailId;
+
+    /**
+     * @return The OCID of the audit trail.
+     * 
+     */
+    public Optional<Output<String>> auditTrailId() {
+        return Optional.ofNullable(this.auditTrailId);
     }
 
     /**
@@ -174,6 +190,66 @@ public final class AuditTrailManagementState extends com.pulumi.resources.Resour
     }
 
     /**
+     * The secondary id assigned for the peer database registered with Data Safe.
+     * 
+     */
+    @Import(name="peerTargetDatabaseKey")
+    private @Nullable Output<Integer> peerTargetDatabaseKey;
+
+    /**
+     * @return The secondary id assigned for the peer database registered with Data Safe.
+     * 
+     */
+    public Optional<Output<Integer>> peerTargetDatabaseKey() {
+        return Optional.ofNullable(this.peerTargetDatabaseKey);
+    }
+
+    /**
+     * The details of the audit trail purge job that ran at the time specified by `purgeJobTime`.
+     * 
+     */
+    @Import(name="purgeJobDetails")
+    private @Nullable Output<String> purgeJobDetails;
+
+    /**
+     * @return The details of the audit trail purge job that ran at the time specified by `purgeJobTime`.
+     * 
+     */
+    public Optional<Output<String>> purgeJobDetails() {
+        return Optional.ofNullable(this.purgeJobDetails);
+    }
+
+    /**
+     * The current status of the audit trail purge job.
+     * 
+     */
+    @Import(name="purgeJobStatus")
+    private @Nullable Output<String> purgeJobStatus;
+
+    /**
+     * @return The current status of the audit trail purge job.
+     * 
+     */
+    public Optional<Output<String>> purgeJobStatus() {
+        return Optional.ofNullable(this.purgeJobStatus);
+    }
+
+    /**
+     * The date and time of the last purge job, in the format defined by RFC3339.
+     * 
+     */
+    @Import(name="purgeJobTime")
+    private @Nullable Output<String> purgeJobTime;
+
+    /**
+     * @return The date and time of the last purge job, in the format defined by RFC3339.
+     * 
+     */
+    public Optional<Output<String>> purgeJobTime() {
+        return Optional.ofNullable(this.purgeJobTime);
+    }
+
+    /**
      * (Updatable) An optional property when set to true triggers Resume.
      * 
      */
@@ -279,6 +355,21 @@ public final class AuditTrailManagementState extends com.pulumi.resources.Resour
     }
 
     /**
+     * The resource type that is represented by the audit trail.
+     * 
+     */
+    @Import(name="targetType")
+    private @Nullable Output<String> targetType;
+
+    /**
+     * @return The resource type that is represented by the audit trail.
+     * 
+     */
+    public Optional<Output<String>> targetType() {
+        return Optional.ofNullable(this.targetType);
+    }
+
+    /**
      * The date and time the audit trail was created, in the format defined by RFC3339.
      * 
      */
@@ -339,6 +430,21 @@ public final class AuditTrailManagementState extends com.pulumi.resources.Resour
     }
 
     /**
+     * The underlying source of unified audit trail.
+     * 
+     */
+    @Import(name="trailSource")
+    private @Nullable Output<String> trailSource;
+
+    /**
+     * @return The underlying source of unified audit trail.
+     * 
+     */
+    public Optional<Output<String>> trailSource() {
+        return Optional.ofNullable(this.trailSource);
+    }
+
+    /**
      * The OCID of the workrequest for audit trail which collects audit records.
      * 
      */
@@ -358,6 +464,7 @@ public final class AuditTrailManagementState extends com.pulumi.resources.Resour
     private AuditTrailManagementState(AuditTrailManagementState $) {
         this.auditCollectionStartTime = $.auditCollectionStartTime;
         this.auditProfileId = $.auditProfileId;
+        this.auditTrailId = $.auditTrailId;
         this.canUpdateLastArchiveTimeOnTarget = $.canUpdateLastArchiveTimeOnTarget;
         this.compartmentId = $.compartmentId;
         this.definedTags = $.definedTags;
@@ -366,6 +473,10 @@ public final class AuditTrailManagementState extends com.pulumi.resources.Resour
         this.freeformTags = $.freeformTags;
         this.isAutoPurgeEnabled = $.isAutoPurgeEnabled;
         this.lifecycleDetails = $.lifecycleDetails;
+        this.peerTargetDatabaseKey = $.peerTargetDatabaseKey;
+        this.purgeJobDetails = $.purgeJobDetails;
+        this.purgeJobStatus = $.purgeJobStatus;
+        this.purgeJobTime = $.purgeJobTime;
         this.resumeTrigger = $.resumeTrigger;
         this.startTrigger = $.startTrigger;
         this.state = $.state;
@@ -373,10 +484,12 @@ public final class AuditTrailManagementState extends com.pulumi.resources.Resour
         this.stopTrigger = $.stopTrigger;
         this.systemTags = $.systemTags;
         this.targetId = $.targetId;
+        this.targetType = $.targetType;
         this.timeCreated = $.timeCreated;
         this.timeLastCollected = $.timeLastCollected;
         this.timeUpdated = $.timeUpdated;
         this.trailLocation = $.trailLocation;
+        this.trailSource = $.trailSource;
         this.workRequestId = $.workRequestId;
     }
 
@@ -444,6 +557,27 @@ public final class AuditTrailManagementState extends com.pulumi.resources.Resour
          */
         public Builder auditProfileId(String auditProfileId) {
             return auditProfileId(Output.of(auditProfileId));
+        }
+
+        /**
+         * @param auditTrailId The OCID of the audit trail.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder auditTrailId(@Nullable Output<String> auditTrailId) {
+            $.auditTrailId = auditTrailId;
+            return this;
+        }
+
+        /**
+         * @param auditTrailId The OCID of the audit trail.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder auditTrailId(String auditTrailId) {
+            return auditTrailId(Output.of(auditTrailId));
         }
 
         /**
@@ -615,6 +749,90 @@ public final class AuditTrailManagementState extends com.pulumi.resources.Resour
         }
 
         /**
+         * @param peerTargetDatabaseKey The secondary id assigned for the peer database registered with Data Safe.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder peerTargetDatabaseKey(@Nullable Output<Integer> peerTargetDatabaseKey) {
+            $.peerTargetDatabaseKey = peerTargetDatabaseKey;
+            return this;
+        }
+
+        /**
+         * @param peerTargetDatabaseKey The secondary id assigned for the peer database registered with Data Safe.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder peerTargetDatabaseKey(Integer peerTargetDatabaseKey) {
+            return peerTargetDatabaseKey(Output.of(peerTargetDatabaseKey));
+        }
+
+        /**
+         * @param purgeJobDetails The details of the audit trail purge job that ran at the time specified by `purgeJobTime`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder purgeJobDetails(@Nullable Output<String> purgeJobDetails) {
+            $.purgeJobDetails = purgeJobDetails;
+            return this;
+        }
+
+        /**
+         * @param purgeJobDetails The details of the audit trail purge job that ran at the time specified by `purgeJobTime`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder purgeJobDetails(String purgeJobDetails) {
+            return purgeJobDetails(Output.of(purgeJobDetails));
+        }
+
+        /**
+         * @param purgeJobStatus The current status of the audit trail purge job.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder purgeJobStatus(@Nullable Output<String> purgeJobStatus) {
+            $.purgeJobStatus = purgeJobStatus;
+            return this;
+        }
+
+        /**
+         * @param purgeJobStatus The current status of the audit trail purge job.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder purgeJobStatus(String purgeJobStatus) {
+            return purgeJobStatus(Output.of(purgeJobStatus));
+        }
+
+        /**
+         * @param purgeJobTime The date and time of the last purge job, in the format defined by RFC3339.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder purgeJobTime(@Nullable Output<String> purgeJobTime) {
+            $.purgeJobTime = purgeJobTime;
+            return this;
+        }
+
+        /**
+         * @param purgeJobTime The date and time of the last purge job, in the format defined by RFC3339.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder purgeJobTime(String purgeJobTime) {
+            return purgeJobTime(Output.of(purgeJobTime));
+        }
+
+        /**
          * @param resumeTrigger (Updatable) An optional property when set to true triggers Resume.
          * 
          * @return builder
@@ -762,6 +980,27 @@ public final class AuditTrailManagementState extends com.pulumi.resources.Resour
         }
 
         /**
+         * @param targetType The resource type that is represented by the audit trail.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder targetType(@Nullable Output<String> targetType) {
+            $.targetType = targetType;
+            return this;
+        }
+
+        /**
+         * @param targetType The resource type that is represented by the audit trail.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder targetType(String targetType) {
+            return targetType(Output.of(targetType));
+        }
+
+        /**
          * @param timeCreated The date and time the audit trail was created, in the format defined by RFC3339.
          * 
          * @return builder
@@ -843,6 +1082,27 @@ public final class AuditTrailManagementState extends com.pulumi.resources.Resour
          */
         public Builder trailLocation(String trailLocation) {
             return trailLocation(Output.of(trailLocation));
+        }
+
+        /**
+         * @param trailSource The underlying source of unified audit trail.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder trailSource(@Nullable Output<String> trailSource) {
+            $.trailSource = trailSource;
+            return this;
+        }
+
+        /**
+         * @param trailSource The underlying source of unified audit trail.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder trailSource(String trailSource) {
+            return trailSource(Output.of(trailSource));
         }
 
         /**

@@ -90,7 +90,7 @@ export interface GetProtectionPoliciesResult {
      */
     readonly id: string;
     /**
-     * Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned.
+     * In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
      */
     readonly mustEnforceCloudLocality?: boolean;
     readonly owner?: string;

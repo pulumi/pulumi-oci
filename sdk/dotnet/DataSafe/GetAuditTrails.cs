@@ -50,6 +50,7 @@ namespace Pulumi.Oci.DataSafe
         ///         Status = auditTrailStatus,
         ///         TargetDatabaseGroupId = testTargetDatabaseGroup.Id,
         ///         TargetId = testTarget.Id,
+        ///         TargetType = auditTrailTargetType,
         ///     });
         /// 
         /// });
@@ -97,6 +98,7 @@ namespace Pulumi.Oci.DataSafe
         ///         Status = auditTrailStatus,
         ///         TargetDatabaseGroupId = testTargetDatabaseGroup.Id,
         ///         TargetId = testTarget.Id,
+        ///         TargetType = auditTrailTargetType,
         ///     });
         /// 
         /// });
@@ -144,6 +146,7 @@ namespace Pulumi.Oci.DataSafe
         ///         Status = auditTrailStatus,
         ///         TargetDatabaseGroupId = testTargetDatabaseGroup.Id,
         ///         TargetId = testTarget.Id,
+        ///         TargetType = auditTrailTargetType,
         ///     });
         /// 
         /// });
@@ -218,6 +221,12 @@ namespace Pulumi.Oci.DataSafe
         [Input("targetId")]
         public string? TargetId { get; set; }
 
+        /// <summary>
+        /// An optional filter to return audit trails for the specified target type.
+        /// </summary>
+        [Input("targetType")]
+        public string? TargetType { get; set; }
+
         public GetAuditTrailsArgs()
         {
         }
@@ -288,6 +297,12 @@ namespace Pulumi.Oci.DataSafe
         [Input("targetId")]
         public Input<string>? TargetId { get; set; }
 
+        /// <summary>
+        /// An optional filter to return audit trails for the specified target type.
+        /// </summary>
+        [Input("targetType")]
+        public Input<string>? TargetType { get; set; }
+
         public GetAuditTrailsInvokeArgs()
         {
         }
@@ -328,9 +343,13 @@ namespace Pulumi.Oci.DataSafe
         public readonly string? Status;
         public readonly string? TargetDatabaseGroupId;
         /// <summary>
-        /// The OCID of the Data Safe target for which the audit trail is created.
+        /// The OCID of the target database or target database group for which the audit trail is created.
         /// </summary>
         public readonly string? TargetId;
+        /// <summary>
+        /// The resource type that is represented by the audit trail.
+        /// </summary>
+        public readonly string? TargetType;
 
         [OutputConstructor]
         private GetAuditTrailsResult(
@@ -356,7 +375,9 @@ namespace Pulumi.Oci.DataSafe
 
             string? targetDatabaseGroupId,
 
-            string? targetId)
+            string? targetId,
+
+            string? targetType)
         {
             AccessLevel = accessLevel;
             AuditTrailCollections = auditTrailCollections;
@@ -370,6 +391,7 @@ namespace Pulumi.Oci.DataSafe
             Status = status;
             TargetDatabaseGroupId = targetDatabaseGroupId;
             TargetId = targetId;
+            TargetType = targetType;
         }
     }
 }

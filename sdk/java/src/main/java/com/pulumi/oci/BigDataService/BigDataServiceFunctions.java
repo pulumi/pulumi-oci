@@ -138,7 +138,7 @@ public final class BigDataServiceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var testAutoScalingConfiguration = BigDataServiceFunctions.getAutoScalingConfiguration(GetAutoScalingConfigurationArgs.builder()
-     *             .autoScalingConfigurationId(testAutoScalingConfigurationOciAutoscalingAutoScalingConfiguration.get("id"))
+     *             .autoScalingConfigurationId(autoScalingConfigurationId)
      *             .bdsInstanceId(testBdsInstance.get("id"))
      *             .build());
      * 
@@ -146,6 +146,44 @@ public final class BigDataServiceFunctions {
      * }
      * }
      * </pre>
+     * 
+     * ## Listing autoscaling configurations
+     * 
+     * Use the plural `oci.BigDataService.getAutoScalingConfigurations` data source to list configurations for a BDS cluster and compartment. The returned `autoScalingConfigurations` items include `shape` when supplied by the service, including a configured generic shape.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.BigDataService.BigDataServiceFunctions;
+     * import com.pulumi.oci.BigDataService.inputs.GetAutoScalingConfigurationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testAutoScalingConfigurations = BigDataServiceFunctions.getAutoScalingConfigurations(GetAutoScalingConfigurationsArgs.builder()
+     *             .bdsInstanceId(bdsInstanceId)
+     *             .compartmentId(compartmentId)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The list also returns each configuration&#39;s `id`, `displayName`, `nodeType`, `state`, `timeCreated`, and `timeUpdated`. For full policy details, use the singular data source above with a configuration ID from the list.
      * 
      */
     public static Output<GetAutoScalingConfigurationResult> getAutoScalingConfiguration(GetAutoScalingConfigurationArgs args) {
@@ -181,7 +219,7 @@ public final class BigDataServiceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var testAutoScalingConfiguration = BigDataServiceFunctions.getAutoScalingConfiguration(GetAutoScalingConfigurationArgs.builder()
-     *             .autoScalingConfigurationId(testAutoScalingConfigurationOciAutoscalingAutoScalingConfiguration.get("id"))
+     *             .autoScalingConfigurationId(autoScalingConfigurationId)
      *             .bdsInstanceId(testBdsInstance.get("id"))
      *             .build());
      * 
@@ -189,6 +227,44 @@ public final class BigDataServiceFunctions {
      * }
      * }
      * </pre>
+     * 
+     * ## Listing autoscaling configurations
+     * 
+     * Use the plural `oci.BigDataService.getAutoScalingConfigurations` data source to list configurations for a BDS cluster and compartment. The returned `autoScalingConfigurations` items include `shape` when supplied by the service, including a configured generic shape.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.BigDataService.BigDataServiceFunctions;
+     * import com.pulumi.oci.BigDataService.inputs.GetAutoScalingConfigurationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testAutoScalingConfigurations = BigDataServiceFunctions.getAutoScalingConfigurations(GetAutoScalingConfigurationsArgs.builder()
+     *             .bdsInstanceId(bdsInstanceId)
+     *             .compartmentId(compartmentId)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The list also returns each configuration&#39;s `id`, `displayName`, `nodeType`, `state`, `timeCreated`, and `timeUpdated`. For full policy details, use the singular data source above with a configuration ID from the list.
      * 
      */
     public static CompletableFuture<GetAutoScalingConfigurationResult> getAutoScalingConfigurationPlain(GetAutoScalingConfigurationPlainArgs args) {
@@ -224,7 +300,7 @@ public final class BigDataServiceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var testAutoScalingConfiguration = BigDataServiceFunctions.getAutoScalingConfiguration(GetAutoScalingConfigurationArgs.builder()
-     *             .autoScalingConfigurationId(testAutoScalingConfigurationOciAutoscalingAutoScalingConfiguration.get("id"))
+     *             .autoScalingConfigurationId(autoScalingConfigurationId)
      *             .bdsInstanceId(testBdsInstance.get("id"))
      *             .build());
      * 
@@ -232,6 +308,44 @@ public final class BigDataServiceFunctions {
      * }
      * }
      * </pre>
+     * 
+     * ## Listing autoscaling configurations
+     * 
+     * Use the plural `oci.BigDataService.getAutoScalingConfigurations` data source to list configurations for a BDS cluster and compartment. The returned `autoScalingConfigurations` items include `shape` when supplied by the service, including a configured generic shape.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.BigDataService.BigDataServiceFunctions;
+     * import com.pulumi.oci.BigDataService.inputs.GetAutoScalingConfigurationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testAutoScalingConfigurations = BigDataServiceFunctions.getAutoScalingConfigurations(GetAutoScalingConfigurationsArgs.builder()
+     *             .bdsInstanceId(bdsInstanceId)
+     *             .compartmentId(compartmentId)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The list also returns each configuration&#39;s `id`, `displayName`, `nodeType`, `state`, `timeCreated`, and `timeUpdated`. For full policy details, use the singular data source above with a configuration ID from the list.
      * 
      */
     public static Output<GetAutoScalingConfigurationResult> getAutoScalingConfiguration(GetAutoScalingConfigurationArgs args, InvokeOptions options) {
@@ -267,7 +381,7 @@ public final class BigDataServiceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var testAutoScalingConfiguration = BigDataServiceFunctions.getAutoScalingConfiguration(GetAutoScalingConfigurationArgs.builder()
-     *             .autoScalingConfigurationId(testAutoScalingConfigurationOciAutoscalingAutoScalingConfiguration.get("id"))
+     *             .autoScalingConfigurationId(autoScalingConfigurationId)
      *             .bdsInstanceId(testBdsInstance.get("id"))
      *             .build());
      * 
@@ -275,6 +389,44 @@ public final class BigDataServiceFunctions {
      * }
      * }
      * </pre>
+     * 
+     * ## Listing autoscaling configurations
+     * 
+     * Use the plural `oci.BigDataService.getAutoScalingConfigurations` data source to list configurations for a BDS cluster and compartment. The returned `autoScalingConfigurations` items include `shape` when supplied by the service, including a configured generic shape.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.BigDataService.BigDataServiceFunctions;
+     * import com.pulumi.oci.BigDataService.inputs.GetAutoScalingConfigurationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testAutoScalingConfigurations = BigDataServiceFunctions.getAutoScalingConfigurations(GetAutoScalingConfigurationsArgs.builder()
+     *             .bdsInstanceId(bdsInstanceId)
+     *             .compartmentId(compartmentId)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The list also returns each configuration&#39;s `id`, `displayName`, `nodeType`, `state`, `timeCreated`, and `timeUpdated`. For full policy details, use the singular data source above with a configuration ID from the list.
      * 
      */
     public static Output<GetAutoScalingConfigurationResult> getAutoScalingConfiguration(GetAutoScalingConfigurationArgs args, InvokeOutputOptions options) {
@@ -310,7 +462,7 @@ public final class BigDataServiceFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var testAutoScalingConfiguration = BigDataServiceFunctions.getAutoScalingConfiguration(GetAutoScalingConfigurationArgs.builder()
-     *             .autoScalingConfigurationId(testAutoScalingConfigurationOciAutoscalingAutoScalingConfiguration.get("id"))
+     *             .autoScalingConfigurationId(autoScalingConfigurationId)
      *             .bdsInstanceId(testBdsInstance.get("id"))
      *             .build());
      * 
@@ -318,6 +470,44 @@ public final class BigDataServiceFunctions {
      * }
      * }
      * </pre>
+     * 
+     * ## Listing autoscaling configurations
+     * 
+     * Use the plural `oci.BigDataService.getAutoScalingConfigurations` data source to list configurations for a BDS cluster and compartment. The returned `autoScalingConfigurations` items include `shape` when supplied by the service, including a configured generic shape.
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.BigDataService.BigDataServiceFunctions;
+     * import com.pulumi.oci.BigDataService.inputs.GetAutoScalingConfigurationsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testAutoScalingConfigurations = BigDataServiceFunctions.getAutoScalingConfigurations(GetAutoScalingConfigurationsArgs.builder()
+     *             .bdsInstanceId(bdsInstanceId)
+     *             .compartmentId(compartmentId)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * The list also returns each configuration&#39;s `id`, `displayName`, `nodeType`, `state`, `timeCreated`, and `timeUpdated`. For full policy details, use the singular data source above with a configuration ID from the list.
      * 
      */
     public static CompletableFuture<GetAutoScalingConfigurationResult> getAutoScalingConfigurationPlain(GetAutoScalingConfigurationPlainArgs args, InvokeOptions options) {
@@ -5036,7 +5226,7 @@ public final class BigDataServiceFunctions {
      *     public static void stack(Context ctx) {
      *         final var testBdsInstanceNodeReplaceConfiguration = BigDataServiceFunctions.getBdsInstanceNodeReplaceConfiguration(GetBdsInstanceNodeReplaceConfigurationArgs.builder()
      *             .bdsInstanceId(testBdsInstance.get("id"))
-     *             .nodeReplaceConfigurationId(testConfiguration.get("id"))
+     *             .nodeReplaceConfigurationId(nodeReplaceConfigurationId)
      *             .build());
      * 
      *     }
@@ -5079,7 +5269,7 @@ public final class BigDataServiceFunctions {
      *     public static void stack(Context ctx) {
      *         final var testBdsInstanceNodeReplaceConfiguration = BigDataServiceFunctions.getBdsInstanceNodeReplaceConfiguration(GetBdsInstanceNodeReplaceConfigurationArgs.builder()
      *             .bdsInstanceId(testBdsInstance.get("id"))
-     *             .nodeReplaceConfigurationId(testConfiguration.get("id"))
+     *             .nodeReplaceConfigurationId(nodeReplaceConfigurationId)
      *             .build());
      * 
      *     }
@@ -5122,7 +5312,7 @@ public final class BigDataServiceFunctions {
      *     public static void stack(Context ctx) {
      *         final var testBdsInstanceNodeReplaceConfiguration = BigDataServiceFunctions.getBdsInstanceNodeReplaceConfiguration(GetBdsInstanceNodeReplaceConfigurationArgs.builder()
      *             .bdsInstanceId(testBdsInstance.get("id"))
-     *             .nodeReplaceConfigurationId(testConfiguration.get("id"))
+     *             .nodeReplaceConfigurationId(nodeReplaceConfigurationId)
      *             .build());
      * 
      *     }
@@ -5165,7 +5355,7 @@ public final class BigDataServiceFunctions {
      *     public static void stack(Context ctx) {
      *         final var testBdsInstanceNodeReplaceConfiguration = BigDataServiceFunctions.getBdsInstanceNodeReplaceConfiguration(GetBdsInstanceNodeReplaceConfigurationArgs.builder()
      *             .bdsInstanceId(testBdsInstance.get("id"))
-     *             .nodeReplaceConfigurationId(testConfiguration.get("id"))
+     *             .nodeReplaceConfigurationId(nodeReplaceConfigurationId)
      *             .build());
      * 
      *     }
@@ -5208,7 +5398,7 @@ public final class BigDataServiceFunctions {
      *     public static void stack(Context ctx) {
      *         final var testBdsInstanceNodeReplaceConfiguration = BigDataServiceFunctions.getBdsInstanceNodeReplaceConfiguration(GetBdsInstanceNodeReplaceConfigurationArgs.builder()
      *             .bdsInstanceId(testBdsInstance.get("id"))
-     *             .nodeReplaceConfigurationId(testConfiguration.get("id"))
+     *             .nodeReplaceConfigurationId(nodeReplaceConfigurationId)
      *             .build());
      * 
      *     }

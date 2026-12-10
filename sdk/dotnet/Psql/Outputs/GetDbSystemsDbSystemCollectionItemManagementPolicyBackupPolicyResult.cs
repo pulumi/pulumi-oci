@@ -13,29 +13,14 @@ namespace Pulumi.Oci.Psql.Outputs
     [OutputType]
     public sealed class GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyResult
     {
-        /// <summary>
-        /// Hour of the day when the backup starts.
-        /// </summary>
         public readonly string BackupStart;
-        /// <summary>
-        /// Backup copy details
-        /// </summary>
         public readonly ImmutableArray<Outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyCopyPolicyResult> CopyPolicies;
-        /// <summary>
-        /// Day of the month when the backup should start. To ensure that the backup runs monthly, the latest day of the month that you can use to schedule a backup is the the 28th day.
-        /// </summary>
         public readonly ImmutableArray<int> DaysOfTheMonths;
-        /// <summary>
-        /// The day of the week that the backup starts.
-        /// </summary>
         public readonly ImmutableArray<string> DaysOfTheWeeks;
         /// <summary>
         /// Specifies the management of Insight for the dbSystem.
         /// </summary>
         public readonly string Kind;
-        /// <summary>
-        /// How many days the data should be stored after the database system deletion.
-        /// </summary>
         public readonly int RetentionDays;
 
         [OutputConstructor]

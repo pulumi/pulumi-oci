@@ -31,7 +31,9 @@ namespace Pulumi.Oci.RecoveryMod
         ///         BackupCloudLocation = protectedDatabaseBackupCloudLocation,
         ///         CompartmentId = compartmentId,
         ///         DisplayName = protectedDatabaseDisplayName,
+        ///         Health = protectedDatabaseHealth,
         ///         Id = protectedDatabaseId,
+        ///         IsRedoLogsEnabled = protectedDatabaseIsRedoLogsEnabled,
         ///         ProtectionPolicyId = testProtectionPolicy.Id,
         ///         RecoveryServiceSubnetId = testRecoveryServiceSubnet.Id,
         ///         State = protectedDatabaseState,
@@ -63,7 +65,9 @@ namespace Pulumi.Oci.RecoveryMod
         ///         BackupCloudLocation = protectedDatabaseBackupCloudLocation,
         ///         CompartmentId = compartmentId,
         ///         DisplayName = protectedDatabaseDisplayName,
+        ///         Health = protectedDatabaseHealth,
         ///         Id = protectedDatabaseId,
+        ///         IsRedoLogsEnabled = protectedDatabaseIsRedoLogsEnabled,
         ///         ProtectionPolicyId = testProtectionPolicy.Id,
         ///         RecoveryServiceSubnetId = testRecoveryServiceSubnet.Id,
         ///         State = protectedDatabaseState,
@@ -95,7 +99,9 @@ namespace Pulumi.Oci.RecoveryMod
         ///         BackupCloudLocation = protectedDatabaseBackupCloudLocation,
         ///         CompartmentId = compartmentId,
         ///         DisplayName = protectedDatabaseDisplayName,
+        ///         Health = protectedDatabaseHealth,
         ///         Id = protectedDatabaseId,
+        ///         IsRedoLogsEnabled = protectedDatabaseIsRedoLogsEnabled,
         ///         ProtectionPolicyId = testProtectionPolicy.Id,
         ///         RecoveryServiceSubnetId = testRecoveryServiceSubnet.Id,
         ///         State = protectedDatabaseState,
@@ -132,10 +138,22 @@ namespace Pulumi.Oci.RecoveryMod
         }
 
         /// <summary>
+        /// A filter to return only the resources that match the specified health.
+        /// </summary>
+        [Input("health")]
+        public string? Health { get; set; }
+
+        /// <summary>
         /// The protected database OCID.
         /// </summary>
         [Input("id")]
         public string? Id { get; set; }
+
+        /// <summary>
+        /// Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
+        /// </summary>
+        [Input("isRedoLogsEnabled")]
+        public bool? IsRedoLogsEnabled { get; set; }
 
         /// <summary>
         /// The protection policy OCID.
@@ -184,10 +202,22 @@ namespace Pulumi.Oci.RecoveryMod
         }
 
         /// <summary>
+        /// A filter to return only the resources that match the specified health.
+        /// </summary>
+        [Input("health")]
+        public Input<string>? Health { get; set; }
+
+        /// <summary>
         /// The protected database OCID.
         /// </summary>
         [Input("id")]
         public Input<string>? Id { get; set; }
+
+        /// <summary>
+        /// Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
+        /// </summary>
+        [Input("isRedoLogsEnabled")]
+        public Input<bool>? IsRedoLogsEnabled { get; set; }
 
         /// <summary>
         /// The protection policy OCID.
@@ -227,9 +257,17 @@ namespace Pulumi.Oci.RecoveryMod
         public readonly string? DisplayName;
         public readonly ImmutableArray<Outputs.GetProtectedDatabasesFilterResult> Filters;
         /// <summary>
+        /// Indicates the protection status of the database.
+        /// </summary>
+        public readonly string? Health;
+        /// <summary>
         /// The OCID of the protected database.
         /// </summary>
         public readonly string? Id;
+        /// <summary>
+        /// The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+        /// </summary>
+        public readonly bool? IsRedoLogsEnabled;
         /// <summary>
         /// The list of protected_database_collection.
         /// </summary>
@@ -255,7 +293,11 @@ namespace Pulumi.Oci.RecoveryMod
 
             ImmutableArray<Outputs.GetProtectedDatabasesFilterResult> filters,
 
+            string? health,
+
             string? id,
+
+            bool? isRedoLogsEnabled,
 
             ImmutableArray<Outputs.GetProtectedDatabasesProtectedDatabaseCollectionResult> protectedDatabaseCollections,
 
@@ -268,7 +310,9 @@ namespace Pulumi.Oci.RecoveryMod
             CompartmentId = compartmentId;
             DisplayName = displayName;
             Filters = filters;
+            Health = health;
             Id = id;
+            IsRedoLogsEnabled = isRedoLogsEnabled;
             ProtectedDatabaseCollections = protectedDatabaseCollections;
             ProtectionPolicyId = protectionPolicyId;
             RecoveryServiceSubnetId = recoveryServiceSubnetId;

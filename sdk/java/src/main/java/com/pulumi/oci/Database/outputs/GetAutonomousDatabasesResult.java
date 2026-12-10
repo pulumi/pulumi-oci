@@ -41,8 +41,9 @@ public final class GetAutonomousDatabasesResult {
      * * OLTP - indicates an Autonomous AI Transaction Processing database
      * * DW - indicates an Autonomous AI Lakehouse database
      * * AJD - indicates an Autonomous AI JSON Database
-     * * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+     * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
      * * LH - indicates an Oracle Autonomous AI Lakehouse database
+     * * VEC - indicates an Autonomous AI Vector Database
      * 
      */
     private @Nullable String dbWorkload;
@@ -124,8 +125,9 @@ public final class GetAutonomousDatabasesResult {
      * * OLTP - indicates an Autonomous AI Transaction Processing database
      * * DW - indicates an Autonomous AI Lakehouse database
      * * AJD - indicates an Autonomous AI JSON Database
-     * * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+     * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
      * * LH - indicates an Oracle Autonomous AI Lakehouse database
+     * * VEC - indicates an Autonomous AI Vector Database
      * 
      */
     public Optional<String> dbWorkload() {

@@ -24,6 +24,8 @@ type Provider struct {
 	ConfigFileProfile pulumi.StringPtrOutput `pulumi:"configFileProfile"`
 	// (Optional) The fingerprint for the user's RSA key. This can be found in user settings in the Oracle Cloud Infrastructure console. Required if auth is set to 'ApiKey', ignored otherwise.
 	Fingerprint pulumi.StringPtrOutput `pulumi:"fingerprint"`
+	// (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+	OkeWorkloadIdentityTokenPath pulumi.StringPtrOutput `pulumi:"okeWorkloadIdentityTokenPath"`
 	// (Optional) A PEM formatted RSA private key for the user.
 	// A privateKey or a privateKeyPath must be provided if auth is set to 'ApiKey', ignored otherwise.
 	PrivateKey pulumi.StringPtrOutput `pulumi:"privateKey"`
@@ -108,6 +110,8 @@ type providerArgs struct {
 	Fingerprint *string `pulumi:"fingerprint"`
 	// (Optional) List of defined tags keys that Terraform should ignore when planning creates and updates to the associated remote object
 	IgnoreDefinedTags []string `pulumi:"ignoreDefinedTags"`
+	// (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+	OkeWorkloadIdentityTokenPath *string `pulumi:"okeWorkloadIdentityTokenPath"`
 	// (Optional) A PEM formatted RSA private key for the user.
 	// A privateKey or a privateKeyPath must be provided if auth is set to 'ApiKey', ignored otherwise.
 	PrivateKey *string `pulumi:"privateKey"`
@@ -167,6 +171,8 @@ type ProviderArgs struct {
 	Fingerprint pulumi.StringPtrInput
 	// (Optional) List of defined tags keys that Terraform should ignore when planning creates and updates to the associated remote object
 	IgnoreDefinedTags pulumi.StringArrayInput
+	// (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+	OkeWorkloadIdentityTokenPath pulumi.StringPtrInput
 	// (Optional) A PEM formatted RSA private key for the user.
 	// A privateKey or a privateKeyPath must be provided if auth is set to 'ApiKey', ignored otherwise.
 	PrivateKey pulumi.StringPtrInput
@@ -284,6 +290,11 @@ func (o ProviderOutput) ConfigFileProfile() pulumi.StringPtrOutput {
 // (Optional) The fingerprint for the user's RSA key. This can be found in user settings in the Oracle Cloud Infrastructure console. Required if auth is set to 'ApiKey', ignored otherwise.
 func (o ProviderOutput) Fingerprint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.Fingerprint }).(pulumi.StringPtrOutput)
+}
+
+// (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+func (o ProviderOutput) OkeWorkloadIdentityTokenPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.OkeWorkloadIdentityTokenPath }).(pulumi.StringPtrOutput)
 }
 
 // (Optional) A PEM formatted RSA private key for the user.

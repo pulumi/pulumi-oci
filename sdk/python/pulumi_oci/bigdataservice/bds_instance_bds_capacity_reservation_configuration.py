@@ -271,6 +271,8 @@ class BdsInstanceBdsCapacityReservationConfiguration(pulumi.CustomResource):
 
         Creates a configuration between the specified BDS cluster and a BDS capacity reservation.
 
+        Associating a capacity reservation configuration and moving existing Compute instances are separate operations. To move an existing cluster's Compute instances into the reservations referenced by its current active configuration, increment `move_instances_into_capacity_reservation_trigger` on `BigDataService.BdsInstance`. To move them back to on-demand capacity, increment `move_instances_out_of_capacity_reservation_trigger` on that resource.
+
         ## Example Usage
 
         ```python
@@ -316,6 +318,8 @@ class BdsInstanceBdsCapacityReservationConfiguration(pulumi.CustomResource):
         Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service
 
         Creates a configuration between the specified BDS cluster and a BDS capacity reservation.
+
+        Associating a capacity reservation configuration and moving existing Compute instances are separate operations. To move an existing cluster's Compute instances into the reservations referenced by its current active configuration, increment `move_instances_into_capacity_reservation_trigger` on `BigDataService.BdsInstance`. To move them back to on-demand capacity, increment `move_instances_out_of_capacity_reservation_trigger` on that resource.
 
         ## Example Usage
 

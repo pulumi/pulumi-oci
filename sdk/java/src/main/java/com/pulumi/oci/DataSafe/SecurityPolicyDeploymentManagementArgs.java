@@ -8,6 +8,7 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -109,6 +110,21 @@ public final class SecurityPolicyDeploymentManagementArgs extends com.pulumi.res
     }
 
     /**
+     * (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+     * 
+     */
+    @Import(name="overridePolicyConditions")
+    private @Nullable Output<List<String>> overridePolicyConditions;
+
+    /**
+     * @return (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+     * 
+     */
+    public Optional<Output<List<String>>> overridePolicyConditions() {
+        return Optional.ofNullable(this.overridePolicyConditions);
+    }
+
+    /**
      * (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.
      * 
      * ** IMPORTANT **
@@ -183,6 +199,7 @@ public final class SecurityPolicyDeploymentManagementArgs extends com.pulumi.res
         this.description = $.description;
         this.displayName = $.displayName;
         this.freeformTags = $.freeformTags;
+        this.overridePolicyConditions = $.overridePolicyConditions;
         this.refreshTrigger = $.refreshTrigger;
         this.securityPolicyId = $.securityPolicyId;
         this.targetId = $.targetId;
@@ -331,6 +348,37 @@ public final class SecurityPolicyDeploymentManagementArgs extends com.pulumi.res
          */
         public Builder freeformTags(Map<String,String> freeformTags) {
             return freeformTags(Output.of(freeformTags));
+        }
+
+        /**
+         * @param overridePolicyConditions (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder overridePolicyConditions(@Nullable Output<List<String>> overridePolicyConditions) {
+            $.overridePolicyConditions = overridePolicyConditions;
+            return this;
+        }
+
+        /**
+         * @param overridePolicyConditions (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder overridePolicyConditions(List<String> overridePolicyConditions) {
+            return overridePolicyConditions(Output.of(overridePolicyConditions));
+        }
+
+        /**
+         * @param overridePolicyConditions (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder overridePolicyConditions(String... overridePolicyConditions) {
+            return overridePolicyConditions(List.of(overridePolicyConditions));
         }
 
         /**

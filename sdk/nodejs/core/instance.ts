@@ -393,6 +393,10 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly isCrossNumaNode: pulumi.Output<boolean>;
     /**
+     * (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+     */
+    declare public readonly isLocalNvmeDataLossAcknowledged: pulumi.Output<boolean | undefined>;
+    /**
      * Whether to enable in-transit encryption for the data volume's paravirtualized attachment. The default value is false. Use this field only during create. To update use `isPvEncryptionInTransitEnabled` under `launchOptions` instead.
      */
     declare public readonly isPvEncryptionInTransitEnabled: pulumi.Output<boolean>;
@@ -519,10 +523,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly sourceDetails: pulumi.Output<outputs.Core.InstanceSourceDetails>;
     /**
-     * (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-     *
-     * ** IMPORTANT **
-     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
      */
     declare public readonly state: pulumi.Output<string>;
     /**
@@ -581,6 +582,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["ipxeScript"] = state?.ipxeScript;
             resourceInputs["isAiEnterpriseEnabled"] = state?.isAiEnterpriseEnabled;
             resourceInputs["isCrossNumaNode"] = state?.isCrossNumaNode;
+            resourceInputs["isLocalNvmeDataLossAcknowledged"] = state?.isLocalNvmeDataLossAcknowledged;
             resourceInputs["isPvEncryptionInTransitEnabled"] = state?.isPvEncryptionInTransitEnabled;
             resourceInputs["launchMode"] = state?.launchMode;
             resourceInputs["launchOptions"] = state?.launchOptions;
@@ -635,6 +637,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["instanceOptions"] = args?.instanceOptions;
             resourceInputs["ipxeScript"] = args?.ipxeScript;
             resourceInputs["isAiEnterpriseEnabled"] = args?.isAiEnterpriseEnabled;
+            resourceInputs["isLocalNvmeDataLossAcknowledged"] = args?.isLocalNvmeDataLossAcknowledged;
             resourceInputs["isPvEncryptionInTransitEnabled"] = args?.isPvEncryptionInTransitEnabled;
             resourceInputs["launchOptions"] = args?.launchOptions;
             resourceInputs["launchVolumeAttachments"] = args?.launchVolumeAttachments;
@@ -797,6 +800,10 @@ export interface InstanceState {
      */
     isCrossNumaNode?: pulumi.Input<boolean | undefined>;
     /**
+     * (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+     */
+    isLocalNvmeDataLossAcknowledged?: pulumi.Input<boolean | undefined>;
+    /**
      * Whether to enable in-transit encryption for the data volume's paravirtualized attachment. The default value is false. Use this field only during create. To update use `isPvEncryptionInTransitEnabled` under `launchOptions` instead.
      */
     isPvEncryptionInTransitEnabled?: pulumi.Input<boolean | undefined>;
@@ -923,10 +930,7 @@ export interface InstanceState {
      */
     sourceDetails?: pulumi.Input<inputs.Core.InstanceSourceDetails | undefined>;
     /**
-     * (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-     *
-     * ** IMPORTANT **
-     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
      */
     state?: pulumi.Input<string | undefined>;
     /**
@@ -1071,6 +1075,10 @@ export interface InstanceArgs {
      */
     isAiEnterpriseEnabled?: pulumi.Input<boolean | undefined>;
     /**
+     * (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = "DIAGNOSTICREBOOT"`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+     */
+    isLocalNvmeDataLossAcknowledged?: pulumi.Input<boolean | undefined>;
+    /**
      * Whether to enable in-transit encryption for the data volume's paravirtualized attachment. The default value is false. Use this field only during create. To update use `isPvEncryptionInTransitEnabled` under `launchOptions` instead.
      */
     isPvEncryptionInTransitEnabled?: pulumi.Input<boolean | undefined>;
@@ -1172,10 +1180,7 @@ export interface InstanceArgs {
      */
     sourceDetails?: pulumi.Input<inputs.Core.InstanceSourceDetails | undefined>;
     /**
-     * (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-     *
-     * ** IMPORTANT **
-     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
      */
     state?: pulumi.Input<string | undefined>;
     /**

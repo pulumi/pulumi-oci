@@ -4,6 +4,7 @@
 package com.pulumi.oci.Psql.outputs;
 
 import com.pulumi.core.annotations.CustomType;
+import com.pulumi.oci.Psql.outputs.DbSystemManagementPolicyAutoscalingPolicy;
 import com.pulumi.oci.Psql.outputs.DbSystemManagementPolicyBackupPolicy;
 import com.pulumi.oci.Psql.outputs.DbSystemManagementPolicyPitrPolicy;
 import java.lang.String;
@@ -13,6 +14,11 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class DbSystemManagementPolicy {
+    /**
+     * @return (Updatable) Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration. See Read replica autoscaling for Terraform lifecycle guidance.
+     * 
+     */
+    private @Nullable DbSystemManagementPolicyAutoscalingPolicy autoscalingPolicy;
     /**
      * @return (Updatable) PostgreSQL database system backup policy.
      * 
@@ -32,6 +38,13 @@ public final class DbSystemManagementPolicy {
     private @Nullable DbSystemManagementPolicyPitrPolicy pitrPolicy;
 
     private DbSystemManagementPolicy() {}
+    /**
+     * @return (Updatable) Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration. See Read replica autoscaling for Terraform lifecycle guidance.
+     * 
+     */
+    public Optional<DbSystemManagementPolicyAutoscalingPolicy> autoscalingPolicy() {
+        return Optional.ofNullable(this.autoscalingPolicy);
+    }
     /**
      * @return (Updatable) PostgreSQL database system backup policy.
      * 
@@ -65,17 +78,25 @@ public final class DbSystemManagementPolicy {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable DbSystemManagementPolicyAutoscalingPolicy autoscalingPolicy;
         private @Nullable DbSystemManagementPolicyBackupPolicy backupPolicy;
         private @Nullable String maintenanceWindowStart;
         private @Nullable DbSystemManagementPolicyPitrPolicy pitrPolicy;
         public Builder() {}
         public Builder(DbSystemManagementPolicy defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.autoscalingPolicy = defaults.autoscalingPolicy;
     	      this.backupPolicy = defaults.backupPolicy;
     	      this.maintenanceWindowStart = defaults.maintenanceWindowStart;
     	      this.pitrPolicy = defaults.pitrPolicy;
         }
 
+        @CustomType.Setter
+        public Builder autoscalingPolicy(@Nullable DbSystemManagementPolicyAutoscalingPolicy autoscalingPolicy) {
+
+            this.autoscalingPolicy = autoscalingPolicy;
+            return this;
+        }
         @CustomType.Setter
         public Builder backupPolicy(@Nullable DbSystemManagementPolicyBackupPolicy backupPolicy) {
 
@@ -96,6 +117,7 @@ public final class DbSystemManagementPolicy {
         }
         public DbSystemManagementPolicy build() {
             final var _resultValue = new DbSystemManagementPolicy();
+            _resultValue.autoscalingPolicy = autoscalingPolicy;
             _resultValue.backupPolicy = backupPolicy;
             _resultValue.maintenanceWindowStart = maintenanceWindowStart;
             _resultValue.pitrPolicy = pitrPolicy;

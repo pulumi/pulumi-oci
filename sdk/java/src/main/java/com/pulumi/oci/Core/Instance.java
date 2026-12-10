@@ -671,6 +671,20 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.isCrossNumaNode;
     }
     /**
+     * (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = &#34;DIAGNOSTICREBOOT&#34;`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+     * 
+     */
+    @Export(name="isLocalNvmeDataLossAcknowledged", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> isLocalNvmeDataLossAcknowledged;
+
+    /**
+     * @return (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = &#34;DIAGNOSTICREBOOT&#34;`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+     * 
+     */
+    public Output<Optional<Boolean>> isLocalNvmeDataLossAcknowledged() {
+        return Codegen.optional(this.isLocalNvmeDataLossAcknowledged);
+    }
+    /**
      * Whether to enable in-transit encryption for the data volume&#39;s paravirtualized attachment. The default value is false. Use this field only during create. To update use `isPvEncryptionInTransitEnabled` under `launchOptions` instead.
      * 
      */
@@ -1015,20 +1029,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.sourceDetails;
     }
     /**
-     * (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-     * 
-     * ** IMPORTANT **
-     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
      * 
      */
     @Export(name="state", refs={String.class}, tree="[0]")
     private Output<String> state;
 
     /**
-     * @return (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-     * 
-     * ** IMPORTANT **
-     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * @return (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
      * 
      */
     public Output<String> state() {

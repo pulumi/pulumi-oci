@@ -35,12 +35,12 @@ public final class AutonomousDatabaseBackupSourceDatabaseDetail {
      */
     private @Nullable String autonomousContainerDatabaseName;
     /**
-     * @return Customer Contacts for the Autonomous Database.
+     * @return Customer Contacts for the Autonomous AI Database.
      * 
      */
     private @Nullable List<AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContact> autonomousDatabaseCustomerContacts;
     /**
-     * @return Autonomous Database&#39;s name.
+     * @return Autonomous AI Database&#39;s name.
      * 
      */
     private @Nullable String autonomousDatabaseName;
@@ -50,11 +50,13 @@ public final class AutonomousDatabaseBackupSourceDatabaseDetail {
      */
     private @Nullable String autonomousVmClusterDisplayName;
     /**
-     * @return The Autonomous Database workload type. The following values are valid:
-     * * OLTP - indicates an Autonomous Transaction Processing database
-     * * DW - indicates an Autonomous Data Warehouse database
-     * * AJD - indicates an Autonomous JSON Database
-     * * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+     * @return The Autonomous AI Database workload type. The following values are valid:
+     * * OLTP - indicates an Autonomous AI Transaction Processing database
+     * * DW - indicates an Autonomous AI Lakehouse database
+     * * AJD - indicates an Autonomous AI JSON Database
+     * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+     * * LH - indicates an Oracle Autonomous AI Lakehouse database
+     * * VEC - indicates an Autonomous AI Vector Database
      * 
      */
     private @Nullable String dbWorkload;
@@ -89,14 +91,14 @@ public final class AutonomousDatabaseBackupSourceDatabaseDetail {
         return Optional.ofNullable(this.autonomousContainerDatabaseName);
     }
     /**
-     * @return Customer Contacts for the Autonomous Database.
+     * @return Customer Contacts for the Autonomous AI Database.
      * 
      */
     public List<AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContact> autonomousDatabaseCustomerContacts() {
         return this.autonomousDatabaseCustomerContacts == null ? List.of() : this.autonomousDatabaseCustomerContacts;
     }
     /**
-     * @return Autonomous Database&#39;s name.
+     * @return Autonomous AI Database&#39;s name.
      * 
      */
     public Optional<String> autonomousDatabaseName() {
@@ -110,11 +112,13 @@ public final class AutonomousDatabaseBackupSourceDatabaseDetail {
         return Optional.ofNullable(this.autonomousVmClusterDisplayName);
     }
     /**
-     * @return The Autonomous Database workload type. The following values are valid:
-     * * OLTP - indicates an Autonomous Transaction Processing database
-     * * DW - indicates an Autonomous Data Warehouse database
-     * * AJD - indicates an Autonomous JSON Database
-     * * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+     * @return The Autonomous AI Database workload type. The following values are valid:
+     * * OLTP - indicates an Autonomous AI Transaction Processing database
+     * * DW - indicates an Autonomous AI Lakehouse database
+     * * AJD - indicates an Autonomous AI JSON Database
+     * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+     * * LH - indicates an Oracle Autonomous AI Lakehouse database
+     * * VEC - indicates an Autonomous AI Vector Database
      * 
      */
     public Optional<String> dbWorkload() {

@@ -13,27 +13,22 @@ namespace Pulumi.Oci.Psql.Outputs
     [OutputType]
     public sealed class GetDbSystemsDbSystemCollectionItemManagementPolicyResult
     {
-        /// <summary>
-        /// PostgreSQL database system backup policy.
-        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyResult> AutoscalingPolicies;
         public readonly ImmutableArray<Outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyResult> BackupPolicies;
-        /// <summary>
-        /// The start of the maintenance window.
-        /// </summary>
         public readonly string MaintenanceWindowStart;
-        /// <summary>
-        /// Point-in-time recovery policy.
-        /// </summary>
         public readonly ImmutableArray<Outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyResult> PitrPolicies;
 
         [OutputConstructor]
         private GetDbSystemsDbSystemCollectionItemManagementPolicyResult(
+            ImmutableArray<Outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyAutoscalingPolicyResult> autoscalingPolicies,
+
             ImmutableArray<Outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyBackupPolicyResult> backupPolicies,
 
             string maintenanceWindowStart,
 
             ImmutableArray<Outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyPitrPolicyResult> pitrPolicies)
         {
+            AutoscalingPolicies = autoscalingPolicies;
             BackupPolicies = backupPolicies;
             MaintenanceWindowStart = maintenanceWindowStart;
             PitrPolicies = pitrPolicies;

@@ -81,7 +81,7 @@ type GetProtectionPoliciesResult struct {
 	Filters     []GetProtectionPoliciesFilter `pulumi:"filters"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned.
+	// In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
 	MustEnforceCloudLocality *bool   `pulumi:"mustEnforceCloudLocality"`
 	Owner                    *string `pulumi:"owner"`
 	// The list of protection_policy_collection.
@@ -151,7 +151,7 @@ func (o GetProtectionPoliciesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProtectionPoliciesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned.
+// In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
 func (o GetProtectionPoliciesResultOutput) MustEnforceCloudLocality() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetProtectionPoliciesResult) *bool { return v.MustEnforceCloudLocality }).(pulumi.BoolPtrOutput)
 }

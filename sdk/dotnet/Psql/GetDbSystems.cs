@@ -14,7 +14,7 @@ namespace Pulumi.Oci.Psql
         /// <summary>
         /// This data source provides the list of Db Systems in Oracle Cloud Infrastructure Psql service.
         /// 
-        /// Returns a list of database systems.
+        /// Returns database system summaries without `ManagementPolicy`. Use the oci.Psql.DbSystem data source to read management policies, including autoscaling settings.
         /// 
         /// ## Example Usage
         /// 
@@ -44,7 +44,7 @@ namespace Pulumi.Oci.Psql
         /// <summary>
         /// This data source provides the list of Db Systems in Oracle Cloud Infrastructure Psql service.
         /// 
-        /// Returns a list of database systems.
+        /// Returns database system summaries without `ManagementPolicy`. Use the oci.Psql.DbSystem data source to read management policies, including autoscaling settings.
         /// 
         /// ## Example Usage
         /// 
@@ -74,7 +74,7 @@ namespace Pulumi.Oci.Psql
         /// <summary>
         /// This data source provides the list of Db Systems in Oracle Cloud Infrastructure Psql service.
         /// 
-        /// Returns a list of database systems.
+        /// Returns database system summaries without `ManagementPolicy`. Use the oci.Psql.DbSystem data source to read management policies, including autoscaling settings.
         /// 
         /// ## Example Usage
         /// 
@@ -200,7 +200,7 @@ namespace Pulumi.Oci.Psql
     public sealed class GetDbSystemsResult
     {
         /// <summary>
-        /// target compartment to place a new backup
+        /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment that contains the database system.
         /// </summary>
         public readonly string? CompartmentId;
         /// <summary>

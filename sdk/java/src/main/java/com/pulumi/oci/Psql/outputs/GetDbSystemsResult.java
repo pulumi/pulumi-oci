@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDbSystemsResult {
     /**
-     * @return target compartment to place a new backup
+     * @return The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment that contains the database system.
      * 
      */
     private @Nullable String compartmentId;
@@ -49,7 +49,7 @@ public final class GetDbSystemsResult {
 
     private GetDbSystemsResult() {}
     /**
-     * @return target compartment to place a new backup
+     * @return The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment that contains the database system.
      * 
      */
     public Optional<String> compartmentId() {

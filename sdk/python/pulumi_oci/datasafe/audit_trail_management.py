@@ -260,6 +260,7 @@ class _AuditTrailManagementState:
     def __init__(__self__, *,
                  audit_collection_start_time: pulumi.Input[Optional[_builtins.str]] = None,
                  audit_profile_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 audit_trail_id: pulumi.Input[Optional[_builtins.str]] = None,
                  can_update_last_archive_time_on_target: pulumi.Input[Optional[_builtins.bool]] = None,
                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -268,6 +269,10 @@ class _AuditTrailManagementState:
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  is_auto_purge_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
+                 peer_target_database_key: pulumi.Input[Optional[_builtins.int]] = None,
+                 purge_job_details: pulumi.Input[Optional[_builtins.str]] = None,
+                 purge_job_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 purge_job_time: pulumi.Input[Optional[_builtins.str]] = None,
                  resume_trigger: pulumi.Input[Optional[_builtins.bool]] = None,
                  start_trigger: pulumi.Input[Optional[_builtins.bool]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
@@ -275,10 +280,12 @@ class _AuditTrailManagementState:
                  stop_trigger: pulumi.Input[Optional[_builtins.bool]] = None,
                  system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 target_type: pulumi.Input[Optional[_builtins.str]] = None,
                  time_created: pulumi.Input[Optional[_builtins.str]] = None,
                  time_last_collected: pulumi.Input[Optional[_builtins.str]] = None,
                  time_updated: pulumi.Input[Optional[_builtins.str]] = None,
                  trail_location: pulumi.Input[Optional[_builtins.str]] = None,
+                 trail_source: pulumi.Input[Optional[_builtins.str]] = None,
                  work_request_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering AuditTrailManagement resources.
@@ -288,6 +295,7 @@ class _AuditTrailManagementState:
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         :param pulumi.Input[_builtins.str] audit_profile_id: The OCID of the  parent audit.
+        :param pulumi.Input[_builtins.str] audit_trail_id: The OCID of the audit trail.
         :param pulumi.Input[_builtins.bool] can_update_last_archive_time_on_target: (Updatable) Indicates if the Datasafe updates last archive time on target database. If isAutoPurgeEnabled field is enabled, this field must be true.
         :param pulumi.Input[_builtins.str] compartment_id: The OCID of the compartment that contains the target.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm) Example: `{"Operations.CostCenter": "42"}`
@@ -296,6 +304,10 @@ class _AuditTrailManagementState:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
         :param pulumi.Input[_builtins.bool] is_auto_purge_enabled: (Updatable) Indicates if auto purge is enabled on the target database, which helps delete audit data in the target database every seven days so that the database's audit trail does not become too large.
         :param pulumi.Input[_builtins.str] lifecycle_details: Details about the current state of the audit trail in Data Safe.
+        :param pulumi.Input[_builtins.int] peer_target_database_key: The secondary id assigned for the peer database registered with Data Safe.
+        :param pulumi.Input[_builtins.str] purge_job_details: The details of the audit trail purge job that ran at the time specified by `purge_job_time`.
+        :param pulumi.Input[_builtins.str] purge_job_status: The current status of the audit trail purge job.
+        :param pulumi.Input[_builtins.str] purge_job_time: The date and time of the last purge job, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.bool] resume_trigger: (Updatable) An optional property when set to true triggers Resume.
         :param pulumi.Input[_builtins.bool] start_trigger: (Updatable) An optional property when set to true triggers Start.
         :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the Audit Trail Management. Could be set to `ACTIVE` or `INACTIVE`.
@@ -303,16 +315,20 @@ class _AuditTrailManagementState:
         :param pulumi.Input[_builtins.bool] stop_trigger: (Updatable) An optional property when set to true triggers Stop.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param pulumi.Input[_builtins.str] target_id: The OCID of the target.
+        :param pulumi.Input[_builtins.str] target_type: The resource type that is represented by the audit trail.
         :param pulumi.Input[_builtins.str] time_created: The date and time the audit trail was created, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.str] time_last_collected: The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.str] time_updated: The date and time the audit trail was updated, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.str] trail_location: An audit trail location represents the source of audit records that provides documentary evidence of the sequence of activities in the target database.
+        :param pulumi.Input[_builtins.str] trail_source: The underlying source of unified audit trail.
         :param pulumi.Input[_builtins.str] work_request_id: The OCID of the workrequest for audit trail which collects audit records.
         """
         if audit_collection_start_time is not None:
             pulumi.set(__self__, "audit_collection_start_time", audit_collection_start_time)
         if audit_profile_id is not None:
             pulumi.set(__self__, "audit_profile_id", audit_profile_id)
+        if audit_trail_id is not None:
+            pulumi.set(__self__, "audit_trail_id", audit_trail_id)
         if can_update_last_archive_time_on_target is not None:
             pulumi.set(__self__, "can_update_last_archive_time_on_target", can_update_last_archive_time_on_target)
         if compartment_id is not None:
@@ -329,6 +345,14 @@ class _AuditTrailManagementState:
             pulumi.set(__self__, "is_auto_purge_enabled", is_auto_purge_enabled)
         if lifecycle_details is not None:
             pulumi.set(__self__, "lifecycle_details", lifecycle_details)
+        if peer_target_database_key is not None:
+            pulumi.set(__self__, "peer_target_database_key", peer_target_database_key)
+        if purge_job_details is not None:
+            pulumi.set(__self__, "purge_job_details", purge_job_details)
+        if purge_job_status is not None:
+            pulumi.set(__self__, "purge_job_status", purge_job_status)
+        if purge_job_time is not None:
+            pulumi.set(__self__, "purge_job_time", purge_job_time)
         if resume_trigger is not None:
             pulumi.set(__self__, "resume_trigger", resume_trigger)
         if start_trigger is not None:
@@ -343,6 +367,8 @@ class _AuditTrailManagementState:
             pulumi.set(__self__, "system_tags", system_tags)
         if target_id is not None:
             pulumi.set(__self__, "target_id", target_id)
+        if target_type is not None:
+            pulumi.set(__self__, "target_type", target_type)
         if time_created is not None:
             pulumi.set(__self__, "time_created", time_created)
         if time_last_collected is not None:
@@ -351,6 +377,8 @@ class _AuditTrailManagementState:
             pulumi.set(__self__, "time_updated", time_updated)
         if trail_location is not None:
             pulumi.set(__self__, "trail_location", trail_location)
+        if trail_source is not None:
+            pulumi.set(__self__, "trail_source", trail_source)
         if work_request_id is not None:
             pulumi.set(__self__, "work_request_id", work_request_id)
 
@@ -380,6 +408,18 @@ class _AuditTrailManagementState:
     @audit_profile_id.setter
     def audit_profile_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "audit_profile_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="auditTrailId")
+    def audit_trail_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The OCID of the audit trail.
+        """
+        return pulumi.get(self, "audit_trail_id")
+
+    @audit_trail_id.setter
+    def audit_trail_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "audit_trail_id", value)
 
     @_builtins.property
     @pulumi.getter(name="canUpdateLastArchiveTimeOnTarget")
@@ -478,6 +518,54 @@ class _AuditTrailManagementState:
         pulumi.set(self, "lifecycle_details", value)
 
     @_builtins.property
+    @pulumi.getter(name="peerTargetDatabaseKey")
+    def peer_target_database_key(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The secondary id assigned for the peer database registered with Data Safe.
+        """
+        return pulumi.get(self, "peer_target_database_key")
+
+    @peer_target_database_key.setter
+    def peer_target_database_key(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "peer_target_database_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="purgeJobDetails")
+    def purge_job_details(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The details of the audit trail purge job that ran at the time specified by `purge_job_time`.
+        """
+        return pulumi.get(self, "purge_job_details")
+
+    @purge_job_details.setter
+    def purge_job_details(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "purge_job_details", value)
+
+    @_builtins.property
+    @pulumi.getter(name="purgeJobStatus")
+    def purge_job_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The current status of the audit trail purge job.
+        """
+        return pulumi.get(self, "purge_job_status")
+
+    @purge_job_status.setter
+    def purge_job_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "purge_job_status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="purgeJobTime")
+    def purge_job_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The date and time of the last purge job, in the format defined by RFC3339.
+        """
+        return pulumi.get(self, "purge_job_time")
+
+    @purge_job_time.setter
+    def purge_job_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "purge_job_time", value)
+
+    @_builtins.property
     @pulumi.getter(name="resumeTrigger")
     def resume_trigger(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -562,6 +650,18 @@ class _AuditTrailManagementState:
         pulumi.set(self, "target_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The resource type that is represented by the audit trail.
+        """
+        return pulumi.get(self, "target_type")
+
+    @target_type.setter
+    def target_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "target_type", value)
+
+    @_builtins.property
     @pulumi.getter(name="timeCreated")
     def time_created(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -608,6 +708,18 @@ class _AuditTrailManagementState:
     @trail_location.setter
     def trail_location(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "trail_location", value)
+
+    @_builtins.property
+    @pulumi.getter(name="trailSource")
+    def trail_source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The underlying source of unified audit trail.
+        """
+        return pulumi.get(self, "trail_source")
+
+    @trail_source.setter
+    def trail_source(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "trail_source", value)
 
     @_builtins.property
     @pulumi.getter(name="workRequestId")
@@ -792,12 +904,19 @@ class AuditTrailManagement(pulumi.CustomResource):
             __props__.__dict__["target_id"] = target_id
             __props__.__dict__["trail_location"] = trail_location
             __props__.__dict__["audit_profile_id"] = None
+            __props__.__dict__["audit_trail_id"] = None
             __props__.__dict__["lifecycle_details"] = None
+            __props__.__dict__["peer_target_database_key"] = None
+            __props__.__dict__["purge_job_details"] = None
+            __props__.__dict__["purge_job_status"] = None
+            __props__.__dict__["purge_job_time"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["system_tags"] = None
+            __props__.__dict__["target_type"] = None
             __props__.__dict__["time_created"] = None
             __props__.__dict__["time_last_collected"] = None
             __props__.__dict__["time_updated"] = None
+            __props__.__dict__["trail_source"] = None
             __props__.__dict__["work_request_id"] = None
         super(AuditTrailManagement, __self__).__init__(
             'oci:DataSafe/auditTrailManagement:AuditTrailManagement',
@@ -811,6 +930,7 @@ class AuditTrailManagement(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             audit_collection_start_time: pulumi.Input[Optional[_builtins.str]] = None,
             audit_profile_id: pulumi.Input[Optional[_builtins.str]] = None,
+            audit_trail_id: pulumi.Input[Optional[_builtins.str]] = None,
             can_update_last_archive_time_on_target: pulumi.Input[Optional[_builtins.bool]] = None,
             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -819,6 +939,10 @@ class AuditTrailManagement(pulumi.CustomResource):
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             is_auto_purge_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
+            peer_target_database_key: pulumi.Input[Optional[_builtins.int]] = None,
+            purge_job_details: pulumi.Input[Optional[_builtins.str]] = None,
+            purge_job_status: pulumi.Input[Optional[_builtins.str]] = None,
+            purge_job_time: pulumi.Input[Optional[_builtins.str]] = None,
             resume_trigger: pulumi.Input[Optional[_builtins.bool]] = None,
             start_trigger: pulumi.Input[Optional[_builtins.bool]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
@@ -826,10 +950,12 @@ class AuditTrailManagement(pulumi.CustomResource):
             stop_trigger: pulumi.Input[Optional[_builtins.bool]] = None,
             system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             target_id: pulumi.Input[Optional[_builtins.str]] = None,
+            target_type: pulumi.Input[Optional[_builtins.str]] = None,
             time_created: pulumi.Input[Optional[_builtins.str]] = None,
             time_last_collected: pulumi.Input[Optional[_builtins.str]] = None,
             time_updated: pulumi.Input[Optional[_builtins.str]] = None,
             trail_location: pulumi.Input[Optional[_builtins.str]] = None,
+            trail_source: pulumi.Input[Optional[_builtins.str]] = None,
             work_request_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'AuditTrailManagement':
         """
         Get an existing AuditTrailManagement resource's state with the given name, id, and optional extra
@@ -843,6 +969,7 @@ class AuditTrailManagement(pulumi.CustomResource):
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         :param pulumi.Input[_builtins.str] audit_profile_id: The OCID of the  parent audit.
+        :param pulumi.Input[_builtins.str] audit_trail_id: The OCID of the audit trail.
         :param pulumi.Input[_builtins.bool] can_update_last_archive_time_on_target: (Updatable) Indicates if the Datasafe updates last archive time on target database. If isAutoPurgeEnabled field is enabled, this field must be true.
         :param pulumi.Input[_builtins.str] compartment_id: The OCID of the compartment that contains the target.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm) Example: `{"Operations.CostCenter": "42"}`
@@ -851,6 +978,10 @@ class AuditTrailManagement(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
         :param pulumi.Input[_builtins.bool] is_auto_purge_enabled: (Updatable) Indicates if auto purge is enabled on the target database, which helps delete audit data in the target database every seven days so that the database's audit trail does not become too large.
         :param pulumi.Input[_builtins.str] lifecycle_details: Details about the current state of the audit trail in Data Safe.
+        :param pulumi.Input[_builtins.int] peer_target_database_key: The secondary id assigned for the peer database registered with Data Safe.
+        :param pulumi.Input[_builtins.str] purge_job_details: The details of the audit trail purge job that ran at the time specified by `purge_job_time`.
+        :param pulumi.Input[_builtins.str] purge_job_status: The current status of the audit trail purge job.
+        :param pulumi.Input[_builtins.str] purge_job_time: The date and time of the last purge job, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.bool] resume_trigger: (Updatable) An optional property when set to true triggers Resume.
         :param pulumi.Input[_builtins.bool] start_trigger: (Updatable) An optional property when set to true triggers Start.
         :param pulumi.Input[_builtins.str] state: (Updatable) The target state for the Audit Trail Management. Could be set to `ACTIVE` or `INACTIVE`.
@@ -858,10 +989,12 @@ class AuditTrailManagement(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] stop_trigger: (Updatable) An optional property when set to true triggers Stop.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see Resource Tags. Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param pulumi.Input[_builtins.str] target_id: The OCID of the target.
+        :param pulumi.Input[_builtins.str] target_type: The resource type that is represented by the audit trail.
         :param pulumi.Input[_builtins.str] time_created: The date and time the audit trail was created, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.str] time_last_collected: The date and time until when the audit events were collected from the target database by the Data Safe audit trail  collection process, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.str] time_updated: The date and time the audit trail was updated, in the format defined by RFC3339.
         :param pulumi.Input[_builtins.str] trail_location: An audit trail location represents the source of audit records that provides documentary evidence of the sequence of activities in the target database.
+        :param pulumi.Input[_builtins.str] trail_source: The underlying source of unified audit trail.
         :param pulumi.Input[_builtins.str] work_request_id: The OCID of the workrequest for audit trail which collects audit records.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -870,6 +1003,7 @@ class AuditTrailManagement(pulumi.CustomResource):
 
         __props__.__dict__["audit_collection_start_time"] = audit_collection_start_time
         __props__.__dict__["audit_profile_id"] = audit_profile_id
+        __props__.__dict__["audit_trail_id"] = audit_trail_id
         __props__.__dict__["can_update_last_archive_time_on_target"] = can_update_last_archive_time_on_target
         __props__.__dict__["compartment_id"] = compartment_id
         __props__.__dict__["defined_tags"] = defined_tags
@@ -878,6 +1012,10 @@ class AuditTrailManagement(pulumi.CustomResource):
         __props__.__dict__["freeform_tags"] = freeform_tags
         __props__.__dict__["is_auto_purge_enabled"] = is_auto_purge_enabled
         __props__.__dict__["lifecycle_details"] = lifecycle_details
+        __props__.__dict__["peer_target_database_key"] = peer_target_database_key
+        __props__.__dict__["purge_job_details"] = purge_job_details
+        __props__.__dict__["purge_job_status"] = purge_job_status
+        __props__.__dict__["purge_job_time"] = purge_job_time
         __props__.__dict__["resume_trigger"] = resume_trigger
         __props__.__dict__["start_trigger"] = start_trigger
         __props__.__dict__["state"] = state
@@ -885,10 +1023,12 @@ class AuditTrailManagement(pulumi.CustomResource):
         __props__.__dict__["stop_trigger"] = stop_trigger
         __props__.__dict__["system_tags"] = system_tags
         __props__.__dict__["target_id"] = target_id
+        __props__.__dict__["target_type"] = target_type
         __props__.__dict__["time_created"] = time_created
         __props__.__dict__["time_last_collected"] = time_last_collected
         __props__.__dict__["time_updated"] = time_updated
         __props__.__dict__["trail_location"] = trail_location
+        __props__.__dict__["trail_source"] = trail_source
         __props__.__dict__["work_request_id"] = work_request_id
         return AuditTrailManagement(resource_name, opts=opts, __props__=__props__)
 
@@ -897,6 +1037,7 @@ class AuditTrailManagement(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             audit_collection_start_time: pulumi.Input[Optional[_builtins.str]] = None,
             audit_profile_id: pulumi.Input[Optional[_builtins.str]] = None,
+            audit_trail_id: pulumi.Input[Optional[_builtins.str]] = None,
             can_update_last_archive_time_on_target: pulumi.Input[Optional[_builtins.bool]] = None,
             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -905,6 +1046,10 @@ class AuditTrailManagement(pulumi.CustomResource):
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             is_auto_purge_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
+            peer_target_database_key: pulumi.Input[Optional[_builtins.int]] = None,
+            purge_job_details: pulumi.Input[Optional[_builtins.str]] = None,
+            purge_job_status: pulumi.Input[Optional[_builtins.str]] = None,
+            purge_job_time: pulumi.Input[Optional[_builtins.str]] = None,
             resume_trigger: pulumi.Input[Optional[_builtins.bool]] = None,
             start_trigger: pulumi.Input[Optional[_builtins.bool]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
@@ -912,14 +1057,17 @@ class AuditTrailManagement(pulumi.CustomResource):
             stop_trigger: pulumi.Input[Optional[_builtins.bool]] = None,
             system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             target_id: pulumi.Input[Optional[_builtins.str]] = None,
+            target_type: pulumi.Input[Optional[_builtins.str]] = None,
             time_created: pulumi.Input[Optional[_builtins.str]] = None,
             time_last_collected: pulumi.Input[Optional[_builtins.str]] = None,
             time_updated: pulumi.Input[Optional[_builtins.str]] = None,
             trail_location: pulumi.Input[Optional[_builtins.str]] = None,
+            trail_source: pulumi.Input[Optional[_builtins.str]] = None,
             work_request_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["auditCollectionStartTime"] = audit_collection_start_time
         __props__["auditProfileId"] = audit_profile_id
+        __props__["auditTrailId"] = audit_trail_id
         __props__["canUpdateLastArchiveTimeOnTarget"] = can_update_last_archive_time_on_target
         __props__["compartmentId"] = compartment_id
         __props__["definedTags"] = defined_tags
@@ -928,6 +1076,10 @@ class AuditTrailManagement(pulumi.CustomResource):
         __props__["freeformTags"] = freeform_tags
         __props__["isAutoPurgeEnabled"] = is_auto_purge_enabled
         __props__["lifecycleDetails"] = lifecycle_details
+        __props__["peerTargetDatabaseKey"] = peer_target_database_key
+        __props__["purgeJobDetails"] = purge_job_details
+        __props__["purgeJobStatus"] = purge_job_status
+        __props__["purgeJobTime"] = purge_job_time
         __props__["resumeTrigger"] = resume_trigger
         __props__["startTrigger"] = start_trigger
         __props__["state"] = state
@@ -935,10 +1087,12 @@ class AuditTrailManagement(pulumi.CustomResource):
         __props__["stopTrigger"] = stop_trigger
         __props__["systemTags"] = system_tags
         __props__["targetId"] = target_id
+        __props__["targetType"] = target_type
         __props__["timeCreated"] = time_created
         __props__["timeLastCollected"] = time_last_collected
         __props__["timeUpdated"] = time_updated
         __props__["trailLocation"] = trail_location
+        __props__["trailSource"] = trail_source
         __props__["workRequestId"] = work_request_id
         return pulumi.runtime.exists_resource(None, 'oci:DataSafe/auditTrailManagement:AuditTrailManagement', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -960,6 +1114,14 @@ class AuditTrailManagement(pulumi.CustomResource):
         The OCID of the  parent audit.
         """
         return pulumi.get(self, "audit_profile_id")
+
+    @_builtins.property
+    @pulumi.getter(name="auditTrailId")
+    def audit_trail_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The OCID of the audit trail.
+        """
+        return pulumi.get(self, "audit_trail_id")
 
     @_builtins.property
     @pulumi.getter(name="canUpdateLastArchiveTimeOnTarget")
@@ -1026,6 +1188,38 @@ class AuditTrailManagement(pulumi.CustomResource):
         return pulumi.get(self, "lifecycle_details")
 
     @_builtins.property
+    @pulumi.getter(name="peerTargetDatabaseKey")
+    def peer_target_database_key(self) -> pulumi.Output[_builtins.int]:
+        """
+        The secondary id assigned for the peer database registered with Data Safe.
+        """
+        return pulumi.get(self, "peer_target_database_key")
+
+    @_builtins.property
+    @pulumi.getter(name="purgeJobDetails")
+    def purge_job_details(self) -> pulumi.Output[_builtins.str]:
+        """
+        The details of the audit trail purge job that ran at the time specified by `purge_job_time`.
+        """
+        return pulumi.get(self, "purge_job_details")
+
+    @_builtins.property
+    @pulumi.getter(name="purgeJobStatus")
+    def purge_job_status(self) -> pulumi.Output[_builtins.str]:
+        """
+        The current status of the audit trail purge job.
+        """
+        return pulumi.get(self, "purge_job_status")
+
+    @_builtins.property
+    @pulumi.getter(name="purgeJobTime")
+    def purge_job_time(self) -> pulumi.Output[_builtins.str]:
+        """
+        The date and time of the last purge job, in the format defined by RFC3339.
+        """
+        return pulumi.get(self, "purge_job_time")
+
+    @_builtins.property
     @pulumi.getter(name="resumeTrigger")
     def resume_trigger(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
@@ -1082,6 +1276,14 @@ class AuditTrailManagement(pulumi.CustomResource):
         return pulumi.get(self, "target_id")
 
     @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        The resource type that is represented by the audit trail.
+        """
+        return pulumi.get(self, "target_type")
+
+    @_builtins.property
     @pulumi.getter(name="timeCreated")
     def time_created(self) -> pulumi.Output[_builtins.str]:
         """
@@ -1112,6 +1314,14 @@ class AuditTrailManagement(pulumi.CustomResource):
         An audit trail location represents the source of audit records that provides documentary evidence of the sequence of activities in the target database.
         """
         return pulumi.get(self, "trail_location")
+
+    @_builtins.property
+    @pulumi.getter(name="trailSource")
+    def trail_source(self) -> pulumi.Output[_builtins.str]:
+        """
+        The underlying source of unified audit trail.
+        """
+        return pulumi.get(self, "trail_source")
 
     @_builtins.property
     @pulumi.getter(name="workRequestId")

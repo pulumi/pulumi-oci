@@ -5648,7 +5648,7 @@ func (o AutonomousDatabaseAutonomousDatabaseMaintenanceWindowDayOfWeekPtrOutput)
 }
 
 type AutonomousDatabaseBackupBackupDestinationDetails struct {
-	// Defines the automatic and manual backup retention policy for the Autonomous Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
+	// Defines the automatic and manual backup retention policy for the Autonomous AI Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
 	BackupRetentionPolicyOnTerminate *string `pulumi:"backupRetentionPolicyOnTerminate"`
 	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the backup destination.
 	Id *string `pulumi:"id"`
@@ -5680,7 +5680,7 @@ type AutonomousDatabaseBackupBackupDestinationDetailsInput interface {
 }
 
 type AutonomousDatabaseBackupBackupDestinationDetailsArgs struct {
-	// Defines the automatic and manual backup retention policy for the Autonomous Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
+	// Defines the automatic and manual backup retention policy for the Autonomous AI Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
 	BackupRetentionPolicyOnTerminate pulumi.StringPtrInput `pulumi:"backupRetentionPolicyOnTerminate"`
 	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the backup destination.
 	Id pulumi.StringPtrInput `pulumi:"id"`
@@ -5777,7 +5777,7 @@ func (o AutonomousDatabaseBackupBackupDestinationDetailsOutput) ToAutonomousData
 	}).(AutonomousDatabaseBackupBackupDestinationDetailsPtrOutput)
 }
 
-// Defines the automatic and manual backup retention policy for the Autonomous Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
+// Defines the automatic and manual backup retention policy for the Autonomous AI Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
 func (o AutonomousDatabaseBackupBackupDestinationDetailsOutput) BackupRetentionPolicyOnTerminate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AutonomousDatabaseBackupBackupDestinationDetails) *string {
 		return v.BackupRetentionPolicyOnTerminate
@@ -5848,7 +5848,7 @@ func (o AutonomousDatabaseBackupBackupDestinationDetailsPtrOutput) Elem() Autono
 	}).(AutonomousDatabaseBackupBackupDestinationDetailsOutput)
 }
 
-// Defines the automatic and manual backup retention policy for the Autonomous Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
+// Defines the automatic and manual backup retention policy for the Autonomous AI Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
 func (o AutonomousDatabaseBackupBackupDestinationDetailsPtrOutput) BackupRetentionPolicyOnTerminate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AutonomousDatabaseBackupBackupDestinationDetails) *string {
 		if v == nil {
@@ -6047,17 +6047,19 @@ type AutonomousDatabaseBackupSourceDatabaseDetail struct {
 	AutonomousContainerDatabaseDstFileVersion *string `pulumi:"autonomousContainerDatabaseDstFileVersion"`
 	// Autonomous Container Database name.
 	AutonomousContainerDatabaseName *string `pulumi:"autonomousContainerDatabaseName"`
-	// Customer Contacts for the Autonomous Database.
+	// Customer Contacts for the Autonomous AI Database.
 	AutonomousDatabaseCustomerContacts []AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContact `pulumi:"autonomousDatabaseCustomerContacts"`
-	// Autonomous Database's name.
+	// Autonomous AI Database's name.
 	AutonomousDatabaseName *string `pulumi:"autonomousDatabaseName"`
 	// Autonomous VM cluster's user-friendly name.
 	AutonomousVmClusterDisplayName *string `pulumi:"autonomousVmClusterDisplayName"`
-	// The Autonomous Database workload type. The following values are valid:
-	// * OLTP - indicates an Autonomous Transaction Processing database
-	// * DW - indicates an Autonomous Data Warehouse database
-	// * AJD - indicates an Autonomous JSON Database
-	// * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+	// The Autonomous AI Database workload type. The following values are valid:
+	// * OLTP - indicates an Autonomous AI Transaction Processing database
+	// * DW - indicates an Autonomous AI Lakehouse database
+	// * AJD - indicates an Autonomous AI JSON Database
+	// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+	// * LH - indicates an Oracle Autonomous AI Lakehouse database
+	// * VEC - indicates an Autonomous AI Vector Database
 	DbWorkload *string `pulumi:"dbWorkload"`
 }
 
@@ -6081,17 +6083,19 @@ type AutonomousDatabaseBackupSourceDatabaseDetailArgs struct {
 	AutonomousContainerDatabaseDstFileVersion pulumi.StringPtrInput `pulumi:"autonomousContainerDatabaseDstFileVersion"`
 	// Autonomous Container Database name.
 	AutonomousContainerDatabaseName pulumi.StringPtrInput `pulumi:"autonomousContainerDatabaseName"`
-	// Customer Contacts for the Autonomous Database.
+	// Customer Contacts for the Autonomous AI Database.
 	AutonomousDatabaseCustomerContacts AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContactArrayInput `pulumi:"autonomousDatabaseCustomerContacts"`
-	// Autonomous Database's name.
+	// Autonomous AI Database's name.
 	AutonomousDatabaseName pulumi.StringPtrInput `pulumi:"autonomousDatabaseName"`
 	// Autonomous VM cluster's user-friendly name.
 	AutonomousVmClusterDisplayName pulumi.StringPtrInput `pulumi:"autonomousVmClusterDisplayName"`
-	// The Autonomous Database workload type. The following values are valid:
-	// * OLTP - indicates an Autonomous Transaction Processing database
-	// * DW - indicates an Autonomous Data Warehouse database
-	// * AJD - indicates an Autonomous JSON Database
-	// * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+	// The Autonomous AI Database workload type. The following values are valid:
+	// * OLTP - indicates an Autonomous AI Transaction Processing database
+	// * DW - indicates an Autonomous AI Lakehouse database
+	// * AJD - indicates an Autonomous AI JSON Database
+	// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+	// * LH - indicates an Oracle Autonomous AI Lakehouse database
+	// * VEC - indicates an Autonomous AI Vector Database
 	DbWorkload pulumi.StringPtrInput `pulumi:"dbWorkload"`
 }
 
@@ -6172,14 +6176,14 @@ func (o AutonomousDatabaseBackupSourceDatabaseDetailOutput) AutonomousContainerD
 	return o.ApplyT(func(v AutonomousDatabaseBackupSourceDatabaseDetail) *string { return v.AutonomousContainerDatabaseName }).(pulumi.StringPtrOutput)
 }
 
-// Customer Contacts for the Autonomous Database.
+// Customer Contacts for the Autonomous AI Database.
 func (o AutonomousDatabaseBackupSourceDatabaseDetailOutput) AutonomousDatabaseCustomerContacts() AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContactArrayOutput {
 	return o.ApplyT(func(v AutonomousDatabaseBackupSourceDatabaseDetail) []AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContact {
 		return v.AutonomousDatabaseCustomerContacts
 	}).(AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContactArrayOutput)
 }
 
-// Autonomous Database's name.
+// Autonomous AI Database's name.
 func (o AutonomousDatabaseBackupSourceDatabaseDetailOutput) AutonomousDatabaseName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AutonomousDatabaseBackupSourceDatabaseDetail) *string { return v.AutonomousDatabaseName }).(pulumi.StringPtrOutput)
 }
@@ -6189,11 +6193,13 @@ func (o AutonomousDatabaseBackupSourceDatabaseDetailOutput) AutonomousVmClusterD
 	return o.ApplyT(func(v AutonomousDatabaseBackupSourceDatabaseDetail) *string { return v.AutonomousVmClusterDisplayName }).(pulumi.StringPtrOutput)
 }
 
-// The Autonomous Database workload type. The following values are valid:
-// * OLTP - indicates an Autonomous Transaction Processing database
-// * DW - indicates an Autonomous Data Warehouse database
-// * AJD - indicates an Autonomous JSON Database
-// * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+// The Autonomous AI Database workload type. The following values are valid:
+// * OLTP - indicates an Autonomous AI Transaction Processing database
+// * DW - indicates an Autonomous AI Lakehouse database
+// * AJD - indicates an Autonomous AI JSON Database
+// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+// * LH - indicates an Oracle Autonomous AI Lakehouse database
+// * VEC - indicates an Autonomous AI Vector Database
 func (o AutonomousDatabaseBackupSourceDatabaseDetailOutput) DbWorkload() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AutonomousDatabaseBackupSourceDatabaseDetail) *string { return v.DbWorkload }).(pulumi.StringPtrOutput)
 }
@@ -10269,6 +10275,200 @@ func (o AutonomousDatabaseVanityUrlDetailArrayOutput) Index(i pulumi.IntInput) A
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AutonomousDatabaseVanityUrlDetail {
 		return vs[0].([]AutonomousDatabaseVanityUrlDetail)[vs[1].(int)]
 	}).(AutonomousDatabaseVanityUrlDetailOutput)
+}
+
+type AutonomousDatabaseVectorUserConfig struct {
+	// The password for the vector user. It must be 12–30 characters long and include at least one uppercase letter, lowercase letter, and number. It cannot contain a double quote (`"`) or the username `admin` in any casing. Do not set this with `secretId` or `secretVersionNumber`.
+	Password *string `pulumi:"password"`
+	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure Vault secret that contains the vector-user password. Do not set this with `password`.
+	SecretId *string `pulumi:"secretId"`
+	// The version of `secretId` to use. If omitted, the latest version is used. Do not set this with `password`.
+	SecretVersionNumber *int `pulumi:"secretVersionNumber"`
+	// The vector-user name.
+	Username *string `pulumi:"username"`
+}
+
+// AutonomousDatabaseVectorUserConfigInput is an input type that accepts AutonomousDatabaseVectorUserConfigArgs and AutonomousDatabaseVectorUserConfigOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseVectorUserConfigInput` via:
+//
+//	AutonomousDatabaseVectorUserConfigArgs{...}
+type AutonomousDatabaseVectorUserConfigInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseVectorUserConfigOutput() AutonomousDatabaseVectorUserConfigOutput
+	ToAutonomousDatabaseVectorUserConfigOutputWithContext(context.Context) AutonomousDatabaseVectorUserConfigOutput
+}
+
+type AutonomousDatabaseVectorUserConfigArgs struct {
+	// The password for the vector user. It must be 12–30 characters long and include at least one uppercase letter, lowercase letter, and number. It cannot contain a double quote (`"`) or the username `admin` in any casing. Do not set this with `secretId` or `secretVersionNumber`.
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure Vault secret that contains the vector-user password. Do not set this with `password`.
+	SecretId pulumi.StringPtrInput `pulumi:"secretId"`
+	// The version of `secretId` to use. If omitted, the latest version is used. Do not set this with `password`.
+	SecretVersionNumber pulumi.IntPtrInput `pulumi:"secretVersionNumber"`
+	// The vector-user name.
+	Username pulumi.StringPtrInput `pulumi:"username"`
+}
+
+func (AutonomousDatabaseVectorUserConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseVectorUserConfig)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseVectorUserConfigArgs) ToAutonomousDatabaseVectorUserConfigOutput() AutonomousDatabaseVectorUserConfigOutput {
+	return i.ToAutonomousDatabaseVectorUserConfigOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseVectorUserConfigArgs) ToAutonomousDatabaseVectorUserConfigOutputWithContext(ctx context.Context) AutonomousDatabaseVectorUserConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseVectorUserConfigOutput)
+}
+
+func (i AutonomousDatabaseVectorUserConfigArgs) ToAutonomousDatabaseVectorUserConfigPtrOutput() AutonomousDatabaseVectorUserConfigPtrOutput {
+	return i.ToAutonomousDatabaseVectorUserConfigPtrOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseVectorUserConfigArgs) ToAutonomousDatabaseVectorUserConfigPtrOutputWithContext(ctx context.Context) AutonomousDatabaseVectorUserConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseVectorUserConfigOutput).ToAutonomousDatabaseVectorUserConfigPtrOutputWithContext(ctx)
+}
+
+// AutonomousDatabaseVectorUserConfigPtrInput is an input type that accepts AutonomousDatabaseVectorUserConfigArgs, AutonomousDatabaseVectorUserConfigPtr and AutonomousDatabaseVectorUserConfigPtrOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseVectorUserConfigPtrInput` via:
+//
+//	        AutonomousDatabaseVectorUserConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutonomousDatabaseVectorUserConfigPtrInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseVectorUserConfigPtrOutput() AutonomousDatabaseVectorUserConfigPtrOutput
+	ToAutonomousDatabaseVectorUserConfigPtrOutputWithContext(context.Context) AutonomousDatabaseVectorUserConfigPtrOutput
+}
+
+type autonomousDatabaseVectorUserConfigPtrType AutonomousDatabaseVectorUserConfigArgs
+
+func AutonomousDatabaseVectorUserConfigPtr(v *AutonomousDatabaseVectorUserConfigArgs) AutonomousDatabaseVectorUserConfigPtrInput {
+	return (*autonomousDatabaseVectorUserConfigPtrType)(v)
+}
+
+func (*autonomousDatabaseVectorUserConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseVectorUserConfig)(nil)).Elem()
+}
+
+func (i *autonomousDatabaseVectorUserConfigPtrType) ToAutonomousDatabaseVectorUserConfigPtrOutput() AutonomousDatabaseVectorUserConfigPtrOutput {
+	return i.ToAutonomousDatabaseVectorUserConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *autonomousDatabaseVectorUserConfigPtrType) ToAutonomousDatabaseVectorUserConfigPtrOutputWithContext(ctx context.Context) AutonomousDatabaseVectorUserConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseVectorUserConfigPtrOutput)
+}
+
+type AutonomousDatabaseVectorUserConfigOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseVectorUserConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseVectorUserConfig)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseVectorUserConfigOutput) ToAutonomousDatabaseVectorUserConfigOutput() AutonomousDatabaseVectorUserConfigOutput {
+	return o
+}
+
+func (o AutonomousDatabaseVectorUserConfigOutput) ToAutonomousDatabaseVectorUserConfigOutputWithContext(ctx context.Context) AutonomousDatabaseVectorUserConfigOutput {
+	return o
+}
+
+func (o AutonomousDatabaseVectorUserConfigOutput) ToAutonomousDatabaseVectorUserConfigPtrOutput() AutonomousDatabaseVectorUserConfigPtrOutput {
+	return o.ToAutonomousDatabaseVectorUserConfigPtrOutputWithContext(context.Background())
+}
+
+func (o AutonomousDatabaseVectorUserConfigOutput) ToAutonomousDatabaseVectorUserConfigPtrOutputWithContext(ctx context.Context) AutonomousDatabaseVectorUserConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutonomousDatabaseVectorUserConfig) *AutonomousDatabaseVectorUserConfig {
+		return &v
+	}).(AutonomousDatabaseVectorUserConfigPtrOutput)
+}
+
+// The password for the vector user. It must be 12–30 characters long and include at least one uppercase letter, lowercase letter, and number. It cannot contain a double quote (`"`) or the username `admin` in any casing. Do not set this with `secretId` or `secretVersionNumber`.
+func (o AutonomousDatabaseVectorUserConfigOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseVectorUserConfig) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure Vault secret that contains the vector-user password. Do not set this with `password`.
+func (o AutonomousDatabaseVectorUserConfigOutput) SecretId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseVectorUserConfig) *string { return v.SecretId }).(pulumi.StringPtrOutput)
+}
+
+// The version of `secretId` to use. If omitted, the latest version is used. Do not set this with `password`.
+func (o AutonomousDatabaseVectorUserConfigOutput) SecretVersionNumber() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseVectorUserConfig) *int { return v.SecretVersionNumber }).(pulumi.IntPtrOutput)
+}
+
+// The vector-user name.
+func (o AutonomousDatabaseVectorUserConfigOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseVectorUserConfig) *string { return v.Username }).(pulumi.StringPtrOutput)
+}
+
+type AutonomousDatabaseVectorUserConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseVectorUserConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseVectorUserConfig)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseVectorUserConfigPtrOutput) ToAutonomousDatabaseVectorUserConfigPtrOutput() AutonomousDatabaseVectorUserConfigPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseVectorUserConfigPtrOutput) ToAutonomousDatabaseVectorUserConfigPtrOutputWithContext(ctx context.Context) AutonomousDatabaseVectorUserConfigPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseVectorUserConfigPtrOutput) Elem() AutonomousDatabaseVectorUserConfigOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseVectorUserConfig) AutonomousDatabaseVectorUserConfig {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseVectorUserConfig
+		return ret
+	}).(AutonomousDatabaseVectorUserConfigOutput)
+}
+
+// The password for the vector user. It must be 12–30 characters long and include at least one uppercase letter, lowercase letter, and number. It cannot contain a double quote (`"`) or the username `admin` in any casing. Do not set this with `secretId` or `secretVersionNumber`.
+func (o AutonomousDatabaseVectorUserConfigPtrOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseVectorUserConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Password
+	}).(pulumi.StringPtrOutput)
+}
+
+// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure Vault secret that contains the vector-user password. Do not set this with `password`.
+func (o AutonomousDatabaseVectorUserConfigPtrOutput) SecretId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseVectorUserConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SecretId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The version of `secretId` to use. If omitted, the latest version is used. Do not set this with `password`.
+func (o AutonomousDatabaseVectorUserConfigPtrOutput) SecretVersionNumber() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseVectorUserConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SecretVersionNumber
+	}).(pulumi.IntPtrOutput)
+}
+
+// The vector-user name.
+func (o AutonomousDatabaseVectorUserConfigPtrOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseVectorUserConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Username
+	}).(pulumi.StringPtrOutput)
 }
 
 type AutonomousExadataInfrastructureMaintenanceWindow struct {
@@ -38619,6 +38819,253 @@ func (o PluggableDatabaseRefreshableCloneConfigArrayOutput) Index(i pulumi.IntIn
 	}).(PluggableDatabaseRefreshableCloneConfigOutput)
 }
 
+type PluggableDatabaseWorkloadIdentityConfig struct {
+	// (Updatable) Zero or more cloud provider workload identity configurations for this PDB.
+	ProviderConfigs []PluggableDatabaseWorkloadIdentityConfigProviderConfig `pulumi:"providerConfigs"`
+}
+
+// PluggableDatabaseWorkloadIdentityConfigInput is an input type that accepts PluggableDatabaseWorkloadIdentityConfigArgs and PluggableDatabaseWorkloadIdentityConfigOutput values.
+// You can construct a concrete instance of `PluggableDatabaseWorkloadIdentityConfigInput` via:
+//
+//	PluggableDatabaseWorkloadIdentityConfigArgs{...}
+type PluggableDatabaseWorkloadIdentityConfigInput interface {
+	pulumi.Input
+
+	ToPluggableDatabaseWorkloadIdentityConfigOutput() PluggableDatabaseWorkloadIdentityConfigOutput
+	ToPluggableDatabaseWorkloadIdentityConfigOutputWithContext(context.Context) PluggableDatabaseWorkloadIdentityConfigOutput
+}
+
+type PluggableDatabaseWorkloadIdentityConfigArgs struct {
+	// (Updatable) Zero or more cloud provider workload identity configurations for this PDB.
+	ProviderConfigs PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayInput `pulumi:"providerConfigs"`
+}
+
+func (PluggableDatabaseWorkloadIdentityConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PluggableDatabaseWorkloadIdentityConfig)(nil)).Elem()
+}
+
+func (i PluggableDatabaseWorkloadIdentityConfigArgs) ToPluggableDatabaseWorkloadIdentityConfigOutput() PluggableDatabaseWorkloadIdentityConfigOutput {
+	return i.ToPluggableDatabaseWorkloadIdentityConfigOutputWithContext(context.Background())
+}
+
+func (i PluggableDatabaseWorkloadIdentityConfigArgs) ToPluggableDatabaseWorkloadIdentityConfigOutputWithContext(ctx context.Context) PluggableDatabaseWorkloadIdentityConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PluggableDatabaseWorkloadIdentityConfigOutput)
+}
+
+func (i PluggableDatabaseWorkloadIdentityConfigArgs) ToPluggableDatabaseWorkloadIdentityConfigPtrOutput() PluggableDatabaseWorkloadIdentityConfigPtrOutput {
+	return i.ToPluggableDatabaseWorkloadIdentityConfigPtrOutputWithContext(context.Background())
+}
+
+func (i PluggableDatabaseWorkloadIdentityConfigArgs) ToPluggableDatabaseWorkloadIdentityConfigPtrOutputWithContext(ctx context.Context) PluggableDatabaseWorkloadIdentityConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PluggableDatabaseWorkloadIdentityConfigOutput).ToPluggableDatabaseWorkloadIdentityConfigPtrOutputWithContext(ctx)
+}
+
+// PluggableDatabaseWorkloadIdentityConfigPtrInput is an input type that accepts PluggableDatabaseWorkloadIdentityConfigArgs, PluggableDatabaseWorkloadIdentityConfigPtr and PluggableDatabaseWorkloadIdentityConfigPtrOutput values.
+// You can construct a concrete instance of `PluggableDatabaseWorkloadIdentityConfigPtrInput` via:
+//
+//	        PluggableDatabaseWorkloadIdentityConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type PluggableDatabaseWorkloadIdentityConfigPtrInput interface {
+	pulumi.Input
+
+	ToPluggableDatabaseWorkloadIdentityConfigPtrOutput() PluggableDatabaseWorkloadIdentityConfigPtrOutput
+	ToPluggableDatabaseWorkloadIdentityConfigPtrOutputWithContext(context.Context) PluggableDatabaseWorkloadIdentityConfigPtrOutput
+}
+
+type pluggableDatabaseWorkloadIdentityConfigPtrType PluggableDatabaseWorkloadIdentityConfigArgs
+
+func PluggableDatabaseWorkloadIdentityConfigPtr(v *PluggableDatabaseWorkloadIdentityConfigArgs) PluggableDatabaseWorkloadIdentityConfigPtrInput {
+	return (*pluggableDatabaseWorkloadIdentityConfigPtrType)(v)
+}
+
+func (*pluggableDatabaseWorkloadIdentityConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PluggableDatabaseWorkloadIdentityConfig)(nil)).Elem()
+}
+
+func (i *pluggableDatabaseWorkloadIdentityConfigPtrType) ToPluggableDatabaseWorkloadIdentityConfigPtrOutput() PluggableDatabaseWorkloadIdentityConfigPtrOutput {
+	return i.ToPluggableDatabaseWorkloadIdentityConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *pluggableDatabaseWorkloadIdentityConfigPtrType) ToPluggableDatabaseWorkloadIdentityConfigPtrOutputWithContext(ctx context.Context) PluggableDatabaseWorkloadIdentityConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PluggableDatabaseWorkloadIdentityConfigPtrOutput)
+}
+
+type PluggableDatabaseWorkloadIdentityConfigOutput struct{ *pulumi.OutputState }
+
+func (PluggableDatabaseWorkloadIdentityConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PluggableDatabaseWorkloadIdentityConfig)(nil)).Elem()
+}
+
+func (o PluggableDatabaseWorkloadIdentityConfigOutput) ToPluggableDatabaseWorkloadIdentityConfigOutput() PluggableDatabaseWorkloadIdentityConfigOutput {
+	return o
+}
+
+func (o PluggableDatabaseWorkloadIdentityConfigOutput) ToPluggableDatabaseWorkloadIdentityConfigOutputWithContext(ctx context.Context) PluggableDatabaseWorkloadIdentityConfigOutput {
+	return o
+}
+
+func (o PluggableDatabaseWorkloadIdentityConfigOutput) ToPluggableDatabaseWorkloadIdentityConfigPtrOutput() PluggableDatabaseWorkloadIdentityConfigPtrOutput {
+	return o.ToPluggableDatabaseWorkloadIdentityConfigPtrOutputWithContext(context.Background())
+}
+
+func (o PluggableDatabaseWorkloadIdentityConfigOutput) ToPluggableDatabaseWorkloadIdentityConfigPtrOutputWithContext(ctx context.Context) PluggableDatabaseWorkloadIdentityConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PluggableDatabaseWorkloadIdentityConfig) *PluggableDatabaseWorkloadIdentityConfig {
+		return &v
+	}).(PluggableDatabaseWorkloadIdentityConfigPtrOutput)
+}
+
+// (Updatable) Zero or more cloud provider workload identity configurations for this PDB.
+func (o PluggableDatabaseWorkloadIdentityConfigOutput) ProviderConfigs() PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return o.ApplyT(func(v PluggableDatabaseWorkloadIdentityConfig) []PluggableDatabaseWorkloadIdentityConfigProviderConfig {
+		return v.ProviderConfigs
+	}).(PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput)
+}
+
+type PluggableDatabaseWorkloadIdentityConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (PluggableDatabaseWorkloadIdentityConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PluggableDatabaseWorkloadIdentityConfig)(nil)).Elem()
+}
+
+func (o PluggableDatabaseWorkloadIdentityConfigPtrOutput) ToPluggableDatabaseWorkloadIdentityConfigPtrOutput() PluggableDatabaseWorkloadIdentityConfigPtrOutput {
+	return o
+}
+
+func (o PluggableDatabaseWorkloadIdentityConfigPtrOutput) ToPluggableDatabaseWorkloadIdentityConfigPtrOutputWithContext(ctx context.Context) PluggableDatabaseWorkloadIdentityConfigPtrOutput {
+	return o
+}
+
+func (o PluggableDatabaseWorkloadIdentityConfigPtrOutput) Elem() PluggableDatabaseWorkloadIdentityConfigOutput {
+	return o.ApplyT(func(v *PluggableDatabaseWorkloadIdentityConfig) PluggableDatabaseWorkloadIdentityConfig {
+		if v != nil {
+			return *v
+		}
+		var ret PluggableDatabaseWorkloadIdentityConfig
+		return ret
+	}).(PluggableDatabaseWorkloadIdentityConfigOutput)
+}
+
+// (Updatable) Zero or more cloud provider workload identity configurations for this PDB.
+func (o PluggableDatabaseWorkloadIdentityConfigPtrOutput) ProviderConfigs() PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return o.ApplyT(func(v *PluggableDatabaseWorkloadIdentityConfig) []PluggableDatabaseWorkloadIdentityConfigProviderConfig {
+		if v == nil {
+			return nil
+		}
+		return v.ProviderConfigs
+	}).(PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput)
+}
+
+type PluggableDatabaseWorkloadIdentityConfigProviderConfig struct {
+	// (Updatable) Whether workload identity configuration must be enabled or not.
+	DesiredState string `pulumi:"desiredState"`
+	// (Updatable) Cloud provider for the workload identity configuration.
+	PluggableDatabaseProvider string `pulumi:"pluggableDatabaseProvider"`
+}
+
+// PluggableDatabaseWorkloadIdentityConfigProviderConfigInput is an input type that accepts PluggableDatabaseWorkloadIdentityConfigProviderConfigArgs and PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput values.
+// You can construct a concrete instance of `PluggableDatabaseWorkloadIdentityConfigProviderConfigInput` via:
+//
+//	PluggableDatabaseWorkloadIdentityConfigProviderConfigArgs{...}
+type PluggableDatabaseWorkloadIdentityConfigProviderConfigInput interface {
+	pulumi.Input
+
+	ToPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput() PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput
+	ToPluggableDatabaseWorkloadIdentityConfigProviderConfigOutputWithContext(context.Context) PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput
+}
+
+type PluggableDatabaseWorkloadIdentityConfigProviderConfigArgs struct {
+	// (Updatable) Whether workload identity configuration must be enabled or not.
+	DesiredState pulumi.StringInput `pulumi:"desiredState"`
+	// (Updatable) Cloud provider for the workload identity configuration.
+	PluggableDatabaseProvider pulumi.StringInput `pulumi:"pluggableDatabaseProvider"`
+}
+
+func (PluggableDatabaseWorkloadIdentityConfigProviderConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PluggableDatabaseWorkloadIdentityConfigProviderConfig)(nil)).Elem()
+}
+
+func (i PluggableDatabaseWorkloadIdentityConfigProviderConfigArgs) ToPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput() PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput {
+	return i.ToPluggableDatabaseWorkloadIdentityConfigProviderConfigOutputWithContext(context.Background())
+}
+
+func (i PluggableDatabaseWorkloadIdentityConfigProviderConfigArgs) ToPluggableDatabaseWorkloadIdentityConfigProviderConfigOutputWithContext(ctx context.Context) PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput)
+}
+
+// PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayInput is an input type that accepts PluggableDatabaseWorkloadIdentityConfigProviderConfigArray and PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput values.
+// You can construct a concrete instance of `PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayInput` via:
+//
+//	PluggableDatabaseWorkloadIdentityConfigProviderConfigArray{ PluggableDatabaseWorkloadIdentityConfigProviderConfigArgs{...} }
+type PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayInput interface {
+	pulumi.Input
+
+	ToPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput() PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput
+	ToPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutputWithContext(context.Context) PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput
+}
+
+type PluggableDatabaseWorkloadIdentityConfigProviderConfigArray []PluggableDatabaseWorkloadIdentityConfigProviderConfigInput
+
+func (PluggableDatabaseWorkloadIdentityConfigProviderConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PluggableDatabaseWorkloadIdentityConfigProviderConfig)(nil)).Elem()
+}
+
+func (i PluggableDatabaseWorkloadIdentityConfigProviderConfigArray) ToPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput() PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return i.ToPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutputWithContext(context.Background())
+}
+
+func (i PluggableDatabaseWorkloadIdentityConfigProviderConfigArray) ToPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutputWithContext(ctx context.Context) PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput)
+}
+
+type PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput struct{ *pulumi.OutputState }
+
+func (PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PluggableDatabaseWorkloadIdentityConfigProviderConfig)(nil)).Elem()
+}
+
+func (o PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput) ToPluggableDatabaseWorkloadIdentityConfigProviderConfigOutput() PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput {
+	return o
+}
+
+func (o PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput) ToPluggableDatabaseWorkloadIdentityConfigProviderConfigOutputWithContext(ctx context.Context) PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput {
+	return o
+}
+
+// (Updatable) Whether workload identity configuration must be enabled or not.
+func (o PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput) DesiredState() pulumi.StringOutput {
+	return o.ApplyT(func(v PluggableDatabaseWorkloadIdentityConfigProviderConfig) string { return v.DesiredState }).(pulumi.StringOutput)
+}
+
+// (Updatable) Cloud provider for the workload identity configuration.
+func (o PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput) PluggableDatabaseProvider() pulumi.StringOutput {
+	return o.ApplyT(func(v PluggableDatabaseWorkloadIdentityConfigProviderConfig) string {
+		return v.PluggableDatabaseProvider
+	}).(pulumi.StringOutput)
+}
+
+type PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PluggableDatabaseWorkloadIdentityConfigProviderConfig)(nil)).Elem()
+}
+
+func (o PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput) ToPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput() PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return o
+}
+
+func (o PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput) ToPluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutputWithContext(ctx context.Context) PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput {
+	return o
+}
+
+func (o PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput) Index(i pulumi.IntInput) PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PluggableDatabaseWorkloadIdentityConfigProviderConfig {
+		return vs[0].([]PluggableDatabaseWorkloadIdentityConfigProviderConfig)[vs[1].(int)]
+	}).(PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput)
+}
+
 type PluggableDatabasesLocalCloneConnectionString struct {
 	// All connection strings to use to connect to the pluggable database.
 	AllConnectionStrings map[string]string `pulumi:"allConnectionStrings"`
@@ -54874,11 +55321,13 @@ type GetAutonomousDatabaseBackupSourceDatabaseDetail struct {
 	AutonomousDatabaseName string `pulumi:"autonomousDatabaseName"`
 	// Autonomous VM cluster's user-friendly name.
 	AutonomousVmClusterDisplayName string `pulumi:"autonomousVmClusterDisplayName"`
-	// The Autonomous Database workload type. The following values are valid:
-	// * OLTP - indicates an Autonomous Transaction Processing database
-	// * DW - indicates an Autonomous Data Warehouse database
-	// * AJD - indicates an Autonomous JSON Database
-	// * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+	// The Autonomous AI Database workload type. The following values are valid:
+	// * OLTP - indicates an Autonomous AI Transaction Processing database
+	// * DW - indicates an Autonomous AI Lakehouse database
+	// * AJD - indicates an Autonomous AI JSON Database
+	// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+	// * LH - indicates an Oracle Autonomous AI Lakehouse database
+	// * VEC - indicates an Autonomous AI Vector Database
 	DbWorkload string `pulumi:"dbWorkload"`
 }
 
@@ -54908,11 +55357,13 @@ type GetAutonomousDatabaseBackupSourceDatabaseDetailArgs struct {
 	AutonomousDatabaseName pulumi.StringInput `pulumi:"autonomousDatabaseName"`
 	// Autonomous VM cluster's user-friendly name.
 	AutonomousVmClusterDisplayName pulumi.StringInput `pulumi:"autonomousVmClusterDisplayName"`
-	// The Autonomous Database workload type. The following values are valid:
-	// * OLTP - indicates an Autonomous Transaction Processing database
-	// * DW - indicates an Autonomous Data Warehouse database
-	// * AJD - indicates an Autonomous JSON Database
-	// * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+	// The Autonomous AI Database workload type. The following values are valid:
+	// * OLTP - indicates an Autonomous AI Transaction Processing database
+	// * DW - indicates an Autonomous AI Lakehouse database
+	// * AJD - indicates an Autonomous AI JSON Database
+	// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+	// * LH - indicates an Oracle Autonomous AI Lakehouse database
+	// * VEC - indicates an Autonomous AI Vector Database
 	DbWorkload pulumi.StringInput `pulumi:"dbWorkload"`
 }
 
@@ -55014,11 +55465,13 @@ func (o GetAutonomousDatabaseBackupSourceDatabaseDetailOutput) AutonomousVmClust
 	}).(pulumi.StringOutput)
 }
 
-// The Autonomous Database workload type. The following values are valid:
-// * OLTP - indicates an Autonomous Transaction Processing database
-// * DW - indicates an Autonomous Data Warehouse database
-// * AJD - indicates an Autonomous JSON Database
-// * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+// The Autonomous AI Database workload type. The following values are valid:
+// * OLTP - indicates an Autonomous AI Transaction Processing database
+// * DW - indicates an Autonomous AI Lakehouse database
+// * AJD - indicates an Autonomous AI JSON Database
+// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+// * LH - indicates an Oracle Autonomous AI Lakehouse database
+// * VEC - indicates an Autonomous AI Vector Database
 func (o GetAutonomousDatabaseBackupSourceDatabaseDetailOutput) DbWorkload() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutonomousDatabaseBackupSourceDatabaseDetail) string { return v.DbWorkload }).(pulumi.StringOutput)
 }
@@ -55766,11 +56219,13 @@ type GetAutonomousDatabaseBackupsAutonomousDatabaseBackupSourceDatabaseDetail st
 	AutonomousDatabaseName string `pulumi:"autonomousDatabaseName"`
 	// Autonomous VM cluster's user-friendly name.
 	AutonomousVmClusterDisplayName string `pulumi:"autonomousVmClusterDisplayName"`
-	// The Autonomous Database workload type. The following values are valid:
-	// * OLTP - indicates an Autonomous Transaction Processing database
-	// * DW - indicates an Autonomous Data Warehouse database
-	// * AJD - indicates an Autonomous JSON Database
-	// * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+	// The Autonomous AI Database workload type. The following values are valid:
+	// * OLTP - indicates an Autonomous AI Transaction Processing database
+	// * DW - indicates an Autonomous AI Lakehouse database
+	// * AJD - indicates an Autonomous AI JSON Database
+	// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+	// * LH - indicates an Oracle Autonomous AI Lakehouse database
+	// * VEC - indicates an Autonomous AI Vector Database
 	DbWorkload string `pulumi:"dbWorkload"`
 }
 
@@ -55800,11 +56255,13 @@ type GetAutonomousDatabaseBackupsAutonomousDatabaseBackupSourceDatabaseDetailArg
 	AutonomousDatabaseName pulumi.StringInput `pulumi:"autonomousDatabaseName"`
 	// Autonomous VM cluster's user-friendly name.
 	AutonomousVmClusterDisplayName pulumi.StringInput `pulumi:"autonomousVmClusterDisplayName"`
-	// The Autonomous Database workload type. The following values are valid:
-	// * OLTP - indicates an Autonomous Transaction Processing database
-	// * DW - indicates an Autonomous Data Warehouse database
-	// * AJD - indicates an Autonomous JSON Database
-	// * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+	// The Autonomous AI Database workload type. The following values are valid:
+	// * OLTP - indicates an Autonomous AI Transaction Processing database
+	// * DW - indicates an Autonomous AI Lakehouse database
+	// * AJD - indicates an Autonomous AI JSON Database
+	// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+	// * LH - indicates an Oracle Autonomous AI Lakehouse database
+	// * VEC - indicates an Autonomous AI Vector Database
 	DbWorkload pulumi.StringInput `pulumi:"dbWorkload"`
 }
 
@@ -55908,11 +56365,13 @@ func (o GetAutonomousDatabaseBackupsAutonomousDatabaseBackupSourceDatabaseDetail
 	}).(pulumi.StringOutput)
 }
 
-// The Autonomous Database workload type. The following values are valid:
-// * OLTP - indicates an Autonomous Transaction Processing database
-// * DW - indicates an Autonomous Data Warehouse database
-// * AJD - indicates an Autonomous JSON Database
-// * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+// The Autonomous AI Database workload type. The following values are valid:
+// * OLTP - indicates an Autonomous AI Transaction Processing database
+// * DW - indicates an Autonomous AI Lakehouse database
+// * AJD - indicates an Autonomous AI JSON Database
+// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+// * LH - indicates an Oracle Autonomous AI Lakehouse database
+// * VEC - indicates an Autonomous AI Vector Database
 func (o GetAutonomousDatabaseBackupsAutonomousDatabaseBackupSourceDatabaseDetailOutput) DbWorkload() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutonomousDatabaseBackupsAutonomousDatabaseBackupSourceDatabaseDetail) string {
 		return v.DbWorkload
@@ -67008,8 +67467,9 @@ type GetAutonomousDatabasesClonesAutonomousDatabase struct {
 	// * OLTP - indicates an Autonomous AI Transaction Processing database
 	// * DW - indicates an Autonomous AI Lakehouse database
 	// * AJD - indicates an Autonomous AI JSON Database
-	// * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+	// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
 	// * LH - indicates an Oracle Autonomous AI Lakehouse database
+	// * VEC - indicates an Autonomous AI Vector Database
 	DbWorkload string `pulumi:"dbWorkload"`
 	// Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
 	DefinedTags map[string]string `pulumi:"definedTags"`
@@ -67315,8 +67775,9 @@ type GetAutonomousDatabasesClonesAutonomousDatabaseArgs struct {
 	// * OLTP - indicates an Autonomous AI Transaction Processing database
 	// * DW - indicates an Autonomous AI Lakehouse database
 	// * AJD - indicates an Autonomous AI JSON Database
-	// * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+	// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
 	// * LH - indicates an Oracle Autonomous AI Lakehouse database
+	// * VEC - indicates an Autonomous AI Vector Database
 	DbWorkload pulumi.StringInput `pulumi:"dbWorkload"`
 	// Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
 	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
@@ -67789,8 +68250,9 @@ func (o GetAutonomousDatabasesClonesAutonomousDatabaseOutput) DbVersion() pulumi
 // * OLTP - indicates an Autonomous AI Transaction Processing database
 // * DW - indicates an Autonomous AI Lakehouse database
 // * AJD - indicates an Autonomous AI JSON Database
-// * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
 // * LH - indicates an Oracle Autonomous AI Lakehouse database
+// * VEC - indicates an Autonomous AI Vector Database
 func (o GetAutonomousDatabasesClonesAutonomousDatabaseOutput) DbWorkload() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutonomousDatabasesClonesAutonomousDatabase) string { return v.DbWorkload }).(pulumi.StringOutput)
 }
@@ -72819,8 +73281,9 @@ type GetAutonomousDbPreviewVersionsAutonomousDbPreviewVersion struct {
 	// * OLTP - indicates an Autonomous AI Transaction Processing database
 	// * DW - indicates an Autonomous AI Lakehouse database
 	// * AJD - indicates an Autonomous AI JSON Database
-	// * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+	// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
 	// * LH - indicates an Oracle Autonomous AI Lakehouse database
+	// * VEC - indicates an Autonomous AI Vector Database
 	DbWorkload string `pulumi:"dbWorkload"`
 	// A URL that points to a detailed description of the preview version.
 	Details string `pulumi:"details"`
@@ -72848,8 +73311,9 @@ type GetAutonomousDbPreviewVersionsAutonomousDbPreviewVersionArgs struct {
 	// * OLTP - indicates an Autonomous AI Transaction Processing database
 	// * DW - indicates an Autonomous AI Lakehouse database
 	// * AJD - indicates an Autonomous AI JSON Database
-	// * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+	// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
 	// * LH - indicates an Oracle Autonomous AI Lakehouse database
+	// * VEC - indicates an Autonomous AI Vector Database
 	DbWorkload pulumi.StringInput `pulumi:"dbWorkload"`
 	// A URL that points to a detailed description of the preview version.
 	Details pulumi.StringInput `pulumi:"details"`
@@ -72916,8 +73380,9 @@ func (o GetAutonomousDbPreviewVersionsAutonomousDbPreviewVersionOutput) ToGetAut
 // * OLTP - indicates an Autonomous AI Transaction Processing database
 // * DW - indicates an Autonomous AI Lakehouse database
 // * AJD - indicates an Autonomous AI JSON Database
-// * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
 // * LH - indicates an Oracle Autonomous AI Lakehouse database
+// * VEC - indicates an Autonomous AI Vector Database
 func (o GetAutonomousDbPreviewVersionsAutonomousDbPreviewVersionOutput) DbWorkload() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutonomousDbPreviewVersionsAutonomousDbPreviewVersion) string { return v.DbWorkload }).(pulumi.StringOutput)
 }
@@ -78306,418 +78771,6 @@ func (o GetAutonomousVmClustersAutonomousVmClusterArrayOutput) Index(i pulumi.In
 	}).(GetAutonomousVmClustersAutonomousVmClusterOutput)
 }
 
-type GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail struct {
-	// If true, ACDs within this Cluster cannot use a different key management system than what is configured in AVM Cluster.
-	IsExclusive bool `pulumi:"isExclusive"`
-	// The type of key management system used.
-	KeyManagementSystem string `pulumi:"keyManagementSystem"`
-	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the key store of Oracle Vault.
-	KeyStoreId string `pulumi:"keyStoreId"`
-	// Thales HSM Port. Default is 9000.
-	ThalesHsmPort int `pulumi:"thalesHsmPort"`
-}
-
-// GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailInput is an input type that accepts GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs and GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput values.
-// You can construct a concrete instance of `GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailInput` via:
-//
-//	GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs{...}
-type GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailInput interface {
-	pulumi.Input
-
-	ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput() GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput
-	ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutputWithContext(context.Context) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput
-}
-
-type GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs struct {
-	// If true, ACDs within this Cluster cannot use a different key management system than what is configured in AVM Cluster.
-	IsExclusive pulumi.BoolInput `pulumi:"isExclusive"`
-	// The type of key management system used.
-	KeyManagementSystem pulumi.StringInput `pulumi:"keyManagementSystem"`
-	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the key store of Oracle Vault.
-	KeyStoreId pulumi.StringInput `pulumi:"keyStoreId"`
-	// Thales HSM Port. Default is 9000.
-	ThalesHsmPort pulumi.IntInput `pulumi:"thalesHsmPort"`
-}
-
-func (GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail)(nil)).Elem()
-}
-
-func (i GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput() GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput {
-	return i.ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutputWithContext(context.Background())
-}
-
-func (i GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput)
-}
-
-// GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayInput is an input type that accepts GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArray and GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput values.
-// You can construct a concrete instance of `GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayInput` via:
-//
-//	GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArray{ GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs{...} }
-type GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayInput interface {
-	pulumi.Input
-
-	ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput() GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput
-	ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutputWithContext(context.Context) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput
-}
-
-type GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArray []GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailInput
-
-func (GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail)(nil)).Elem()
-}
-
-func (i GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArray) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput() GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput {
-	return i.ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutputWithContext(context.Background())
-}
-
-func (i GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArray) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput)
-}
-
-type GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput struct{ *pulumi.OutputState }
-
-func (GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail)(nil)).Elem()
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput() GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput {
-	return o
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput {
-	return o
-}
-
-// If true, ACDs within this Cluster cannot use a different key management system than what is configured in AVM Cluster.
-func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput) IsExclusive() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail) bool { return v.IsExclusive }).(pulumi.BoolOutput)
-}
-
-// The type of key management system used.
-func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput) KeyManagementSystem() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail) string {
-		return v.KeyManagementSystem
-	}).(pulumi.StringOutput)
-}
-
-// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the key store of Oracle Vault.
-func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput) KeyStoreId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail) string {
-		return v.KeyStoreId
-	}).(pulumi.StringOutput)
-}
-
-// Thales HSM Port. Default is 9000.
-func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput) ThalesHsmPort() pulumi.IntOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail) int {
-		return v.ThalesHsmPort
-	}).(pulumi.IntOutput)
-}
-
-type GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail)(nil)).Elem()
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput() GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput {
-	return o
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput) ToGetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput {
-	return o
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput) Index(i pulumi.IntInput) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail {
-		return vs[0].([]GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetail)[vs[1].(int)]
-	}).(GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput)
-}
-
-type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow struct {
-	CustomActionTimeoutInMins int `pulumi:"customActionTimeoutInMins"`
-	// Days during the week when maintenance should be performed.
-	DaysOfWeeks []GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek `pulumi:"daysOfWeeks"`
-	// The window of hours during the day when maintenance should be performed. The window is a 4 hour slot. Valid values are
-	// * 0 - represents time slot 0:00 - 3:59 UTC - 4 - represents time slot 4:00 - 7:59 UTC - 8 - represents time slot 8:00 - 11:59 UTC - 12 - represents time slot 12:00 - 15:59 UTC - 16 - represents time slot 16:00 - 19:59 UTC - 20 - represents time slot 20:00 - 23:59 UTC
-	HoursOfDays                  []int `pulumi:"hoursOfDays"`
-	IsCustomActionTimeoutEnabled bool  `pulumi:"isCustomActionTimeoutEnabled"`
-	IsMonthlyPatchingEnabled     bool  `pulumi:"isMonthlyPatchingEnabled"`
-	// Lead time window allows user to set a lead time to prepare for a down time. The lead time is in weeks and valid value is between 1 to 4.
-	LeadTimeInWeeks int `pulumi:"leadTimeInWeeks"`
-	// Months during the year when maintenance should be performed.
-	Months       []GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowMonth `pulumi:"months"`
-	PatchingMode string                                                             `pulumi:"patchingMode"`
-	// The maintenance window scheduling preference.
-	Preference string `pulumi:"preference"`
-	SkipRus    []bool `pulumi:"skipRus"`
-	// Weeks during the month when maintenance should be performed. Weeks start on the 1st, 8th, 15th, and 22nd days of the month, and have a duration of 7 days. Weeks start and end based on calendar dates, not days of the week. For example, to allow maintenance during the 2nd week of the month (from the 8th day to the 14th day of the month), use the value 2. Maintenance cannot be scheduled for the fifth week of months that contain more than 28 days. Note that this parameter works in conjunction with the  daysOfWeek and hoursOfDay parameters to allow you to specify specific days of the week and hours that maintenance will be performed.
-	WeeksOfMonths []int `pulumi:"weeksOfMonths"`
-}
-
-// GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowInput is an input type that accepts GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs and GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput values.
-// You can construct a concrete instance of `GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowInput` via:
-//
-//	GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs{...}
-type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowInput interface {
-	pulumi.Input
-
-	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput
-	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutputWithContext(context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput
-}
-
-type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs struct {
-	CustomActionTimeoutInMins pulumi.IntInput `pulumi:"customActionTimeoutInMins"`
-	// Days during the week when maintenance should be performed.
-	DaysOfWeeks GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayInput `pulumi:"daysOfWeeks"`
-	// The window of hours during the day when maintenance should be performed. The window is a 4 hour slot. Valid values are
-	// * 0 - represents time slot 0:00 - 3:59 UTC - 4 - represents time slot 4:00 - 7:59 UTC - 8 - represents time slot 8:00 - 11:59 UTC - 12 - represents time slot 12:00 - 15:59 UTC - 16 - represents time slot 16:00 - 19:59 UTC - 20 - represents time slot 20:00 - 23:59 UTC
-	HoursOfDays                  pulumi.IntArrayInput `pulumi:"hoursOfDays"`
-	IsCustomActionTimeoutEnabled pulumi.BoolInput     `pulumi:"isCustomActionTimeoutEnabled"`
-	IsMonthlyPatchingEnabled     pulumi.BoolInput     `pulumi:"isMonthlyPatchingEnabled"`
-	// Lead time window allows user to set a lead time to prepare for a down time. The lead time is in weeks and valid value is between 1 to 4.
-	LeadTimeInWeeks pulumi.IntInput `pulumi:"leadTimeInWeeks"`
-	// Months during the year when maintenance should be performed.
-	Months       GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowMonthArrayInput `pulumi:"months"`
-	PatchingMode pulumi.StringInput                                                         `pulumi:"patchingMode"`
-	// The maintenance window scheduling preference.
-	Preference pulumi.StringInput    `pulumi:"preference"`
-	SkipRus    pulumi.BoolArrayInput `pulumi:"skipRus"`
-	// Weeks during the month when maintenance should be performed. Weeks start on the 1st, 8th, 15th, and 22nd days of the month, and have a duration of 7 days. Weeks start and end based on calendar dates, not days of the week. For example, to allow maintenance during the 2nd week of the month (from the 8th day to the 14th day of the month), use the value 2. Maintenance cannot be scheduled for the fifth week of months that contain more than 28 days. Note that this parameter works in conjunction with the  daysOfWeek and hoursOfDay parameters to allow you to specify specific days of the week and hours that maintenance will be performed.
-	WeeksOfMonths pulumi.IntArrayInput `pulumi:"weeksOfMonths"`
-}
-
-func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow)(nil)).Elem()
-}
-
-func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput {
-	return i.ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutputWithContext(context.Background())
-}
-
-func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput)
-}
-
-// GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayInput is an input type that accepts GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArray and GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput values.
-// You can construct a concrete instance of `GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayInput` via:
-//
-//	GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArray{ GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs{...} }
-type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayInput interface {
-	pulumi.Input
-
-	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput
-	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutputWithContext(context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput
-}
-
-type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArray []GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowInput
-
-func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow)(nil)).Elem()
-}
-
-func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArray) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput {
-	return i.ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutputWithContext(context.Background())
-}
-
-func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArray) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput)
-}
-
-type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput struct{ *pulumi.OutputState }
-
-func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow)(nil)).Elem()
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput {
-	return o
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput {
-	return o
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) CustomActionTimeoutInMins() pulumi.IntOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) int {
-		return v.CustomActionTimeoutInMins
-	}).(pulumi.IntOutput)
-}
-
-// Days during the week when maintenance should be performed.
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) DaysOfWeeks() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) []GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek {
-		return v.DaysOfWeeks
-	}).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput)
-}
-
-// The window of hours during the day when maintenance should be performed. The window is a 4 hour slot. Valid values are
-// * 0 - represents time slot 0:00 - 3:59 UTC - 4 - represents time slot 4:00 - 7:59 UTC - 8 - represents time slot 8:00 - 11:59 UTC - 12 - represents time slot 12:00 - 15:59 UTC - 16 - represents time slot 16:00 - 19:59 UTC - 20 - represents time slot 20:00 - 23:59 UTC
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) HoursOfDays() pulumi.IntArrayOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) []int { return v.HoursOfDays }).(pulumi.IntArrayOutput)
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) IsCustomActionTimeoutEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) bool {
-		return v.IsCustomActionTimeoutEnabled
-	}).(pulumi.BoolOutput)
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) IsMonthlyPatchingEnabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) bool {
-		return v.IsMonthlyPatchingEnabled
-	}).(pulumi.BoolOutput)
-}
-
-// Lead time window allows user to set a lead time to prepare for a down time. The lead time is in weeks and valid value is between 1 to 4.
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) LeadTimeInWeeks() pulumi.IntOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) int { return v.LeadTimeInWeeks }).(pulumi.IntOutput)
-}
-
-// Months during the year when maintenance should be performed.
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) Months() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowMonthArrayOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) []GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowMonth {
-		return v.Months
-	}).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowMonthArrayOutput)
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) PatchingMode() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) string { return v.PatchingMode }).(pulumi.StringOutput)
-}
-
-// The maintenance window scheduling preference.
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) Preference() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) string { return v.Preference }).(pulumi.StringOutput)
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) SkipRus() pulumi.BoolArrayOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) []bool { return v.SkipRus }).(pulumi.BoolArrayOutput)
-}
-
-// Weeks during the month when maintenance should be performed. Weeks start on the 1st, 8th, 15th, and 22nd days of the month, and have a duration of 7 days. Weeks start and end based on calendar dates, not days of the week. For example, to allow maintenance during the 2nd week of the month (from the 8th day to the 14th day of the month), use the value 2. Maintenance cannot be scheduled for the fifth week of months that contain more than 28 days. Note that this parameter works in conjunction with the  daysOfWeek and hoursOfDay parameters to allow you to specify specific days of the week and hours that maintenance will be performed.
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput) WeeksOfMonths() pulumi.IntArrayOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow) []int { return v.WeeksOfMonths }).(pulumi.IntArrayOutput)
-}
-
-type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow)(nil)).Elem()
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput {
-	return o
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput {
-	return o
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput) Index(i pulumi.IntInput) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow {
-		return vs[0].([]GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindow)[vs[1].(int)]
-	}).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput)
-}
-
-type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek struct {
-	// Name of the month of the year.
-	Name string `pulumi:"name"`
-}
-
-// GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekInput is an input type that accepts GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs and GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput values.
-// You can construct a concrete instance of `GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekInput` via:
-//
-//	GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs{...}
-type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekInput interface {
-	pulumi.Input
-
-	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput
-	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutputWithContext(context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput
-}
-
-type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs struct {
-	// Name of the month of the year.
-	Name pulumi.StringInput `pulumi:"name"`
-}
-
-func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek)(nil)).Elem()
-}
-
-func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput {
-	return i.ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutputWithContext(context.Background())
-}
-
-func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput)
-}
-
-// GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayInput is an input type that accepts GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArray and GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput values.
-// You can construct a concrete instance of `GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayInput` via:
-//
-//	GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArray{ GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs{...} }
-type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayInput interface {
-	pulumi.Input
-
-	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput
-	ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutputWithContext(context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput
-}
-
-type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArray []GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekInput
-
-func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek)(nil)).Elem()
-}
-
-func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArray) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput {
-	return i.ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutputWithContext(context.Background())
-}
-
-func (i GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArray) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput)
-}
-
-type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput struct{ *pulumi.OutputState }
-
-func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek)(nil)).Elem()
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput {
-	return o
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput {
-	return o
-}
-
-// Name of the month of the year.
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek) string { return v.Name }).(pulumi.StringOutput)
-}
-
-type GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput struct{ *pulumi.OutputState }
-
-func (GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek)(nil)).Elem()
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput() GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput {
-	return o
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput) ToGetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutputWithContext(ctx context.Context) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput {
-	return o
-}
-
-func (o GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput) Index(i pulumi.IntInput) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek {
-		return vs[0].([]GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeek)[vs[1].(int)]
-	}).(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousContainerDatabaseAddStandbyBackupConfigInput)(nil)).Elem(), AutonomousContainerDatabaseAddStandbyBackupConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousContainerDatabaseAddStandbyBackupConfigArrayInput)(nil)).Elem(), AutonomousContainerDatabaseAddStandbyBackupConfigArray{})
@@ -78843,6 +78896,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseVanityConnectionUrlArrayInput)(nil)).Elem(), AutonomousDatabaseVanityConnectionUrlArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseVanityUrlDetailInput)(nil)).Elem(), AutonomousDatabaseVanityUrlDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseVanityUrlDetailArrayInput)(nil)).Elem(), AutonomousDatabaseVanityUrlDetailArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseVectorUserConfigInput)(nil)).Elem(), AutonomousDatabaseVectorUserConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseVectorUserConfigPtrInput)(nil)).Elem(), AutonomousDatabaseVectorUserConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousExadataInfrastructureMaintenanceWindowInput)(nil)).Elem(), AutonomousExadataInfrastructureMaintenanceWindowArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousExadataInfrastructureMaintenanceWindowArrayInput)(nil)).Elem(), AutonomousExadataInfrastructureMaintenanceWindowArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousExadataInfrastructureMaintenanceWindowDaysOfWeekInput)(nil)).Elem(), AutonomousExadataInfrastructureMaintenanceWindowDaysOfWeekArgs{})
@@ -79205,6 +79260,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PluggableDatabasePluggableDatabaseManagementConfigArrayInput)(nil)).Elem(), PluggableDatabasePluggableDatabaseManagementConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PluggableDatabaseRefreshableCloneConfigInput)(nil)).Elem(), PluggableDatabaseRefreshableCloneConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PluggableDatabaseRefreshableCloneConfigArrayInput)(nil)).Elem(), PluggableDatabaseRefreshableCloneConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PluggableDatabaseWorkloadIdentityConfigInput)(nil)).Elem(), PluggableDatabaseWorkloadIdentityConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PluggableDatabaseWorkloadIdentityConfigPtrInput)(nil)).Elem(), PluggableDatabaseWorkloadIdentityConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PluggableDatabaseWorkloadIdentityConfigProviderConfigInput)(nil)).Elem(), PluggableDatabaseWorkloadIdentityConfigProviderConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayInput)(nil)).Elem(), PluggableDatabaseWorkloadIdentityConfigProviderConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PluggableDatabasesLocalCloneConnectionStringInput)(nil)).Elem(), PluggableDatabasesLocalCloneConnectionStringArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PluggableDatabasesLocalCloneConnectionStringArrayInput)(nil)).Elem(), PluggableDatabasesLocalCloneConnectionStringArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PluggableDatabasesLocalClonePdbNodeLevelDetailInput)(nil)).Elem(), PluggableDatabasesLocalClonePdbNodeLevelDetailArgs{})
@@ -79712,12 +79771,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClusterResourceUsageAutonomousVmResourceUsageAutonomousContainerDatabaseUsageArrayInput)(nil)).Elem(), GetAutonomousVmClusterResourceUsageAutonomousVmResourceUsageAutonomousContainerDatabaseUsageArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterArrayInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayInput)(nil)).Elem(), GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArray{})
 	pulumi.RegisterOutputType(AutonomousContainerDatabaseAddStandbyBackupConfigOutput{})
 	pulumi.RegisterOutputType(AutonomousContainerDatabaseAddStandbyBackupConfigArrayOutput{})
 	pulumi.RegisterOutputType(AutonomousContainerDatabaseAddStandbyBackupConfigBackupDestinationDetailOutput{})
@@ -79842,6 +79895,8 @@ func init() {
 	pulumi.RegisterOutputType(AutonomousDatabaseVanityConnectionUrlArrayOutput{})
 	pulumi.RegisterOutputType(AutonomousDatabaseVanityUrlDetailOutput{})
 	pulumi.RegisterOutputType(AutonomousDatabaseVanityUrlDetailArrayOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseVectorUserConfigOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseVectorUserConfigPtrOutput{})
 	pulumi.RegisterOutputType(AutonomousExadataInfrastructureMaintenanceWindowOutput{})
 	pulumi.RegisterOutputType(AutonomousExadataInfrastructureMaintenanceWindowArrayOutput{})
 	pulumi.RegisterOutputType(AutonomousExadataInfrastructureMaintenanceWindowDaysOfWeekOutput{})
@@ -80204,6 +80259,10 @@ func init() {
 	pulumi.RegisterOutputType(PluggableDatabasePluggableDatabaseManagementConfigArrayOutput{})
 	pulumi.RegisterOutputType(PluggableDatabaseRefreshableCloneConfigOutput{})
 	pulumi.RegisterOutputType(PluggableDatabaseRefreshableCloneConfigArrayOutput{})
+	pulumi.RegisterOutputType(PluggableDatabaseWorkloadIdentityConfigOutput{})
+	pulumi.RegisterOutputType(PluggableDatabaseWorkloadIdentityConfigPtrOutput{})
+	pulumi.RegisterOutputType(PluggableDatabaseWorkloadIdentityConfigProviderConfigOutput{})
+	pulumi.RegisterOutputType(PluggableDatabaseWorkloadIdentityConfigProviderConfigArrayOutput{})
 	pulumi.RegisterOutputType(PluggableDatabasesLocalCloneConnectionStringOutput{})
 	pulumi.RegisterOutputType(PluggableDatabasesLocalCloneConnectionStringArrayOutput{})
 	pulumi.RegisterOutputType(PluggableDatabasesLocalClonePdbNodeLevelDetailOutput{})
@@ -80711,10 +80770,4 @@ func init() {
 	pulumi.RegisterOutputType(GetAutonomousVmClusterResourceUsageAutonomousVmResourceUsageAutonomousContainerDatabaseUsageArrayOutput{})
 	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterOutput{})
 	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterArrayOutput{})
-	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailOutput{})
-	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterKeyManagementSystemDetailArrayOutput{})
-	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowOutput{})
-	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowArrayOutput{})
-	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekOutput{})
-	pulumi.RegisterOutputType(GetAutonomousVmClustersAutonomousVmClusterMaintenanceWindowDaysOfWeekArrayOutput{})
 }

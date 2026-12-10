@@ -31,6 +31,7 @@ import com.pulumi.oci.Database.outputs.AutonomousDatabaseStandbyDb;
 import com.pulumi.oci.Database.outputs.AutonomousDatabaseTransportableTablespace;
 import com.pulumi.oci.Database.outputs.AutonomousDatabaseVanityConnectionUrl;
 import com.pulumi.oci.Database.outputs.AutonomousDatabaseVanityUrlDetail;
+import com.pulumi.oci.Database.outputs.AutonomousDatabaseVectorUserConfig;
 import com.pulumi.oci.Utilities;
 import java.lang.Boolean;
 import java.lang.Double;
@@ -647,12 +648,15 @@ public class AutonomousDatabase extends com.pulumi.resources.CustomResource {
      * * OLTP - indicates an Autonomous AI Transaction Processing database
      * * DW - indicates an Autonomous AI Lakehouse database
      * * AJD - indicates an Autonomous AI JSON Database
-     * * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+     * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
      * * LH - indicates an Oracle Autonomous AI Lakehouse database
+     * * VEC - indicates an Autonomous AI Vector Database
      * 
      * **Note** Starting December 2026, DW will not be supported as a valid value for this parameter. When creating an Autonomous AI Database, if this parameter is not specified, the default value is `OLTP`.
      * 
-     * This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier. *Note: `dbWorkload` can only be updated from AJD to OLTP or from a free OLTP to AJD.
+     * This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier.
+     * 
+     * **Note:** `dbWorkload` can only be updated from AJD to OLTP, from a free OLTP database to AJD, or from VEC to OLTP. A Developer Tier or Always Free VEC database can be upgraded to a paid VEC database, or upgraded and converted to a paid OLTP database in one update. Paid VEC databases require the `LICENSE_INCLUDED` license model; `BRING_YOUR_OWN_LICENSE` is not supported.
      * 
      */
     @Export(name="dbWorkload", refs={String.class}, tree="[0]")
@@ -663,12 +667,15 @@ public class AutonomousDatabase extends com.pulumi.resources.CustomResource {
      * * OLTP - indicates an Autonomous AI Transaction Processing database
      * * DW - indicates an Autonomous AI Lakehouse database
      * * AJD - indicates an Autonomous AI JSON Database
-     * * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+     * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
      * * LH - indicates an Oracle Autonomous AI Lakehouse database
+     * * VEC - indicates an Autonomous AI Vector Database
      * 
      * **Note** Starting December 2026, DW will not be supported as a valid value for this parameter. When creating an Autonomous AI Database, if this parameter is not specified, the default value is `OLTP`.
      * 
-     * This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier. *Note: `dbWorkload` can only be updated from AJD to OLTP or from a free OLTP to AJD.
+     * This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier.
+     * 
+     * **Note:** `dbWorkload` can only be updated from AJD to OLTP, from a free OLTP database to AJD, or from VEC to OLTP. A Developer Tier or Always Free VEC database can be upgraded to a paid VEC database, or upgraded and converted to a paid OLTP database in one update. Paid VEC databases require the `LICENSE_INCLUDED` license model; `BRING_YOUR_OWN_LICENSE` is not supported.
      * 
      */
     public Output<String> dbWorkload() {
@@ -2512,6 +2519,20 @@ public class AutonomousDatabase extends com.pulumi.resources.CustomResource {
         return this.vaultId;
     }
     /**
+     * Details for the Autonomous AI Vector Database user. `username` and exactly one of `password` or `secretId` are required.
+     * 
+     */
+    @Export(name="vectorUserConfig", refs={AutonomousDatabaseVectorUserConfig.class}, tree="[0]")
+    private Output</* @Nullable */ AutonomousDatabaseVectorUserConfig> vectorUserConfig;
+
+    /**
+     * @return Details for the Autonomous AI Vector Database user. `username` and exactly one of `password` or `secretId` are required.
+     * 
+     */
+    public Output<Optional<AutonomousDatabaseVectorUserConfig>> vectorUserConfig() {
+        return Codegen.optional(this.vectorUserConfig);
+    }
+    /**
      * (Updatable) The client IP access control list (ACL). This feature is available for [Autonomous AI Database Serverless] (https://docs.oracle.com/en/cloud/paas/autonomous-database/index.html) and on Exadata Cloud{@literal @}Customer. Only clients connecting from an IP address included in the ACL may access the Autonomous AI Database instance. If `arePrimaryWhitelistedIpsUsed` is &#39;TRUE&#39; then Autonomous AI Database uses this primary&#39;s IP access control list (ACL) for the disaster recovery peer called `standbywhitelistedips`.
      * 
      * For Autonomous AI Database Serverless, this is an array of CIDR (classless inter-domain routing) notations for a subnet or VCN OCID (virtual cloud network Oracle Cloud ID). Multiple IPs and VCN OCIDs should be separate strings separated by commas, but if it’s other configurations that need multiple pieces of information then its each piece is connected with semicolon (;) as a delimiter. Example: `[&#34;1.1.1.1&#34;,&#34;1.1.1.0/24&#34;,&#34;ocid1.vcn.oc1.sea.&lt;unique_id&gt;&#34;,&#34;ocid1.vcn.oc1.sea.&lt;unique_id1&gt;;1.1.1.1&#34;,&#34;ocid1.vcn.oc1.sea.&lt;unique_id2&gt;;1.1.0.0/16&#34;]` For Exadata Cloud{@literal @}Customer, this is an array of IP addresses or CIDR notations. Example: `[&#34;1.1.1.1&#34;,&#34;1.1.1.0/24&#34;,&#34;1.1.2.25&#34;]`
@@ -2578,7 +2599,8 @@ public class AutonomousDatabase extends com.pulumi.resources.CustomResource {
         var defaultOptions = com.pulumi.resources.CustomResourceOptions.builder()
             .version(Utilities.getVersion())
             .additionalSecretOutputs(List.of(
-                "adminPassword"
+                "adminPassword",
+                "vectorUserConfig"
             ))
             .build();
         return com.pulumi.resources.CustomResourceOptions.merge(defaultOptions, options, id);

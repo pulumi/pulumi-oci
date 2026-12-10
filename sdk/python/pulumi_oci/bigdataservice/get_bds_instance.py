@@ -27,7 +27,7 @@ class GetBdsInstanceResult:
     """
     A collection of values returned by getBdsInstance.
     """
-    def __init__(__self__, bds_capacity_reservation_configurations=None, bds_cluster_version_summaries=None, bds_instance_id=None, bootstrap_script_url=None, cloud_sql_details=None, cluster_admin_password=None, cluster_details=None, cluster_profile=None, cluster_public_key=None, cluster_version=None, compartment_id=None, compute_only_worker_nodes=None, created_by=None, defined_tags=None, display_name=None, edge_nodes=None, freeform_tags=None, id=None, ignore_existing_nodes_shapes=None, is_cloud_sql_configured=None, is_force_remove_enabled=None, is_force_stop_jobs=None, is_high_availability=None, is_kafka_configured=None, is_secret_reused=None, is_secure=None, kafka_broker_nodes=None, kerberos_realm_name=None, kms_key_id=None, master_nodes=None, network_configs=None, nodes=None, number_of_nodes=None, number_of_nodes_requiring_maintenance_reboot=None, os_patch_version=None, remove_node=None, remove_nodes=None, secret_id=None, start_cluster_shape_configs=None, state=None, time_created=None, time_earliest_certificate_expiration=None, time_updated=None, util_nodes=None, worker_nodes=None):
+    def __init__(__self__, bds_capacity_reservation_configurations=None, bds_cluster_version_summaries=None, bds_instance_id=None, bootstrap_script_url=None, cloud_sql_details=None, cluster_admin_password=None, cluster_details=None, cluster_profile=None, cluster_public_key=None, cluster_version=None, compartment_id=None, compute_only_worker_nodes=None, created_by=None, defined_tags=None, display_name=None, edge_nodes=None, freeform_tags=None, id=None, ignore_existing_nodes_shapes=None, is_cloud_sql_configured=None, is_force_remove_enabled=None, is_force_stop_jobs=None, is_high_availability=None, is_kafka_configured=None, is_secret_reused=None, is_secure=None, kafka_broker_nodes=None, kerberos_realm_name=None, kms_key_id=None, master_nodes=None, move_instances_into_capacity_reservation_trigger=None, move_instances_out_of_capacity_reservation_trigger=None, network_configs=None, nodes=None, number_of_nodes=None, number_of_nodes_requiring_maintenance_reboot=None, os_patch_version=None, remove_node=None, remove_nodes=None, secret_id=None, start_cluster_shape_configs=None, state=None, time_created=None, time_earliest_certificate_expiration=None, time_updated=None, util_nodes=None, worker_nodes=None):
         if bds_capacity_reservation_configurations and not isinstance(bds_capacity_reservation_configurations, list):
             raise TypeError("Expected argument 'bds_capacity_reservation_configurations' to be a list")
         pulumi.set(__self__, "bds_capacity_reservation_configurations", bds_capacity_reservation_configurations)
@@ -118,6 +118,12 @@ class GetBdsInstanceResult:
         if master_nodes and not isinstance(master_nodes, list):
             raise TypeError("Expected argument 'master_nodes' to be a list")
         pulumi.set(__self__, "master_nodes", master_nodes)
+        if move_instances_into_capacity_reservation_trigger and not isinstance(move_instances_into_capacity_reservation_trigger, int):
+            raise TypeError("Expected argument 'move_instances_into_capacity_reservation_trigger' to be a int")
+        pulumi.set(__self__, "move_instances_into_capacity_reservation_trigger", move_instances_into_capacity_reservation_trigger)
+        if move_instances_out_of_capacity_reservation_trigger and not isinstance(move_instances_out_of_capacity_reservation_trigger, int):
+            raise TypeError("Expected argument 'move_instances_out_of_capacity_reservation_trigger' to be a int")
+        pulumi.set(__self__, "move_instances_out_of_capacity_reservation_trigger", move_instances_out_of_capacity_reservation_trigger)
         if network_configs and not isinstance(network_configs, list):
             raise TypeError("Expected argument 'network_configs' to be a list")
         pulumi.set(__self__, "network_configs", network_configs)
@@ -375,6 +381,16 @@ class GetBdsInstanceResult:
         return pulumi.get(self, "master_nodes")
 
     @_builtins.property
+    @pulumi.getter(name="moveInstancesIntoCapacityReservationTrigger")
+    def move_instances_into_capacity_reservation_trigger(self) -> _builtins.int:
+        return pulumi.get(self, "move_instances_into_capacity_reservation_trigger")
+
+    @_builtins.property
+    @pulumi.getter(name="moveInstancesOutOfCapacityReservationTrigger")
+    def move_instances_out_of_capacity_reservation_trigger(self) -> _builtins.int:
+        return pulumi.get(self, "move_instances_out_of_capacity_reservation_trigger")
+
+    @_builtins.property
     @pulumi.getter(name="networkConfigs")
     def network_configs(self) -> Sequence['outputs.GetBdsInstanceNetworkConfigResult']:
         """
@@ -513,6 +529,8 @@ class AwaitableGetBdsInstanceResult(GetBdsInstanceResult):
             kerberos_realm_name=self.kerberos_realm_name,
             kms_key_id=self.kms_key_id,
             master_nodes=self.master_nodes,
+            move_instances_into_capacity_reservation_trigger=self.move_instances_into_capacity_reservation_trigger,
+            move_instances_out_of_capacity_reservation_trigger=self.move_instances_out_of_capacity_reservation_trigger,
             network_configs=self.network_configs,
             nodes=self.nodes,
             number_of_nodes=self.number_of_nodes,
@@ -585,6 +603,8 @@ def get_bds_instance(bds_instance_id: Optional[_builtins.str] = None,
         kerberos_realm_name=pulumi.get(__ret__, 'kerberos_realm_name'),
         kms_key_id=pulumi.get(__ret__, 'kms_key_id'),
         master_nodes=pulumi.get(__ret__, 'master_nodes'),
+        move_instances_into_capacity_reservation_trigger=pulumi.get(__ret__, 'move_instances_into_capacity_reservation_trigger'),
+        move_instances_out_of_capacity_reservation_trigger=pulumi.get(__ret__, 'move_instances_out_of_capacity_reservation_trigger'),
         network_configs=pulumi.get(__ret__, 'network_configs'),
         nodes=pulumi.get(__ret__, 'nodes'),
         number_of_nodes=pulumi.get(__ret__, 'number_of_nodes'),
@@ -654,6 +674,8 @@ def get_bds_instance_output(bds_instance_id: pulumi.Input[Optional[_builtins.str
         kerberos_realm_name=pulumi.get(__response__, 'kerberos_realm_name'),
         kms_key_id=pulumi.get(__response__, 'kms_key_id'),
         master_nodes=pulumi.get(__response__, 'master_nodes'),
+        move_instances_into_capacity_reservation_trigger=pulumi.get(__response__, 'move_instances_into_capacity_reservation_trigger'),
+        move_instances_out_of_capacity_reservation_trigger=pulumi.get(__response__, 'move_instances_out_of_capacity_reservation_trigger'),
         network_configs=pulumi.get(__response__, 'network_configs'),
         nodes=pulumi.get(__response__, 'nodes'),
         number_of_nodes=pulumi.get(__response__, 'number_of_nodes'),

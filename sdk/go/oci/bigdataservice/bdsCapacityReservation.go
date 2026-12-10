@@ -19,6 +19,8 @@ import (
 //
 // Creates a reusable BDS capacity reservation resource.
 //
+// To move an existing cluster's Compute instances into or out of reserved capacity, use the capacity-move triggers on `BigDataService.BdsInstance`. Moving into reserved capacity uses the reservations referenced by the cluster's current active BDS capacity reservation configuration.
+//
 // ## Example Usage
 //
 // ```go

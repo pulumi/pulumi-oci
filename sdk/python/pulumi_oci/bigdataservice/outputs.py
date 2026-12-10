@@ -1825,7 +1825,7 @@ class BdsInstanceBdsCapacityReservationConfiguration(dict):
         :param _builtins.str display_name: A user-friendly name for the BDS capacity reservation configuration.
         :param _builtins.str bds_instance_id: The OCID of the BDS cluster associated with the BDS capacity reservation.
         :param _builtins.str id: The OCID of the Big Data Service resource.
-        :param _builtins.str state: (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+        :param _builtins.str state: (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
         :param _builtins.str time_created: The time the cluster was created, shown as an RFC 3339 formatted datetime string.
         :param _builtins.str time_updated: The time the cluster was updated, shown as an RFC 3339 formatted datetime string.
         """
@@ -1878,7 +1878,7 @@ class BdsInstanceBdsCapacityReservationConfiguration(dict):
     @pulumi.getter
     def state(self) -> Optional[_builtins.str]:
         """
-        (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+        (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
         """
         return pulumi.get(self, "state")
 
@@ -3386,15 +3386,15 @@ class BdsInstanceNode(dict):
         :param _builtins.bool is_reboot_required: Indicates if the node requires a reboot to either reflect the latest os kernel or take actions for maintenance reboot.
         :param _builtins.float local_disks_total_size_in_gbs: The aggregate size of all local disks, in gigabytes. If the instance does not have any local disks, this field is null.
         :param _builtins.int memory_in_gbs: The total amount of memory available to the node, in gigabytes.
-        :param _builtins.str node_type: The Big Data Service cluster node type.
+        :param _builtins.str node_type: Cluster node type.
         :param _builtins.int nvmes: The number of NVMe drives to be used for storage. A single drive has 6.8 TB available.
         :param _builtins.int ocpus: The total number of OCPUs available to the node.
         :param _builtins.str odh_version: Version of the ODH (Oracle Distribution including Apache Hadoop) for the node.
         :param _builtins.str os_version: BDS-assigned Operating System version for the node.
-        :param _builtins.str shape: (Updatable) Shape of the node.
+        :param _builtins.str shape: Shape of the node.
         :param _builtins.str ssh_fingerprint: The fingerprint of the SSH key used for node access.
-        :param _builtins.str state: (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
-        :param _builtins.str subnet_id: The OCID of the subnet in which the node will be created.
+        :param _builtins.str state: (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
+        :param _builtins.str subnet_id: The OCID of the subnet in which the node is to be created.
         :param _builtins.str time_created: The time the cluster was created, shown as an RFC 3339 formatted datetime string.
         :param _builtins.str time_maintenance_reboot_due: The date and time the instance is expected to be stopped / started, in the format defined by RFC3339.
         """
@@ -3535,7 +3535,7 @@ class BdsInstanceNode(dict):
     @pulumi.getter(name="nodeType")
     def node_type(self) -> Optional[_builtins.str]:
         """
-        The Big Data Service cluster node type.
+        Cluster node type.
         """
         return pulumi.get(self, "node_type")
 
@@ -3575,7 +3575,7 @@ class BdsInstanceNode(dict):
     @pulumi.getter
     def shape(self) -> Optional[_builtins.str]:
         """
-        (Updatable) Shape of the node.
+        Shape of the node.
         """
         return pulumi.get(self, "shape")
 
@@ -3591,7 +3591,7 @@ class BdsInstanceNode(dict):
     @pulumi.getter
     def state(self) -> Optional[_builtins.str]:
         """
-        (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+        (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
         """
         return pulumi.get(self, "state")
 
@@ -3599,7 +3599,7 @@ class BdsInstanceNode(dict):
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> Optional[_builtins.str]:
         """
-        The OCID of the subnet in which the node will be created.
+        The OCID of the subnet in which the node is to be created.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -3936,6 +3936,8 @@ class BdsInstanceOsPatchActionPatchingConfigs(dict):
             suggest = "patching_config_strategy"
         elif key == "batchSize":
             suggest = "batch_size"
+        elif key == "nodeIds":
+            suggest = "node_ids"
         elif key == "toleranceThresholdPerBatch":
             suggest = "tolerance_threshold_per_batch"
         elif key == "toleranceThresholdPerDomain":
@@ -3959,13 +3961,15 @@ class BdsInstanceOsPatchActionPatchingConfigs(dict):
     def __init__(__self__, *,
                  patching_config_strategy: _builtins.str,
                  batch_size: Optional[_builtins.int] = None,
+                 node_ids: Optional[Sequence[_builtins.str]] = None,
                  tolerance_threshold_per_batch: Optional[_builtins.int] = None,
                  tolerance_threshold_per_domain: Optional[_builtins.int] = None,
                  wait_time_between_batch_in_seconds: Optional[_builtins.int] = None,
                  wait_time_between_domain_in_seconds: Optional[_builtins.int] = None):
         """
-        :param _builtins.str patching_config_strategy: Type of strategy used for detailed patching configuration
+        :param _builtins.str patching_config_strategy: Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
         :param _builtins.int batch_size: How many nodes to be patched in each iteration.
+        :param Sequence[_builtins.str] node_ids: A list containing exactly one node's Compute instance OCID. This field is only supported with `NODE_BASED`.
         :param _builtins.int tolerance_threshold_per_batch: Acceptable number of failed-to-be-patched nodes in each batch. The maximum number of failed-to-patch nodes cannot exceed 20% of the number of nodes.
         :param _builtins.int tolerance_threshold_per_domain: Acceptable number of failed-to-be-patched nodes in each domain. The maximum number of failed-to-patch nodes cannot exceed 20% of the number of nodes.
         :param _builtins.int wait_time_between_batch_in_seconds: The wait time between batches in seconds.
@@ -3974,6 +3978,8 @@ class BdsInstanceOsPatchActionPatchingConfigs(dict):
         pulumi.set(__self__, "patching_config_strategy", patching_config_strategy)
         if batch_size is not None:
             pulumi.set(__self__, "batch_size", batch_size)
+        if node_ids is not None:
+            pulumi.set(__self__, "node_ids", node_ids)
         if tolerance_threshold_per_batch is not None:
             pulumi.set(__self__, "tolerance_threshold_per_batch", tolerance_threshold_per_batch)
         if tolerance_threshold_per_domain is not None:
@@ -3987,7 +3993,7 @@ class BdsInstanceOsPatchActionPatchingConfigs(dict):
     @pulumi.getter(name="patchingConfigStrategy")
     def patching_config_strategy(self) -> _builtins.str:
         """
-        Type of strategy used for detailed patching configuration
+        Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
         """
         return pulumi.get(self, "patching_config_strategy")
 
@@ -3998,6 +4004,14 @@ class BdsInstanceOsPatchActionPatchingConfigs(dict):
         How many nodes to be patched in each iteration.
         """
         return pulumi.get(self, "batch_size")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeIds")
+    def node_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A list containing exactly one node's Compute instance OCID. This field is only supported with `NODE_BASED`.
+        """
+        return pulumi.get(self, "node_ids")
 
     @_builtins.property
     @pulumi.getter(name="toleranceThresholdPerBatch")
@@ -5354,6 +5368,7 @@ class GetAutoScalingConfigurationsAutoScalingConfigurationResult(dict):
                  policies: Sequence['outputs.GetAutoScalingConfigurationsAutoScalingConfigurationPolicyResult'],
                  policy_details: Sequence['outputs.GetAutoScalingConfigurationsAutoScalingConfigurationPolicyDetailResult'],
                  secret_id: _builtins.str,
+                 shape: _builtins.str,
                  state: _builtins.str,
                  time_created: _builtins.str,
                  time_updated: _builtins.str):
@@ -5366,6 +5381,7 @@ class GetAutoScalingConfigurationsAutoScalingConfigurationResult(dict):
         pulumi.set(__self__, "policies", policies)
         pulumi.set(__self__, "policy_details", policy_details)
         pulumi.set(__self__, "secret_id", secret_id)
+        pulumi.set(__self__, "shape", shape)
         pulumi.set(__self__, "state", state)
         pulumi.set(__self__, "time_created", time_created)
         pulumi.set(__self__, "time_updated", time_updated)
@@ -5414,6 +5430,11 @@ class GetAutoScalingConfigurationsAutoScalingConfigurationResult(dict):
     @pulumi.getter(name="secretId")
     def secret_id(self) -> _builtins.str:
         return pulumi.get(self, "secret_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def shape(self) -> _builtins.str:
+        return pulumi.get(self, "shape")
 
     @_builtins.property
     @pulumi.getter
@@ -9390,6 +9411,7 @@ class GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurationResult(dict
                  level_type_details: Sequence['outputs.GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurationLevelTypeDetailResult'],
                  metric_type: _builtins.str,
                  secret_id: _builtins.str,
+                 shape: _builtins.str,
                  state: _builtins.str,
                  time_created: _builtins.str,
                  time_updated: _builtins.str):
@@ -9401,6 +9423,7 @@ class GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurationResult(dict
         :param Sequence['GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurationLevelTypeDetailArgs'] level_type_details: Details of the type of level used to trigger the creation of a new node backup configuration or node replacement configuration.
         :param _builtins.str metric_type: Type of compute instance health metric to use for node replacement
         :param _builtins.str secret_id: The secretId for the clusterAdminPassword.
+        :param _builtins.str shape: Shape used for node replacement, including the generic shape name when configured.
         :param _builtins.str state: The state of the NodeReplaceConfiguration.
         :param _builtins.str time_created: The time the NodeReplaceConfiguration was created, shown as an RFC 3339 formatted datetime string.
         :param _builtins.str time_updated: The time the NodeReplaceConfiguration was updated, shown as an RFC 3339 formatted datetime string.
@@ -9413,6 +9436,7 @@ class GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurationResult(dict
         pulumi.set(__self__, "level_type_details", level_type_details)
         pulumi.set(__self__, "metric_type", metric_type)
         pulumi.set(__self__, "secret_id", secret_id)
+        pulumi.set(__self__, "shape", shape)
         pulumi.set(__self__, "state", state)
         pulumi.set(__self__, "time_created", time_created)
         pulumi.set(__self__, "time_updated", time_updated)
@@ -9477,6 +9501,14 @@ class GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurationResult(dict
         The secretId for the clusterAdminPassword.
         """
         return pulumi.get(self, "secret_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def shape(self) -> _builtins.str:
+        """
+        Shape used for node replacement, including the generic shape name when configured.
+        """
+        return pulumi.get(self, "shape")
 
     @_builtins.property
     @pulumi.getter
@@ -10218,6 +10250,8 @@ class GetBdsInstancesBdsInstanceResult(dict):
                  kerberos_realm_name: _builtins.str,
                  kms_key_id: _builtins.str,
                  master_nodes: Sequence['outputs.GetBdsInstancesBdsInstanceMasterNodeResult'],
+                 move_instances_into_capacity_reservation_trigger: _builtins.int,
+                 move_instances_out_of_capacity_reservation_trigger: _builtins.int,
                  network_configs: Sequence['outputs.GetBdsInstancesBdsInstanceNetworkConfigResult'],
                  nodes: Sequence['outputs.GetBdsInstancesBdsInstanceNodeResult'],
                  number_of_nodes: _builtins.int,
@@ -10292,6 +10326,8 @@ class GetBdsInstancesBdsInstanceResult(dict):
         pulumi.set(__self__, "kerberos_realm_name", kerberos_realm_name)
         pulumi.set(__self__, "kms_key_id", kms_key_id)
         pulumi.set(__self__, "master_nodes", master_nodes)
+        pulumi.set(__self__, "move_instances_into_capacity_reservation_trigger", move_instances_into_capacity_reservation_trigger)
+        pulumi.set(__self__, "move_instances_out_of_capacity_reservation_trigger", move_instances_out_of_capacity_reservation_trigger)
         pulumi.set(__self__, "network_configs", network_configs)
         pulumi.set(__self__, "nodes", nodes)
         pulumi.set(__self__, "number_of_nodes", number_of_nodes)
@@ -10509,6 +10545,16 @@ class GetBdsInstancesBdsInstanceResult(dict):
     @pulumi.getter(name="masterNodes")
     def master_nodes(self) -> Sequence['outputs.GetBdsInstancesBdsInstanceMasterNodeResult']:
         return pulumi.get(self, "master_nodes")
+
+    @_builtins.property
+    @pulumi.getter(name="moveInstancesIntoCapacityReservationTrigger")
+    def move_instances_into_capacity_reservation_trigger(self) -> _builtins.int:
+        return pulumi.get(self, "move_instances_into_capacity_reservation_trigger")
+
+    @_builtins.property
+    @pulumi.getter(name="moveInstancesOutOfCapacityReservationTrigger")
+    def move_instances_out_of_capacity_reservation_trigger(self) -> _builtins.int:
+        return pulumi.get(self, "move_instances_out_of_capacity_reservation_trigger")
 
     @_builtins.property
     @pulumi.getter(name="networkConfigs")

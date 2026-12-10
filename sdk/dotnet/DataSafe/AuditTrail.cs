@@ -146,10 +146,16 @@ namespace Pulumi.Oci.DataSafe
         public Output<ImmutableDictionary<string, string>> SystemTags { get; private set; } = null!;
 
         /// <summary>
-        /// The OCID of the Data Safe target for which the audit trail is created.
+        /// The OCID of the target database or target database group for which the audit trail is created.
         /// </summary>
         [Output("targetId")]
         public Output<string> TargetId { get; private set; } = null!;
+
+        /// <summary>
+        /// The resource type that is represented by the audit trail.
+        /// </summary>
+        [Output("targetType")]
+        public Output<string> TargetType { get; private set; } = null!;
 
         /// <summary>
         /// The date and time the audit trail was created, in the format defined by RFC3339.
@@ -446,10 +452,16 @@ namespace Pulumi.Oci.DataSafe
         }
 
         /// <summary>
-        /// The OCID of the Data Safe target for which the audit trail is created.
+        /// The OCID of the target database or target database group for which the audit trail is created.
         /// </summary>
         [Input("targetId")]
         public Input<string>? TargetId { get; set; }
+
+        /// <summary>
+        /// The resource type that is represented by the audit trail.
+        /// </summary>
+        [Input("targetType")]
+        public Input<string>? TargetType { get; set; }
 
         /// <summary>
         /// The date and time the audit trail was created, in the format defined by RFC3339.

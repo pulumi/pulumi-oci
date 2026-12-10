@@ -15,14 +15,14 @@ public final class GetAutoScalingConfigurationArgs extends com.pulumi.resources.
     public static final GetAutoScalingConfigurationArgs Empty = new GetAutoScalingConfigurationArgs();
 
     /**
-     * Unique Oracle-assigned identifier of the autoscale configuration.
+     * Unique Oracle-assigned identifier of the BDS autoscale configuration. Supply the configuration ID returned by the BDS API, not an OCI Compute autoscaling configuration ID.
      * 
      */
     @Import(name="autoScalingConfigurationId", required=true)
     private Output<String> autoScalingConfigurationId;
 
     /**
-     * @return Unique Oracle-assigned identifier of the autoscale configuration.
+     * @return Unique Oracle-assigned identifier of the BDS autoscale configuration. Supply the configuration ID returned by the BDS API, not an OCI Compute autoscaling configuration ID.
      * 
      */
     public Output<String> autoScalingConfigurationId() {
@@ -70,7 +70,7 @@ public final class GetAutoScalingConfigurationArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param autoScalingConfigurationId Unique Oracle-assigned identifier of the autoscale configuration.
+         * @param autoScalingConfigurationId Unique Oracle-assigned identifier of the BDS autoscale configuration. Supply the configuration ID returned by the BDS API, not an OCI Compute autoscaling configuration ID.
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class GetAutoScalingConfigurationArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param autoScalingConfigurationId Unique Oracle-assigned identifier of the autoscale configuration.
+         * @param autoScalingConfigurationId Unique Oracle-assigned identifier of the BDS autoscale configuration. Supply the configuration ID returned by the BDS API, not an OCI Compute autoscaling configuration ID.
          * 
          * @return builder
          * 

@@ -43,6 +43,10 @@ namespace Pulumi.Oci.BigDataService.Outputs
         /// </summary>
         public readonly string SecretId;
         /// <summary>
+        /// Shape used for node replacement, including the generic shape name when configured.
+        /// </summary>
+        public readonly string Shape;
+        /// <summary>
         /// The state of the NodeReplaceConfiguration.
         /// </summary>
         public readonly string State;
@@ -73,6 +77,8 @@ namespace Pulumi.Oci.BigDataService.Outputs
 
             string secretId,
 
+            string shape,
+
             string state,
 
             string timeCreated,
@@ -87,6 +93,7 @@ namespace Pulumi.Oci.BigDataService.Outputs
             LevelTypeDetails = levelTypeDetails;
             MetricType = metricType;
             SecretId = secretId;
+            Shape = shape;
             State = state;
             TimeCreated = timeCreated;
             TimeUpdated = timeUpdated;

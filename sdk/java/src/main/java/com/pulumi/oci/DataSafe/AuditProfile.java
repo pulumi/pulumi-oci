@@ -27,51 +27,6 @@ import javax.annotation.Nullable;
  * 
  * Create a new audit profile resource for a target group. For a target database, it will update the auto created audit profile
  * 
- * ## Example Usage
- * 
- * <pre>
- * {@code
- * package generated_program;
- * 
- * import com.pulumi.Context;
- * import com.pulumi.Pulumi;
- * import com.pulumi.core.Output;
- * import com.pulumi.oci.DataSafe.AuditProfile;
- * import com.pulumi.oci.DataSafe.AuditProfileArgs;
- * import java.util.ArrayList;
- * import java.util.Arrays;
- * import java.util.Map;
- * import java.io.File;
- * import java.nio.file.Files;
- * import java.nio.file.Paths;
- * 
- * public class App {
- *     public static void main(String[] args) {
- *         Pulumi.run(App::stack);
- *     }
- * 
- *     public static void stack(Context ctx) {
- *         var testAuditProfile = new AuditProfile("testAuditProfile", AuditProfileArgs.builder()
- *             .compartmentId(compartmentId)
- *             .targetId(testTarget.get("id"))
- *             .targetType(auditProfileTargetType)
- *             .definedTags(Map.of("Operations.CostCenter", "42"))
- *             .description(auditProfileDescription)
- *             .displayName(auditProfileDisplayName)
- *             .freeformTags(Map.of("Department", "Finance"))
- *             .isOverrideGlobalPaidUsage(auditProfileIsOverrideGlobalPaidUsage)
- *             .isPaidUsageEnabled(auditProfileIsPaidUsageEnabled)
- *             .offlineMonths(auditProfileOfflineMonths)
- *             .onlineMonths(auditProfileOnlineMonths)
- *             .changeRetentionTrigger(retentionTrigger)
- *             .isOverrideGlobalRetentionSetting(true)
- *             .build());
- * 
- *     }
- * }
- * }
- * </pre>
- * 
  * ## Import
  * 
  * AuditProfiles can be imported using the `id`, e.g.
@@ -202,6 +157,20 @@ public class AuditProfile extends com.pulumi.resources.CustomResource {
         return this.freeformTags;
     }
     /**
+     * (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+     * 
+     */
+    @Export(name="isAuditTrailCollectionContinuedAfterMemberRemoval", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> isAuditTrailCollectionContinuedAfterMemberRemoval;
+
+    /**
+     * @return (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+     * 
+     */
+    public Output<Boolean> isAuditTrailCollectionContinuedAfterMemberRemoval() {
+        return this.isAuditTrailCollectionContinuedAfterMemberRemoval;
+    }
+    /**
      * (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
      * 
      */
@@ -216,14 +185,14 @@ public class AuditProfile extends com.pulumi.resources.CustomResource {
         return this.isOverrideGlobalPaidUsage;
     }
     /**
-     * Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+     * Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
      * 
      */
     @Export(name="isOverrideGlobalRetentionSetting", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> isOverrideGlobalRetentionSetting;
 
     /**
-     * @return Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+     * @return Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
      * 
      */
     public Output<Boolean> isOverrideGlobalRetentionSetting() {

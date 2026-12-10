@@ -19,6 +19,12 @@ import (
 //
 // Creates a new Protected Database.
 //
+// When a Protected Database is created using a protection policy that has cross-region replication enabled,
+// Recovery Service allocates the Protected Database in the source region and automatically creates a replica
+// in the target region. Replication begins automatically.
+//
+// If replica creation in the target region fails, the create operation fails.
+//
 // ## Example Usage
 //
 // ```go
@@ -51,7 +57,7 @@ import (
 //				},
 //				DeletionSchedule: pulumi.String("DELETE_AFTER_72_HOURS"),
 //				FreeformTags: pulumi.StringMap{
-//					"bar-key": pulumi.String("value"),
+//					"Department": pulumi.String("Finance"),
 //				},
 //				IsRedoLogsShipped: pulumi.Any(protectedDatabaseIsRedoLogsShipped),
 //				SubscriptionId:    pulumi.Any(testSubscription.Id),
@@ -91,7 +97,7 @@ type ProtectedDatabase struct {
 	DeletionSchedule pulumi.StringOutput `pulumi:"deletionSchedule"`
 	// (Updatable) The protected database name. You can change the displayName. Avoid entering confidential information.
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
-	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapOutput `pulumi:"freeformTags"`
 	// Indicates the protection status of the database.
 	Health pulumi.StringOutput `pulumi:"health"`
@@ -201,7 +207,7 @@ type protectedDatabaseState struct {
 	DeletionSchedule *string `pulumi:"deletionSchedule"`
 	// (Updatable) The protected database name. You can change the displayName. Avoid entering confidential information.
 	DisplayName *string `pulumi:"displayName"`
-	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// Indicates the protection status of the database.
 	Health *string `pulumi:"health"`
@@ -257,7 +263,7 @@ type ProtectedDatabaseState struct {
 	DeletionSchedule pulumi.StringPtrInput
 	// (Updatable) The protected database name. You can change the displayName. Avoid entering confidential information.
 	DisplayName pulumi.StringPtrInput
-	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapInput
 	// Indicates the protection status of the database.
 	Health pulumi.StringPtrInput
@@ -323,7 +329,7 @@ type protectedDatabaseArgs struct {
 	DeletionSchedule *string `pulumi:"deletionSchedule"`
 	// (Updatable) The protected database name. You can change the displayName. Avoid entering confidential information.
 	DisplayName string `pulumi:"displayName"`
-	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// (Updatable) The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
 	IsRedoLogsShipped *bool `pulumi:"isRedoLogsShipped"`
@@ -358,7 +364,7 @@ type ProtectedDatabaseArgs struct {
 	DeletionSchedule pulumi.StringPtrInput
 	// (Updatable) The protected database name. You can change the displayName. Avoid entering confidential information.
 	DisplayName pulumi.StringInput
-	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapInput
 	// (Updatable) The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
 	IsRedoLogsShipped pulumi.BoolPtrInput
@@ -499,7 +505,7 @@ func (o ProtectedDatabaseOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProtectedDatabase) pulumi.StringOutput { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 func (o ProtectedDatabaseOutput) FreeformTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ProtectedDatabase) pulumi.StringMapOutput { return v.FreeformTags }).(pulumi.StringMapOutput)
 }

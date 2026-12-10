@@ -153,14 +153,14 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Version of the Hadoop distribution
+     * Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bdsClusterVersionSummary` values supported by the service.
      * 
      */
     @Import(name="clusterVersion")
     private @Nullable Output<String> clusterVersion;
 
     /**
-     * @return Version of the Hadoop distribution
+     * @return Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bdsClusterVersionSummary` values supported by the service.
      * 
      */
     public Optional<Output<String>> clusterVersion() {
@@ -347,14 +347,14 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+     * (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
      * 
      */
     @Import(name="isSecretReused")
     private @Nullable Output<Boolean> isSecretReused;
 
     /**
-     * @return Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+     * @return (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
      * 
      */
     public Optional<Output<Boolean>> isSecretReused() {
@@ -437,6 +437,36 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster&#39;s current active BDS capacity reservation configuration. Each update must increase the previous value.
+     * 
+     */
+    @Import(name="moveInstancesIntoCapacityReservationTrigger")
+    private @Nullable Output<Integer> moveInstancesIntoCapacityReservationTrigger;
+
+    /**
+     * @return (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster&#39;s current active BDS capacity reservation configuration. Each update must increase the previous value.
+     * 
+     */
+    public Optional<Output<Integer>> moveInstancesIntoCapacityReservationTrigger() {
+        return Optional.ofNullable(this.moveInstancesIntoCapacityReservationTrigger);
+    }
+
+    /**
+     * (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+     * 
+     */
+    @Import(name="moveInstancesOutOfCapacityReservationTrigger")
+    private @Nullable Output<Integer> moveInstancesOutOfCapacityReservationTrigger;
+
+    /**
+     * @return (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+     * 
+     */
+    public Optional<Output<Integer>> moveInstancesOutOfCapacityReservationTrigger() {
+        return Optional.ofNullable(this.moveInstancesOutOfCapacityReservationTrigger);
+    }
+
+    /**
      * Additional configuration of the user&#39;s network.
      * 
      */
@@ -452,14 +482,14 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The list of nodes in the Big Data Service cluster.
+     * The list of nodes in the cluster.
      * 
      */
     @Import(name="nodes")
     private @Nullable Output<List<BdsInstanceNodeArgs>> nodes;
 
     /**
-     * @return The list of nodes in the Big Data Service cluster.
+     * @return The list of nodes in the cluster.
      * 
      */
     public Optional<Output<List<BdsInstanceNodeArgs>>> nodes() {
@@ -497,14 +527,14 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Updatable) The version of the patch to be updated.
+     * (Updatable) The version of the patch to be updated. To patch a selected node, use `oci.BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `nodeIds`.
      * 
      */
     @Import(name="osPatchVersion")
     private @Nullable Output<String> osPatchVersion;
 
     /**
-     * @return (Updatable) The version of the patch to be updated.
+     * @return (Updatable) The version of the patch to be updated. To patch a selected node, use `oci.BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `nodeIds`.
      * 
      */
     public Optional<Output<String>> osPatchVersion() {
@@ -526,9 +556,17 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.removeNode);
     }
 
+    /**
+     * (Updatable) A list of node OCIDs to remove from an active cluster.
+     * 
+     */
     @Import(name="removeNodes")
     private @Nullable Output<List<String>> removeNodes;
 
+    /**
+     * @return (Updatable) A list of node OCIDs to remove from an active cluster.
+     * 
+     */
     public Optional<Output<List<String>>> removeNodes() {
         return Optional.ofNullable(this.removeNodes);
     }
@@ -556,14 +594,14 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+     * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
      * 
      */
     @Import(name="state")
     private @Nullable Output<String> state;
 
     /**
-     * @return (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+     * @return (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
      * 
      */
     public Optional<Output<String>> state() {
@@ -676,6 +714,8 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
         this.kerberosRealmName = $.kerberosRealmName;
         this.kmsKeyId = $.kmsKeyId;
         this.masterNode = $.masterNode;
+        this.moveInstancesIntoCapacityReservationTrigger = $.moveInstancesIntoCapacityReservationTrigger;
+        this.moveInstancesOutOfCapacityReservationTrigger = $.moveInstancesOutOfCapacityReservationTrigger;
         this.networkConfig = $.networkConfig;
         this.nodes = $.nodes;
         this.numberOfNodes = $.numberOfNodes;
@@ -910,7 +950,7 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterVersion Version of the Hadoop distribution
+         * @param clusterVersion Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bdsClusterVersionSummary` values supported by the service.
          * 
          * @return builder
          * 
@@ -921,7 +961,7 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterVersion Version of the Hadoop distribution
+         * @param clusterVersion Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bdsClusterVersionSummary` values supported by the service.
          * 
          * @return builder
          * 
@@ -1190,7 +1230,7 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isSecretReused Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+         * @param isSecretReused (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
          * 
          * @return builder
          * 
@@ -1201,7 +1241,7 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isSecretReused Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+         * @param isSecretReused (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
          * 
          * @return builder
          * 
@@ -1316,6 +1356,48 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param moveInstancesIntoCapacityReservationTrigger (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster&#39;s current active BDS capacity reservation configuration. Each update must increase the previous value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder moveInstancesIntoCapacityReservationTrigger(@Nullable Output<Integer> moveInstancesIntoCapacityReservationTrigger) {
+            $.moveInstancesIntoCapacityReservationTrigger = moveInstancesIntoCapacityReservationTrigger;
+            return this;
+        }
+
+        /**
+         * @param moveInstancesIntoCapacityReservationTrigger (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster&#39;s current active BDS capacity reservation configuration. Each update must increase the previous value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder moveInstancesIntoCapacityReservationTrigger(Integer moveInstancesIntoCapacityReservationTrigger) {
+            return moveInstancesIntoCapacityReservationTrigger(Output.of(moveInstancesIntoCapacityReservationTrigger));
+        }
+
+        /**
+         * @param moveInstancesOutOfCapacityReservationTrigger (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder moveInstancesOutOfCapacityReservationTrigger(@Nullable Output<Integer> moveInstancesOutOfCapacityReservationTrigger) {
+            $.moveInstancesOutOfCapacityReservationTrigger = moveInstancesOutOfCapacityReservationTrigger;
+            return this;
+        }
+
+        /**
+         * @param moveInstancesOutOfCapacityReservationTrigger (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder moveInstancesOutOfCapacityReservationTrigger(Integer moveInstancesOutOfCapacityReservationTrigger) {
+            return moveInstancesOutOfCapacityReservationTrigger(Output.of(moveInstancesOutOfCapacityReservationTrigger));
+        }
+
+        /**
          * @param networkConfig Additional configuration of the user&#39;s network.
          * 
          * @return builder
@@ -1337,7 +1419,7 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodes The list of nodes in the Big Data Service cluster.
+         * @param nodes The list of nodes in the cluster.
          * 
          * @return builder
          * 
@@ -1348,7 +1430,7 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodes The list of nodes in the Big Data Service cluster.
+         * @param nodes The list of nodes in the cluster.
          * 
          * @return builder
          * 
@@ -1358,7 +1440,7 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodes The list of nodes in the Big Data Service cluster.
+         * @param nodes The list of nodes in the cluster.
          * 
          * @return builder
          * 
@@ -1410,7 +1492,7 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param osPatchVersion (Updatable) The version of the patch to be updated.
+         * @param osPatchVersion (Updatable) The version of the patch to be updated. To patch a selected node, use `oci.BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `nodeIds`.
          * 
          * @return builder
          * 
@@ -1421,7 +1503,7 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param osPatchVersion (Updatable) The version of the patch to be updated.
+         * @param osPatchVersion (Updatable) The version of the patch to be updated. To patch a selected node, use `oci.BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `nodeIds`.
          * 
          * @return builder
          * 
@@ -1451,15 +1533,33 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
             return removeNode(Output.of(removeNode));
         }
 
+        /**
+         * @param removeNodes (Updatable) A list of node OCIDs to remove from an active cluster.
+         * 
+         * @return builder
+         * 
+         */
         public Builder removeNodes(@Nullable Output<List<String>> removeNodes) {
             $.removeNodes = removeNodes;
             return this;
         }
 
+        /**
+         * @param removeNodes (Updatable) A list of node OCIDs to remove from an active cluster.
+         * 
+         * @return builder
+         * 
+         */
         public Builder removeNodes(List<String> removeNodes) {
             return removeNodes(Output.of(removeNodes));
         }
 
+        /**
+         * @param removeNodes (Updatable) A list of node OCIDs to remove from an active cluster.
+         * 
+         * @return builder
+         * 
+         */
         public Builder removeNodes(String... removeNodes) {
             return removeNodes(List.of(removeNodes));
         }
@@ -1499,7 +1599,7 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param state (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+         * @param state (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
          * 
          * @return builder
          * 
@@ -1510,7 +1610,7 @@ public final class BdsInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param state (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+         * @param state (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
          * 
          * @return builder
          * 

@@ -59,6 +59,7 @@ from .get_audit_profile_target_overrides import *
 from .get_audit_profiles import *
 from .get_audit_trail import *
 from .get_audit_trail_analytic import *
+from .get_audit_trail_trail_deviations import *
 from .get_audit_trails import *
 from .get_compatible_formats_for_data_type import *
 from .get_compatible_formats_for_sensitive_type import *

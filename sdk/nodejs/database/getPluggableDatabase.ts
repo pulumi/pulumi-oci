@@ -125,6 +125,10 @@ export interface GetPluggableDatabaseResult {
      * The date and time the pluggable database was created.
      */
     readonly timeCreated: string;
+    /**
+     * The Workload Identity Configuration details to enable on the DB layer.
+     */
+    readonly workloadIdentityConfigs: outputs.Database.GetPluggableDatabaseWorkloadIdentityConfig[];
 }
 /**
  * This data source provides details about a specific Pluggable Database resource in Oracle Cloud Infrastructure Database service.

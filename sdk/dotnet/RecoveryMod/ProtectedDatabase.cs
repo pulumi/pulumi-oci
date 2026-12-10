@@ -17,6 +17,12 @@ namespace Pulumi.Oci.RecoveryMod
     /// 
     /// Creates a new Protected Database.
     /// 
+    /// When a Protected Database is created using a protection policy that has cross-region replication enabled,
+    /// Recovery Service allocates the Protected Database in the source region and automatically creates a replica
+    /// in the target region. Replication begins automatically.
+    /// 
+    /// If replica creation in the target region fails, the create operation fails.
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp
@@ -50,7 +56,7 @@ namespace Pulumi.Oci.RecoveryMod
     ///         DeletionSchedule = "DELETE_AFTER_72_HOURS",
     ///         FreeformTags = 
     ///         {
-    ///             { "bar-key", "value" },
+    ///             { "Department", "Finance" },
     ///         },
     ///         IsRedoLogsShipped = protectedDatabaseIsRedoLogsShipped,
     ///         SubscriptionId = testSubscription.Id,
@@ -115,7 +121,7 @@ namespace Pulumi.Oci.RecoveryMod
         public Output<string> DisplayName { get; private set; } = null!;
 
         /// <summary>
-        /// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        /// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         /// </summary>
         [Output("freeformTags")]
         public Output<ImmutableDictionary<string, string>> FreeformTags { get; private set; } = null!;
@@ -323,7 +329,7 @@ namespace Pulumi.Oci.RecoveryMod
         private InputMap<string>? _freeformTags;
 
         /// <summary>
-        /// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        /// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         /// </summary>
         public InputMap<string> FreeformTags
         {
@@ -442,7 +448,7 @@ namespace Pulumi.Oci.RecoveryMod
         private InputMap<string>? _freeformTags;
 
         /// <summary>
-        /// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        /// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         /// </summary>
         public InputMap<string> FreeformTags
         {

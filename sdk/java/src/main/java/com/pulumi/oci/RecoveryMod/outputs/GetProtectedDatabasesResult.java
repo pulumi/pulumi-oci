@@ -7,6 +7,7 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.RecoveryMod.outputs.GetProtectedDatabasesFilter;
 import com.pulumi.oci.RecoveryMod.outputs.GetProtectedDatabasesProtectedDatabaseCollection;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -27,10 +28,20 @@ public final class GetProtectedDatabasesResult {
     private @Nullable String displayName;
     private @Nullable List<GetProtectedDatabasesFilter> filters;
     /**
+     * @return Indicates the protection status of the database.
+     * 
+     */
+    private @Nullable String health;
+    /**
      * @return The OCID of the protected database.
      * 
      */
     private @Nullable String id;
+    /**
+     * @return The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+     * 
+     */
+    private @Nullable Boolean isRedoLogsEnabled;
     /**
      * @return The list of protected_database_collection.
      * 
@@ -71,11 +82,25 @@ public final class GetProtectedDatabasesResult {
         return this.filters == null ? List.of() : this.filters;
     }
     /**
+     * @return Indicates the protection status of the database.
+     * 
+     */
+    public Optional<String> health() {
+        return Optional.ofNullable(this.health);
+    }
+    /**
      * @return The OCID of the protected database.
      * 
      */
     public Optional<String> id() {
         return Optional.ofNullable(this.id);
+    }
+    /**
+     * @return The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+     * 
+     */
+    public Optional<Boolean> isRedoLogsEnabled() {
+        return Optional.ofNullable(this.isRedoLogsEnabled);
     }
     /**
      * @return The list of protected_database_collection.
@@ -118,7 +143,9 @@ public final class GetProtectedDatabasesResult {
         private @Nullable String compartmentId;
         private @Nullable String displayName;
         private @Nullable List<GetProtectedDatabasesFilter> filters;
+        private @Nullable String health;
         private @Nullable String id;
+        private @Nullable Boolean isRedoLogsEnabled;
         private List<GetProtectedDatabasesProtectedDatabaseCollection> protectedDatabaseCollections;
         private @Nullable String protectionPolicyId;
         private @Nullable String recoveryServiceSubnetId;
@@ -129,7 +156,9 @@ public final class GetProtectedDatabasesResult {
     	      this.compartmentId = defaults.compartmentId;
     	      this.displayName = defaults.displayName;
     	      this.filters = defaults.filters;
+    	      this.health = defaults.health;
     	      this.id = defaults.id;
+    	      this.isRedoLogsEnabled = defaults.isRedoLogsEnabled;
     	      this.protectedDatabaseCollections = defaults.protectedDatabaseCollections;
     	      this.protectionPolicyId = defaults.protectionPolicyId;
     	      this.recoveryServiceSubnetId = defaults.recoveryServiceSubnetId;
@@ -158,9 +187,21 @@ public final class GetProtectedDatabasesResult {
             return filters(List.of(filters));
         }
         @CustomType.Setter
+        public Builder health(@Nullable String health) {
+
+            this.health = health;
+            return this;
+        }
+        @CustomType.Setter
         public Builder id(@Nullable String id) {
 
             this.id = id;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder isRedoLogsEnabled(@Nullable Boolean isRedoLogsEnabled) {
+
+            this.isRedoLogsEnabled = isRedoLogsEnabled;
             return this;
         }
         @CustomType.Setter
@@ -197,7 +238,9 @@ public final class GetProtectedDatabasesResult {
             _resultValue.compartmentId = compartmentId;
             _resultValue.displayName = displayName;
             _resultValue.filters = filters;
+            _resultValue.health = health;
             _resultValue.id = id;
+            _resultValue.isRedoLogsEnabled = isRedoLogsEnabled;
             _resultValue.protectedDatabaseCollections = protectedDatabaseCollections;
             _resultValue.protectionPolicyId = protectionPolicyId;
             _resultValue.recoveryServiceSubnetId = recoveryServiceSubnetId;

@@ -121,6 +121,7 @@ class AutonomousDatabaseArgs:
                  use_latest_available_backup_time_stamp: pulumi.Input[Optional[_builtins.bool]] = None,
                  vanity_url_details: pulumi.Input[Optional[Sequence[pulumi.Input['AutonomousDatabaseVanityUrlDetailArgs']]]] = None,
                  vault_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 vector_user_config: pulumi.Input[Optional['AutonomousDatabaseVectorUserConfigArgs']] = None,
                  whitelisted_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a AutonomousDatabase resource.
@@ -175,12 +176,15 @@ class AutonomousDatabaseArgs:
                * OLTP - indicates an Autonomous AI Transaction Processing database
                * DW - indicates an Autonomous AI Lakehouse database
                * AJD - indicates an Autonomous AI JSON Database
-               * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+               * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
                * LH - indicates an Oracle Autonomous AI Lakehouse database
+               * VEC - indicates an Autonomous AI Vector Database
                
                **Note** Starting December 2026, DW will not be supported as a valid value for this parameter. When creating an Autonomous AI Database, if this parameter is not specified, the default value is `OLTP`.
                
-               This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier. *Note: `db_workload` can only be updated from AJD to OLTP or from a free OLTP to AJD.
+               This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier.
+               
+               **Note:** `db_workload` can only be updated from AJD to OLTP, from a free OLTP database to AJD, or from VEC to OLTP. A Developer Tier or Always Free VEC database can be upgraded to a paid VEC database, or upgraded and converted to a paid OLTP database in one update. Paid VEC databases require the `LICENSE_INCLUDED` license model; `BRING_YOUR_OWN_LICENSE` is not supported.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
         :param pulumi.Input[_builtins.str] disaster_recovery_type: Indicates the disaster recovery (DR) type of the standby Autonomous AI Database Serverless instance. Autonomous Data Guard (ADG) DR type provides business critical DR with a faster recovery time objective (RTO) during failover or switchover. Backup-based DR type provides lower cost DR with a slower RTO during failover or switchover.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The user-friendly name for the Autonomous AI Database. The name does not have to be unique.
@@ -289,6 +293,7 @@ class AutonomousDatabaseArgs:
         :param pulumi.Input[_builtins.bool] use_latest_available_backup_time_stamp: Clone from latest available backup timestamp.
         :param pulumi.Input[Sequence[pulumi.Input['AutonomousDatabaseVanityUrlDetailArgs']]] vanity_url_details: Details for api gateway and vanity url(custom url) for dbTools.
         :param pulumi.Input[_builtins.str] vault_id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure [vault](https://docs.cloud.oracle.com/iaas/Content/KeyManagement/Concepts/keyoverview.htm#concepts). This parameter and `secretId` are required for Customer Managed Keys.
+        :param pulumi.Input['AutonomousDatabaseVectorUserConfigArgs'] vector_user_config: Details for the Autonomous AI Vector Database user. `username` and exactly one of `password` or `secret_id` are required.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] whitelisted_ips: (Updatable) The client IP access control list (ACL). This feature is available for [Autonomous AI Database Serverless] (https://docs.oracle.com/en/cloud/paas/autonomous-database/index.html) and on Exadata Cloud@Customer. Only clients connecting from an IP address included in the ACL may access the Autonomous AI Database instance. If `arePrimaryWhitelistedIpsUsed` is 'TRUE' then Autonomous AI Database uses this primary's IP access control list (ACL) for the disaster recovery peer called `standbywhitelistedips`.
                
                For Autonomous AI Database Serverless, this is an array of CIDR (classless inter-domain routing) notations for a subnet or VCN OCID (virtual cloud network Oracle Cloud ID). Multiple IPs and VCN OCIDs should be separate strings separated by commas, but if it’s other configurations that need multiple pieces of information then its each piece is connected with semicolon (;) as a delimiter. Example: `["1.1.1.1","1.1.1.0/24","ocid1.vcn.oc1.sea.<unique_id>","ocid1.vcn.oc1.sea.<unique_id1>;1.1.1.1","ocid1.vcn.oc1.sea.<unique_id2>;1.1.0.0/16"]` For Exadata Cloud@Customer, this is an array of IP addresses or CIDR notations. Example: `["1.1.1.1","1.1.1.0/24","1.1.2.25"]`
@@ -498,6 +503,8 @@ class AutonomousDatabaseArgs:
             pulumi.set(__self__, "vanity_url_details", vanity_url_details)
         if vault_id is not None:
             pulumi.set(__self__, "vault_id", vault_id)
+        if vector_user_config is not None:
+            pulumi.set(__self__, "vector_user_config", vector_user_config)
         if whitelisted_ips is not None:
             pulumi.set(__self__, "whitelisted_ips", whitelisted_ips)
 
@@ -863,12 +870,15 @@ class AutonomousDatabaseArgs:
         * OLTP - indicates an Autonomous AI Transaction Processing database
         * DW - indicates an Autonomous AI Lakehouse database
         * AJD - indicates an Autonomous AI JSON Database
-        * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+        * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
         * LH - indicates an Oracle Autonomous AI Lakehouse database
+        * VEC - indicates an Autonomous AI Vector Database
 
         **Note** Starting December 2026, DW will not be supported as a valid value for this parameter. When creating an Autonomous AI Database, if this parameter is not specified, the default value is `OLTP`.
 
-        This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier. *Note: `db_workload` can only be updated from AJD to OLTP or from a free OLTP to AJD.
+        This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier.
+
+        **Note:** `db_workload` can only be updated from AJD to OLTP, from a free OLTP database to AJD, or from VEC to OLTP. A Developer Tier or Always Free VEC database can be upgraded to a paid VEC database, or upgraded and converted to a paid OLTP database in one update. Paid VEC databases require the `LICENSE_INCLUDED` license model; `BRING_YOUR_OWN_LICENSE` is not supported.
         """
         return pulumi.get(self, "db_workload")
 
@@ -1747,6 +1757,18 @@ class AutonomousDatabaseArgs:
         pulumi.set(self, "vault_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="vectorUserConfig")
+    def vector_user_config(self) -> pulumi.Input[Optional['AutonomousDatabaseVectorUserConfigArgs']]:
+        """
+        Details for the Autonomous AI Vector Database user. `username` and exactly one of `password` or `secret_id` are required.
+        """
+        return pulumi.get(self, "vector_user_config")
+
+    @vector_user_config.setter
+    def vector_user_config(self, value: pulumi.Input[Optional['AutonomousDatabaseVectorUserConfigArgs']]):
+        pulumi.set(self, "vector_user_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="whitelistedIps")
     def whitelisted_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -1938,6 +1960,7 @@ class _AutonomousDatabaseState:
                  vanity_connection_urls: pulumi.Input[Optional[Sequence[pulumi.Input['AutonomousDatabaseVanityConnectionUrlArgs']]]] = None,
                  vanity_url_details: pulumi.Input[Optional[Sequence[pulumi.Input['AutonomousDatabaseVanityUrlDetailArgs']]]] = None,
                  vault_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 vector_user_config: pulumi.Input[Optional['AutonomousDatabaseVectorUserConfigArgs']] = None,
                  whitelisted_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         Input properties used for looking up and filtering AutonomousDatabase resources.
@@ -2003,12 +2026,15 @@ class _AutonomousDatabaseState:
                * OLTP - indicates an Autonomous AI Transaction Processing database
                * DW - indicates an Autonomous AI Lakehouse database
                * AJD - indicates an Autonomous AI JSON Database
-               * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+               * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
                * LH - indicates an Oracle Autonomous AI Lakehouse database
+               * VEC - indicates an Autonomous AI Vector Database
                
                **Note** Starting December 2026, DW will not be supported as a valid value for this parameter. When creating an Autonomous AI Database, if this parameter is not specified, the default value is `OLTP`.
                
-               This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier. *Note: `db_workload` can only be updated from AJD to OLTP or from a free OLTP to AJD.
+               This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier.
+               
+               **Note:** `db_workload` can only be updated from AJD to OLTP, from a free OLTP database to AJD, or from VEC to OLTP. A Developer Tier or Always Free VEC database can be upgraded to a paid VEC database, or upgraded and converted to a paid OLTP database in one update. Paid VEC databases require the `LICENSE_INCLUDED` license model; `BRING_YOUR_OWN_LICENSE` is not supported.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
         :param pulumi.Input[_builtins.str] disaster_recovery_region_type: **Deprecated.** The disaster recovery (DR) region type of the Autonomous AI Database. For Autonomous AI Database Serverless instances, DR associations have designated primary and standby regions. These region types do not change when the database changes roles. The standby region in DR associations can be the same region as the primary region, or they can be in a remote regions. Some database administration operations may be available only in the primary region of the DR association, and cannot be performed when the database using the primary role is operating in a remote region.
         :param pulumi.Input[_builtins.str] disaster_recovery_type: Indicates the disaster recovery (DR) type of the standby Autonomous AI Database Serverless instance. Autonomous Data Guard (ADG) DR type provides business critical DR with a faster recovery time objective (RTO) during failover or switchover. Backup-based DR type provides lower cost DR with a slower RTO during failover or switchover.
@@ -2176,6 +2202,7 @@ class _AutonomousDatabaseState:
         :param pulumi.Input[Sequence[pulumi.Input['AutonomousDatabaseVanityConnectionUrlArgs']]] vanity_connection_urls: The URLs for accessing Oracle Application Express (APEX) and SQL Developer Web with a browser from a Compute instance within your VCN or that has a direct connection to your VCN. Note that these URLs are provided by the console only for databases on [dedicated Exadata infrastructure](https://docs.oracle.com/en/cloud/paas/autonomous-database/index.html).  Example: `{"sqlDevWebUrl": "https://<hostname>/ords...", "apexUrl", "https://<hostname>/ords..."}`
         :param pulumi.Input[Sequence[pulumi.Input['AutonomousDatabaseVanityUrlDetailArgs']]] vanity_url_details: Details for api gateway and vanity url(custom url) for dbTools.
         :param pulumi.Input[_builtins.str] vault_id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure [vault](https://docs.cloud.oracle.com/iaas/Content/KeyManagement/Concepts/keyoverview.htm#concepts). This parameter and `secretId` are required for Customer Managed Keys.
+        :param pulumi.Input['AutonomousDatabaseVectorUserConfigArgs'] vector_user_config: Details for the Autonomous AI Vector Database user. `username` and exactly one of `password` or `secret_id` are required.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] whitelisted_ips: (Updatable) The client IP access control list (ACL). This feature is available for [Autonomous AI Database Serverless] (https://docs.oracle.com/en/cloud/paas/autonomous-database/index.html) and on Exadata Cloud@Customer. Only clients connecting from an IP address included in the ACL may access the Autonomous AI Database instance. If `arePrimaryWhitelistedIpsUsed` is 'TRUE' then Autonomous AI Database uses this primary's IP access control list (ACL) for the disaster recovery peer called `standbywhitelistedips`.
                
                For Autonomous AI Database Serverless, this is an array of CIDR (classless inter-domain routing) notations for a subnet or VCN OCID (virtual cloud network Oracle Cloud ID). Multiple IPs and VCN OCIDs should be separate strings separated by commas, but if it’s other configurations that need multiple pieces of information then its each piece is connected with semicolon (;) as a delimiter. Example: `["1.1.1.1","1.1.1.0/24","ocid1.vcn.oc1.sea.<unique_id>","ocid1.vcn.oc1.sea.<unique_id1>;1.1.1.1","ocid1.vcn.oc1.sea.<unique_id2>;1.1.0.0/16"]` For Exadata Cloud@Customer, this is an array of IP addresses or CIDR notations. Example: `["1.1.1.1","1.1.1.0/24","1.1.2.25"]`
@@ -2527,6 +2554,8 @@ class _AutonomousDatabaseState:
             pulumi.set(__self__, "vanity_url_details", vanity_url_details)
         if vault_id is not None:
             pulumi.set(__self__, "vault_id", vault_id)
+        if vector_user_config is not None:
+            pulumi.set(__self__, "vector_user_config", vector_user_config)
         if whitelisted_ips is not None:
             pulumi.set(__self__, "whitelisted_ips", whitelisted_ips)
 
@@ -3024,12 +3053,15 @@ class _AutonomousDatabaseState:
         * OLTP - indicates an Autonomous AI Transaction Processing database
         * DW - indicates an Autonomous AI Lakehouse database
         * AJD - indicates an Autonomous AI JSON Database
-        * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+        * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
         * LH - indicates an Oracle Autonomous AI Lakehouse database
+        * VEC - indicates an Autonomous AI Vector Database
 
         **Note** Starting December 2026, DW will not be supported as a valid value for this parameter. When creating an Autonomous AI Database, if this parameter is not specified, the default value is `OLTP`.
 
-        This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier. *Note: `db_workload` can only be updated from AJD to OLTP or from a free OLTP to AJD.
+        This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier.
+
+        **Note:** `db_workload` can only be updated from AJD to OLTP, from a free OLTP database to AJD, or from VEC to OLTP. A Developer Tier or Always Free VEC database can be upgraded to a paid VEC database, or upgraded and converted to a paid OLTP database in one update. Paid VEC databases require the `LICENSE_INCLUDED` license model; `BRING_YOUR_OWN_LICENSE` is not supported.
         """
         return pulumi.get(self, "db_workload")
 
@@ -4616,6 +4648,18 @@ class _AutonomousDatabaseState:
         pulumi.set(self, "vault_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="vectorUserConfig")
+    def vector_user_config(self) -> pulumi.Input[Optional['AutonomousDatabaseVectorUserConfigArgs']]:
+        """
+        Details for the Autonomous AI Vector Database user. `username` and exactly one of `password` or `secret_id` are required.
+        """
+        return pulumi.get(self, "vector_user_config")
+
+    @vector_user_config.setter
+    def vector_user_config(self, value: pulumi.Input[Optional['AutonomousDatabaseVectorUserConfigArgs']]):
+        pulumi.set(self, "vector_user_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="whitelistedIps")
     def whitelisted_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -4740,6 +4784,7 @@ class AutonomousDatabase(pulumi.CustomResource):
                  use_latest_available_backup_time_stamp: pulumi.Input[Optional[_builtins.bool]] = None,
                  vanity_url_details: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AutonomousDatabaseVanityUrlDetailArgs', 'AutonomousDatabaseVanityUrlDetailArgsDict', 'outputs.AutonomousDatabaseVanityUrlDetail']]]]] = None,
                  vault_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 vector_user_config: pulumi.Input[Optional[Union['AutonomousDatabaseVectorUserConfigArgs', 'AutonomousDatabaseVectorUserConfigArgsDict', 'outputs.AutonomousDatabaseVectorUserConfig']]] = None,
                  whitelisted_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
@@ -4811,12 +4856,15 @@ class AutonomousDatabase(pulumi.CustomResource):
                * OLTP - indicates an Autonomous AI Transaction Processing database
                * DW - indicates an Autonomous AI Lakehouse database
                * AJD - indicates an Autonomous AI JSON Database
-               * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+               * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
                * LH - indicates an Oracle Autonomous AI Lakehouse database
+               * VEC - indicates an Autonomous AI Vector Database
                
                **Note** Starting December 2026, DW will not be supported as a valid value for this parameter. When creating an Autonomous AI Database, if this parameter is not specified, the default value is `OLTP`.
                
-               This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier. *Note: `db_workload` can only be updated from AJD to OLTP or from a free OLTP to AJD.
+               This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier.
+               
+               **Note:** `db_workload` can only be updated from AJD to OLTP, from a free OLTP database to AJD, or from VEC to OLTP. A Developer Tier or Always Free VEC database can be upgraded to a paid VEC database, or upgraded and converted to a paid OLTP database in one update. Paid VEC databases require the `LICENSE_INCLUDED` license model; `BRING_YOUR_OWN_LICENSE` is not supported.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
         :param pulumi.Input[_builtins.str] disaster_recovery_type: Indicates the disaster recovery (DR) type of the standby Autonomous AI Database Serverless instance. Autonomous Data Guard (ADG) DR type provides business critical DR with a faster recovery time objective (RTO) during failover or switchover. Backup-based DR type provides lower cost DR with a slower RTO during failover or switchover.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The user-friendly name for the Autonomous AI Database. The name does not have to be unique.
@@ -4925,6 +4973,7 @@ class AutonomousDatabase(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] use_latest_available_backup_time_stamp: Clone from latest available backup timestamp.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AutonomousDatabaseVanityUrlDetailArgs', 'AutonomousDatabaseVanityUrlDetailArgsDict', 'outputs.AutonomousDatabaseVanityUrlDetail']]]] vanity_url_details: Details for api gateway and vanity url(custom url) for dbTools.
         :param pulumi.Input[_builtins.str] vault_id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure [vault](https://docs.cloud.oracle.com/iaas/Content/KeyManagement/Concepts/keyoverview.htm#concepts). This parameter and `secretId` are required for Customer Managed Keys.
+        :param pulumi.Input[Union['AutonomousDatabaseVectorUserConfigArgs', 'AutonomousDatabaseVectorUserConfigArgsDict', 'outputs.AutonomousDatabaseVectorUserConfig']] vector_user_config: Details for the Autonomous AI Vector Database user. `username` and exactly one of `password` or `secret_id` are required.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] whitelisted_ips: (Updatable) The client IP access control list (ACL). This feature is available for [Autonomous AI Database Serverless] (https://docs.oracle.com/en/cloud/paas/autonomous-database/index.html) and on Exadata Cloud@Customer. Only clients connecting from an IP address included in the ACL may access the Autonomous AI Database instance. If `arePrimaryWhitelistedIpsUsed` is 'TRUE' then Autonomous AI Database uses this primary's IP access control list (ACL) for the disaster recovery peer called `standbywhitelistedips`.
                
                For Autonomous AI Database Serverless, this is an array of CIDR (classless inter-domain routing) notations for a subnet or VCN OCID (virtual cloud network Oracle Cloud ID). Multiple IPs and VCN OCIDs should be separate strings separated by commas, but if it’s other configurations that need multiple pieces of information then its each piece is connected with semicolon (;) as a delimiter. Example: `["1.1.1.1","1.1.1.0/24","ocid1.vcn.oc1.sea.<unique_id>","ocid1.vcn.oc1.sea.<unique_id1>;1.1.1.1","ocid1.vcn.oc1.sea.<unique_id2>;1.1.0.0/16"]` For Exadata Cloud@Customer, this is an array of IP addresses or CIDR notations. Example: `["1.1.1.1","1.1.1.0/24","1.1.2.25"]`
@@ -5071,6 +5120,7 @@ class AutonomousDatabase(pulumi.CustomResource):
                  use_latest_available_backup_time_stamp: pulumi.Input[Optional[_builtins.bool]] = None,
                  vanity_url_details: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AutonomousDatabaseVanityUrlDetailArgs', 'AutonomousDatabaseVanityUrlDetailArgsDict', 'outputs.AutonomousDatabaseVanityUrlDetail']]]]] = None,
                  vault_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 vector_user_config: pulumi.Input[Optional[Union['AutonomousDatabaseVectorUserConfigArgs', 'AutonomousDatabaseVectorUserConfigArgsDict', 'outputs.AutonomousDatabaseVectorUserConfig']]] = None,
                  whitelisted_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -5185,6 +5235,7 @@ class AutonomousDatabase(pulumi.CustomResource):
             __props__.__dict__["use_latest_available_backup_time_stamp"] = use_latest_available_backup_time_stamp
             __props__.__dict__["vanity_url_details"] = vanity_url_details
             __props__.__dict__["vault_id"] = vault_id
+            __props__.__dict__["vector_user_config"] = None if vector_user_config is None else pulumi.Output.secret(vector_user_config)
             __props__.__dict__["whitelisted_ips"] = whitelisted_ips
             __props__.__dict__["actual_used_data_storage_size_in_tbs"] = None
             __props__.__dict__["ad_scheduled_for_update"] = None
@@ -5256,7 +5307,7 @@ class AutonomousDatabase(pulumi.CustomResource):
             __props__.__dict__["used_data_storage_size_in_gbs"] = None
             __props__.__dict__["used_data_storage_size_in_tbs"] = None
             __props__.__dict__["vanity_connection_urls"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["adminPassword"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["adminPassword", "vectorUserConfig"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(AutonomousDatabase, __self__).__init__(
             'oci:Database/autonomousDatabase:AutonomousDatabase',
@@ -5438,6 +5489,7 @@ class AutonomousDatabase(pulumi.CustomResource):
             vanity_connection_urls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AutonomousDatabaseVanityConnectionUrlArgs', 'AutonomousDatabaseVanityConnectionUrlArgsDict', 'outputs.AutonomousDatabaseVanityConnectionUrl']]]]] = None,
             vanity_url_details: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AutonomousDatabaseVanityUrlDetailArgs', 'AutonomousDatabaseVanityUrlDetailArgsDict', 'outputs.AutonomousDatabaseVanityUrlDetail']]]]] = None,
             vault_id: pulumi.Input[Optional[_builtins.str]] = None,
+            vector_user_config: pulumi.Input[Optional[Union['AutonomousDatabaseVectorUserConfigArgs', 'AutonomousDatabaseVectorUserConfigArgsDict', 'outputs.AutonomousDatabaseVectorUserConfig']]] = None,
             whitelisted_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> 'AutonomousDatabase':
         """
         Get an existing AutonomousDatabase resource's state with the given name, id, and optional extra
@@ -5507,12 +5559,15 @@ class AutonomousDatabase(pulumi.CustomResource):
                * OLTP - indicates an Autonomous AI Transaction Processing database
                * DW - indicates an Autonomous AI Lakehouse database
                * AJD - indicates an Autonomous AI JSON Database
-               * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+               * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
                * LH - indicates an Oracle Autonomous AI Lakehouse database
+               * VEC - indicates an Autonomous AI Vector Database
                
                **Note** Starting December 2026, DW will not be supported as a valid value for this parameter. When creating an Autonomous AI Database, if this parameter is not specified, the default value is `OLTP`.
                
-               This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier. *Note: `db_workload` can only be updated from AJD to OLTP or from a free OLTP to AJD.
+               This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier.
+               
+               **Note:** `db_workload` can only be updated from AJD to OLTP, from a free OLTP database to AJD, or from VEC to OLTP. A Developer Tier or Always Free VEC database can be upgraded to a paid VEC database, or upgraded and converted to a paid OLTP database in one update. Paid VEC databases require the `LICENSE_INCLUDED` license model; `BRING_YOUR_OWN_LICENSE` is not supported.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
         :param pulumi.Input[_builtins.str] disaster_recovery_region_type: **Deprecated.** The disaster recovery (DR) region type of the Autonomous AI Database. For Autonomous AI Database Serverless instances, DR associations have designated primary and standby regions. These region types do not change when the database changes roles. The standby region in DR associations can be the same region as the primary region, or they can be in a remote regions. Some database administration operations may be available only in the primary region of the DR association, and cannot be performed when the database using the primary role is operating in a remote region.
         :param pulumi.Input[_builtins.str] disaster_recovery_type: Indicates the disaster recovery (DR) type of the standby Autonomous AI Database Serverless instance. Autonomous Data Guard (ADG) DR type provides business critical DR with a faster recovery time objective (RTO) during failover or switchover. Backup-based DR type provides lower cost DR with a slower RTO during failover or switchover.
@@ -5680,6 +5735,7 @@ class AutonomousDatabase(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['AutonomousDatabaseVanityConnectionUrlArgs', 'AutonomousDatabaseVanityConnectionUrlArgsDict', 'outputs.AutonomousDatabaseVanityConnectionUrl']]]] vanity_connection_urls: The URLs for accessing Oracle Application Express (APEX) and SQL Developer Web with a browser from a Compute instance within your VCN or that has a direct connection to your VCN. Note that these URLs are provided by the console only for databases on [dedicated Exadata infrastructure](https://docs.oracle.com/en/cloud/paas/autonomous-database/index.html).  Example: `{"sqlDevWebUrl": "https://<hostname>/ords...", "apexUrl", "https://<hostname>/ords..."}`
         :param pulumi.Input[Sequence[pulumi.Input[Union['AutonomousDatabaseVanityUrlDetailArgs', 'AutonomousDatabaseVanityUrlDetailArgsDict', 'outputs.AutonomousDatabaseVanityUrlDetail']]]] vanity_url_details: Details for api gateway and vanity url(custom url) for dbTools.
         :param pulumi.Input[_builtins.str] vault_id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure [vault](https://docs.cloud.oracle.com/iaas/Content/KeyManagement/Concepts/keyoverview.htm#concepts). This parameter and `secretId` are required for Customer Managed Keys.
+        :param pulumi.Input[Union['AutonomousDatabaseVectorUserConfigArgs', 'AutonomousDatabaseVectorUserConfigArgsDict', 'outputs.AutonomousDatabaseVectorUserConfig']] vector_user_config: Details for the Autonomous AI Vector Database user. `username` and exactly one of `password` or `secret_id` are required.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] whitelisted_ips: (Updatable) The client IP access control list (ACL). This feature is available for [Autonomous AI Database Serverless] (https://docs.oracle.com/en/cloud/paas/autonomous-database/index.html) and on Exadata Cloud@Customer. Only clients connecting from an IP address included in the ACL may access the Autonomous AI Database instance. If `arePrimaryWhitelistedIpsUsed` is 'TRUE' then Autonomous AI Database uses this primary's IP access control list (ACL) for the disaster recovery peer called `standbywhitelistedips`.
                
                For Autonomous AI Database Serverless, this is an array of CIDR (classless inter-domain routing) notations for a subnet or VCN OCID (virtual cloud network Oracle Cloud ID). Multiple IPs and VCN OCIDs should be separate strings separated by commas, but if it’s other configurations that need multiple pieces of information then its each piece is connected with semicolon (;) as a delimiter. Example: `["1.1.1.1","1.1.1.0/24","ocid1.vcn.oc1.sea.<unique_id>","ocid1.vcn.oc1.sea.<unique_id1>;1.1.1.1","ocid1.vcn.oc1.sea.<unique_id2>;1.1.0.0/16"]` For Exadata Cloud@Customer, this is an array of IP addresses or CIDR notations. Example: `["1.1.1.1","1.1.1.0/24","1.1.2.25"]`
@@ -5862,6 +5918,7 @@ class AutonomousDatabase(pulumi.CustomResource):
         __props__.__dict__["vanity_connection_urls"] = vanity_connection_urls
         __props__.__dict__["vanity_url_details"] = vanity_url_details
         __props__.__dict__["vault_id"] = vault_id
+        __props__.__dict__["vector_user_config"] = vector_user_config
         __props__.__dict__["whitelisted_ips"] = whitelisted_ips
         return AutonomousDatabase(resource_name, opts=opts, __props__=__props__)
 
@@ -6038,6 +6095,7 @@ class AutonomousDatabase(pulumi.CustomResource):
             vanity_connection_urls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AutonomousDatabaseVanityConnectionUrlArgs', 'AutonomousDatabaseVanityConnectionUrlArgsDict', 'outputs.AutonomousDatabaseVanityConnectionUrl']]]]] = None,
             vanity_url_details: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AutonomousDatabaseVanityUrlDetailArgs', 'AutonomousDatabaseVanityUrlDetailArgsDict', 'outputs.AutonomousDatabaseVanityUrlDetail']]]]] = None,
             vault_id: pulumi.Input[Optional[_builtins.str]] = None,
+            vector_user_config: pulumi.Input[Optional[Union['AutonomousDatabaseVectorUserConfigArgs', 'AutonomousDatabaseVectorUserConfigArgsDict', 'outputs.AutonomousDatabaseVectorUserConfig']]] = None,
             whitelisted_ips: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["actualUsedDataStorageSizeInTbs"] = actual_used_data_storage_size_in_tbs
@@ -6210,6 +6268,7 @@ class AutonomousDatabase(pulumi.CustomResource):
         __props__["vanityConnectionUrls"] = vanity_connection_urls
         __props__["vanityUrlDetails"] = vanity_url_details
         __props__["vaultId"] = vault_id
+        __props__["vectorUserConfig"] = vector_user_config
         __props__["whitelistedIps"] = whitelisted_ips
         return pulumi.runtime.exists_resource(None, 'oci:Database/autonomousDatabase:AutonomousDatabase', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -6551,12 +6610,15 @@ class AutonomousDatabase(pulumi.CustomResource):
         * OLTP - indicates an Autonomous AI Transaction Processing database
         * DW - indicates an Autonomous AI Lakehouse database
         * AJD - indicates an Autonomous AI JSON Database
-        * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+        * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
         * LH - indicates an Oracle Autonomous AI Lakehouse database
+        * VEC - indicates an Autonomous AI Vector Database
 
         **Note** Starting December 2026, DW will not be supported as a valid value for this parameter. When creating an Autonomous AI Database, if this parameter is not specified, the default value is `OLTP`.
 
-        This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier. *Note: `db_workload` can only be updated from AJD to OLTP or from a free OLTP to AJD.
+        This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier.
+
+        **Note:** `db_workload` can only be updated from AJD to OLTP, from a free OLTP database to AJD, or from VEC to OLTP. A Developer Tier or Always Free VEC database can be upgraded to a paid VEC database, or upgraded and converted to a paid OLTP database in one update. Paid VEC databases require the `LICENSE_INCLUDED` license model; `BRING_YOUR_OWN_LICENSE` is not supported.
         """
         return pulumi.get(self, "db_workload")
 
@@ -7617,6 +7679,14 @@ class AutonomousDatabase(pulumi.CustomResource):
         The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure [vault](https://docs.cloud.oracle.com/iaas/Content/KeyManagement/Concepts/keyoverview.htm#concepts). This parameter and `secretId` are required for Customer Managed Keys.
         """
         return pulumi.get(self, "vault_id")
+
+    @_builtins.property
+    @pulumi.getter(name="vectorUserConfig")
+    def vector_user_config(self) -> pulumi.Output[Optional['outputs.AutonomousDatabaseVectorUserConfig']]:
+        """
+        Details for the Autonomous AI Vector Database user. `username` and exactly one of `password` or `secret_id` are required.
+        """
+        return pulumi.get(self, "vector_user_config")
 
     @_builtins.property
     @pulumi.getter(name="whitelistedIps")

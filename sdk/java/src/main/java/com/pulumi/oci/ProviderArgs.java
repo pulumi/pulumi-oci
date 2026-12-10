@@ -111,6 +111,21 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+     * 
+     */
+    @Import(name="okeWorkloadIdentityTokenPath")
+    private @Nullable Output<String> okeWorkloadIdentityTokenPath;
+
+    /**
+     * @return (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+     * 
+     */
+    public Optional<Output<String>> okeWorkloadIdentityTokenPath() {
+        return Optional.ofNullable(this.okeWorkloadIdentityTokenPath);
+    }
+
+    /**
      * (Optional) A PEM formatted RSA private key for the user.
      * A privateKey or a privateKeyPath must be provided if auth is set to &#39;ApiKey&#39;, ignored otherwise.
      * 
@@ -417,6 +432,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         this.dualStackEndpointEnabled = $.dualStackEndpointEnabled;
         this.fingerprint = $.fingerprint;
         this.ignoreDefinedTags = $.ignoreDefinedTags;
+        this.okeWorkloadIdentityTokenPath = $.okeWorkloadIdentityTokenPath;
         this.privateKey = $.privateKey;
         this.privateKeyPassword = $.privateKeyPassword;
         this.privateKeyPath = $.privateKeyPath;
@@ -593,6 +609,27 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder ignoreDefinedTags(String... ignoreDefinedTags) {
             return ignoreDefinedTags(List.of(ignoreDefinedTags));
+        }
+
+        /**
+         * @param okeWorkloadIdentityTokenPath (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder okeWorkloadIdentityTokenPath(@Nullable Output<String> okeWorkloadIdentityTokenPath) {
+            $.okeWorkloadIdentityTokenPath = okeWorkloadIdentityTokenPath;
+            return this;
+        }
+
+        /**
+         * @param okeWorkloadIdentityTokenPath (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder okeWorkloadIdentityTokenPath(String okeWorkloadIdentityTokenPath) {
+            return okeWorkloadIdentityTokenPath(Output.of(okeWorkloadIdentityTokenPath));
         }
 
         /**

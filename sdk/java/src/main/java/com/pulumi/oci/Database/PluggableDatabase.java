@@ -14,6 +14,7 @@ import com.pulumi.oci.Database.outputs.PluggableDatabasePdbCreationTypeDetails;
 import com.pulumi.oci.Database.outputs.PluggableDatabasePdbNodeLevelDetail;
 import com.pulumi.oci.Database.outputs.PluggableDatabasePluggableDatabaseManagementConfig;
 import com.pulumi.oci.Database.outputs.PluggableDatabaseRefreshableCloneConfig;
+import com.pulumi.oci.Database.outputs.PluggableDatabaseWorkloadIdentityConfig;
 import com.pulumi.oci.Utilities;
 import java.lang.Boolean;
 import java.lang.Integer;
@@ -413,6 +414,20 @@ public class PluggableDatabase extends com.pulumi.resources.CustomResource {
      */
     public Output<String> timeCreated() {
         return this.timeCreated;
+    }
+    /**
+     * (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+     * 
+     */
+    @Export(name="workloadIdentityConfig", refs={PluggableDatabaseWorkloadIdentityConfig.class}, tree="[0]")
+    private Output<PluggableDatabaseWorkloadIdentityConfig> workloadIdentityConfig;
+
+    /**
+     * @return (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+     * 
+     */
+    public Output<PluggableDatabaseWorkloadIdentityConfig> workloadIdentityConfig() {
+        return this.workloadIdentityConfig;
     }
 
     /**

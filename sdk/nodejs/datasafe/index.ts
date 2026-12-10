@@ -270,6 +270,11 @@ export const getAuditTrailAnalytic: typeof import("./getAuditTrailAnalytic").get
 export const getAuditTrailAnalyticOutput: typeof import("./getAuditTrailAnalytic").getAuditTrailAnalyticOutput = null as any;
 utilities.lazyLoad(exports, ["getAuditTrailAnalytic","getAuditTrailAnalyticOutput"], () => require("./getAuditTrailAnalytic"));
 
+export { GetAuditTrailTrailDeviationsArgs, GetAuditTrailTrailDeviationsResult, GetAuditTrailTrailDeviationsOutputArgs } from "./getAuditTrailTrailDeviations";
+export const getAuditTrailTrailDeviations: typeof import("./getAuditTrailTrailDeviations").getAuditTrailTrailDeviations = null as any;
+export const getAuditTrailTrailDeviationsOutput: typeof import("./getAuditTrailTrailDeviations").getAuditTrailTrailDeviationsOutput = null as any;
+utilities.lazyLoad(exports, ["getAuditTrailTrailDeviations","getAuditTrailTrailDeviationsOutput"], () => require("./getAuditTrailTrailDeviations"));
+
 export { GetAuditTrailsArgs, GetAuditTrailsResult, GetAuditTrailsOutputArgs } from "./getAuditTrails";
 export const getAuditTrails: typeof import("./getAuditTrails").getAuditTrails = null as any;
 export const getAuditTrailsOutput: typeof import("./getAuditTrails").getAuditTrailsOutput = null as any;

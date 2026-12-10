@@ -5,6 +5,7 @@ package com.pulumi.oci.DataSafe.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.DataSafe.outputs.GetReportDefinitionsReportDefinitionCollectionItemAttestation;
 import com.pulumi.oci.DataSafe.outputs.GetReportDefinitionsReportDefinitionCollectionItemColumnFilter;
 import com.pulumi.oci.DataSafe.outputs.GetReportDefinitionsReportDefinitionCollectionItemColumnInfo;
 import com.pulumi.oci.DataSafe.outputs.GetReportDefinitionsReportDefinitionCollectionItemColumnSorting;
@@ -18,6 +19,11 @@ import java.util.Objects;
 
 @CustomType
 public final class GetReportDefinitionsReportDefinitionCollectionItem {
+    /**
+     * @return Ordered attestation statements to persist with the report definition.
+     * 
+     */
+    private List<GetReportDefinitionsReportDefinitionCollectionItemAttestation> attestations;
     /**
      * @return An optional filter to return only resources that match the specified category.
      * 
@@ -165,6 +171,13 @@ public final class GetReportDefinitionsReportDefinitionCollectionItem {
     private String timeUpdated;
 
     private GetReportDefinitionsReportDefinitionCollectionItem() {}
+    /**
+     * @return Ordered attestation statements to persist with the report definition.
+     * 
+     */
+    public List<GetReportDefinitionsReportDefinitionCollectionItemAttestation> attestations() {
+        return this.attestations;
+    }
     /**
      * @return An optional filter to return only resources that match the specified category.
      * 
@@ -378,6 +391,7 @@ public final class GetReportDefinitionsReportDefinitionCollectionItem {
     }
     @CustomType.Builder
     public static final class Builder {
+        private List<GetReportDefinitionsReportDefinitionCollectionItemAttestation> attestations;
         private String category;
         private List<GetReportDefinitionsReportDefinitionCollectionItemColumnFilter> columnFilters;
         private List<GetReportDefinitionsReportDefinitionCollectionItemColumnInfo> columnInfos;
@@ -410,6 +424,7 @@ public final class GetReportDefinitionsReportDefinitionCollectionItem {
         public Builder() {}
         public Builder(GetReportDefinitionsReportDefinitionCollectionItem defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.attestations = defaults.attestations;
     	      this.category = defaults.category;
     	      this.columnFilters = defaults.columnFilters;
     	      this.columnInfos = defaults.columnInfos;
@@ -441,6 +456,17 @@ public final class GetReportDefinitionsReportDefinitionCollectionItem {
     	      this.timeUpdated = defaults.timeUpdated;
         }
 
+        @CustomType.Setter
+        public Builder attestations(List<GetReportDefinitionsReportDefinitionCollectionItemAttestation> attestations) {
+            if (attestations == null) {
+              throw new MissingRequiredPropertyException("GetReportDefinitionsReportDefinitionCollectionItem", "attestations");
+            }
+            this.attestations = attestations;
+            return this;
+        }
+        public Builder attestations(GetReportDefinitionsReportDefinitionCollectionItemAttestation... attestations) {
+            return attestations(List.of(attestations));
+        }
         @CustomType.Setter
         public Builder category(String category) {
             if (category == null) {
@@ -690,6 +716,7 @@ public final class GetReportDefinitionsReportDefinitionCollectionItem {
         }
         public GetReportDefinitionsReportDefinitionCollectionItem build() {
             final var _resultValue = new GetReportDefinitionsReportDefinitionCollectionItem();
+            _resultValue.attestations = attestations;
             _resultValue.category = category;
             _resultValue.columnFilters = columnFilters;
             _resultValue.columnInfos = columnInfos;

@@ -20,7 +20,7 @@ import javax.annotation.Nullable;
  * This resource provides the Bds Instance Node Replace Configuration resource in Oracle Cloud Infrastructure Big Data Service service.
  * Api doc link for the resource: https://docs.oracle.com/iaas/api/#/en/bigdata/latest/BdsInstanceNodeReplaceConfiguration
  * 
- * Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service
+ * Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/NodeReplaceConfiguration
  * 
  * Add a nodeReplaceConfigurations to the cluster.
  * 
@@ -61,6 +61,7 @@ import javax.annotation.Nullable;
  *             .clusterAdminPassword(bdsInstanceNodeReplaceConfigurationClusterAdminPassword)
  *             .displayName(bdsInstanceNodeReplaceConfigurationDisplayName)
  *             .secretId(testSecret.get("id"))
+ *             .shape(bdsInstanceNodeReplaceConfigurationShape)
  *             .build());
  * 
  *     }
@@ -176,6 +177,26 @@ public class BdsInstanceNodeReplaceConfiguration extends com.pulumi.resources.Cu
      */
     public Output<String> secretId() {
         return this.secretId;
+    }
+    /**
+     * (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+     * 
+     * ** IMPORTANT **
+     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * 
+     */
+    @Export(name="shape", refs={String.class}, tree="[0]")
+    private Output<String> shape;
+
+    /**
+     * @return (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+     * 
+     * ** IMPORTANT **
+     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * 
+     */
+    public Output<String> shape() {
+        return this.shape;
     }
     /**
      * The state of the NodeReplaceConfiguration.

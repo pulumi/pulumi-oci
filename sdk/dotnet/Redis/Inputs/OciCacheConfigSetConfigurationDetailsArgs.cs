@@ -16,7 +16,7 @@ namespace Pulumi.Oci.Redis.Inputs
         private InputList<Inputs.OciCacheConfigSetConfigurationDetailsItemArgs>? _items;
 
         /// <summary>
-        /// List of ConfigurationInfo objects.
+        /// Set of ConfigurationInfo objects. Item ordering is not significant.
         /// </summary>
         public InputList<Inputs.OciCacheConfigSetConfigurationDetailsItemArgs> Items
         {

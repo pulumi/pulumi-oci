@@ -116,10 +116,13 @@ type LoadBalancer struct {
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapOutput `pulumi:"freeformTags"`
+	// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+	IcmpBackendSetNames pulumi.StringArrayOutput `pulumi:"icmpBackendSetNames"`
+	// The ICMP ping response configuration for the load balancer.
+	IcmpConfigs LoadBalancerIcmpConfigTypeArrayOutput `pulumi:"icmpConfigs"`
 	// An array of IP addresses.
 	IpAddressDetails LoadBalancerIpAddressDetailArrayOutput `pulumi:"ipAddressDetails"`
 	// An array of IP addresses. Deprecated: use ipAddressDetails instead
-	// *
 	//
 	// Deprecated: The 'ip_addresses' field has been deprecated. Please use 'ip_address_details' instead.
 	IpAddresses pulumi.StringArrayOutput `pulumi:"ipAddresses"`
@@ -187,6 +190,8 @@ type LoadBalancer struct {
 	// * Unless the header name is "" it must start with "X-" prefix.
 	// * Setting the header name to "" will set it to the default: X-Request-Id.
 	RequestIdHeader pulumi.StringOutput `pulumi:"requestIdHeader"`
+	// An array of reservedIP addresses.
+	ReservedIpAddresses LoadBalancerReservedIpAddressArrayOutput `pulumi:"reservedIpAddresses"`
 	// (Updatable) An array of reserved Ips. Pre-created public or private IP that will be used as the IP of this load balancer. This reserved IP will not be deleted when load balancer is deleted. This ip should not be already mapped to any other resource.
 	ReservedIps LoadBalancerReservedIpArrayOutput `pulumi:"reservedIps"`
 	// (Updatable) Extended Defined tags for ZPR for this resource. Each key is predefined and scoped to a namespace.  Example: `{"Oracle-ZPR": {"MaxEgressCount": {"value":"42","mode":"audit", "usagetype" : "zpr"}}}`
@@ -258,10 +263,13 @@ type loadBalancerState struct {
 	DisplayName *string `pulumi:"displayName"`
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
+	// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+	IcmpBackendSetNames []string `pulumi:"icmpBackendSetNames"`
+	// The ICMP ping response configuration for the load balancer.
+	IcmpConfigs []LoadBalancerIcmpConfigType `pulumi:"icmpConfigs"`
 	// An array of IP addresses.
 	IpAddressDetails []LoadBalancerIpAddressDetail `pulumi:"ipAddressDetails"`
 	// An array of IP addresses. Deprecated: use ipAddressDetails instead
-	// *
 	//
 	// Deprecated: The 'ip_addresses' field has been deprecated. Please use 'ip_address_details' instead.
 	IpAddresses []string `pulumi:"ipAddresses"`
@@ -329,6 +337,8 @@ type loadBalancerState struct {
 	// * Unless the header name is "" it must start with "X-" prefix.
 	// * Setting the header name to "" will set it to the default: X-Request-Id.
 	RequestIdHeader *string `pulumi:"requestIdHeader"`
+	// An array of reservedIP addresses.
+	ReservedIpAddresses []LoadBalancerReservedIpAddress `pulumi:"reservedIpAddresses"`
 	// (Updatable) An array of reserved Ips. Pre-created public or private IP that will be used as the IP of this load balancer. This reserved IP will not be deleted when load balancer is deleted. This ip should not be already mapped to any other resource.
 	ReservedIps []LoadBalancerReservedIp `pulumi:"reservedIps"`
 	// (Updatable) Extended Defined tags for ZPR for this resource. Each key is predefined and scoped to a namespace.  Example: `{"Oracle-ZPR": {"MaxEgressCount": {"value":"42","mode":"audit", "usagetype" : "zpr"}}}`
@@ -359,10 +369,13 @@ type LoadBalancerState struct {
 	DisplayName pulumi.StringPtrInput
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapInput
+	// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+	IcmpBackendSetNames pulumi.StringArrayInput
+	// The ICMP ping response configuration for the load balancer.
+	IcmpConfigs LoadBalancerIcmpConfigTypeArrayInput
 	// An array of IP addresses.
 	IpAddressDetails LoadBalancerIpAddressDetailArrayInput
 	// An array of IP addresses. Deprecated: use ipAddressDetails instead
-	// *
 	//
 	// Deprecated: The 'ip_addresses' field has been deprecated. Please use 'ip_address_details' instead.
 	IpAddresses pulumi.StringArrayInput
@@ -430,6 +443,8 @@ type LoadBalancerState struct {
 	// * Unless the header name is "" it must start with "X-" prefix.
 	// * Setting the header name to "" will set it to the default: X-Request-Id.
 	RequestIdHeader pulumi.StringPtrInput
+	// An array of reservedIP addresses.
+	ReservedIpAddresses LoadBalancerReservedIpAddressArrayInput
 	// (Updatable) An array of reserved Ips. Pre-created public or private IP that will be used as the IP of this load balancer. This reserved IP will not be deleted when load balancer is deleted. This ip should not be already mapped to any other resource.
 	ReservedIps LoadBalancerReservedIpArrayInput
 	// (Updatable) Extended Defined tags for ZPR for this resource. Each key is predefined and scoped to a namespace.  Example: `{"Oracle-ZPR": {"MaxEgressCount": {"value":"42","mode":"audit", "usagetype" : "zpr"}}}`
@@ -745,13 +760,22 @@ func (o LoadBalancerOutput) FreeformTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringMapOutput { return v.FreeformTags }).(pulumi.StringMapOutput)
 }
 
+// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+func (o LoadBalancerOutput) IcmpBackendSetNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *LoadBalancer) pulumi.StringArrayOutput { return v.IcmpBackendSetNames }).(pulumi.StringArrayOutput)
+}
+
+// The ICMP ping response configuration for the load balancer.
+func (o LoadBalancerOutput) IcmpConfigs() LoadBalancerIcmpConfigTypeArrayOutput {
+	return o.ApplyT(func(v *LoadBalancer) LoadBalancerIcmpConfigTypeArrayOutput { return v.IcmpConfigs }).(LoadBalancerIcmpConfigTypeArrayOutput)
+}
+
 // An array of IP addresses.
 func (o LoadBalancerOutput) IpAddressDetails() LoadBalancerIpAddressDetailArrayOutput {
 	return o.ApplyT(func(v *LoadBalancer) LoadBalancerIpAddressDetailArrayOutput { return v.IpAddressDetails }).(LoadBalancerIpAddressDetailArrayOutput)
 }
 
 // An array of IP addresses. Deprecated: use ipAddressDetails instead
-// *
 //
 // Deprecated: The 'ip_addresses' field has been deprecated. Please use 'ip_address_details' instead.
 func (o LoadBalancerOutput) IpAddresses() pulumi.StringArrayOutput {
@@ -841,6 +865,11 @@ func (o LoadBalancerOutput) NetworkSecurityGroupIds() pulumi.StringArrayOutput {
 // * Setting the header name to "" will set it to the default: X-Request-Id.
 func (o LoadBalancerOutput) RequestIdHeader() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancer) pulumi.StringOutput { return v.RequestIdHeader }).(pulumi.StringOutput)
+}
+
+// An array of reservedIP addresses.
+func (o LoadBalancerOutput) ReservedIpAddresses() LoadBalancerReservedIpAddressArrayOutput {
+	return o.ApplyT(func(v *LoadBalancer) LoadBalancerReservedIpAddressArrayOutput { return v.ReservedIpAddresses }).(LoadBalancerReservedIpAddressArrayOutput)
 }
 
 // (Updatable) An array of reserved Ips. Pre-created public or private IP that will be used as the IP of this load balancer. This reserved IP will not be deleted when load balancer is deleted. This ip should not be already mapped to any other resource.

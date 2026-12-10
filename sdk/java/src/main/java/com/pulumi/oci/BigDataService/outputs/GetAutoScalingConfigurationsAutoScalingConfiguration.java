@@ -23,6 +23,7 @@ public final class GetAutoScalingConfigurationsAutoScalingConfiguration {
     private List<GetAutoScalingConfigurationsAutoScalingConfigurationPolicy> policies;
     private List<GetAutoScalingConfigurationsAutoScalingConfigurationPolicyDetail> policyDetails;
     private String secretId;
+    private String shape;
     private String state;
     private String timeCreated;
     private String timeUpdated;
@@ -55,6 +56,9 @@ public final class GetAutoScalingConfigurationsAutoScalingConfiguration {
     public String secretId() {
         return this.secretId;
     }
+    public String shape() {
+        return this.shape;
+    }
     public String state() {
         return this.state;
     }
@@ -83,6 +87,7 @@ public final class GetAutoScalingConfigurationsAutoScalingConfiguration {
         private List<GetAutoScalingConfigurationsAutoScalingConfigurationPolicy> policies;
         private List<GetAutoScalingConfigurationsAutoScalingConfigurationPolicyDetail> policyDetails;
         private String secretId;
+        private String shape;
         private String state;
         private String timeCreated;
         private String timeUpdated;
@@ -98,6 +103,7 @@ public final class GetAutoScalingConfigurationsAutoScalingConfiguration {
     	      this.policies = defaults.policies;
     	      this.policyDetails = defaults.policyDetails;
     	      this.secretId = defaults.secretId;
+    	      this.shape = defaults.shape;
     	      this.state = defaults.state;
     	      this.timeCreated = defaults.timeCreated;
     	      this.timeUpdated = defaults.timeUpdated;
@@ -182,6 +188,14 @@ public final class GetAutoScalingConfigurationsAutoScalingConfiguration {
             return this;
         }
         @CustomType.Setter
+        public Builder shape(String shape) {
+            if (shape == null) {
+              throw new MissingRequiredPropertyException("GetAutoScalingConfigurationsAutoScalingConfiguration", "shape");
+            }
+            this.shape = shape;
+            return this;
+        }
+        @CustomType.Setter
         public Builder state(String state) {
             if (state == null) {
               throw new MissingRequiredPropertyException("GetAutoScalingConfigurationsAutoScalingConfiguration", "state");
@@ -216,6 +230,7 @@ public final class GetAutoScalingConfigurationsAutoScalingConfiguration {
             _resultValue.policies = policies;
             _resultValue.policyDetails = policyDetails;
             _resultValue.secretId = secretId;
+            _resultValue.shape = shape;
             _resultValue.state = state;
             _resultValue.timeCreated = timeCreated;
             _resultValue.timeUpdated = timeUpdated;

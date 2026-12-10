@@ -161,11 +161,15 @@ namespace Pulumi.Oci.DataSafe
         /// </summary>
         public readonly string Id;
         /// <summary>
+        /// Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+        /// </summary>
+        public readonly bool IsAuditTrailCollectionContinuedAfterMemberRemoval;
+        /// <summary>
         /// Indicates whether audit paid usage settings specified at the target database level override both the global settings and the target group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
         /// </summary>
         public readonly bool IsOverrideGlobalPaidUsage;
         /// <summary>
-        /// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+        /// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings or  audit retention settings set at target database group level override the global settings.
         /// </summary>
         public readonly bool IsOverrideGlobalRetentionSetting;
         /// <summary>
@@ -243,6 +247,8 @@ namespace Pulumi.Oci.DataSafe
 
             string id,
 
+            bool isAuditTrailCollectionContinuedAfterMemberRemoval,
+
             bool isOverrideGlobalPaidUsage,
 
             bool isOverrideGlobalRetentionSetting,
@@ -283,6 +289,7 @@ namespace Pulumi.Oci.DataSafe
             DisplayName = displayName;
             FreeformTags = freeformTags;
             Id = id;
+            IsAuditTrailCollectionContinuedAfterMemberRemoval = isAuditTrailCollectionContinuedAfterMemberRemoval;
             IsOverrideGlobalPaidUsage = isOverrideGlobalPaidUsage;
             IsOverrideGlobalRetentionSetting = isOverrideGlobalRetentionSetting;
             IsPaidUsageEnabled = isPaidUsageEnabled;

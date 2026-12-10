@@ -31,6 +31,7 @@ import * as utilities from "../utilities";
  *     freeformTags: {
  *         Department: "Finance",
  *     },
+ *     overridePolicyConditions: securityPolicyDeploymentManagementOverridePolicyConditions,
  * });
  * ```
  *
@@ -106,6 +107,10 @@ export class SecurityPolicyDeploymentManagement extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lifecycleDetails: pulumi.Output<string>;
     /**
+     * (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+     */
+    declare public readonly overridePolicyConditions: pulumi.Output<string[]>;
+    /**
      * (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.
      *
      * ** IMPORTANT **
@@ -165,6 +170,7 @@ export class SecurityPolicyDeploymentManagement extends pulumi.CustomResource {
             resourceInputs["displayName"] = state?.displayName;
             resourceInputs["freeformTags"] = state?.freeformTags;
             resourceInputs["lifecycleDetails"] = state?.lifecycleDetails;
+            resourceInputs["overridePolicyConditions"] = state?.overridePolicyConditions;
             resourceInputs["refreshTrigger"] = state?.refreshTrigger;
             resourceInputs["securityPolicyId"] = state?.securityPolicyId;
             resourceInputs["state"] = state?.state;
@@ -194,6 +200,7 @@ export class SecurityPolicyDeploymentManagement extends pulumi.CustomResource {
             resourceInputs["description"] = args?.description;
             resourceInputs["displayName"] = args?.displayName;
             resourceInputs["freeformTags"] = args?.freeformTags;
+            resourceInputs["overridePolicyConditions"] = args?.overridePolicyConditions;
             resourceInputs["refreshTrigger"] = args?.refreshTrigger;
             resourceInputs["securityPolicyId"] = args?.securityPolicyId;
             resourceInputs["targetId"] = args?.targetId;
@@ -242,6 +249,10 @@ export interface SecurityPolicyDeploymentManagementState {
      * Details about the current state of the security policy deployment in Data Safe.
      */
     lifecycleDetails?: pulumi.Input<string | undefined>;
+    /**
+     * (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+     */
+    overridePolicyConditions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.
      *
@@ -311,6 +322,10 @@ export interface SecurityPolicyDeploymentManagementArgs {
      * (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
      */
     freeformTags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+     */
+    overridePolicyConditions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.
      *

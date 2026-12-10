@@ -5983,6 +5983,14 @@ _utilities.register(
  },
  {
   "pkg": "oci",
+  "mod": "LoadBalancer/loadBalancerIcmpConfig",
+  "fqn": "pulumi_oci.loadbalancer",
+  "classes": {
+   "oci:LoadBalancer/loadBalancerIcmpConfig:LoadBalancerIcmpConfig": "LoadBalancerIcmpConfig"
+  }
+ },
+ {
+  "pkg": "oci",
   "mod": "LoadBalancer/loadBalancerRoutingPolicy",
   "fqn": "pulumi_oci.loadbalancer",
   "classes": {

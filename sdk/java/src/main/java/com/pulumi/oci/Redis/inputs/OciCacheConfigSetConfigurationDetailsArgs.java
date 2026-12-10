@@ -16,14 +16,14 @@ public final class OciCacheConfigSetConfigurationDetailsArgs extends com.pulumi.
     public static final OciCacheConfigSetConfigurationDetailsArgs Empty = new OciCacheConfigSetConfigurationDetailsArgs();
 
     /**
-     * List of ConfigurationInfo objects.
+     * Set of ConfigurationInfo objects. Item ordering is not significant.
      * 
      */
     @Import(name="items", required=true)
     private Output<List<OciCacheConfigSetConfigurationDetailsItemArgs>> items;
 
     /**
-     * @return List of ConfigurationInfo objects.
+     * @return Set of ConfigurationInfo objects. Item ordering is not significant.
      * 
      */
     public Output<List<OciCacheConfigSetConfigurationDetailsItemArgs>> items() {
@@ -55,7 +55,7 @@ public final class OciCacheConfigSetConfigurationDetailsArgs extends com.pulumi.
         }
 
         /**
-         * @param items List of ConfigurationInfo objects.
+         * @param items Set of ConfigurationInfo objects. Item ordering is not significant.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class OciCacheConfigSetConfigurationDetailsArgs extends com.pulumi.
         }
 
         /**
-         * @param items List of ConfigurationInfo objects.
+         * @param items Set of ConfigurationInfo objects. Item ordering is not significant.
          * 
          * @return builder
          * 
@@ -76,7 +76,7 @@ public final class OciCacheConfigSetConfigurationDetailsArgs extends com.pulumi.
         }
 
         /**
-         * @param items List of ConfigurationInfo objects.
+         * @param items Set of ConfigurationInfo objects. Item ordering is not significant.
          * 
          * @return builder
          * 

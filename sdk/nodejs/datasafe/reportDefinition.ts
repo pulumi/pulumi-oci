@@ -53,6 +53,9 @@ import * as utilities from "../utilities";
  *         isHidden: reportDefinitionSummaryIsHidden,
  *         scimFilter: reportDefinitionSummaryScimFilter,
  *     }],
+ *     attestations: [{
+ *         text: reportDefinitionAttestationsText,
+ *     }],
  *     definedTags: {
  *         "Operations.CostCenter": "42",
  *     },
@@ -110,6 +113,10 @@ export class ReportDefinition extends pulumi.CustomResource {
         return obj['__pulumiType'] === ReportDefinition.__pulumiType;
     }
 
+    /**
+     * (Updatable) Ordered attestation statements to persist with the report definition.
+     */
+    declare public readonly attestations: pulumi.Output<outputs.DataSafe.ReportDefinitionAttestation[]>;
     /**
      * Specifies the name of the category that this report belongs to.
      */
@@ -236,6 +243,7 @@ export class ReportDefinition extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ReportDefinitionState | undefined;
+            resourceInputs["attestations"] = state?.attestations;
             resourceInputs["category"] = state?.category;
             resourceInputs["columnFilters"] = state?.columnFilters;
             resourceInputs["columnInfos"] = state?.columnInfos;
@@ -287,6 +295,7 @@ export class ReportDefinition extends pulumi.CustomResource {
             if (args?.summaries === undefined && !opts.urn) {
                 throw new Error("Missing required property 'summaries'");
             }
+            resourceInputs["attestations"] = args?.attestations;
             resourceInputs["columnFilters"] = args?.columnFilters;
             resourceInputs["columnInfos"] = args?.columnInfos;
             resourceInputs["columnSortings"] = args?.columnSortings;
@@ -325,6 +334,10 @@ export class ReportDefinition extends pulumi.CustomResource {
  * Input properties used for looking up and filtering ReportDefinition resources.
  */
 export interface ReportDefinitionState {
+    /**
+     * (Updatable) Ordered attestation statements to persist with the report definition.
+     */
+    attestations?: pulumi.Input<pulumi.Input<inputs.DataSafe.ReportDefinitionAttestation>[] | undefined>;
     /**
      * Specifies the name of the category that this report belongs to.
      */
@@ -443,6 +456,10 @@ export interface ReportDefinitionState {
  * The set of arguments for constructing a ReportDefinition resource.
  */
 export interface ReportDefinitionArgs {
+    /**
+     * (Updatable) Ordered attestation statements to persist with the report definition.
+     */
+    attestations?: pulumi.Input<pulumi.Input<inputs.DataSafe.ReportDefinitionAttestation>[] | undefined>;
     /**
      * (Updatable) An array of column filter objects. A column Filter object stores all information about a column filter including field name, an operator, one or more expressions, if the filter is enabled, or if the filter is hidden.
      */

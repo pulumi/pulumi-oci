@@ -28,6 +28,7 @@ class ReportDefinitionArgs:
                  display_name: pulumi.Input[_builtins.str],
                  parent_id: pulumi.Input[_builtins.str],
                  summaries: pulumi.Input[Sequence[pulumi.Input['ReportDefinitionSummaryArgs']]],
+                 attestations: pulumi.Input[Optional[Sequence[pulumi.Input['ReportDefinitionAttestationArgs']]]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
@@ -41,6 +42,7 @@ class ReportDefinitionArgs:
         :param pulumi.Input[_builtins.str] display_name: (Updatable) Specifies the name of the report definition.
         :param pulumi.Input[_builtins.str] parent_id: The OCID of the parent report definition.
         :param pulumi.Input[Sequence[pulumi.Input['ReportDefinitionSummaryArgs']]] summaries: (Updatable) An array of report summary objects in the order (left to right)  displayed in the report.  A  report summary object stores all information about summary of report to be displayed, including the name displayed on UI, the display order, corresponding group by and count of values, summary visibility (if the summary is visible to user).
+        :param pulumi.Input[Sequence[pulumi.Input['ReportDefinitionAttestationArgs']]] attestations: (Updatable) Ordered attestation statements to persist with the report definition.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm) Example: `{"Operations.CostCenter": "42"}`
         :param pulumi.Input[_builtins.str] description: (Updatable) The description of the report definition.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
@@ -52,6 +54,8 @@ class ReportDefinitionArgs:
         pulumi.set(__self__, "display_name", display_name)
         pulumi.set(__self__, "parent_id", parent_id)
         pulumi.set(__self__, "summaries", summaries)
+        if attestations is not None:
+            pulumi.set(__self__, "attestations", attestations)
         if defined_tags is not None:
             pulumi.set(__self__, "defined_tags", defined_tags)
         if description is not None:
@@ -144,6 +148,18 @@ class ReportDefinitionArgs:
         pulumi.set(self, "summaries", value)
 
     @_builtins.property
+    @pulumi.getter
+    def attestations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ReportDefinitionAttestationArgs']]]]:
+        """
+        (Updatable) Ordered attestation statements to persist with the report definition.
+        """
+        return pulumi.get(self, "attestations")
+
+    @attestations.setter
+    def attestations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ReportDefinitionAttestationArgs']]]]):
+        pulumi.set(self, "attestations", value)
+
+    @_builtins.property
     @pulumi.getter(name="definedTags")
     def defined_tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -183,6 +199,7 @@ class ReportDefinitionArgs:
 @pulumi.input_type
 class _ReportDefinitionState:
     def __init__(__self__, *,
+                 attestations: pulumi.Input[Optional[Sequence[pulumi.Input['ReportDefinitionAttestationArgs']]]] = None,
                  category: pulumi.Input[Optional[_builtins.str]] = None,
                  column_filters: pulumi.Input[Optional[Sequence[pulumi.Input['ReportDefinitionColumnFilterArgs']]]] = None,
                  column_infos: pulumi.Input[Optional[Sequence[pulumi.Input['ReportDefinitionColumnInfoArgs']]]] = None,
@@ -214,6 +231,7 @@ class _ReportDefinitionState:
         """
         Input properties used for looking up and filtering ReportDefinition resources.
 
+        :param pulumi.Input[Sequence[pulumi.Input['ReportDefinitionAttestationArgs']]] attestations: (Updatable) Ordered attestation statements to persist with the report definition.
         :param pulumi.Input[_builtins.str] category: Specifies the name of the category that this report belongs to.
         :param pulumi.Input[Sequence[pulumi.Input['ReportDefinitionColumnFilterArgs']]] column_filters: (Updatable) An array of column filter objects. A column Filter object stores all information about a column filter including field name, an operator, one or more expressions, if the filter is enabled, or if the filter is hidden.
         :param pulumi.Input[Sequence[pulumi.Input['ReportDefinitionColumnInfoArgs']]] column_infos: (Updatable) An array of column objects in the order (left to right) displayed in the report. A column object stores all information about a column, including the name displayed on the UI, corresponding field name in the data source, data type of the column, and column visibility (if the column is visible to the user).
@@ -243,6 +261,8 @@ class _ReportDefinitionState:
         :param pulumi.Input[_builtins.str] time_created: Specifies the date and time the report definition was created.
         :param pulumi.Input[_builtins.str] time_updated: The date and time the report definition was updated.
         """
+        if attestations is not None:
+            pulumi.set(__self__, "attestations", attestations)
         if category is not None:
             pulumi.set(__self__, "category", category)
         if column_filters is not None:
@@ -299,6 +319,18 @@ class _ReportDefinitionState:
             pulumi.set(__self__, "time_created", time_created)
         if time_updated is not None:
             pulumi.set(__self__, "time_updated", time_updated)
+
+    @_builtins.property
+    @pulumi.getter
+    def attestations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ReportDefinitionAttestationArgs']]]]:
+        """
+        (Updatable) Ordered attestation statements to persist with the report definition.
+        """
+        return pulumi.get(self, "attestations")
+
+    @attestations.setter
+    def attestations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ReportDefinitionAttestationArgs']]]]):
+        pulumi.set(self, "attestations", value)
 
     @_builtins.property
     @pulumi.getter
@@ -643,6 +675,7 @@ class ReportDefinition(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 attestations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDefinitionAttestationArgs', 'ReportDefinitionAttestationArgsDict', 'outputs.ReportDefinitionAttestation']]]]] = None,
                  column_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDefinitionColumnFilterArgs', 'ReportDefinitionColumnFilterArgsDict', 'outputs.ReportDefinitionColumnFilter']]]]] = None,
                  column_infos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDefinitionColumnInfoArgs', 'ReportDefinitionColumnInfoArgsDict', 'outputs.ReportDefinitionColumnInfo']]]]] = None,
                  column_sortings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDefinitionColumnSortingArgs', 'ReportDefinitionColumnSortingArgsDict', 'outputs.ReportDefinitionColumnSorting']]]]] = None,
@@ -701,6 +734,9 @@ class ReportDefinition(pulumi.CustomResource):
                 "is_hidden": report_definition_summary_is_hidden,
                 "scim_filter": report_definition_summary_scim_filter,
             }],
+            attestations=[{
+                "text": report_definition_attestations_text,
+            }],
             defined_tags={
                 "Operations.CostCenter": "42",
             },
@@ -721,6 +757,7 @@ class ReportDefinition(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ReportDefinitionAttestationArgs', 'ReportDefinitionAttestationArgsDict', 'outputs.ReportDefinitionAttestation']]]] attestations: (Updatable) Ordered attestation statements to persist with the report definition.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ReportDefinitionColumnFilterArgs', 'ReportDefinitionColumnFilterArgsDict', 'outputs.ReportDefinitionColumnFilter']]]] column_filters: (Updatable) An array of column filter objects. A column Filter object stores all information about a column filter including field name, an operator, one or more expressions, if the filter is enabled, or if the filter is hidden.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ReportDefinitionColumnInfoArgs', 'ReportDefinitionColumnInfoArgsDict', 'outputs.ReportDefinitionColumnInfo']]]] column_infos: (Updatable) An array of column objects in the order (left to right) displayed in the report. A column object stores all information about a column, including the name displayed on the UI, corresponding field name in the data source, data type of the column, and column visibility (if the column is visible to the user).
         :param pulumi.Input[Sequence[pulumi.Input[Union['ReportDefinitionColumnSortingArgs', 'ReportDefinitionColumnSortingArgsDict', 'outputs.ReportDefinitionColumnSorting']]]] column_sortings: (Updatable) An array of column sorting objects. Each column sorting object stores the column name to be sorted and if the sorting is in ascending order; sorting is done by the first column in the array, then by the second column in the array, etc.
@@ -785,6 +822,9 @@ class ReportDefinition(pulumi.CustomResource):
                 "is_hidden": report_definition_summary_is_hidden,
                 "scim_filter": report_definition_summary_scim_filter,
             }],
+            attestations=[{
+                "text": report_definition_attestations_text,
+            }],
             defined_tags={
                 "Operations.CostCenter": "42",
             },
@@ -818,6 +858,7 @@ class ReportDefinition(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 attestations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDefinitionAttestationArgs', 'ReportDefinitionAttestationArgsDict', 'outputs.ReportDefinitionAttestation']]]]] = None,
                  column_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDefinitionColumnFilterArgs', 'ReportDefinitionColumnFilterArgsDict', 'outputs.ReportDefinitionColumnFilter']]]]] = None,
                  column_infos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDefinitionColumnInfoArgs', 'ReportDefinitionColumnInfoArgsDict', 'outputs.ReportDefinitionColumnInfo']]]]] = None,
                  column_sortings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDefinitionColumnSortingArgs', 'ReportDefinitionColumnSortingArgsDict', 'outputs.ReportDefinitionColumnSorting']]]]] = None,
@@ -837,6 +878,7 @@ class ReportDefinition(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = ReportDefinitionArgs.__new__(ReportDefinitionArgs)
 
+            __props__.__dict__["attestations"] = attestations
             if column_filters is None and not opts.urn:
                 raise TypeError("Missing required property 'column_filters'")
             __props__.__dict__["column_filters"] = column_filters
@@ -889,6 +931,7 @@ class ReportDefinition(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            attestations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDefinitionAttestationArgs', 'ReportDefinitionAttestationArgsDict', 'outputs.ReportDefinitionAttestation']]]]] = None,
             category: pulumi.Input[Optional[_builtins.str]] = None,
             column_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDefinitionColumnFilterArgs', 'ReportDefinitionColumnFilterArgsDict', 'outputs.ReportDefinitionColumnFilter']]]]] = None,
             column_infos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDefinitionColumnInfoArgs', 'ReportDefinitionColumnInfoArgsDict', 'outputs.ReportDefinitionColumnInfo']]]]] = None,
@@ -924,6 +967,7 @@ class ReportDefinition(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ReportDefinitionAttestationArgs', 'ReportDefinitionAttestationArgsDict', 'outputs.ReportDefinitionAttestation']]]] attestations: (Updatable) Ordered attestation statements to persist with the report definition.
         :param pulumi.Input[_builtins.str] category: Specifies the name of the category that this report belongs to.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ReportDefinitionColumnFilterArgs', 'ReportDefinitionColumnFilterArgsDict', 'outputs.ReportDefinitionColumnFilter']]]] column_filters: (Updatable) An array of column filter objects. A column Filter object stores all information about a column filter including field name, an operator, one or more expressions, if the filter is enabled, or if the filter is hidden.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ReportDefinitionColumnInfoArgs', 'ReportDefinitionColumnInfoArgsDict', 'outputs.ReportDefinitionColumnInfo']]]] column_infos: (Updatable) An array of column objects in the order (left to right) displayed in the report. A column object stores all information about a column, including the name displayed on the UI, corresponding field name in the data source, data type of the column, and column visibility (if the column is visible to the user).
@@ -957,6 +1001,7 @@ class ReportDefinition(pulumi.CustomResource):
 
         __props__ = _ReportDefinitionState.__new__(_ReportDefinitionState)
 
+        __props__.__dict__["attestations"] = attestations
         __props__.__dict__["category"] = category
         __props__.__dict__["column_filters"] = column_filters
         __props__.__dict__["column_infos"] = column_infos
@@ -990,6 +1035,7 @@ class ReportDefinition(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            attestations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDefinitionAttestationArgs', 'ReportDefinitionAttestationArgsDict', 'outputs.ReportDefinitionAttestation']]]]] = None,
             category: pulumi.Input[Optional[_builtins.str]] = None,
             column_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDefinitionColumnFilterArgs', 'ReportDefinitionColumnFilterArgsDict', 'outputs.ReportDefinitionColumnFilter']]]]] = None,
             column_infos: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ReportDefinitionColumnInfoArgs', 'ReportDefinitionColumnInfoArgsDict', 'outputs.ReportDefinitionColumnInfo']]]]] = None,
@@ -1019,6 +1065,7 @@ class ReportDefinition(pulumi.CustomResource):
             time_created: pulumi.Input[Optional[_builtins.str]] = None,
             time_updated: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["attestations"] = attestations
         __props__["category"] = category
         __props__["columnFilters"] = column_filters
         __props__["columnInfos"] = column_infos
@@ -1048,6 +1095,14 @@ class ReportDefinition(pulumi.CustomResource):
         __props__["timeCreated"] = time_created
         __props__["timeUpdated"] = time_updated
         return pulumi.runtime.exists_resource(None, 'oci:DataSafe/reportDefinition:ReportDefinition', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter
+    def attestations(self) -> pulumi.Output[Sequence['outputs.ReportDefinitionAttestation']]:
+        """
+        (Updatable) Ordered attestation statements to persist with the report definition.
+        """
+        return pulumi.get(self, "attestations")
 
     @_builtins.property
     @pulumi.getter

@@ -109,7 +109,7 @@ type AutonomousDatabaseBackup struct {
 	RetentionPeriodInDays pulumi.IntOutput `pulumi:"retentionPeriodInDays"`
 	// The backup size in terrabytes (TB).
 	SizeInTbs pulumi.Float64Output `pulumi:"sizeInTbs"`
-	// Source Autonomous Database details.
+	// Source Autonomous AI Database details.
 	SourceDatabaseDetails AutonomousDatabaseBackupSourceDatabaseDetailArrayOutput `pulumi:"sourceDatabaseDetails"`
 	// The current state of the backup.
 	State pulumi.StringOutput `pulumi:"state"`
@@ -197,7 +197,7 @@ type autonomousDatabaseBackupState struct {
 	RetentionPeriodInDays *int `pulumi:"retentionPeriodInDays"`
 	// The backup size in terrabytes (TB).
 	SizeInTbs *float64 `pulumi:"sizeInTbs"`
-	// Source Autonomous Database details.
+	// Source Autonomous AI Database details.
 	SourceDatabaseDetails []AutonomousDatabaseBackupSourceDatabaseDetail `pulumi:"sourceDatabaseDetails"`
 	// The current state of the backup.
 	State *string `pulumi:"state"`
@@ -253,7 +253,7 @@ type AutonomousDatabaseBackupState struct {
 	RetentionPeriodInDays pulumi.IntPtrInput
 	// The backup size in terrabytes (TB).
 	SizeInTbs pulumi.Float64PtrInput
-	// Source Autonomous Database details.
+	// Source Autonomous AI Database details.
 	SourceDatabaseDetails AutonomousDatabaseBackupSourceDatabaseDetailArrayInput
 	// The current state of the backup.
 	State pulumi.StringPtrInput
@@ -494,7 +494,7 @@ func (o AutonomousDatabaseBackupOutput) SizeInTbs() pulumi.Float64Output {
 	return o.ApplyT(func(v *AutonomousDatabaseBackup) pulumi.Float64Output { return v.SizeInTbs }).(pulumi.Float64Output)
 }
 
-// Source Autonomous Database details.
+// Source Autonomous AI Database details.
 func (o AutonomousDatabaseBackupOutput) SourceDatabaseDetails() AutonomousDatabaseBackupSourceDatabaseDetailArrayOutput {
 	return o.ApplyT(func(v *AutonomousDatabaseBackup) AutonomousDatabaseBackupSourceDatabaseDetailArrayOutput {
 		return v.SourceDatabaseDetails

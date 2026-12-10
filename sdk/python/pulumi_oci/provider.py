@@ -25,6 +25,7 @@ class ProviderArgs:
                  dual_stack_endpoint_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  fingerprint: pulumi.Input[Optional[_builtins.str]] = None,
                  ignore_defined_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 oke_workload_identity_token_path: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key_password: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key_path: pulumi.Input[Optional[_builtins.str]] = None,
@@ -55,6 +56,7 @@ class ProviderArgs:
         :param pulumi.Input[_builtins.bool] dual_stack_endpoint_enabled: (Optional) flags to enable Dual Stack endpoint.
         :param pulumi.Input[_builtins.str] fingerprint: (Optional) The fingerprint for the user's RSA key. This can be found in user settings in the Oracle Cloud Infrastructure console. Required if auth is set to 'ApiKey', ignored otherwise.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignore_defined_tags: (Optional) List of defined tags keys that Terraform should ignore when planning creates and updates to the associated remote object
+        :param pulumi.Input[_builtins.str] oke_workload_identity_token_path: (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
         :param pulumi.Input[_builtins.str] private_key: (Optional) A PEM formatted RSA private key for the user.
                A private_key or a private_key_path must be provided if auth is set to 'ApiKey', ignored otherwise.
         :param pulumi.Input[_builtins.str] private_key_password: (Optional) The password used to secure the private key.
@@ -90,6 +92,8 @@ class ProviderArgs:
             pulumi.set(__self__, "fingerprint", fingerprint)
         if ignore_defined_tags is not None:
             pulumi.set(__self__, "ignore_defined_tags", ignore_defined_tags)
+        if oke_workload_identity_token_path is not None:
+            pulumi.set(__self__, "oke_workload_identity_token_path", oke_workload_identity_token_path)
         if private_key is not None:
             pulumi.set(__self__, "private_key", private_key)
         if private_key_password is not None:
@@ -203,6 +207,18 @@ class ProviderArgs:
     @ignore_defined_tags.setter
     def ignore_defined_tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "ignore_defined_tags", value)
+
+    @_builtins.property
+    @pulumi.getter(name="okeWorkloadIdentityTokenPath")
+    def oke_workload_identity_token_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+        """
+        return pulumi.get(self, "oke_workload_identity_token_path")
+
+    @oke_workload_identity_token_path.setter
+    def oke_workload_identity_token_path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "oke_workload_identity_token_path", value)
 
     @_builtins.property
     @pulumi.getter(name="privateKey")
@@ -457,6 +473,7 @@ class Provider(pulumi.ProviderResource):
                  dual_stack_endpoint_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  fingerprint: pulumi.Input[Optional[_builtins.str]] = None,
                  ignore_defined_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 oke_workload_identity_token_path: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key_password: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key_path: pulumi.Input[Optional[_builtins.str]] = None,
@@ -494,6 +511,7 @@ class Provider(pulumi.ProviderResource):
         :param pulumi.Input[_builtins.bool] dual_stack_endpoint_enabled: (Optional) flags to enable Dual Stack endpoint.
         :param pulumi.Input[_builtins.str] fingerprint: (Optional) The fingerprint for the user's RSA key. This can be found in user settings in the Oracle Cloud Infrastructure console. Required if auth is set to 'ApiKey', ignored otherwise.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ignore_defined_tags: (Optional) List of defined tags keys that Terraform should ignore when planning creates and updates to the associated remote object
+        :param pulumi.Input[_builtins.str] oke_workload_identity_token_path: (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
         :param pulumi.Input[_builtins.str] private_key: (Optional) A PEM formatted RSA private key for the user.
                A private_key or a private_key_path must be provided if auth is set to 'ApiKey', ignored otherwise.
         :param pulumi.Input[_builtins.str] private_key_password: (Optional) The password used to secure the private key.
@@ -551,6 +569,7 @@ class Provider(pulumi.ProviderResource):
                  dual_stack_endpoint_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  fingerprint: pulumi.Input[Optional[_builtins.str]] = None,
                  ignore_defined_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 oke_workload_identity_token_path: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key_password: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key_path: pulumi.Input[Optional[_builtins.str]] = None,
@@ -586,6 +605,7 @@ class Provider(pulumi.ProviderResource):
             __props__.__dict__["dual_stack_endpoint_enabled"] = pulumi.Output.from_input(dual_stack_endpoint_enabled).apply(pulumi.runtime.to_json) if dual_stack_endpoint_enabled is not None else None
             __props__.__dict__["fingerprint"] = fingerprint
             __props__.__dict__["ignore_defined_tags"] = pulumi.Output.from_input(ignore_defined_tags).apply(pulumi.runtime.to_json) if ignore_defined_tags is not None else None
+            __props__.__dict__["oke_workload_identity_token_path"] = oke_workload_identity_token_path
             __props__.__dict__["private_key"] = None if private_key is None else pulumi.Output.secret(private_key)
             __props__.__dict__["private_key_password"] = None if private_key_password is None else pulumi.Output.secret(private_key_password)
             __props__.__dict__["private_key_path"] = private_key_path
@@ -637,6 +657,14 @@ class Provider(pulumi.ProviderResource):
         (Optional) The fingerprint for the user's RSA key. This can be found in user settings in the Oracle Cloud Infrastructure console. Required if auth is set to 'ApiKey', ignored otherwise.
         """
         return pulumi.get(self, "fingerprint")
+
+    @_builtins.property
+    @pulumi.getter(name="okeWorkloadIdentityTokenPath")
+    def oke_workload_identity_token_path(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+        """
+        return pulumi.get(self, "oke_workload_identity_token_path")
 
     @_builtins.property
     @pulumi.getter(name="privateKey")

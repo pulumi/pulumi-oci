@@ -55,7 +55,7 @@ class GetDbSystemsResult:
     @pulumi.getter(name="compartmentId")
     def compartment_id(self) -> Optional[_builtins.str]:
         """
-        target compartment to place a new backup
+        The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment that contains the database system.
         """
         return pulumi.get(self, "compartment_id")
 
@@ -130,7 +130,7 @@ def get_db_systems(compartment_id: Optional[_builtins.str] = None,
     """
     This data source provides the list of Db Systems in Oracle Cloud Infrastructure Psql service.
 
-    Returns a list of database systems.
+    Returns database system summaries without `management_policy`. Use the Psql.DbSystem data source to read management policies, including autoscaling settings.
 
     ## Example Usage
 
@@ -180,7 +180,7 @@ def get_db_systems_output(compartment_id: pulumi.Input[Optional[Optional[_builti
     """
     This data source provides the list of Db Systems in Oracle Cloud Infrastructure Psql service.
 
-    Returns a list of database systems.
+    Returns database system summaries without `management_policy`. Use the Psql.DbSystem data source to read management policies, including autoscaling settings.
 
     ## Example Usage
 

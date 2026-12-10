@@ -102,6 +102,8 @@ import * as utilities from "../utilities";
  *         bdsVersion: bdsInstanceBdsClusterVersionSummaryBdsVersion,
  *         odhVersion: bdsInstanceBdsClusterVersionSummaryOdhVersion,
  *     },
+ *     moveInstancesIntoCapacityReservationTrigger: 0,
+ *     moveInstancesOutOfCapacityReservationTrigger: 0,
  *     bootstrapScriptUrl: bdsInstanceBootstrapScriptUrl,
  *     clusterProfile: bdsInstanceClusterProfile,
  *     definedTags: bdsInstanceDefinedTags,
@@ -197,7 +199,7 @@ export class BdsInstance extends pulumi.CustomResource {
      */
     declare public readonly clusterPublicKey: pulumi.Output<string>;
     /**
-     * Version of the Hadoop distribution
+     * Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bdsClusterVersionSummary` values supported by the service.
      */
     declare public readonly clusterVersion: pulumi.Output<string>;
     /**
@@ -247,7 +249,7 @@ export class BdsInstance extends pulumi.CustomResource {
      */
     declare public readonly isKafkaConfigured: pulumi.Output<boolean | undefined>;
     /**
-     * Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+     * (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
      */
     declare public readonly isSecretReused: pulumi.Output<boolean>;
     /**
@@ -271,11 +273,19 @@ export class BdsInstance extends pulumi.CustomResource {
      */
     declare public readonly masterNode: pulumi.Output<outputs.BigDataService.BdsInstanceMasterNode>;
     /**
+     * (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+     */
+    declare public readonly moveInstancesIntoCapacityReservationTrigger: pulumi.Output<number | undefined>;
+    /**
+     * (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+     */
+    declare public readonly moveInstancesOutOfCapacityReservationTrigger: pulumi.Output<number | undefined>;
+    /**
      * Additional configuration of the user's network.
      */
     declare public readonly networkConfig: pulumi.Output<outputs.BigDataService.BdsInstanceNetworkConfig>;
     /**
-     * The list of nodes in the Big Data Service cluster.
+     * The list of nodes in the cluster.
      */
     declare public /*out*/ readonly nodes: pulumi.Output<outputs.BigDataService.BdsInstanceNode[]>;
     /**
@@ -287,13 +297,16 @@ export class BdsInstance extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly numberOfNodesRequiringMaintenanceReboot: pulumi.Output<number>;
     /**
-     * (Updatable) The version of the patch to be updated.
+     * (Updatable) The version of the patch to be updated. To patch a selected node, use `oci.BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `nodeIds`.
      */
     declare public readonly osPatchVersion: pulumi.Output<string | undefined>;
     /**
      * (Updatable) An optional property when used triggers Remove Node from an Active Cluster. Takes the node ocid as input
      */
     declare public readonly removeNode: pulumi.Output<string | undefined>;
+    /**
+     * (Updatable) A list of node OCIDs to remove from an active cluster.
+     */
     declare public readonly removeNodes: pulumi.Output<string[] | undefined>;
     /**
      * (Updatable) The secretId for the clusterAdminPassword.
@@ -301,7 +314,7 @@ export class BdsInstance extends pulumi.CustomResource {
     declare public readonly secretId: pulumi.Output<string>;
     declare public readonly startClusterShapeConfigs: pulumi.Output<outputs.BigDataService.BdsInstanceStartClusterShapeConfig[] | undefined>;
     /**
-     * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+     * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
      */
     declare public readonly state: pulumi.Output<string>;
     /**
@@ -366,6 +379,8 @@ export class BdsInstance extends pulumi.CustomResource {
             resourceInputs["kerberosRealmName"] = state?.kerberosRealmName;
             resourceInputs["kmsKeyId"] = state?.kmsKeyId;
             resourceInputs["masterNode"] = state?.masterNode;
+            resourceInputs["moveInstancesIntoCapacityReservationTrigger"] = state?.moveInstancesIntoCapacityReservationTrigger;
+            resourceInputs["moveInstancesOutOfCapacityReservationTrigger"] = state?.moveInstancesOutOfCapacityReservationTrigger;
             resourceInputs["networkConfig"] = state?.networkConfig;
             resourceInputs["nodes"] = state?.nodes;
             resourceInputs["numberOfNodes"] = state?.numberOfNodes;
@@ -436,6 +451,8 @@ export class BdsInstance extends pulumi.CustomResource {
             resourceInputs["kerberosRealmName"] = args?.kerberosRealmName;
             resourceInputs["kmsKeyId"] = args?.kmsKeyId;
             resourceInputs["masterNode"] = args?.masterNode;
+            resourceInputs["moveInstancesIntoCapacityReservationTrigger"] = args?.moveInstancesIntoCapacityReservationTrigger;
+            resourceInputs["moveInstancesOutOfCapacityReservationTrigger"] = args?.moveInstancesOutOfCapacityReservationTrigger;
             resourceInputs["networkConfig"] = args?.networkConfig;
             resourceInputs["osPatchVersion"] = args?.osPatchVersion;
             resourceInputs["removeNode"] = args?.removeNode;
@@ -498,7 +515,7 @@ export interface BdsInstanceState {
      */
     clusterPublicKey?: pulumi.Input<string | undefined>;
     /**
-     * Version of the Hadoop distribution
+     * Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bdsClusterVersionSummary` values supported by the service.
      */
     clusterVersion?: pulumi.Input<string | undefined>;
     /**
@@ -548,7 +565,7 @@ export interface BdsInstanceState {
      */
     isKafkaConfigured?: pulumi.Input<boolean | undefined>;
     /**
-     * Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+     * (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
      */
     isSecretReused?: pulumi.Input<boolean | undefined>;
     /**
@@ -572,11 +589,19 @@ export interface BdsInstanceState {
      */
     masterNode?: pulumi.Input<inputs.BigDataService.BdsInstanceMasterNode | undefined>;
     /**
+     * (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+     */
+    moveInstancesIntoCapacityReservationTrigger?: pulumi.Input<number | undefined>;
+    /**
+     * (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+     */
+    moveInstancesOutOfCapacityReservationTrigger?: pulumi.Input<number | undefined>;
+    /**
      * Additional configuration of the user's network.
      */
     networkConfig?: pulumi.Input<inputs.BigDataService.BdsInstanceNetworkConfig | undefined>;
     /**
-     * The list of nodes in the Big Data Service cluster.
+     * The list of nodes in the cluster.
      */
     nodes?: pulumi.Input<pulumi.Input<inputs.BigDataService.BdsInstanceNode>[] | undefined>;
     /**
@@ -588,13 +613,16 @@ export interface BdsInstanceState {
      */
     numberOfNodesRequiringMaintenanceReboot?: pulumi.Input<number | undefined>;
     /**
-     * (Updatable) The version of the patch to be updated.
+     * (Updatable) The version of the patch to be updated. To patch a selected node, use `oci.BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `nodeIds`.
      */
     osPatchVersion?: pulumi.Input<string | undefined>;
     /**
      * (Updatable) An optional property when used triggers Remove Node from an Active Cluster. Takes the node ocid as input
      */
     removeNode?: pulumi.Input<string | undefined>;
+    /**
+     * (Updatable) A list of node OCIDs to remove from an active cluster.
+     */
     removeNodes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * (Updatable) The secretId for the clusterAdminPassword.
@@ -602,7 +630,7 @@ export interface BdsInstanceState {
     secretId?: pulumi.Input<string | undefined>;
     startClusterShapeConfigs?: pulumi.Input<pulumi.Input<inputs.BigDataService.BdsInstanceStartClusterShapeConfig>[] | undefined>;
     /**
-     * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+     * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
      */
     state?: pulumi.Input<string | undefined>;
     /**
@@ -660,7 +688,7 @@ export interface BdsInstanceArgs {
      */
     clusterPublicKey: pulumi.Input<string>;
     /**
-     * Version of the Hadoop distribution
+     * Version of the Hadoop distribution. The SDK supports `ODH3_0` for ODH 3 clusters, as well as `ODH2_0`, `ODH1`, `ODH0_9`, and `CDH`. Select a distribution and compatible `bdsClusterVersionSummary` values supported by the service.
      */
     clusterVersion: pulumi.Input<string>;
     /**
@@ -706,7 +734,7 @@ export interface BdsInstanceArgs {
      */
     isKafkaConfigured?: pulumi.Input<boolean | undefined>;
     /**
-     * Boolean flag specifying whether or not to persist the provided secret OCID and reuse it for future operations.
+     * (Updatable) Whether to persist the provided secret OCID and reuse it for future operations.
      */
     isSecretReused?: pulumi.Input<boolean | undefined>;
     /**
@@ -730,17 +758,28 @@ export interface BdsInstanceArgs {
      */
     masterNode: pulumi.Input<inputs.BigDataService.BdsInstanceMasterNode>;
     /**
+     * (Updatable) Increment this integer counter to move all existing Compute instances in the cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration. Each update must increase the previous value.
+     */
+    moveInstancesIntoCapacityReservationTrigger?: pulumi.Input<number | undefined>;
+    /**
+     * (Updatable) Increment this integer counter to move all existing Compute instances in the cluster out of their Compute capacity reservations and into on-demand capacity. Each update must increase the previous value.
+     */
+    moveInstancesOutOfCapacityReservationTrigger?: pulumi.Input<number | undefined>;
+    /**
      * Additional configuration of the user's network.
      */
     networkConfig?: pulumi.Input<inputs.BigDataService.BdsInstanceNetworkConfig | undefined>;
     /**
-     * (Updatable) The version of the patch to be updated.
+     * (Updatable) The version of the patch to be updated. To patch a selected node, use `oci.BigDataService.BdsInstanceOsPatchAction` with the `NODE_BASED` strategy and `nodeIds`.
      */
     osPatchVersion?: pulumi.Input<string | undefined>;
     /**
      * (Updatable) An optional property when used triggers Remove Node from an Active Cluster. Takes the node ocid as input
      */
     removeNode?: pulumi.Input<string | undefined>;
+    /**
+     * (Updatable) A list of node OCIDs to remove from an active cluster.
+     */
     removeNodes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * (Updatable) The secretId for the clusterAdminPassword.
@@ -748,7 +787,7 @@ export interface BdsInstanceArgs {
     secretId?: pulumi.Input<string | undefined>;
     startClusterShapeConfigs?: pulumi.Input<pulumi.Input<inputs.BigDataService.BdsInstanceStartClusterShapeConfig>[] | undefined>;
     /**
-     * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+     * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
      */
     state?: pulumi.Input<string | undefined>;
     /**

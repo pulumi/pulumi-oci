@@ -44,6 +44,10 @@ export interface GetReportDefinitionArgs {
  */
 export interface GetReportDefinitionResult {
     /**
+     * Ordered attestation statements to persist with the report definition.
+     */
+    readonly attestations: outputs.DataSafe.GetReportDefinitionAttestation[];
+    /**
      * Specifies the name of the category that this report belongs to.
      */
     readonly category: string;

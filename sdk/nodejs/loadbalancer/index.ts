@@ -60,6 +60,11 @@ export const getListenerRules: typeof import("./getListenerRules").getListenerRu
 export const getListenerRulesOutput: typeof import("./getListenerRules").getListenerRulesOutput = null as any;
 utilities.lazyLoad(exports, ["getListenerRules","getListenerRulesOutput"], () => require("./getListenerRules"));
 
+export { GetLoadBalancerIcmpConfigArgs, GetLoadBalancerIcmpConfigResult, GetLoadBalancerIcmpConfigOutputArgs } from "./getLoadBalancerIcmpConfig";
+export const getLoadBalancerIcmpConfig: typeof import("./getLoadBalancerIcmpConfig").getLoadBalancerIcmpConfig = null as any;
+export const getLoadBalancerIcmpConfigOutput: typeof import("./getLoadBalancerIcmpConfig").getLoadBalancerIcmpConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getLoadBalancerIcmpConfig","getLoadBalancerIcmpConfigOutput"], () => require("./getLoadBalancerIcmpConfig"));
+
 export { GetLoadBalancerRoutingPoliciesArgs, GetLoadBalancerRoutingPoliciesResult, GetLoadBalancerRoutingPoliciesOutputArgs } from "./getLoadBalancerRoutingPolicies";
 export const getLoadBalancerRoutingPolicies: typeof import("./getLoadBalancerRoutingPolicies").getLoadBalancerRoutingPolicies = null as any;
 export const getLoadBalancerRoutingPoliciesOutput: typeof import("./getLoadBalancerRoutingPolicies").getLoadBalancerRoutingPoliciesOutput = null as any;
@@ -130,6 +135,11 @@ export type LoadBalancer = import("./loadBalancer").LoadBalancer;
 export const LoadBalancer: typeof import("./loadBalancer").LoadBalancer = null as any;
 utilities.lazyLoad(exports, ["LoadBalancer"], () => require("./loadBalancer"));
 
+export { LoadBalancerIcmpConfigArgs, LoadBalancerIcmpConfigState } from "./loadBalancerIcmpConfig";
+export type LoadBalancerIcmpConfig = import("./loadBalancerIcmpConfig").LoadBalancerIcmpConfig;
+export const LoadBalancerIcmpConfig: typeof import("./loadBalancerIcmpConfig").LoadBalancerIcmpConfig = null as any;
+utilities.lazyLoad(exports, ["LoadBalancerIcmpConfig"], () => require("./loadBalancerIcmpConfig"));
+
 export { LoadBalancerRoutingPolicyArgs, LoadBalancerRoutingPolicyState } from "./loadBalancerRoutingPolicy";
 export type LoadBalancerRoutingPolicy = import("./loadBalancerRoutingPolicy").LoadBalancerRoutingPolicy;
 export const LoadBalancerRoutingPolicy: typeof import("./loadBalancerRoutingPolicy").LoadBalancerRoutingPolicy = null as any;
@@ -167,6 +177,8 @@ const _module = {
                 return new Listener(name, <any>undefined, { urn })
             case "oci:LoadBalancer/loadBalancer:LoadBalancer":
                 return new LoadBalancer(name, <any>undefined, { urn })
+            case "oci:LoadBalancer/loadBalancerIcmpConfig:LoadBalancerIcmpConfig":
+                return new LoadBalancerIcmpConfig(name, <any>undefined, { urn })
             case "oci:LoadBalancer/loadBalancerRoutingPolicy:LoadBalancerRoutingPolicy":
                 return new LoadBalancerRoutingPolicy(name, <any>undefined, { urn })
             case "oci:LoadBalancer/pathRouteSet:PathRouteSet":
@@ -186,6 +198,7 @@ pulumi.runtime.registerResourceModule("oci", "LoadBalancer/certificate", _module
 pulumi.runtime.registerResourceModule("oci", "LoadBalancer/hostname", _module)
 pulumi.runtime.registerResourceModule("oci", "LoadBalancer/listener", _module)
 pulumi.runtime.registerResourceModule("oci", "LoadBalancer/loadBalancer", _module)
+pulumi.runtime.registerResourceModule("oci", "LoadBalancer/loadBalancerIcmpConfig", _module)
 pulumi.runtime.registerResourceModule("oci", "LoadBalancer/loadBalancerRoutingPolicy", _module)
 pulumi.runtime.registerResourceModule("oci", "LoadBalancer/pathRouteSet", _module)
 pulumi.runtime.registerResourceModule("oci", "LoadBalancer/ruleSet", _module)

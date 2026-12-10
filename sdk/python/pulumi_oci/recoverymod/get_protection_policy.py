@@ -109,7 +109,7 @@ class GetProtectionPolicyResult:
     @pulumi.getter(name="freeformTags")
     def freeform_tags(self) -> Mapping[str, _builtins.str]:
         """
-        Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         """
         return pulumi.get(self, "freeform_tags")
 
@@ -141,7 +141,7 @@ class GetProtectionPolicyResult:
     @pulumi.getter(name="mustEnforceCloudLocality")
     def must_enforce_cloud_locality(self) -> _builtins.bool:
         """
-        Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned.
+        In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
         """
         return pulumi.get(self, "must_enforce_cloud_locality")
 

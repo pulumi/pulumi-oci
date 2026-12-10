@@ -14,11 +14,11 @@ import (
 
 // This resource provides the Bds Instance OS Patch Action resource in Oracle Cloud Infrastructure Big Data Service service.
 //
-// Install the specified OS patch to this cluster nodes.
+// Installs the specified OS patch on cluster nodes. Use the `NODE_BASED` strategy to patch a single selected node.
 //
 // Api doc link for the resource: https://docs.oracle.com/en-us/iaas/api/#/en/bigdata/20190531/BdsInstance/InstallOsPatch
 //
-// Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/GetOsPatch
+// Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/bds_instance_os_patch
 //
 // ## Example Usage
 //
@@ -40,12 +40,10 @@ import (
 //				OsPatchVersion:       pulumi.Any(bdsInstanceOsPatchActionOsPatchVersion),
 //				IsDryRun:             pulumi.Any(isDryRun),
 //				PatchingConfigs: &bigdataservice.BdsInstanceOsPatchActionPatchingConfigsArgs{
-//					PatchingConfigStrategy:         pulumi.Any(bdsInstanceOsPatchActionPatchingConfigStrategy),
-//					BatchSize:                      pulumi.Any(bdsInstanceOsPatchActionBatchSize),
-//					WaitTimeBetweenBatchInSeconds:  pulumi.Any(bdsInstanceOsPatchActionWaitTimeBetweenBatchInSeconds),
-//					ToleranceThresholdPerBatch:     pulumi.Any(bdsInstanceOsPatchActionToleranceThresholdPerBatch),
-//					WaitTimeBetweenDomainInSeconds: pulumi.Any(bdsInstanceOsPatchActionWaitTimeBetweenDomainInSeconds),
-//					ToleranceThresholdPerDomain:    pulumi.Any(bdsInstanceOsPatchActionToleranceThresholdPerDomain),
+//					PatchingConfigStrategy:        pulumi.String("BATCHING_BASED"),
+//					BatchSize:                     pulumi.Any(bdsInstanceOsPatchActionBatchSize),
+//					WaitTimeBetweenBatchInSeconds: pulumi.Any(bdsInstanceOsPatchActionWaitTimeBetweenBatchInSeconds),
+//					ToleranceThresholdPerBatch:    pulumi.Any(bdsInstanceOsPatchActionToleranceThresholdPerBatch),
 //				},
 //			})
 //			if err != nil {
@@ -57,6 +55,45 @@ import (
 //
 // ```
 //
+// ### Patch a single selected node
+//
+// Provide exactly one node's Compute instance OCID in `nodeId`, not its hostname. The node must belong to the specified cluster, and the requested OS patch must be available for that cluster. Do not supply batch or domain settings for this strategy.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/bigdataservice"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := bigdataservice.NewBdsInstanceOsPatchAction(ctx, "single_node", &bigdataservice.BdsInstanceOsPatchActionArgs{
+//				BdsInstanceId:        pulumi.Any(bdsInstanceId),
+//				ClusterAdminPassword: pulumi.Any(bdsInstanceOsPatchActionClusterAdminPassword),
+//				OsPatchVersion:       pulumi.Any(bdsInstanceOsPatchActionOsPatchVersion),
+//				IsDryRun:             pulumi.Bool(false),
+//				PatchingConfigs: &bigdataservice.BdsInstanceOsPatchActionPatchingConfigsArgs{
+//					PatchingConfigStrategy: pulumi.String("NODE_BASED"),
+//					NodeId: []interface{}{
+//						bdsNodeId,
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// This example installs the patch on the selected node. This action resource does not support import; destroying it removes its Terraform state and does not roll back the installed patch. Recreating the action submits another patch request.
+//
 // ## Import
 //
 // Import is not supported for this resource.
@@ -66,15 +103,15 @@ type BdsInstanceOsPatchAction struct {
 	// The OCID of the cluster.
 	BdsInstanceId pulumi.StringOutput `pulumi:"bdsInstanceId"`
 	// Base-64 encoded password for the cluster admin user.
-	// * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
-	ClusterAdminPassword pulumi.StringOutput  `pulumi:"clusterAdminPassword"`
-	IsDryRun             pulumi.BoolPtrOutput `pulumi:"isDryRun"`
+	ClusterAdminPassword pulumi.StringOutput `pulumi:"clusterAdminPassword"`
+	// Perform dry run for the patch and stop without actually patching the cluster.
+	IsDryRun pulumi.BoolPtrOutput `pulumi:"isDryRun"`
 	// The version of the OS patch to be installed.
 	//
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
 	OsPatchVersion pulumi.StringOutput `pulumi:"osPatchVersion"`
-	// Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+	// Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
 	PatchingConfigs BdsInstanceOsPatchActionPatchingConfigsOutput `pulumi:"patchingConfigs"`
 }
 
@@ -127,15 +164,15 @@ type bdsInstanceOsPatchActionState struct {
 	// The OCID of the cluster.
 	BdsInstanceId *string `pulumi:"bdsInstanceId"`
 	// Base-64 encoded password for the cluster admin user.
-	// * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
 	ClusterAdminPassword *string `pulumi:"clusterAdminPassword"`
-	IsDryRun             *bool   `pulumi:"isDryRun"`
+	// Perform dry run for the patch and stop without actually patching the cluster.
+	IsDryRun *bool `pulumi:"isDryRun"`
 	// The version of the OS patch to be installed.
 	//
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
 	OsPatchVersion *string `pulumi:"osPatchVersion"`
-	// Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+	// Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
 	PatchingConfigs *BdsInstanceOsPatchActionPatchingConfigs `pulumi:"patchingConfigs"`
 }
 
@@ -143,15 +180,15 @@ type BdsInstanceOsPatchActionState struct {
 	// The OCID of the cluster.
 	BdsInstanceId pulumi.StringPtrInput
 	// Base-64 encoded password for the cluster admin user.
-	// * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
 	ClusterAdminPassword pulumi.StringPtrInput
-	IsDryRun             pulumi.BoolPtrInput
+	// Perform dry run for the patch and stop without actually patching the cluster.
+	IsDryRun pulumi.BoolPtrInput
 	// The version of the OS patch to be installed.
 	//
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
 	OsPatchVersion pulumi.StringPtrInput
-	// Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+	// Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
 	PatchingConfigs BdsInstanceOsPatchActionPatchingConfigsPtrInput
 }
 
@@ -169,15 +206,15 @@ type bdsInstanceOsPatchActionArgs struct {
 	// The OCID of the cluster.
 	BdsInstanceId string `pulumi:"bdsInstanceId"`
 	// Base-64 encoded password for the cluster admin user.
-	// * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
 	ClusterAdminPassword string `pulumi:"clusterAdminPassword"`
-	IsDryRun             *bool  `pulumi:"isDryRun"`
+	// Perform dry run for the patch and stop without actually patching the cluster.
+	IsDryRun *bool `pulumi:"isDryRun"`
 	// The version of the OS patch to be installed.
 	//
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
 	OsPatchVersion string `pulumi:"osPatchVersion"`
-	// Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+	// Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
 	PatchingConfigs *BdsInstanceOsPatchActionPatchingConfigs `pulumi:"patchingConfigs"`
 }
 
@@ -186,15 +223,15 @@ type BdsInstanceOsPatchActionArgs struct {
 	// The OCID of the cluster.
 	BdsInstanceId pulumi.StringInput
 	// Base-64 encoded password for the cluster admin user.
-	// * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
 	ClusterAdminPassword pulumi.StringInput
-	IsDryRun             pulumi.BoolPtrInput
+	// Perform dry run for the patch and stop without actually patching the cluster.
+	IsDryRun pulumi.BoolPtrInput
 	// The version of the OS patch to be installed.
 	//
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
 	OsPatchVersion pulumi.StringInput
-	// Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+	// Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
 	PatchingConfigs BdsInstanceOsPatchActionPatchingConfigsPtrInput
 }
 
@@ -291,11 +328,11 @@ func (o BdsInstanceOsPatchActionOutput) BdsInstanceId() pulumi.StringOutput {
 }
 
 // Base-64 encoded password for the cluster admin user.
-// * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
 func (o BdsInstanceOsPatchActionOutput) ClusterAdminPassword() pulumi.StringOutput {
 	return o.ApplyT(func(v *BdsInstanceOsPatchAction) pulumi.StringOutput { return v.ClusterAdminPassword }).(pulumi.StringOutput)
 }
 
+// Perform dry run for the patch and stop without actually patching the cluster.
 func (o BdsInstanceOsPatchActionOutput) IsDryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *BdsInstanceOsPatchAction) pulumi.BoolPtrOutput { return v.IsDryRun }).(pulumi.BoolPtrOutput)
 }
@@ -308,7 +345,7 @@ func (o BdsInstanceOsPatchActionOutput) OsPatchVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *BdsInstanceOsPatchAction) pulumi.StringOutput { return v.OsPatchVersion }).(pulumi.StringOutput)
 }
 
-// Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+// Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
 func (o BdsInstanceOsPatchActionOutput) PatchingConfigs() BdsInstanceOsPatchActionPatchingConfigsOutput {
 	return o.ApplyT(func(v *BdsInstanceOsPatchAction) BdsInstanceOsPatchActionPatchingConfigsOutput {
 		return v.PatchingConfigs

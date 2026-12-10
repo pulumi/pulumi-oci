@@ -113,6 +113,7 @@ export interface GetMigrationResult {
      */
     readonly lifecycleDetails: string;
     readonly migrationId: string;
+    readonly runDataVerificationTrigger: number;
     /**
      * The OCID of the resource being referenced.
      */

@@ -34,7 +34,8 @@ class PluggableDatabaseArgs:
                  rotate_key_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  should_create_pdb_backup: pulumi.Input[Optional[_builtins.bool]] = None,
                  should_pdb_admin_account_be_locked: pulumi.Input[Optional[_builtins.bool]] = None,
-                 tde_wallet_password: pulumi.Input[Optional[_builtins.str]] = None):
+                 tde_wallet_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 workload_identity_config: pulumi.Input[Optional['PluggableDatabaseWorkloadIdentityConfigArgs']] = None):
         """
         The set of arguments for constructing a PluggableDatabase resource.
 
@@ -55,6 +56,7 @@ class PluggableDatabaseArgs:
         :param pulumi.Input[_builtins.bool] should_create_pdb_backup: Indicates whether to take Pluggable Database Backup after the operation.
         :param pulumi.Input[_builtins.bool] should_pdb_admin_account_be_locked: The locked mode of the pluggable database admin account. If false, the user needs to provide the PDB Admin Password to connect to it. If true, the pluggable database will be locked and user cannot login to it.
         :param pulumi.Input[_builtins.str] tde_wallet_password: The existing TDE wallet password of the CDB.
+        :param pulumi.Input['PluggableDatabaseWorkloadIdentityConfigArgs'] workload_identity_config: (Updatable) The Workload Identity Configuration details to enable on the DB layer.
         """
         pulumi.set(__self__, "container_database_id", container_database_id)
         pulumi.set(__self__, "pdb_name", pdb_name)
@@ -82,6 +84,8 @@ class PluggableDatabaseArgs:
             pulumi.set(__self__, "should_pdb_admin_account_be_locked", should_pdb_admin_account_be_locked)
         if tde_wallet_password is not None:
             pulumi.set(__self__, "tde_wallet_password", tde_wallet_password)
+        if workload_identity_config is not None:
+            pulumi.set(__self__, "workload_identity_config", workload_identity_config)
 
     @_builtins.property
     @pulumi.getter(name="containerDatabaseId")
@@ -254,6 +258,18 @@ class PluggableDatabaseArgs:
     def tde_wallet_password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "tde_wallet_password", value)
 
+    @_builtins.property
+    @pulumi.getter(name="workloadIdentityConfig")
+    def workload_identity_config(self) -> pulumi.Input[Optional['PluggableDatabaseWorkloadIdentityConfigArgs']]:
+        """
+        (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+        """
+        return pulumi.get(self, "workload_identity_config")
+
+    @workload_identity_config.setter
+    def workload_identity_config(self, value: pulumi.Input[Optional['PluggableDatabaseWorkloadIdentityConfigArgs']]):
+        pulumi.set(self, "workload_identity_config", value)
+
 
 @pulumi.input_type
 class _PluggableDatabaseState:
@@ -283,7 +299,8 @@ class _PluggableDatabaseState:
                  state: pulumi.Input[Optional[_builtins.str]] = None,
                  system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  tde_wallet_password: pulumi.Input[Optional[_builtins.str]] = None,
-                 time_created: pulumi.Input[Optional[_builtins.str]] = None):
+                 time_created: pulumi.Input[Optional[_builtins.str]] = None,
+                 workload_identity_config: pulumi.Input[Optional['PluggableDatabaseWorkloadIdentityConfigArgs']] = None):
         """
         Input properties used for looking up and filtering PluggableDatabase resources.
 
@@ -316,6 +333,7 @@ class _PluggableDatabaseState:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
         :param pulumi.Input[_builtins.str] tde_wallet_password: The existing TDE wallet password of the CDB.
         :param pulumi.Input[_builtins.str] time_created: The date and time the pluggable database was created.
+        :param pulumi.Input['PluggableDatabaseWorkloadIdentityConfigArgs'] workload_identity_config: (Updatable) The Workload Identity Configuration details to enable on the DB layer.
         """
         if compartment_id is not None:
             pulumi.set(__self__, "compartment_id", compartment_id)
@@ -369,6 +387,8 @@ class _PluggableDatabaseState:
             pulumi.set(__self__, "tde_wallet_password", tde_wallet_password)
         if time_created is not None:
             pulumi.set(__self__, "time_created", time_created)
+        if workload_identity_config is not None:
+            pulumi.set(__self__, "workload_identity_config", workload_identity_config)
 
     @_builtins.property
     @pulumi.getter(name="compartmentId")
@@ -685,6 +705,18 @@ class _PluggableDatabaseState:
     def time_created(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "time_created", value)
 
+    @_builtins.property
+    @pulumi.getter(name="workloadIdentityConfig")
+    def workload_identity_config(self) -> pulumi.Input[Optional['PluggableDatabaseWorkloadIdentityConfigArgs']]:
+        """
+        (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+        """
+        return pulumi.get(self, "workload_identity_config")
+
+    @workload_identity_config.setter
+    def workload_identity_config(self, value: pulumi.Input[Optional['PluggableDatabaseWorkloadIdentityConfigArgs']]):
+        pulumi.set(self, "workload_identity_config", value)
+
 
 @pulumi.type_token("oci:Database/pluggableDatabase:PluggableDatabase")
 class PluggableDatabase(pulumi.CustomResource):
@@ -706,6 +738,7 @@ class PluggableDatabase(pulumi.CustomResource):
                  should_create_pdb_backup: pulumi.Input[Optional[_builtins.bool]] = None,
                  should_pdb_admin_account_be_locked: pulumi.Input[Optional[_builtins.bool]] = None,
                  tde_wallet_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 workload_identity_config: pulumi.Input[Optional[Union['PluggableDatabaseWorkloadIdentityConfigArgs', 'PluggableDatabaseWorkloadIdentityConfigArgsDict', 'outputs.PluggableDatabaseWorkloadIdentityConfig']]] = None,
                  __props__=None):
         """
         This resource provides the Pluggable Database resource in Oracle Cloud Infrastructure Database service.
@@ -745,6 +778,7 @@ class PluggableDatabase(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] should_create_pdb_backup: Indicates whether to take Pluggable Database Backup after the operation.
         :param pulumi.Input[_builtins.bool] should_pdb_admin_account_be_locked: The locked mode of the pluggable database admin account. If false, the user needs to provide the PDB Admin Password to connect to it. If true, the pluggable database will be locked and user cannot login to it.
         :param pulumi.Input[_builtins.str] tde_wallet_password: The existing TDE wallet password of the CDB.
+        :param pulumi.Input[Union['PluggableDatabaseWorkloadIdentityConfigArgs', 'PluggableDatabaseWorkloadIdentityConfigArgsDict', 'outputs.PluggableDatabaseWorkloadIdentityConfig']] workload_identity_config: (Updatable) The Workload Identity Configuration details to enable on the DB layer.
         """
         ...
     @overload
@@ -800,6 +834,7 @@ class PluggableDatabase(pulumi.CustomResource):
                  should_create_pdb_backup: pulumi.Input[Optional[_builtins.bool]] = None,
                  should_pdb_admin_account_be_locked: pulumi.Input[Optional[_builtins.bool]] = None,
                  tde_wallet_password: pulumi.Input[Optional[_builtins.str]] = None,
+                 workload_identity_config: pulumi.Input[Optional[Union['PluggableDatabaseWorkloadIdentityConfigArgs', 'PluggableDatabaseWorkloadIdentityConfigArgsDict', 'outputs.PluggableDatabaseWorkloadIdentityConfig']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -827,6 +862,7 @@ class PluggableDatabase(pulumi.CustomResource):
             __props__.__dict__["should_create_pdb_backup"] = should_create_pdb_backup
             __props__.__dict__["should_pdb_admin_account_be_locked"] = should_pdb_admin_account_be_locked
             __props__.__dict__["tde_wallet_password"] = None if tde_wallet_password is None else pulumi.Output.secret(tde_wallet_password)
+            __props__.__dict__["workload_identity_config"] = workload_identity_config
             __props__.__dict__["compartment_id"] = None
             __props__.__dict__["connection_strings"] = None
             __props__.__dict__["is_restricted"] = None
@@ -876,7 +912,8 @@ class PluggableDatabase(pulumi.CustomResource):
             state: pulumi.Input[Optional[_builtins.str]] = None,
             system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             tde_wallet_password: pulumi.Input[Optional[_builtins.str]] = None,
-            time_created: pulumi.Input[Optional[_builtins.str]] = None) -> 'PluggableDatabase':
+            time_created: pulumi.Input[Optional[_builtins.str]] = None,
+            workload_identity_config: pulumi.Input[Optional[Union['PluggableDatabaseWorkloadIdentityConfigArgs', 'PluggableDatabaseWorkloadIdentityConfigArgsDict', 'outputs.PluggableDatabaseWorkloadIdentityConfig']]] = None) -> 'PluggableDatabase':
         """
         Get an existing PluggableDatabase resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -913,6 +950,7 @@ class PluggableDatabase(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
         :param pulumi.Input[_builtins.str] tde_wallet_password: The existing TDE wallet password of the CDB.
         :param pulumi.Input[_builtins.str] time_created: The date and time the pluggable database was created.
+        :param pulumi.Input[Union['PluggableDatabaseWorkloadIdentityConfigArgs', 'PluggableDatabaseWorkloadIdentityConfigArgsDict', 'outputs.PluggableDatabaseWorkloadIdentityConfig']] workload_identity_config: (Updatable) The Workload Identity Configuration details to enable on the DB layer.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -944,6 +982,7 @@ class PluggableDatabase(pulumi.CustomResource):
         __props__.__dict__["system_tags"] = system_tags
         __props__.__dict__["tde_wallet_password"] = tde_wallet_password
         __props__.__dict__["time_created"] = time_created
+        __props__.__dict__["workload_identity_config"] = workload_identity_config
         return PluggableDatabase(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -974,7 +1013,8 @@ class PluggableDatabase(pulumi.CustomResource):
             state: pulumi.Input[Optional[_builtins.str]] = None,
             system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             tde_wallet_password: pulumi.Input[Optional[_builtins.str]] = None,
-            time_created: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            time_created: pulumi.Input[Optional[_builtins.str]] = None,
+            workload_identity_config: pulumi.Input[Optional[Union['PluggableDatabaseWorkloadIdentityConfigArgs', 'PluggableDatabaseWorkloadIdentityConfigArgsDict', 'outputs.PluggableDatabaseWorkloadIdentityConfig']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["compartmentId"] = compartment_id
         __props__["connectionStrings"] = connection_strings
@@ -1002,6 +1042,7 @@ class PluggableDatabase(pulumi.CustomResource):
         __props__["systemTags"] = system_tags
         __props__["tdeWalletPassword"] = tde_wallet_password
         __props__["timeCreated"] = time_created
+        __props__["workloadIdentityConfig"] = workload_identity_config
         return pulumi.runtime.exists_resource(None, 'oci:Database/pluggableDatabase:PluggableDatabase', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -1214,4 +1255,12 @@ class PluggableDatabase(pulumi.CustomResource):
         The date and time the pluggable database was created.
         """
         return pulumi.get(self, "time_created")
+
+    @_builtins.property
+    @pulumi.getter(name="workloadIdentityConfig")
+    def workload_identity_config(self) -> pulumi.Output['outputs.PluggableDatabaseWorkloadIdentityConfig']:
+        """
+        (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+        """
+        return pulumi.get(self, "workload_identity_config")
 

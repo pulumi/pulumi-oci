@@ -346,14 +346,14 @@ public class AutonomousDatabaseBackup extends com.pulumi.resources.CustomResourc
         return this.sizeInTbs;
     }
     /**
-     * Source Autonomous Database details.
+     * Source Autonomous AI Database details.
      * 
      */
     @Export(name="sourceDatabaseDetails", refs={List.class,AutonomousDatabaseBackupSourceDatabaseDetail.class}, tree="[0,1]")
     private Output<List<AutonomousDatabaseBackupSourceDatabaseDetail>> sourceDatabaseDetails;
 
     /**
-     * @return Source Autonomous Database details.
+     * @return Source Autonomous AI Database details.
      * 
      */
     public Output<List<AutonomousDatabaseBackupSourceDatabaseDetail>> sourceDatabaseDetails() {

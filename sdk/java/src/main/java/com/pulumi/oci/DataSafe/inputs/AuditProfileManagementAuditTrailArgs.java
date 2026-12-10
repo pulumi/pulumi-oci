@@ -304,6 +304,21 @@ public final class AuditProfileManagementAuditTrailArgs extends com.pulumi.resou
     }
 
     /**
+     * The resource type that is represented by the audit profile.
+     * 
+     */
+    @Import(name="targetType")
+    private @Nullable Output<String> targetType;
+
+    /**
+     * @return The resource type that is represented by the audit profile.
+     * 
+     */
+    public Optional<Output<String>> targetType() {
+        return Optional.ofNullable(this.targetType);
+    }
+
+    /**
      * The date and time the audit profile was created, in the format defined by RFC3339.
      * 
      */
@@ -415,6 +430,7 @@ public final class AuditProfileManagementAuditTrailArgs extends com.pulumi.resou
         this.status = $.status;
         this.systemTags = $.systemTags;
         this.targetId = $.targetId;
+        this.targetType = $.targetType;
         this.timeCreated = $.timeCreated;
         this.timeLastCollected = $.timeLastCollected;
         this.timeUpdated = $.timeUpdated;
@@ -838,6 +854,27 @@ public final class AuditProfileManagementAuditTrailArgs extends com.pulumi.resou
          */
         public Builder targetId(String targetId) {
             return targetId(Output.of(targetId));
+        }
+
+        /**
+         * @param targetType The resource type that is represented by the audit profile.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder targetType(@Nullable Output<String> targetType) {
+            $.targetType = targetType;
+            return this;
+        }
+
+        /**
+         * @param targetType The resource type that is represented by the audit profile.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder targetType(String targetType) {
+            return targetType(Output.of(targetType));
         }
 
         /**

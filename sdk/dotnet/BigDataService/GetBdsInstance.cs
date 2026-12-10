@@ -213,6 +213,8 @@ namespace Pulumi.Oci.BigDataService
         /// </summary>
         public readonly string KmsKeyId;
         public readonly ImmutableArray<Outputs.GetBdsInstanceMasterNodeResult> MasterNodes;
+        public readonly int MoveInstancesIntoCapacityReservationTrigger;
+        public readonly int MoveInstancesOutOfCapacityReservationTrigger;
         /// <summary>
         /// Additional configuration of the user's network.
         /// </summary>
@@ -318,6 +320,10 @@ namespace Pulumi.Oci.BigDataService
 
             ImmutableArray<Outputs.GetBdsInstanceMasterNodeResult> masterNodes,
 
+            int moveInstancesIntoCapacityReservationTrigger,
+
+            int moveInstancesOutOfCapacityReservationTrigger,
+
             ImmutableArray<Outputs.GetBdsInstanceNetworkConfigResult> networkConfigs,
 
             ImmutableArray<Outputs.GetBdsInstanceNodeResult> nodes,
@@ -378,6 +384,8 @@ namespace Pulumi.Oci.BigDataService
             KerberosRealmName = kerberosRealmName;
             KmsKeyId = kmsKeyId;
             MasterNodes = masterNodes;
+            MoveInstancesIntoCapacityReservationTrigger = moveInstancesIntoCapacityReservationTrigger;
+            MoveInstancesOutOfCapacityReservationTrigger = moveInstancesOutOfCapacityReservationTrigger;
             NetworkConfigs = networkConfigs;
             Nodes = nodes;
             NumberOfNodes = numberOfNodes;

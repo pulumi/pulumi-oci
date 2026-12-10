@@ -145,6 +145,12 @@ namespace Pulumi.Oci.DataSafe.Inputs
         public Input<string>? TargetId { get; set; }
 
         /// <summary>
+        /// The resource type that is represented by the audit profile.
+        /// </summary>
+        [Input("targetType")]
+        public Input<string>? TargetType { get; set; }
+
+        /// <summary>
         /// The date and time the audit profile was created, in the format defined by RFC3339.
         /// </summary>
         [Input("timeCreated")]

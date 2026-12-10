@@ -18,6 +18,10 @@ from . import outputs
 __all__ = [
     'ProtectedDatabaseMetric',
     'ProtectedDatabaseRecoveryServiceSubnet',
+    'GetProtectedDatabaseAnalyticsFilterResult',
+    'GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionResult',
+    'GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemResult',
+    'GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataResult',
     'GetProtectedDatabaseMetricResult',
     'GetProtectedDatabaseRecoveryServiceSubnetResult',
     'GetProtectedDatabasesFilterResult',
@@ -212,6 +216,150 @@ class ProtectedDatabaseRecoveryServiceSubnet(dict):
         The current state of the Protected Database.
         """
         return pulumi.get(self, "state")
+
+
+@pulumi.output_type
+class GetProtectedDatabaseAnalyticsFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 regex: Optional[_builtins.bool] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "regex")
+
+
+@pulumi.output_type
+class GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionResult(dict):
+    def __init__(__self__, *,
+                 items: Sequence['outputs.GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemResult']):
+        """
+        :param Sequence['GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemArgs'] items: An array of aggregated metric entries, with each entry corresponding to a specified `groupBy` dimension, as shown in this example:  `{ "items": [ { "dimensions": { "health": "PROTECTED", "isRedoLogsEnabled": "true" }, "metricName": "count", "value": 14 }, { "dimensions": { "health": "WARNING", "isRedoLogsEnabled": "true" }, "metricName": "count", "value": 2 }, .... ] }`
+        """
+        pulumi.set(__self__, "items", items)
+
+    @_builtins.property
+    @pulumi.getter
+    def items(self) -> Sequence['outputs.GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemResult']:
+        """
+        An array of aggregated metric entries, with each entry corresponding to a specified `groupBy` dimension, as shown in this example:  `{ "items": [ { "dimensions": { "health": "PROTECTED", "isRedoLogsEnabled": "true" }, "metricName": "count", "value": 14 }, { "dimensions": { "health": "WARNING", "isRedoLogsEnabled": "true" }, "metricName": "count", "value": 2 }, .... ] }`
+        """
+        return pulumi.get(self, "items")
+
+
+@pulumi.output_type
+class GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemResult(dict):
+    def __init__(__self__, *,
+                 dimensions: Mapping[str, _builtins.str],
+                 metadatas: Sequence['outputs.GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataResult'],
+                 metric_name: _builtins.str,
+                 value: _builtins.float):
+        """
+        :param Mapping[str, _builtins.str] dimensions: A key value pair that maps the requested `groupBy` dimensions and values. For example:  `{ "health" : "PROTECTED", "isRedoLogsEnabled": "true" }`
+        :param Sequence['GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataArgs'] metadatas: Additional protection policy information returned when `groupBy` includes `protectionPolicyId`. For example: `{"displayName": "Silver", "retentionDays": 35, "isPredefinedPolicy": true}`.
+        :param _builtins.str metric_name: The protected database metric. You can specify either one or both of these metric names.
+               
+               Allowed values are:
+               * `COUNT`
+               * `BACKUP_SPACE_USED_IN_GBS`
+        :param _builtins.float value: The aggregated value of the requested metricName.
+        """
+        pulumi.set(__self__, "dimensions", dimensions)
+        pulumi.set(__self__, "metadatas", metadatas)
+        pulumi.set(__self__, "metric_name", metric_name)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def dimensions(self) -> Mapping[str, _builtins.str]:
+        """
+        A key value pair that maps the requested `groupBy` dimensions and values. For example:  `{ "health" : "PROTECTED", "isRedoLogsEnabled": "true" }`
+        """
+        return pulumi.get(self, "dimensions")
+
+    @_builtins.property
+    @pulumi.getter
+    def metadatas(self) -> Sequence['outputs.GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataResult']:
+        """
+        Additional protection policy information returned when `groupBy` includes `protectionPolicyId`. For example: `{"displayName": "Silver", "retentionDays": 35, "isPredefinedPolicy": true}`.
+        """
+        return pulumi.get(self, "metadatas")
+
+    @_builtins.property
+    @pulumi.getter(name="metricName")
+    def metric_name(self) -> _builtins.str:
+        """
+        The protected database metric. You can specify either one or both of these metric names.
+
+        Allowed values are:
+        * `COUNT`
+        * `BACKUP_SPACE_USED_IN_GBS`
+        """
+        return pulumi.get(self, "metric_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.float:
+        """
+        The aggregated value of the requested metricName.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetProtectedDatabaseAnalyticsProtectedDatabaseAnalyticsCollectionItemMetadataResult(dict):
+    def __init__(__self__, *,
+                 display_name: _builtins.str,
+                 is_predefined_policy: _builtins.bool,
+                 retention_days: _builtins.int):
+        """
+        :param _builtins.str display_name: The display name of the protection policy.
+        :param _builtins.bool is_predefined_policy: Whether the protection policy is Oracle-defined.
+        :param _builtins.int retention_days: The number of days the protection policy retains backups.
+        """
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "is_predefined_policy", is_predefined_policy)
+        pulumi.set(__self__, "retention_days", retention_days)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> _builtins.str:
+        """
+        The display name of the protection policy.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="isPredefinedPolicy")
+    def is_predefined_policy(self) -> _builtins.bool:
+        """
+        Whether the protection policy is Oracle-defined.
+        """
+        return pulumi.get(self, "is_predefined_policy")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionDays")
+    def retention_days(self) -> _builtins.int:
+        """
+        The number of days the protection policy retains backups.
+        """
+        return pulumi.get(self, "retention_days")
 
 
 @pulumi.output_type
@@ -412,8 +560,8 @@ class GetProtectedDatabasesProtectedDatabaseCollectionItemResult(dict):
         :param _builtins.str db_unique_name: The dbUniqueName for the protected database in Recovery Service. You cannot change the unique name.
         :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm)
         :param _builtins.str display_name: A filter to return only resources that match the entire 'displayname' given.
-        :param Mapping[str, _builtins.str] freeform_tags: Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        :param _builtins.str health: Indicates the protection status of the database.
+        :param Mapping[str, _builtins.str] freeform_tags: Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
+        :param _builtins.str health: A filter to return only the resources that match the specified health.
         :param _builtins.str health_details: A message describing the current health of the protected database.
         :param _builtins.str id: The protected database OCID.
         :param _builtins.bool is_read_only_resource: Indicates whether the protected database is created by Recovery Service or created manually. Set to <b>TRUE</b> for a service-defined protected database. When you enable the OCI-managed automatic backups option for a database and set Recovery Service as the backup destination, then Recovery Service creates the associated protected database resource. Set to <b>FALSE</b> for a user-defined protected database.
@@ -513,7 +661,7 @@ class GetProtectedDatabasesProtectedDatabaseCollectionItemResult(dict):
     @pulumi.getter(name="freeformTags")
     def freeform_tags(self) -> Mapping[str, _builtins.str]:
         """
-        Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         """
         return pulumi.get(self, "freeform_tags")
 
@@ -521,7 +669,7 @@ class GetProtectedDatabasesProtectedDatabaseCollectionItemResult(dict):
     @pulumi.getter
     def health(self) -> _builtins.str:
         """
-        Indicates the protection status of the database.
+        A filter to return only the resources that match the specified health.
         """
         return pulumi.get(self, "health")
 
@@ -667,7 +815,7 @@ class GetProtectedDatabasesProtectedDatabaseCollectionItemMetricResult(dict):
         :param _builtins.float backup_space_used_in_gbs: Backup storage space, in gigabytes, utilized by the protected database. Oracle charges for the total storage used.
         :param _builtins.float current_retention_period_in_seconds: Number of seconds backups are currently retained for this database.
         :param _builtins.float db_size_in_gbs: The estimated space, in gigabytes, consumed by the protected database. The database size is based on the size of the data files in the catalog, and does not include archive logs.
-        :param _builtins.bool is_redo_logs_enabled: The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+        :param _builtins.bool is_redo_logs_enabled: Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
         :param _builtins.float minimum_recovery_needed_in_days: Number of days of redo/archive to be applied to recover database.
         :param _builtins.float retention_period_in_days: The maximum number of days to retain backups for a protected database.
         :param _builtins.float unprotected_window_in_seconds: This is the time window when there is data loss exposure. The point after which recovery is impossible unless additional redo is available.  This is the time we received the last backup or last redo-log shipped.
@@ -717,7 +865,7 @@ class GetProtectedDatabasesProtectedDatabaseCollectionItemMetricResult(dict):
     @pulumi.getter(name="isRedoLogsEnabled")
     def is_redo_logs_enabled(self) -> _builtins.bool:
         """
-        The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+        Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
         """
         return pulumi.get(self, "is_redo_logs_enabled")
 
@@ -836,7 +984,7 @@ class GetProtectionPoliciesProtectionPolicyCollectionItemResult(dict):
         :param _builtins.str compartment_id: The compartment OCID.
         :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm)
         :param _builtins.str display_name: A filter to return only resources that match the entire 'displayname' given.
-        :param Mapping[str, _builtins.str] freeform_tags: Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        :param Mapping[str, _builtins.str] freeform_tags: Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         :param _builtins.str id: The protection policy OCID.
         :param _builtins.bool is_predefined_policy: Set to TRUE if the policy is Oracle-defined, and FALSE for a user-defined custom policy. You can modify only the custom policies.
         :param _builtins.str lifecycle_details: Detailed description about the current lifecycle state of the protection policy. For example, it can be used to provide actionable information for a resource in a Failed state.
@@ -898,7 +1046,7 @@ class GetProtectionPoliciesProtectionPolicyCollectionItemResult(dict):
     @pulumi.getter(name="freeformTags")
     def freeform_tags(self) -> Mapping[str, _builtins.str]:
         """
-        Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         """
         return pulumi.get(self, "freeform_tags")
 
@@ -1036,7 +1184,7 @@ class GetRecoveryServiceSubnetsRecoveryServiceSubnetCollectionItemResult(dict):
         :param _builtins.str compartment_id: The compartment OCID.
         :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm)
         :param _builtins.str display_name: A filter to return only resources that match the entire 'displayname' given.
-        :param Mapping[str, _builtins.str] freeform_tags: Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        :param Mapping[str, _builtins.str] freeform_tags: Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         :param _builtins.str id: The recovery service subnet OCID.
         :param _builtins.str lifecycle_details: Detailed description about the current lifecycle state of the recovery service subnet. For example, it can be used to provide actionable information for a resource in a Failed state
         :param Sequence[_builtins.str] nsg_ids: A list of network security group (NSG) OCIDs that are associated with the Recovery Service subnet. You can specify a maximum of 5 unique OCIDs, which implies that you can associate a maximum of 5 NSGs to each Recovery Service subnet. Specify an empty array if you want to remove all the associated NSGs from a Recovery Service subnet. See [Network Security Groups](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/NetworkSecurityGroup/) for more information.
@@ -1093,7 +1241,7 @@ class GetRecoveryServiceSubnetsRecoveryServiceSubnetCollectionItemResult(dict):
     @pulumi.getter(name="freeformTags")
     def freeform_tags(self) -> Mapping[str, _builtins.str]:
         """
-        Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         """
         return pulumi.get(self, "freeform_tags")
 

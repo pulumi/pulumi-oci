@@ -174,7 +174,7 @@ namespace Pulumi.Oci.Database
         public Output<double> SizeInTbs { get; private set; } = null!;
 
         /// <summary>
-        /// Source Autonomous Database details.
+        /// Source Autonomous AI Database details.
         /// </summary>
         [Output("sourceDatabaseDetails")]
         public Output<ImmutableArray<Outputs.AutonomousDatabaseBackupSourceDatabaseDetail>> SourceDatabaseDetails { get; private set; } = null!;
@@ -417,7 +417,7 @@ namespace Pulumi.Oci.Database
         private InputList<Inputs.AutonomousDatabaseBackupSourceDatabaseDetailGetArgs>? _sourceDatabaseDetails;
 
         /// <summary>
-        /// Source Autonomous Database details.
+        /// Source Autonomous AI Database details.
         /// </summary>
         public InputList<Inputs.AutonomousDatabaseBackupSourceDatabaseDetailGetArgs> SourceDatabaseDetails
         {

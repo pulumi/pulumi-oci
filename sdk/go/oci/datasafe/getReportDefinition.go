@@ -58,6 +58,8 @@ type LookupReportDefinitionArgs struct {
 
 // A collection of values returned by getReportDefinition.
 type LookupReportDefinitionResult struct {
+	// Ordered attestation statements to persist with the report definition.
+	Attestations []GetReportDefinitionAttestation `pulumi:"attestations"`
 	// Specifies the name of the category that this report belongs to.
 	Category string `pulumi:"category"`
 	// An array of columnFilter objects. A columnFilter object stores all information about a column filter including field name, an operator, one or more expressions, if the filter is enabled, or if the filter is hidden.
@@ -147,6 +149,11 @@ func (o LookupReportDefinitionResultOutput) ToLookupReportDefinitionResultOutput
 
 func (o LookupReportDefinitionResultOutput) ToLookupReportDefinitionResultOutputWithContext(ctx context.Context) LookupReportDefinitionResultOutput {
 	return o
+}
+
+// Ordered attestation statements to persist with the report definition.
+func (o LookupReportDefinitionResultOutput) Attestations() GetReportDefinitionAttestationArrayOutput {
+	return o.ApplyT(func(v LookupReportDefinitionResult) []GetReportDefinitionAttestation { return v.Attestations }).(GetReportDefinitionAttestationArrayOutput)
 }
 
 // Specifies the name of the category that this report belongs to.

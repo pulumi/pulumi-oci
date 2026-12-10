@@ -110,7 +110,8 @@ type LookupInstanceResult struct {
 	// Whether AI enterprise is enabled on the instance.
 	IsAiEnterpriseEnabled bool `pulumi:"isAiEnterpriseEnabled"`
 	// Whether the instance’s OCPUs and memory are distributed across multiple NUMA nodes.
-	IsCrossNumaNode bool `pulumi:"isCrossNumaNode"`
+	IsCrossNumaNode                 bool `pulumi:"isCrossNumaNode"`
+	IsLocalNvmeDataLossAcknowledged bool `pulumi:"isLocalNvmeDataLossAcknowledged"`
 	// Deprecated. Use `isEncryptionInTransitEnabled` instead.
 	IsPvEncryptionInTransitEnabled bool `pulumi:"isPvEncryptionInTransitEnabled"`
 	// Specifies the configuration mode for launching virtual machine (VM) instances. The configuration modes are:
@@ -317,6 +318,10 @@ func (o LookupInstanceResultOutput) IsAiEnterpriseEnabled() pulumi.BoolOutput {
 // Whether the instance’s OCPUs and memory are distributed across multiple NUMA nodes.
 func (o LookupInstanceResultOutput) IsCrossNumaNode() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupInstanceResult) bool { return v.IsCrossNumaNode }).(pulumi.BoolOutput)
+}
+
+func (o LookupInstanceResultOutput) IsLocalNvmeDataLossAcknowledged() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupInstanceResult) bool { return v.IsLocalNvmeDataLossAcknowledged }).(pulumi.BoolOutput)
 }
 
 // Deprecated. Use `isEncryptionInTransitEnabled` instead.

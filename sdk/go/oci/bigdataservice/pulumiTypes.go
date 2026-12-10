@@ -3920,7 +3920,7 @@ type BdsInstanceBdsCapacityReservationConfigurationType struct {
 	DisplayName string `pulumi:"displayName"`
 	// The OCID of the Big Data Service resource.
 	Id *string `pulumi:"id"`
-	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
 	State *string `pulumi:"state"`
 	// The time the cluster was created, shown as an RFC 3339 formatted datetime string.
 	TimeCreated *string `pulumi:"timeCreated"`
@@ -3948,7 +3948,7 @@ type BdsInstanceBdsCapacityReservationConfigurationTypeArgs struct {
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
 	// The OCID of the Big Data Service resource.
 	Id pulumi.StringPtrInput `pulumi:"id"`
-	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
 	State pulumi.StringPtrInput `pulumi:"state"`
 	// The time the cluster was created, shown as an RFC 3339 formatted datetime string.
 	TimeCreated pulumi.StringPtrInput `pulumi:"timeCreated"`
@@ -4027,7 +4027,7 @@ func (o BdsInstanceBdsCapacityReservationConfigurationTypeOutput) Id() pulumi.St
 	return o.ApplyT(func(v BdsInstanceBdsCapacityReservationConfigurationType) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
 func (o BdsInstanceBdsCapacityReservationConfigurationTypeOutput) State() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BdsInstanceBdsCapacityReservationConfigurationType) *string { return v.State }).(pulumi.StringPtrOutput)
 }
@@ -7034,7 +7034,7 @@ type BdsInstanceNode struct {
 	LocalDisksTotalSizeInGbs *float64 `pulumi:"localDisksTotalSizeInGbs"`
 	// The total amount of memory available to the node, in gigabytes.
 	MemoryInGbs *int `pulumi:"memoryInGbs"`
-	// The Big Data Service cluster node type.
+	// Cluster node type.
 	NodeType *string `pulumi:"nodeType"`
 	// The number of NVMe drives to be used for storage. A single drive has 6.8 TB available.
 	Nvmes *int `pulumi:"nvmes"`
@@ -7044,13 +7044,13 @@ type BdsInstanceNode struct {
 	OdhVersion *string `pulumi:"odhVersion"`
 	// BDS-assigned Operating System version for the node.
 	OsVersion *string `pulumi:"osVersion"`
-	// (Updatable) Shape of the node.
+	// Shape of the node.
 	Shape *string `pulumi:"shape"`
 	// The fingerprint of the SSH key used for node access.
 	SshFingerprint *string `pulumi:"sshFingerprint"`
-	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
 	State *string `pulumi:"state"`
-	// The OCID of the subnet in which the node will be created.
+	// The OCID of the subnet in which the node is to be created.
 	SubnetId *string `pulumi:"subnetId"`
 	// The time the cluster was created, shown as an RFC 3339 formatted datetime string.
 	TimeCreated *string `pulumi:"timeCreated"`
@@ -7092,7 +7092,7 @@ type BdsInstanceNodeArgs struct {
 	LocalDisksTotalSizeInGbs pulumi.Float64PtrInput `pulumi:"localDisksTotalSizeInGbs"`
 	// The total amount of memory available to the node, in gigabytes.
 	MemoryInGbs pulumi.IntPtrInput `pulumi:"memoryInGbs"`
-	// The Big Data Service cluster node type.
+	// Cluster node type.
 	NodeType pulumi.StringPtrInput `pulumi:"nodeType"`
 	// The number of NVMe drives to be used for storage. A single drive has 6.8 TB available.
 	Nvmes pulumi.IntPtrInput `pulumi:"nvmes"`
@@ -7102,13 +7102,13 @@ type BdsInstanceNodeArgs struct {
 	OdhVersion pulumi.StringPtrInput `pulumi:"odhVersion"`
 	// BDS-assigned Operating System version for the node.
 	OsVersion pulumi.StringPtrInput `pulumi:"osVersion"`
-	// (Updatable) Shape of the node.
+	// Shape of the node.
 	Shape pulumi.StringPtrInput `pulumi:"shape"`
 	// The fingerprint of the SSH key used for node access.
 	SshFingerprint pulumi.StringPtrInput `pulumi:"sshFingerprint"`
-	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+	// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
 	State pulumi.StringPtrInput `pulumi:"state"`
-	// The OCID of the subnet in which the node will be created.
+	// The OCID of the subnet in which the node is to be created.
 	SubnetId pulumi.StringPtrInput `pulumi:"subnetId"`
 	// The time the cluster was created, shown as an RFC 3339 formatted datetime string.
 	TimeCreated pulumi.StringPtrInput `pulumi:"timeCreated"`
@@ -7222,7 +7222,7 @@ func (o BdsInstanceNodeOutput) MemoryInGbs() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v BdsInstanceNode) *int { return v.MemoryInGbs }).(pulumi.IntPtrOutput)
 }
 
-// The Big Data Service cluster node type.
+// Cluster node type.
 func (o BdsInstanceNodeOutput) NodeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BdsInstanceNode) *string { return v.NodeType }).(pulumi.StringPtrOutput)
 }
@@ -7247,7 +7247,7 @@ func (o BdsInstanceNodeOutput) OsVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BdsInstanceNode) *string { return v.OsVersion }).(pulumi.StringPtrOutput)
 }
 
-// (Updatable) Shape of the node.
+// Shape of the node.
 func (o BdsInstanceNodeOutput) Shape() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BdsInstanceNode) *string { return v.Shape }).(pulumi.StringPtrOutput)
 }
@@ -7257,12 +7257,12 @@ func (o BdsInstanceNodeOutput) SshFingerprint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BdsInstanceNode) *string { return v.SshFingerprint }).(pulumi.StringPtrOutput)
 }
 
-// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+// (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
 func (o BdsInstanceNodeOutput) State() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BdsInstanceNode) *string { return v.State }).(pulumi.StringPtrOutput)
 }
 
-// The OCID of the subnet in which the node will be created.
+// The OCID of the subnet in which the node is to be created.
 func (o BdsInstanceNodeOutput) SubnetId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v BdsInstanceNode) *string { return v.SubnetId }).(pulumi.StringPtrOutput)
 }
@@ -8062,7 +8062,9 @@ func (o BdsInstanceOperationCertificateManagementsManagementHostCertDetailArrayO
 type BdsInstanceOsPatchActionPatchingConfigs struct {
 	// How many nodes to be patched in each iteration.
 	BatchSize *int `pulumi:"batchSize"`
-	// Type of strategy used for detailed patching configuration
+	// A list containing exactly one node's Compute instance OCID. This field is only supported with `NODE_BASED`.
+	NodeIds []string `pulumi:"nodeIds"`
+	// Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
 	PatchingConfigStrategy string `pulumi:"patchingConfigStrategy"`
 	// Acceptable number of failed-to-be-patched nodes in each batch. The maximum number of failed-to-patch nodes cannot exceed 20% of the number of nodes.
 	ToleranceThresholdPerBatch *int `pulumi:"toleranceThresholdPerBatch"`
@@ -8088,7 +8090,9 @@ type BdsInstanceOsPatchActionPatchingConfigsInput interface {
 type BdsInstanceOsPatchActionPatchingConfigsArgs struct {
 	// How many nodes to be patched in each iteration.
 	BatchSize pulumi.IntPtrInput `pulumi:"batchSize"`
-	// Type of strategy used for detailed patching configuration
+	// A list containing exactly one node's Compute instance OCID. This field is only supported with `NODE_BASED`.
+	NodeIds pulumi.StringArrayInput `pulumi:"nodeIds"`
+	// Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
 	PatchingConfigStrategy pulumi.StringInput `pulumi:"patchingConfigStrategy"`
 	// Acceptable number of failed-to-be-patched nodes in each batch. The maximum number of failed-to-patch nodes cannot exceed 20% of the number of nodes.
 	ToleranceThresholdPerBatch pulumi.IntPtrInput `pulumi:"toleranceThresholdPerBatch"`
@@ -8182,7 +8186,12 @@ func (o BdsInstanceOsPatchActionPatchingConfigsOutput) BatchSize() pulumi.IntPtr
 	return o.ApplyT(func(v BdsInstanceOsPatchActionPatchingConfigs) *int { return v.BatchSize }).(pulumi.IntPtrOutput)
 }
 
-// Type of strategy used for detailed patching configuration
+// A list containing exactly one node's Compute instance OCID. This field is only supported with `NODE_BASED`.
+func (o BdsInstanceOsPatchActionPatchingConfigsOutput) NodeIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v BdsInstanceOsPatchActionPatchingConfigs) []string { return v.NodeIds }).(pulumi.StringArrayOutput)
+}
+
+// Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
 func (o BdsInstanceOsPatchActionPatchingConfigsOutput) PatchingConfigStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v BdsInstanceOsPatchActionPatchingConfigs) string { return v.PatchingConfigStrategy }).(pulumi.StringOutput)
 }
@@ -8241,7 +8250,17 @@ func (o BdsInstanceOsPatchActionPatchingConfigsPtrOutput) BatchSize() pulumi.Int
 	}).(pulumi.IntPtrOutput)
 }
 
-// Type of strategy used for detailed patching configuration
+// A list containing exactly one node's Compute instance OCID. This field is only supported with `NODE_BASED`.
+func (o BdsInstanceOsPatchActionPatchingConfigsPtrOutput) NodeIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *BdsInstanceOsPatchActionPatchingConfigs) []string {
+		if v == nil {
+			return nil
+		}
+		return v.NodeIds
+	}).(pulumi.StringArrayOutput)
+}
+
+// Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
 func (o BdsInstanceOsPatchActionPatchingConfigsPtrOutput) PatchingConfigStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BdsInstanceOsPatchActionPatchingConfigs) *string {
 		if v == nil {
@@ -11894,6 +11913,7 @@ type GetAutoScalingConfigurationsAutoScalingConfiguration struct {
 	Policies             []GetAutoScalingConfigurationsAutoScalingConfigurationPolicy       `pulumi:"policies"`
 	PolicyDetails        []GetAutoScalingConfigurationsAutoScalingConfigurationPolicyDetail `pulumi:"policyDetails"`
 	SecretId             string                                                             `pulumi:"secretId"`
+	Shape                string                                                             `pulumi:"shape"`
 	State                string                                                             `pulumi:"state"`
 	TimeCreated          string                                                             `pulumi:"timeCreated"`
 	TimeUpdated          string                                                             `pulumi:"timeUpdated"`
@@ -11920,6 +11940,7 @@ type GetAutoScalingConfigurationsAutoScalingConfigurationArgs struct {
 	Policies             GetAutoScalingConfigurationsAutoScalingConfigurationPolicyArrayInput       `pulumi:"policies"`
 	PolicyDetails        GetAutoScalingConfigurationsAutoScalingConfigurationPolicyDetailArrayInput `pulumi:"policyDetails"`
 	SecretId             pulumi.StringInput                                                         `pulumi:"secretId"`
+	Shape                pulumi.StringInput                                                         `pulumi:"shape"`
 	State                pulumi.StringInput                                                         `pulumi:"state"`
 	TimeCreated          pulumi.StringInput                                                         `pulumi:"timeCreated"`
 	TimeUpdated          pulumi.StringInput                                                         `pulumi:"timeUpdated"`
@@ -12014,6 +12035,10 @@ func (o GetAutoScalingConfigurationsAutoScalingConfigurationOutput) PolicyDetail
 
 func (o GetAutoScalingConfigurationsAutoScalingConfigurationOutput) SecretId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAutoScalingConfigurationsAutoScalingConfiguration) string { return v.SecretId }).(pulumi.StringOutput)
+}
+
+func (o GetAutoScalingConfigurationsAutoScalingConfigurationOutput) Shape() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAutoScalingConfigurationsAutoScalingConfiguration) string { return v.Shape }).(pulumi.StringOutput)
 }
 
 func (o GetAutoScalingConfigurationsAutoScalingConfigurationOutput) State() pulumi.StringOutput {
@@ -22069,6 +22094,8 @@ type GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfiguration struct {
 	MetricType string `pulumi:"metricType"`
 	// The secretId for the clusterAdminPassword.
 	SecretId string `pulumi:"secretId"`
+	// Shape used for node replacement, including the generic shape name when configured.
+	Shape string `pulumi:"shape"`
 	// The state of the NodeReplaceConfiguration.
 	State string `pulumi:"state"`
 	// The time the NodeReplaceConfiguration was created, shown as an RFC 3339 formatted datetime string.
@@ -22104,6 +22131,8 @@ type GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurationArgs struct 
 	MetricType pulumi.StringInput `pulumi:"metricType"`
 	// The secretId for the clusterAdminPassword.
 	SecretId pulumi.StringInput `pulumi:"secretId"`
+	// Shape used for node replacement, including the generic shape name when configured.
+	Shape pulumi.StringInput `pulumi:"shape"`
 	// The state of the NodeReplaceConfiguration.
 	State pulumi.StringInput `pulumi:"state"`
 	// The time the NodeReplaceConfiguration was created, shown as an RFC 3339 formatted datetime string.
@@ -22206,6 +22235,11 @@ func (o GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurationOutput) M
 // The secretId for the clusterAdminPassword.
 func (o GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurationOutput) SecretId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfiguration) string { return v.SecretId }).(pulumi.StringOutput)
+}
+
+// Shape used for node replacement, including the generic shape name when configured.
+func (o GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfigurationOutput) Shape() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBdsInstanceNodeReplaceConfigurationsNodeReplaceConfiguration) string { return v.Shape }).(pulumi.StringOutput)
 }
 
 // The state of the NodeReplaceConfiguration.
@@ -24214,8 +24248,10 @@ type GetBdsInstancesBdsInstance struct {
 	KafkaBrokerNodes  []GetBdsInstancesBdsInstanceKafkaBrokerNode `pulumi:"kafkaBrokerNodes"`
 	KerberosRealmName string                                      `pulumi:"kerberosRealmName"`
 	// The OCID of the Key Management master encryption key.
-	KmsKeyId    string                                 `pulumi:"kmsKeyId"`
-	MasterNodes []GetBdsInstancesBdsInstanceMasterNode `pulumi:"masterNodes"`
+	KmsKeyId                                     string                                 `pulumi:"kmsKeyId"`
+	MasterNodes                                  []GetBdsInstancesBdsInstanceMasterNode `pulumi:"masterNodes"`
+	MoveInstancesIntoCapacityReservationTrigger  int                                    `pulumi:"moveInstancesIntoCapacityReservationTrigger"`
+	MoveInstancesOutOfCapacityReservationTrigger int                                    `pulumi:"moveInstancesOutOfCapacityReservationTrigger"`
 	// Additional configuration of the user's network.
 	NetworkConfigs []GetBdsInstancesBdsInstanceNetworkConfig `pulumi:"networkConfigs"`
 	// The list of nodes in the cluster.
@@ -24300,8 +24336,10 @@ type GetBdsInstancesBdsInstanceArgs struct {
 	KafkaBrokerNodes  GetBdsInstancesBdsInstanceKafkaBrokerNodeArrayInput `pulumi:"kafkaBrokerNodes"`
 	KerberosRealmName pulumi.StringInput                                  `pulumi:"kerberosRealmName"`
 	// The OCID of the Key Management master encryption key.
-	KmsKeyId    pulumi.StringInput                             `pulumi:"kmsKeyId"`
-	MasterNodes GetBdsInstancesBdsInstanceMasterNodeArrayInput `pulumi:"masterNodes"`
+	KmsKeyId                                     pulumi.StringInput                             `pulumi:"kmsKeyId"`
+	MasterNodes                                  GetBdsInstancesBdsInstanceMasterNodeArrayInput `pulumi:"masterNodes"`
+	MoveInstancesIntoCapacityReservationTrigger  pulumi.IntInput                                `pulumi:"moveInstancesIntoCapacityReservationTrigger"`
+	MoveInstancesOutOfCapacityReservationTrigger pulumi.IntInput                                `pulumi:"moveInstancesOutOfCapacityReservationTrigger"`
 	// Additional configuration of the user's network.
 	NetworkConfigs GetBdsInstancesBdsInstanceNetworkConfigArrayInput `pulumi:"networkConfigs"`
 	// The list of nodes in the cluster.
@@ -24522,6 +24560,14 @@ func (o GetBdsInstancesBdsInstanceOutput) KmsKeyId() pulumi.StringOutput {
 
 func (o GetBdsInstancesBdsInstanceOutput) MasterNodes() GetBdsInstancesBdsInstanceMasterNodeArrayOutput {
 	return o.ApplyT(func(v GetBdsInstancesBdsInstance) []GetBdsInstancesBdsInstanceMasterNode { return v.MasterNodes }).(GetBdsInstancesBdsInstanceMasterNodeArrayOutput)
+}
+
+func (o GetBdsInstancesBdsInstanceOutput) MoveInstancesIntoCapacityReservationTrigger() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBdsInstancesBdsInstance) int { return v.MoveInstancesIntoCapacityReservationTrigger }).(pulumi.IntOutput)
+}
+
+func (o GetBdsInstancesBdsInstanceOutput) MoveInstancesOutOfCapacityReservationTrigger() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBdsInstancesBdsInstance) int { return v.MoveInstancesOutOfCapacityReservationTrigger }).(pulumi.IntOutput)
 }
 
 // Additional configuration of the user's network.

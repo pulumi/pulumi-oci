@@ -52,10 +52,15 @@ public final class GetAuditTrailsResult {
     private @Nullable String status;
     private @Nullable String targetDatabaseGroupId;
     /**
-     * @return The OCID of the Data Safe target for which the audit trail is created.
+     * @return The OCID of the target database or target database group for which the audit trail is created.
      * 
      */
     private @Nullable String targetId;
+    /**
+     * @return The resource type that is represented by the audit trail.
+     * 
+     */
+    private @Nullable String targetType;
 
     private GetAuditTrailsResult() {}
     public Optional<String> accessLevel() {
@@ -116,11 +121,18 @@ public final class GetAuditTrailsResult {
         return Optional.ofNullable(this.targetDatabaseGroupId);
     }
     /**
-     * @return The OCID of the Data Safe target for which the audit trail is created.
+     * @return The OCID of the target database or target database group for which the audit trail is created.
      * 
      */
     public Optional<String> targetId() {
         return Optional.ofNullable(this.targetId);
+    }
+    /**
+     * @return The resource type that is represented by the audit trail.
+     * 
+     */
+    public Optional<String> targetType() {
+        return Optional.ofNullable(this.targetType);
     }
 
     public static Builder builder() {
@@ -144,6 +156,7 @@ public final class GetAuditTrailsResult {
         private @Nullable String status;
         private @Nullable String targetDatabaseGroupId;
         private @Nullable String targetId;
+        private @Nullable String targetType;
         public Builder() {}
         public Builder(GetAuditTrailsResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -159,6 +172,7 @@ public final class GetAuditTrailsResult {
     	      this.status = defaults.status;
     	      this.targetDatabaseGroupId = defaults.targetDatabaseGroupId;
     	      this.targetId = defaults.targetId;
+    	      this.targetType = defaults.targetType;
         }
 
         @CustomType.Setter
@@ -245,6 +259,12 @@ public final class GetAuditTrailsResult {
             this.targetId = targetId;
             return this;
         }
+        @CustomType.Setter
+        public Builder targetType(@Nullable String targetType) {
+
+            this.targetType = targetType;
+            return this;
+        }
         public GetAuditTrailsResult build() {
             final var _resultValue = new GetAuditTrailsResult();
             _resultValue.accessLevel = accessLevel;
@@ -259,6 +279,7 @@ public final class GetAuditTrailsResult {
             _resultValue.status = status;
             _resultValue.targetDatabaseGroupId = targetDatabaseGroupId;
             _resultValue.targetId = targetId;
+            _resultValue.targetType = targetType;
             return _resultValue;
         }
     }

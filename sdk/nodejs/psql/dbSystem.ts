@@ -110,7 +110,7 @@ export class DbSystem extends pulumi.CustomResource {
      */
     declare public readonly freeformTags: pulumi.Output<{[key: string]: string}>;
     /**
-     * Count of database instances nodes to be created in the database system.
+     * Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
      */
     declare public readonly instanceCount: pulumi.Output<number>;
     /**
@@ -150,7 +150,7 @@ export class DbSystem extends pulumi.CustomResource {
      */
     declare public readonly odspInsightDetails: pulumi.Output<outputs.Psql.DbSystemOdspInsightDetails | undefined>;
     /**
-     * (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+     * (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
      */
     declare public readonly patchOperations: pulumi.Output<outputs.Psql.DbSystemPatchOperation[] | undefined>;
     /**
@@ -377,7 +377,7 @@ export interface DbSystemState {
      */
     freeformTags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Count of database instances nodes to be created in the database system.
+     * Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
      */
     instanceCount?: pulumi.Input<number | undefined>;
     /**
@@ -417,7 +417,7 @@ export interface DbSystemState {
      */
     odspInsightDetails?: pulumi.Input<inputs.Psql.DbSystemOdspInsightDetails | undefined>;
     /**
-     * (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+     * (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
      */
     patchOperations?: pulumi.Input<pulumi.Input<inputs.Psql.DbSystemPatchOperation>[] | undefined>;
     /**
@@ -534,7 +534,7 @@ export interface DbSystemArgs {
      */
     freeformTags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Count of database instances nodes to be created in the database system.
+     * Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
      */
     instanceCount?: pulumi.Input<number | undefined>;
     /**
@@ -566,7 +566,7 @@ export interface DbSystemArgs {
      */
     odspInsightDetails?: pulumi.Input<inputs.Psql.DbSystemOdspInsightDetails | undefined>;
     /**
-     * (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+     * (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
      */
     patchOperations?: pulumi.Input<pulumi.Input<inputs.Psql.DbSystemPatchOperation>[] | undefined>;
     /**

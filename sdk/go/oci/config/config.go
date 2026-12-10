@@ -42,6 +42,11 @@ func GetIgnoreDefinedTags(ctx *pulumi.Context) string {
 	return config.Get(ctx, "oci:ignoreDefinedTags")
 }
 
+// (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+func GetOkeWorkloadIdentityTokenPath(ctx *pulumi.Context) string {
+	return config.Get(ctx, "oci:okeWorkloadIdentityTokenPath")
+}
+
 // (Optional) A PEM formatted RSA private key for the user.
 // A privateKey or a privateKeyPath must be provided if auth is set to 'ApiKey', ignored otherwise.
 func GetPrivateKey(ctx *pulumi.Context) string {

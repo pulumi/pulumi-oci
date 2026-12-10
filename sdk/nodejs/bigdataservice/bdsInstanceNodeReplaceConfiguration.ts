@@ -10,7 +10,7 @@ import * as utilities from "../utilities";
  * This resource provides the Bds Instance Node Replace Configuration resource in Oracle Cloud Infrastructure Big Data Service service.
  * Api doc link for the resource: https://docs.oracle.com/iaas/api/#/en/bigdata/latest/BdsInstanceNodeReplaceConfiguration
  *
- * Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service
+ * Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/NodeReplaceConfiguration
  *
  * Add a nodeReplaceConfigurations to the cluster.
  *
@@ -32,6 +32,7 @@ import * as utilities from "../utilities";
  *     clusterAdminPassword: bdsInstanceNodeReplaceConfigurationClusterAdminPassword,
  *     displayName: bdsInstanceNodeReplaceConfigurationDisplayName,
  *     secretId: testSecret.id,
+ *     shape: bdsInstanceNodeReplaceConfigurationShape,
  * });
  * ```
  *
@@ -111,6 +112,13 @@ export class BdsInstanceNodeReplaceConfiguration extends pulumi.CustomResource {
      */
     declare public readonly secretId: pulumi.Output<string>;
     /**
+     * (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+     *
+     * ** IMPORTANT **
+     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     */
+    declare public readonly shape: pulumi.Output<string>;
+    /**
      * The state of the NodeReplaceConfiguration.
      */
     declare public /*out*/ readonly state: pulumi.Output<string>;
@@ -143,6 +151,7 @@ export class BdsInstanceNodeReplaceConfiguration extends pulumi.CustomResource {
             resourceInputs["levelTypeDetails"] = state?.levelTypeDetails;
             resourceInputs["metricType"] = state?.metricType;
             resourceInputs["secretId"] = state?.secretId;
+            resourceInputs["shape"] = state?.shape;
             resourceInputs["state"] = state?.state;
             resourceInputs["timeCreated"] = state?.timeCreated;
             resourceInputs["timeUpdated"] = state?.timeUpdated;
@@ -167,6 +176,7 @@ export class BdsInstanceNodeReplaceConfiguration extends pulumi.CustomResource {
             resourceInputs["levelTypeDetails"] = args?.levelTypeDetails;
             resourceInputs["metricType"] = args?.metricType;
             resourceInputs["secretId"] = args?.secretId;
+            resourceInputs["shape"] = args?.shape;
             resourceInputs["state"] = undefined /*out*/;
             resourceInputs["timeCreated"] = undefined /*out*/;
             resourceInputs["timeUpdated"] = undefined /*out*/;
@@ -210,6 +220,13 @@ export interface BdsInstanceNodeReplaceConfigurationState {
      * The secretId for the clusterAdminPassword.
      */
     secretId?: pulumi.Input<string | undefined>;
+    /**
+     * (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+     *
+     * ** IMPORTANT **
+     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     */
+    shape?: pulumi.Input<string | undefined>;
     /**
      * The state of the NodeReplaceConfiguration.
      */
@@ -256,4 +273,11 @@ export interface BdsInstanceNodeReplaceConfigurationArgs {
      * The secretId for the clusterAdminPassword.
      */
     secretId?: pulumi.Input<string | undefined>;
+    /**
+     * (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+     *
+     * ** IMPORTANT **
+     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     */
+    shape?: pulumi.Input<string | undefined>;
 }

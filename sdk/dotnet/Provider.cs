@@ -37,6 +37,12 @@ namespace Pulumi.Oci
         public Output<string?> Fingerprint { get; private set; } = null!;
 
         /// <summary>
+        /// (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+        /// </summary>
+        [Output("okeWorkloadIdentityTokenPath")]
+        public Output<string?> OkeWorkloadIdentityTokenPath { get; private set; } = null!;
+
+        /// <summary>
         /// (Optional) A PEM formatted RSA private key for the user.
         /// A PrivateKey or a PrivateKeyPath must be provided if auth is set to 'ApiKey', ignored otherwise.
         /// </summary>
@@ -225,6 +231,12 @@ namespace Pulumi.Oci
             get => _ignoreDefinedTags ?? (_ignoreDefinedTags = new InputList<string>());
             set => _ignoreDefinedTags = value;
         }
+
+        /// <summary>
+        /// (Optional) Absolute path to a renewable ServiceAccount JWT file for OKEWorkloadIdentity. The token producer must rotate this file before expiration.
+        /// </summary>
+        [Input("okeWorkloadIdentityTokenPath")]
+        public Input<string>? OkeWorkloadIdentityTokenPath { get; set; }
 
         [Input("privateKey")]
         private Input<string>? _privateKey;

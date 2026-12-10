@@ -20,11 +20,11 @@ import javax.annotation.Nullable;
 /**
  * This resource provides the Bds Instance OS Patch Action resource in Oracle Cloud Infrastructure Big Data Service service.
  * 
- * Install the specified OS patch to this cluster nodes.
+ * Installs the specified OS patch on cluster nodes. Use the `NODE_BASED` strategy to patch a single selected node.
  * 
  * Api doc link for the resource: https://docs.oracle.com/en-us/iaas/api/#/en/bigdata/20190531/BdsInstance/InstallOsPatch
  * 
- * Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/GetOsPatch
+ * Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/bds_instance_os_patch
  * 
  * ## Example Usage
  * 
@@ -57,12 +57,10 @@ import javax.annotation.Nullable;
  *             .osPatchVersion(bdsInstanceOsPatchActionOsPatchVersion)
  *             .isDryRun(isDryRun)
  *             .patchingConfigs(BdsInstanceOsPatchActionPatchingConfigsArgs.builder()
- *                 .patchingConfigStrategy(bdsInstanceOsPatchActionPatchingConfigStrategy)
+ *                 .patchingConfigStrategy("BATCHING_BASED")
  *                 .batchSize(bdsInstanceOsPatchActionBatchSize)
  *                 .waitTimeBetweenBatchInSeconds(bdsInstanceOsPatchActionWaitTimeBetweenBatchInSeconds)
  *                 .toleranceThresholdPerBatch(bdsInstanceOsPatchActionToleranceThresholdPerBatch)
- *                 .waitTimeBetweenDomainInSeconds(bdsInstanceOsPatchActionWaitTimeBetweenDomainInSeconds)
- *                 .toleranceThresholdPerDomain(bdsInstanceOsPatchActionToleranceThresholdPerDomain)
  *                 .build())
  *             .build());
  * 
@@ -70,6 +68,51 @@ import javax.annotation.Nullable;
  * }
  * }
  * </pre>
+ * 
+ * ### Patch a single selected node
+ * 
+ * Provide exactly one node&#39;s Compute instance OCID in `nodeId`, not its hostname. The node must belong to the specified cluster, and the requested OS patch must be available for that cluster. Do not supply batch or domain settings for this strategy.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.oci.BigDataService.BdsInstanceOsPatchAction;
+ * import com.pulumi.oci.BigDataService.BdsInstanceOsPatchActionArgs;
+ * import com.pulumi.oci.BigDataService.inputs.BdsInstanceOsPatchActionPatchingConfigsArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var singleNode = new BdsInstanceOsPatchAction("singleNode", BdsInstanceOsPatchActionArgs.builder()
+ *             .bdsInstanceId(bdsInstanceId)
+ *             .clusterAdminPassword(bdsInstanceOsPatchActionClusterAdminPassword)
+ *             .osPatchVersion(bdsInstanceOsPatchActionOsPatchVersion)
+ *             .isDryRun(false)
+ *             .patchingConfigs(BdsInstanceOsPatchActionPatchingConfigsArgs.builder()
+ *                 .patchingConfigStrategy("NODE_BASED")
+ *                 .nodeId(Arrays.asList(bdsNodeId))
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * This example installs the patch on the selected node. This action resource does not support import; destroying it removes its Terraform state and does not roll back the installed patch. Recreating the action submits another patch request.
  * 
  * ## Import
  * 
@@ -94,7 +137,6 @@ public class BdsInstanceOsPatchAction extends com.pulumi.resources.CustomResourc
     }
     /**
      * Base-64 encoded password for the cluster admin user.
-     * * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
      * 
      */
     @Export(name="clusterAdminPassword", refs={String.class}, tree="[0]")
@@ -102,15 +144,22 @@ public class BdsInstanceOsPatchAction extends com.pulumi.resources.CustomResourc
 
     /**
      * @return Base-64 encoded password for the cluster admin user.
-     * * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
      * 
      */
     public Output<String> clusterAdminPassword() {
         return this.clusterAdminPassword;
     }
+    /**
+     * Perform dry run for the patch and stop without actually patching the cluster.
+     * 
+     */
     @Export(name="isDryRun", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> isDryRun;
 
+    /**
+     * @return Perform dry run for the patch and stop without actually patching the cluster.
+     * 
+     */
     public Output<Optional<Boolean>> isDryRun() {
         return Codegen.optional(this.isDryRun);
     }
@@ -135,14 +184,14 @@ public class BdsInstanceOsPatchAction extends com.pulumi.resources.CustomResourc
         return this.osPatchVersion;
     }
     /**
-     * Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+     * Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
      * 
      */
     @Export(name="patchingConfigs", refs={BdsInstanceOsPatchActionPatchingConfigs.class}, tree="[0]")
     private Output<BdsInstanceOsPatchActionPatchingConfigs> patchingConfigs;
 
     /**
-     * @return Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+     * @return Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
      * 
      */
     public Output<BdsInstanceOsPatchActionPatchingConfigs> patchingConfigs() {

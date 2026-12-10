@@ -197,6 +197,7 @@ namespace Pulumi.Oci.DatabaseMigration
         /// </summary>
         public readonly string LifecycleDetails;
         public readonly string MigrationId;
+        public readonly int RunDataVerificationTrigger;
         /// <summary>
         /// The OCID of the resource being referenced.
         /// </summary>
@@ -284,6 +285,8 @@ namespace Pulumi.Oci.DatabaseMigration
 
             string migrationId,
 
+            int runDataVerificationTrigger,
+
             string sourceContainerDatabaseConnectionId,
 
             string sourceDatabaseConnectionId,
@@ -326,6 +329,7 @@ namespace Pulumi.Oci.DatabaseMigration
             InitialLoadSettings = initialLoadSettings;
             LifecycleDetails = lifecycleDetails;
             MigrationId = migrationId;
+            RunDataVerificationTrigger = runDataVerificationTrigger;
             SourceContainerDatabaseConnectionId = sourceContainerDatabaseConnectionId;
             SourceDatabaseConnectionId = sourceDatabaseConnectionId;
             SourceStandbyDatabaseConnectionId = sourceStandbyDatabaseConnectionId;

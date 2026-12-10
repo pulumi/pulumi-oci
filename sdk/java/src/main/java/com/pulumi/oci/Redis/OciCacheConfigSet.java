@@ -69,6 +69,12 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * ### Configuration item ordering
+ * 
+ * `configuration_details[0].items` is an unordered set. Reordering the same items does not recreate the config set. Adding, removing, or changing an item still requires replacement because configuration parameters cannot be updated in place.
+ * 
+ * To read a specific value, use `configKey` instead of a numeric item index:
+ * 
  * ## Import
  * 
  * OciCacheConfigSets can be imported using the `id`, e.g.

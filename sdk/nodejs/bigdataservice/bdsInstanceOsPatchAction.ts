@@ -9,11 +9,11 @@ import * as utilities from "../utilities";
 /**
  * This resource provides the Bds Instance OS Patch Action resource in Oracle Cloud Infrastructure Big Data Service service.
  *
- * Install the specified OS patch to this cluster nodes.
+ * Installs the specified OS patch on cluster nodes. Use the `NODE_BASED` strategy to patch a single selected node.
  *
  * Api doc link for the resource: https://docs.oracle.com/en-us/iaas/api/#/en/bigdata/20190531/BdsInstance/InstallOsPatch
  *
- * Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/GetOsPatch
+ * Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/bds_instance_os_patch
  *
  * ## Example Usage
  *
@@ -27,15 +27,35 @@ import * as utilities from "../utilities";
  *     osPatchVersion: bdsInstanceOsPatchActionOsPatchVersion,
  *     isDryRun: isDryRun,
  *     patchingConfigs: {
- *         patchingConfigStrategy: bdsInstanceOsPatchActionPatchingConfigStrategy,
+ *         patchingConfigStrategy: "BATCHING_BASED",
  *         batchSize: bdsInstanceOsPatchActionBatchSize,
  *         waitTimeBetweenBatchInSeconds: bdsInstanceOsPatchActionWaitTimeBetweenBatchInSeconds,
  *         toleranceThresholdPerBatch: bdsInstanceOsPatchActionToleranceThresholdPerBatch,
- *         waitTimeBetweenDomainInSeconds: bdsInstanceOsPatchActionWaitTimeBetweenDomainInSeconds,
- *         toleranceThresholdPerDomain: bdsInstanceOsPatchActionToleranceThresholdPerDomain,
  *     },
  * });
  * ```
+ *
+ * ### Patch a single selected node
+ *
+ * Provide exactly one node's Compute instance OCID in `nodeId`, not its hostname. The node must belong to the specified cluster, and the requested OS patch must be available for that cluster. Do not supply batch or domain settings for this strategy.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as oci from "@pulumi/oci";
+ *
+ * const singleNode = new oci.bigdataservice.BdsInstanceOsPatchAction("single_node", {
+ *     bdsInstanceId: bdsInstanceId,
+ *     clusterAdminPassword: bdsInstanceOsPatchActionClusterAdminPassword,
+ *     osPatchVersion: bdsInstanceOsPatchActionOsPatchVersion,
+ *     isDryRun: false,
+ *     patchingConfigs: {
+ *         patchingConfigStrategy: "NODE_BASED",
+ *         nodeId: [bdsNodeId],
+ *     },
+ * });
+ * ```
+ *
+ * This example installs the patch on the selected node. This action resource does not support import; destroying it removes its Terraform state and does not roll back the installed patch. Recreating the action submits another patch request.
  *
  * ## Import
  *
@@ -86,9 +106,11 @@ export class BdsInstanceOsPatchAction extends pulumi.CustomResource {
     declare public readonly bdsInstanceId: pulumi.Output<string>;
     /**
      * Base-64 encoded password for the cluster admin user.
-     * * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
      */
     declare public readonly clusterAdminPassword: pulumi.Output<string>;
+    /**
+     * Perform dry run for the patch and stop without actually patching the cluster.
+     */
     declare public readonly isDryRun: pulumi.Output<boolean | undefined>;
     /**
      * The version of the OS patch to be installed.
@@ -98,7 +120,7 @@ export class BdsInstanceOsPatchAction extends pulumi.CustomResource {
      */
     declare public readonly osPatchVersion: pulumi.Output<string>;
     /**
-     * Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+     * Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
      */
     declare public readonly patchingConfigs: pulumi.Output<outputs.BigDataService.BdsInstanceOsPatchActionPatchingConfigs>;
 
@@ -154,9 +176,11 @@ export interface BdsInstanceOsPatchActionState {
     bdsInstanceId?: pulumi.Input<string | undefined>;
     /**
      * Base-64 encoded password for the cluster admin user.
-     * * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
      */
     clusterAdminPassword?: pulumi.Input<string | undefined>;
+    /**
+     * Perform dry run for the patch and stop without actually patching the cluster.
+     */
     isDryRun?: pulumi.Input<boolean | undefined>;
     /**
      * The version of the OS patch to be installed.
@@ -166,7 +190,7 @@ export interface BdsInstanceOsPatchActionState {
      */
     osPatchVersion?: pulumi.Input<string | undefined>;
     /**
-     * Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+     * Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
      */
     patchingConfigs?: pulumi.Input<inputs.BigDataService.BdsInstanceOsPatchActionPatchingConfigs | undefined>;
 }
@@ -181,9 +205,11 @@ export interface BdsInstanceOsPatchActionArgs {
     bdsInstanceId: pulumi.Input<string>;
     /**
      * Base-64 encoded password for the cluster admin user.
-     * * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
      */
     clusterAdminPassword: pulumi.Input<string>;
+    /**
+     * Perform dry run for the patch and stop without actually patching the cluster.
+     */
     isDryRun?: pulumi.Input<boolean | undefined>;
     /**
      * The version of the OS patch to be installed.
@@ -193,7 +219,7 @@ export interface BdsInstanceOsPatchActionArgs {
      */
     osPatchVersion: pulumi.Input<string>;
     /**
-     * Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+     * Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
      */
     patchingConfigs?: pulumi.Input<inputs.BigDataService.BdsInstanceOsPatchActionPatchingConfigs | undefined>;
 }

@@ -163,7 +163,7 @@ export class AutonomousDatabaseBackup extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly sizeInTbs: pulumi.Output<number>;
     /**
-     * Source Autonomous Database details.
+     * Source Autonomous AI Database details.
      */
     declare public /*out*/ readonly sourceDatabaseDetails: pulumi.Output<outputs.Database.AutonomousDatabaseBackupSourceDatabaseDetail[]>;
     /**
@@ -345,7 +345,7 @@ export interface AutonomousDatabaseBackupState {
      */
     sizeInTbs?: pulumi.Input<number | undefined>;
     /**
-     * Source Autonomous Database details.
+     * Source Autonomous AI Database details.
      */
     sourceDatabaseDetails?: pulumi.Input<pulumi.Input<inputs.Database.AutonomousDatabaseBackupSourceDatabaseDetail>[] | undefined>;
     /**

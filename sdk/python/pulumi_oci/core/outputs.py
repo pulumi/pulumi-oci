@@ -45932,6 +45932,7 @@ class GetInstancesInstanceResult(dict):
                  ipxe_script: _builtins.str,
                  is_ai_enterprise_enabled: _builtins.bool,
                  is_cross_numa_node: _builtins.bool,
+                 is_local_nvme_data_loss_acknowledged: _builtins.bool,
                  is_pv_encryption_in_transit_enabled: _builtins.bool,
                  launch_mode: _builtins.str,
                  launch_options: Sequence['outputs.GetInstancesInstanceLaunchOptionResult'],
@@ -45979,6 +45980,7 @@ class GetInstancesInstanceResult(dict):
         :param _builtins.str ipxe_script: When a bare metal or virtual machine instance boots, the iPXE firmware that runs on the instance is configured to run an iPXE script to continue the boot process.
         :param _builtins.bool is_ai_enterprise_enabled: Whether AI enterprise is enabled on the instance.
         :param _builtins.bool is_cross_numa_node: Whether the instance’s OCPUs and memory are distributed across multiple NUMA nodes.
+        :param _builtins.bool is_local_nvme_data_loss_acknowledged: Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Applies to state DIAGNOSTICREBOOT. Back up required data before setting this to true.
         :param _builtins.bool is_pv_encryption_in_transit_enabled: Deprecated. Use `isEncryptionInTransitEnabled` instead.
         :param _builtins.str launch_mode: Specifies the configuration mode for launching virtual machine (VM) instances. The configuration modes are:
                * `NATIVE` - VM instances launch with iSCSI boot and VFIO devices. The default value for platform images.
@@ -46027,6 +46029,7 @@ class GetInstancesInstanceResult(dict):
         pulumi.set(__self__, "ipxe_script", ipxe_script)
         pulumi.set(__self__, "is_ai_enterprise_enabled", is_ai_enterprise_enabled)
         pulumi.set(__self__, "is_cross_numa_node", is_cross_numa_node)
+        pulumi.set(__self__, "is_local_nvme_data_loss_acknowledged", is_local_nvme_data_loss_acknowledged)
         pulumi.set(__self__, "is_pv_encryption_in_transit_enabled", is_pv_encryption_in_transit_enabled)
         pulumi.set(__self__, "launch_mode", launch_mode)
         pulumi.set(__self__, "launch_options", launch_options)
@@ -46237,6 +46240,14 @@ class GetInstancesInstanceResult(dict):
         Whether the instance’s OCPUs and memory are distributed across multiple NUMA nodes.
         """
         return pulumi.get(self, "is_cross_numa_node")
+
+    @_builtins.property
+    @pulumi.getter(name="isLocalNvmeDataLossAcknowledged")
+    def is_local_nvme_data_loss_acknowledged(self) -> _builtins.bool:
+        """
+        Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Applies to state DIAGNOSTICREBOOT. Back up required data before setting this to true.
+        """
+        return pulumi.get(self, "is_local_nvme_data_loss_acknowledged")
 
     @_builtins.property
     @pulumi.getter(name="isPvEncryptionInTransitEnabled")

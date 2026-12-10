@@ -12,14 +12,14 @@ import java.util.Objects;
 @CustomType
 public final class OciCacheConfigSetConfigurationDetails {
     /**
-     * @return List of ConfigurationInfo objects.
+     * @return Set of ConfigurationInfo objects. Item ordering is not significant.
      * 
      */
     private List<OciCacheConfigSetConfigurationDetailsItem> items;
 
     private OciCacheConfigSetConfigurationDetails() {}
     /**
-     * @return List of ConfigurationInfo objects.
+     * @return Set of ConfigurationInfo objects. Item ordering is not significant.
      * 
      */
     public List<OciCacheConfigSetConfigurationDetailsItem> items() {

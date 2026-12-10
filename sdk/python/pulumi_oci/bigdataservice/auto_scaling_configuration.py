@@ -28,7 +28,8 @@ class AutoScalingConfigurationArgs:
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  policy: pulumi.Input[Optional['AutoScalingConfigurationPolicyArgs']] = None,
                  policy_details: pulumi.Input[Optional['AutoScalingConfigurationPolicyDetailsArgs']] = None,
-                 secret_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 secret_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 shape: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a AutoScalingConfiguration resource.
 
@@ -50,6 +51,7 @@ class AutoScalingConfigurationArgs:
                
                An autoscaling configuration can have one of above supported policies.
         :param pulumi.Input[_builtins.str] secret_id: (Updatable) The secretId for the clusterAdminPassword.
+        :param pulumi.Input[_builtins.str] shape: (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `target_shape`; it does not replace the `policy_details` definition. The service validates shape compatibility with the cluster and node type.
                
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
@@ -67,6 +69,8 @@ class AutoScalingConfigurationArgs:
             pulumi.set(__self__, "policy_details", policy_details)
         if secret_id is not None:
             pulumi.set(__self__, "secret_id", secret_id)
+        if shape is not None:
+            pulumi.set(__self__, "shape", shape)
 
     @_builtins.property
     @pulumi.getter(name="bdsInstanceId")
@@ -167,15 +171,27 @@ class AutoScalingConfigurationArgs:
     def secret_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (Updatable) The secretId for the clusterAdminPassword.
-
-        ** IMPORTANT **
-        Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
     def secret_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secret_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def shape(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `target_shape`; it does not replace the `policy_details` definition. The service validates shape compatibility with the cluster and node type.
+
+        ** IMPORTANT **
+        Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        """
+        return pulumi.get(self, "shape")
+
+    @shape.setter
+    def shape(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "shape", value)
 
 
 @pulumi.input_type
@@ -189,6 +205,7 @@ class _AutoScalingConfigurationState:
                  policy: pulumi.Input[Optional['AutoScalingConfigurationPolicyArgs']] = None,
                  policy_details: pulumi.Input[Optional['AutoScalingConfigurationPolicyDetailsArgs']] = None,
                  secret_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 shape: pulumi.Input[Optional[_builtins.str]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
                  time_created: pulumi.Input[Optional[_builtins.str]] = None,
                  time_updated: pulumi.Input[Optional[_builtins.str]] = None):
@@ -213,6 +230,7 @@ class _AutoScalingConfigurationState:
                
                An autoscaling configuration can have one of above supported policies.
         :param pulumi.Input[_builtins.str] secret_id: (Updatable) The secretId for the clusterAdminPassword.
+        :param pulumi.Input[_builtins.str] shape: (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `target_shape`; it does not replace the `policy_details` definition. The service validates shape compatibility with the cluster and node type.
                
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
@@ -236,6 +254,8 @@ class _AutoScalingConfigurationState:
             pulumi.set(__self__, "policy_details", policy_details)
         if secret_id is not None:
             pulumi.set(__self__, "secret_id", secret_id)
+        if shape is not None:
+            pulumi.set(__self__, "shape", shape)
         if state is not None:
             pulumi.set(__self__, "state", state)
         if time_created is not None:
@@ -342,15 +362,27 @@ class _AutoScalingConfigurationState:
     def secret_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         (Updatable) The secretId for the clusterAdminPassword.
-
-        ** IMPORTANT **
-        Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         """
         return pulumi.get(self, "secret_id")
 
     @secret_id.setter
     def secret_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secret_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def shape(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `target_shape`; it does not replace the `policy_details` definition. The service validates shape compatibility with the cluster and node type.
+
+        ** IMPORTANT **
+        Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        """
+        return pulumi.get(self, "shape")
+
+    @shape.setter
+    def shape(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "shape", value)
 
     @_builtins.property
     @pulumi.getter
@@ -403,6 +435,7 @@ class AutoScalingConfiguration(pulumi.CustomResource):
                  policy: pulumi.Input[Optional[Union['AutoScalingConfigurationPolicyArgs', 'AutoScalingConfigurationPolicyArgsDict', 'outputs.AutoScalingConfigurationPolicy']]] = None,
                  policy_details: pulumi.Input[Optional[Union['AutoScalingConfigurationPolicyDetailsArgs', 'AutoScalingConfigurationPolicyDetailsArgsDict', 'outputs.AutoScalingConfigurationPolicyDetails']]] = None,
                  secret_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 shape: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         This resource provides the Auto Scaling Configuration resource in Oracle Cloud Infrastructure Big Data Service service.
@@ -455,7 +488,8 @@ class AutoScalingConfiguration(pulumi.CustomResource):
                     "ocpu_step_size": auto_scaling_configuration_policy_details_scale_up_config_ocpu_step_size,
                 },
             },
-            secret_id=test_secret["id"])
+            secret_id=test_secret["id"],
+            shape=auto_scaling_configuration_shape)
         ```
 
         ## Import
@@ -487,6 +521,7 @@ class AutoScalingConfiguration(pulumi.CustomResource):
                
                An autoscaling configuration can have one of above supported policies.
         :param pulumi.Input[_builtins.str] secret_id: (Updatable) The secretId for the clusterAdminPassword.
+        :param pulumi.Input[_builtins.str] shape: (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `target_shape`; it does not replace the `policy_details` definition. The service validates shape compatibility with the cluster and node type.
                
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
@@ -548,7 +583,8 @@ class AutoScalingConfiguration(pulumi.CustomResource):
                     "ocpu_step_size": auto_scaling_configuration_policy_details_scale_up_config_ocpu_step_size,
                 },
             },
-            secret_id=test_secret["id"])
+            secret_id=test_secret["id"],
+            shape=auto_scaling_configuration_shape)
         ```
 
         ## Import
@@ -583,6 +619,7 @@ class AutoScalingConfiguration(pulumi.CustomResource):
                  policy: pulumi.Input[Optional[Union['AutoScalingConfigurationPolicyArgs', 'AutoScalingConfigurationPolicyArgsDict', 'outputs.AutoScalingConfigurationPolicy']]] = None,
                  policy_details: pulumi.Input[Optional[Union['AutoScalingConfigurationPolicyDetailsArgs', 'AutoScalingConfigurationPolicyDetailsArgsDict', 'outputs.AutoScalingConfigurationPolicyDetails']]] = None,
                  secret_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 shape: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -606,6 +643,7 @@ class AutoScalingConfiguration(pulumi.CustomResource):
             __props__.__dict__["policy"] = policy
             __props__.__dict__["policy_details"] = policy_details
             __props__.__dict__["secret_id"] = secret_id
+            __props__.__dict__["shape"] = shape
             __props__.__dict__["state"] = None
             __props__.__dict__["time_created"] = None
             __props__.__dict__["time_updated"] = None
@@ -629,6 +667,7 @@ class AutoScalingConfiguration(pulumi.CustomResource):
             policy: pulumi.Input[Optional[Union['AutoScalingConfigurationPolicyArgs', 'AutoScalingConfigurationPolicyArgsDict', 'outputs.AutoScalingConfigurationPolicy']]] = None,
             policy_details: pulumi.Input[Optional[Union['AutoScalingConfigurationPolicyDetailsArgs', 'AutoScalingConfigurationPolicyDetailsArgsDict', 'outputs.AutoScalingConfigurationPolicyDetails']]] = None,
             secret_id: pulumi.Input[Optional[_builtins.str]] = None,
+            shape: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
             time_created: pulumi.Input[Optional[_builtins.str]] = None,
             time_updated: pulumi.Input[Optional[_builtins.str]] = None) -> 'AutoScalingConfiguration':
@@ -657,6 +696,7 @@ class AutoScalingConfiguration(pulumi.CustomResource):
                
                An autoscaling configuration can have one of above supported policies.
         :param pulumi.Input[_builtins.str] secret_id: (Updatable) The secretId for the clusterAdminPassword.
+        :param pulumi.Input[_builtins.str] shape: (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `target_shape`; it does not replace the `policy_details` definition. The service validates shape compatibility with the cluster and node type.
                
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
@@ -676,6 +716,7 @@ class AutoScalingConfiguration(pulumi.CustomResource):
         __props__.__dict__["policy"] = policy
         __props__.__dict__["policy_details"] = policy_details
         __props__.__dict__["secret_id"] = secret_id
+        __props__.__dict__["shape"] = shape
         __props__.__dict__["state"] = state
         __props__.__dict__["time_created"] = time_created
         __props__.__dict__["time_updated"] = time_updated
@@ -692,6 +733,7 @@ class AutoScalingConfiguration(pulumi.CustomResource):
             policy: pulumi.Input[Optional[Union['AutoScalingConfigurationPolicyArgs', 'AutoScalingConfigurationPolicyArgsDict', 'outputs.AutoScalingConfigurationPolicy']]] = None,
             policy_details: pulumi.Input[Optional[Union['AutoScalingConfigurationPolicyDetailsArgs', 'AutoScalingConfigurationPolicyDetailsArgsDict', 'outputs.AutoScalingConfigurationPolicyDetails']]] = None,
             secret_id: pulumi.Input[Optional[_builtins.str]] = None,
+            shape: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
             time_created: pulumi.Input[Optional[_builtins.str]] = None,
             time_updated: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
@@ -704,6 +746,7 @@ class AutoScalingConfiguration(pulumi.CustomResource):
         __props__["policy"] = policy
         __props__["policyDetails"] = policy_details
         __props__["secretId"] = secret_id
+        __props__["shape"] = shape
         __props__["state"] = state
         __props__["timeCreated"] = time_created
         __props__["timeUpdated"] = time_updated
@@ -780,11 +823,19 @@ class AutoScalingConfiguration(pulumi.CustomResource):
     def secret_id(self) -> pulumi.Output[_builtins.str]:
         """
         (Updatable) The secretId for the clusterAdminPassword.
+        """
+        return pulumi.get(self, "secret_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def shape(self) -> pulumi.Output[_builtins.str]:
+        """
+        (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `target_shape`; it does not replace the `policy_details` definition. The service validates shape compatibility with the cluster and node type.
 
         ** IMPORTANT **
         Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         """
-        return pulumi.get(self, "secret_id")
+        return pulumi.get(self, "shape")
 
     @_builtins.property
     @pulumi.getter

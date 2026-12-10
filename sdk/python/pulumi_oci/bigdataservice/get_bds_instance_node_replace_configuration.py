@@ -27,7 +27,7 @@ class GetBdsInstanceNodeReplaceConfigurationResult:
     """
     A collection of values returned by getBdsInstanceNodeReplaceConfiguration.
     """
-    def __init__(__self__, bds_instance_id=None, cluster_admin_password=None, display_name=None, duration_in_minutes=None, id=None, level_type_details=None, metric_type=None, node_replace_configuration_id=None, secret_id=None, state=None, time_created=None, time_updated=None):
+    def __init__(__self__, bds_instance_id=None, cluster_admin_password=None, display_name=None, duration_in_minutes=None, id=None, level_type_details=None, metric_type=None, node_replace_configuration_id=None, secret_id=None, shape=None, state=None, time_created=None, time_updated=None):
         if bds_instance_id and not isinstance(bds_instance_id, str):
             raise TypeError("Expected argument 'bds_instance_id' to be a str")
         pulumi.set(__self__, "bds_instance_id", bds_instance_id)
@@ -55,6 +55,9 @@ class GetBdsInstanceNodeReplaceConfigurationResult:
         if secret_id and not isinstance(secret_id, str):
             raise TypeError("Expected argument 'secret_id' to be a str")
         pulumi.set(__self__, "secret_id", secret_id)
+        if shape and not isinstance(shape, str):
+            raise TypeError("Expected argument 'shape' to be a str")
+        pulumi.set(__self__, "shape", shape)
         if state and not isinstance(state, str):
             raise TypeError("Expected argument 'state' to be a str")
         pulumi.set(__self__, "state", state)
@@ -133,6 +136,14 @@ class GetBdsInstanceNodeReplaceConfigurationResult:
 
     @_builtins.property
     @pulumi.getter
+    def shape(self) -> _builtins.str:
+        """
+        Shape used for node replacement, including the generic shape name when configured.
+        """
+        return pulumi.get(self, "shape")
+
+    @_builtins.property
+    @pulumi.getter
     def state(self) -> _builtins.str:
         """
         The state of the NodeReplaceConfiguration.
@@ -171,6 +182,7 @@ class AwaitableGetBdsInstanceNodeReplaceConfigurationResult(GetBdsInstanceNodeRe
             metric_type=self.metric_type,
             node_replace_configuration_id=self.node_replace_configuration_id,
             secret_id=self.secret_id,
+            shape=self.shape,
             state=self.state,
             time_created=self.time_created,
             time_updated=self.time_updated)
@@ -191,12 +203,12 @@ def get_bds_instance_node_replace_configuration(bds_instance_id: Optional[_built
     import pulumi_oci as oci
 
     test_bds_instance_node_replace_configuration = oci.bigdataservice.get_bds_instance_node_replace_configuration(bds_instance_id=test_bds_instance["id"],
-        node_replace_configuration_id=test_configuration["id"])
+        node_replace_configuration_id=node_replace_configuration_id)
     ```
 
 
     :param _builtins.str bds_instance_id: The OCID of the cluster.
-    :param _builtins.str node_replace_configuration_id: Unique Oracle-assigned identifier of the  NodeReplaceConfiguration.
+    :param _builtins.str node_replace_configuration_id: Unique Oracle-assigned identifier of the BDS node-replacement configuration. Supply the configuration ID returned by the BDS API, not an Audit configuration ID or the composite Terraform import ID.
     """
     __args__ = dict()
     __args__['bdsInstanceId'] = bds_instance_id
@@ -214,6 +226,7 @@ def get_bds_instance_node_replace_configuration(bds_instance_id: Optional[_built
         metric_type=pulumi.get(__ret__, 'metric_type'),
         node_replace_configuration_id=pulumi.get(__ret__, 'node_replace_configuration_id'),
         secret_id=pulumi.get(__ret__, 'secret_id'),
+        shape=pulumi.get(__ret__, 'shape'),
         state=pulumi.get(__ret__, 'state'),
         time_created=pulumi.get(__ret__, 'time_created'),
         time_updated=pulumi.get(__ret__, 'time_updated'))
@@ -232,12 +245,12 @@ def get_bds_instance_node_replace_configuration_output(bds_instance_id: pulumi.I
     import pulumi_oci as oci
 
     test_bds_instance_node_replace_configuration = oci.bigdataservice.get_bds_instance_node_replace_configuration(bds_instance_id=test_bds_instance["id"],
-        node_replace_configuration_id=test_configuration["id"])
+        node_replace_configuration_id=node_replace_configuration_id)
     ```
 
 
     :param _builtins.str bds_instance_id: The OCID of the cluster.
-    :param _builtins.str node_replace_configuration_id: Unique Oracle-assigned identifier of the  NodeReplaceConfiguration.
+    :param _builtins.str node_replace_configuration_id: Unique Oracle-assigned identifier of the BDS node-replacement configuration. Supply the configuration ID returned by the BDS API, not an Audit configuration ID or the composite Terraform import ID.
     """
     __args__ = dict()
     __args__['bdsInstanceId'] = bds_instance_id
@@ -254,6 +267,7 @@ def get_bds_instance_node_replace_configuration_output(bds_instance_id: pulumi.I
         metric_type=pulumi.get(__response__, 'metric_type'),
         node_replace_configuration_id=pulumi.get(__response__, 'node_replace_configuration_id'),
         secret_id=pulumi.get(__response__, 'secret_id'),
+        shape=pulumi.get(__response__, 'shape'),
         state=pulumi.get(__response__, 'state'),
         time_created=pulumi.get(__response__, 'time_created'),
         time_updated=pulumi.get(__response__, 'time_updated')))

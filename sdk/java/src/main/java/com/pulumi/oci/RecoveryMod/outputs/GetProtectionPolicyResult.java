@@ -34,7 +34,7 @@ public final class GetProtectionPolicyResult {
      */
     private String displayName;
     /**
-     * @return Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{&#34;bar-key&#34;: &#34;value&#34;}`
+     * @return Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{&#34;Department&#34;: &#34;Finance&#34;}`
      * 
      */
     private Map<String,String> freeformTags;
@@ -54,7 +54,7 @@ public final class GetProtectionPolicyResult {
      */
     private String lifecycleDetails;
     /**
-     * @return Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned.
+     * @return In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
      * 
      */
     private Boolean mustEnforceCloudLocality;
@@ -115,7 +115,7 @@ public final class GetProtectionPolicyResult {
         return this.displayName;
     }
     /**
-     * @return Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{&#34;bar-key&#34;: &#34;value&#34;}`
+     * @return Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{&#34;Department&#34;: &#34;Finance&#34;}`
      * 
      */
     public Map<String,String> freeformTags() {
@@ -143,7 +143,7 @@ public final class GetProtectionPolicyResult {
         return this.lifecycleDetails;
     }
     /**
-     * @return Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned.
+     * @return In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
      * 
      */
     public Boolean mustEnforceCloudLocality() {

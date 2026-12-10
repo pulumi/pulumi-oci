@@ -395,6 +395,19 @@ class OciCacheConfigSet(pulumi.CustomResource):
             })
         ```
 
+        ### Configuration item ordering
+
+        `configuration_details[0].items` is an unordered set. Reordering the same items does not recreate the config set. Adding, removing, or changing an item still requires replacement because configuration parameters cannot be updated in place.
+
+        To read a specific value, use `config_key` instead of a numeric item index:
+
+        ```python
+        import pulumi
+
+        config_values = {str(item["configKey"]): item["configValue"] for item in test_oci_cache_config_set["configurationDetails"][0]["items"]}
+        pulumi.export("evictionPolicy", config_values["maxmemory-policy"])
+        ```
+
         ## Import
 
         OciCacheConfigSets can be imported using the `id`, e.g.
@@ -454,6 +467,19 @@ class OciCacheConfigSet(pulumi.CustomResource):
             freeform_tags={
                 "bar-key": "value",
             })
+        ```
+
+        ### Configuration item ordering
+
+        `configuration_details[0].items` is an unordered set. Reordering the same items does not recreate the config set. Adding, removing, or changing an item still requires replacement because configuration parameters cannot be updated in place.
+
+        To read a specific value, use `config_key` instead of a numeric item index:
+
+        ```python
+        import pulumi
+
+        config_values = {str(item["configKey"]): item["configValue"] for item in test_oci_cache_config_set["configurationDetails"][0]["items"]}
+        pulumi.export("evictionPolicy", config_values["maxmemory-policy"])
         ```
 
         ## Import

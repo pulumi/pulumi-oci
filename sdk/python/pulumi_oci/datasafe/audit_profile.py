@@ -29,6 +29,7 @@ class AuditProfileArgs:
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 is_audit_trail_collection_continued_after_member_removal: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_override_global_paid_usage: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_override_global_retention_setting: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_paid_usage_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -48,8 +49,9 @@ class AuditProfileArgs:
         :param pulumi.Input[_builtins.str] description: (Updatable) The description of the audit profile.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The display name of the audit profile. The name does not have to be unique, and it's updatable.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
+        :param pulumi.Input[_builtins.bool] is_audit_trail_collection_continued_after_member_removal: (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
         :param pulumi.Input[_builtins.bool] is_override_global_paid_usage: (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
-        :param pulumi.Input[_builtins.bool] is_override_global_retention_setting: Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+        :param pulumi.Input[_builtins.bool] is_override_global_retention_setting: Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
         :param pulumi.Input[_builtins.bool] is_paid_usage_enabled: (Updatable) Indicates if you want to continue collecting audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. The default value is inherited from the global settings.  You can change at the global level or at the target level.
         :param pulumi.Input[_builtins.int] offline_months: Number of months the audit records will be stored offline in the offline archive. Minimum: 0; Maximum: 72 months. If you have a requirement to store the audit data even longer in the offline archive, please contact the Oracle Support.
         :param pulumi.Input[_builtins.int] online_months: Number of months the audit records will be stored online in the audit repository for immediate reporting and analysis. Minimum: 1; Maximum: 12 months
@@ -67,6 +69,8 @@ class AuditProfileArgs:
             pulumi.set(__self__, "display_name", display_name)
         if freeform_tags is not None:
             pulumi.set(__self__, "freeform_tags", freeform_tags)
+        if is_audit_trail_collection_continued_after_member_removal is not None:
+            pulumi.set(__self__, "is_audit_trail_collection_continued_after_member_removal", is_audit_trail_collection_continued_after_member_removal)
         if is_override_global_paid_usage is not None:
             pulumi.set(__self__, "is_override_global_paid_usage", is_override_global_paid_usage)
         if is_override_global_retention_setting is not None:
@@ -178,6 +182,18 @@ class AuditProfileArgs:
         pulumi.set(self, "freeform_tags", value)
 
     @_builtins.property
+    @pulumi.getter(name="isAuditTrailCollectionContinuedAfterMemberRemoval")
+    def is_audit_trail_collection_continued_after_member_removal(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+        """
+        return pulumi.get(self, "is_audit_trail_collection_continued_after_member_removal")
+
+    @is_audit_trail_collection_continued_after_member_removal.setter
+    def is_audit_trail_collection_continued_after_member_removal(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_audit_trail_collection_continued_after_member_removal", value)
+
+    @_builtins.property
     @pulumi.getter(name="isOverrideGlobalPaidUsage")
     def is_override_global_paid_usage(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -193,7 +209,7 @@ class AuditProfileArgs:
     @pulumi.getter(name="isOverrideGlobalRetentionSetting")
     def is_override_global_retention_setting(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+        Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
         """
         return pulumi.get(self, "is_override_global_retention_setting")
 
@@ -249,6 +265,7 @@ class _AuditProfileState:
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 is_audit_trail_collection_continued_after_member_removal: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_override_global_paid_usage: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_override_global_retention_setting: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_paid_usage_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -278,8 +295,9 @@ class _AuditProfileState:
         :param pulumi.Input[_builtins.str] description: (Updatable) The description of the audit profile.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The display name of the audit profile. The name does not have to be unique, and it's updatable.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
+        :param pulumi.Input[_builtins.bool] is_audit_trail_collection_continued_after_member_removal: (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
         :param pulumi.Input[_builtins.bool] is_override_global_paid_usage: (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
-        :param pulumi.Input[_builtins.bool] is_override_global_retention_setting: Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+        :param pulumi.Input[_builtins.bool] is_override_global_retention_setting: Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
         :param pulumi.Input[_builtins.bool] is_paid_usage_enabled: (Updatable) Indicates if you want to continue collecting audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. The default value is inherited from the global settings.  You can change at the global level or at the target level.
         :param pulumi.Input[_builtins.str] lifecycle_details: Details about the current state of the audit profile in Data Safe.
         :param pulumi.Input[_builtins.int] offline_months: Number of months the audit records will be stored offline in the offline archive. Minimum: 0; Maximum: 72 months. If you have a requirement to store the audit data even longer in the offline archive, please contact the Oracle Support.
@@ -310,6 +328,8 @@ class _AuditProfileState:
             pulumi.set(__self__, "display_name", display_name)
         if freeform_tags is not None:
             pulumi.set(__self__, "freeform_tags", freeform_tags)
+        if is_audit_trail_collection_continued_after_member_removal is not None:
+            pulumi.set(__self__, "is_audit_trail_collection_continued_after_member_removal", is_audit_trail_collection_continued_after_member_removal)
         if is_override_global_paid_usage is not None:
             pulumi.set(__self__, "is_override_global_paid_usage", is_override_global_paid_usage)
         if is_override_global_retention_setting is not None:
@@ -441,6 +461,18 @@ class _AuditProfileState:
         pulumi.set(self, "freeform_tags", value)
 
     @_builtins.property
+    @pulumi.getter(name="isAuditTrailCollectionContinuedAfterMemberRemoval")
+    def is_audit_trail_collection_continued_after_member_removal(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+        """
+        return pulumi.get(self, "is_audit_trail_collection_continued_after_member_removal")
+
+    @is_audit_trail_collection_continued_after_member_removal.setter
+    def is_audit_trail_collection_continued_after_member_removal(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_audit_trail_collection_continued_after_member_removal", value)
+
+    @_builtins.property
     @pulumi.getter(name="isOverrideGlobalPaidUsage")
     def is_override_global_paid_usage(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -456,7 +488,7 @@ class _AuditProfileState:
     @pulumi.getter(name="isOverrideGlobalRetentionSetting")
     def is_override_global_retention_setting(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+        Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
         """
         return pulumi.get(self, "is_override_global_retention_setting")
 
@@ -633,6 +665,7 @@ class AuditProfile(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 is_audit_trail_collection_continued_after_member_removal: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_override_global_paid_usage: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_override_global_retention_setting: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_paid_usage_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -648,32 +681,6 @@ class AuditProfile(pulumi.CustomResource):
         Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/datasafe
 
         Create a new audit profile resource for a target group. For a target database, it will update the auto created audit profile
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_oci as oci
-
-        test_audit_profile = oci.datasafe.AuditProfile("test_audit_profile",
-            compartment_id=compartment_id,
-            target_id=test_target["id"],
-            target_type=audit_profile_target_type,
-            defined_tags={
-                "Operations.CostCenter": "42",
-            },
-            description=audit_profile_description,
-            display_name=audit_profile_display_name,
-            freeform_tags={
-                "Department": "Finance",
-            },
-            is_override_global_paid_usage=audit_profile_is_override_global_paid_usage,
-            is_paid_usage_enabled=audit_profile_is_paid_usage_enabled,
-            offline_months=audit_profile_offline_months,
-            online_months=audit_profile_online_months,
-            change_retention_trigger=retention_trigger,
-            is_override_global_retention_setting=True)
-        ```
 
         ## Import
 
@@ -695,8 +702,9 @@ class AuditProfile(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: (Updatable) The description of the audit profile.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The display name of the audit profile. The name does not have to be unique, and it's updatable.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
+        :param pulumi.Input[_builtins.bool] is_audit_trail_collection_continued_after_member_removal: (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
         :param pulumi.Input[_builtins.bool] is_override_global_paid_usage: (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
-        :param pulumi.Input[_builtins.bool] is_override_global_retention_setting: Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+        :param pulumi.Input[_builtins.bool] is_override_global_retention_setting: Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
         :param pulumi.Input[_builtins.bool] is_paid_usage_enabled: (Updatable) Indicates if you want to continue collecting audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. The default value is inherited from the global settings.  You can change at the global level or at the target level.
         :param pulumi.Input[_builtins.int] offline_months: Number of months the audit records will be stored offline in the offline archive. Minimum: 0; Maximum: 72 months. If you have a requirement to store the audit data even longer in the offline archive, please contact the Oracle Support.
         :param pulumi.Input[_builtins.int] online_months: Number of months the audit records will be stored online in the audit repository for immediate reporting and analysis. Minimum: 1; Maximum: 12 months
@@ -716,32 +724,6 @@ class AuditProfile(pulumi.CustomResource):
         Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/datasafe
 
         Create a new audit profile resource for a target group. For a target database, it will update the auto created audit profile
-
-        ## Example Usage
-
-        ```python
-        import pulumi
-        import pulumi_oci as oci
-
-        test_audit_profile = oci.datasafe.AuditProfile("test_audit_profile",
-            compartment_id=compartment_id,
-            target_id=test_target["id"],
-            target_type=audit_profile_target_type,
-            defined_tags={
-                "Operations.CostCenter": "42",
-            },
-            description=audit_profile_description,
-            display_name=audit_profile_display_name,
-            freeform_tags={
-                "Department": "Finance",
-            },
-            is_override_global_paid_usage=audit_profile_is_override_global_paid_usage,
-            is_paid_usage_enabled=audit_profile_is_paid_usage_enabled,
-            offline_months=audit_profile_offline_months,
-            online_months=audit_profile_online_months,
-            change_retention_trigger=retention_trigger,
-            is_override_global_retention_setting=True)
-        ```
 
         ## Import
 
@@ -773,6 +755,7 @@ class AuditProfile(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 is_audit_trail_collection_continued_after_member_removal: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_override_global_paid_usage: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_override_global_retention_setting: pulumi.Input[Optional[_builtins.bool]] = None,
                  is_paid_usage_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -797,6 +780,7 @@ class AuditProfile(pulumi.CustomResource):
             __props__.__dict__["description"] = description
             __props__.__dict__["display_name"] = display_name
             __props__.__dict__["freeform_tags"] = freeform_tags
+            __props__.__dict__["is_audit_trail_collection_continued_after_member_removal"] = is_audit_trail_collection_continued_after_member_removal
             __props__.__dict__["is_override_global_paid_usage"] = is_override_global_paid_usage
             __props__.__dict__["is_override_global_retention_setting"] = is_override_global_retention_setting
             __props__.__dict__["is_paid_usage_enabled"] = is_paid_usage_enabled
@@ -836,6 +820,7 @@ class AuditProfile(pulumi.CustomResource):
             description: pulumi.Input[Optional[_builtins.str]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            is_audit_trail_collection_continued_after_member_removal: pulumi.Input[Optional[_builtins.bool]] = None,
             is_override_global_paid_usage: pulumi.Input[Optional[_builtins.bool]] = None,
             is_override_global_retention_setting: pulumi.Input[Optional[_builtins.bool]] = None,
             is_paid_usage_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -869,8 +854,9 @@ class AuditProfile(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: (Updatable) The description of the audit profile.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The display name of the audit profile. The name does not have to be unique, and it's updatable.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
+        :param pulumi.Input[_builtins.bool] is_audit_trail_collection_continued_after_member_removal: (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
         :param pulumi.Input[_builtins.bool] is_override_global_paid_usage: (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
-        :param pulumi.Input[_builtins.bool] is_override_global_retention_setting: Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+        :param pulumi.Input[_builtins.bool] is_override_global_retention_setting: Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
         :param pulumi.Input[_builtins.bool] is_paid_usage_enabled: (Updatable) Indicates if you want to continue collecting audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. The default value is inherited from the global settings.  You can change at the global level or at the target level.
         :param pulumi.Input[_builtins.str] lifecycle_details: Details about the current state of the audit profile in Data Safe.
         :param pulumi.Input[_builtins.int] offline_months: Number of months the audit records will be stored offline in the offline archive. Minimum: 0; Maximum: 72 months. If you have a requirement to store the audit data even longer in the offline archive, please contact the Oracle Support.
@@ -897,6 +883,7 @@ class AuditProfile(pulumi.CustomResource):
         __props__.__dict__["description"] = description
         __props__.__dict__["display_name"] = display_name
         __props__.__dict__["freeform_tags"] = freeform_tags
+        __props__.__dict__["is_audit_trail_collection_continued_after_member_removal"] = is_audit_trail_collection_continued_after_member_removal
         __props__.__dict__["is_override_global_paid_usage"] = is_override_global_paid_usage
         __props__.__dict__["is_override_global_retention_setting"] = is_override_global_retention_setting
         __props__.__dict__["is_paid_usage_enabled"] = is_paid_usage_enabled
@@ -925,6 +912,7 @@ class AuditProfile(pulumi.CustomResource):
             description: pulumi.Input[Optional[_builtins.str]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            is_audit_trail_collection_continued_after_member_removal: pulumi.Input[Optional[_builtins.bool]] = None,
             is_override_global_paid_usage: pulumi.Input[Optional[_builtins.bool]] = None,
             is_override_global_retention_setting: pulumi.Input[Optional[_builtins.bool]] = None,
             is_paid_usage_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -949,6 +937,7 @@ class AuditProfile(pulumi.CustomResource):
         __props__["description"] = description
         __props__["displayName"] = display_name
         __props__["freeformTags"] = freeform_tags
+        __props__["isAuditTrailCollectionContinuedAfterMemberRemoval"] = is_audit_trail_collection_continued_after_member_removal
         __props__["isOverrideGlobalPaidUsage"] = is_override_global_paid_usage
         __props__["isOverrideGlobalRetentionSetting"] = is_override_global_retention_setting
         __props__["isPaidUsageEnabled"] = is_paid_usage_enabled
@@ -1034,6 +1023,14 @@ class AuditProfile(pulumi.CustomResource):
         return pulumi.get(self, "freeform_tags")
 
     @_builtins.property
+    @pulumi.getter(name="isAuditTrailCollectionContinuedAfterMemberRemoval")
+    def is_audit_trail_collection_continued_after_member_removal(self) -> pulumi.Output[_builtins.bool]:
+        """
+        (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+        """
+        return pulumi.get(self, "is_audit_trail_collection_continued_after_member_removal")
+
+    @_builtins.property
     @pulumi.getter(name="isOverrideGlobalPaidUsage")
     def is_override_global_paid_usage(self) -> pulumi.Output[_builtins.bool]:
         """
@@ -1045,7 +1042,7 @@ class AuditProfile(pulumi.CustomResource):
     @pulumi.getter(name="isOverrideGlobalRetentionSetting")
     def is_override_global_retention_setting(self) -> pulumi.Output[_builtins.bool]:
         """
-        Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+        Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
         """
         return pulumi.get(self, "is_override_global_retention_setting")
 

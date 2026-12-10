@@ -43,6 +43,7 @@ namespace Pulumi.Oci.DataSafe
     ///         {
     ///             { "Department", "Finance" },
     ///         },
+    ///         OverridePolicyConditions = securityPolicyDeploymentOverridePolicyConditions,
     ///     });
     /// 
     /// });
@@ -100,6 +101,12 @@ namespace Pulumi.Oci.DataSafe
         /// </summary>
         [Output("lifecycleDetails")]
         public Output<string> LifecycleDetails { get; private set; } = null!;
+
+        /// <summary>
+        /// (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+        /// </summary>
+        [Output("overridePolicyConditions")]
+        public Output<ImmutableArray<string>> OverridePolicyConditions { get; private set; } = null!;
 
         /// <summary>
         /// (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.
@@ -252,6 +259,18 @@ namespace Pulumi.Oci.DataSafe
             set => _freeformTags = value;
         }
 
+        [Input("overridePolicyConditions")]
+        private InputList<string>? _overridePolicyConditions;
+
+        /// <summary>
+        /// (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+        /// </summary>
+        public InputList<string> OverridePolicyConditions
+        {
+            get => _overridePolicyConditions ?? (_overridePolicyConditions = new InputList<string>());
+            set => _overridePolicyConditions = value;
+        }
+
         /// <summary>
         /// (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.
         /// 
@@ -340,6 +359,18 @@ namespace Pulumi.Oci.DataSafe
         /// </summary>
         [Input("lifecycleDetails")]
         public Input<string>? LifecycleDetails { get; set; }
+
+        [Input("overridePolicyConditions")]
+        private InputList<string>? _overridePolicyConditions;
+
+        /// <summary>
+        /// (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+        /// </summary>
+        public InputList<string> OverridePolicyConditions
+        {
+            get => _overridePolicyConditions ?? (_overridePolicyConditions = new InputList<string>());
+            set => _overridePolicyConditions = value;
+        }
 
         /// <summary>
         /// (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.

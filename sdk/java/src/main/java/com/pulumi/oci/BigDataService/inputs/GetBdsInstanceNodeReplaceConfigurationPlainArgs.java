@@ -29,14 +29,14 @@ public final class GetBdsInstanceNodeReplaceConfigurationPlainArgs extends com.p
     }
 
     /**
-     * Unique Oracle-assigned identifier of the  NodeReplaceConfiguration.
+     * Unique Oracle-assigned identifier of the BDS node-replacement configuration. Supply the configuration ID returned by the BDS API, not an Audit configuration ID or the composite Terraform import ID.
      * 
      */
     @Import(name="nodeReplaceConfigurationId", required=true)
     private String nodeReplaceConfigurationId;
 
     /**
-     * @return Unique Oracle-assigned identifier of the  NodeReplaceConfiguration.
+     * @return Unique Oracle-assigned identifier of the BDS node-replacement configuration. Supply the configuration ID returned by the BDS API, not an Audit configuration ID or the composite Terraform import ID.
      * 
      */
     public String nodeReplaceConfigurationId() {
@@ -80,7 +80,7 @@ public final class GetBdsInstanceNodeReplaceConfigurationPlainArgs extends com.p
         }
 
         /**
-         * @param nodeReplaceConfigurationId Unique Oracle-assigned identifier of the  NodeReplaceConfiguration.
+         * @param nodeReplaceConfigurationId Unique Oracle-assigned identifier of the BDS node-replacement configuration. Supply the configuration ID returned by the BDS API, not an Audit configuration ID or the composite Terraform import ID.
          * 
          * @return builder
          * 

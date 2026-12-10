@@ -17,6 +17,7 @@ from .get_certificates import *
 from .get_health import *
 from .get_hostnames import *
 from .get_listener_rules import *
+from .get_load_balancer_icmp_config import *
 from .get_load_balancer_routing_policies import *
 from .get_load_balancer_routing_policy import *
 from .get_load_balancers import *
@@ -31,6 +32,7 @@ from .get_ssl_cipher_suites import *
 from .hostname import *
 from .listener import *
 from .load_balancer import *
+from .load_balancer_icmp_config import *
 from .load_balancer_routing_policy import *
 from .path_route_set import *
 from .rule_set import *

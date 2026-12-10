@@ -84,9 +84,6 @@ namespace Pulumi.Oci.Psql.Outputs
         /// A message describing the current state in more detail. For example, can be used to provide actionable information for a resource in Failed state.
         /// </summary>
         public readonly string LifecycleDetails;
-        /// <summary>
-        /// PostgreSQL database system management policy.
-        /// </summary>
         public readonly ImmutableArray<Outputs.GetDbSystemsDbSystemCollectionItemManagementPolicyResult> ManagementPolicies;
         /// <summary>
         /// Network details for the database system.

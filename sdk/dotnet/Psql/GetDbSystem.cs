@@ -174,7 +174,7 @@ namespace Pulumi.Oci.Psql
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// A user-friendly display name for the database instance node. Avoid entering confidential information.
+        /// A user-friendly name for the autoscaling policy.
         /// </summary>
         public readonly string DisplayName;
         public readonly string? ExcludedFields;

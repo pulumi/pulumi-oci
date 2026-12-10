@@ -28,12 +28,35 @@ namespace Pulumi.Oci.BigDataService
         /// {
         ///     var testAutoScalingConfiguration = Oci.BigDataService.GetAutoScalingConfiguration.Invoke(new()
         ///     {
-        ///         AutoScalingConfigurationId = testAutoScalingConfigurationOciAutoscalingAutoScalingConfiguration.Id,
+        ///         AutoScalingConfigurationId = autoScalingConfigurationId,
         ///         BdsInstanceId = testBdsInstance.Id,
         ///     });
         /// 
         /// });
         /// ```
+        /// 
+        /// ## Listing autoscaling configurations
+        /// 
+        /// Use the plural `oci.BigDataService.getAutoScalingConfigurations` data source to list configurations for a BDS cluster and compartment. The returned `AutoScalingConfigurations` items include `Shape` when supplied by the service, including a configured generic shape.
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Oci = Pulumi.Oci;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var testAutoScalingConfigurations = Oci.BigDataService.GetAutoScalingConfigurations.Invoke(new()
+        ///     {
+        ///         BdsInstanceId = bdsInstanceId,
+        ///         CompartmentId = compartmentId,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// The list also returns each configuration's `Id`, `DisplayName`, `NodeType`, `State`, `TimeCreated`, and `TimeUpdated`. For full policy details, use the singular data source above with a configuration ID from the list.
         /// </summary>
         public static Task<GetAutoScalingConfigurationResult> InvokeAsync(GetAutoScalingConfigurationArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetAutoScalingConfigurationResult>("oci:BigDataService/getAutoScalingConfiguration:getAutoScalingConfiguration", args ?? new GetAutoScalingConfigurationArgs(), options.WithDefaults());
@@ -55,12 +78,35 @@ namespace Pulumi.Oci.BigDataService
         /// {
         ///     var testAutoScalingConfiguration = Oci.BigDataService.GetAutoScalingConfiguration.Invoke(new()
         ///     {
-        ///         AutoScalingConfigurationId = testAutoScalingConfigurationOciAutoscalingAutoScalingConfiguration.Id,
+        ///         AutoScalingConfigurationId = autoScalingConfigurationId,
         ///         BdsInstanceId = testBdsInstance.Id,
         ///     });
         /// 
         /// });
         /// ```
+        /// 
+        /// ## Listing autoscaling configurations
+        /// 
+        /// Use the plural `oci.BigDataService.getAutoScalingConfigurations` data source to list configurations for a BDS cluster and compartment. The returned `AutoScalingConfigurations` items include `Shape` when supplied by the service, including a configured generic shape.
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Oci = Pulumi.Oci;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var testAutoScalingConfigurations = Oci.BigDataService.GetAutoScalingConfigurations.Invoke(new()
+        ///     {
+        ///         BdsInstanceId = bdsInstanceId,
+        ///         CompartmentId = compartmentId,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// The list also returns each configuration's `Id`, `DisplayName`, `NodeType`, `State`, `TimeCreated`, and `TimeUpdated`. For full policy details, use the singular data source above with a configuration ID from the list.
         /// </summary>
         public static Output<GetAutoScalingConfigurationResult> Invoke(GetAutoScalingConfigurationInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetAutoScalingConfigurationResult>("oci:BigDataService/getAutoScalingConfiguration:getAutoScalingConfiguration", args ?? new GetAutoScalingConfigurationInvokeArgs(), options.WithDefaults());
@@ -82,12 +128,35 @@ namespace Pulumi.Oci.BigDataService
         /// {
         ///     var testAutoScalingConfiguration = Oci.BigDataService.GetAutoScalingConfiguration.Invoke(new()
         ///     {
-        ///         AutoScalingConfigurationId = testAutoScalingConfigurationOciAutoscalingAutoScalingConfiguration.Id,
+        ///         AutoScalingConfigurationId = autoScalingConfigurationId,
         ///         BdsInstanceId = testBdsInstance.Id,
         ///     });
         /// 
         /// });
         /// ```
+        /// 
+        /// ## Listing autoscaling configurations
+        /// 
+        /// Use the plural `oci.BigDataService.getAutoScalingConfigurations` data source to list configurations for a BDS cluster and compartment. The returned `AutoScalingConfigurations` items include `Shape` when supplied by the service, including a configured generic shape.
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Oci = Pulumi.Oci;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var testAutoScalingConfigurations = Oci.BigDataService.GetAutoScalingConfigurations.Invoke(new()
+        ///     {
+        ///         BdsInstanceId = bdsInstanceId,
+        ///         CompartmentId = compartmentId,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// The list also returns each configuration's `Id`, `DisplayName`, `NodeType`, `State`, `TimeCreated`, and `TimeUpdated`. For full policy details, use the singular data source above with a configuration ID from the list.
         /// </summary>
         public static Output<GetAutoScalingConfigurationResult> Invoke(GetAutoScalingConfigurationInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetAutoScalingConfigurationResult>("oci:BigDataService/getAutoScalingConfiguration:getAutoScalingConfiguration", args ?? new GetAutoScalingConfigurationInvokeArgs(), options.WithDefaults());
@@ -97,7 +166,7 @@ namespace Pulumi.Oci.BigDataService
     public sealed class GetAutoScalingConfigurationArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Unique Oracle-assigned identifier of the autoscale configuration.
+        /// Unique Oracle-assigned identifier of the BDS autoscale configuration. Supply the configuration ID returned by the BDS API, not an OCI Compute autoscaling configuration ID.
         /// </summary>
         [Input("autoScalingConfigurationId", required: true)]
         public string AutoScalingConfigurationId { get; set; } = null!;
@@ -117,7 +186,7 @@ namespace Pulumi.Oci.BigDataService
     public sealed class GetAutoScalingConfigurationInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Unique Oracle-assigned identifier of the autoscale configuration.
+        /// Unique Oracle-assigned identifier of the BDS autoscale configuration. Supply the configuration ID returned by the BDS API, not an OCI Compute autoscaling configuration ID.
         /// </summary>
         [Input("autoScalingConfigurationId", required: true)]
         public Input<string> AutoScalingConfigurationId { get; set; } = null!;
@@ -167,6 +236,10 @@ namespace Pulumi.Oci.BigDataService
         /// </summary>
         public readonly string SecretId;
         /// <summary>
+        /// Shape used for autoscaling, including the generic shape name when configured.
+        /// </summary>
+        public readonly string Shape;
+        /// <summary>
         /// The state of the autoscale configuration.
         /// </summary>
         public readonly string State;
@@ -201,6 +274,8 @@ namespace Pulumi.Oci.BigDataService
 
             string secretId,
 
+            string shape,
+
             string state,
 
             string timeCreated,
@@ -217,6 +292,7 @@ namespace Pulumi.Oci.BigDataService
             Policies = policies;
             PolicyDetails = policyDetails;
             SecretId = secretId;
+            Shape = shape;
             State = state;
             TimeCreated = timeCreated;
             TimeUpdated = timeUpdated;

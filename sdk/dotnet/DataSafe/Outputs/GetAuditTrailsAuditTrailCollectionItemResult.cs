@@ -95,6 +95,10 @@ namespace Pulumi.Oci.DataSafe.Outputs
         /// </summary>
         public readonly string TargetId;
         /// <summary>
+        /// An optional filter to return audit trails for the specified target type.
+        /// </summary>
+        public readonly string TargetType;
+        /// <summary>
         /// The date and time the audit trail was created, in the format defined by RFC3339.
         /// </summary>
         public readonly string TimeCreated;
@@ -163,6 +167,8 @@ namespace Pulumi.Oci.DataSafe.Outputs
 
             string targetId,
 
+            string targetType,
+
             string timeCreated,
 
             string timeLastCollected,
@@ -196,6 +202,7 @@ namespace Pulumi.Oci.DataSafe.Outputs
             Status = status;
             SystemTags = systemTags;
             TargetId = targetId;
+            TargetType = targetType;
             TimeCreated = timeCreated;
             TimeLastCollected = timeLastCollected;
             TimeUpdated = timeUpdated;

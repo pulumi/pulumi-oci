@@ -138,6 +138,7 @@ export interface GetInstanceResult {
      * Whether the instance’s OCPUs and memory are distributed across multiple NUMA nodes.
      */
     readonly isCrossNumaNode: boolean;
+    readonly isLocalNvmeDataLossAcknowledged: boolean;
     /**
      * Deprecated. Use `isEncryptionInTransitEnabled` instead.
      */

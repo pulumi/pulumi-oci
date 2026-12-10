@@ -7,6 +7,7 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -48,6 +49,11 @@ public final class GetSecurityPolicyDeploymentsSecurityPolicyDeploymentCollectio
      * 
      */
     private String lifecycleDetails;
+    /**
+     * @return Specifies the policy conditions that can be overridden on the target during deployment.
+     * 
+     */
+    private List<String> overridePolicyConditions;
     private Integer refreshTrigger;
     /**
      * @return An optional filter to return only resources that match the specified OCID of the security policy resource.
@@ -143,6 +149,13 @@ public final class GetSecurityPolicyDeploymentsSecurityPolicyDeploymentCollectio
     public String lifecycleDetails() {
         return this.lifecycleDetails;
     }
+    /**
+     * @return Specifies the policy conditions that can be overridden on the target during deployment.
+     * 
+     */
+    public List<String> overridePolicyConditions() {
+        return this.overridePolicyConditions;
+    }
     public Integer refreshTrigger() {
         return this.refreshTrigger;
     }
@@ -220,6 +233,7 @@ public final class GetSecurityPolicyDeploymentsSecurityPolicyDeploymentCollectio
         private Map<String,String> freeformTags;
         private String id;
         private String lifecycleDetails;
+        private List<String> overridePolicyConditions;
         private Integer refreshTrigger;
         private String securityPolicyId;
         private String state;
@@ -240,6 +254,7 @@ public final class GetSecurityPolicyDeploymentsSecurityPolicyDeploymentCollectio
     	      this.freeformTags = defaults.freeformTags;
     	      this.id = defaults.id;
     	      this.lifecycleDetails = defaults.lifecycleDetails;
+    	      this.overridePolicyConditions = defaults.overridePolicyConditions;
     	      this.refreshTrigger = defaults.refreshTrigger;
     	      this.securityPolicyId = defaults.securityPolicyId;
     	      this.state = defaults.state;
@@ -314,6 +329,17 @@ public final class GetSecurityPolicyDeploymentsSecurityPolicyDeploymentCollectio
             }
             this.lifecycleDetails = lifecycleDetails;
             return this;
+        }
+        @CustomType.Setter
+        public Builder overridePolicyConditions(List<String> overridePolicyConditions) {
+            if (overridePolicyConditions == null) {
+              throw new MissingRequiredPropertyException("GetSecurityPolicyDeploymentsSecurityPolicyDeploymentCollectionItem", "overridePolicyConditions");
+            }
+            this.overridePolicyConditions = overridePolicyConditions;
+            return this;
+        }
+        public Builder overridePolicyConditions(String... overridePolicyConditions) {
+            return overridePolicyConditions(List.of(overridePolicyConditions));
         }
         @CustomType.Setter
         public Builder refreshTrigger(Integer refreshTrigger) {
@@ -397,6 +423,7 @@ public final class GetSecurityPolicyDeploymentsSecurityPolicyDeploymentCollectio
             _resultValue.freeformTags = freeformTags;
             _resultValue.id = id;
             _resultValue.lifecycleDetails = lifecycleDetails;
+            _resultValue.overridePolicyConditions = overridePolicyConditions;
             _resultValue.refreshTrigger = refreshTrigger;
             _resultValue.securityPolicyId = securityPolicyId;
             _resultValue.state = state;

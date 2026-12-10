@@ -31,7 +31,7 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := bigdataservice.GetBdsInstanceNodeReplaceConfiguration(ctx, &bigdataservice.GetBdsInstanceNodeReplaceConfigurationArgs{
 //				BdsInstanceId:              testBdsInstance.Id,
-//				NodeReplaceConfigurationId: testConfiguration.Id,
+//				NodeReplaceConfigurationId: nodeReplaceConfigurationId,
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -55,7 +55,7 @@ func LookupBdsInstanceNodeReplaceConfiguration(ctx *pulumi.Context, args *Lookup
 type LookupBdsInstanceNodeReplaceConfigurationArgs struct {
 	// The OCID of the cluster.
 	BdsInstanceId string `pulumi:"bdsInstanceId"`
-	// Unique Oracle-assigned identifier of the  NodeReplaceConfiguration.
+	// Unique Oracle-assigned identifier of the BDS node-replacement configuration. Supply the configuration ID returned by the BDS API, not an Audit configuration ID or the composite Terraform import ID.
 	NodeReplaceConfigurationId string `pulumi:"nodeReplaceConfigurationId"`
 }
 
@@ -77,6 +77,8 @@ type LookupBdsInstanceNodeReplaceConfigurationResult struct {
 	NodeReplaceConfigurationId string `pulumi:"nodeReplaceConfigurationId"`
 	// The secretId for the clusterAdminPassword.
 	SecretId string `pulumi:"secretId"`
+	// Shape used for node replacement, including the generic shape name when configured.
+	Shape string `pulumi:"shape"`
 	// The state of the NodeReplaceConfiguration.
 	State string `pulumi:"state"`
 	// The time the NodeReplaceConfiguration was created, shown as an RFC 3339 formatted datetime string.
@@ -94,7 +96,7 @@ func LookupBdsInstanceNodeReplaceConfigurationOutput(ctx *pulumi.Context, args L
 type LookupBdsInstanceNodeReplaceConfigurationOutputArgs struct {
 	// The OCID of the cluster.
 	BdsInstanceId pulumi.StringInput `pulumi:"bdsInstanceId"`
-	// Unique Oracle-assigned identifier of the  NodeReplaceConfiguration.
+	// Unique Oracle-assigned identifier of the BDS node-replacement configuration. Supply the configuration ID returned by the BDS API, not an Audit configuration ID or the composite Terraform import ID.
 	NodeReplaceConfigurationId pulumi.StringInput `pulumi:"nodeReplaceConfigurationId"`
 }
 
@@ -160,6 +162,11 @@ func (o LookupBdsInstanceNodeReplaceConfigurationResultOutput) NodeReplaceConfig
 // The secretId for the clusterAdminPassword.
 func (o LookupBdsInstanceNodeReplaceConfigurationResultOutput) SecretId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupBdsInstanceNodeReplaceConfigurationResult) string { return v.SecretId }).(pulumi.StringOutput)
+}
+
+// Shape used for node replacement, including the generic shape name when configured.
+func (o LookupBdsInstanceNodeReplaceConfigurationResultOutput) Shape() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupBdsInstanceNodeReplaceConfigurationResult) string { return v.Shape }).(pulumi.StringOutput)
 }
 
 // The state of the NodeReplaceConfiguration.

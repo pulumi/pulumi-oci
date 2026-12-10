@@ -17,42 +17,6 @@ namespace Pulumi.Oci.DataSafe
     /// 
     /// Create a new audit profile resource for a target group. For a target database, it will update the auto created audit profile
     /// 
-    /// ## Example Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using Oci = Pulumi.Oci;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var testAuditProfile = new Oci.DataSafe.AuditProfile("test_audit_profile", new()
-    ///     {
-    ///         CompartmentId = compartmentId,
-    ///         TargetId = testTarget.Id,
-    ///         TargetType = auditProfileTargetType,
-    ///         DefinedTags = 
-    ///         {
-    ///             { "Operations.CostCenter", "42" },
-    ///         },
-    ///         Description = auditProfileDescription,
-    ///         DisplayName = auditProfileDisplayName,
-    ///         FreeformTags = 
-    ///         {
-    ///             { "Department", "Finance" },
-    ///         },
-    ///         IsOverrideGlobalPaidUsage = auditProfileIsOverrideGlobalPaidUsage,
-    ///         IsPaidUsageEnabled = auditProfileIsPaidUsageEnabled,
-    ///         OfflineMonths = auditProfileOfflineMonths,
-    ///         OnlineMonths = auditProfileOnlineMonths,
-    ///         ChangeRetentionTrigger = retentionTrigger,
-    ///         IsOverrideGlobalRetentionSetting = true,
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
     /// ## Import
     /// 
     /// AuditProfiles can be imported using the `Id`, e.g.
@@ -116,13 +80,19 @@ namespace Pulumi.Oci.DataSafe
         public Output<ImmutableDictionary<string, string>> FreeformTags { get; private set; } = null!;
 
         /// <summary>
+        /// (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+        /// </summary>
+        [Output("isAuditTrailCollectionContinuedAfterMemberRemoval")]
+        public Output<bool> IsAuditTrailCollectionContinuedAfterMemberRemoval { get; private set; } = null!;
+
+        /// <summary>
         /// (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
         /// </summary>
         [Output("isOverrideGlobalPaidUsage")]
         public Output<bool> IsOverrideGlobalPaidUsage { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+        /// Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
         /// </summary>
         [Output("isOverrideGlobalRetentionSetting")]
         public Output<bool> IsOverrideGlobalRetentionSetting { get; private set; } = null!;
@@ -303,13 +273,19 @@ namespace Pulumi.Oci.DataSafe
         }
 
         /// <summary>
+        /// (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+        /// </summary>
+        [Input("isAuditTrailCollectionContinuedAfterMemberRemoval")]
+        public Input<bool>? IsAuditTrailCollectionContinuedAfterMemberRemoval { get; set; }
+
+        /// <summary>
         /// (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
         /// </summary>
         [Input("isOverrideGlobalPaidUsage")]
         public Input<bool>? IsOverrideGlobalPaidUsage { get; set; }
 
         /// <summary>
-        /// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+        /// Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
         /// </summary>
         [Input("isOverrideGlobalRetentionSetting")]
         public Input<bool>? IsOverrideGlobalRetentionSetting { get; set; }
@@ -422,13 +398,19 @@ namespace Pulumi.Oci.DataSafe
         }
 
         /// <summary>
+        /// (Updatable) Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+        /// </summary>
+        [Input("isAuditTrailCollectionContinuedAfterMemberRemoval")]
+        public Input<bool>? IsAuditTrailCollectionContinuedAfterMemberRemoval { get; set; }
+
+        /// <summary>
         /// (Updatable) Indicates whether audit paid usage settings specified at the target database level override both the global and the target database group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
         /// </summary>
         [Input("isOverrideGlobalPaidUsage")]
         public Input<bool>? IsOverrideGlobalPaidUsage { get; set; }
 
         /// <summary>
-        /// Indicates whether audit retention settings like online and offline months set at the  target level override both the global settings and the target group level audit retention settings.
+        /// Indicates whether audit retention settings specified at the target database or target database group level override the global retention settings. Target database group level retention settings will only override the target database level retention settings if isOverrideGlobalRetentionSetting is not set at target database level.
         /// </summary>
         [Input("isOverrideGlobalRetentionSetting")]
         public Input<bool>? IsOverrideGlobalRetentionSetting { get; set; }

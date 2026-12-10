@@ -9,6 +9,7 @@ import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import com.pulumi.oci.DataSafe.ReportDefinitionArgs;
 import com.pulumi.oci.DataSafe.inputs.ReportDefinitionState;
+import com.pulumi.oci.DataSafe.outputs.ReportDefinitionAttestation;
 import com.pulumi.oci.DataSafe.outputs.ReportDefinitionColumnFilter;
 import com.pulumi.oci.DataSafe.outputs.ReportDefinitionColumnInfo;
 import com.pulumi.oci.DataSafe.outputs.ReportDefinitionColumnSorting;
@@ -44,6 +45,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.oci.DataSafe.inputs.ReportDefinitionColumnInfoArgs;
  * import com.pulumi.oci.DataSafe.inputs.ReportDefinitionColumnSortingArgs;
  * import com.pulumi.oci.DataSafe.inputs.ReportDefinitionSummaryArgs;
+ * import com.pulumi.oci.DataSafe.inputs.ReportDefinitionAttestationArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -90,6 +92,9 @@ import javax.annotation.Nullable;
  *                 .isHidden(reportDefinitionSummaryIsHidden)
  *                 .scimFilter(reportDefinitionSummaryScimFilter)
  *                 .build())
+ *             .attestations(ReportDefinitionAttestationArgs.builder()
+ *                 .text(reportDefinitionAttestationsText)
+ *                 .build())
  *             .definedTags(Map.of("Operations.CostCenter", "42"))
  *             .description(reportDefinitionDescription)
  *             .freeformTags(Map.of("Department", "Finance"))
@@ -111,6 +116,20 @@ import javax.annotation.Nullable;
  */
 @ResourceType(type="oci:DataSafe/reportDefinition:ReportDefinition")
 public class ReportDefinition extends com.pulumi.resources.CustomResource {
+    /**
+     * (Updatable) Ordered attestation statements to persist with the report definition.
+     * 
+     */
+    @Export(name="attestations", refs={List.class,ReportDefinitionAttestation.class}, tree="[0,1]")
+    private Output<List<ReportDefinitionAttestation>> attestations;
+
+    /**
+     * @return (Updatable) Ordered attestation statements to persist with the report definition.
+     * 
+     */
+    public Output<List<ReportDefinitionAttestation>> attestations() {
+        return this.attestations;
+    }
     /**
      * Specifies the name of the category that this report belongs to.
      * 

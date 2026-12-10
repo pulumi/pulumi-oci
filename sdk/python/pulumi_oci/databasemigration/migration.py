@@ -38,6 +38,7 @@ class MigrationArgs:
                  hub_details: pulumi.Input[Optional['MigrationHubDetailsArgs']] = None,
                  include_objects: pulumi.Input[Optional[Sequence[pulumi.Input['MigrationIncludeObjectArgs']]]] = None,
                  initial_load_settings: pulumi.Input[Optional['MigrationInitialLoadSettingsArgs']] = None,
+                 run_data_verification_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  source_container_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_standby_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -65,6 +66,7 @@ class MigrationArgs:
         :param pulumi.Input['MigrationHubDetailsArgs'] hub_details: (Updatable) Details about Oracle GoldenGate Microservices.
         :param pulumi.Input[Sequence[pulumi.Input['MigrationIncludeObjectArgs']]] include_objects: Database objects to include from migration, cannot be specified alongside 'excludeObjects'
         :param pulumi.Input['MigrationInitialLoadSettingsArgs'] initial_load_settings: (Updatable) Optional settings for Data Pump Export and Import jobs
+        :param pulumi.Input[_builtins.int] run_data_verification_trigger: (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
         :param pulumi.Input[_builtins.str] source_container_database_connection_id: (Updatable) The OCID of the resource being referenced.
         :param pulumi.Input[_builtins.str] source_database_connection_id: (Updatable) The OCID of the resource being referenced.
         :param pulumi.Input[_builtins.str] source_standby_database_connection_id: (Updatable) The OCID of the resource being referenced.
@@ -101,6 +103,8 @@ class MigrationArgs:
             pulumi.set(__self__, "include_objects", include_objects)
         if initial_load_settings is not None:
             pulumi.set(__self__, "initial_load_settings", initial_load_settings)
+        if run_data_verification_trigger is not None:
+            pulumi.set(__self__, "run_data_verification_trigger", run_data_verification_trigger)
         if source_container_database_connection_id is not None:
             pulumi.set(__self__, "source_container_database_connection_id", source_container_database_connection_id)
         if source_database_connection_id is not None:
@@ -318,6 +322,18 @@ class MigrationArgs:
         pulumi.set(self, "initial_load_settings", value)
 
     @_builtins.property
+    @pulumi.getter(name="runDataVerificationTrigger")
+    def run_data_verification_trigger(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+        """
+        return pulumi.get(self, "run_data_verification_trigger")
+
+    @run_data_verification_trigger.setter
+    def run_data_verification_trigger(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "run_data_verification_trigger", value)
+
+    @_builtins.property
     @pulumi.getter(name="sourceContainerDatabaseConnectionId")
     def source_container_database_connection_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -387,6 +403,7 @@ class _MigrationState:
                  include_objects: pulumi.Input[Optional[Sequence[pulumi.Input['MigrationIncludeObjectArgs']]]] = None,
                  initial_load_settings: pulumi.Input[Optional['MigrationInitialLoadSettingsArgs']] = None,
                  lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
+                 run_data_verification_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  source_container_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_standby_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -419,6 +436,7 @@ class _MigrationState:
         :param pulumi.Input[Sequence[pulumi.Input['MigrationIncludeObjectArgs']]] include_objects: Database objects to include from migration, cannot be specified alongside 'excludeObjects'
         :param pulumi.Input['MigrationInitialLoadSettingsArgs'] initial_load_settings: (Updatable) Optional settings for Data Pump Export and Import jobs
         :param pulumi.Input[_builtins.str] lifecycle_details: Additional status related to the execution and current state of the Migration.
+        :param pulumi.Input[_builtins.int] run_data_verification_trigger: (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
         :param pulumi.Input[_builtins.str] source_container_database_connection_id: (Updatable) The OCID of the resource being referenced.
         :param pulumi.Input[_builtins.str] source_database_connection_id: (Updatable) The OCID of the resource being referenced.
         :param pulumi.Input[_builtins.str] source_standby_database_connection_id: (Updatable) The OCID of the resource being referenced.
@@ -470,6 +488,8 @@ class _MigrationState:
             pulumi.set(__self__, "initial_load_settings", initial_load_settings)
         if lifecycle_details is not None:
             pulumi.set(__self__, "lifecycle_details", lifecycle_details)
+        if run_data_verification_trigger is not None:
+            pulumi.set(__self__, "run_data_verification_trigger", run_data_verification_trigger)
         if source_container_database_connection_id is not None:
             pulumi.set(__self__, "source_container_database_connection_id", source_container_database_connection_id)
         if source_database_connection_id is not None:
@@ -710,6 +730,18 @@ class _MigrationState:
         pulumi.set(self, "lifecycle_details", value)
 
     @_builtins.property
+    @pulumi.getter(name="runDataVerificationTrigger")
+    def run_data_verification_trigger(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+        """
+        return pulumi.get(self, "run_data_verification_trigger")
+
+    @run_data_verification_trigger.setter
+    def run_data_verification_trigger(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "run_data_verification_trigger", value)
+
+    @_builtins.property
     @pulumi.getter(name="sourceContainerDatabaseConnectionId")
     def source_container_database_connection_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -867,6 +899,7 @@ class Migration(pulumi.CustomResource):
                  hub_details: pulumi.Input[Optional[Union['MigrationHubDetailsArgs', 'MigrationHubDetailsArgsDict', 'outputs.MigrationHubDetails']]] = None,
                  include_objects: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MigrationIncludeObjectArgs', 'MigrationIncludeObjectArgsDict', 'outputs.MigrationIncludeObject']]]]] = None,
                  initial_load_settings: pulumi.Input[Optional[Union['MigrationInitialLoadSettingsArgs', 'MigrationInitialLoadSettingsArgsDict', 'outputs.MigrationInitialLoadSettings']]] = None,
+                 run_data_verification_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  source_container_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_standby_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -909,6 +942,8 @@ class Migration(pulumi.CustomResource):
             data_transfer_medium_details={
                 "type": migration_data_transfer_medium_details_type,
                 "access_key_id": test_key["id"],
+                "bucket": migration_data_transfer_medium_details_bucket,
+                "container_name": migration_data_transfer_medium_details_container_name,
                 "name": migration_data_transfer_medium_details_name,
                 "object_storage_bucket": {
                     "bucket": migration_data_transfer_medium_details_object_storage_bucket_bucket,
@@ -916,12 +951,15 @@ class Migration(pulumi.CustomResource):
                 },
                 "region": migration_data_transfer_medium_details_region,
                 "secret_access_key": migration_data_transfer_medium_details_secret_access_key,
+                "secret_access_key_secret_id": test_secret["id"],
                 "shared_storage_mount_target_id": test_mount_target["id"],
                 "source": {
                     "kind": migration_data_transfer_medium_details_source_kind,
                     "oci_home": migration_data_transfer_medium_details_source_oci_home,
                     "wallet_location": migration_data_transfer_medium_details_source_wallet_location,
                 },
+                "storage_account_key_secret_id": test_secret["id"],
+                "storage_account_name": migration_data_transfer_medium_details_storage_account_name,
                 "target": {
                     "kind": migration_data_transfer_medium_details_target_kind,
                     "oci_home": migration_data_transfer_medium_details_target_oci_home,
@@ -1047,6 +1085,7 @@ class Migration(pulumi.CustomResource):
         :param pulumi.Input[Union['MigrationHubDetailsArgs', 'MigrationHubDetailsArgsDict', 'outputs.MigrationHubDetails']] hub_details: (Updatable) Details about Oracle GoldenGate Microservices.
         :param pulumi.Input[Sequence[pulumi.Input[Union['MigrationIncludeObjectArgs', 'MigrationIncludeObjectArgsDict', 'outputs.MigrationIncludeObject']]]] include_objects: Database objects to include from migration, cannot be specified alongside 'excludeObjects'
         :param pulumi.Input[Union['MigrationInitialLoadSettingsArgs', 'MigrationInitialLoadSettingsArgsDict', 'outputs.MigrationInitialLoadSettings']] initial_load_settings: (Updatable) Optional settings for Data Pump Export and Import jobs
+        :param pulumi.Input[_builtins.int] run_data_verification_trigger: (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
         :param pulumi.Input[_builtins.str] source_container_database_connection_id: (Updatable) The OCID of the resource being referenced.
         :param pulumi.Input[_builtins.str] source_database_connection_id: (Updatable) The OCID of the resource being referenced.
         :param pulumi.Input[_builtins.str] source_standby_database_connection_id: (Updatable) The OCID of the resource being referenced.
@@ -1098,6 +1137,8 @@ class Migration(pulumi.CustomResource):
             data_transfer_medium_details={
                 "type": migration_data_transfer_medium_details_type,
                 "access_key_id": test_key["id"],
+                "bucket": migration_data_transfer_medium_details_bucket,
+                "container_name": migration_data_transfer_medium_details_container_name,
                 "name": migration_data_transfer_medium_details_name,
                 "object_storage_bucket": {
                     "bucket": migration_data_transfer_medium_details_object_storage_bucket_bucket,
@@ -1105,12 +1146,15 @@ class Migration(pulumi.CustomResource):
                 },
                 "region": migration_data_transfer_medium_details_region,
                 "secret_access_key": migration_data_transfer_medium_details_secret_access_key,
+                "secret_access_key_secret_id": test_secret["id"],
                 "shared_storage_mount_target_id": test_mount_target["id"],
                 "source": {
                     "kind": migration_data_transfer_medium_details_source_kind,
                     "oci_home": migration_data_transfer_medium_details_source_oci_home,
                     "wallet_location": migration_data_transfer_medium_details_source_wallet_location,
                 },
+                "storage_account_key_secret_id": test_secret["id"],
+                "storage_account_name": migration_data_transfer_medium_details_storage_account_name,
                 "target": {
                     "kind": migration_data_transfer_medium_details_target_kind,
                     "oci_home": migration_data_transfer_medium_details_target_oci_home,
@@ -1249,6 +1293,7 @@ class Migration(pulumi.CustomResource):
                  hub_details: pulumi.Input[Optional[Union['MigrationHubDetailsArgs', 'MigrationHubDetailsArgsDict', 'outputs.MigrationHubDetails']]] = None,
                  include_objects: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MigrationIncludeObjectArgs', 'MigrationIncludeObjectArgsDict', 'outputs.MigrationIncludeObject']]]]] = None,
                  initial_load_settings: pulumi.Input[Optional[Union['MigrationInitialLoadSettingsArgs', 'MigrationInitialLoadSettingsArgsDict', 'outputs.MigrationInitialLoadSettings']]] = None,
+                 run_data_verification_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  source_container_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_standby_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1283,6 +1328,7 @@ class Migration(pulumi.CustomResource):
             __props__.__dict__["hub_details"] = hub_details
             __props__.__dict__["include_objects"] = include_objects
             __props__.__dict__["initial_load_settings"] = initial_load_settings
+            __props__.__dict__["run_data_verification_trigger"] = run_data_verification_trigger
             __props__.__dict__["source_container_database_connection_id"] = source_container_database_connection_id
             __props__.__dict__["source_database_connection_id"] = source_database_connection_id
             __props__.__dict__["source_standby_database_connection_id"] = source_standby_database_connection_id
@@ -1326,6 +1372,7 @@ class Migration(pulumi.CustomResource):
             include_objects: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MigrationIncludeObjectArgs', 'MigrationIncludeObjectArgsDict', 'outputs.MigrationIncludeObject']]]]] = None,
             initial_load_settings: pulumi.Input[Optional[Union['MigrationInitialLoadSettingsArgs', 'MigrationInitialLoadSettingsArgsDict', 'outputs.MigrationInitialLoadSettings']]] = None,
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
+            run_data_verification_trigger: pulumi.Input[Optional[_builtins.int]] = None,
             source_container_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
             source_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
             source_standby_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1362,6 +1409,7 @@ class Migration(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['MigrationIncludeObjectArgs', 'MigrationIncludeObjectArgsDict', 'outputs.MigrationIncludeObject']]]] include_objects: Database objects to include from migration, cannot be specified alongside 'excludeObjects'
         :param pulumi.Input[Union['MigrationInitialLoadSettingsArgs', 'MigrationInitialLoadSettingsArgsDict', 'outputs.MigrationInitialLoadSettings']] initial_load_settings: (Updatable) Optional settings for Data Pump Export and Import jobs
         :param pulumi.Input[_builtins.str] lifecycle_details: Additional status related to the execution and current state of the Migration.
+        :param pulumi.Input[_builtins.int] run_data_verification_trigger: (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
         :param pulumi.Input[_builtins.str] source_container_database_connection_id: (Updatable) The OCID of the resource being referenced.
         :param pulumi.Input[_builtins.str] source_database_connection_id: (Updatable) The OCID of the resource being referenced.
         :param pulumi.Input[_builtins.str] source_standby_database_connection_id: (Updatable) The OCID of the resource being referenced.
@@ -1399,6 +1447,7 @@ class Migration(pulumi.CustomResource):
         __props__.__dict__["include_objects"] = include_objects
         __props__.__dict__["initial_load_settings"] = initial_load_settings
         __props__.__dict__["lifecycle_details"] = lifecycle_details
+        __props__.__dict__["run_data_verification_trigger"] = run_data_verification_trigger
         __props__.__dict__["source_container_database_connection_id"] = source_container_database_connection_id
         __props__.__dict__["source_database_connection_id"] = source_database_connection_id
         __props__.__dict__["source_standby_database_connection_id"] = source_standby_database_connection_id
@@ -1433,6 +1482,7 @@ class Migration(pulumi.CustomResource):
             include_objects: pulumi.Input[Optional[Sequence[pulumi.Input[Union['MigrationIncludeObjectArgs', 'MigrationIncludeObjectArgsDict', 'outputs.MigrationIncludeObject']]]]] = None,
             initial_load_settings: pulumi.Input[Optional[Union['MigrationInitialLoadSettingsArgs', 'MigrationInitialLoadSettingsArgsDict', 'outputs.MigrationInitialLoadSettings']]] = None,
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
+            run_data_verification_trigger: pulumi.Input[Optional[_builtins.int]] = None,
             source_container_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
             source_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
             source_standby_database_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1463,6 +1513,7 @@ class Migration(pulumi.CustomResource):
         __props__["includeObjects"] = include_objects
         __props__["initialLoadSettings"] = initial_load_settings
         __props__["lifecycleDetails"] = lifecycle_details
+        __props__["runDataVerificationTrigger"] = run_data_verification_trigger
         __props__["sourceContainerDatabaseConnectionId"] = source_container_database_connection_id
         __props__["sourceDatabaseConnectionId"] = source_database_connection_id
         __props__["sourceStandbyDatabaseConnectionId"] = source_standby_database_connection_id
@@ -1619,6 +1670,14 @@ class Migration(pulumi.CustomResource):
         Additional status related to the execution and current state of the Migration.
         """
         return pulumi.get(self, "lifecycle_details")
+
+    @_builtins.property
+    @pulumi.getter(name="runDataVerificationTrigger")
+    def run_data_verification_trigger(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        (Updatable) An optional property when incremented triggers Run Data Verification. Could be set to any integer value.
+        """
+        return pulumi.get(self, "run_data_verification_trigger")
 
     @_builtins.property
     @pulumi.getter(name="sourceContainerDatabaseConnectionId")

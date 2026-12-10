@@ -189,6 +189,12 @@ namespace Pulumi.Oci.Database
         [Output("timeCreated")]
         public Output<string> TimeCreated { get; private set; } = null!;
 
+        /// <summary>
+        /// (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+        /// </summary>
+        [Output("workloadIdentityConfig")]
+        public Output<Outputs.PluggableDatabaseWorkloadIdentityConfig> WorkloadIdentityConfig { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a PluggableDatabase resource with the given unique name, arguments, and options.
@@ -369,6 +375,12 @@ namespace Pulumi.Oci.Database
                 _tdeWalletPassword = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        /// <summary>
+        /// (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+        /// </summary>
+        [Input("workloadIdentityConfig")]
+        public Input<Inputs.PluggableDatabaseWorkloadIdentityConfigArgs>? WorkloadIdentityConfig { get; set; }
 
         public PluggableDatabaseArgs()
         {
@@ -608,6 +620,12 @@ namespace Pulumi.Oci.Database
         /// </summary>
         [Input("timeCreated")]
         public Input<string>? TimeCreated { get; set; }
+
+        /// <summary>
+        /// (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+        /// </summary>
+        [Input("workloadIdentityConfig")]
+        public Input<Inputs.PluggableDatabaseWorkloadIdentityConfigGetArgs>? WorkloadIdentityConfig { get; set; }
 
         public PluggableDatabaseState()
         {

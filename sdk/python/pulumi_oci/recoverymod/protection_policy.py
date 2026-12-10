@@ -33,8 +33,14 @@ class ProtectionPolicyArgs:
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) Compartment Identifier
         :param pulumi.Input[_builtins.str] display_name: (Updatable) A user provided name for the protection policy. The 'displayName' does not have to be unique, and it can be modified. Avoid entering confidential information.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm)
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        :param pulumi.Input[_builtins.bool] must_enforce_cloud_locality: Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned. This parameter is applicable if your Oracle Database runs in a different cloud service environment, such as Microsoft Azure. If you set the mustEnforceCloudLocality parameter to TRUE, then Recovery Service stores the database backups locally in the same cloud service environment where the database resides. For example, if your Oracle Database is provisioned on Microsoft Azure, then Recovery Service stores the database backups in Azure. Note: You cannot change the mustEnforceCloudLocality setting for a protection policy after you create it.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
+        :param pulumi.Input[_builtins.bool] must_enforce_cloud_locality: In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
+               
+               The `mustEnforceCloudLocality` defaults to `FALSE` which indicates that Recovery Service stores backups in Oracle Cloud by default.
+               
+               If you want Recovery Service to store the protected database backups in the same cloud location as the database, then set `mustEnforceCloudLocality` to `TRUE`, particularly for protection policies linked to Oracle Multicloud Databases. For example, for Oracle Database@Azure, Recovery Service stores the protected database backups in Microsoft Azure if you have set `mustEnforceCloudLocality` to `TRUE` in the chosen protection policy.
+               
+               In Oracle-defined protection policies for multicloud databases, the `mustEnforceCloudLocality` value defaults to `TRUE`. In Oracle-defined standard protection policies, the `mustEnforceCloudLocality` value defaults to `FALSE`. Oracle-defined protection policies cannot be modified.
         :param pulumi.Input[_builtins.str] policy_locked_date_time: (Updatable) An RFC3339 formatted datetime string that specifies the exact date and time for the retention lock to take effect and permanently lock the retention period defined in the policy.
                * The retention lock feature controls whether Recovery Service strictly preserves backups for the duration defined in a policy. Retention lock is useful to enforce recovery window compliance and to prevent unintentional modifications to protected database backups.
                * Recovery Service enforces a 14-day delay before the retention lock set for a policy can take effect. Therefore, you must set policyLockedDateTime  to a date that occurs 14 days after the current date.
@@ -110,7 +116,7 @@ class ProtectionPolicyArgs:
     @pulumi.getter(name="freeformTags")
     def freeform_tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         """
         return pulumi.get(self, "freeform_tags")
 
@@ -122,7 +128,13 @@ class ProtectionPolicyArgs:
     @pulumi.getter(name="mustEnforceCloudLocality")
     def must_enforce_cloud_locality(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned. This parameter is applicable if your Oracle Database runs in a different cloud service environment, such as Microsoft Azure. If you set the mustEnforceCloudLocality parameter to TRUE, then Recovery Service stores the database backups locally in the same cloud service environment where the database resides. For example, if your Oracle Database is provisioned on Microsoft Azure, then Recovery Service stores the database backups in Azure. Note: You cannot change the mustEnforceCloudLocality setting for a protection policy after you create it.
+        In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
+
+        The `mustEnforceCloudLocality` defaults to `FALSE` which indicates that Recovery Service stores backups in Oracle Cloud by default.
+
+        If you want Recovery Service to store the protected database backups in the same cloud location as the database, then set `mustEnforceCloudLocality` to `TRUE`, particularly for protection policies linked to Oracle Multicloud Databases. For example, for Oracle Database@Azure, Recovery Service stores the protected database backups in Microsoft Azure if you have set `mustEnforceCloudLocality` to `TRUE` in the chosen protection policy.
+
+        In Oracle-defined protection policies for multicloud databases, the `mustEnforceCloudLocality` value defaults to `TRUE`. In Oracle-defined standard protection policies, the `mustEnforceCloudLocality` value defaults to `FALSE`. Oracle-defined protection policies cannot be modified.
         """
         return pulumi.get(self, "must_enforce_cloud_locality")
 
@@ -175,10 +187,16 @@ class _ProtectionPolicyState:
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) Compartment Identifier
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm)
         :param pulumi.Input[_builtins.str] display_name: (Updatable) A user provided name for the protection policy. The 'displayName' does not have to be unique, and it can be modified. Avoid entering confidential information.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         :param pulumi.Input[_builtins.bool] is_predefined_policy: Set to TRUE if the policy is Oracle-defined, and FALSE for a user-defined custom policy. You can modify only the custom policies.
         :param pulumi.Input[_builtins.str] lifecycle_details: Detailed description about the current lifecycle state of the protection policy. For example, it can be used to provide actionable information for a resource in a Failed state.
-        :param pulumi.Input[_builtins.bool] must_enforce_cloud_locality: Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned. This parameter is applicable if your Oracle Database runs in a different cloud service environment, such as Microsoft Azure. If you set the mustEnforceCloudLocality parameter to TRUE, then Recovery Service stores the database backups locally in the same cloud service environment where the database resides. For example, if your Oracle Database is provisioned on Microsoft Azure, then Recovery Service stores the database backups in Azure. Note: You cannot change the mustEnforceCloudLocality setting for a protection policy after you create it.
+        :param pulumi.Input[_builtins.bool] must_enforce_cloud_locality: In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
+               
+               The `mustEnforceCloudLocality` defaults to `FALSE` which indicates that Recovery Service stores backups in Oracle Cloud by default.
+               
+               If you want Recovery Service to store the protected database backups in the same cloud location as the database, then set `mustEnforceCloudLocality` to `TRUE`, particularly for protection policies linked to Oracle Multicloud Databases. For example, for Oracle Database@Azure, Recovery Service stores the protected database backups in Microsoft Azure if you have set `mustEnforceCloudLocality` to `TRUE` in the chosen protection policy.
+               
+               In Oracle-defined protection policies for multicloud databases, the `mustEnforceCloudLocality` value defaults to `TRUE`. In Oracle-defined standard protection policies, the `mustEnforceCloudLocality` value defaults to `FALSE`. Oracle-defined protection policies cannot be modified.
         :param pulumi.Input[_builtins.str] policy_locked_date_time: (Updatable) An RFC3339 formatted datetime string that specifies the exact date and time for the retention lock to take effect and permanently lock the retention period defined in the policy.
                * The retention lock feature controls whether Recovery Service strictly preserves backups for the duration defined in a policy. Retention lock is useful to enforce recovery window compliance and to prevent unintentional modifications to protected database backups.
                * Recovery Service enforces a 14-day delay before the retention lock set for a policy can take effect. Therefore, you must set policyLockedDateTime  to a date that occurs 14 days after the current date.
@@ -273,7 +291,7 @@ class _ProtectionPolicyState:
     @pulumi.getter(name="freeformTags")
     def freeform_tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         """
         return pulumi.get(self, "freeform_tags")
 
@@ -309,7 +327,13 @@ class _ProtectionPolicyState:
     @pulumi.getter(name="mustEnforceCloudLocality")
     def must_enforce_cloud_locality(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned. This parameter is applicable if your Oracle Database runs in a different cloud service environment, such as Microsoft Azure. If you set the mustEnforceCloudLocality parameter to TRUE, then Recovery Service stores the database backups locally in the same cloud service environment where the database resides. For example, if your Oracle Database is provisioned on Microsoft Azure, then Recovery Service stores the database backups in Azure. Note: You cannot change the mustEnforceCloudLocality setting for a protection policy after you create it.
+        In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
+
+        The `mustEnforceCloudLocality` defaults to `FALSE` which indicates that Recovery Service stores backups in Oracle Cloud by default.
+
+        If you want Recovery Service to store the protected database backups in the same cloud location as the database, then set `mustEnforceCloudLocality` to `TRUE`, particularly for protection policies linked to Oracle Multicloud Databases. For example, for Oracle Database@Azure, Recovery Service stores the protected database backups in Microsoft Azure if you have set `mustEnforceCloudLocality` to `TRUE` in the chosen protection policy.
+
+        In Oracle-defined protection policies for multicloud databases, the `mustEnforceCloudLocality` value defaults to `TRUE`. In Oracle-defined standard protection policies, the `mustEnforceCloudLocality` value defaults to `FALSE`. Oracle-defined protection policies cannot be modified.
         """
         return pulumi.get(self, "must_enforce_cloud_locality")
 
@@ -423,7 +447,7 @@ class ProtectionPolicy(pulumi.CustomResource):
                 "foo-namespace.bar-key": "value",
             },
             freeform_tags={
-                "bar-key": "value",
+                "Department": "Finance",
             },
             must_enforce_cloud_locality=protection_policy_must_enforce_cloud_locality,
             policy_locked_date_time=protection_policy_policy_locked_date_time)
@@ -444,8 +468,14 @@ class ProtectionPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) Compartment Identifier
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm)
         :param pulumi.Input[_builtins.str] display_name: (Updatable) A user provided name for the protection policy. The 'displayName' does not have to be unique, and it can be modified. Avoid entering confidential information.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        :param pulumi.Input[_builtins.bool] must_enforce_cloud_locality: Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned. This parameter is applicable if your Oracle Database runs in a different cloud service environment, such as Microsoft Azure. If you set the mustEnforceCloudLocality parameter to TRUE, then Recovery Service stores the database backups locally in the same cloud service environment where the database resides. For example, if your Oracle Database is provisioned on Microsoft Azure, then Recovery Service stores the database backups in Azure. Note: You cannot change the mustEnforceCloudLocality setting for a protection policy after you create it.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
+        :param pulumi.Input[_builtins.bool] must_enforce_cloud_locality: In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
+               
+               The `mustEnforceCloudLocality` defaults to `FALSE` which indicates that Recovery Service stores backups in Oracle Cloud by default.
+               
+               If you want Recovery Service to store the protected database backups in the same cloud location as the database, then set `mustEnforceCloudLocality` to `TRUE`, particularly for protection policies linked to Oracle Multicloud Databases. For example, for Oracle Database@Azure, Recovery Service stores the protected database backups in Microsoft Azure if you have set `mustEnforceCloudLocality` to `TRUE` in the chosen protection policy.
+               
+               In Oracle-defined protection policies for multicloud databases, the `mustEnforceCloudLocality` value defaults to `TRUE`. In Oracle-defined standard protection policies, the `mustEnforceCloudLocality` value defaults to `FALSE`. Oracle-defined protection policies cannot be modified.
         :param pulumi.Input[_builtins.str] policy_locked_date_time: (Updatable) An RFC3339 formatted datetime string that specifies the exact date and time for the retention lock to take effect and permanently lock the retention period defined in the policy.
                * The retention lock feature controls whether Recovery Service strictly preserves backups for the duration defined in a policy. Retention lock is useful to enforce recovery window compliance and to prevent unintentional modifications to protected database backups.
                * Recovery Service enforces a 14-day delay before the retention lock set for a policy can take effect. Therefore, you must set policyLockedDateTime  to a date that occurs 14 days after the current date.
@@ -485,7 +515,7 @@ class ProtectionPolicy(pulumi.CustomResource):
                 "foo-namespace.bar-key": "value",
             },
             freeform_tags={
-                "bar-key": "value",
+                "Department": "Finance",
             },
             must_enforce_cloud_locality=protection_policy_must_enforce_cloud_locality,
             policy_locked_date_time=protection_policy_policy_locked_date_time)
@@ -584,10 +614,16 @@ class ProtectionPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) Compartment Identifier
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm)
         :param pulumi.Input[_builtins.str] display_name: (Updatable) A user provided name for the protection policy. The 'displayName' does not have to be unique, and it can be modified. Avoid entering confidential information.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         :param pulumi.Input[_builtins.bool] is_predefined_policy: Set to TRUE if the policy is Oracle-defined, and FALSE for a user-defined custom policy. You can modify only the custom policies.
         :param pulumi.Input[_builtins.str] lifecycle_details: Detailed description about the current lifecycle state of the protection policy. For example, it can be used to provide actionable information for a resource in a Failed state.
-        :param pulumi.Input[_builtins.bool] must_enforce_cloud_locality: Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned. This parameter is applicable if your Oracle Database runs in a different cloud service environment, such as Microsoft Azure. If you set the mustEnforceCloudLocality parameter to TRUE, then Recovery Service stores the database backups locally in the same cloud service environment where the database resides. For example, if your Oracle Database is provisioned on Microsoft Azure, then Recovery Service stores the database backups in Azure. Note: You cannot change the mustEnforceCloudLocality setting for a protection policy after you create it.
+        :param pulumi.Input[_builtins.bool] must_enforce_cloud_locality: In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
+               
+               The `mustEnforceCloudLocality` defaults to `FALSE` which indicates that Recovery Service stores backups in Oracle Cloud by default.
+               
+               If you want Recovery Service to store the protected database backups in the same cloud location as the database, then set `mustEnforceCloudLocality` to `TRUE`, particularly for protection policies linked to Oracle Multicloud Databases. For example, for Oracle Database@Azure, Recovery Service stores the protected database backups in Microsoft Azure if you have set `mustEnforceCloudLocality` to `TRUE` in the chosen protection policy.
+               
+               In Oracle-defined protection policies for multicloud databases, the `mustEnforceCloudLocality` value defaults to `TRUE`. In Oracle-defined standard protection policies, the `mustEnforceCloudLocality` value defaults to `FALSE`. Oracle-defined protection policies cannot be modified.
         :param pulumi.Input[_builtins.str] policy_locked_date_time: (Updatable) An RFC3339 formatted datetime string that specifies the exact date and time for the retention lock to take effect and permanently lock the retention period defined in the policy.
                * The retention lock feature controls whether Recovery Service strictly preserves backups for the duration defined in a policy. Retention lock is useful to enforce recovery window compliance and to prevent unintentional modifications to protected database backups.
                * Recovery Service enforces a 14-day delay before the retention lock set for a policy can take effect. Therefore, you must set policyLockedDateTime  to a date that occurs 14 days after the current date.
@@ -690,7 +726,7 @@ class ProtectionPolicy(pulumi.CustomResource):
     @pulumi.getter(name="freeformTags")
     def freeform_tags(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         """
         return pulumi.get(self, "freeform_tags")
 
@@ -714,7 +750,13 @@ class ProtectionPolicy(pulumi.CustomResource):
     @pulumi.getter(name="mustEnforceCloudLocality")
     def must_enforce_cloud_locality(self) -> pulumi.Output[_builtins.bool]:
         """
-        Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned. This parameter is applicable if your Oracle Database runs in a different cloud service environment, such as Microsoft Azure. If you set the mustEnforceCloudLocality parameter to TRUE, then Recovery Service stores the database backups locally in the same cloud service environment where the database resides. For example, if your Oracle Database is provisioned on Microsoft Azure, then Recovery Service stores the database backups in Azure. Note: You cannot change the mustEnforceCloudLocality setting for a protection policy after you create it.
+        In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
+
+        The `mustEnforceCloudLocality` defaults to `FALSE` which indicates that Recovery Service stores backups in Oracle Cloud by default.
+
+        If you want Recovery Service to store the protected database backups in the same cloud location as the database, then set `mustEnforceCloudLocality` to `TRUE`, particularly for protection policies linked to Oracle Multicloud Databases. For example, for Oracle Database@Azure, Recovery Service stores the protected database backups in Microsoft Azure if you have set `mustEnforceCloudLocality` to `TRUE` in the chosen protection policy.
+
+        In Oracle-defined protection policies for multicloud databases, the `mustEnforceCloudLocality` value defaults to `TRUE`. In Oracle-defined standard protection policies, the `mustEnforceCloudLocality` value defaults to `FALSE`. Oracle-defined protection policies cannot be modified.
         """
         return pulumi.get(self, "must_enforce_cloud_locality")
 

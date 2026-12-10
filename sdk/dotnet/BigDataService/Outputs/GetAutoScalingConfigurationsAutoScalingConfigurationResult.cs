@@ -22,6 +22,7 @@ namespace Pulumi.Oci.BigDataService.Outputs
         public readonly ImmutableArray<Outputs.GetAutoScalingConfigurationsAutoScalingConfigurationPolicyResult> Policies;
         public readonly ImmutableArray<Outputs.GetAutoScalingConfigurationsAutoScalingConfigurationPolicyDetailResult> PolicyDetails;
         public readonly string SecretId;
+        public readonly string Shape;
         public readonly string State;
         public readonly string TimeCreated;
         public readonly string TimeUpdated;
@@ -46,6 +47,8 @@ namespace Pulumi.Oci.BigDataService.Outputs
 
             string secretId,
 
+            string shape,
+
             string state,
 
             string timeCreated,
@@ -61,6 +64,7 @@ namespace Pulumi.Oci.BigDataService.Outputs
             Policies = policies;
             PolicyDetails = policyDetails;
             SecretId = secretId;
+            Shape = shape;
             State = state;
             TimeCreated = timeCreated;
             TimeUpdated = timeUpdated;

@@ -101,7 +101,7 @@ namespace Pulumi.Oci.Psql
         public Output<ImmutableDictionary<string, string>> FreeformTags { get; private set; } = null!;
 
         /// <summary>
-        /// Count of database instances nodes to be created in the database system.
+        /// Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
         /// </summary>
         [Output("instanceCount")]
         public Output<int> InstanceCount { get; private set; } = null!;
@@ -161,7 +161,7 @@ namespace Pulumi.Oci.Psql
         public Output<Outputs.DbSystemOdspInsightDetails?> OdspInsightDetails { get; private set; } = null!;
 
         /// <summary>
-        /// (Updatable) For adding and removing from read replica database instances. Please remove the PatchOperations after it is applied. Update the InstanceCount arrodrandly. Cannot be specified when creating the resource.
+        /// (Updatable) Adds or removes read replica instances. Update `InstanceCount` accordingly and remove `PatchOperations` after applying. `InstanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
         /// </summary>
         [Output("patchOperations")]
         public Output<ImmutableArray<Outputs.DbSystemPatchOperation>> PatchOperations { get; private set; } = null!;
@@ -385,7 +385,7 @@ namespace Pulumi.Oci.Psql
         }
 
         /// <summary>
-        /// Count of database instances nodes to be created in the database system.
+        /// Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
         /// </summary>
         [Input("instanceCount")]
         public Input<int>? InstanceCount { get; set; }
@@ -442,7 +442,7 @@ namespace Pulumi.Oci.Psql
         private InputList<Inputs.DbSystemPatchOperationArgs>? _patchOperations;
 
         /// <summary>
-        /// (Updatable) For adding and removing from read replica database instances. Please remove the PatchOperations after it is applied. Update the InstanceCount arrodrandly. Cannot be specified when creating the resource.
+        /// (Updatable) Adds or removes read replica instances. Update `InstanceCount` accordingly and remove `PatchOperations` after applying. `InstanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
         /// </summary>
         public InputList<Inputs.DbSystemPatchOperationArgs> PatchOperations
         {
@@ -619,7 +619,7 @@ namespace Pulumi.Oci.Psql
         }
 
         /// <summary>
-        /// Count of database instances nodes to be created in the database system.
+        /// Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
         /// </summary>
         [Input("instanceCount")]
         public Input<int>? InstanceCount { get; set; }
@@ -694,7 +694,7 @@ namespace Pulumi.Oci.Psql
         private InputList<Inputs.DbSystemPatchOperationGetArgs>? _patchOperations;
 
         /// <summary>
-        /// (Updatable) For adding and removing from read replica database instances. Please remove the PatchOperations after it is applied. Update the InstanceCount arrodrandly. Cannot be specified when creating the resource.
+        /// (Updatable) Adds or removes read replica instances. Update `InstanceCount` accordingly and remove `PatchOperations` after applying. `InstanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
         /// </summary>
         public InputList<Inputs.DbSystemPatchOperationGetArgs> PatchOperations
         {

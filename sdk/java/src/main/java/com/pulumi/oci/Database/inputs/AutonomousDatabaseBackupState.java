@@ -298,14 +298,14 @@ public final class AutonomousDatabaseBackupState extends com.pulumi.resources.Re
     }
 
     /**
-     * Source Autonomous Database details.
+     * Source Autonomous AI Database details.
      * 
      */
     @Import(name="sourceDatabaseDetails")
     private @Nullable Output<List<AutonomousDatabaseBackupSourceDatabaseDetailArgs>> sourceDatabaseDetails;
 
     /**
-     * @return Source Autonomous Database details.
+     * @return Source Autonomous AI Database details.
      * 
      */
     public Optional<Output<List<AutonomousDatabaseBackupSourceDatabaseDetailArgs>>> sourceDatabaseDetails() {
@@ -835,7 +835,7 @@ public final class AutonomousDatabaseBackupState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param sourceDatabaseDetails Source Autonomous Database details.
+         * @param sourceDatabaseDetails Source Autonomous AI Database details.
          * 
          * @return builder
          * 
@@ -846,7 +846,7 @@ public final class AutonomousDatabaseBackupState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param sourceDatabaseDetails Source Autonomous Database details.
+         * @param sourceDatabaseDetails Source Autonomous AI Database details.
          * 
          * @return builder
          * 
@@ -856,7 +856,7 @@ public final class AutonomousDatabaseBackupState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param sourceDatabaseDetails Source Autonomous Database details.
+         * @param sourceDatabaseDetails Source Autonomous AI Database details.
          * 
          * @return builder
          * 

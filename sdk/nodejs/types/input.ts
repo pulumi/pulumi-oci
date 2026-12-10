@@ -5630,7 +5630,7 @@ export namespace BigDataService {
          */
         id?: pulumi.Input<string | undefined>;
         /**
-         * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+         * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
          */
         state?: pulumi.Input<string | undefined>;
         /**
@@ -6044,7 +6044,7 @@ export namespace BigDataService {
          */
         memoryInGbs?: pulumi.Input<number | undefined>;
         /**
-         * The Big Data Service cluster node type.
+         * Cluster node type.
          */
         nodeType?: pulumi.Input<string | undefined>;
         /**
@@ -6064,7 +6064,7 @@ export namespace BigDataService {
          */
         osVersion?: pulumi.Input<string | undefined>;
         /**
-         * (Updatable) Shape of the node.
+         * Shape of the node.
          */
         shape?: pulumi.Input<string | undefined>;
         /**
@@ -6072,11 +6072,11 @@ export namespace BigDataService {
          */
         sshFingerprint?: pulumi.Input<string | undefined>;
         /**
-         * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE` to start/stop the bds instance.
+         * (Updatable) The target state for the Bds Instance. Could be set to `ACTIVE` or `INACTIVE`.
          */
         state?: pulumi.Input<string | undefined>;
         /**
-         * The OCID of the subnet in which the node will be created.
+         * The OCID of the subnet in which the node is to be created.
          */
         subnetId?: pulumi.Input<string | undefined>;
         /**
@@ -6169,7 +6169,11 @@ export namespace BigDataService {
          */
         batchSize?: pulumi.Input<number | undefined>;
         /**
-         * Type of strategy used for detailed patching configuration
+         * A list containing exactly one node's Compute instance OCID. This field is only supported with `NODE_BASED`.
+         */
+        nodeIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Type of strategy used for detailed patching configuration. Supported values are `DOWNTIME_BASED`, `BATCHING_BASED`, `DOMAIN_BASED`, and `NODE_BASED`.
          */
         patchingConfigStrategy: pulumi.Input<string>;
         /**
@@ -23838,6 +23842,10 @@ export namespace DataSafe {
          */
         targetId?: pulumi.Input<string | undefined>;
         /**
+         * The resource type that is represented by the audit profile.
+         */
+        targetType?: pulumi.Input<string | undefined>;
+        /**
          * The date and time the audit profile was created, in the format defined by RFC3339.
          */
         timeCreated?: pulumi.Input<string | undefined>;
@@ -23940,6 +23948,10 @@ export namespace DataSafe {
          * The OCID of the target database or target database group for which the audit profile is created.
          */
         targetId?: pulumi.Input<string | undefined>;
+        /**
+         * The resource type that is represented by the audit profile.
+         */
+        targetType?: pulumi.Input<string | undefined>;
         /**
          * The date and time the audit profile was created, in the format defined by RFC3339.
          */
@@ -24457,6 +24469,18 @@ export namespace DataSafe {
     }
 
     export interface GetAuditProfilesFilterArgs {
+        name: pulumi.Input<string>;
+        regex?: pulumi.Input<boolean | undefined>;
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface GetAuditTrailTrailDeviationsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetAuditTrailTrailDeviationsFilterArgs {
         name: pulumi.Input<string>;
         regex?: pulumi.Input<boolean | undefined>;
         values: pulumi.Input<pulumi.Input<string>[]>;
@@ -25982,6 +26006,13 @@ export namespace DataSafe {
          * * For `ONPREM_CONNECTOR`, provide the OCID(s) of on-premises connector(s).
          */
         identifiers: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface ReportDefinitionAttestation {
+        /**
+         * (Updatable) The attestation text.
+         */
+        text: pulumi.Input<string>;
     }
 
     export interface ReportDefinitionColumnFilter {
@@ -32233,7 +32264,7 @@ export namespace Database {
 
     export interface AutonomousDatabaseBackupBackupDestinationDetails {
         /**
-         * Defines the automatic and manual backup retention policy for the Autonomous Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
+         * Defines the automatic and manual backup retention policy for the Autonomous AI Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
          */
         backupRetentionPolicyOnTerminate?: pulumi.Input<string | undefined>;
         /**
@@ -32293,11 +32324,11 @@ export namespace Database {
          */
         autonomousContainerDatabaseName?: pulumi.Input<string | undefined>;
         /**
-         * Customer Contacts for the Autonomous Database.
+         * Customer Contacts for the Autonomous AI Database.
          */
         autonomousDatabaseCustomerContacts?: pulumi.Input<pulumi.Input<inputs.Database.AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContact>[] | undefined>;
         /**
-         * Autonomous Database's name.
+         * Autonomous AI Database's name.
          */
         autonomousDatabaseName?: pulumi.Input<string | undefined>;
         /**
@@ -32305,11 +32336,13 @@ export namespace Database {
          */
         autonomousVmClusterDisplayName?: pulumi.Input<string | undefined>;
         /**
-         * The Autonomous Database workload type. The following values are valid:
-         * * OLTP - indicates an Autonomous Transaction Processing database
-         * * DW - indicates an Autonomous Data Warehouse database
-         * * AJD - indicates an Autonomous JSON Database
-         * * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+         * The Autonomous AI Database workload type. The following values are valid:
+         * * OLTP - indicates an Autonomous AI Transaction Processing database
+         * * DW - indicates an Autonomous AI Lakehouse database
+         * * AJD - indicates an Autonomous AI JSON Database
+         * * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+         * * LH - indicates an Oracle Autonomous AI Lakehouse database
+         * * VEC - indicates an Autonomous AI Vector Database
          */
         dbWorkload?: pulumi.Input<string | undefined>;
     }
@@ -32993,6 +33026,25 @@ export namespace Database {
          * Custom URL prefix provided by the customer to access dbTools.
          */
         vanityUrlHostName?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AutonomousDatabaseVectorUserConfig {
+        /**
+         * The password for the vector user. It must be 12–30 characters long and include at least one uppercase letter, lowercase letter, and number. It cannot contain a double quote (`"`) or the username `admin` in any casing. Do not set this with `secretId` or `secretVersionNumber`.
+         */
+        password?: pulumi.Input<string | undefined>;
+        /**
+         * The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure Vault secret that contains the vector-user password. Do not set this with `password`.
+         */
+        secretId?: pulumi.Input<string | undefined>;
+        /**
+         * The version of `secretId` to use. If omitted, the latest version is used. Do not set this with `password`.
+         */
+        secretVersionNumber?: pulumi.Input<number | undefined>;
+        /**
+         * The vector-user name.
+         */
+        username?: pulumi.Input<string | undefined>;
     }
 
     export interface AutonomousExadataInfrastructureMaintenanceWindow {
@@ -38067,6 +38119,24 @@ export namespace Database {
          * Indicates whether the Pluggable Database is a refreshable clone.
          */
         isRefreshableClone?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface PluggableDatabaseWorkloadIdentityConfig {
+        /**
+         * (Updatable) Zero or more cloud provider workload identity configurations for this PDB.
+         */
+        providerConfigs?: pulumi.Input<pulumi.Input<inputs.Database.PluggableDatabaseWorkloadIdentityConfigProviderConfig>[] | undefined>;
+    }
+
+    export interface PluggableDatabaseWorkloadIdentityConfigProviderConfig {
+        /**
+         * (Updatable) Whether workload identity configuration must be enabled or not.
+         */
+        desiredState: pulumi.Input<string>;
+        /**
+         * (Updatable) Cloud provider for the workload identity configuration.
+         */
+        pluggableDatabaseProvider: pulumi.Input<string>;
     }
 
     export interface PluggableDatabasesLocalCloneConnectionString {
@@ -43843,6 +43913,14 @@ export namespace DatabaseMigration {
          */
         accessKeyId?: pulumi.Input<string | undefined>;
         /**
+         * (Updatable) Google Cloud Storage bucket name.
+         */
+        bucket?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Azure Blob container name.
+         */
+        containerName?: pulumi.Input<string | undefined>;
+        /**
          * (Updatable) Name of database link from Oracle Cloud Infrastructure database to on-premise database. ODMS will create link,  if the link does not already exist.
          */
         name?: pulumi.Input<string | undefined>;
@@ -43859,6 +43937,10 @@ export namespace DatabaseMigration {
          */
         secretAccessKey?: pulumi.Input<string | undefined>;
         /**
+         * (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+         */
+        secretAccessKeySecretId?: pulumi.Input<string | undefined>;
+        /**
          * (Updatable) OCID of the shared storage mount target
          */
         sharedStorageMountTargetId?: pulumi.Input<string | undefined>;
@@ -43866,6 +43948,14 @@ export namespace DatabaseMigration {
          * (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
          */
         source?: pulumi.Input<inputs.DatabaseMigration.MigrationDataTransferMediumDetailsSource | undefined>;
+        /**
+         * (Updatable) [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+         */
+        storageAccountKeySecretId?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Azure Storage account name.
+         */
+        storageAccountName?: pulumi.Input<string | undefined>;
         /**
          * (Updatable) Optional additional properties for dump transfer in source or target host. Default kind is CURL.
          */
@@ -87057,6 +87147,19 @@ export namespace LoadBalancer {
         verifyPeerCertificate?: pulumi.Input<boolean | undefined>;
     }
 
+    export interface LoadBalancerIcmpConfig {
+        /**
+         * The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+         */
+        icmpBackendSetNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The source used to determine whether the load balancer responds to ICMP echo (ping) requests.
+         * * `VIP` - VIP refers to the load balancer's IP address. No ICMP backend set is configured, so the load balancer uses the VIP's default reachability behavior.
+         * * `BACKEND_SET` - The backend set in `icmpBackendSetNames` controls whether the load balancer responds to ICMP echo requests.
+         */
+        icmpResponseBasedOn?: pulumi.Input<string | undefined>;
+    }
+
     export interface LoadBalancerIpAddressDetail {
         /**
          * An IP address.  Example: `192.168.0.3`
@@ -87092,6 +87195,13 @@ export namespace LoadBalancer {
          * Private IP Example: "ocid1.privateip.oc1.phx.unique_ID"
          *
          * IPV6 example: "ocid1.ipv6.oc1.phx.unique_ID" Ocid of the pre-created public IP that should be attached to this load balancer. The public IP will be attached to a private IP. **Note** If public IP resource is present in the config, the pulumi preview will throw `After applying this step and refreshing, the plan was not empty` error, and `privateIpId` needs to be added as an input argument to the public IP resource block or ignore from its lifecycle as shown in examples to resolve this error.
+         */
+        id?: pulumi.Input<string | undefined>;
+    }
+
+    export interface LoadBalancerReservedIpAddress {
+        /**
+         * Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
          */
         id?: pulumi.Input<string | undefined>;
     }
@@ -100071,6 +100181,10 @@ export namespace Psql {
 
     export interface DbSystemManagementPolicy {
         /**
+         * (Updatable) Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration. See Read replica autoscaling for Terraform lifecycle guidance.
+         */
+        autoscalingPolicy?: pulumi.Input<inputs.Psql.DbSystemManagementPolicyAutoscalingPolicy | undefined>;
+        /**
          * (Updatable) PostgreSQL database system backup policy.
          */
         backupPolicy?: pulumi.Input<inputs.Psql.DbSystemManagementPolicyBackupPolicy | undefined>;
@@ -100084,6 +100198,123 @@ export namespace Psql {
          * (Updatable) Point-in-time recovery policy.
          */
         pitrPolicy?: pulumi.Input<inputs.Psql.DbSystemManagementPolicyPitrPolicy | undefined>;
+    }
+
+    export interface DbSystemManagementPolicyAutoscalingPolicy {
+        /**
+         * (Updatable) Specifies whether autoscaling policy evaluation is enabled for the database system.
+         */
+        isEnabled: pulumi.Input<boolean>;
+        /**
+         * (Updatable) Autoscaling targets configured for the database system. The service supports the READ_REPLICAS scaling target.
+         */
+        targets: pulumi.Input<pulumi.Input<inputs.Psql.DbSystemManagementPolicyAutoscalingPolicyTarget>[]>;
+    }
+
+    export interface DbSystemManagementPolicyAutoscalingPolicyTarget {
+        /**
+         * (Updatable) Minimum and maximum read replica capacity for an autoscaling target. All read replicas, including customer-created replicas, count toward these bounds. The minimum count must not exceed the maximum count.
+         */
+        capacity: pulumi.Input<inputs.Psql.DbSystemManagementPolicyAutoscalingPolicyTargetCapacity>;
+        /**
+         * (Updatable) Threshold and scheduled policies for this target. Each supported metric (`CPU_UTILIZATION` or `DATABASE_CONNECTIONS`) can have one threshold policy. On update, this list replaces the existing policies. Remove all `policies` blocks from the configured target to clear its policies and stop scaling actions.
+         */
+        policies?: pulumi.Input<pulumi.Input<inputs.Psql.DbSystemManagementPolicyAutoscalingPolicyTargetPolicy>[] | undefined>;
+        /**
+         * (Updatable) The database system resource dimension that is autoscaled.
+         */
+        scalingTarget: pulumi.Input<string>;
+    }
+
+    export interface DbSystemManagementPolicyAutoscalingPolicyTargetCapacity {
+        /**
+         * (Updatable) The maximum read replica capacity used for future autoscaling actions. A database system may already have more read replicas than this value; in that case, autoscaling does not add replicas while the current count is at or above the maximum. Scale-in removes only autoscaling-created replicas and never removes customer-created replicas.
+         */
+        maximumCount: pulumi.Input<number>;
+        /**
+         * (Updatable) The minimum read replica count for this target. Autoscaling does not scale in below this count.
+         */
+        minimumCount: pulumi.Input<number>;
+    }
+
+    export interface DbSystemManagementPolicyAutoscalingPolicyTargetPolicy {
+        /**
+         * (Updatable) A user-friendly name for the autoscaling policy.
+         */
+        displayName?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) The cron schedule for a point-in-time autoscaling action.
+         */
+        executionSchedule?: pulumi.Input<inputs.Psql.DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule | undefined>;
+        /**
+         * (Updatable) Specifies whether this target policy is evaluated. The policy is effective only when both this value and the parent autoscaling policy's isEnabled value are true.
+         */
+        isEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * (Updatable) A service-defined read replica metric evaluated by a threshold autoscaling policy.
+         */
+        metric?: pulumi.Input<inputs.Psql.DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric | undefined>;
+        /**
+         * (Updatable) The type of autoscaling policy: `SCHEDULED` or `THRESHOLD`.
+         */
+        policyType: pulumi.Input<string>;
+        /**
+         * (Updatable) Direction-specific threshold rules for this policy. Exactly one SCALE_OUT rule is required and one SCALE_IN rule is optional. Duplicate directions are not allowed. When both rules are present, the SCALE_IN threshold must be strictly less than the SCALE_OUT threshold. Scheduled policies do not use rules.
+         */
+        rules?: pulumi.Input<pulumi.Input<inputs.Psql.DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule>[] | undefined>;
+        /**
+         * (Updatable) The read replica count applied when this policy fires. The value must be within the target's configured minimumCount and maximumCount, inclusive.
+         */
+        targetCapacity?: pulumi.Input<number | undefined>;
+    }
+
+    export interface DbSystemManagementPolicyAutoscalingPolicyTargetPolicyExecutionSchedule {
+        /**
+         * (Updatable) A Quartz cron expression that defines when the scheduled policy fires.
+         */
+        expression?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) The IANA time zone identifier used to evaluate the expression. Defaults to UTC on creation. When omitted on update, retains the existing timezone for a policy uniquely matched by type and display name. Specify it explicitly when adding, renaming, or reordering policies that cannot be uniquely matched.
+         */
+        timezone?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DbSystemManagementPolicyAutoscalingPolicyTargetPolicyMetric {
+        /**
+         * (Updatable) The predefined read replica metric evaluated by the threshold policy.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) The metric source. Currently supports only `PREDEFINED`, meaning a service-defined PostgreSQL metric.
+         */
+        source?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DbSystemManagementPolicyAutoscalingPolicyTargetPolicyRule {
+        /**
+         * (Updatable) The number of read replicas to add or remove when this rule fires.
+         */
+        adjustmentCount?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) The direction-specific interval after a successful scaling workflow during which this rule cannot trigger another action. Cooldown in one direction does not block the other direction, and scheduled policies do not use cooldown.
+         */
+        coolDownInSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) The direction in which read replica capacity changes when this rule fires.
+         */
+        direction?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) The duration for which the threshold condition must remain true before the rule is eligible to fire. This duration maps to the Oracle Cloud Infrastructure Monitoring alarm pending duration.
+         */
+        evaluationWindowInSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) The comparison applied between the metric value and threshold.
+         */
+        operator?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) The metric value at which this rule becomes eligible to fire.
+         */
+        threshold?: pulumi.Input<number | undefined>;
     }
 
     export interface DbSystemManagementPolicyBackupPolicy {
@@ -100413,6 +100644,18 @@ export namespace Queue {
 }
 
 export namespace RecoveryMod {
+    export interface GetProtectedDatabaseAnalyticsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetProtectedDatabaseAnalyticsFilterArgs {
+        name: pulumi.Input<string>;
+        regex?: pulumi.Input<boolean | undefined>;
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
     export interface GetProtectedDatabasesFilter {
         name: string;
         regex?: boolean;
@@ -100595,7 +100838,7 @@ export namespace Redis {
 
     export interface OciCacheConfigSetConfigurationDetails {
         /**
-         * List of ConfigurationInfo objects.
+         * Set of ConfigurationInfo objects. Item ordering is not significant.
          */
         items: pulumi.Input<pulumi.Input<inputs.Redis.OciCacheConfigSetConfigurationDetailsItem>[]>;
     }

@@ -309,18 +309,32 @@ public class AuditTrail extends com.pulumi.resources.CustomResource {
         return this.systemTags;
     }
     /**
-     * The OCID of the Data Safe target for which the audit trail is created.
+     * The OCID of the target database or target database group for which the audit trail is created.
      * 
      */
     @Export(name="targetId", refs={String.class}, tree="[0]")
     private Output<String> targetId;
 
     /**
-     * @return The OCID of the Data Safe target for which the audit trail is created.
+     * @return The OCID of the target database or target database group for which the audit trail is created.
      * 
      */
     public Output<String> targetId() {
         return this.targetId;
+    }
+    /**
+     * The resource type that is represented by the audit trail.
+     * 
+     */
+    @Export(name="targetType", refs={String.class}, tree="[0]")
+    private Output<String> targetType;
+
+    /**
+     * @return The resource type that is represented by the audit trail.
+     * 
+     */
+    public Output<String> targetType() {
+        return this.targetType;
     }
     /**
      * The date and time the audit trail was created, in the format defined by RFC3339.

@@ -5,6 +5,7 @@ package com.pulumi.oci.Psql.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.oci.Psql.inputs.DbSystemManagementPolicyAutoscalingPolicyArgs;
 import com.pulumi.oci.Psql.inputs.DbSystemManagementPolicyBackupPolicyArgs;
 import com.pulumi.oci.Psql.inputs.DbSystemManagementPolicyPitrPolicyArgs;
 import java.lang.String;
@@ -16,6 +17,21 @@ import javax.annotation.Nullable;
 public final class DbSystemManagementPolicyArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final DbSystemManagementPolicyArgs Empty = new DbSystemManagementPolicyArgs();
+
+    /**
+     * (Updatable) Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration. See Read replica autoscaling for Terraform lifecycle guidance.
+     * 
+     */
+    @Import(name="autoscalingPolicy")
+    private @Nullable Output<DbSystemManagementPolicyAutoscalingPolicyArgs> autoscalingPolicy;
+
+    /**
+     * @return (Updatable) Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration. See Read replica autoscaling for Terraform lifecycle guidance.
+     * 
+     */
+    public Optional<Output<DbSystemManagementPolicyAutoscalingPolicyArgs>> autoscalingPolicy() {
+        return Optional.ofNullable(this.autoscalingPolicy);
+    }
 
     /**
      * (Updatable) PostgreSQL database system backup policy.
@@ -69,6 +85,7 @@ public final class DbSystemManagementPolicyArgs extends com.pulumi.resources.Res
     private DbSystemManagementPolicyArgs() {}
 
     private DbSystemManagementPolicyArgs(DbSystemManagementPolicyArgs $) {
+        this.autoscalingPolicy = $.autoscalingPolicy;
         this.backupPolicy = $.backupPolicy;
         this.maintenanceWindowStart = $.maintenanceWindowStart;
         this.pitrPolicy = $.pitrPolicy;
@@ -90,6 +107,27 @@ public final class DbSystemManagementPolicyArgs extends com.pulumi.resources.Res
 
         public Builder(DbSystemManagementPolicyArgs defaults) {
             $ = new DbSystemManagementPolicyArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param autoscalingPolicy (Updatable) Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration. See Read replica autoscaling for Terraform lifecycle guidance.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoscalingPolicy(@Nullable Output<DbSystemManagementPolicyAutoscalingPolicyArgs> autoscalingPolicy) {
+            $.autoscalingPolicy = autoscalingPolicy;
+            return this;
+        }
+
+        /**
+         * @param autoscalingPolicy (Updatable) Autoscaling configuration for the database system. Autoscaling evaluates only when this policy and the applicable target policy are enabled. Disabling this policy preserves the configured targets and target policies. The database system reader endpoint must already be enabled or be enabled in the same create or update request before autoscaling can be enabled. When supplied in an update, this object replaces the existing autoscaling configuration. See Read replica autoscaling for Terraform lifecycle guidance.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoscalingPolicy(DbSystemManagementPolicyAutoscalingPolicyArgs autoscalingPolicy) {
+            return autoscalingPolicy(Output.of(autoscalingPolicy));
         }
 
         /**

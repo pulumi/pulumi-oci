@@ -33,6 +33,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Listener{}
 	case "oci:LoadBalancer/loadBalancer:LoadBalancer":
 		r = &LoadBalancer{}
+	case "oci:LoadBalancer/loadBalancerIcmpConfig:LoadBalancerIcmpConfig":
+		r = &LoadBalancerIcmpConfig{}
 	case "oci:LoadBalancer/loadBalancerRoutingPolicy:LoadBalancerRoutingPolicy":
 		r = &LoadBalancerRoutingPolicy{}
 	case "oci:LoadBalancer/pathRouteSet:PathRouteSet":
@@ -82,6 +84,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"oci",
 		"LoadBalancer/loadBalancer",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"oci",
+		"LoadBalancer/loadBalancerIcmpConfig",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

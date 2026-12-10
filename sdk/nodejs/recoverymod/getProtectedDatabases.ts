@@ -21,7 +21,9 @@ import * as utilities from "../utilities";
  *     backupCloudLocation: protectedDatabaseBackupCloudLocation,
  *     compartmentId: compartmentId,
  *     displayName: protectedDatabaseDisplayName,
+ *     health: protectedDatabaseHealth,
  *     id: protectedDatabaseId,
+ *     isRedoLogsEnabled: protectedDatabaseIsRedoLogsEnabled,
  *     protectionPolicyId: testProtectionPolicy.id,
  *     recoveryServiceSubnetId: testRecoveryServiceSubnet.id,
  *     state: protectedDatabaseState,
@@ -35,7 +37,9 @@ export function getProtectedDatabases(args?: GetProtectedDatabasesArgs, opts?: p
         "compartmentId": args.compartmentId,
         "displayName": args.displayName,
         "filters": args.filters,
+        "health": args.health,
         "id": args.id,
+        "isRedoLogsEnabled": args.isRedoLogsEnabled,
         "protectionPolicyId": args.protectionPolicyId,
         "recoveryServiceSubnetId": args.recoveryServiceSubnetId,
         "state": args.state,
@@ -56,9 +60,17 @@ export interface GetProtectedDatabasesArgs {
     displayName?: string;
     filters?: inputs.RecoveryMod.GetProtectedDatabasesFilter[];
     /**
+     * A filter to return only the resources that match the specified health.
+     */
+    health?: string;
+    /**
      * The protected database OCID.
      */
     id?: string;
+    /**
+     * Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
+     */
+    isRedoLogsEnabled?: boolean;
     /**
      * The protection policy OCID.
      */
@@ -87,9 +99,17 @@ export interface GetProtectedDatabasesResult {
     readonly displayName?: string;
     readonly filters?: outputs.RecoveryMod.GetProtectedDatabasesFilter[];
     /**
+     * Indicates the protection status of the database.
+     */
+    readonly health?: string;
+    /**
      * The OCID of the protected database.
      */
     readonly id?: string;
+    /**
+     * The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+     */
+    readonly isRedoLogsEnabled?: boolean;
     /**
      * The list of protected_database_collection.
      */
@@ -122,7 +142,9 @@ export interface GetProtectedDatabasesResult {
  *     backupCloudLocation: protectedDatabaseBackupCloudLocation,
  *     compartmentId: compartmentId,
  *     displayName: protectedDatabaseDisplayName,
+ *     health: protectedDatabaseHealth,
  *     id: protectedDatabaseId,
+ *     isRedoLogsEnabled: protectedDatabaseIsRedoLogsEnabled,
  *     protectionPolicyId: testProtectionPolicy.id,
  *     recoveryServiceSubnetId: testRecoveryServiceSubnet.id,
  *     state: protectedDatabaseState,
@@ -136,7 +158,9 @@ export function getProtectedDatabasesOutput(args?: GetProtectedDatabasesOutputAr
         "compartmentId": args.compartmentId,
         "displayName": args.displayName,
         "filters": args.filters,
+        "health": args.health,
         "id": args.id,
+        "isRedoLogsEnabled": args.isRedoLogsEnabled,
         "protectionPolicyId": args.protectionPolicyId,
         "recoveryServiceSubnetId": args.recoveryServiceSubnetId,
         "state": args.state,
@@ -157,9 +181,17 @@ export interface GetProtectedDatabasesOutputArgs {
     displayName?: pulumi.Input<string | undefined>;
     filters?: pulumi.Input<pulumi.Input<inputs.RecoveryMod.GetProtectedDatabasesFilterArgs>[] | undefined>;
     /**
+     * A filter to return only the resources that match the specified health.
+     */
+    health?: pulumi.Input<string | undefined>;
+    /**
      * The protected database OCID.
      */
     id?: pulumi.Input<string | undefined>;
+    /**
+     * Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
+     */
+    isRedoLogsEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * The protection policy OCID.
      */

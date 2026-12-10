@@ -228,7 +228,7 @@ namespace Pulumi.Oci.RecoveryMod
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned.
+        /// In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
         /// </summary>
         public readonly bool? MustEnforceCloudLocality;
         public readonly string? Owner;

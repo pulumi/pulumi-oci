@@ -164,7 +164,7 @@ class _AutonomousDatabaseBackupState:
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         :param pulumi.Input[_builtins.float] size_in_tbs: The backup size in terrabytes (TB).
-        :param pulumi.Input[Sequence[pulumi.Input['AutonomousDatabaseBackupSourceDatabaseDetailArgs']]] source_database_details: Source Autonomous Database details.
+        :param pulumi.Input[Sequence[pulumi.Input['AutonomousDatabaseBackupSourceDatabaseDetailArgs']]] source_database_details: Source Autonomous AI Database details.
         :param pulumi.Input[_builtins.str] state: The current state of the backup.
         :param pulumi.Input[_builtins.str] time_available_till: Timestamp until when the backup will be available
         :param pulumi.Input[_builtins.str] time_ended: The date and time the backup completed.
@@ -446,7 +446,7 @@ class _AutonomousDatabaseBackupState:
     @pulumi.getter(name="sourceDatabaseDetails")
     def source_database_details(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AutonomousDatabaseBackupSourceDatabaseDetailArgs']]]]:
         """
-        Source Autonomous Database details.
+        Source Autonomous AI Database details.
         """
         return pulumi.get(self, "source_database_details")
 
@@ -759,7 +759,7 @@ class AutonomousDatabaseBackup(pulumi.CustomResource):
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         :param pulumi.Input[_builtins.float] size_in_tbs: The backup size in terrabytes (TB).
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AutonomousDatabaseBackupSourceDatabaseDetailArgs', 'AutonomousDatabaseBackupSourceDatabaseDetailArgsDict', 'outputs.AutonomousDatabaseBackupSourceDatabaseDetail']]]] source_database_details: Source Autonomous Database details.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AutonomousDatabaseBackupSourceDatabaseDetailArgs', 'AutonomousDatabaseBackupSourceDatabaseDetailArgsDict', 'outputs.AutonomousDatabaseBackupSourceDatabaseDetail']]]] source_database_details: Source Autonomous AI Database details.
         :param pulumi.Input[_builtins.str] state: The current state of the backup.
         :param pulumi.Input[_builtins.str] time_available_till: Timestamp until when the backup will be available
         :param pulumi.Input[_builtins.str] time_ended: The date and time the backup completed.
@@ -1005,7 +1005,7 @@ class AutonomousDatabaseBackup(pulumi.CustomResource):
     @pulumi.getter(name="sourceDatabaseDetails")
     def source_database_details(self) -> pulumi.Output[Sequence['outputs.AutonomousDatabaseBackupSourceDatabaseDetail']]:
         """
-        Source Autonomous Database details.
+        Source Autonomous AI Database details.
         """
         return pulumi.get(self, "source_database_details")
 

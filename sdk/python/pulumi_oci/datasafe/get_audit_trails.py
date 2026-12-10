@@ -28,7 +28,7 @@ class GetAuditTrailsResult:
     """
     A collection of values returned by getAuditTrails.
     """
-    def __init__(__self__, access_level=None, audit_trail_collections=None, audit_trail_id=None, compartment_id=None, compartment_id_in_subtree=None, display_name=None, filters=None, id=None, state=None, status=None, target_database_group_id=None, target_id=None):
+    def __init__(__self__, access_level=None, audit_trail_collections=None, audit_trail_id=None, compartment_id=None, compartment_id_in_subtree=None, display_name=None, filters=None, id=None, state=None, status=None, target_database_group_id=None, target_id=None, target_type=None):
         if access_level and not isinstance(access_level, str):
             raise TypeError("Expected argument 'access_level' to be a str")
         pulumi.set(__self__, "access_level", access_level)
@@ -65,6 +65,9 @@ class GetAuditTrailsResult:
         if target_id and not isinstance(target_id, str):
             raise TypeError("Expected argument 'target_id' to be a str")
         pulumi.set(__self__, "target_id", target_id)
+        if target_type and not isinstance(target_type, str):
+            raise TypeError("Expected argument 'target_type' to be a str")
+        pulumi.set(__self__, "target_type", target_type)
 
     @_builtins.property
     @pulumi.getter(name="accessLevel")
@@ -143,9 +146,17 @@ class GetAuditTrailsResult:
     @pulumi.getter(name="targetId")
     def target_id(self) -> Optional[_builtins.str]:
         """
-        The OCID of the Data Safe target for which the audit trail is created.
+        The OCID of the target database or target database group for which the audit trail is created.
         """
         return pulumi.get(self, "target_id")
+
+    @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> Optional[_builtins.str]:
+        """
+        The resource type that is represented by the audit trail.
+        """
+        return pulumi.get(self, "target_type")
 
 
 class AwaitableGetAuditTrailsResult(GetAuditTrailsResult):
@@ -165,7 +176,8 @@ class AwaitableGetAuditTrailsResult(GetAuditTrailsResult):
             state=self.state,
             status=self.status,
             target_database_group_id=self.target_database_group_id,
-            target_id=self.target_id)
+            target_id=self.target_id,
+            target_type=self.target_type)
 
 
 def get_audit_trails(access_level: Optional[_builtins.str] = None,
@@ -178,6 +190,7 @@ def get_audit_trails(access_level: Optional[_builtins.str] = None,
                      status: Optional[_builtins.str] = None,
                      target_database_group_id: Optional[_builtins.str] = None,
                      target_id: Optional[_builtins.str] = None,
+                     target_type: Optional[_builtins.str] = None,
                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAuditTrailsResult:
     """
     This data source provides the list of Audit Trails in Oracle Cloud Infrastructure Data Safe service.
@@ -211,7 +224,8 @@ def get_audit_trails(access_level: Optional[_builtins.str] = None,
         state=audit_trail_state,
         status=audit_trail_status,
         target_database_group_id=test_target_database_group["id"],
-        target_id=test_target["id"])
+        target_id=test_target["id"],
+        target_type=audit_trail_target_type)
     ```
 
 
@@ -224,6 +238,7 @@ def get_audit_trails(access_level: Optional[_builtins.str] = None,
     :param _builtins.str status: A optional filter to return only resources that match the specified sub-state of audit trail.
     :param _builtins.str target_database_group_id: A filter to return the target database group that matches the specified OCID.
     :param _builtins.str target_id: A filter to return only items related to a specific target OCID.
+    :param _builtins.str target_type: An optional filter to return audit trails for the specified target type.
     """
     __args__ = dict()
     __args__['accessLevel'] = access_level
@@ -236,6 +251,7 @@ def get_audit_trails(access_level: Optional[_builtins.str] = None,
     __args__['status'] = status
     __args__['targetDatabaseGroupId'] = target_database_group_id
     __args__['targetId'] = target_id
+    __args__['targetType'] = target_type
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('oci:DataSafe/getAuditTrails:getAuditTrails', __args__, opts=opts, typ=GetAuditTrailsResult).value
 
@@ -251,7 +267,8 @@ def get_audit_trails(access_level: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         status=pulumi.get(__ret__, 'status'),
         target_database_group_id=pulumi.get(__ret__, 'target_database_group_id'),
-        target_id=pulumi.get(__ret__, 'target_id'))
+        target_id=pulumi.get(__ret__, 'target_id'),
+        target_type=pulumi.get(__ret__, 'target_type'))
 def get_audit_trails_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                             audit_trail_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -262,6 +279,7 @@ def get_audit_trails_output(access_level: pulumi.Input[Optional[Optional[_builti
                             status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                             target_database_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                             target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            target_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAuditTrailsResult]:
     """
     This data source provides the list of Audit Trails in Oracle Cloud Infrastructure Data Safe service.
@@ -295,7 +313,8 @@ def get_audit_trails_output(access_level: pulumi.Input[Optional[Optional[_builti
         state=audit_trail_state,
         status=audit_trail_status,
         target_database_group_id=test_target_database_group["id"],
-        target_id=test_target["id"])
+        target_id=test_target["id"],
+        target_type=audit_trail_target_type)
     ```
 
 
@@ -308,6 +327,7 @@ def get_audit_trails_output(access_level: pulumi.Input[Optional[Optional[_builti
     :param _builtins.str status: A optional filter to return only resources that match the specified sub-state of audit trail.
     :param _builtins.str target_database_group_id: A filter to return the target database group that matches the specified OCID.
     :param _builtins.str target_id: A filter to return only items related to a specific target OCID.
+    :param _builtins.str target_type: An optional filter to return audit trails for the specified target type.
     """
     __args__ = dict()
     __args__['accessLevel'] = access_level
@@ -320,6 +340,7 @@ def get_audit_trails_output(access_level: pulumi.Input[Optional[Optional[_builti
     __args__['status'] = status
     __args__['targetDatabaseGroupId'] = target_database_group_id
     __args__['targetId'] = target_id
+    __args__['targetType'] = target_type
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('oci:DataSafe/getAuditTrails:getAuditTrails', __args__, opts=opts, typ=GetAuditTrailsResult)
     return __ret__.apply(lambda __response__: GetAuditTrailsResult(
@@ -334,4 +355,5 @@ def get_audit_trails_output(access_level: pulumi.Input[Optional[Optional[_builti
         state=pulumi.get(__response__, 'state'),
         status=pulumi.get(__response__, 'status'),
         target_database_group_id=pulumi.get(__response__, 'target_database_group_id'),
-        target_id=pulumi.get(__response__, 'target_id')))
+        target_id=pulumi.get(__response__, 'target_id'),
+        target_type=pulumi.get(__response__, 'target_type')))

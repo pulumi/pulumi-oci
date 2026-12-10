@@ -77,14 +77,14 @@ class DbSystemArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] description: (Updatable) A user-provided description of a database system.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        :param pulumi.Input[_builtins.int] instance_count: Count of database instances nodes to be created in the database system.
+        :param pulumi.Input[_builtins.int] instance_count: Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
         :param pulumi.Input[_builtins.int] instance_memory_size_in_gbs: (Updatable) The total amount of memory available to each database instance node, in gigabytes.
         :param pulumi.Input[_builtins.int] instance_ocpu_count: (Updatable) The total number of OCPUs available to each database instance node.
         :param pulumi.Input[Sequence[pulumi.Input['DbSystemInstancesDetailArgs']]] instances_details: Details of database instances nodes to be created. This parameter is optional. If specified, its size must match `instanceCount`.
         :param pulumi.Input['DbSystemKerberosAuthDetailsArgs'] kerberos_auth_details: Kerberos Authentication details for the database system.
         :param pulumi.Input['DbSystemManagementPolicyArgs'] management_policy: (Updatable) PostgreSQL database system management policy update details.
         :param pulumi.Input['DbSystemOdspInsightDetailsArgs'] odsp_insight_details: (Updatable) ODSP Insight details for the database system.
-        :param pulumi.Input[Sequence[pulumi.Input['DbSystemPatchOperationArgs']]] patch_operations: (Updatable) For adding and removing from read replica database instances. Please remove the patch_operations after it is applied. Update the instance_count arrodrandly. Cannot be specified when creating the resource.
+        :param pulumi.Input[Sequence[pulumi.Input['DbSystemPatchOperationArgs']]] patch_operations: (Updatable) Adds or removes read replica instances. Update `instance_count` accordingly and remove `patch_operations` after applying. `instance_count` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
         :param pulumi.Input['DbSystemReplicationConfigArgs'] replication_config: (Updatable) Details of the replication configuration that is applicable when database system gets the  PRIMARY_DB_SYSTEM role.
                
                This configuration does not have any effect on database systems with other roles.
@@ -329,7 +329,7 @@ class DbSystemArgs:
     @pulumi.getter(name="instanceCount")
     def instance_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Count of database instances nodes to be created in the database system.
+        Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
         """
         return pulumi.get(self, "instance_count")
 
@@ -413,7 +413,7 @@ class DbSystemArgs:
     @pulumi.getter(name="patchOperations")
     def patch_operations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbSystemPatchOperationArgs']]]]:
         """
-        (Updatable) For adding and removing from read replica database instances. Please remove the patch_operations after it is applied. Update the instance_count arrodrandly. Cannot be specified when creating the resource.
+        (Updatable) Adds or removes read replica instances. Update `instance_count` accordingly and remove `patch_operations` after applying. `instance_count` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
         """
         return pulumi.get(self, "patch_operations")
 
@@ -539,7 +539,7 @@ class _DbSystemState:
         :param pulumi.Input[_builtins.str] description: (Updatable) A user-provided description of a database system.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) A user-friendly display name for the database system. Avoid entering confidential information.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        :param pulumi.Input[_builtins.int] instance_count: Count of database instances nodes to be created in the database system.
+        :param pulumi.Input[_builtins.int] instance_count: Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
         :param pulumi.Input[_builtins.int] instance_memory_size_in_gbs: (Updatable) The total amount of memory available to each database instance node, in gigabytes.
         :param pulumi.Input[_builtins.int] instance_ocpu_count: (Updatable) The total number of OCPUs available to each database instance node.
         :param pulumi.Input[Sequence[pulumi.Input['DbSystemInstanceArgs']]] instances: The list of instances, or nodes, in the database system.
@@ -549,7 +549,7 @@ class _DbSystemState:
         :param pulumi.Input['DbSystemManagementPolicyArgs'] management_policy: (Updatable) PostgreSQL database system management policy update details.
         :param pulumi.Input['DbSystemNetworkDetailsArgs'] network_details: (Updatable) Network details for the database system.
         :param pulumi.Input['DbSystemOdspInsightDetailsArgs'] odsp_insight_details: (Updatable) ODSP Insight details for the database system.
-        :param pulumi.Input[Sequence[pulumi.Input['DbSystemPatchOperationArgs']]] patch_operations: (Updatable) For adding and removing from read replica database instances. Please remove the patch_operations after it is applied. Update the instance_count arrodrandly. Cannot be specified when creating the resource.
+        :param pulumi.Input[Sequence[pulumi.Input['DbSystemPatchOperationArgs']]] patch_operations: (Updatable) Adds or removes read replica instances. Update `instance_count` accordingly and remove `patch_operations` after applying. `instance_count` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
         :param pulumi.Input['DbSystemReplicationConfigArgs'] replication_config: (Updatable) Details of the replication configuration that is applicable when database system gets the  PRIMARY_DB_SYSTEM role.
                
                This configuration does not have any effect on database systems with other roles.
@@ -796,7 +796,7 @@ class _DbSystemState:
     @pulumi.getter(name="instanceCount")
     def instance_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Count of database instances nodes to be created in the database system.
+        Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
         """
         return pulumi.get(self, "instance_count")
 
@@ -916,7 +916,7 @@ class _DbSystemState:
     @pulumi.getter(name="patchOperations")
     def patch_operations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbSystemPatchOperationArgs']]]]:
         """
-        (Updatable) For adding and removing from read replica database instances. Please remove the patch_operations after it is applied. Update the instance_count arrodrandly. Cannot be specified when creating the resource.
+        (Updatable) Adds or removes read replica instances. Update `instance_count` accordingly and remove `patch_operations` after applying. `instance_count` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
         """
         return pulumi.get(self, "patch_operations")
 
@@ -1138,7 +1138,7 @@ class DbSystem(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: (Updatable) A user-provided description of a database system.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) A user-friendly display name for the database system. Avoid entering confidential information.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        :param pulumi.Input[_builtins.int] instance_count: Count of database instances nodes to be created in the database system.
+        :param pulumi.Input[_builtins.int] instance_count: Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
         :param pulumi.Input[_builtins.int] instance_memory_size_in_gbs: (Updatable) The total amount of memory available to each database instance node, in gigabytes.
         :param pulumi.Input[_builtins.int] instance_ocpu_count: (Updatable) The total number of OCPUs available to each database instance node.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DbSystemInstancesDetailArgs', 'DbSystemInstancesDetailArgsDict', 'outputs.DbSystemInstancesDetail']]]] instances_details: Details of database instances nodes to be created. This parameter is optional. If specified, its size must match `instanceCount`.
@@ -1146,7 +1146,7 @@ class DbSystem(pulumi.CustomResource):
         :param pulumi.Input[Union['DbSystemManagementPolicyArgs', 'DbSystemManagementPolicyArgsDict', 'outputs.DbSystemManagementPolicy']] management_policy: (Updatable) PostgreSQL database system management policy update details.
         :param pulumi.Input[Union['DbSystemNetworkDetailsArgs', 'DbSystemNetworkDetailsArgsDict', 'outputs.DbSystemNetworkDetails']] network_details: (Updatable) Network details for the database system.
         :param pulumi.Input[Union['DbSystemOdspInsightDetailsArgs', 'DbSystemOdspInsightDetailsArgsDict', 'outputs.DbSystemOdspInsightDetails']] odsp_insight_details: (Updatable) ODSP Insight details for the database system.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DbSystemPatchOperationArgs', 'DbSystemPatchOperationArgsDict', 'outputs.DbSystemPatchOperation']]]] patch_operations: (Updatable) For adding and removing from read replica database instances. Please remove the patch_operations after it is applied. Update the instance_count arrodrandly. Cannot be specified when creating the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbSystemPatchOperationArgs', 'DbSystemPatchOperationArgsDict', 'outputs.DbSystemPatchOperation']]]] patch_operations: (Updatable) Adds or removes read replica instances. Update `instance_count` accordingly and remove `patch_operations` after applying. `instance_count` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
         :param pulumi.Input[Union['DbSystemReplicationConfigArgs', 'DbSystemReplicationConfigArgsDict', 'outputs.DbSystemReplicationConfig']] replication_config: (Updatable) Details of the replication configuration that is applicable when database system gets the  PRIMARY_DB_SYSTEM role.
                
                This configuration does not have any effect on database systems with other roles.
@@ -1355,7 +1355,7 @@ class DbSystem(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: (Updatable) A user-provided description of a database system.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) A user-friendly display name for the database system. Avoid entering confidential information.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        :param pulumi.Input[_builtins.int] instance_count: Count of database instances nodes to be created in the database system.
+        :param pulumi.Input[_builtins.int] instance_count: Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
         :param pulumi.Input[_builtins.int] instance_memory_size_in_gbs: (Updatable) The total amount of memory available to each database instance node, in gigabytes.
         :param pulumi.Input[_builtins.int] instance_ocpu_count: (Updatable) The total number of OCPUs available to each database instance node.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DbSystemInstanceArgs', 'DbSystemInstanceArgsDict', 'outputs.DbSystemInstance']]]] instances: The list of instances, or nodes, in the database system.
@@ -1365,7 +1365,7 @@ class DbSystem(pulumi.CustomResource):
         :param pulumi.Input[Union['DbSystemManagementPolicyArgs', 'DbSystemManagementPolicyArgsDict', 'outputs.DbSystemManagementPolicy']] management_policy: (Updatable) PostgreSQL database system management policy update details.
         :param pulumi.Input[Union['DbSystemNetworkDetailsArgs', 'DbSystemNetworkDetailsArgsDict', 'outputs.DbSystemNetworkDetails']] network_details: (Updatable) Network details for the database system.
         :param pulumi.Input[Union['DbSystemOdspInsightDetailsArgs', 'DbSystemOdspInsightDetailsArgsDict', 'outputs.DbSystemOdspInsightDetails']] odsp_insight_details: (Updatable) ODSP Insight details for the database system.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DbSystemPatchOperationArgs', 'DbSystemPatchOperationArgsDict', 'outputs.DbSystemPatchOperation']]]] patch_operations: (Updatable) For adding and removing from read replica database instances. Please remove the patch_operations after it is applied. Update the instance_count arrodrandly. Cannot be specified when creating the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbSystemPatchOperationArgs', 'DbSystemPatchOperationArgsDict', 'outputs.DbSystemPatchOperation']]]] patch_operations: (Updatable) Adds or removes read replica instances. Update `instance_count` accordingly and remove `patch_operations` after applying. `instance_count` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
         :param pulumi.Input[Union['DbSystemReplicationConfigArgs', 'DbSystemReplicationConfigArgsDict', 'outputs.DbSystemReplicationConfig']] replication_config: (Updatable) Details of the replication configuration that is applicable when database system gets the  PRIMARY_DB_SYSTEM role.
                
                This configuration does not have any effect on database systems with other roles.
@@ -1609,7 +1609,7 @@ class DbSystem(pulumi.CustomResource):
     @pulumi.getter(name="instanceCount")
     def instance_count(self) -> pulumi.Output[_builtins.int]:
         """
-        Count of database instances nodes to be created in the database system.
+        Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
         """
         return pulumi.get(self, "instance_count")
 
@@ -1689,7 +1689,7 @@ class DbSystem(pulumi.CustomResource):
     @pulumi.getter(name="patchOperations")
     def patch_operations(self) -> pulumi.Output[Optional[Sequence['outputs.DbSystemPatchOperation']]]:
         """
-        (Updatable) For adding and removing from read replica database instances. Please remove the patch_operations after it is applied. Update the instance_count arrodrandly. Cannot be specified when creating the resource.
+        (Updatable) Adds or removes read replica instances. Update `instance_count` accordingly and remove `patch_operations` after applying. `instance_count` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
         """
         return pulumi.get(self, "patch_operations")
 

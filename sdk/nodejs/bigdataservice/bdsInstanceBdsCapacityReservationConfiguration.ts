@@ -12,6 +12,8 @@ import * as utilities from "../utilities";
  *
  * Creates a configuration between the specified BDS cluster and a BDS capacity reservation.
  *
+ * Associating a capacity reservation configuration and moving existing Compute instances are separate operations. To move an existing cluster's Compute instances into the reservations referenced by its current active configuration, increment `moveInstancesIntoCapacityReservationTrigger` on `oci.BigDataService.BdsInstance`. To move them back to on-demand capacity, increment `moveInstancesOutOfCapacityReservationTrigger` on that resource.
+ *
  * ## Example Usage
  *
  * ```typescript

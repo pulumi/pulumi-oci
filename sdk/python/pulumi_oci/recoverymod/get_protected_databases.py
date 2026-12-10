@@ -28,7 +28,7 @@ class GetProtectedDatabasesResult:
     """
     A collection of values returned by getProtectedDatabases.
     """
-    def __init__(__self__, compartment_id=None, display_name=None, filters=None, id=None, protected_database_collections=None, protection_policy_id=None, recovery_service_subnet_id=None, state=None):
+    def __init__(__self__, compartment_id=None, display_name=None, filters=None, health=None, id=None, is_redo_logs_enabled=None, protected_database_collections=None, protection_policy_id=None, recovery_service_subnet_id=None, state=None):
         if compartment_id and not isinstance(compartment_id, str):
             raise TypeError("Expected argument 'compartment_id' to be a str")
         pulumi.set(__self__, "compartment_id", compartment_id)
@@ -38,9 +38,15 @@ class GetProtectedDatabasesResult:
         if filters and not isinstance(filters, list):
             raise TypeError("Expected argument 'filters' to be a list")
         pulumi.set(__self__, "filters", filters)
+        if health and not isinstance(health, str):
+            raise TypeError("Expected argument 'health' to be a str")
+        pulumi.set(__self__, "health", health)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if is_redo_logs_enabled and not isinstance(is_redo_logs_enabled, bool):
+            raise TypeError("Expected argument 'is_redo_logs_enabled' to be a bool")
+        pulumi.set(__self__, "is_redo_logs_enabled", is_redo_logs_enabled)
         if protected_database_collections and not isinstance(protected_database_collections, list):
             raise TypeError("Expected argument 'protected_database_collections' to be a list")
         pulumi.set(__self__, "protected_database_collections", protected_database_collections)
@@ -77,11 +83,27 @@ class GetProtectedDatabasesResult:
 
     @_builtins.property
     @pulumi.getter
+    def health(self) -> Optional[_builtins.str]:
+        """
+        Indicates the protection status of the database.
+        """
+        return pulumi.get(self, "health")
+
+    @_builtins.property
+    @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
         """
         The OCID of the protected database.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="isRedoLogsEnabled")
+    def is_redo_logs_enabled(self) -> Optional[_builtins.bool]:
+        """
+        The value TRUE indicates that the protected database is configured to use Real-time data protection, and redo-data is sent from the protected database to Recovery Service. Real-time data protection substantially reduces the window of potential data loss that exists between successive archived redo log backups.
+        """
+        return pulumi.get(self, "is_redo_logs_enabled")
 
     @_builtins.property
     @pulumi.getter(name="protectedDatabaseCollections")
@@ -125,7 +147,9 @@ class AwaitableGetProtectedDatabasesResult(GetProtectedDatabasesResult):
             compartment_id=self.compartment_id,
             display_name=self.display_name,
             filters=self.filters,
+            health=self.health,
             id=self.id,
+            is_redo_logs_enabled=self.is_redo_logs_enabled,
             protected_database_collections=self.protected_database_collections,
             protection_policy_id=self.protection_policy_id,
             recovery_service_subnet_id=self.recovery_service_subnet_id,
@@ -135,7 +159,9 @@ class AwaitableGetProtectedDatabasesResult(GetProtectedDatabasesResult):
 def get_protected_databases(compartment_id: Optional[_builtins.str] = None,
                             display_name: Optional[_builtins.str] = None,
                             filters: Optional[Sequence[Union['GetProtectedDatabasesFilterArgs', 'GetProtectedDatabasesFilterArgsDict', 'outputs.GetProtectedDatabasesFilterResult']]] = None,
+                            health: Optional[_builtins.str] = None,
                             id: Optional[_builtins.str] = None,
+                            is_redo_logs_enabled: Optional[_builtins.bool] = None,
                             protection_policy_id: Optional[_builtins.str] = None,
                             recovery_service_subnet_id: Optional[_builtins.str] = None,
                             state: Optional[_builtins.str] = None,
@@ -154,7 +180,9 @@ def get_protected_databases(compartment_id: Optional[_builtins.str] = None,
     test_protected_databases = oci.recoverymod.get_protected_databases(backup_cloud_location=protected_database_backup_cloud_location,
         compartment_id=compartment_id,
         display_name=protected_database_display_name,
+        health=protected_database_health,
         id=protected_database_id,
+        is_redo_logs_enabled=protected_database_is_redo_logs_enabled,
         protection_policy_id=test_protection_policy["id"],
         recovery_service_subnet_id=test_recovery_service_subnet["id"],
         state=protected_database_state)
@@ -163,7 +191,9 @@ def get_protected_databases(compartment_id: Optional[_builtins.str] = None,
 
     :param _builtins.str compartment_id: The compartment OCID.
     :param _builtins.str display_name: A filter to return only resources that match the entire 'displayname' given.
+    :param _builtins.str health: A filter to return only the resources that match the specified health.
     :param _builtins.str id: The protected database OCID.
+    :param _builtins.bool is_redo_logs_enabled: Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
     :param _builtins.str protection_policy_id: The protection policy OCID.
     :param _builtins.str recovery_service_subnet_id: The recovery service subnet OCID.
     :param _builtins.str state: A filter to return only the resources that match the specified lifecycle state.
@@ -172,7 +202,9 @@ def get_protected_databases(compartment_id: Optional[_builtins.str] = None,
     __args__['compartmentId'] = compartment_id
     __args__['displayName'] = display_name
     __args__['filters'] = filters
+    __args__['health'] = health
     __args__['id'] = id
+    __args__['isRedoLogsEnabled'] = is_redo_logs_enabled
     __args__['protectionPolicyId'] = protection_policy_id
     __args__['recoveryServiceSubnetId'] = recovery_service_subnet_id
     __args__['state'] = state
@@ -183,7 +215,9 @@ def get_protected_databases(compartment_id: Optional[_builtins.str] = None,
         compartment_id=pulumi.get(__ret__, 'compartment_id'),
         display_name=pulumi.get(__ret__, 'display_name'),
         filters=pulumi.get(__ret__, 'filters'),
+        health=pulumi.get(__ret__, 'health'),
         id=pulumi.get(__ret__, 'id'),
+        is_redo_logs_enabled=pulumi.get(__ret__, 'is_redo_logs_enabled'),
         protected_database_collections=pulumi.get(__ret__, 'protected_database_collections'),
         protection_policy_id=pulumi.get(__ret__, 'protection_policy_id'),
         recovery_service_subnet_id=pulumi.get(__ret__, 'recovery_service_subnet_id'),
@@ -191,7 +225,9 @@ def get_protected_databases(compartment_id: Optional[_builtins.str] = None,
 def get_protected_databases_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetProtectedDatabasesFilterArgs', 'GetProtectedDatabasesFilterArgsDict', 'outputs.GetProtectedDatabasesFilterResult']]]]] = None,
+                                   health: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   is_redo_logs_enabled: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
                                    protection_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    recovery_service_subnet_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -210,7 +246,9 @@ def get_protected_databases_output(compartment_id: pulumi.Input[Optional[Optiona
     test_protected_databases = oci.recoverymod.get_protected_databases(backup_cloud_location=protected_database_backup_cloud_location,
         compartment_id=compartment_id,
         display_name=protected_database_display_name,
+        health=protected_database_health,
         id=protected_database_id,
+        is_redo_logs_enabled=protected_database_is_redo_logs_enabled,
         protection_policy_id=test_protection_policy["id"],
         recovery_service_subnet_id=test_recovery_service_subnet["id"],
         state=protected_database_state)
@@ -219,7 +257,9 @@ def get_protected_databases_output(compartment_id: pulumi.Input[Optional[Optiona
 
     :param _builtins.str compartment_id: The compartment OCID.
     :param _builtins.str display_name: A filter to return only resources that match the entire 'displayname' given.
+    :param _builtins.str health: A filter to return only the resources that match the specified health.
     :param _builtins.str id: The protected database OCID.
+    :param _builtins.bool is_redo_logs_enabled: Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
     :param _builtins.str protection_policy_id: The protection policy OCID.
     :param _builtins.str recovery_service_subnet_id: The recovery service subnet OCID.
     :param _builtins.str state: A filter to return only the resources that match the specified lifecycle state.
@@ -228,7 +268,9 @@ def get_protected_databases_output(compartment_id: pulumi.Input[Optional[Optiona
     __args__['compartmentId'] = compartment_id
     __args__['displayName'] = display_name
     __args__['filters'] = filters
+    __args__['health'] = health
     __args__['id'] = id
+    __args__['isRedoLogsEnabled'] = is_redo_logs_enabled
     __args__['protectionPolicyId'] = protection_policy_id
     __args__['recoveryServiceSubnetId'] = recovery_service_subnet_id
     __args__['state'] = state
@@ -238,7 +280,9 @@ def get_protected_databases_output(compartment_id: pulumi.Input[Optional[Optiona
         compartment_id=pulumi.get(__response__, 'compartment_id'),
         display_name=pulumi.get(__response__, 'display_name'),
         filters=pulumi.get(__response__, 'filters'),
+        health=pulumi.get(__response__, 'health'),
         id=pulumi.get(__response__, 'id'),
+        is_redo_logs_enabled=pulumi.get(__response__, 'is_redo_logs_enabled'),
         protected_database_collections=pulumi.get(__response__, 'protected_database_collections'),
         protection_policy_id=pulumi.get(__response__, 'protection_policy_id'),
         recovery_service_subnet_id=pulumi.get(__response__, 'recovery_service_subnet_id'),

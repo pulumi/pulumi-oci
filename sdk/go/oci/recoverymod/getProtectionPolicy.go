@@ -66,7 +66,7 @@ type LookupProtectionPolicyResult struct {
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// A user provided name for the protection policy.
 	DisplayName string `pulumi:"displayName"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// The protection policy OCID.
 	Id string `pulumi:"id"`
@@ -74,7 +74,7 @@ type LookupProtectionPolicyResult struct {
 	IsPredefinedPolicy bool `pulumi:"isPredefinedPolicy"`
 	// Detailed description about the current lifecycle state of the protection policy. For example, it can be used to provide actionable information for a resource in a Failed state.
 	LifecycleDetails string `pulumi:"lifecycleDetails"`
-	// Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned.
+	// In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
 	MustEnforceCloudLocality bool `pulumi:"mustEnforceCloudLocality"`
 	// An RFC3339 formatted datetime string that specifies the exact date and time for the retention lock to take effect and permanently lock the retention period defined in the policy.
 	PolicyLockedDateTime string `pulumi:"policyLockedDateTime"`
@@ -139,7 +139,7 @@ func (o LookupProtectionPolicyResultOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupProtectionPolicyResult) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 func (o LookupProtectionPolicyResultOutput) FreeformTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupProtectionPolicyResult) map[string]string { return v.FreeformTags }).(pulumi.StringMapOutput)
 }
@@ -159,7 +159,7 @@ func (o LookupProtectionPolicyResultOutput) LifecycleDetails() pulumi.StringOutp
 	return o.ApplyT(func(v LookupProtectionPolicyResult) string { return v.LifecycleDetails }).(pulumi.StringOutput)
 }
 
-// Indicates whether the protection policy enforces Recovery Service to retain backups in the same cloud service environment where your Oracle Database is provisioned.
+// In a multicloud environment, this parameter indicates whether backups must be stored in the same cloud location where the database is provisioned.
 func (o LookupProtectionPolicyResultOutput) MustEnforceCloudLocality() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupProtectionPolicyResult) bool { return v.MustEnforceCloudLocality }).(pulumi.BoolOutput)
 }

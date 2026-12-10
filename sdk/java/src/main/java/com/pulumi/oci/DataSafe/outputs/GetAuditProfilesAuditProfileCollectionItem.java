@@ -57,6 +57,11 @@ public final class GetAuditProfilesAuditProfileCollectionItem {
      */
     private String id;
     /**
+     * @return Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+     * 
+     */
+    private Boolean isAuditTrailCollectionContinuedAfterMemberRemoval;
+    /**
      * @return Indicates whether audit paid usage settings specified at the target database level override both the global settings and the target group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
      * 
      */
@@ -193,6 +198,13 @@ public final class GetAuditProfilesAuditProfileCollectionItem {
         return this.id;
     }
     /**
+     * @return Indicates whether audit collection should continue on a target database audit trail after the target database is removed from this target database group. This property applies only to target database group audit profiles.
+     * 
+     */
+    public Boolean isAuditTrailCollectionContinuedAfterMemberRemoval() {
+        return this.isAuditTrailCollectionContinuedAfterMemberRemoval;
+    }
+    /**
      * @return Indicates whether audit paid usage settings specified at the target database level override both the global settings and the target group level paid usage settings. Enabling paid usage continues the collection of audit records beyond the free limit of one million audit records per month per target database, potentially incurring additional charges. For more information, see [Data Safe Price List](https://www.oracle.com/cloud/price-list/#data-safe).
      * 
      */
@@ -316,6 +328,7 @@ public final class GetAuditProfilesAuditProfileCollectionItem {
         private String displayName;
         private Map<String,String> freeformTags;
         private String id;
+        private Boolean isAuditTrailCollectionContinuedAfterMemberRemoval;
         private Boolean isOverrideGlobalPaidUsage;
         private Boolean isOverrideGlobalRetentionSetting;
         private Boolean isPaidUsageEnabled;
@@ -343,6 +356,7 @@ public final class GetAuditProfilesAuditProfileCollectionItem {
     	      this.displayName = defaults.displayName;
     	      this.freeformTags = defaults.freeformTags;
     	      this.id = defaults.id;
+    	      this.isAuditTrailCollectionContinuedAfterMemberRemoval = defaults.isAuditTrailCollectionContinuedAfterMemberRemoval;
     	      this.isOverrideGlobalPaidUsage = defaults.isOverrideGlobalPaidUsage;
     	      this.isOverrideGlobalRetentionSetting = defaults.isOverrideGlobalRetentionSetting;
     	      this.isPaidUsageEnabled = defaults.isPaidUsageEnabled;
@@ -433,6 +447,14 @@ public final class GetAuditProfilesAuditProfileCollectionItem {
               throw new MissingRequiredPropertyException("GetAuditProfilesAuditProfileCollectionItem", "id");
             }
             this.id = id;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder isAuditTrailCollectionContinuedAfterMemberRemoval(Boolean isAuditTrailCollectionContinuedAfterMemberRemoval) {
+            if (isAuditTrailCollectionContinuedAfterMemberRemoval == null) {
+              throw new MissingRequiredPropertyException("GetAuditProfilesAuditProfileCollectionItem", "isAuditTrailCollectionContinuedAfterMemberRemoval");
+            }
+            this.isAuditTrailCollectionContinuedAfterMemberRemoval = isAuditTrailCollectionContinuedAfterMemberRemoval;
             return this;
         }
         @CustomType.Setter
@@ -566,6 +588,7 @@ public final class GetAuditProfilesAuditProfileCollectionItem {
             _resultValue.displayName = displayName;
             _resultValue.freeformTags = freeformTags;
             _resultValue.id = id;
+            _resultValue.isAuditTrailCollectionContinuedAfterMemberRemoval = isAuditTrailCollectionContinuedAfterMemberRemoval;
             _resultValue.isOverrideGlobalPaidUsage = isOverrideGlobalPaidUsage;
             _resultValue.isOverrideGlobalRetentionSetting = isOverrideGlobalRetentionSetting;
             _resultValue.isPaidUsageEnabled = isPaidUsageEnabled;

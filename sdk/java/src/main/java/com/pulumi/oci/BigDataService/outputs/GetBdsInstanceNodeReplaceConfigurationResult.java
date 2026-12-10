@@ -51,6 +51,11 @@ public final class GetBdsInstanceNodeReplaceConfigurationResult {
      */
     private String secretId;
     /**
+     * @return Shape used for node replacement, including the generic shape name when configured.
+     * 
+     */
+    private String shape;
+    /**
      * @return The state of the NodeReplaceConfiguration.
      * 
      */
@@ -123,6 +128,13 @@ public final class GetBdsInstanceNodeReplaceConfigurationResult {
         return this.secretId;
     }
     /**
+     * @return Shape used for node replacement, including the generic shape name when configured.
+     * 
+     */
+    public String shape() {
+        return this.shape;
+    }
+    /**
      * @return The state of the NodeReplaceConfiguration.
      * 
      */
@@ -162,6 +174,7 @@ public final class GetBdsInstanceNodeReplaceConfigurationResult {
         private String metricType;
         private String nodeReplaceConfigurationId;
         private String secretId;
+        private String shape;
         private String state;
         private String timeCreated;
         private String timeUpdated;
@@ -177,6 +190,7 @@ public final class GetBdsInstanceNodeReplaceConfigurationResult {
     	      this.metricType = defaults.metricType;
     	      this.nodeReplaceConfigurationId = defaults.nodeReplaceConfigurationId;
     	      this.secretId = defaults.secretId;
+    	      this.shape = defaults.shape;
     	      this.state = defaults.state;
     	      this.timeCreated = defaults.timeCreated;
     	      this.timeUpdated = defaults.timeUpdated;
@@ -258,6 +272,14 @@ public final class GetBdsInstanceNodeReplaceConfigurationResult {
             return this;
         }
         @CustomType.Setter
+        public Builder shape(String shape) {
+            if (shape == null) {
+              throw new MissingRequiredPropertyException("GetBdsInstanceNodeReplaceConfigurationResult", "shape");
+            }
+            this.shape = shape;
+            return this;
+        }
+        @CustomType.Setter
         public Builder state(String state) {
             if (state == null) {
               throw new MissingRequiredPropertyException("GetBdsInstanceNodeReplaceConfigurationResult", "state");
@@ -292,6 +314,7 @@ public final class GetBdsInstanceNodeReplaceConfigurationResult {
             _resultValue.metricType = metricType;
             _resultValue.nodeReplaceConfigurationId = nodeReplaceConfigurationId;
             _resultValue.secretId = secretId;
+            _resultValue.shape = shape;
             _resultValue.state = state;
             _resultValue.timeCreated = timeCreated;
             _resultValue.timeUpdated = timeUpdated;

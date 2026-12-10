@@ -21,7 +21,7 @@ public final class GetDbSystemInstance {
      */
     private String description;
     /**
-     * @return A user-friendly display name for the database instance node. Avoid entering confidential information.
+     * @return A user-friendly name for the autoscaling policy.
      * 
      */
     private String displayName;
@@ -67,7 +67,7 @@ public final class GetDbSystemInstance {
         return this.description;
     }
     /**
-     * @return A user-friendly display name for the database instance node. Avoid entering confidential information.
+     * @return A user-friendly name for the autoscaling policy.
      * 
      */
     public String displayName() {

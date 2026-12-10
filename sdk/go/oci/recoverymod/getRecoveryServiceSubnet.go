@@ -64,7 +64,7 @@ type LookupRecoveryServiceSubnetResult struct {
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// A user-provided name for the recovery service subnet.
 	DisplayName string `pulumi:"displayName"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// The recovery service subnet OCID.
 	Id string `pulumi:"id"`
@@ -138,7 +138,7 @@ func (o LookupRecoveryServiceSubnetResultOutput) DisplayName() pulumi.StringOutp
 	return o.ApplyT(func(v LookupRecoveryServiceSubnetResult) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 func (o LookupRecoveryServiceSubnetResultOutput) FreeformTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupRecoveryServiceSubnetResult) map[string]string { return v.FreeformTags }).(pulumi.StringMapOutput)
 }

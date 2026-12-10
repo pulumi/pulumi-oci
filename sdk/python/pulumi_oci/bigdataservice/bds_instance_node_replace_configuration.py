@@ -27,7 +27,8 @@ class BdsInstanceNodeReplaceConfigurationArgs:
                  metric_type: pulumi.Input[_builtins.str],
                  cluster_admin_password: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 secret_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 secret_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 shape: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a BdsInstanceNodeReplaceConfiguration resource.
 
@@ -38,6 +39,10 @@ class BdsInstanceNodeReplaceConfigurationArgs:
         :param pulumi.Input[_builtins.str] cluster_admin_password: Base-64 encoded password for the cluster admin user.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) A user-friendly name. Only ASCII alphanumeric characters with no spaces allowed. The name does not have to be unique, and it may be changed. Avoid entering confidential information.
         :param pulumi.Input[_builtins.str] secret_id: The secretId for the clusterAdminPassword.
+        :param pulumi.Input[_builtins.str] shape: (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+               
+               ** IMPORTANT **
+               Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         """
         pulumi.set(__self__, "bds_instance_id", bds_instance_id)
         pulumi.set(__self__, "duration_in_minutes", duration_in_minutes)
@@ -49,6 +54,8 @@ class BdsInstanceNodeReplaceConfigurationArgs:
             pulumi.set(__self__, "display_name", display_name)
         if secret_id is not None:
             pulumi.set(__self__, "secret_id", secret_id)
+        if shape is not None:
+            pulumi.set(__self__, "shape", shape)
 
     @_builtins.property
     @pulumi.getter(name="bdsInstanceId")
@@ -134,6 +141,21 @@ class BdsInstanceNodeReplaceConfigurationArgs:
     def secret_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secret_id", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def shape(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+
+        ** IMPORTANT **
+        Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        """
+        return pulumi.get(self, "shape")
+
+    @shape.setter
+    def shape(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "shape", value)
+
 
 @pulumi.input_type
 class _BdsInstanceNodeReplaceConfigurationState:
@@ -145,6 +167,7 @@ class _BdsInstanceNodeReplaceConfigurationState:
                  level_type_details: pulumi.Input[Optional['BdsInstanceNodeReplaceConfigurationLevelTypeDetailsArgs']] = None,
                  metric_type: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 shape: pulumi.Input[Optional[_builtins.str]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
                  time_created: pulumi.Input[Optional[_builtins.str]] = None,
                  time_updated: pulumi.Input[Optional[_builtins.str]] = None):
@@ -158,6 +181,10 @@ class _BdsInstanceNodeReplaceConfigurationState:
         :param pulumi.Input['BdsInstanceNodeReplaceConfigurationLevelTypeDetailsArgs'] level_type_details: (Updatable) Details of the type of level used to trigger the creation of a new node backup configuration or node replacement configuration.
         :param pulumi.Input[_builtins.str] metric_type: (Updatable) Type of compute instance health metric to use for node replacement
         :param pulumi.Input[_builtins.str] secret_id: The secretId for the clusterAdminPassword.
+        :param pulumi.Input[_builtins.str] shape: (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+               
+               ** IMPORTANT **
+               Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         :param pulumi.Input[_builtins.str] state: The state of the NodeReplaceConfiguration.
         :param pulumi.Input[_builtins.str] time_created: The time the NodeReplaceConfiguration was created, shown as an RFC 3339 formatted datetime string.
         :param pulumi.Input[_builtins.str] time_updated: The time the NodeReplaceConfiguration was updated, shown as an RFC 3339 formatted datetime string.
@@ -176,6 +203,8 @@ class _BdsInstanceNodeReplaceConfigurationState:
             pulumi.set(__self__, "metric_type", metric_type)
         if secret_id is not None:
             pulumi.set(__self__, "secret_id", secret_id)
+        if shape is not None:
+            pulumi.set(__self__, "shape", shape)
         if state is not None:
             pulumi.set(__self__, "state", state)
         if time_created is not None:
@@ -269,6 +298,21 @@ class _BdsInstanceNodeReplaceConfigurationState:
 
     @_builtins.property
     @pulumi.getter
+    def shape(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+
+        ** IMPORTANT **
+        Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        """
+        return pulumi.get(self, "shape")
+
+    @shape.setter
+    def shape(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "shape", value)
+
+    @_builtins.property
+    @pulumi.getter
     def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The state of the NodeReplaceConfiguration.
@@ -317,12 +361,13 @@ class BdsInstanceNodeReplaceConfiguration(pulumi.CustomResource):
                  level_type_details: pulumi.Input[Optional[Union['BdsInstanceNodeReplaceConfigurationLevelTypeDetailsArgs', 'BdsInstanceNodeReplaceConfigurationLevelTypeDetailsArgsDict', 'outputs.BdsInstanceNodeReplaceConfigurationLevelTypeDetails']]] = None,
                  metric_type: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 shape: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         This resource provides the Bds Instance Node Replace Configuration resource in Oracle Cloud Infrastructure Big Data Service service.
         Api doc link for the resource: https://docs.oracle.com/iaas/api/#/en/bigdata/latest/BdsInstanceNodeReplaceConfiguration
 
-        Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service
+        Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/NodeReplaceConfiguration
 
         Add a nodeReplaceConfigurations to the cluster.
 
@@ -343,7 +388,8 @@ class BdsInstanceNodeReplaceConfiguration(pulumi.CustomResource):
             metric_type=bds_instance_node_replace_configuration_metric_type,
             cluster_admin_password=bds_instance_node_replace_configuration_cluster_admin_password,
             display_name=bds_instance_node_replace_configuration_display_name,
-            secret_id=test_secret["id"])
+            secret_id=test_secret["id"],
+            shape=bds_instance_node_replace_configuration_shape)
         ```
 
         ## Import
@@ -364,6 +410,10 @@ class BdsInstanceNodeReplaceConfiguration(pulumi.CustomResource):
         :param pulumi.Input[Union['BdsInstanceNodeReplaceConfigurationLevelTypeDetailsArgs', 'BdsInstanceNodeReplaceConfigurationLevelTypeDetailsArgsDict', 'outputs.BdsInstanceNodeReplaceConfigurationLevelTypeDetails']] level_type_details: (Updatable) Details of the type of level used to trigger the creation of a new node backup configuration or node replacement configuration.
         :param pulumi.Input[_builtins.str] metric_type: (Updatable) Type of compute instance health metric to use for node replacement
         :param pulumi.Input[_builtins.str] secret_id: The secretId for the clusterAdminPassword.
+        :param pulumi.Input[_builtins.str] shape: (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+               
+               ** IMPORTANT **
+               Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         """
         ...
     @overload
@@ -375,7 +425,7 @@ class BdsInstanceNodeReplaceConfiguration(pulumi.CustomResource):
         This resource provides the Bds Instance Node Replace Configuration resource in Oracle Cloud Infrastructure Big Data Service service.
         Api doc link for the resource: https://docs.oracle.com/iaas/api/#/en/bigdata/latest/BdsInstanceNodeReplaceConfiguration
 
-        Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service
+        Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/NodeReplaceConfiguration
 
         Add a nodeReplaceConfigurations to the cluster.
 
@@ -396,7 +446,8 @@ class BdsInstanceNodeReplaceConfiguration(pulumi.CustomResource):
             metric_type=bds_instance_node_replace_configuration_metric_type,
             cluster_admin_password=bds_instance_node_replace_configuration_cluster_admin_password,
             display_name=bds_instance_node_replace_configuration_display_name,
-            secret_id=test_secret["id"])
+            secret_id=test_secret["id"],
+            shape=bds_instance_node_replace_configuration_shape)
         ```
 
         ## Import
@@ -430,6 +481,7 @@ class BdsInstanceNodeReplaceConfiguration(pulumi.CustomResource):
                  level_type_details: pulumi.Input[Optional[Union['BdsInstanceNodeReplaceConfigurationLevelTypeDetailsArgs', 'BdsInstanceNodeReplaceConfigurationLevelTypeDetailsArgsDict', 'outputs.BdsInstanceNodeReplaceConfigurationLevelTypeDetails']]] = None,
                  metric_type: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 shape: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -454,6 +506,7 @@ class BdsInstanceNodeReplaceConfiguration(pulumi.CustomResource):
                 raise TypeError("Missing required property 'metric_type'")
             __props__.__dict__["metric_type"] = metric_type
             __props__.__dict__["secret_id"] = secret_id
+            __props__.__dict__["shape"] = shape
             __props__.__dict__["state"] = None
             __props__.__dict__["time_created"] = None
             __props__.__dict__["time_updated"] = None
@@ -476,6 +529,7 @@ class BdsInstanceNodeReplaceConfiguration(pulumi.CustomResource):
             level_type_details: pulumi.Input[Optional[Union['BdsInstanceNodeReplaceConfigurationLevelTypeDetailsArgs', 'BdsInstanceNodeReplaceConfigurationLevelTypeDetailsArgsDict', 'outputs.BdsInstanceNodeReplaceConfigurationLevelTypeDetails']]] = None,
             metric_type: pulumi.Input[Optional[_builtins.str]] = None,
             secret_id: pulumi.Input[Optional[_builtins.str]] = None,
+            shape: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
             time_created: pulumi.Input[Optional[_builtins.str]] = None,
             time_updated: pulumi.Input[Optional[_builtins.str]] = None) -> 'BdsInstanceNodeReplaceConfiguration':
@@ -493,6 +547,10 @@ class BdsInstanceNodeReplaceConfiguration(pulumi.CustomResource):
         :param pulumi.Input[Union['BdsInstanceNodeReplaceConfigurationLevelTypeDetailsArgs', 'BdsInstanceNodeReplaceConfigurationLevelTypeDetailsArgsDict', 'outputs.BdsInstanceNodeReplaceConfigurationLevelTypeDetails']] level_type_details: (Updatable) Details of the type of level used to trigger the creation of a new node backup configuration or node replacement configuration.
         :param pulumi.Input[_builtins.str] metric_type: (Updatable) Type of compute instance health metric to use for node replacement
         :param pulumi.Input[_builtins.str] secret_id: The secretId for the clusterAdminPassword.
+        :param pulumi.Input[_builtins.str] shape: (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+               
+               ** IMPORTANT **
+               Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         :param pulumi.Input[_builtins.str] state: The state of the NodeReplaceConfiguration.
         :param pulumi.Input[_builtins.str] time_created: The time the NodeReplaceConfiguration was created, shown as an RFC 3339 formatted datetime string.
         :param pulumi.Input[_builtins.str] time_updated: The time the NodeReplaceConfiguration was updated, shown as an RFC 3339 formatted datetime string.
@@ -508,6 +566,7 @@ class BdsInstanceNodeReplaceConfiguration(pulumi.CustomResource):
         __props__.__dict__["level_type_details"] = level_type_details
         __props__.__dict__["metric_type"] = metric_type
         __props__.__dict__["secret_id"] = secret_id
+        __props__.__dict__["shape"] = shape
         __props__.__dict__["state"] = state
         __props__.__dict__["time_created"] = time_created
         __props__.__dict__["time_updated"] = time_updated
@@ -523,6 +582,7 @@ class BdsInstanceNodeReplaceConfiguration(pulumi.CustomResource):
             level_type_details: pulumi.Input[Optional[Union['BdsInstanceNodeReplaceConfigurationLevelTypeDetailsArgs', 'BdsInstanceNodeReplaceConfigurationLevelTypeDetailsArgsDict', 'outputs.BdsInstanceNodeReplaceConfigurationLevelTypeDetails']]] = None,
             metric_type: pulumi.Input[Optional[_builtins.str]] = None,
             secret_id: pulumi.Input[Optional[_builtins.str]] = None,
+            shape: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
             time_created: pulumi.Input[Optional[_builtins.str]] = None,
             time_updated: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
@@ -534,6 +594,7 @@ class BdsInstanceNodeReplaceConfiguration(pulumi.CustomResource):
         __props__["levelTypeDetails"] = level_type_details
         __props__["metricType"] = metric_type
         __props__["secretId"] = secret_id
+        __props__["shape"] = shape
         __props__["state"] = state
         __props__["timeCreated"] = time_created
         __props__["timeUpdated"] = time_updated
@@ -594,6 +655,17 @@ class BdsInstanceNodeReplaceConfiguration(pulumi.CustomResource):
         The secretId for the clusterAdminPassword.
         """
         return pulumi.get(self, "secret_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def shape(self) -> pulumi.Output[_builtins.str]:
+        """
+        (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+
+        ** IMPORTANT **
+        Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        """
+        return pulumi.get(self, "shape")
 
     @_builtins.property
     @pulumi.getter

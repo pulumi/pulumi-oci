@@ -34,7 +34,6 @@ public final class BdsInstanceOsPatchActionState extends com.pulumi.resources.Re
 
     /**
      * Base-64 encoded password for the cluster admin user.
-     * * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
      * 
      */
     @Import(name="clusterAdminPassword")
@@ -42,16 +41,23 @@ public final class BdsInstanceOsPatchActionState extends com.pulumi.resources.Re
 
     /**
      * @return Base-64 encoded password for the cluster admin user.
-     * * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
      * 
      */
     public Optional<Output<String>> clusterAdminPassword() {
         return Optional.ofNullable(this.clusterAdminPassword);
     }
 
+    /**
+     * Perform dry run for the patch and stop without actually patching the cluster.
+     * 
+     */
     @Import(name="isDryRun")
     private @Nullable Output<Boolean> isDryRun;
 
+    /**
+     * @return Perform dry run for the patch and stop without actually patching the cluster.
+     * 
+     */
     public Optional<Output<Boolean>> isDryRun() {
         return Optional.ofNullable(this.isDryRun);
     }
@@ -78,14 +84,14 @@ public final class BdsInstanceOsPatchActionState extends com.pulumi.resources.Re
     }
 
     /**
-     * Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+     * Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
      * 
      */
     @Import(name="patchingConfigs")
     private @Nullable Output<BdsInstanceOsPatchActionPatchingConfigsArgs> patchingConfigs;
 
     /**
-     * @return Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+     * @return Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
      * 
      */
     public Optional<Output<BdsInstanceOsPatchActionPatchingConfigsArgs>> patchingConfigs() {
@@ -143,7 +149,6 @@ public final class BdsInstanceOsPatchActionState extends com.pulumi.resources.Re
 
         /**
          * @param clusterAdminPassword Base-64 encoded password for the cluster admin user.
-         * * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
          * 
          * @return builder
          * 
@@ -155,7 +160,6 @@ public final class BdsInstanceOsPatchActionState extends com.pulumi.resources.Re
 
         /**
          * @param clusterAdminPassword Base-64 encoded password for the cluster admin user.
-         * * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
          * 
          * @return builder
          * 
@@ -164,11 +168,23 @@ public final class BdsInstanceOsPatchActionState extends com.pulumi.resources.Re
             return clusterAdminPassword(Output.of(clusterAdminPassword));
         }
 
+        /**
+         * @param isDryRun Perform dry run for the patch and stop without actually patching the cluster.
+         * 
+         * @return builder
+         * 
+         */
         public Builder isDryRun(@Nullable Output<Boolean> isDryRun) {
             $.isDryRun = isDryRun;
             return this;
         }
 
+        /**
+         * @param isDryRun Perform dry run for the patch and stop without actually patching the cluster.
+         * 
+         * @return builder
+         * 
+         */
         public Builder isDryRun(Boolean isDryRun) {
             return isDryRun(Output.of(isDryRun));
         }
@@ -201,7 +217,7 @@ public final class BdsInstanceOsPatchActionState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param patchingConfigs Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+         * @param patchingConfigs Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
          * 
          * @return builder
          * 
@@ -212,7 +228,7 @@ public final class BdsInstanceOsPatchActionState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param patchingConfigs Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+         * @param patchingConfigs Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
          * 
          * @return builder
          * 

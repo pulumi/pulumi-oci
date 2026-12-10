@@ -7,6 +7,7 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -48,6 +49,11 @@ public final class GetSecurityPolicyDeploymentResult {
      * 
      */
     private String lifecycleDetails;
+    /**
+     * @return Specifies the policy conditions that can be overridden on the target during deployment.
+     * 
+     */
+    private List<String> overridePolicyConditions;
     private Integer refreshTrigger;
     private String securityPolicyDeploymentId;
     /**
@@ -144,6 +150,13 @@ public final class GetSecurityPolicyDeploymentResult {
     public String lifecycleDetails() {
         return this.lifecycleDetails;
     }
+    /**
+     * @return Specifies the policy conditions that can be overridden on the target during deployment.
+     * 
+     */
+    public List<String> overridePolicyConditions() {
+        return this.overridePolicyConditions;
+    }
     public Integer refreshTrigger() {
         return this.refreshTrigger;
     }
@@ -224,6 +237,7 @@ public final class GetSecurityPolicyDeploymentResult {
         private Map<String,String> freeformTags;
         private String id;
         private String lifecycleDetails;
+        private List<String> overridePolicyConditions;
         private Integer refreshTrigger;
         private String securityPolicyDeploymentId;
         private String securityPolicyId;
@@ -245,6 +259,7 @@ public final class GetSecurityPolicyDeploymentResult {
     	      this.freeformTags = defaults.freeformTags;
     	      this.id = defaults.id;
     	      this.lifecycleDetails = defaults.lifecycleDetails;
+    	      this.overridePolicyConditions = defaults.overridePolicyConditions;
     	      this.refreshTrigger = defaults.refreshTrigger;
     	      this.securityPolicyDeploymentId = defaults.securityPolicyDeploymentId;
     	      this.securityPolicyId = defaults.securityPolicyId;
@@ -320,6 +335,17 @@ public final class GetSecurityPolicyDeploymentResult {
             }
             this.lifecycleDetails = lifecycleDetails;
             return this;
+        }
+        @CustomType.Setter
+        public Builder overridePolicyConditions(List<String> overridePolicyConditions) {
+            if (overridePolicyConditions == null) {
+              throw new MissingRequiredPropertyException("GetSecurityPolicyDeploymentResult", "overridePolicyConditions");
+            }
+            this.overridePolicyConditions = overridePolicyConditions;
+            return this;
+        }
+        public Builder overridePolicyConditions(String... overridePolicyConditions) {
+            return overridePolicyConditions(List.of(overridePolicyConditions));
         }
         @CustomType.Setter
         public Builder refreshTrigger(Integer refreshTrigger) {
@@ -411,6 +437,7 @@ public final class GetSecurityPolicyDeploymentResult {
             _resultValue.freeformTags = freeformTags;
             _resultValue.id = id;
             _resultValue.lifecycleDetails = lifecycleDetails;
+            _resultValue.overridePolicyConditions = overridePolicyConditions;
             _resultValue.refreshTrigger = refreshTrigger;
             _resultValue.securityPolicyDeploymentId = securityPolicyDeploymentId;
             _resultValue.securityPolicyId = securityPolicyId;

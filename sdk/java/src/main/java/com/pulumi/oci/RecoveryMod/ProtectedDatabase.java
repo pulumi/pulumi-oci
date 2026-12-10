@@ -26,6 +26,12 @@ import javax.annotation.Nullable;
  * 
  * Creates a new Protected Database.
  * 
+ * When a Protected Database is created using a protection policy that has cross-region replication enabled,
+ * Recovery Service allocates the Protected Database in the source region and automatically creates a replica
+ * in the target region. Replication begins automatically.
+ * 
+ * If replica creation in the target region fails, the create operation fails.
+ * 
  * ## Example Usage
  * 
  * <pre>
@@ -64,7 +70,7 @@ import javax.annotation.Nullable;
  *             .databaseSize(protectedDatabaseDatabaseSize)
  *             .definedTags(Map.of("foo-namespace.bar-key", "value"))
  *             .deletionSchedule("DELETE_AFTER_72_HOURS")
- *             .freeformTags(Map.of("bar-key", "value"))
+ *             .freeformTags(Map.of("Department", "Finance"))
  *             .isRedoLogsShipped(protectedDatabaseIsRedoLogsShipped)
  *             .subscriptionId(testSubscription.get("id"))
  *             .build());
@@ -188,14 +194,14 @@ public class ProtectedDatabase extends com.pulumi.resources.CustomResource {
         return this.displayName;
     }
     /**
-     * (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{&#34;bar-key&#34;: &#34;value&#34;}`
+     * (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{&#34;Department&#34;: &#34;Finance&#34;}`
      * 
      */
     @Export(name="freeformTags", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> freeformTags;
 
     /**
-     * @return (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{&#34;bar-key&#34;: &#34;value&#34;}`
+     * @return (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm). Example: `{&#34;Department&#34;: &#34;Finance&#34;}`
      * 
      */
     public Output<Map<String,String>> freeformTags() {

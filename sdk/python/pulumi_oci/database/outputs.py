@@ -78,6 +78,7 @@ __all__ = [
     'AutonomousDatabaseTransportableTablespace',
     'AutonomousDatabaseVanityConnectionUrl',
     'AutonomousDatabaseVanityUrlDetail',
+    'AutonomousDatabaseVectorUserConfig',
     'AutonomousExadataInfrastructureMaintenanceWindow',
     'AutonomousExadataInfrastructureMaintenanceWindowDaysOfWeek',
     'AutonomousExadataInfrastructureMaintenanceWindowDetails',
@@ -259,6 +260,8 @@ __all__ = [
     'PluggableDatabasePdbNodeLevelDetail',
     'PluggableDatabasePluggableDatabaseManagementConfig',
     'PluggableDatabaseRefreshableCloneConfig',
+    'PluggableDatabaseWorkloadIdentityConfig',
+    'PluggableDatabaseWorkloadIdentityConfigProviderConfig',
     'PluggableDatabasesLocalCloneConnectionString',
     'PluggableDatabasesLocalClonePdbNodeLevelDetail',
     'PluggableDatabasesLocalClonePluggableDatabaseManagementConfig',
@@ -882,6 +885,8 @@ __all__ = [
     'GetPluggableDatabaseRefreshableCloneConfigResult',
     'GetPluggableDatabaseSnapshotsFilterResult',
     'GetPluggableDatabaseSnapshotsPluggableDatabaseSnapshotResult',
+    'GetPluggableDatabaseWorkloadIdentityConfigResult',
+    'GetPluggableDatabaseWorkloadIdentityConfigProviderConfigResult',
     'GetPluggableDatabasesFilterResult',
     'GetPluggableDatabasesPluggableDatabaseResult',
     'GetPluggableDatabasesPluggableDatabaseConnectionStringResult',
@@ -890,6 +895,8 @@ __all__ = [
     'GetPluggableDatabasesPluggableDatabasePdbNodeLevelDetailResult',
     'GetPluggableDatabasesPluggableDatabasePluggableDatabaseManagementConfigResult',
     'GetPluggableDatabasesPluggableDatabaseRefreshableCloneConfigResult',
+    'GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigResult',
+    'GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigResult',
     'GetScheduledActionActionMemberResult',
     'GetScheduledActionParamsActionParamValuesCollectionResult',
     'GetScheduledActionParamsActionParamValuesCollectionItemResult',
@@ -4406,7 +4413,7 @@ class AutonomousDatabaseBackupBackupDestinationDetails(dict):
                  vpc_user: Optional[_builtins.str] = None):
         """
         :param _builtins.str type: Type of the database backup destination.
-        :param _builtins.str backup_retention_policy_on_terminate: Defines the automatic and manual backup retention policy for the Autonomous Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
+        :param _builtins.str backup_retention_policy_on_terminate: Defines the automatic and manual backup retention policy for the Autonomous AI Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
         :param _builtins.str id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the backup destination.
         :param _builtins.str internet_proxy: Proxy URL to connect to object store.
         :param _builtins.bool is_remote: Indicates whether the backup destination is cross-region or local.
@@ -4445,7 +4452,7 @@ class AutonomousDatabaseBackupBackupDestinationDetails(dict):
     @pulumi.getter(name="backupRetentionPolicyOnTerminate")
     def backup_retention_policy_on_terminate(self) -> Optional[_builtins.str]:
         """
-        Defines the automatic and manual backup retention policy for the Autonomous Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
+        Defines the automatic and manual backup retention policy for the Autonomous AI Database termination.  The retention policy set on the Autonomous Container Database is not applicable for cross region remote backups and backups hosted on recovery Appliance backup destination. Options are 'RETAIN_PER_RETENTION_WINDOW' or 'RETAIN_FOR_72_HOURS'.The default value is 'RETAIN_FOR_72_HOURS'.
         """
         return pulumi.get(self, "backup_retention_policy_on_terminate")
 
@@ -4593,14 +4600,16 @@ class AutonomousDatabaseBackupSourceDatabaseDetail(dict):
         :param _builtins.str autonomous_container_database_display_name: The user-provided name for the Autonomous Container Database.
         :param _builtins.str autonomous_container_database_dst_file_version: DST Time-Zone File version of the Autonomous Container Database.
         :param _builtins.str autonomous_container_database_name: Autonomous Container Database name.
-        :param Sequence['AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContactArgs'] autonomous_database_customer_contacts: Customer Contacts for the Autonomous Database.
-        :param _builtins.str autonomous_database_name: Autonomous Database's name.
+        :param Sequence['AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContactArgs'] autonomous_database_customer_contacts: Customer Contacts for the Autonomous AI Database.
+        :param _builtins.str autonomous_database_name: Autonomous AI Database's name.
         :param _builtins.str autonomous_vm_cluster_display_name: Autonomous VM cluster's user-friendly name.
-        :param _builtins.str db_workload: The Autonomous Database workload type. The following values are valid:
-               * OLTP - indicates an Autonomous Transaction Processing database
-               * DW - indicates an Autonomous Data Warehouse database
-               * AJD - indicates an Autonomous JSON Database
-               * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+        :param _builtins.str db_workload: The Autonomous AI Database workload type. The following values are valid:
+               * OLTP - indicates an Autonomous AI Transaction Processing database
+               * DW - indicates an Autonomous AI Lakehouse database
+               * AJD - indicates an Autonomous AI JSON Database
+               * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+               * LH - indicates an Oracle Autonomous AI Lakehouse database
+               * VEC - indicates an Autonomous AI Vector Database
         """
         if autonomous_container_database_customer_contacts is not None:
             pulumi.set(__self__, "autonomous_container_database_customer_contacts", autonomous_container_database_customer_contacts)
@@ -4655,7 +4664,7 @@ class AutonomousDatabaseBackupSourceDatabaseDetail(dict):
     @pulumi.getter(name="autonomousDatabaseCustomerContacts")
     def autonomous_database_customer_contacts(self) -> Optional[Sequence['outputs.AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContact']]:
         """
-        Customer Contacts for the Autonomous Database.
+        Customer Contacts for the Autonomous AI Database.
         """
         return pulumi.get(self, "autonomous_database_customer_contacts")
 
@@ -4663,7 +4672,7 @@ class AutonomousDatabaseBackupSourceDatabaseDetail(dict):
     @pulumi.getter(name="autonomousDatabaseName")
     def autonomous_database_name(self) -> Optional[_builtins.str]:
         """
-        Autonomous Database's name.
+        Autonomous AI Database's name.
         """
         return pulumi.get(self, "autonomous_database_name")
 
@@ -4679,11 +4688,13 @@ class AutonomousDatabaseBackupSourceDatabaseDetail(dict):
     @pulumi.getter(name="dbWorkload")
     def db_workload(self) -> Optional[_builtins.str]:
         """
-        The Autonomous Database workload type. The following values are valid:
-        * OLTP - indicates an Autonomous Transaction Processing database
-        * DW - indicates an Autonomous Data Warehouse database
-        * AJD - indicates an Autonomous JSON Database
-        * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+        The Autonomous AI Database workload type. The following values are valid:
+        * OLTP - indicates an Autonomous AI Transaction Processing database
+        * DW - indicates an Autonomous AI Lakehouse database
+        * AJD - indicates an Autonomous AI JSON Database
+        * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+        * LH - indicates an Oracle Autonomous AI Lakehouse database
+        * VEC - indicates an Autonomous AI Vector Database
         """
         return pulumi.get(self, "db_workload")
 
@@ -7251,6 +7262,80 @@ class AutonomousDatabaseVanityUrlDetail(dict):
         Custom URL prefix provided by the customer to access dbTools.
         """
         return pulumi.get(self, "vanity_url_host_name")
+
+
+@pulumi.output_type
+class AutonomousDatabaseVectorUserConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "secretId":
+            suggest = "secret_id"
+        elif key == "secretVersionNumber":
+            suggest = "secret_version_number"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseVectorUserConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseVectorUserConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseVectorUserConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 password: Optional[_builtins.str] = None,
+                 secret_id: Optional[_builtins.str] = None,
+                 secret_version_number: Optional[_builtins.int] = None,
+                 username: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str password: The password for the vector user. It must be 12–30 characters long and include at least one uppercase letter, lowercase letter, and number. It cannot contain a double quote (`"`) or the username `admin` in any casing. Do not set this with `secret_id` or `secret_version_number`.
+        :param _builtins.str secret_id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure Vault secret that contains the vector-user password. Do not set this with `password`.
+        :param _builtins.int secret_version_number: The version of `secret_id` to use. If omitted, the latest version is used. Do not set this with `password`.
+        :param _builtins.str username: The vector-user name.
+        """
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if secret_id is not None:
+            pulumi.set(__self__, "secret_id", secret_id)
+        if secret_version_number is not None:
+            pulumi.set(__self__, "secret_version_number", secret_version_number)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        The password for the vector user. It must be 12–30 characters long and include at least one uppercase letter, lowercase letter, and number. It cannot contain a double quote (`"`) or the username `admin` in any casing. Do not set this with `secret_id` or `secret_version_number`.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter(name="secretId")
+    def secret_id(self) -> Optional[_builtins.str]:
+        """
+        The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Oracle Cloud Infrastructure Vault secret that contains the vector-user password. Do not set this with `password`.
+        """
+        return pulumi.get(self, "secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="secretVersionNumber")
+    def secret_version_number(self) -> Optional[_builtins.int]:
+        """
+        The version of `secret_id` to use. If omitted, the latest version is used. Do not set this with `password`.
+        """
+        return pulumi.get(self, "secret_version_number")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> Optional[_builtins.str]:
+        """
+        The vector-user name.
+        """
+        return pulumi.get(self, "username")
 
 
 @pulumi.output_type
@@ -21948,6 +22033,90 @@ class PluggableDatabaseRefreshableCloneConfig(dict):
 
 
 @pulumi.output_type
+class PluggableDatabaseWorkloadIdentityConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "providerConfigs":
+            suggest = "provider_configs"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PluggableDatabaseWorkloadIdentityConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PluggableDatabaseWorkloadIdentityConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PluggableDatabaseWorkloadIdentityConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 provider_configs: Optional[Sequence['outputs.PluggableDatabaseWorkloadIdentityConfigProviderConfig']] = None):
+        """
+        :param Sequence['PluggableDatabaseWorkloadIdentityConfigProviderConfigArgs'] provider_configs: (Updatable) Zero or more cloud provider workload identity configurations for this PDB.
+        """
+        if provider_configs is not None:
+            pulumi.set(__self__, "provider_configs", provider_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="providerConfigs")
+    def provider_configs(self) -> Optional[Sequence['outputs.PluggableDatabaseWorkloadIdentityConfigProviderConfig']]:
+        """
+        (Updatable) Zero or more cloud provider workload identity configurations for this PDB.
+        """
+        return pulumi.get(self, "provider_configs")
+
+
+@pulumi.output_type
+class PluggableDatabaseWorkloadIdentityConfigProviderConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "desiredState":
+            suggest = "desired_state"
+        elif key == "pluggableDatabaseProvider":
+            suggest = "pluggable_database_provider"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PluggableDatabaseWorkloadIdentityConfigProviderConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PluggableDatabaseWorkloadIdentityConfigProviderConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PluggableDatabaseWorkloadIdentityConfigProviderConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 desired_state: _builtins.str,
+                 pluggable_database_provider: _builtins.str):
+        """
+        :param _builtins.str desired_state: (Updatable) Whether workload identity configuration must be enabled or not.
+        :param _builtins.str pluggable_database_provider: (Updatable) Cloud provider for the workload identity configuration.
+        """
+        pulumi.set(__self__, "desired_state", desired_state)
+        pulumi.set(__self__, "pluggable_database_provider", pluggable_database_provider)
+
+    @_builtins.property
+    @pulumi.getter(name="desiredState")
+    def desired_state(self) -> _builtins.str:
+        """
+        (Updatable) Whether workload identity configuration must be enabled or not.
+        """
+        return pulumi.get(self, "desired_state")
+
+    @_builtins.property
+    @pulumi.getter(name="pluggableDatabaseProvider")
+    def pluggable_database_provider(self) -> _builtins.str:
+        """
+        (Updatable) Cloud provider for the workload identity configuration.
+        """
+        return pulumi.get(self, "pluggable_database_provider")
+
+
+@pulumi.output_type
 class PluggableDatabasesLocalCloneConnectionString(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -29885,11 +30054,13 @@ class GetAutonomousDatabaseBackupSourceDatabaseDetailResult(dict):
         :param Sequence['GetAutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContactArgs'] autonomous_database_customer_contacts: Customer Contacts for the Autonomous Database.
         :param _builtins.str autonomous_database_name: Autonomous Database's name.
         :param _builtins.str autonomous_vm_cluster_display_name: Autonomous VM cluster's user-friendly name.
-        :param _builtins.str db_workload: The Autonomous Database workload type. The following values are valid:
-               * OLTP - indicates an Autonomous Transaction Processing database
-               * DW - indicates an Autonomous Data Warehouse database
-               * AJD - indicates an Autonomous JSON Database
-               * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+        :param _builtins.str db_workload: The Autonomous AI Database workload type. The following values are valid:
+               * OLTP - indicates an Autonomous AI Transaction Processing database
+               * DW - indicates an Autonomous AI Lakehouse database
+               * AJD - indicates an Autonomous AI JSON Database
+               * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+               * LH - indicates an Oracle Autonomous AI Lakehouse database
+               * VEC - indicates an Autonomous AI Vector Database
         """
         pulumi.set(__self__, "autonomous_container_database_customer_contacts", autonomous_container_database_customer_contacts)
         pulumi.set(__self__, "autonomous_container_database_display_name", autonomous_container_database_display_name)
@@ -29960,11 +30131,13 @@ class GetAutonomousDatabaseBackupSourceDatabaseDetailResult(dict):
     @pulumi.getter(name="dbWorkload")
     def db_workload(self) -> _builtins.str:
         """
-        The Autonomous Database workload type. The following values are valid:
-        * OLTP - indicates an Autonomous Transaction Processing database
-        * DW - indicates an Autonomous Data Warehouse database
-        * AJD - indicates an Autonomous JSON Database
-        * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+        The Autonomous AI Database workload type. The following values are valid:
+        * OLTP - indicates an Autonomous AI Transaction Processing database
+        * DW - indicates an Autonomous AI Lakehouse database
+        * AJD - indicates an Autonomous AI JSON Database
+        * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+        * LH - indicates an Oracle Autonomous AI Lakehouse database
+        * VEC - indicates an Autonomous AI Vector Database
         """
         return pulumi.get(self, "db_workload")
 
@@ -30419,11 +30592,13 @@ class GetAutonomousDatabaseBackupsAutonomousDatabaseBackupSourceDatabaseDetailRe
         :param Sequence['GetAutonomousDatabaseBackupsAutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContactArgs'] autonomous_database_customer_contacts: Customer Contacts for the Autonomous Database.
         :param _builtins.str autonomous_database_name: Autonomous Database's name.
         :param _builtins.str autonomous_vm_cluster_display_name: Autonomous VM cluster's user-friendly name.
-        :param _builtins.str db_workload: The Autonomous Database workload type. The following values are valid:
-               * OLTP - indicates an Autonomous Transaction Processing database
-               * DW - indicates an Autonomous Data Warehouse database
-               * AJD - indicates an Autonomous JSON Database
-               * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+        :param _builtins.str db_workload: The Autonomous AI Database workload type. The following values are valid:
+               * OLTP - indicates an Autonomous AI Transaction Processing database
+               * DW - indicates an Autonomous AI Lakehouse database
+               * AJD - indicates an Autonomous AI JSON Database
+               * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+               * LH - indicates an Oracle Autonomous AI Lakehouse database
+               * VEC - indicates an Autonomous AI Vector Database
         """
         pulumi.set(__self__, "autonomous_container_database_customer_contacts", autonomous_container_database_customer_contacts)
         pulumi.set(__self__, "autonomous_container_database_display_name", autonomous_container_database_display_name)
@@ -30494,11 +30669,13 @@ class GetAutonomousDatabaseBackupsAutonomousDatabaseBackupSourceDatabaseDetailRe
     @pulumi.getter(name="dbWorkload")
     def db_workload(self) -> _builtins.str:
         """
-        The Autonomous Database workload type. The following values are valid:
-        * OLTP - indicates an Autonomous Transaction Processing database
-        * DW - indicates an Autonomous Data Warehouse database
-        * AJD - indicates an Autonomous JSON Database
-        * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+        The Autonomous AI Database workload type. The following values are valid:
+        * OLTP - indicates an Autonomous AI Transaction Processing database
+        * DW - indicates an Autonomous AI Lakehouse database
+        * AJD - indicates an Autonomous AI JSON Database
+        * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+        * LH - indicates an Oracle Autonomous AI Lakehouse database
+        * VEC - indicates an Autonomous AI Vector Database
         """
         return pulumi.get(self, "db_workload")
 
@@ -36927,8 +37104,9 @@ class GetAutonomousDatabasesClonesAutonomousDatabaseResult(dict):
                * OLTP - indicates an Autonomous AI Transaction Processing database
                * DW - indicates an Autonomous AI Lakehouse database
                * AJD - indicates an Autonomous AI JSON Database
-               * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+               * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
                * LH - indicates an Oracle Autonomous AI Lakehouse database
+               * VEC - indicates an Autonomous AI Vector Database
         :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
         :param _builtins.str disaster_recovery_region_type: **Deprecated.** The disaster recovery (DR) region type of the Autonomous AI Database. For Autonomous AI Database Serverless instances, DR associations have designated primary and standby regions. These region types do not change when the database changes roles. The standby region in DR associations can be the same region as the primary region, or they can be in a remote regions. Some database administration operations may be available only in the primary region of the DR association, and cannot be performed when the database using the primary role is operating in a remote region.
         :param _builtins.str display_name: A filter to return only resources that match the entire display name given. The match is not case sensitive.
@@ -37476,8 +37654,9 @@ class GetAutonomousDatabasesClonesAutonomousDatabaseResult(dict):
         * OLTP - indicates an Autonomous AI Transaction Processing database
         * DW - indicates an Autonomous AI Lakehouse database
         * AJD - indicates an Autonomous AI JSON Database
-        * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+        * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
         * LH - indicates an Oracle Autonomous AI Lakehouse database
+        * VEC - indicates an Autonomous AI Vector Database
         """
         return pulumi.get(self, "db_workload")
 
@@ -40447,8 +40626,9 @@ class GetAutonomousDbPreviewVersionsAutonomousDbPreviewVersionResult(dict):
                * OLTP - indicates an Autonomous AI Transaction Processing database
                * DW - indicates an Autonomous AI Lakehouse database
                * AJD - indicates an Autonomous AI JSON Database
-               * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+               * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
                * LH - indicates an Oracle Autonomous AI Lakehouse database
+               * VEC - indicates an Autonomous AI Vector Database
         :param _builtins.str details: A URL that points to a detailed description of the preview version.
         :param _builtins.str time_preview_begin: The date and time when the preview version availability begins.
         :param _builtins.str time_preview_end: The date and time when the preview version availability ends.
@@ -40468,8 +40648,9 @@ class GetAutonomousDbPreviewVersionsAutonomousDbPreviewVersionResult(dict):
         * OLTP - indicates an Autonomous AI Transaction Processing database
         * DW - indicates an Autonomous AI Lakehouse database
         * AJD - indicates an Autonomous AI JSON Database
-        * APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+        * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
         * LH - indicates an Oracle Autonomous AI Lakehouse database
+        * VEC - indicates an Autonomous AI Vector Database
         """
         return pulumi.get(self, "db_workload")
 
@@ -71496,6 +71677,53 @@ class GetPluggableDatabaseSnapshotsPluggableDatabaseSnapshotResult(dict):
 
 
 @pulumi.output_type
+class GetPluggableDatabaseWorkloadIdentityConfigResult(dict):
+    def __init__(__self__, *,
+                 provider_configs: Sequence['outputs.GetPluggableDatabaseWorkloadIdentityConfigProviderConfigResult']):
+        """
+        :param Sequence['GetPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs'] provider_configs: Zero or more cloud provider workload identity configurations for this PDB.
+        """
+        pulumi.set(__self__, "provider_configs", provider_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="providerConfigs")
+    def provider_configs(self) -> Sequence['outputs.GetPluggableDatabaseWorkloadIdentityConfigProviderConfigResult']:
+        """
+        Zero or more cloud provider workload identity configurations for this PDB.
+        """
+        return pulumi.get(self, "provider_configs")
+
+
+@pulumi.output_type
+class GetPluggableDatabaseWorkloadIdentityConfigProviderConfigResult(dict):
+    def __init__(__self__, *,
+                 desired_state: _builtins.str,
+                 pluggable_database_provider: _builtins.str):
+        """
+        :param _builtins.str desired_state: Whether workload identity configuration must be enabled or not.
+        :param _builtins.str pluggable_database_provider: Cloud provider for the workload identity configuration.
+        """
+        pulumi.set(__self__, "desired_state", desired_state)
+        pulumi.set(__self__, "pluggable_database_provider", pluggable_database_provider)
+
+    @_builtins.property
+    @pulumi.getter(name="desiredState")
+    def desired_state(self) -> _builtins.str:
+        """
+        Whether workload identity configuration must be enabled or not.
+        """
+        return pulumi.get(self, "desired_state")
+
+    @_builtins.property
+    @pulumi.getter(name="pluggableDatabaseProvider")
+    def pluggable_database_provider(self) -> _builtins.str:
+        """
+        Cloud provider for the workload identity configuration.
+        """
+        return pulumi.get(self, "pluggable_database_provider")
+
+
+@pulumi.output_type
 class GetPluggableDatabasesFilterResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
@@ -71551,7 +71779,8 @@ class GetPluggableDatabasesPluggableDatabaseResult(dict):
                  state: _builtins.str,
                  system_tags: Mapping[str, _builtins.str],
                  tde_wallet_password: _builtins.str,
-                 time_created: _builtins.str):
+                 time_created: _builtins.str,
+                 workload_identity_configs: Sequence['outputs.GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigResult']):
         """
         :param _builtins.str compartment_id: The compartment [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
         :param Sequence['GetPluggableDatabasesPluggableDatabaseConnectionStringArgs'] connection_strings: Connection strings to connect to an Oracle Pluggable Database.
@@ -71571,6 +71800,7 @@ class GetPluggableDatabasesPluggableDatabaseResult(dict):
         :param _builtins.str state: A filter to return only resources that match the given lifecycle state exactly.
         :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
         :param _builtins.str time_created: The date and time the pluggable database was created.
+        :param Sequence['GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigArgs'] workload_identity_configs: The Workload Identity Configuration details to enable on the DB layer.
         """
         pulumi.set(__self__, "compartment_id", compartment_id)
         pulumi.set(__self__, "connection_strings", connection_strings)
@@ -71599,6 +71829,7 @@ class GetPluggableDatabasesPluggableDatabaseResult(dict):
         pulumi.set(__self__, "system_tags", system_tags)
         pulumi.set(__self__, "tde_wallet_password", tde_wallet_password)
         pulumi.set(__self__, "time_created", time_created)
+        pulumi.set(__self__, "workload_identity_configs", workload_identity_configs)
 
     @_builtins.property
     @pulumi.getter(name="compartmentId")
@@ -71789,6 +72020,14 @@ class GetPluggableDatabasesPluggableDatabaseResult(dict):
         """
         return pulumi.get(self, "time_created")
 
+    @_builtins.property
+    @pulumi.getter(name="workloadIdentityConfigs")
+    def workload_identity_configs(self) -> Sequence['outputs.GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigResult']:
+        """
+        The Workload Identity Configuration details to enable on the DB layer.
+        """
+        return pulumi.get(self, "workload_identity_configs")
+
 
 @pulumi.output_type
 class GetPluggableDatabasesPluggableDatabaseConnectionStringResult(dict):
@@ -71972,6 +72211,53 @@ class GetPluggableDatabasesPluggableDatabaseRefreshableCloneConfigResult(dict):
         Indicates whether the Pluggable Database is a refreshable clone.
         """
         return pulumi.get(self, "is_refreshable_clone")
+
+
+@pulumi.output_type
+class GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigResult(dict):
+    def __init__(__self__, *,
+                 provider_configs: Sequence['outputs.GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigResult']):
+        """
+        :param Sequence['GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigArgs'] provider_configs: Zero or more cloud provider workload identity configurations for this PDB.
+        """
+        pulumi.set(__self__, "provider_configs", provider_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="providerConfigs")
+    def provider_configs(self) -> Sequence['outputs.GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigResult']:
+        """
+        Zero or more cloud provider workload identity configurations for this PDB.
+        """
+        return pulumi.get(self, "provider_configs")
+
+
+@pulumi.output_type
+class GetPluggableDatabasesPluggableDatabaseWorkloadIdentityConfigProviderConfigResult(dict):
+    def __init__(__self__, *,
+                 desired_state: _builtins.str,
+                 pluggable_database_provider: _builtins.str):
+        """
+        :param _builtins.str desired_state: Whether workload identity configuration must be enabled or not.
+        :param _builtins.str pluggable_database_provider: Cloud provider for the workload identity configuration.
+        """
+        pulumi.set(__self__, "desired_state", desired_state)
+        pulumi.set(__self__, "pluggable_database_provider", pluggable_database_provider)
+
+    @_builtins.property
+    @pulumi.getter(name="desiredState")
+    def desired_state(self) -> _builtins.str:
+        """
+        Whether workload identity configuration must be enabled or not.
+        """
+        return pulumi.get(self, "desired_state")
+
+    @_builtins.property
+    @pulumi.getter(name="pluggableDatabaseProvider")
+    def pluggable_database_provider(self) -> _builtins.str:
+        """
+        Cloud provider for the workload identity configuration.
+        """
+        return pulumi.get(self, "pluggable_database_provider")
 
 
 @pulumi.output_type

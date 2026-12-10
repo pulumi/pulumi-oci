@@ -8,6 +8,8 @@ import com.pulumi.core.TypeShape;
 import com.pulumi.deployment.Deployment;
 import com.pulumi.deployment.InvokeOptions;
 import com.pulumi.deployment.InvokeOutputOptions;
+import com.pulumi.oci.RecoveryMod.inputs.GetProtectedDatabaseAnalyticsArgs;
+import com.pulumi.oci.RecoveryMod.inputs.GetProtectedDatabaseAnalyticsPlainArgs;
 import com.pulumi.oci.RecoveryMod.inputs.GetProtectedDatabaseArgs;
 import com.pulumi.oci.RecoveryMod.inputs.GetProtectedDatabaseFetchConfigurationArgs;
 import com.pulumi.oci.RecoveryMod.inputs.GetProtectedDatabaseFetchConfigurationPlainArgs;
@@ -22,6 +24,7 @@ import com.pulumi.oci.RecoveryMod.inputs.GetRecoveryServiceSubnetArgs;
 import com.pulumi.oci.RecoveryMod.inputs.GetRecoveryServiceSubnetPlainArgs;
 import com.pulumi.oci.RecoveryMod.inputs.GetRecoveryServiceSubnetsArgs;
 import com.pulumi.oci.RecoveryMod.inputs.GetRecoveryServiceSubnetsPlainArgs;
+import com.pulumi.oci.RecoveryMod.outputs.GetProtectedDatabaseAnalyticsResult;
 import com.pulumi.oci.RecoveryMod.outputs.GetProtectedDatabaseFetchConfigurationResult;
 import com.pulumi.oci.RecoveryMod.outputs.GetProtectedDatabaseResult;
 import com.pulumi.oci.RecoveryMod.outputs.GetProtectedDatabasesResult;
@@ -242,6 +245,412 @@ public final class RecoveryModFunctions {
      */
     public static CompletableFuture<GetProtectedDatabaseResult> getProtectedDatabasePlain(GetProtectedDatabasePlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("oci:RecoveryMod/getProtectedDatabase:getProtectedDatabase", TypeShape.of(GetProtectedDatabaseResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Protected Database Analytics in Oracle Cloud Infrastructure Recovery service.
+     * 
+     * Returns aggregated metrics, grouped by requested dimensions, for protected databases in a specified compartment.
+     * 
+     * For example:
+     * `{
+     *   &#34;items&#34;: [
+     *     {
+     *       &#34;dimensions&#34;: { &#34;protectionPolicyId&#34;: &#34;ocid1.policy.silver..&#34; },
+     *       &#34;metricName&#34;: &#34;count&#34;,
+     *       &#34;value&#34;: 21,
+     *       &#34;metadata&#34;: { &#34;displayName&#34;: &#34;Silver&#34;, &#34;retentionDays&#34;: 35, &#34;isPredefinedPolicy&#34;: true }
+     *     },
+     *     ...
+     *   ]
+     * }`
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.RecoveryMod.RecoveryModFunctions;
+     * import com.pulumi.oci.RecoveryMod.inputs.GetProtectedDatabaseAnalyticsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testProtectedDatabaseAnalytics = RecoveryModFunctions.getProtectedDatabaseAnalytics(GetProtectedDatabaseAnalyticsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .groupBies(protectedDatabaseAnalyticGroupBy)
+     *             .metricNames(protectedDatabaseAnalyticMetricName)
+     *             .shouldIncludeDeleted(protectedDatabaseAnalyticShouldIncludeDeleted)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetProtectedDatabaseAnalyticsResult> getProtectedDatabaseAnalytics() {
+        return getProtectedDatabaseAnalytics(GetProtectedDatabaseAnalyticsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Protected Database Analytics in Oracle Cloud Infrastructure Recovery service.
+     * 
+     * Returns aggregated metrics, grouped by requested dimensions, for protected databases in a specified compartment.
+     * 
+     * For example:
+     * `{
+     *   &#34;items&#34;: [
+     *     {
+     *       &#34;dimensions&#34;: { &#34;protectionPolicyId&#34;: &#34;ocid1.policy.silver..&#34; },
+     *       &#34;metricName&#34;: &#34;count&#34;,
+     *       &#34;value&#34;: 21,
+     *       &#34;metadata&#34;: { &#34;displayName&#34;: &#34;Silver&#34;, &#34;retentionDays&#34;: 35, &#34;isPredefinedPolicy&#34;: true }
+     *     },
+     *     ...
+     *   ]
+     * }`
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.RecoveryMod.RecoveryModFunctions;
+     * import com.pulumi.oci.RecoveryMod.inputs.GetProtectedDatabaseAnalyticsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testProtectedDatabaseAnalytics = RecoveryModFunctions.getProtectedDatabaseAnalytics(GetProtectedDatabaseAnalyticsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .groupBies(protectedDatabaseAnalyticGroupBy)
+     *             .metricNames(protectedDatabaseAnalyticMetricName)
+     *             .shouldIncludeDeleted(protectedDatabaseAnalyticShouldIncludeDeleted)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetProtectedDatabaseAnalyticsResult> getProtectedDatabaseAnalyticsPlain() {
+        return getProtectedDatabaseAnalyticsPlain(GetProtectedDatabaseAnalyticsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Protected Database Analytics in Oracle Cloud Infrastructure Recovery service.
+     * 
+     * Returns aggregated metrics, grouped by requested dimensions, for protected databases in a specified compartment.
+     * 
+     * For example:
+     * `{
+     *   &#34;items&#34;: [
+     *     {
+     *       &#34;dimensions&#34;: { &#34;protectionPolicyId&#34;: &#34;ocid1.policy.silver..&#34; },
+     *       &#34;metricName&#34;: &#34;count&#34;,
+     *       &#34;value&#34;: 21,
+     *       &#34;metadata&#34;: { &#34;displayName&#34;: &#34;Silver&#34;, &#34;retentionDays&#34;: 35, &#34;isPredefinedPolicy&#34;: true }
+     *     },
+     *     ...
+     *   ]
+     * }`
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.RecoveryMod.RecoveryModFunctions;
+     * import com.pulumi.oci.RecoveryMod.inputs.GetProtectedDatabaseAnalyticsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testProtectedDatabaseAnalytics = RecoveryModFunctions.getProtectedDatabaseAnalytics(GetProtectedDatabaseAnalyticsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .groupBies(protectedDatabaseAnalyticGroupBy)
+     *             .metricNames(protectedDatabaseAnalyticMetricName)
+     *             .shouldIncludeDeleted(protectedDatabaseAnalyticShouldIncludeDeleted)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetProtectedDatabaseAnalyticsResult> getProtectedDatabaseAnalytics(GetProtectedDatabaseAnalyticsArgs args) {
+        return getProtectedDatabaseAnalytics(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Protected Database Analytics in Oracle Cloud Infrastructure Recovery service.
+     * 
+     * Returns aggregated metrics, grouped by requested dimensions, for protected databases in a specified compartment.
+     * 
+     * For example:
+     * `{
+     *   &#34;items&#34;: [
+     *     {
+     *       &#34;dimensions&#34;: { &#34;protectionPolicyId&#34;: &#34;ocid1.policy.silver..&#34; },
+     *       &#34;metricName&#34;: &#34;count&#34;,
+     *       &#34;value&#34;: 21,
+     *       &#34;metadata&#34;: { &#34;displayName&#34;: &#34;Silver&#34;, &#34;retentionDays&#34;: 35, &#34;isPredefinedPolicy&#34;: true }
+     *     },
+     *     ...
+     *   ]
+     * }`
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.RecoveryMod.RecoveryModFunctions;
+     * import com.pulumi.oci.RecoveryMod.inputs.GetProtectedDatabaseAnalyticsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testProtectedDatabaseAnalytics = RecoveryModFunctions.getProtectedDatabaseAnalytics(GetProtectedDatabaseAnalyticsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .groupBies(protectedDatabaseAnalyticGroupBy)
+     *             .metricNames(protectedDatabaseAnalyticMetricName)
+     *             .shouldIncludeDeleted(protectedDatabaseAnalyticShouldIncludeDeleted)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetProtectedDatabaseAnalyticsResult> getProtectedDatabaseAnalyticsPlain(GetProtectedDatabaseAnalyticsPlainArgs args) {
+        return getProtectedDatabaseAnalyticsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Protected Database Analytics in Oracle Cloud Infrastructure Recovery service.
+     * 
+     * Returns aggregated metrics, grouped by requested dimensions, for protected databases in a specified compartment.
+     * 
+     * For example:
+     * `{
+     *   &#34;items&#34;: [
+     *     {
+     *       &#34;dimensions&#34;: { &#34;protectionPolicyId&#34;: &#34;ocid1.policy.silver..&#34; },
+     *       &#34;metricName&#34;: &#34;count&#34;,
+     *       &#34;value&#34;: 21,
+     *       &#34;metadata&#34;: { &#34;displayName&#34;: &#34;Silver&#34;, &#34;retentionDays&#34;: 35, &#34;isPredefinedPolicy&#34;: true }
+     *     },
+     *     ...
+     *   ]
+     * }`
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.RecoveryMod.RecoveryModFunctions;
+     * import com.pulumi.oci.RecoveryMod.inputs.GetProtectedDatabaseAnalyticsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testProtectedDatabaseAnalytics = RecoveryModFunctions.getProtectedDatabaseAnalytics(GetProtectedDatabaseAnalyticsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .groupBies(protectedDatabaseAnalyticGroupBy)
+     *             .metricNames(protectedDatabaseAnalyticMetricName)
+     *             .shouldIncludeDeleted(protectedDatabaseAnalyticShouldIncludeDeleted)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetProtectedDatabaseAnalyticsResult> getProtectedDatabaseAnalytics(GetProtectedDatabaseAnalyticsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:RecoveryMod/getProtectedDatabaseAnalytics:getProtectedDatabaseAnalytics", TypeShape.of(GetProtectedDatabaseAnalyticsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Protected Database Analytics in Oracle Cloud Infrastructure Recovery service.
+     * 
+     * Returns aggregated metrics, grouped by requested dimensions, for protected databases in a specified compartment.
+     * 
+     * For example:
+     * `{
+     *   &#34;items&#34;: [
+     *     {
+     *       &#34;dimensions&#34;: { &#34;protectionPolicyId&#34;: &#34;ocid1.policy.silver..&#34; },
+     *       &#34;metricName&#34;: &#34;count&#34;,
+     *       &#34;value&#34;: 21,
+     *       &#34;metadata&#34;: { &#34;displayName&#34;: &#34;Silver&#34;, &#34;retentionDays&#34;: 35, &#34;isPredefinedPolicy&#34;: true }
+     *     },
+     *     ...
+     *   ]
+     * }`
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.RecoveryMod.RecoveryModFunctions;
+     * import com.pulumi.oci.RecoveryMod.inputs.GetProtectedDatabaseAnalyticsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testProtectedDatabaseAnalytics = RecoveryModFunctions.getProtectedDatabaseAnalytics(GetProtectedDatabaseAnalyticsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .groupBies(protectedDatabaseAnalyticGroupBy)
+     *             .metricNames(protectedDatabaseAnalyticMetricName)
+     *             .shouldIncludeDeleted(protectedDatabaseAnalyticShouldIncludeDeleted)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetProtectedDatabaseAnalyticsResult> getProtectedDatabaseAnalytics(GetProtectedDatabaseAnalyticsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:RecoveryMod/getProtectedDatabaseAnalytics:getProtectedDatabaseAnalytics", TypeShape.of(GetProtectedDatabaseAnalyticsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Protected Database Analytics in Oracle Cloud Infrastructure Recovery service.
+     * 
+     * Returns aggregated metrics, grouped by requested dimensions, for protected databases in a specified compartment.
+     * 
+     * For example:
+     * `{
+     *   &#34;items&#34;: [
+     *     {
+     *       &#34;dimensions&#34;: { &#34;protectionPolicyId&#34;: &#34;ocid1.policy.silver..&#34; },
+     *       &#34;metricName&#34;: &#34;count&#34;,
+     *       &#34;value&#34;: 21,
+     *       &#34;metadata&#34;: { &#34;displayName&#34;: &#34;Silver&#34;, &#34;retentionDays&#34;: 35, &#34;isPredefinedPolicy&#34;: true }
+     *     },
+     *     ...
+     *   ]
+     * }`
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.RecoveryMod.RecoveryModFunctions;
+     * import com.pulumi.oci.RecoveryMod.inputs.GetProtectedDatabaseAnalyticsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testProtectedDatabaseAnalytics = RecoveryModFunctions.getProtectedDatabaseAnalytics(GetProtectedDatabaseAnalyticsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .groupBies(protectedDatabaseAnalyticGroupBy)
+     *             .metricNames(protectedDatabaseAnalyticMetricName)
+     *             .shouldIncludeDeleted(protectedDatabaseAnalyticShouldIncludeDeleted)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetProtectedDatabaseAnalyticsResult> getProtectedDatabaseAnalyticsPlain(GetProtectedDatabaseAnalyticsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:RecoveryMod/getProtectedDatabaseAnalytics:getProtectedDatabaseAnalytics", TypeShape.of(GetProtectedDatabaseAnalyticsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides details about a specific Protected Database Fetch Configuration resource in Oracle Cloud Infrastructure Recovery service.
@@ -496,7 +905,9 @@ public final class RecoveryModFunctions {
      *             .backupCloudLocation(protectedDatabaseBackupCloudLocation)
      *             .compartmentId(compartmentId)
      *             .displayName(protectedDatabaseDisplayName)
+     *             .health(protectedDatabaseHealth)
      *             .id(protectedDatabaseId)
+     *             .isRedoLogsEnabled(protectedDatabaseIsRedoLogsEnabled)
      *             .protectionPolicyId(testProtectionPolicy.get("id"))
      *             .recoveryServiceSubnetId(testRecoveryServiceSubnet.get("id"))
      *             .state(protectedDatabaseState)
@@ -544,7 +955,9 @@ public final class RecoveryModFunctions {
      *             .backupCloudLocation(protectedDatabaseBackupCloudLocation)
      *             .compartmentId(compartmentId)
      *             .displayName(protectedDatabaseDisplayName)
+     *             .health(protectedDatabaseHealth)
      *             .id(protectedDatabaseId)
+     *             .isRedoLogsEnabled(protectedDatabaseIsRedoLogsEnabled)
      *             .protectionPolicyId(testProtectionPolicy.get("id"))
      *             .recoveryServiceSubnetId(testRecoveryServiceSubnet.get("id"))
      *             .state(protectedDatabaseState)
@@ -592,7 +1005,9 @@ public final class RecoveryModFunctions {
      *             .backupCloudLocation(protectedDatabaseBackupCloudLocation)
      *             .compartmentId(compartmentId)
      *             .displayName(protectedDatabaseDisplayName)
+     *             .health(protectedDatabaseHealth)
      *             .id(protectedDatabaseId)
+     *             .isRedoLogsEnabled(protectedDatabaseIsRedoLogsEnabled)
      *             .protectionPolicyId(testProtectionPolicy.get("id"))
      *             .recoveryServiceSubnetId(testRecoveryServiceSubnet.get("id"))
      *             .state(protectedDatabaseState)
@@ -640,7 +1055,9 @@ public final class RecoveryModFunctions {
      *             .backupCloudLocation(protectedDatabaseBackupCloudLocation)
      *             .compartmentId(compartmentId)
      *             .displayName(protectedDatabaseDisplayName)
+     *             .health(protectedDatabaseHealth)
      *             .id(protectedDatabaseId)
+     *             .isRedoLogsEnabled(protectedDatabaseIsRedoLogsEnabled)
      *             .protectionPolicyId(testProtectionPolicy.get("id"))
      *             .recoveryServiceSubnetId(testRecoveryServiceSubnet.get("id"))
      *             .state(protectedDatabaseState)
@@ -688,7 +1105,9 @@ public final class RecoveryModFunctions {
      *             .backupCloudLocation(protectedDatabaseBackupCloudLocation)
      *             .compartmentId(compartmentId)
      *             .displayName(protectedDatabaseDisplayName)
+     *             .health(protectedDatabaseHealth)
      *             .id(protectedDatabaseId)
+     *             .isRedoLogsEnabled(protectedDatabaseIsRedoLogsEnabled)
      *             .protectionPolicyId(testProtectionPolicy.get("id"))
      *             .recoveryServiceSubnetId(testRecoveryServiceSubnet.get("id"))
      *             .state(protectedDatabaseState)
@@ -736,7 +1155,9 @@ public final class RecoveryModFunctions {
      *             .backupCloudLocation(protectedDatabaseBackupCloudLocation)
      *             .compartmentId(compartmentId)
      *             .displayName(protectedDatabaseDisplayName)
+     *             .health(protectedDatabaseHealth)
      *             .id(protectedDatabaseId)
+     *             .isRedoLogsEnabled(protectedDatabaseIsRedoLogsEnabled)
      *             .protectionPolicyId(testProtectionPolicy.get("id"))
      *             .recoveryServiceSubnetId(testRecoveryServiceSubnet.get("id"))
      *             .state(protectedDatabaseState)
@@ -784,7 +1205,9 @@ public final class RecoveryModFunctions {
      *             .backupCloudLocation(protectedDatabaseBackupCloudLocation)
      *             .compartmentId(compartmentId)
      *             .displayName(protectedDatabaseDisplayName)
+     *             .health(protectedDatabaseHealth)
      *             .id(protectedDatabaseId)
+     *             .isRedoLogsEnabled(protectedDatabaseIsRedoLogsEnabled)
      *             .protectionPolicyId(testProtectionPolicy.get("id"))
      *             .recoveryServiceSubnetId(testRecoveryServiceSubnet.get("id"))
      *             .state(protectedDatabaseState)

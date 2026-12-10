@@ -103,6 +103,10 @@ namespace Pulumi.Oci.Core.Outputs
         /// </summary>
         public readonly bool IsCrossNumaNode;
         /// <summary>
+        /// Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Applies to state DIAGNOSTICREBOOT. Back up required data before setting this to true.
+        /// </summary>
+        public readonly bool IsLocalNvmeDataLossAcknowledged;
+        /// <summary>
         /// Deprecated. Use `isEncryptionInTransitEnabled` instead.
         /// </summary>
         public readonly bool IsPvEncryptionInTransitEnabled;
@@ -238,6 +242,8 @@ namespace Pulumi.Oci.Core.Outputs
 
             bool isCrossNumaNode,
 
+            bool isLocalNvmeDataLossAcknowledged,
+
             bool isPvEncryptionInTransitEnabled,
 
             string launchMode,
@@ -316,6 +322,7 @@ namespace Pulumi.Oci.Core.Outputs
             IpxeScript = ipxeScript;
             IsAiEnterpriseEnabled = isAiEnterpriseEnabled;
             IsCrossNumaNode = isCrossNumaNode;
+            IsLocalNvmeDataLossAcknowledged = isLocalNvmeDataLossAcknowledged;
             IsPvEncryptionInTransitEnabled = isPvEncryptionInTransitEnabled;
             LaunchMode = launchMode;
             LaunchOptions = launchOptions;

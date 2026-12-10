@@ -13,7 +13,7 @@ namespace Pulumi.Oci.BigDataService
     /// This resource provides the Bds Instance Node Replace Configuration resource in Oracle Cloud Infrastructure Big Data Service service.
     /// Api doc link for the resource: https://docs.oracle.com/iaas/api/#/en/bigdata/latest/BdsInstanceNodeReplaceConfiguration
     /// 
-    /// Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service
+    /// Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/NodeReplaceConfiguration
     /// 
     /// Add a nodeReplaceConfigurations to the cluster.
     /// 
@@ -41,6 +41,7 @@ namespace Pulumi.Oci.BigDataService
     ///         ClusterAdminPassword = bdsInstanceNodeReplaceConfigurationClusterAdminPassword,
     ///         DisplayName = bdsInstanceNodeReplaceConfigurationDisplayName,
     ///         SecretId = testSecret.Id,
+    ///         Shape = bdsInstanceNodeReplaceConfigurationShape,
     ///     });
     /// 
     /// });
@@ -98,6 +99,15 @@ namespace Pulumi.Oci.BigDataService
         /// </summary>
         [Output("secretId")]
         public Output<string> SecretId { get; private set; } = null!;
+
+        /// <summary>
+        /// (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+        /// 
+        /// ** IMPORTANT **
+        /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        /// </summary>
+        [Output("shape")]
+        public Output<string> Shape { get; private set; } = null!;
 
         /// <summary>
         /// The state of the NodeReplaceConfiguration.
@@ -219,6 +229,15 @@ namespace Pulumi.Oci.BigDataService
         [Input("secretId")]
         public Input<string>? SecretId { get; set; }
 
+        /// <summary>
+        /// (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+        /// 
+        /// ** IMPORTANT **
+        /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        /// </summary>
+        [Input("shape")]
+        public Input<string>? Shape { get; set; }
+
         public BdsInstanceNodeReplaceConfigurationArgs()
         {
         }
@@ -278,6 +297,15 @@ namespace Pulumi.Oci.BigDataService
         /// </summary>
         [Input("secretId")]
         public Input<string>? SecretId { get; set; }
+
+        /// <summary>
+        /// (Updatable) Shape to use for automated node replacement. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. The service validates compatibility with the cluster and selected nodes. Updating this configuration does not itself request an immediate node replacement.
+        /// 
+        /// ** IMPORTANT **
+        /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        /// </summary>
+        [Input("shape")]
+        public Input<string>? Shape { get; set; }
 
         /// <summary>
         /// The state of the NodeReplaceConfiguration.

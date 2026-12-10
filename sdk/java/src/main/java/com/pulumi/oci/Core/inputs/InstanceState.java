@@ -444,6 +444,21 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = &#34;DIAGNOSTICREBOOT&#34;`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+     * 
+     */
+    @Import(name="isLocalNvmeDataLossAcknowledged")
+    private @Nullable Output<Boolean> isLocalNvmeDataLossAcknowledged;
+
+    /**
+     * @return (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = &#34;DIAGNOSTICREBOOT&#34;`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+     * 
+     */
+    public Optional<Output<Boolean>> isLocalNvmeDataLossAcknowledged() {
+        return Optional.ofNullable(this.isLocalNvmeDataLossAcknowledged);
+    }
+
+    /**
      * Whether to enable in-transit encryption for the data volume&#39;s paravirtualized attachment. The default value is false. Use this field only during create. To update use `isPvEncryptionInTransitEnabled` under `launchOptions` instead.
      * 
      */
@@ -807,20 +822,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-     * 
-     * ** IMPORTANT **
-     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
      * 
      */
     @Import(name="state")
     private @Nullable Output<String> state;
 
     /**
-     * @return (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-     * 
-     * ** IMPORTANT **
-     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * @return (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
      * 
      */
     public Optional<Output<String>> state() {
@@ -926,6 +935,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         this.ipxeScript = $.ipxeScript;
         this.isAiEnterpriseEnabled = $.isAiEnterpriseEnabled;
         this.isCrossNumaNode = $.isCrossNumaNode;
+        this.isLocalNvmeDataLossAcknowledged = $.isLocalNvmeDataLossAcknowledged;
         this.isPvEncryptionInTransitEnabled = $.isPvEncryptionInTransitEnabled;
         this.launchMode = $.launchMode;
         this.launchOptions = $.launchOptions;
@@ -1523,6 +1533,27 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param isLocalNvmeDataLossAcknowledged (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = &#34;DIAGNOSTICREBOOT&#34;`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder isLocalNvmeDataLossAcknowledged(@Nullable Output<Boolean> isLocalNvmeDataLossAcknowledged) {
+            $.isLocalNvmeDataLossAcknowledged = isLocalNvmeDataLossAcknowledged;
+            return this;
+        }
+
+        /**
+         * @param isLocalNvmeDataLossAcknowledged (Updatable) Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Defaults to `false`. Applies only to `state = &#34;DIAGNOSTICREBOOT&#34;`. DenseIO requests with false or omitted acknowledgement are rejected. Back up required data before setting this to `true`. Other migration eligibility and service availability checks still apply.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder isLocalNvmeDataLossAcknowledged(Boolean isLocalNvmeDataLossAcknowledged) {
+            return isLocalNvmeDataLossAcknowledged(Output.of(isLocalNvmeDataLossAcknowledged));
+        }
+
+        /**
          * @param isPvEncryptionInTransitEnabled Whether to enable in-transit encryption for the data volume&#39;s paravirtualized attachment. The default value is false. Use this field only during create. To update use `isPvEncryptionInTransitEnabled` under `launchOptions` instead.
          * 
          * @return builder
@@ -2008,10 +2039,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param state (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-         * 
-         * ** IMPORTANT **
-         * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+         * @param state (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
          * 
          * @return builder
          * 
@@ -2022,10 +2050,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param state (Updatable) The target state for the instance. Could be set to RUNNING or STOPPED.
-         * 
-         * ** IMPORTANT **
-         * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+         * @param state (Updatable) Selects `RUNNING` (START), `STOPPED` (STOP), or `DIAGNOSTICREBOOT` (diagnostic reboot).
          * 
          * @return builder
          * 

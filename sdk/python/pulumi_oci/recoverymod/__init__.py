@@ -7,6 +7,7 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from .get_protected_database import *
+from .get_protected_database_analytics import *
 from .get_protected_database_fetch_configuration import *
 from .get_protected_databases import *
 from .get_protection_policies import *

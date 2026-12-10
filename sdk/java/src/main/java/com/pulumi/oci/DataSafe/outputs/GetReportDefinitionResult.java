@@ -5,6 +5,7 @@ package com.pulumi.oci.DataSafe.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.DataSafe.outputs.GetReportDefinitionAttestation;
 import com.pulumi.oci.DataSafe.outputs.GetReportDefinitionColumnFilter;
 import com.pulumi.oci.DataSafe.outputs.GetReportDefinitionColumnInfo;
 import com.pulumi.oci.DataSafe.outputs.GetReportDefinitionColumnSorting;
@@ -18,6 +19,11 @@ import java.util.Objects;
 
 @CustomType
 public final class GetReportDefinitionResult {
+    /**
+     * @return Ordered attestation statements to persist with the report definition.
+     * 
+     */
+    private List<GetReportDefinitionAttestation> attestations;
     /**
      * @return Specifies the name of the category that this report belongs to.
      * 
@@ -166,6 +172,13 @@ public final class GetReportDefinitionResult {
     private String timeUpdated;
 
     private GetReportDefinitionResult() {}
+    /**
+     * @return Ordered attestation statements to persist with the report definition.
+     * 
+     */
+    public List<GetReportDefinitionAttestation> attestations() {
+        return this.attestations;
+    }
     /**
      * @return Specifies the name of the category that this report belongs to.
      * 
@@ -382,6 +395,7 @@ public final class GetReportDefinitionResult {
     }
     @CustomType.Builder
     public static final class Builder {
+        private List<GetReportDefinitionAttestation> attestations;
         private String category;
         private List<GetReportDefinitionColumnFilter> columnFilters;
         private List<GetReportDefinitionColumnInfo> columnInfos;
@@ -415,6 +429,7 @@ public final class GetReportDefinitionResult {
         public Builder() {}
         public Builder(GetReportDefinitionResult defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.attestations = defaults.attestations;
     	      this.category = defaults.category;
     	      this.columnFilters = defaults.columnFilters;
     	      this.columnInfos = defaults.columnInfos;
@@ -447,6 +462,17 @@ public final class GetReportDefinitionResult {
     	      this.timeUpdated = defaults.timeUpdated;
         }
 
+        @CustomType.Setter
+        public Builder attestations(List<GetReportDefinitionAttestation> attestations) {
+            if (attestations == null) {
+              throw new MissingRequiredPropertyException("GetReportDefinitionResult", "attestations");
+            }
+            this.attestations = attestations;
+            return this;
+        }
+        public Builder attestations(GetReportDefinitionAttestation... attestations) {
+            return attestations(List.of(attestations));
+        }
         @CustomType.Setter
         public Builder category(String category) {
             if (category == null) {
@@ -704,6 +730,7 @@ public final class GetReportDefinitionResult {
         }
         public GetReportDefinitionResult build() {
             final var _resultValue = new GetReportDefinitionResult();
+            _resultValue.attestations = attestations;
             _resultValue.category = category;
             _resultValue.columnFilters = columnFilters;
             _resultValue.columnInfos = columnInfos;

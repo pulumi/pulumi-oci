@@ -81,7 +81,7 @@ class OciCacheConfigSetConfigurationDetails(dict):
     def __init__(__self__, *,
                  items: Sequence['outputs.OciCacheConfigSetConfigurationDetailsItem']):
         """
-        :param Sequence['OciCacheConfigSetConfigurationDetailsItemArgs'] items: List of ConfigurationInfo objects.
+        :param Sequence['OciCacheConfigSetConfigurationDetailsItemArgs'] items: Set of ConfigurationInfo objects. Item ordering is not significant.
         """
         pulumi.set(__self__, "items", items)
 
@@ -89,7 +89,7 @@ class OciCacheConfigSetConfigurationDetails(dict):
     @pulumi.getter
     def items(self) -> Sequence['outputs.OciCacheConfigSetConfigurationDetailsItem']:
         """
-        List of ConfigurationInfo objects.
+        Set of ConfigurationInfo objects. Item ordering is not significant.
         """
         return pulumi.get(self, "items")
 

@@ -10,6 +10,11 @@ export const getProtectedDatabase: typeof import("./getProtectedDatabase").getPr
 export const getProtectedDatabaseOutput: typeof import("./getProtectedDatabase").getProtectedDatabaseOutput = null as any;
 utilities.lazyLoad(exports, ["getProtectedDatabase","getProtectedDatabaseOutput"], () => require("./getProtectedDatabase"));
 
+export { GetProtectedDatabaseAnalyticsArgs, GetProtectedDatabaseAnalyticsResult, GetProtectedDatabaseAnalyticsOutputArgs } from "./getProtectedDatabaseAnalytics";
+export const getProtectedDatabaseAnalytics: typeof import("./getProtectedDatabaseAnalytics").getProtectedDatabaseAnalytics = null as any;
+export const getProtectedDatabaseAnalyticsOutput: typeof import("./getProtectedDatabaseAnalytics").getProtectedDatabaseAnalyticsOutput = null as any;
+utilities.lazyLoad(exports, ["getProtectedDatabaseAnalytics","getProtectedDatabaseAnalyticsOutput"], () => require("./getProtectedDatabaseAnalytics"));
+
 export { GetProtectedDatabaseFetchConfigurationArgs, GetProtectedDatabaseFetchConfigurationResult, GetProtectedDatabaseFetchConfigurationOutputArgs } from "./getProtectedDatabaseFetchConfiguration";
 export const getProtectedDatabaseFetchConfiguration: typeof import("./getProtectedDatabaseFetchConfiguration").getProtectedDatabaseFetchConfiguration = null as any;
 export const getProtectedDatabaseFetchConfigurationOutput: typeof import("./getProtectedDatabaseFetchConfiguration").getProtectedDatabaseFetchConfigurationOutput = null as any;

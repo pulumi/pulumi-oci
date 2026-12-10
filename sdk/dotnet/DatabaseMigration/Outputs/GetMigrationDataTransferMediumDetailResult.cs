@@ -18,6 +18,14 @@ namespace Pulumi.Oci.DatabaseMigration.Outputs
         /// </summary>
         public readonly string AccessKeyId;
         /// <summary>
+        /// Bucket name.
+        /// </summary>
+        public readonly string Bucket;
+        /// <summary>
+        /// Azure Blob container name.
+        /// </summary>
+        public readonly string ContainerName;
+        /// <summary>
         /// Name of directory object in database
         /// </summary>
         public readonly string Name;
@@ -34,6 +42,10 @@ namespace Pulumi.Oci.DatabaseMigration.Outputs
         /// </summary>
         public readonly string SecretAccessKey;
         /// <summary>
+        /// [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the GCS HMAC secret access key.
+        /// </summary>
+        public readonly string SecretAccessKeySecretId;
+        /// <summary>
         /// OCID of the shared storage mount target
         /// </summary>
         public readonly string SharedStorageMountTargetId;
@@ -41,6 +53,14 @@ namespace Pulumi.Oci.DatabaseMigration.Outputs
         /// Optional additional properties for dump transfer in source or target host. Default kind is CURL.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetMigrationDataTransferMediumDetailSourceResult> Sources;
+        /// <summary>
+        /// [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of Oracle Cloud Infrastructure Vault secret that contains the Azure Storage Account Key.
+        /// </summary>
+        public readonly string StorageAccountKeySecretId;
+        /// <summary>
+        /// Azure Storage account name.
+        /// </summary>
+        public readonly string StorageAccountName;
         /// <summary>
         /// Optional additional properties for dump transfer in source or target host. Default kind is CURL.
         /// </summary>
@@ -54,6 +74,10 @@ namespace Pulumi.Oci.DatabaseMigration.Outputs
         private GetMigrationDataTransferMediumDetailResult(
             string accessKeyId,
 
+            string bucket,
+
+            string containerName,
+
             string name,
 
             ImmutableArray<Outputs.GetMigrationDataTransferMediumDetailObjectStorageBucketResult> objectStorageBuckets,
@@ -62,21 +86,32 @@ namespace Pulumi.Oci.DatabaseMigration.Outputs
 
             string secretAccessKey,
 
+            string secretAccessKeySecretId,
+
             string sharedStorageMountTargetId,
 
             ImmutableArray<Outputs.GetMigrationDataTransferMediumDetailSourceResult> sources,
+
+            string storageAccountKeySecretId,
+
+            string storageAccountName,
 
             ImmutableArray<Outputs.GetMigrationDataTransferMediumDetailTargetResult> targets,
 
             string type)
         {
             AccessKeyId = accessKeyId;
+            Bucket = bucket;
+            ContainerName = containerName;
             Name = name;
             ObjectStorageBuckets = objectStorageBuckets;
             Region = region;
             SecretAccessKey = secretAccessKey;
+            SecretAccessKeySecretId = secretAccessKeySecretId;
             SharedStorageMountTargetId = sharedStorageMountTargetId;
             Sources = sources;
+            StorageAccountKeySecretId = storageAccountKeySecretId;
+            StorageAccountName = storageAccountName;
             Targets = targets;
             Type = type;
         }

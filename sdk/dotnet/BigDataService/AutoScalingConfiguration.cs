@@ -73,6 +73,7 @@ namespace Pulumi.Oci.BigDataService
     ///             },
     ///         },
     ///         SecretId = testSecret.Id,
+    ///         Shape = autoScalingConfigurationShape,
     ///     });
     /// 
     /// });
@@ -143,12 +144,18 @@ namespace Pulumi.Oci.BigDataService
 
         /// <summary>
         /// (Updatable) The secretId for the clusterAdminPassword.
+        /// </summary>
+        [Output("secretId")]
+        public Output<string> SecretId { get; private set; } = null!;
+
+        /// <summary>
+        /// (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `TargetShape`; it does not replace the `PolicyDetails` definition. The service validates shape compatibility with the cluster and node type.
         /// 
         /// ** IMPORTANT **
         /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         /// </summary>
-        [Output("secretId")]
-        public Output<string> SecretId { get; private set; } = null!;
+        [Output("shape")]
+        public Output<string> Shape { get; private set; } = null!;
 
         /// <summary>
         /// The state of the autoscale configuration.
@@ -282,12 +289,18 @@ namespace Pulumi.Oci.BigDataService
 
         /// <summary>
         /// (Updatable) The secretId for the clusterAdminPassword.
+        /// </summary>
+        [Input("secretId")]
+        public Input<string>? SecretId { get; set; }
+
+        /// <summary>
+        /// (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `TargetShape`; it does not replace the `PolicyDetails` definition. The service validates shape compatibility with the cluster and node type.
         /// 
         /// ** IMPORTANT **
         /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         /// </summary>
-        [Input("secretId")]
-        public Input<string>? SecretId { get; set; }
+        [Input("shape")]
+        public Input<string>? Shape { get; set; }
 
         public AutoScalingConfigurationArgs()
         {
@@ -361,12 +374,18 @@ namespace Pulumi.Oci.BigDataService
 
         /// <summary>
         /// (Updatable) The secretId for the clusterAdminPassword.
+        /// </summary>
+        [Input("secretId")]
+        public Input<string>? SecretId { get; set; }
+
+        /// <summary>
+        /// (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy's `TargetShape`; it does not replace the `PolicyDetails` definition. The service validates shape compatibility with the cluster and node type.
         /// 
         /// ** IMPORTANT **
         /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         /// </summary>
-        [Input("secretId")]
-        public Input<string>? SecretId { get; set; }
+        [Input("shape")]
+        public Input<string>? Shape { get; set; }
 
         /// <summary>
         /// The state of the autoscale configuration.

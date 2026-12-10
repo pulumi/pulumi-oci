@@ -129,6 +129,18 @@ namespace Pulumi.Oci.LoadBalancer
         public Output<ImmutableDictionary<string, string>> FreeformTags { get; private set; } = null!;
 
         /// <summary>
+        /// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+        /// </summary>
+        [Output("icmpBackendSetNames")]
+        public Output<ImmutableArray<string>> IcmpBackendSetNames { get; private set; } = null!;
+
+        /// <summary>
+        /// The ICMP ping response configuration for the load balancer.
+        /// </summary>
+        [Output("icmpConfigs")]
+        public Output<ImmutableArray<Outputs.LoadBalancerIcmpConfig>> IcmpConfigs { get; private set; } = null!;
+
+        /// <summary>
         /// An array of IP addresses.
         /// </summary>
         [Output("ipAddressDetails")]
@@ -136,7 +148,6 @@ namespace Pulumi.Oci.LoadBalancer
 
         /// <summary>
         /// An array of IP addresses. Deprecated: use IpAddressDetails instead
-        /// *
         /// </summary>
         [Output("ipAddresses")]
         [Obsolete(@"The 'ip_addresses' field has been deprecated. Please use 'ip_address_details' instead.")]
@@ -233,6 +244,12 @@ namespace Pulumi.Oci.LoadBalancer
         /// </summary>
         [Output("requestIdHeader")]
         public Output<string> RequestIdHeader { get; private set; } = null!;
+
+        /// <summary>
+        /// An array of reservedIP addresses.
+        /// </summary>
+        [Output("reservedIpAddresses")]
+        public Output<ImmutableArray<Outputs.LoadBalancerReservedIpAddress>> ReservedIpAddresses { get; private set; } = null!;
 
         /// <summary>
         /// (Updatable) An array of reserved Ips. Pre-created public or private IP that will be used as the IP of this load balancer. This reserved IP will not be deleted when load balancer is deleted. This ip should not be already mapped to any other resource.
@@ -560,6 +577,30 @@ namespace Pulumi.Oci.LoadBalancer
             set => _freeformTags = value;
         }
 
+        [Input("icmpBackendSetNames")]
+        private InputList<string>? _icmpBackendSetNames;
+
+        /// <summary>
+        /// The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+        /// </summary>
+        public InputList<string> IcmpBackendSetNames
+        {
+            get => _icmpBackendSetNames ?? (_icmpBackendSetNames = new InputList<string>());
+            set => _icmpBackendSetNames = value;
+        }
+
+        [Input("icmpConfigs")]
+        private InputList<Inputs.LoadBalancerIcmpConfigGetArgs>? _icmpConfigs;
+
+        /// <summary>
+        /// The ICMP ping response configuration for the load balancer.
+        /// </summary>
+        public InputList<Inputs.LoadBalancerIcmpConfigGetArgs> IcmpConfigs
+        {
+            get => _icmpConfigs ?? (_icmpConfigs = new InputList<Inputs.LoadBalancerIcmpConfigGetArgs>());
+            set => _icmpConfigs = value;
+        }
+
         [Input("ipAddressDetails")]
         private InputList<Inputs.LoadBalancerIpAddressDetailGetArgs>? _ipAddressDetails;
 
@@ -577,7 +618,6 @@ namespace Pulumi.Oci.LoadBalancer
 
         /// <summary>
         /// An array of IP addresses. Deprecated: use IpAddressDetails instead
-        /// *
         /// </summary>
         [Obsolete(@"The 'ip_addresses' field has been deprecated. Please use 'ip_address_details' instead.")]
         public InputList<string> IpAddresses
@@ -683,6 +723,18 @@ namespace Pulumi.Oci.LoadBalancer
         /// </summary>
         [Input("requestIdHeader")]
         public Input<string>? RequestIdHeader { get; set; }
+
+        [Input("reservedIpAddresses")]
+        private InputList<Inputs.LoadBalancerReservedIpAddressGetArgs>? _reservedIpAddresses;
+
+        /// <summary>
+        /// An array of reservedIP addresses.
+        /// </summary>
+        public InputList<Inputs.LoadBalancerReservedIpAddressGetArgs> ReservedIpAddresses
+        {
+            get => _reservedIpAddresses ?? (_reservedIpAddresses = new InputList<Inputs.LoadBalancerReservedIpAddressGetArgs>());
+            set => _reservedIpAddresses = value;
+        }
 
         [Input("reservedIps")]
         private InputList<Inputs.LoadBalancerReservedIpGetArgs>? _reservedIps;

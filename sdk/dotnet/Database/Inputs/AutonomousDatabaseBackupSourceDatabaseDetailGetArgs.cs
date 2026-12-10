@@ -46,7 +46,7 @@ namespace Pulumi.Oci.Database.Inputs
         private InputList<Inputs.AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContactGetArgs>? _autonomousDatabaseCustomerContacts;
 
         /// <summary>
-        /// Customer Contacts for the Autonomous Database.
+        /// Customer Contacts for the Autonomous AI Database.
         /// </summary>
         public InputList<Inputs.AutonomousDatabaseBackupSourceDatabaseDetailAutonomousDatabaseCustomerContactGetArgs> AutonomousDatabaseCustomerContacts
         {
@@ -55,7 +55,7 @@ namespace Pulumi.Oci.Database.Inputs
         }
 
         /// <summary>
-        /// Autonomous Database's name.
+        /// Autonomous AI Database's name.
         /// </summary>
         [Input("autonomousDatabaseName")]
         public Input<string>? AutonomousDatabaseName { get; set; }
@@ -67,11 +67,13 @@ namespace Pulumi.Oci.Database.Inputs
         public Input<string>? AutonomousVmClusterDisplayName { get; set; }
 
         /// <summary>
-        /// The Autonomous Database workload type. The following values are valid:
-        /// * OLTP - indicates an Autonomous Transaction Processing database
-        /// * DW - indicates an Autonomous Data Warehouse database
-        /// * AJD - indicates an Autonomous JSON Database
-        /// * APEX - indicates an Autonomous Database with the Oracle APEX Application Development workload type.
+        /// The Autonomous AI Database workload type. The following values are valid:
+        /// * OLTP - indicates an Autonomous AI Transaction Processing database
+        /// * DW - indicates an Autonomous AI Lakehouse database
+        /// * AJD - indicates an Autonomous AI JSON Database
+        /// * APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
+        /// * LH - indicates an Oracle Autonomous AI Lakehouse database
+        /// * VEC - indicates an Autonomous AI Vector Database
         /// </summary>
         [Input("dbWorkload")]
         public Input<string>? DbWorkload { get; set; }

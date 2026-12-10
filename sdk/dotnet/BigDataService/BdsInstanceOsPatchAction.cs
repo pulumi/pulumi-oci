@@ -12,11 +12,11 @@ namespace Pulumi.Oci.BigDataService
     /// <summary>
     /// This resource provides the Bds Instance OS Patch Action resource in Oracle Cloud Infrastructure Big Data Service service.
     /// 
-    /// Install the specified OS patch to this cluster nodes.
+    /// Installs the specified OS patch on cluster nodes. Use the `NODE_BASED` strategy to patch a single selected node.
     /// 
     /// Api doc link for the resource: https://docs.oracle.com/en-us/iaas/api/#/en/bigdata/20190531/BdsInstance/InstallOsPatch
     /// 
-    /// Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/GetOsPatch
+    /// Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/big_data_service/bds_instance_os_patch
     /// 
     /// ## Example Usage
     /// 
@@ -36,17 +36,48 @@ namespace Pulumi.Oci.BigDataService
     ///         IsDryRun = isDryRun,
     ///         PatchingConfigs = new Oci.BigDataService.Inputs.BdsInstanceOsPatchActionPatchingConfigsArgs
     ///         {
-    ///             PatchingConfigStrategy = bdsInstanceOsPatchActionPatchingConfigStrategy,
+    ///             PatchingConfigStrategy = "BATCHING_BASED",
     ///             BatchSize = bdsInstanceOsPatchActionBatchSize,
     ///             WaitTimeBetweenBatchInSeconds = bdsInstanceOsPatchActionWaitTimeBetweenBatchInSeconds,
     ///             ToleranceThresholdPerBatch = bdsInstanceOsPatchActionToleranceThresholdPerBatch,
-    ///             WaitTimeBetweenDomainInSeconds = bdsInstanceOsPatchActionWaitTimeBetweenDomainInSeconds,
-    ///             ToleranceThresholdPerDomain = bdsInstanceOsPatchActionToleranceThresholdPerDomain,
     ///         },
     ///     });
     /// 
     /// });
     /// ```
+    /// 
+    /// ### Patch a single selected node
+    /// 
+    /// Provide exactly one node's Compute instance OCID in `NodeId`, not its hostname. The node must belong to the specified cluster, and the requested OS patch must be available for that cluster. Do not supply batch or domain settings for this strategy.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Oci = Pulumi.Oci;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var singleNode = new Oci.BigDataService.BdsInstanceOsPatchAction("single_node", new()
+    ///     {
+    ///         BdsInstanceId = bdsInstanceId,
+    ///         ClusterAdminPassword = bdsInstanceOsPatchActionClusterAdminPassword,
+    ///         OsPatchVersion = bdsInstanceOsPatchActionOsPatchVersion,
+    ///         IsDryRun = false,
+    ///         PatchingConfigs = new Oci.BigDataService.Inputs.BdsInstanceOsPatchActionPatchingConfigsArgs
+    ///         {
+    ///             PatchingConfigStrategy = "NODE_BASED",
+    ///             NodeId = new[]
+    ///             {
+    ///                 bdsNodeId,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// This example installs the patch on the selected node. This action resource does not support import; destroying it removes its Terraform state and does not roll back the installed patch. Recreating the action submits another patch request.
     /// 
     /// ## Import
     /// 
@@ -63,11 +94,13 @@ namespace Pulumi.Oci.BigDataService
 
         /// <summary>
         /// Base-64 encoded password for the cluster admin user.
-        /// * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
         /// </summary>
         [Output("clusterAdminPassword")]
         public Output<string> ClusterAdminPassword { get; private set; } = null!;
 
+        /// <summary>
+        /// Perform dry run for the patch and stop without actually patching the cluster.
+        /// </summary>
         [Output("isDryRun")]
         public Output<bool?> IsDryRun { get; private set; } = null!;
 
@@ -81,7 +114,7 @@ namespace Pulumi.Oci.BigDataService
         public Output<string> OsPatchVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+        /// Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
         /// </summary>
         [Output("patchingConfigs")]
         public Output<Outputs.BdsInstanceOsPatchActionPatchingConfigs> PatchingConfigs { get; private set; } = null!;
@@ -147,7 +180,6 @@ namespace Pulumi.Oci.BigDataService
 
         /// <summary>
         /// Base-64 encoded password for the cluster admin user.
-        /// * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
         /// </summary>
         public Input<string>? ClusterAdminPassword
         {
@@ -159,6 +191,9 @@ namespace Pulumi.Oci.BigDataService
             }
         }
 
+        /// <summary>
+        /// Perform dry run for the patch and stop without actually patching the cluster.
+        /// </summary>
         [Input("isDryRun")]
         public Input<bool>? IsDryRun { get; set; }
 
@@ -172,7 +207,7 @@ namespace Pulumi.Oci.BigDataService
         public Input<string> OsPatchVersion { get; set; } = null!;
 
         /// <summary>
-        /// Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+        /// Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
         /// </summary>
         [Input("patchingConfigs")]
         public Input<Inputs.BdsInstanceOsPatchActionPatchingConfigsArgs>? PatchingConfigs { get; set; }
@@ -196,7 +231,6 @@ namespace Pulumi.Oci.BigDataService
 
         /// <summary>
         /// Base-64 encoded password for the cluster admin user.
-        /// * `isDryRun` - (Optional) Perform dry run for the patch and stop without actually patching the cluster.
         /// </summary>
         public Input<string>? ClusterAdminPassword
         {
@@ -208,6 +242,9 @@ namespace Pulumi.Oci.BigDataService
             }
         }
 
+        /// <summary>
+        /// Perform dry run for the patch and stop without actually patching the cluster.
+        /// </summary>
         [Input("isDryRun")]
         public Input<bool>? IsDryRun { get; set; }
 
@@ -221,7 +258,7 @@ namespace Pulumi.Oci.BigDataService
         public Input<string>? OsPatchVersion { get; set; }
 
         /// <summary>
-        /// Detailed configurations for defining the behavior when installing ODH patches. If not provided, nodes will be patched with down time.
+        /// Detailed configurations for defining the behavior when installing OS patches. If not provided, nodes will be patched with down time.
         /// </summary>
         [Input("patchingConfigs")]
         public Input<Inputs.BdsInstanceOsPatchActionPatchingConfigsGetArgs>? PatchingConfigs { get; set; }

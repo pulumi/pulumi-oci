@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.Database.inputs.PluggableDatabasePdbCreationTypeDetailsArgs;
+import com.pulumi.oci.Database.inputs.PluggableDatabaseWorkloadIdentityConfigArgs;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
@@ -236,6 +237,21 @@ public final class PluggableDatabaseArgs extends com.pulumi.resources.ResourceAr
         return Optional.ofNullable(this.tdeWalletPassword);
     }
 
+    /**
+     * (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+     * 
+     */
+    @Import(name="workloadIdentityConfig")
+    private @Nullable Output<PluggableDatabaseWorkloadIdentityConfigArgs> workloadIdentityConfig;
+
+    /**
+     * @return (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+     * 
+     */
+    public Optional<Output<PluggableDatabaseWorkloadIdentityConfigArgs>> workloadIdentityConfig() {
+        return Optional.ofNullable(this.workloadIdentityConfig);
+    }
+
     private PluggableDatabaseArgs() {}
 
     private PluggableDatabaseArgs(PluggableDatabaseArgs $) {
@@ -253,6 +269,7 @@ public final class PluggableDatabaseArgs extends com.pulumi.resources.ResourceAr
         this.shouldCreatePdbBackup = $.shouldCreatePdbBackup;
         this.shouldPdbAdminAccountBeLocked = $.shouldPdbAdminAccountBeLocked;
         this.tdeWalletPassword = $.tdeWalletPassword;
+        this.workloadIdentityConfig = $.workloadIdentityConfig;
     }
 
     public static Builder builder() {
@@ -571,6 +588,27 @@ public final class PluggableDatabaseArgs extends com.pulumi.resources.ResourceAr
          */
         public Builder tdeWalletPassword(String tdeWalletPassword) {
             return tdeWalletPassword(Output.of(tdeWalletPassword));
+        }
+
+        /**
+         * @param workloadIdentityConfig (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder workloadIdentityConfig(@Nullable Output<PluggableDatabaseWorkloadIdentityConfigArgs> workloadIdentityConfig) {
+            $.workloadIdentityConfig = workloadIdentityConfig;
+            return this;
+        }
+
+        /**
+         * @param workloadIdentityConfig (Updatable) The Workload Identity Configuration details to enable on the DB layer.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder workloadIdentityConfig(PluggableDatabaseWorkloadIdentityConfigArgs workloadIdentityConfig) {
+            return workloadIdentityConfig(Output.of(workloadIdentityConfig));
         }
 
         public PluggableDatabaseArgs build() {

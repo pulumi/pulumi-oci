@@ -94,6 +94,7 @@ import javax.annotation.Nullable;
  *                     .build())
  *                 .build())
  *             .secretId(testSecret.get("id"))
+ *             .shape(autoScalingConfigurationShape)
  *             .build());
  * 
  *     }
@@ -233,9 +234,6 @@ public class AutoScalingConfiguration extends com.pulumi.resources.CustomResourc
     /**
      * (Updatable) The secretId for the clusterAdminPassword.
      * 
-     * ** IMPORTANT **
-     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
-     * 
      */
     @Export(name="secretId", refs={String.class}, tree="[0]")
     private Output<String> secretId;
@@ -243,12 +241,29 @@ public class AutoScalingConfiguration extends com.pulumi.resources.CustomResourc
     /**
      * @return (Updatable) The secretId for the clusterAdminPassword.
      * 
+     */
+    public Output<String> secretId() {
+        return this.secretId;
+    }
+    /**
+     * (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy&#39;s `targetShape`; it does not replace the `policyDetails` definition. The service validates shape compatibility with the cluster and node type.
+     * 
      * ** IMPORTANT **
      * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
      * 
      */
-    public Output<String> secretId() {
-        return this.secretId;
+    @Export(name="shape", refs={String.class}, tree="[0]")
+    private Output<String> shape;
+
+    /**
+     * @return (Updatable) Shape to use for autoscaling. Supports service-compatible generic shapes, such as `VM.Standard.Generic`, and `DEFAULT`. This is the top-level configuration shape, distinct from a scheduled policy&#39;s `targetShape`; it does not replace the `policyDetails` definition. The service validates shape compatibility with the cluster and node type.
+     * 
+     * ** IMPORTANT **
+     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * 
+     */
+    public Output<String> shape() {
+        return this.shape;
     }
     /**
      * The state of the autoscale configuration.

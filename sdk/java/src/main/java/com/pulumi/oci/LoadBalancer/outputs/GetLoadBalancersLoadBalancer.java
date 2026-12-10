@@ -5,8 +5,10 @@ package com.pulumi.oci.LoadBalancer.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.LoadBalancer.outputs.GetLoadBalancersLoadBalancerIcmpConfig;
 import com.pulumi.oci.LoadBalancer.outputs.GetLoadBalancersLoadBalancerIpAddressDetail;
 import com.pulumi.oci.LoadBalancer.outputs.GetLoadBalancersLoadBalancerReservedIp;
+import com.pulumi.oci.LoadBalancer.outputs.GetLoadBalancersLoadBalancerReservedIpAddress;
 import com.pulumi.oci.LoadBalancer.outputs.GetLoadBalancersLoadBalancerShapeDetail;
 import java.lang.Boolean;
 import java.lang.String;
@@ -36,6 +38,16 @@ public final class GetLoadBalancersLoadBalancer {
      * 
      */
     private Map<String,String> freeformTags;
+    /**
+     * @return The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+     * 
+     */
+    private List<String> icmpBackendSetNames;
+    /**
+     * @return The ICMP ping response configuration for the load balancer.
+     * 
+     */
+    private List<GetLoadBalancersLoadBalancerIcmpConfig> icmpConfigs;
     /**
      * @return Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
      * 
@@ -81,6 +93,11 @@ public final class GetLoadBalancersLoadBalancer {
      * 
      */
     private String requestIdHeader;
+    /**
+     * @return An array of reservedIP addresses.
+     * 
+     */
+    private List<GetLoadBalancersLoadBalancerReservedIpAddress> reservedIpAddresses;
     private List<GetLoadBalancersLoadBalancerReservedIp> reservedIps;
     /**
      * @return Extended Defined tags for ZPR for this resource. Each key is predefined and scoped to a namespace.  Example: `{&#34;Oracle-ZPR&#34;: {&#34;MaxEgressCount&#34;: {&#34;value&#34;:&#34;42&#34;,&#34;mode&#34;:&#34;audit&#34;, &#34;usagetype&#34; : &#34;zpr&#34;}}}`
@@ -148,6 +165,20 @@ public final class GetLoadBalancersLoadBalancer {
         return this.freeformTags;
     }
     /**
+     * @return The list of backend set names that control whether the load balancer responds to ICMP echo (ping) requests. Ping requests are commonly used to verify that a network endpoint is reachable.
+     * 
+     */
+    public List<String> icmpBackendSetNames() {
+        return this.icmpBackendSetNames;
+    }
+    /**
+     * @return The ICMP ping response configuration for the load balancer.
+     * 
+     */
+    public List<GetLoadBalancersLoadBalancerIcmpConfig> icmpConfigs() {
+        return this.icmpConfigs;
+    }
+    /**
      * @return Ocid of the Reserved IP (Public IP or Private IP) created with VCN.
      * 
      */
@@ -211,6 +242,13 @@ public final class GetLoadBalancersLoadBalancer {
      */
     public String requestIdHeader() {
         return this.requestIdHeader;
+    }
+    /**
+     * @return An array of reservedIP addresses.
+     * 
+     */
+    public List<GetLoadBalancersLoadBalancerReservedIpAddress> reservedIpAddresses() {
+        return this.reservedIpAddresses;
     }
     public List<GetLoadBalancersLoadBalancerReservedIp> reservedIps() {
         return this.reservedIps;
@@ -278,6 +316,8 @@ public final class GetLoadBalancersLoadBalancer {
         private Map<String,String> definedTags;
         private String displayName;
         private Map<String,String> freeformTags;
+        private List<String> icmpBackendSetNames;
+        private List<GetLoadBalancersLoadBalancerIcmpConfig> icmpConfigs;
         private String id;
         private List<GetLoadBalancersLoadBalancerIpAddressDetail> ipAddressDetails;
         private List<String> ipAddresses;
@@ -288,6 +328,7 @@ public final class GetLoadBalancersLoadBalancer {
         private Boolean isRequestIdEnabled;
         private List<String> networkSecurityGroupIds;
         private String requestIdHeader;
+        private List<GetLoadBalancersLoadBalancerReservedIpAddress> reservedIpAddresses;
         private List<GetLoadBalancersLoadBalancerReservedIp> reservedIps;
         private Map<String,String> securityAttributes;
         private String shape;
@@ -303,6 +344,8 @@ public final class GetLoadBalancersLoadBalancer {
     	      this.definedTags = defaults.definedTags;
     	      this.displayName = defaults.displayName;
     	      this.freeformTags = defaults.freeformTags;
+    	      this.icmpBackendSetNames = defaults.icmpBackendSetNames;
+    	      this.icmpConfigs = defaults.icmpConfigs;
     	      this.id = defaults.id;
     	      this.ipAddressDetails = defaults.ipAddressDetails;
     	      this.ipAddresses = defaults.ipAddresses;
@@ -313,6 +356,7 @@ public final class GetLoadBalancersLoadBalancer {
     	      this.isRequestIdEnabled = defaults.isRequestIdEnabled;
     	      this.networkSecurityGroupIds = defaults.networkSecurityGroupIds;
     	      this.requestIdHeader = defaults.requestIdHeader;
+    	      this.reservedIpAddresses = defaults.reservedIpAddresses;
     	      this.reservedIps = defaults.reservedIps;
     	      this.securityAttributes = defaults.securityAttributes;
     	      this.shape = defaults.shape;
@@ -354,6 +398,28 @@ public final class GetLoadBalancersLoadBalancer {
             }
             this.freeformTags = freeformTags;
             return this;
+        }
+        @CustomType.Setter
+        public Builder icmpBackendSetNames(List<String> icmpBackendSetNames) {
+            if (icmpBackendSetNames == null) {
+              throw new MissingRequiredPropertyException("GetLoadBalancersLoadBalancer", "icmpBackendSetNames");
+            }
+            this.icmpBackendSetNames = icmpBackendSetNames;
+            return this;
+        }
+        public Builder icmpBackendSetNames(String... icmpBackendSetNames) {
+            return icmpBackendSetNames(List.of(icmpBackendSetNames));
+        }
+        @CustomType.Setter
+        public Builder icmpConfigs(List<GetLoadBalancersLoadBalancerIcmpConfig> icmpConfigs) {
+            if (icmpConfigs == null) {
+              throw new MissingRequiredPropertyException("GetLoadBalancersLoadBalancer", "icmpConfigs");
+            }
+            this.icmpConfigs = icmpConfigs;
+            return this;
+        }
+        public Builder icmpConfigs(GetLoadBalancersLoadBalancerIcmpConfig... icmpConfigs) {
+            return icmpConfigs(List.of(icmpConfigs));
         }
         @CustomType.Setter
         public Builder id(String id) {
@@ -445,6 +511,17 @@ public final class GetLoadBalancersLoadBalancer {
             return this;
         }
         @CustomType.Setter
+        public Builder reservedIpAddresses(List<GetLoadBalancersLoadBalancerReservedIpAddress> reservedIpAddresses) {
+            if (reservedIpAddresses == null) {
+              throw new MissingRequiredPropertyException("GetLoadBalancersLoadBalancer", "reservedIpAddresses");
+            }
+            this.reservedIpAddresses = reservedIpAddresses;
+            return this;
+        }
+        public Builder reservedIpAddresses(GetLoadBalancersLoadBalancerReservedIpAddress... reservedIpAddresses) {
+            return reservedIpAddresses(List.of(reservedIpAddresses));
+        }
+        @CustomType.Setter
         public Builder reservedIps(List<GetLoadBalancersLoadBalancerReservedIp> reservedIps) {
             if (reservedIps == null) {
               throw new MissingRequiredPropertyException("GetLoadBalancersLoadBalancer", "reservedIps");
@@ -523,6 +600,8 @@ public final class GetLoadBalancersLoadBalancer {
             _resultValue.definedTags = definedTags;
             _resultValue.displayName = displayName;
             _resultValue.freeformTags = freeformTags;
+            _resultValue.icmpBackendSetNames = icmpBackendSetNames;
+            _resultValue.icmpConfigs = icmpConfigs;
             _resultValue.id = id;
             _resultValue.ipAddressDetails = ipAddressDetails;
             _resultValue.ipAddresses = ipAddresses;
@@ -533,6 +612,7 @@ public final class GetLoadBalancersLoadBalancer {
             _resultValue.isRequestIdEnabled = isRequestIdEnabled;
             _resultValue.networkSecurityGroupIds = networkSecurityGroupIds;
             _resultValue.requestIdHeader = requestIdHeader;
+            _resultValue.reservedIpAddresses = reservedIpAddresses;
             _resultValue.reservedIps = reservedIps;
             _resultValue.securityAttributes = securityAttributes;
             _resultValue.shape = shape;

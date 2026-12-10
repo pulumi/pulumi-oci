@@ -53,7 +53,7 @@ type DbSystem struct {
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags pulumi.StringMapOutput `pulumi:"freeformTags"`
-	// Count of database instances nodes to be created in the database system.
+	// Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
 	InstanceCount pulumi.IntOutput `pulumi:"instanceCount"`
 	// (Updatable) The total amount of memory available to each database instance node, in gigabytes.
 	InstanceMemorySizeInGbs pulumi.IntOutput `pulumi:"instanceMemorySizeInGbs"`
@@ -73,7 +73,7 @@ type DbSystem struct {
 	NetworkDetails DbSystemNetworkDetailsOutput `pulumi:"networkDetails"`
 	// (Updatable) ODSP Insight details for the database system.
 	OdspInsightDetails DbSystemOdspInsightDetailsPtrOutput `pulumi:"odspInsightDetails"`
-	// (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+	// (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
 	PatchOperations DbSystemPatchOperationArrayOutput `pulumi:"patchOperations"`
 	// (Updatable) Details of the replication configuration that is applicable when database system gets the  PRIMARY_DB_SYSTEM role.
 	//
@@ -199,7 +199,7 @@ type dbSystemState struct {
 	DisplayName *string `pulumi:"displayName"`
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
-	// Count of database instances nodes to be created in the database system.
+	// Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
 	InstanceCount *int `pulumi:"instanceCount"`
 	// (Updatable) The total amount of memory available to each database instance node, in gigabytes.
 	InstanceMemorySizeInGbs *int `pulumi:"instanceMemorySizeInGbs"`
@@ -219,7 +219,7 @@ type dbSystemState struct {
 	NetworkDetails *DbSystemNetworkDetails `pulumi:"networkDetails"`
 	// (Updatable) ODSP Insight details for the database system.
 	OdspInsightDetails *DbSystemOdspInsightDetails `pulumi:"odspInsightDetails"`
-	// (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+	// (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
 	PatchOperations []DbSystemPatchOperation `pulumi:"patchOperations"`
 	// (Updatable) Details of the replication configuration that is applicable when database system gets the  PRIMARY_DB_SYSTEM role.
 	//
@@ -298,7 +298,7 @@ type DbSystemState struct {
 	DisplayName pulumi.StringPtrInput
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags pulumi.StringMapInput
-	// Count of database instances nodes to be created in the database system.
+	// Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
 	InstanceCount pulumi.IntPtrInput
 	// (Updatable) The total amount of memory available to each database instance node, in gigabytes.
 	InstanceMemorySizeInGbs pulumi.IntPtrInput
@@ -318,7 +318,7 @@ type DbSystemState struct {
 	NetworkDetails DbSystemNetworkDetailsPtrInput
 	// (Updatable) ODSP Insight details for the database system.
 	OdspInsightDetails DbSystemOdspInsightDetailsPtrInput
-	// (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+	// (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
 	PatchOperations DbSystemPatchOperationArrayInput
 	// (Updatable) Details of the replication configuration that is applicable when database system gets the  PRIMARY_DB_SYSTEM role.
 	//
@@ -405,7 +405,7 @@ type dbSystemArgs struct {
 	DisplayName string `pulumi:"displayName"`
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
-	// Count of database instances nodes to be created in the database system.
+	// Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
 	InstanceCount *int `pulumi:"instanceCount"`
 	// (Updatable) The total amount of memory available to each database instance node, in gigabytes.
 	InstanceMemorySizeInGbs *int `pulumi:"instanceMemorySizeInGbs"`
@@ -421,7 +421,7 @@ type dbSystemArgs struct {
 	NetworkDetails DbSystemNetworkDetails `pulumi:"networkDetails"`
 	// (Updatable) ODSP Insight details for the database system.
 	OdspInsightDetails *DbSystemOdspInsightDetails `pulumi:"odspInsightDetails"`
-	// (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+	// (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
 	PatchOperations []DbSystemPatchOperation `pulumi:"patchOperations"`
 	// (Updatable) Details of the replication configuration that is applicable when database system gets the  PRIMARY_DB_SYSTEM role.
 	//
@@ -491,7 +491,7 @@ type DbSystemArgs struct {
 	DisplayName pulumi.StringInput
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags pulumi.StringMapInput
-	// Count of database instances nodes to be created in the database system.
+	// Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
 	InstanceCount pulumi.IntPtrInput
 	// (Updatable) The total amount of memory available to each database instance node, in gigabytes.
 	InstanceMemorySizeInGbs pulumi.IntPtrInput
@@ -507,7 +507,7 @@ type DbSystemArgs struct {
 	NetworkDetails DbSystemNetworkDetailsInput
 	// (Updatable) ODSP Insight details for the database system.
 	OdspInsightDetails DbSystemOdspInsightDetailsPtrInput
-	// (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+	// (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
 	PatchOperations DbSystemPatchOperationArrayInput
 	// (Updatable) Details of the replication configuration that is applicable when database system gets the  PRIMARY_DB_SYSTEM role.
 	//
@@ -700,7 +700,7 @@ func (o DbSystemOutput) FreeformTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *DbSystem) pulumi.StringMapOutput { return v.FreeformTags }).(pulumi.StringMapOutput)
 }
 
-// Count of database instances nodes to be created in the database system.
+// Total number of database instances to create, including the primary and read replicas. For autoscaling, see Read replica autoscaling.
 func (o DbSystemOutput) InstanceCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *DbSystem) pulumi.IntOutput { return v.InstanceCount }).(pulumi.IntOutput)
 }
@@ -750,7 +750,7 @@ func (o DbSystemOutput) OdspInsightDetails() DbSystemOdspInsightDetailsPtrOutput
 	return o.ApplyT(func(v *DbSystem) DbSystemOdspInsightDetailsPtrOutput { return v.OdspInsightDetails }).(DbSystemOdspInsightDetailsPtrOutput)
 }
 
-// (Updatable) For adding and removing from read replica database instances. Please remove the patchOperations after it is applied. Update the instanceCount arrodrandly. Cannot be specified when creating the resource.
+// (Updatable) Adds or removes read replica instances. Update `instanceCount` accordingly and remove `patchOperations` after applying. `instanceCount` must not be in `lifecycle.ignore_changes`. Cannot be specified when creating the resource.
 func (o DbSystemOutput) PatchOperations() DbSystemPatchOperationArrayOutput {
 	return o.ApplyT(func(v *DbSystem) DbSystemPatchOperationArrayOutput { return v.PatchOperations }).(DbSystemPatchOperationArrayOutput)
 }

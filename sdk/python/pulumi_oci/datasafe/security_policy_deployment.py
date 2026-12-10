@@ -28,6 +28,7 @@ class SecurityPolicyDeploymentArgs:
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 override_policy_conditions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  refresh_trigger: pulumi.Input[Optional[_builtins.int]] = None):
         """
         The set of arguments for constructing a SecurityPolicyDeployment resource.
@@ -41,6 +42,7 @@ class SecurityPolicyDeploymentArgs:
         :param pulumi.Input[_builtins.str] description: (Updatable) The description of the security policy.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The display name of the security policy deployment. The name does not have to be unique, and it is changeable.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] override_policy_conditions: (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
         :param pulumi.Input[_builtins.int] refresh_trigger: (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.
                
                ** IMPORTANT **
@@ -60,6 +62,8 @@ class SecurityPolicyDeploymentArgs:
             pulumi.set(__self__, "display_name", display_name)
         if freeform_tags is not None:
             pulumi.set(__self__, "freeform_tags", freeform_tags)
+        if override_policy_conditions is not None:
+            pulumi.set(__self__, "override_policy_conditions", override_policy_conditions)
         if refresh_trigger is not None:
             pulumi.set(__self__, "refresh_trigger", refresh_trigger)
 
@@ -172,6 +176,18 @@ class SecurityPolicyDeploymentArgs:
         pulumi.set(self, "freeform_tags", value)
 
     @_builtins.property
+    @pulumi.getter(name="overridePolicyConditions")
+    def override_policy_conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+        """
+        return pulumi.get(self, "override_policy_conditions")
+
+    @override_policy_conditions.setter
+    def override_policy_conditions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "override_policy_conditions", value)
+
+    @_builtins.property
     @pulumi.getter(name="refreshTrigger")
     def refresh_trigger(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -197,6 +213,7 @@ class _SecurityPolicyDeploymentState:
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
+                 override_policy_conditions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  refresh_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
@@ -216,6 +233,7 @@ class _SecurityPolicyDeploymentState:
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The display name of the security policy deployment. The name does not have to be unique, and it is changeable.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
         :param pulumi.Input[_builtins.str] lifecycle_details: Details about the current state of the security policy deployment in Data Safe.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] override_policy_conditions: (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
         :param pulumi.Input[_builtins.int] refresh_trigger: (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.
                
                ** IMPORTANT **
@@ -243,6 +261,8 @@ class _SecurityPolicyDeploymentState:
             pulumi.set(__self__, "freeform_tags", freeform_tags)
         if lifecycle_details is not None:
             pulumi.set(__self__, "lifecycle_details", lifecycle_details)
+        if override_policy_conditions is not None:
+            pulumi.set(__self__, "override_policy_conditions", override_policy_conditions)
         if refresh_trigger is not None:
             pulumi.set(__self__, "refresh_trigger", refresh_trigger)
         if security_policy_id is not None:
@@ -345,6 +365,18 @@ class _SecurityPolicyDeploymentState:
     @lifecycle_details.setter
     def lifecycle_details(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "lifecycle_details", value)
+
+    @_builtins.property
+    @pulumi.getter(name="overridePolicyConditions")
+    def override_policy_conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+        """
+        return pulumi.get(self, "override_policy_conditions")
+
+    @override_policy_conditions.setter
+    def override_policy_conditions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "override_policy_conditions", value)
 
     @_builtins.property
     @pulumi.getter(name="refreshTrigger")
@@ -470,6 +502,7 @@ class SecurityPolicyDeployment(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 override_policy_conditions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  refresh_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  target_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -501,7 +534,8 @@ class SecurityPolicyDeployment(pulumi.CustomResource):
             display_name=security_policy_deployment_display_name,
             freeform_tags={
                 "Department": "Finance",
-            })
+            },
+            override_policy_conditions=security_policy_deployment_override_policy_conditions)
         ```
 
         ## Import
@@ -521,6 +555,7 @@ class SecurityPolicyDeployment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: (Updatable) The description of the security policy.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The display name of the security policy deployment. The name does not have to be unique, and it is changeable.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] override_policy_conditions: (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
         :param pulumi.Input[_builtins.int] refresh_trigger: (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.
                
                ** IMPORTANT **
@@ -561,7 +596,8 @@ class SecurityPolicyDeployment(pulumi.CustomResource):
             display_name=security_policy_deployment_display_name,
             freeform_tags={
                 "Department": "Finance",
-            })
+            },
+            override_policy_conditions=security_policy_deployment_override_policy_conditions)
         ```
 
         ## Import
@@ -594,6 +630,7 @@ class SecurityPolicyDeployment(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 override_policy_conditions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  refresh_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  target_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -615,6 +652,7 @@ class SecurityPolicyDeployment(pulumi.CustomResource):
             __props__.__dict__["description"] = description
             __props__.__dict__["display_name"] = display_name
             __props__.__dict__["freeform_tags"] = freeform_tags
+            __props__.__dict__["override_policy_conditions"] = override_policy_conditions
             __props__.__dict__["refresh_trigger"] = refresh_trigger
             if security_policy_id is None and not opts.urn:
                 raise TypeError("Missing required property 'security_policy_id'")
@@ -648,6 +686,7 @@ class SecurityPolicyDeployment(pulumi.CustomResource):
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
+            override_policy_conditions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             refresh_trigger: pulumi.Input[Optional[_builtins.int]] = None,
             security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
@@ -671,6 +710,7 @@ class SecurityPolicyDeployment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The display name of the security policy deployment. The name does not have to be unique, and it is changeable.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)  Example: `{"Department": "Finance"}`
         :param pulumi.Input[_builtins.str] lifecycle_details: Details about the current state of the security policy deployment in Data Safe.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] override_policy_conditions: (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
         :param pulumi.Input[_builtins.int] refresh_trigger: (Updatable) An optional property when incremented triggers Refresh. Could be set to any integer value.
                
                ** IMPORTANT **
@@ -695,6 +735,7 @@ class SecurityPolicyDeployment(pulumi.CustomResource):
         __props__.__dict__["display_name"] = display_name
         __props__.__dict__["freeform_tags"] = freeform_tags
         __props__.__dict__["lifecycle_details"] = lifecycle_details
+        __props__.__dict__["override_policy_conditions"] = override_policy_conditions
         __props__.__dict__["refresh_trigger"] = refresh_trigger
         __props__.__dict__["security_policy_id"] = security_policy_id
         __props__.__dict__["state"] = state
@@ -716,6 +757,7 @@ class SecurityPolicyDeployment(pulumi.CustomResource):
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
+            override_policy_conditions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             refresh_trigger: pulumi.Input[Optional[_builtins.int]] = None,
             security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
@@ -733,6 +775,7 @@ class SecurityPolicyDeployment(pulumi.CustomResource):
         __props__["displayName"] = display_name
         __props__["freeformTags"] = freeform_tags
         __props__["lifecycleDetails"] = lifecycle_details
+        __props__["overridePolicyConditions"] = override_policy_conditions
         __props__["refreshTrigger"] = refresh_trigger
         __props__["securityPolicyId"] = security_policy_id
         __props__["state"] = state
@@ -799,6 +842,14 @@ class SecurityPolicyDeployment(pulumi.CustomResource):
         Details about the current state of the security policy deployment in Data Safe.
         """
         return pulumi.get(self, "lifecycle_details")
+
+    @_builtins.property
+    @pulumi.getter(name="overridePolicyConditions")
+    def override_policy_conditions(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        (Updatable) Specifies the policy conditions that can be overridden on the target during deployment.
+        """
+        return pulumi.get(self, "override_policy_conditions")
 
     @_builtins.property
     @pulumi.getter(name="refreshTrigger")

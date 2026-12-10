@@ -25075,6 +25075,8 @@ type GetInstancesInstance struct {
 	IsAiEnterpriseEnabled bool `pulumi:"isAiEnterpriseEnabled"`
 	// Whether the instance’s OCPUs and memory are distributed across multiple NUMA nodes.
 	IsCrossNumaNode bool `pulumi:"isCrossNumaNode"`
+	// Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Applies to state DIAGNOSTICREBOOT. Back up required data before setting this to true.
+	IsLocalNvmeDataLossAcknowledged bool `pulumi:"isLocalNvmeDataLossAcknowledged"`
 	// Deprecated. Use `isEncryptionInTransitEnabled` instead.
 	IsPvEncryptionInTransitEnabled bool `pulumi:"isPvEncryptionInTransitEnabled"`
 	// Specifies the configuration mode for launching virtual machine (VM) instances. The configuration modes are:
@@ -25186,6 +25188,8 @@ type GetInstancesInstanceArgs struct {
 	IsAiEnterpriseEnabled pulumi.BoolInput `pulumi:"isAiEnterpriseEnabled"`
 	// Whether the instance’s OCPUs and memory are distributed across multiple NUMA nodes.
 	IsCrossNumaNode pulumi.BoolInput `pulumi:"isCrossNumaNode"`
+	// Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Applies to state DIAGNOSTICREBOOT. Back up required data before setting this to true.
+	IsLocalNvmeDataLossAcknowledged pulumi.BoolInput `pulumi:"isLocalNvmeDataLossAcknowledged"`
 	// Deprecated. Use `isEncryptionInTransitEnabled` instead.
 	IsPvEncryptionInTransitEnabled pulumi.BoolInput `pulumi:"isPvEncryptionInTransitEnabled"`
 	// Specifies the configuration mode for launching virtual machine (VM) instances. The configuration modes are:
@@ -25406,6 +25410,11 @@ func (o GetInstancesInstanceOutput) IsAiEnterpriseEnabled() pulumi.BoolOutput {
 // Whether the instance’s OCPUs and memory are distributed across multiple NUMA nodes.
 func (o GetInstancesInstanceOutput) IsCrossNumaNode() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.IsCrossNumaNode }).(pulumi.BoolOutput)
+}
+
+// Acknowledges permanent loss of all local NVMe data during diagnostic reboot migration of a supported DenseIO VM. Applies to state DIAGNOSTICREBOOT. Back up required data before setting this to true.
+func (o GetInstancesInstanceOutput) IsLocalNvmeDataLossAcknowledged() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstancesInstance) bool { return v.IsLocalNvmeDataLossAcknowledged }).(pulumi.BoolOutput)
 }
 
 // Deprecated. Use `isEncryptionInTransitEnabled` instead.

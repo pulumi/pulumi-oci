@@ -83,6 +83,10 @@ export class OccmDemandSignal extends pulumi.CustomResource {
      */
     declare public readonly compartmentId: pulumi.Output<string>;
     /**
+     * The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+     */
+    declare public /*out*/ readonly creationSource: pulumi.Output<string>;
+    /**
      * (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
      */
     declare public readonly definedTags: pulumi.Output<{[key: string]: string}>;
@@ -105,6 +109,10 @@ export class OccmDemandSignal extends pulumi.CustomResource {
      * The different states associated with a demand signal.
      */
     declare public readonly lifecycleDetails: pulumi.Output<string>;
+    /**
+     * Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+     */
+    declare public /*out*/ readonly serialNumber: pulumi.Output<string>;
     /**
      * The current lifecycle state of the resource.
      */
@@ -136,11 +144,13 @@ export class OccmDemandSignal extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as OccmDemandSignalState | undefined;
             resourceInputs["compartmentId"] = state?.compartmentId;
+            resourceInputs["creationSource"] = state?.creationSource;
             resourceInputs["definedTags"] = state?.definedTags;
             resourceInputs["description"] = state?.description;
             resourceInputs["displayName"] = state?.displayName;
             resourceInputs["freeformTags"] = state?.freeformTags;
             resourceInputs["lifecycleDetails"] = state?.lifecycleDetails;
+            resourceInputs["serialNumber"] = state?.serialNumber;
             resourceInputs["state"] = state?.state;
             resourceInputs["systemTags"] = state?.systemTags;
             resourceInputs["timeCreated"] = state?.timeCreated;
@@ -159,6 +169,8 @@ export class OccmDemandSignal extends pulumi.CustomResource {
             resourceInputs["displayName"] = args?.displayName;
             resourceInputs["freeformTags"] = args?.freeformTags;
             resourceInputs["lifecycleDetails"] = args?.lifecycleDetails;
+            resourceInputs["creationSource"] = undefined /*out*/;
+            resourceInputs["serialNumber"] = undefined /*out*/;
             resourceInputs["state"] = undefined /*out*/;
             resourceInputs["systemTags"] = undefined /*out*/;
             resourceInputs["timeCreated"] = undefined /*out*/;
@@ -177,6 +189,10 @@ export interface OccmDemandSignalState {
      * The OCID of the tenancy where we would like to create a demand signal.
      */
     compartmentId?: pulumi.Input<string | undefined>;
+    /**
+     * The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+     */
+    creationSource?: pulumi.Input<string | undefined>;
     /**
      * (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
      */
@@ -200,6 +216,10 @@ export interface OccmDemandSignalState {
      * The different states associated with a demand signal.
      */
     lifecycleDetails?: pulumi.Input<string | undefined>;
+    /**
+     * Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+     */
+    serialNumber?: pulumi.Input<string | undefined>;
     /**
      * The current lifecycle state of the resource.
      */

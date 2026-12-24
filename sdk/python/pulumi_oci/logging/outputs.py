@@ -6772,6 +6772,7 @@ class GetUnifiedAgentConfigurationsUnifiedAgentConfigurationCollectionItemResult
                  id: _builtins.str,
                  is_enabled: _builtins.bool,
                  state: _builtins.str,
+                 system_tags: Mapping[str, _builtins.str],
                  time_created: _builtins.str,
                  time_last_modified: _builtins.str):
         """
@@ -6785,6 +6786,7 @@ class GetUnifiedAgentConfigurationsUnifiedAgentConfigurationCollectionItemResult
         :param _builtins.str id: The OCID of the resource.
         :param _builtins.bool is_enabled: Whether or not this resource is currently enabled.
         :param _builtins.str state: Lifecycle state of the log object
+        :param Mapping[str, _builtins.str] system_tags: Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param _builtins.str time_created: Time the resource was created.
         :param _builtins.str time_last_modified: Time the resource was last modified.
         """
@@ -6798,6 +6800,7 @@ class GetUnifiedAgentConfigurationsUnifiedAgentConfigurationCollectionItemResult
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "is_enabled", is_enabled)
         pulumi.set(__self__, "state", state)
+        pulumi.set(__self__, "system_tags", system_tags)
         pulumi.set(__self__, "time_created", time_created)
         pulumi.set(__self__, "time_last_modified", time_last_modified)
 
@@ -6880,6 +6883,14 @@ class GetUnifiedAgentConfigurationsUnifiedAgentConfigurationCollectionItemResult
         Lifecycle state of the log object
         """
         return pulumi.get(self, "state")
+
+    @_builtins.property
+    @pulumi.getter(name="systemTags")
+    def system_tags(self) -> Mapping[str, _builtins.str]:
+        """
+        Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        """
+        return pulumi.get(self, "system_tags")
 
     @_builtins.property
     @pulumi.getter(name="timeCreated")

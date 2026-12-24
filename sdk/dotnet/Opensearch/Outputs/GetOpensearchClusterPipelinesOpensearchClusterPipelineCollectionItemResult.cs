@@ -38,6 +38,10 @@ namespace Pulumi.Oci.Opensearch.Outputs
         /// </summary>
         public readonly string Id;
         /// <summary>
+        /// Specifies logging configuration for the given cluster or pipeline
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigResult> LoggingConfigs;
+        /// <summary>
         /// The amount of memory in GB, for each pipeline node.
         /// </summary>
         public readonly int MemoryGb;
@@ -125,6 +129,8 @@ namespace Pulumi.Oci.Opensearch.Outputs
 
             string id,
 
+            ImmutableArray<Outputs.GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigResult> loggingConfigs,
+
             int memoryGb,
 
             int nodeCount,
@@ -169,6 +175,7 @@ namespace Pulumi.Oci.Opensearch.Outputs
             DisplayName = displayName;
             FreeformTags = freeformTags;
             Id = id;
+            LoggingConfigs = loggingConfigs;
             MemoryGb = memoryGb;
             NodeCount = nodeCount;
             NodeShape = nodeShape;

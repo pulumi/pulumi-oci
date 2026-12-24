@@ -54,12 +54,28 @@ public final class GetNetworkFirewallPolicyUrlListsPlainArgs extends com.pulumi.
         return this.networkFirewallPolicyId;
     }
 
+    /**
+     * The type of entries to return. CUSTOM returns customer-managed URL lists in the policy. PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy. Omitting this parameter retains the existing custom URL list behavior.
+     * 
+     */
+    @Import(name="urlListType")
+    private @Nullable String urlListType;
+
+    /**
+     * @return The type of entries to return. CUSTOM returns customer-managed URL lists in the policy. PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy. Omitting this parameter retains the existing custom URL list behavior.
+     * 
+     */
+    public Optional<String> urlListType() {
+        return Optional.ofNullable(this.urlListType);
+    }
+
     private GetNetworkFirewallPolicyUrlListsPlainArgs() {}
 
     private GetNetworkFirewallPolicyUrlListsPlainArgs(GetNetworkFirewallPolicyUrlListsPlainArgs $) {
         this.displayName = $.displayName;
         this.filters = $.filters;
         this.networkFirewallPolicyId = $.networkFirewallPolicyId;
+        this.urlListType = $.urlListType;
     }
 
     public static Builder builder() {
@@ -108,6 +124,17 @@ public final class GetNetworkFirewallPolicyUrlListsPlainArgs extends com.pulumi.
          */
         public Builder networkFirewallPolicyId(String networkFirewallPolicyId) {
             $.networkFirewallPolicyId = networkFirewallPolicyId;
+            return this;
+        }
+
+        /**
+         * @param urlListType The type of entries to return. CUSTOM returns customer-managed URL lists in the policy. PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy. Omitting this parameter retains the existing custom URL list behavior.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlListType(@Nullable String urlListType) {
+            $.urlListType = urlListType;
             return this;
         }
 

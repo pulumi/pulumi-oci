@@ -5,23 +5,45 @@ package com.pulumi.oci.oci.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.oci.outputs.GetDifStackAidataplatformAlhConfiguration;
+import com.pulumi.oci.oci.outputs.GetDifStackAidataplatformCatalog;
+import com.pulumi.oci.oci.outputs.GetDifStackAidataplatformWorkspace;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetDifStackAidataplatform {
+    /**
+     * @return Lakehouse Configuration for enabling AI features in AIDP instance.
+     * 
+     */
+    private List<GetDifStackAidataplatformAlhConfiguration> alhConfigurations;
+    private List<GetDifStackAidataplatformCatalog> catalogs;
     /**
      * @return A default workspace will be created with this name.
      * 
      */
     private String defaultWorkspaceName;
     /**
-     * @return ID for the service instance.
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     private String instanceId;
+    private String manifestObjectStoragePath;
+    private List<GetDifStackAidataplatformWorkspace> workspaces;
 
     private GetDifStackAidataplatform() {}
+    /**
+     * @return Lakehouse Configuration for enabling AI features in AIDP instance.
+     * 
+     */
+    public List<GetDifStackAidataplatformAlhConfiguration> alhConfigurations() {
+        return this.alhConfigurations;
+    }
+    public List<GetDifStackAidataplatformCatalog> catalogs() {
+        return this.catalogs;
+    }
     /**
      * @return A default workspace will be created with this name.
      * 
@@ -30,11 +52,17 @@ public final class GetDifStackAidataplatform {
         return this.defaultWorkspaceName;
     }
     /**
-     * @return ID for the service instance.
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     public String instanceId() {
         return this.instanceId;
+    }
+    public String manifestObjectStoragePath() {
+        return this.manifestObjectStoragePath;
+    }
+    public List<GetDifStackAidataplatformWorkspace> workspaces() {
+        return this.workspaces;
     }
 
     public static Builder builder() {
@@ -46,15 +74,45 @@ public final class GetDifStackAidataplatform {
     }
     @CustomType.Builder
     public static final class Builder {
+        private List<GetDifStackAidataplatformAlhConfiguration> alhConfigurations;
+        private List<GetDifStackAidataplatformCatalog> catalogs;
         private String defaultWorkspaceName;
         private String instanceId;
+        private String manifestObjectStoragePath;
+        private List<GetDifStackAidataplatformWorkspace> workspaces;
         public Builder() {}
         public Builder(GetDifStackAidataplatform defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.alhConfigurations = defaults.alhConfigurations;
+    	      this.catalogs = defaults.catalogs;
     	      this.defaultWorkspaceName = defaults.defaultWorkspaceName;
     	      this.instanceId = defaults.instanceId;
+    	      this.manifestObjectStoragePath = defaults.manifestObjectStoragePath;
+    	      this.workspaces = defaults.workspaces;
         }
 
+        @CustomType.Setter
+        public Builder alhConfigurations(List<GetDifStackAidataplatformAlhConfiguration> alhConfigurations) {
+            if (alhConfigurations == null) {
+              throw new MissingRequiredPropertyException("GetDifStackAidataplatform", "alhConfigurations");
+            }
+            this.alhConfigurations = alhConfigurations;
+            return this;
+        }
+        public Builder alhConfigurations(GetDifStackAidataplatformAlhConfiguration... alhConfigurations) {
+            return alhConfigurations(List.of(alhConfigurations));
+        }
+        @CustomType.Setter
+        public Builder catalogs(List<GetDifStackAidataplatformCatalog> catalogs) {
+            if (catalogs == null) {
+              throw new MissingRequiredPropertyException("GetDifStackAidataplatform", "catalogs");
+            }
+            this.catalogs = catalogs;
+            return this;
+        }
+        public Builder catalogs(GetDifStackAidataplatformCatalog... catalogs) {
+            return catalogs(List.of(catalogs));
+        }
         @CustomType.Setter
         public Builder defaultWorkspaceName(String defaultWorkspaceName) {
             if (defaultWorkspaceName == null) {
@@ -71,10 +129,33 @@ public final class GetDifStackAidataplatform {
             this.instanceId = instanceId;
             return this;
         }
+        @CustomType.Setter
+        public Builder manifestObjectStoragePath(String manifestObjectStoragePath) {
+            if (manifestObjectStoragePath == null) {
+              throw new MissingRequiredPropertyException("GetDifStackAidataplatform", "manifestObjectStoragePath");
+            }
+            this.manifestObjectStoragePath = manifestObjectStoragePath;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder workspaces(List<GetDifStackAidataplatformWorkspace> workspaces) {
+            if (workspaces == null) {
+              throw new MissingRequiredPropertyException("GetDifStackAidataplatform", "workspaces");
+            }
+            this.workspaces = workspaces;
+            return this;
+        }
+        public Builder workspaces(GetDifStackAidataplatformWorkspace... workspaces) {
+            return workspaces(List.of(workspaces));
+        }
         public GetDifStackAidataplatform build() {
             final var _resultValue = new GetDifStackAidataplatform();
+            _resultValue.alhConfigurations = alhConfigurations;
+            _resultValue.catalogs = catalogs;
             _resultValue.defaultWorkspaceName = defaultWorkspaceName;
             _resultValue.instanceId = instanceId;
+            _resultValue.manifestObjectStoragePath = manifestObjectStoragePath;
+            _resultValue.workspaces = workspaces;
             return _resultValue;
         }
     }

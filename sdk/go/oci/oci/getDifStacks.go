@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/oci"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/oci"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -70,7 +70,7 @@ type GetDifStacksArgs struct {
 type GetDifStacksResult struct {
 	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment.
 	CompartmentId *string `pulumi:"compartmentId"`
-	// name of the service
+	// Display name of the database node. It must be unique within the DB System.
 	DisplayName *string              `pulumi:"displayName"`
 	Filters     []GetDifStacksFilter `pulumi:"filters"`
 	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Stack.
@@ -123,7 +123,7 @@ func (o GetDifStacksResultOutput) CompartmentId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDifStacksResult) *string { return v.CompartmentId }).(pulumi.StringPtrOutput)
 }
 
-// name of the service
+// Display name of the database node. It must be unique within the DB System.
 func (o GetDifStacksResultOutput) DisplayName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDifStacksResult) *string { return v.DisplayName }).(pulumi.StringPtrOutput)
 }

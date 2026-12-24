@@ -7,12 +7,18 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.oci.oci.inputs.DifStackAdbArgs;
 import com.pulumi.oci.oci.inputs.DifStackAidataplatformArgs;
+import com.pulumi.oci.oci.inputs.DifStackCacheArgs;
 import com.pulumi.oci.oci.inputs.DifStackDataflowArgs;
+import com.pulumi.oci.oci.inputs.DifStackDataintegrationArgs;
+import com.pulumi.oci.oci.inputs.DifStackEnterpriseaiArgs;
 import com.pulumi.oci.oci.inputs.DifStackGenaiArgs;
 import com.pulumi.oci.oci.inputs.DifStackGgcArgs;
+import com.pulumi.oci.oci.inputs.DifStackManagedkafkaArgs;
 import com.pulumi.oci.oci.inputs.DifStackObjectstorageArgs;
 import com.pulumi.oci.oci.inputs.DifStackOkeArgs;
 import com.pulumi.oci.oci.inputs.DifStackOmkArgs;
+import com.pulumi.oci.oci.inputs.DifStackOpensearchArgs;
+import com.pulumi.oci.oci.inputs.DifStackPostgresqlArgs;
 import com.pulumi.oci.oci.inputs.DifStackServiceDetailArgs;
 import java.lang.Integer;
 import java.lang.String;
@@ -73,6 +79,40 @@ public final class DifStackState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+     * 
+     * Artifact fields are submitted when `deployArtifactsTrigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+     * 
+     */
+    @Import(name="archiveBucketInstanceId")
+    private @Nullable Output<String> archiveBucketInstanceId;
+
+    /**
+     * @return DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+     * 
+     * Artifact fields are submitted when `deployArtifactsTrigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+     * 
+     */
+    public Optional<Output<String>> archiveBucketInstanceId() {
+        return Optional.ofNullable(this.archiveBucketInstanceId);
+    }
+
+    /**
+     * Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+     * 
+     */
+    @Import(name="caches")
+    private @Nullable Output<List<DifStackCacheArgs>> caches;
+
+    /**
+     * @return Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+     * 
+     */
+    public Optional<Output<List<DifStackCacheArgs>>> caches() {
+        return Optional.ofNullable(this.caches);
+    }
+
+    /**
      * (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment to create the Stack in.
      * 
      */
@@ -103,6 +143,21 @@ public final class DifStackState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * DataIntegration Details if DataIntegration is included in services.
+     * 
+     */
+    @Import(name="dataintegrations")
+    private @Nullable Output<List<DifStackDataintegrationArgs>> dataintegrations;
+
+    /**
+     * @return DataIntegration Details if DataIntegration is included in services.
+     * 
+     */
+    public Optional<Output<List<DifStackDataintegrationArgs>>> dataintegrations() {
+        return Optional.ofNullable(this.dataintegrations);
+    }
+
+    /**
      * (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{&#34;Operations.CostCenter&#34;: &#34;42&#34;}`
      * 
      */
@@ -128,7 +183,7 @@ public final class DifStackState extends com.pulumi.resources.ResourceArgs {
      * - Change compartment (update compartment_id)
      * - Standard update (all other updatable fields such as tags, service block parameters, etc.)
      *   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-     * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+     * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
      * 
      */
     @Import(name="deployArtifactsTrigger")
@@ -145,7 +200,7 @@ public final class DifStackState extends com.pulumi.resources.ResourceArgs {
      * - Change compartment (update compartment_id)
      * - Standard update (all other updatable fields such as tags, service block parameters, etc.)
      *   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-     * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+     * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
      * 
      */
     public Optional<Output<Integer>> deployArtifactsTrigger() {
@@ -165,6 +220,21 @@ public final class DifStackState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> displayName() {
         return Optional.ofNullable(this.displayName);
+    }
+
+    /**
+     * (Updatable) Enterprise AI details if enterpriseai is included in services.
+     * 
+     */
+    @Import(name="enterpriseais")
+    private @Nullable Output<List<DifStackEnterpriseaiArgs>> enterpriseais;
+
+    /**
+     * @return (Updatable) Enterprise AI details if enterpriseai is included in services.
+     * 
+     */
+    public Optional<Output<List<DifStackEnterpriseaiArgs>>> enterpriseais() {
+        return Optional.ofNullable(this.enterpriseais);
     }
 
     /**
@@ -228,6 +298,21 @@ public final class DifStackState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+     * 
+     */
+    @Import(name="managedkafkas")
+    private @Nullable Output<List<DifStackManagedkafkaArgs>> managedkafkas;
+
+    /**
+     * @return (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+     * 
+     */
+    public Optional<Output<List<DifStackManagedkafkaArgs>>> managedkafkas() {
+        return Optional.ofNullable(this.managedkafkas);
+    }
+
+    /**
      * email id to which the stack notifications would be sent.
      * 
      */
@@ -285,6 +370,71 @@ public final class DifStackState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<List<DifStackOmkArgs>>> omks() {
         return Optional.ofNullable(this.omks);
+    }
+
+    /**
+     * (Updatable) OpenSearch details if opensearch is included in services.
+     * 
+     */
+    @Import(name="opensearches")
+    private @Nullable Output<List<DifStackOpensearchArgs>> opensearches;
+
+    /**
+     * @return (Updatable) OpenSearch details if opensearch is included in services.
+     * 
+     */
+    public Optional<Output<List<DifStackOpensearchArgs>>> opensearches() {
+        return Optional.ofNullable(this.opensearches);
+    }
+
+    /**
+     * (Updatable) PostgreSql DB System details if postgresql is included in the services.
+     * 
+     */
+    @Import(name="postgresqls")
+    private @Nullable Output<List<DifStackPostgresqlArgs>> postgresqls;
+
+    /**
+     * @return (Updatable) PostgreSql DB System details if postgresql is included in the services.
+     * 
+     */
+    public Optional<Output<List<DifStackPostgresqlArgs>>> postgresqls() {
+        return Optional.ofNullable(this.postgresqls);
+    }
+
+    /**
+     * (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+     * 
+     * ** IMPORTANT **
+     * - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+     * - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+     * - Add service (increase add_service_trigger)
+     * - Deploy artifacts (increase deploy_artifacts_trigger)
+     * - Change compartment (update compartment_id)
+     * - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+     *   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+     * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+     * 
+     */
+    @Import(name="retryTrigger")
+    private @Nullable Output<Integer> retryTrigger;
+
+    /**
+     * @return (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+     * 
+     * ** IMPORTANT **
+     * - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+     * - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+     * - Add service (increase add_service_trigger)
+     * - Deploy artifacts (increase deploy_artifacts_trigger)
+     * - Change compartment (update compartment_id)
+     * - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+     *   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+     * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+     * 
+     */
+    public Optional<Output<Integer>> retryTrigger() {
+        return Optional.ofNullable(this.retryTrigger);
     }
 
     /**
@@ -413,19 +563,27 @@ public final class DifStackState extends com.pulumi.resources.ResourceArgs {
         this.adbs = $.adbs;
         this.addServiceTrigger = $.addServiceTrigger;
         this.aidataplatforms = $.aidataplatforms;
+        this.archiveBucketInstanceId = $.archiveBucketInstanceId;
+        this.caches = $.caches;
         this.compartmentId = $.compartmentId;
         this.dataflows = $.dataflows;
+        this.dataintegrations = $.dataintegrations;
         this.definedTags = $.definedTags;
         this.deployArtifactsTrigger = $.deployArtifactsTrigger;
         this.displayName = $.displayName;
+        this.enterpriseais = $.enterpriseais;
         this.freeformTags = $.freeformTags;
         this.genais = $.genais;
         this.ggcs = $.ggcs;
         this.lifecycleDetails = $.lifecycleDetails;
+        this.managedkafkas = $.managedkafkas;
         this.notificationEmail = $.notificationEmail;
         this.objectstorages = $.objectstorages;
         this.okes = $.okes;
         this.omks = $.omks;
+        this.opensearches = $.opensearches;
+        this.postgresqls = $.postgresqls;
+        this.retryTrigger = $.retryTrigger;
         this.serviceDetails = $.serviceDetails;
         this.services = $.services;
         this.stackTemplates = $.stackTemplates;
@@ -538,6 +696,62 @@ public final class DifStackState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param archiveBucketInstanceId DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+         * 
+         * Artifact fields are submitted when `deployArtifactsTrigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder archiveBucketInstanceId(@Nullable Output<String> archiveBucketInstanceId) {
+            $.archiveBucketInstanceId = archiveBucketInstanceId;
+            return this;
+        }
+
+        /**
+         * @param archiveBucketInstanceId DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+         * 
+         * Artifact fields are submitted when `deployArtifactsTrigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder archiveBucketInstanceId(String archiveBucketInstanceId) {
+            return archiveBucketInstanceId(Output.of(archiveBucketInstanceId));
+        }
+
+        /**
+         * @param caches Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder caches(@Nullable Output<List<DifStackCacheArgs>> caches) {
+            $.caches = caches;
+            return this;
+        }
+
+        /**
+         * @param caches Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder caches(List<DifStackCacheArgs> caches) {
+            return caches(Output.of(caches));
+        }
+
+        /**
+         * @param caches Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder caches(DifStackCacheArgs... caches) {
+            return caches(List.of(caches));
+        }
+
+        /**
          * @param compartmentId (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment to create the Stack in.
          * 
          * @return builder
@@ -590,6 +804,37 @@ public final class DifStackState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param dataintegrations DataIntegration Details if DataIntegration is included in services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dataintegrations(@Nullable Output<List<DifStackDataintegrationArgs>> dataintegrations) {
+            $.dataintegrations = dataintegrations;
+            return this;
+        }
+
+        /**
+         * @param dataintegrations DataIntegration Details if DataIntegration is included in services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dataintegrations(List<DifStackDataintegrationArgs> dataintegrations) {
+            return dataintegrations(Output.of(dataintegrations));
+        }
+
+        /**
+         * @param dataintegrations DataIntegration Details if DataIntegration is included in services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dataintegrations(DifStackDataintegrationArgs... dataintegrations) {
+            return dataintegrations(List.of(dataintegrations));
+        }
+
+        /**
          * @param definedTags (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{&#34;Operations.CostCenter&#34;: &#34;42&#34;}`
          * 
          * @return builder
@@ -621,7 +866,7 @@ public final class DifStackState extends com.pulumi.resources.ResourceArgs {
          * - Change compartment (update compartment_id)
          * - Standard update (all other updatable fields such as tags, service block parameters, etc.)
          *   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-         * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+         * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
          * 
          * @return builder
          * 
@@ -642,7 +887,7 @@ public final class DifStackState extends com.pulumi.resources.ResourceArgs {
          * - Change compartment (update compartment_id)
          * - Standard update (all other updatable fields such as tags, service block parameters, etc.)
          *   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-         * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+         * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
          * 
          * @return builder
          * 
@@ -670,6 +915,37 @@ public final class DifStackState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder displayName(String displayName) {
             return displayName(Output.of(displayName));
+        }
+
+        /**
+         * @param enterpriseais (Updatable) Enterprise AI details if enterpriseai is included in services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enterpriseais(@Nullable Output<List<DifStackEnterpriseaiArgs>> enterpriseais) {
+            $.enterpriseais = enterpriseais;
+            return this;
+        }
+
+        /**
+         * @param enterpriseais (Updatable) Enterprise AI details if enterpriseai is included in services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enterpriseais(List<DifStackEnterpriseaiArgs> enterpriseais) {
+            return enterpriseais(Output.of(enterpriseais));
+        }
+
+        /**
+         * @param enterpriseais (Updatable) Enterprise AI details if enterpriseai is included in services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enterpriseais(DifStackEnterpriseaiArgs... enterpriseais) {
+            return enterpriseais(List.of(enterpriseais));
         }
 
         /**
@@ -774,6 +1050,37 @@ public final class DifStackState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder lifecycleDetails(String lifecycleDetails) {
             return lifecycleDetails(Output.of(lifecycleDetails));
+        }
+
+        /**
+         * @param managedkafkas (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder managedkafkas(@Nullable Output<List<DifStackManagedkafkaArgs>> managedkafkas) {
+            $.managedkafkas = managedkafkas;
+            return this;
+        }
+
+        /**
+         * @param managedkafkas (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder managedkafkas(List<DifStackManagedkafkaArgs> managedkafkas) {
+            return managedkafkas(Output.of(managedkafkas));
+        }
+
+        /**
+         * @param managedkafkas (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder managedkafkas(DifStackManagedkafkaArgs... managedkafkas) {
+            return managedkafkas(List.of(managedkafkas));
         }
 
         /**
@@ -888,6 +1195,109 @@ public final class DifStackState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder omks(DifStackOmkArgs... omks) {
             return omks(List.of(omks));
+        }
+
+        /**
+         * @param opensearches (Updatable) OpenSearch details if opensearch is included in services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder opensearches(@Nullable Output<List<DifStackOpensearchArgs>> opensearches) {
+            $.opensearches = opensearches;
+            return this;
+        }
+
+        /**
+         * @param opensearches (Updatable) OpenSearch details if opensearch is included in services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder opensearches(List<DifStackOpensearchArgs> opensearches) {
+            return opensearches(Output.of(opensearches));
+        }
+
+        /**
+         * @param opensearches (Updatable) OpenSearch details if opensearch is included in services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder opensearches(DifStackOpensearchArgs... opensearches) {
+            return opensearches(List.of(opensearches));
+        }
+
+        /**
+         * @param postgresqls (Updatable) PostgreSql DB System details if postgresql is included in the services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder postgresqls(@Nullable Output<List<DifStackPostgresqlArgs>> postgresqls) {
+            $.postgresqls = postgresqls;
+            return this;
+        }
+
+        /**
+         * @param postgresqls (Updatable) PostgreSql DB System details if postgresql is included in the services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder postgresqls(List<DifStackPostgresqlArgs> postgresqls) {
+            return postgresqls(Output.of(postgresqls));
+        }
+
+        /**
+         * @param postgresqls (Updatable) PostgreSql DB System details if postgresql is included in the services.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder postgresqls(DifStackPostgresqlArgs... postgresqls) {
+            return postgresqls(List.of(postgresqls));
+        }
+
+        /**
+         * @param retryTrigger (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+         * 
+         * ** IMPORTANT **
+         * - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+         * - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+         * - Add service (increase add_service_trigger)
+         * - Deploy artifacts (increase deploy_artifacts_trigger)
+         * - Change compartment (update compartment_id)
+         * - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+         *   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+         * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder retryTrigger(@Nullable Output<Integer> retryTrigger) {
+            $.retryTrigger = retryTrigger;
+            return this;
+        }
+
+        /**
+         * @param retryTrigger (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+         * 
+         * ** IMPORTANT **
+         * - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+         * - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+         * - Add service (increase add_service_trigger)
+         * - Deploy artifacts (increase deploy_artifacts_trigger)
+         * - Change compartment (update compartment_id)
+         * - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+         *   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+         * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder retryTrigger(Integer retryTrigger) {
+            return retryTrigger(Output.of(retryTrigger));
         }
 
         /**

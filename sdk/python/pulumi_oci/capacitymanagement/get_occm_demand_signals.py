@@ -135,7 +135,7 @@ def get_occm_demand_signals(compartment_id: Optional[_builtins.str] = None,
     :param _builtins.str compartment_id: The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
     :param _builtins.str display_name: A filter to return only the resources that match the entire display name. The match is not case sensitive.
     :param _builtins.str id: A query parameter to filter the list of demand signals based on it's OCID.
-    :param _builtins.str lifecycle_details: A query parameter to filter the list of demand signals based on its state.
+    :param _builtins.str lifecycle_details: Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
     """
     __args__ = dict()
     __args__['compartmentId'] = compartment_id
@@ -180,7 +180,7 @@ def get_occm_demand_signals_output(compartment_id: pulumi.Input[Optional[_builti
     :param _builtins.str compartment_id: The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
     :param _builtins.str display_name: A filter to return only the resources that match the entire display name. The match is not case sensitive.
     :param _builtins.str id: A query parameter to filter the list of demand signals based on it's OCID.
-    :param _builtins.str lifecycle_details: A query parameter to filter the list of demand signals based on its state.
+    :param _builtins.str lifecycle_details: Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
     """
     __args__ = dict()
     __args__['compartmentId'] = compartment_id

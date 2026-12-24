@@ -33,7 +33,6 @@ namespace Pulumi.Oci.Jms.Inputs
         /// <summary>
         /// (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
         /// * Changing minimum key length for RSA signed jars
-        /// * Changing minimum key length for EC
         /// * Changing minimum key length for DSA
         /// </summary>
         public InputList<Inputs.FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsJarArgs> Jars
@@ -48,6 +47,7 @@ namespace Pulumi.Oci.Jms.Inputs
         /// <summary>
         /// (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
         /// * Changing minimum key length for Diffie-Hellman
+        /// * Changing minimum key length for EC
         /// </summary>
         public InputList<Inputs.FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsTlArgs> Tls
         {

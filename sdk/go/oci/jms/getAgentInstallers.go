@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/jms"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/jms"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -77,7 +77,7 @@ type GetAgentInstallersResult struct {
 	Id string `pulumi:"id"`
 	// The target operating system family for the agent installer.
 	OsFamily *string `pulumi:"osFamily"`
-	// The target operating system architecture for the installer.
+	// The target operating system architecture for the installer. Deprecated, X86 enum value.
 	PlatformArchitecture *string `pulumi:"platformArchitecture"`
 }
 
@@ -147,7 +147,7 @@ func (o GetAgentInstallersResultOutput) OsFamily() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAgentInstallersResult) *string { return v.OsFamily }).(pulumi.StringPtrOutput)
 }
 
-// The target operating system architecture for the installer.
+// The target operating system architecture for the installer. Deprecated, X86 enum value.
 func (o GetAgentInstallersResultOutput) PlatformArchitecture() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAgentInstallersResult) *string { return v.PlatformArchitecture }).(pulumi.StringPtrOutput)
 }

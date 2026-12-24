@@ -6,6 +6,7 @@ package com.pulumi.oci.oci.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.oci.outputs.DifStackOmkComponentValueOverride;
+import com.pulumi.oci.oci.outputs.DifStackOmkNewOmkDetails;
 import com.pulumi.oci.oci.outputs.DifStackOmkSecret;
 import java.lang.String;
 import java.util.List;
@@ -16,15 +17,15 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DifStackOmk {
     /**
-     * @return OCID of cluster assigned to OMK cluster-namespace.
+     * @return OCID of cluster assigned to OMK cluster-namespace. Required when newOmkDetails is not provided.
      * 
      */
-    private String clusterId;
+    private @Nullable String clusterId;
     /**
-     * @return OCID of existing OMK cluster-namespace.
+     * @return OCID of existing OMK cluster-namespace. Required when newOmkDetails is not provided.
      * 
      */
-    private String clusterNamespaceId;
+    private @Nullable String clusterNamespaceId;
     /**
      * @return Component overrides for stack specific parameters applied during artifact template rendering.
      * 
@@ -41,10 +42,15 @@ public final class DifStackOmk {
      */
     private @Nullable String manifestObjectStoragePath;
     /**
-     * @return Kubernetes namespace-name of OMK cluster-namespace.
+     * @return Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
      * 
      */
-    private String namespaceName;
+    private @Nullable String namespaceName;
+    /**
+     * @return (Updatable) Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+     * 
+     */
+    private @Nullable DifStackOmkNewOmkDetails newOmkDetails;
     /**
      * @return List of kubernetes secrets to create or update in the namespace-name of target cluster-namespace. Each entry source secret values from OCI vault.
      * 
@@ -53,18 +59,18 @@ public final class DifStackOmk {
 
     private DifStackOmk() {}
     /**
-     * @return OCID of cluster assigned to OMK cluster-namespace.
+     * @return OCID of cluster assigned to OMK cluster-namespace. Required when newOmkDetails is not provided.
      * 
      */
-    public String clusterId() {
-        return this.clusterId;
+    public Optional<String> clusterId() {
+        return Optional.ofNullable(this.clusterId);
     }
     /**
-     * @return OCID of existing OMK cluster-namespace.
+     * @return OCID of existing OMK cluster-namespace. Required when newOmkDetails is not provided.
      * 
      */
-    public String clusterNamespaceId() {
-        return this.clusterNamespaceId;
+    public Optional<String> clusterNamespaceId() {
+        return Optional.ofNullable(this.clusterNamespaceId);
     }
     /**
      * @return Component overrides for stack specific parameters applied during artifact template rendering.
@@ -88,11 +94,18 @@ public final class DifStackOmk {
         return Optional.ofNullable(this.manifestObjectStoragePath);
     }
     /**
-     * @return Kubernetes namespace-name of OMK cluster-namespace.
+     * @return Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
      * 
      */
-    public String namespaceName() {
-        return this.namespaceName;
+    public Optional<String> namespaceName() {
+        return Optional.ofNullable(this.namespaceName);
+    }
+    /**
+     * @return (Updatable) Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+     * 
+     */
+    public Optional<DifStackOmkNewOmkDetails> newOmkDetails() {
+        return Optional.ofNullable(this.newOmkDetails);
     }
     /**
      * @return List of kubernetes secrets to create or update in the namespace-name of target cluster-namespace. Each entry source secret values from OCI vault.
@@ -111,12 +124,13 @@ public final class DifStackOmk {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String clusterId;
-        private String clusterNamespaceId;
+        private @Nullable String clusterId;
+        private @Nullable String clusterNamespaceId;
         private @Nullable List<DifStackOmkComponentValueOverride> componentValueOverrides;
         private String instanceId;
         private @Nullable String manifestObjectStoragePath;
-        private String namespaceName;
+        private @Nullable String namespaceName;
+        private @Nullable DifStackOmkNewOmkDetails newOmkDetails;
         private @Nullable List<DifStackOmkSecret> secrets;
         public Builder() {}
         public Builder(DifStackOmk defaults) {
@@ -127,22 +141,19 @@ public final class DifStackOmk {
     	      this.instanceId = defaults.instanceId;
     	      this.manifestObjectStoragePath = defaults.manifestObjectStoragePath;
     	      this.namespaceName = defaults.namespaceName;
+    	      this.newOmkDetails = defaults.newOmkDetails;
     	      this.secrets = defaults.secrets;
         }
 
         @CustomType.Setter
-        public Builder clusterId(String clusterId) {
-            if (clusterId == null) {
-              throw new MissingRequiredPropertyException("DifStackOmk", "clusterId");
-            }
+        public Builder clusterId(@Nullable String clusterId) {
+
             this.clusterId = clusterId;
             return this;
         }
         @CustomType.Setter
-        public Builder clusterNamespaceId(String clusterNamespaceId) {
-            if (clusterNamespaceId == null) {
-              throw new MissingRequiredPropertyException("DifStackOmk", "clusterNamespaceId");
-            }
+        public Builder clusterNamespaceId(@Nullable String clusterNamespaceId) {
+
             this.clusterNamespaceId = clusterNamespaceId;
             return this;
         }
@@ -170,11 +181,15 @@ public final class DifStackOmk {
             return this;
         }
         @CustomType.Setter
-        public Builder namespaceName(String namespaceName) {
-            if (namespaceName == null) {
-              throw new MissingRequiredPropertyException("DifStackOmk", "namespaceName");
-            }
+        public Builder namespaceName(@Nullable String namespaceName) {
+
             this.namespaceName = namespaceName;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder newOmkDetails(@Nullable DifStackOmkNewOmkDetails newOmkDetails) {
+
+            this.newOmkDetails = newOmkDetails;
             return this;
         }
         @CustomType.Setter
@@ -194,6 +209,7 @@ public final class DifStackOmk {
             _resultValue.instanceId = instanceId;
             _resultValue.manifestObjectStoragePath = manifestObjectStoragePath;
             _resultValue.namespaceName = namespaceName;
+            _resultValue.newOmkDetails = newOmkDetails;
             _resultValue.secrets = secrets;
             return _resultValue;
         }

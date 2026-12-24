@@ -50,6 +50,11 @@ export const getFsuReadinessChecks: typeof import("./getFsuReadinessChecks").get
 export const getFsuReadinessChecksOutput: typeof import("./getFsuReadinessChecks").getFsuReadinessChecksOutput = null as any;
 utilities.lazyLoad(exports, ["getFsuReadinessChecks","getFsuReadinessChecksOutput"], () => require("./getFsuReadinessChecks"));
 
+export { GetReleaseVersionsArgs, GetReleaseVersionsResult, GetReleaseVersionsOutputArgs } from "./getReleaseVersions";
+export const getReleaseVersions: typeof import("./getReleaseVersions").getReleaseVersions = null as any;
+export const getReleaseVersionsOutput: typeof import("./getReleaseVersions").getReleaseVersionsOutput = null as any;
+utilities.lazyLoad(exports, ["getReleaseVersions","getReleaseVersionsOutput"], () => require("./getReleaseVersions"));
+
 
 const _module = {
     version: utilities.getVersion(),

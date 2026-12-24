@@ -7,11 +7,863 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
 var _ = internal.GetEnvOrDefault
+
+type GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollection struct {
+	// The repository URL
+	Url string `pulumi:"url"`
+}
+
+// GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionInput is an input type that accepts GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArgs and GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput values.
+// You can construct a concrete instance of `GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionInput` via:
+//
+//	GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArgs{...}
+type GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput() GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput
+	ToGetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutputWithContext(context.Context) GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput
+}
+
+type GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArgs struct {
+	// The repository URL
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollection)(nil)).Elem()
+}
+
+func (i GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArgs) ToGetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput() GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput {
+	return i.ToGetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArgs) ToGetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutputWithContext(ctx context.Context) GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput)
+}
+
+// GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayInput is an input type that accepts GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArray and GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput values.
+// You can construct a concrete instance of `GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayInput` via:
+//
+//	GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArray{ GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArgs{...} }
+type GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput() GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput
+	ToGetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutputWithContext(context.Context) GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput
+}
+
+type GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArray []GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionInput
+
+func (GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollection)(nil)).Elem()
+}
+
+func (i GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArray) ToGetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput() GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput {
+	return i.ToGetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArray) ToGetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutputWithContext(ctx context.Context) GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput)
+}
+
+type GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollection)(nil)).Elem()
+}
+
+func (o GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput) ToGetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput() GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput {
+	return o
+}
+
+func (o GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput) ToGetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutputWithContext(ctx context.Context) GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput {
+	return o
+}
+
+// The repository URL
+func (o GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollection) string {
+		return v.Url
+	}).(pulumi.StringOutput)
+}
+
+type GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollection)(nil)).Elem()
+}
+
+func (o GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput) ToGetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput() GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput) ToGetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutputWithContext(ctx context.Context) GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput) Index(i pulumi.IntInput) GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollection {
+		return vs[0].([]GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollection)[vs[1].(int)]
+	}).(GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput)
+}
+
+type GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsList struct {
+	// The object storage bucket
+	Bucket string `pulumi:"bucket"`
+	// The local directory name to be mounted
+	DestinationDirectoryName string `pulumi:"destinationDirectoryName"`
+	// The local path of the mounted directory, excluding directory name.
+	DestinationPath string `pulumi:"destinationPath"`
+	// OCID of the export
+	ExportId string `pulumi:"exportId"`
+	// OCID of the mount target
+	MountTargetId string `pulumi:"mountTargetId"`
+	// The object storage namespace
+	Namespace string `pulumi:"namespace"`
+	// Prefix in the bucket to mount
+	Prefix string `pulumi:"prefix"`
+	// The type of storage.
+	StorageType string `pulumi:"storageType"`
+}
+
+// GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListInput is an input type that accepts GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs and GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput values.
+// You can construct a concrete instance of `GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListInput` via:
+//
+//	GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs{...}
+type GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput() GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput
+	ToGetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutputWithContext(context.Context) GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput
+}
+
+type GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs struct {
+	// The object storage bucket
+	Bucket pulumi.StringInput `pulumi:"bucket"`
+	// The local directory name to be mounted
+	DestinationDirectoryName pulumi.StringInput `pulumi:"destinationDirectoryName"`
+	// The local path of the mounted directory, excluding directory name.
+	DestinationPath pulumi.StringInput `pulumi:"destinationPath"`
+	// OCID of the export
+	ExportId pulumi.StringInput `pulumi:"exportId"`
+	// OCID of the mount target
+	MountTargetId pulumi.StringInput `pulumi:"mountTargetId"`
+	// The object storage namespace
+	Namespace pulumi.StringInput `pulumi:"namespace"`
+	// Prefix in the bucket to mount
+	Prefix pulumi.StringInput `pulumi:"prefix"`
+	// The type of storage.
+	StorageType pulumi.StringInput `pulumi:"storageType"`
+}
+
+func (GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsList)(nil)).Elem()
+}
+
+func (i GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs) ToGetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput() GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput {
+	return i.ToGetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs) ToGetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutputWithContext(ctx context.Context) GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput)
+}
+
+// GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayInput is an input type that accepts GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArray and GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput values.
+// You can construct a concrete instance of `GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayInput` via:
+//
+//	GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArray{ GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs{...} }
+type GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput() GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput
+	ToGetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutputWithContext(context.Context) GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput
+}
+
+type GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArray []GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListInput
+
+func (GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsList)(nil)).Elem()
+}
+
+func (i GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArray) ToGetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput() GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput {
+	return i.ToGetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArray) ToGetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutputWithContext(ctx context.Context) GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput)
+}
+
+type GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsList)(nil)).Elem()
+}
+
+func (o GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput) ToGetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput() GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput {
+	return o
+}
+
+func (o GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput) ToGetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutputWithContext(ctx context.Context) GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput {
+	return o
+}
+
+// The object storage bucket
+func (o GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput) Bucket() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsList) string { return v.Bucket }).(pulumi.StringOutput)
+}
+
+// The local directory name to be mounted
+func (o GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput) DestinationDirectoryName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsList) string {
+		return v.DestinationDirectoryName
+	}).(pulumi.StringOutput)
+}
+
+// The local path of the mounted directory, excluding directory name.
+func (o GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput) DestinationPath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsList) string {
+		return v.DestinationPath
+	}).(pulumi.StringOutput)
+}
+
+// OCID of the export
+func (o GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput) ExportId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsList) string {
+		return v.ExportId
+	}).(pulumi.StringOutput)
+}
+
+// OCID of the mount target
+func (o GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput) MountTargetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsList) string {
+		return v.MountTargetId
+	}).(pulumi.StringOutput)
+}
+
+// The object storage namespace
+func (o GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput) Namespace() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsList) string {
+		return v.Namespace
+	}).(pulumi.StringOutput)
+}
+
+// Prefix in the bucket to mount
+func (o GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput) Prefix() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsList) string { return v.Prefix }).(pulumi.StringOutput)
+}
+
+// The type of storage.
+func (o GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput) StorageType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsList) string {
+		return v.StorageType
+	}).(pulumi.StringOutput)
+}
+
+type GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsList)(nil)).Elem()
+}
+
+func (o GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput) ToGetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput() GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput) ToGetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutputWithContext(ctx context.Context) GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput) Index(i pulumi.IntInput) GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsList {
+		return vs[0].([]GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsList)[vs[1].(int)]
+	}).(GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput)
+}
+
+type GetNotebookSessionShapesFilter struct {
+	// The name of the notebook session shape.
+	Name   string   `pulumi:"name"`
+	Regex  *bool    `pulumi:"regex"`
+	Values []string `pulumi:"values"`
+}
+
+// GetNotebookSessionShapesFilterInput is an input type that accepts GetNotebookSessionShapesFilterArgs and GetNotebookSessionShapesFilterOutput values.
+// You can construct a concrete instance of `GetNotebookSessionShapesFilterInput` via:
+//
+//	GetNotebookSessionShapesFilterArgs{...}
+type GetNotebookSessionShapesFilterInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionShapesFilterOutput() GetNotebookSessionShapesFilterOutput
+	ToGetNotebookSessionShapesFilterOutputWithContext(context.Context) GetNotebookSessionShapesFilterOutput
+}
+
+type GetNotebookSessionShapesFilterArgs struct {
+	// The name of the notebook session shape.
+	Name   pulumi.StringInput      `pulumi:"name"`
+	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetNotebookSessionShapesFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionShapesFilter)(nil)).Elem()
+}
+
+func (i GetNotebookSessionShapesFilterArgs) ToGetNotebookSessionShapesFilterOutput() GetNotebookSessionShapesFilterOutput {
+	return i.ToGetNotebookSessionShapesFilterOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionShapesFilterArgs) ToGetNotebookSessionShapesFilterOutputWithContext(ctx context.Context) GetNotebookSessionShapesFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionShapesFilterOutput)
+}
+
+// GetNotebookSessionShapesFilterArrayInput is an input type that accepts GetNotebookSessionShapesFilterArray and GetNotebookSessionShapesFilterArrayOutput values.
+// You can construct a concrete instance of `GetNotebookSessionShapesFilterArrayInput` via:
+//
+//	GetNotebookSessionShapesFilterArray{ GetNotebookSessionShapesFilterArgs{...} }
+type GetNotebookSessionShapesFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionShapesFilterArrayOutput() GetNotebookSessionShapesFilterArrayOutput
+	ToGetNotebookSessionShapesFilterArrayOutputWithContext(context.Context) GetNotebookSessionShapesFilterArrayOutput
+}
+
+type GetNotebookSessionShapesFilterArray []GetNotebookSessionShapesFilterInput
+
+func (GetNotebookSessionShapesFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionShapesFilter)(nil)).Elem()
+}
+
+func (i GetNotebookSessionShapesFilterArray) ToGetNotebookSessionShapesFilterArrayOutput() GetNotebookSessionShapesFilterArrayOutput {
+	return i.ToGetNotebookSessionShapesFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionShapesFilterArray) ToGetNotebookSessionShapesFilterArrayOutputWithContext(ctx context.Context) GetNotebookSessionShapesFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionShapesFilterArrayOutput)
+}
+
+type GetNotebookSessionShapesFilterOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionShapesFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionShapesFilter)(nil)).Elem()
+}
+
+func (o GetNotebookSessionShapesFilterOutput) ToGetNotebookSessionShapesFilterOutput() GetNotebookSessionShapesFilterOutput {
+	return o
+}
+
+func (o GetNotebookSessionShapesFilterOutput) ToGetNotebookSessionShapesFilterOutputWithContext(ctx context.Context) GetNotebookSessionShapesFilterOutput {
+	return o
+}
+
+// The name of the notebook session shape.
+func (o GetNotebookSessionShapesFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionShapesFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetNotebookSessionShapesFilterOutput) Regex() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetNotebookSessionShapesFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
+}
+
+func (o GetNotebookSessionShapesFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotebookSessionShapesFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetNotebookSessionShapesFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionShapesFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionShapesFilter)(nil)).Elem()
+}
+
+func (o GetNotebookSessionShapesFilterArrayOutput) ToGetNotebookSessionShapesFilterArrayOutput() GetNotebookSessionShapesFilterArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionShapesFilterArrayOutput) ToGetNotebookSessionShapesFilterArrayOutputWithContext(ctx context.Context) GetNotebookSessionShapesFilterArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionShapesFilterArrayOutput) Index(i pulumi.IntInput) GetNotebookSessionShapesFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNotebookSessionShapesFilter {
+		return vs[0].([]GetNotebookSessionShapesFilter)[vs[1].(int)]
+	}).(GetNotebookSessionShapesFilterOutput)
+}
+
+type GetNotebookSessionShapesNotebookSessionShape struct {
+	// The number of cores associated with this notebook session shape.
+	CoreCount int `pulumi:"coreCount"`
+	// The amount of memory in GBs associated with this notebook session shape.
+	MemoryInGbs int `pulumi:"memoryInGbs"`
+	// The name of the notebook session shape.
+	Name string `pulumi:"name"`
+	// The family that the compute shape belongs to.
+	ShapeSeries string `pulumi:"shapeSeries"`
+}
+
+// GetNotebookSessionShapesNotebookSessionShapeInput is an input type that accepts GetNotebookSessionShapesNotebookSessionShapeArgs and GetNotebookSessionShapesNotebookSessionShapeOutput values.
+// You can construct a concrete instance of `GetNotebookSessionShapesNotebookSessionShapeInput` via:
+//
+//	GetNotebookSessionShapesNotebookSessionShapeArgs{...}
+type GetNotebookSessionShapesNotebookSessionShapeInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionShapesNotebookSessionShapeOutput() GetNotebookSessionShapesNotebookSessionShapeOutput
+	ToGetNotebookSessionShapesNotebookSessionShapeOutputWithContext(context.Context) GetNotebookSessionShapesNotebookSessionShapeOutput
+}
+
+type GetNotebookSessionShapesNotebookSessionShapeArgs struct {
+	// The number of cores associated with this notebook session shape.
+	CoreCount pulumi.IntInput `pulumi:"coreCount"`
+	// The amount of memory in GBs associated with this notebook session shape.
+	MemoryInGbs pulumi.IntInput `pulumi:"memoryInGbs"`
+	// The name of the notebook session shape.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The family that the compute shape belongs to.
+	ShapeSeries pulumi.StringInput `pulumi:"shapeSeries"`
+}
+
+func (GetNotebookSessionShapesNotebookSessionShapeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionShapesNotebookSessionShape)(nil)).Elem()
+}
+
+func (i GetNotebookSessionShapesNotebookSessionShapeArgs) ToGetNotebookSessionShapesNotebookSessionShapeOutput() GetNotebookSessionShapesNotebookSessionShapeOutput {
+	return i.ToGetNotebookSessionShapesNotebookSessionShapeOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionShapesNotebookSessionShapeArgs) ToGetNotebookSessionShapesNotebookSessionShapeOutputWithContext(ctx context.Context) GetNotebookSessionShapesNotebookSessionShapeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionShapesNotebookSessionShapeOutput)
+}
+
+// GetNotebookSessionShapesNotebookSessionShapeArrayInput is an input type that accepts GetNotebookSessionShapesNotebookSessionShapeArray and GetNotebookSessionShapesNotebookSessionShapeArrayOutput values.
+// You can construct a concrete instance of `GetNotebookSessionShapesNotebookSessionShapeArrayInput` via:
+//
+//	GetNotebookSessionShapesNotebookSessionShapeArray{ GetNotebookSessionShapesNotebookSessionShapeArgs{...} }
+type GetNotebookSessionShapesNotebookSessionShapeArrayInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionShapesNotebookSessionShapeArrayOutput() GetNotebookSessionShapesNotebookSessionShapeArrayOutput
+	ToGetNotebookSessionShapesNotebookSessionShapeArrayOutputWithContext(context.Context) GetNotebookSessionShapesNotebookSessionShapeArrayOutput
+}
+
+type GetNotebookSessionShapesNotebookSessionShapeArray []GetNotebookSessionShapesNotebookSessionShapeInput
+
+func (GetNotebookSessionShapesNotebookSessionShapeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionShapesNotebookSessionShape)(nil)).Elem()
+}
+
+func (i GetNotebookSessionShapesNotebookSessionShapeArray) ToGetNotebookSessionShapesNotebookSessionShapeArrayOutput() GetNotebookSessionShapesNotebookSessionShapeArrayOutput {
+	return i.ToGetNotebookSessionShapesNotebookSessionShapeArrayOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionShapesNotebookSessionShapeArray) ToGetNotebookSessionShapesNotebookSessionShapeArrayOutputWithContext(ctx context.Context) GetNotebookSessionShapesNotebookSessionShapeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionShapesNotebookSessionShapeArrayOutput)
+}
+
+type GetNotebookSessionShapesNotebookSessionShapeOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionShapesNotebookSessionShapeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionShapesNotebookSessionShape)(nil)).Elem()
+}
+
+func (o GetNotebookSessionShapesNotebookSessionShapeOutput) ToGetNotebookSessionShapesNotebookSessionShapeOutput() GetNotebookSessionShapesNotebookSessionShapeOutput {
+	return o
+}
+
+func (o GetNotebookSessionShapesNotebookSessionShapeOutput) ToGetNotebookSessionShapesNotebookSessionShapeOutputWithContext(ctx context.Context) GetNotebookSessionShapesNotebookSessionShapeOutput {
+	return o
+}
+
+// The number of cores associated with this notebook session shape.
+func (o GetNotebookSessionShapesNotebookSessionShapeOutput) CoreCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNotebookSessionShapesNotebookSessionShape) int { return v.CoreCount }).(pulumi.IntOutput)
+}
+
+// The amount of memory in GBs associated with this notebook session shape.
+func (o GetNotebookSessionShapesNotebookSessionShapeOutput) MemoryInGbs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNotebookSessionShapesNotebookSessionShape) int { return v.MemoryInGbs }).(pulumi.IntOutput)
+}
+
+// The name of the notebook session shape.
+func (o GetNotebookSessionShapesNotebookSessionShapeOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionShapesNotebookSessionShape) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The family that the compute shape belongs to.
+func (o GetNotebookSessionShapesNotebookSessionShapeOutput) ShapeSeries() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionShapesNotebookSessionShape) string { return v.ShapeSeries }).(pulumi.StringOutput)
+}
+
+type GetNotebookSessionShapesNotebookSessionShapeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionShapesNotebookSessionShapeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionShapesNotebookSessionShape)(nil)).Elem()
+}
+
+func (o GetNotebookSessionShapesNotebookSessionShapeArrayOutput) ToGetNotebookSessionShapesNotebookSessionShapeArrayOutput() GetNotebookSessionShapesNotebookSessionShapeArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionShapesNotebookSessionShapeArrayOutput) ToGetNotebookSessionShapesNotebookSessionShapeArrayOutputWithContext(ctx context.Context) GetNotebookSessionShapesNotebookSessionShapeArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionShapesNotebookSessionShapeArrayOutput) Index(i pulumi.IntInput) GetNotebookSessionShapesNotebookSessionShapeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNotebookSessionShapesNotebookSessionShape {
+		return vs[0].([]GetNotebookSessionShapesNotebookSessionShape)[vs[1].(int)]
+	}).(GetNotebookSessionShapesNotebookSessionShapeOutput)
+}
+
+type GetNotebookSessionsFilter struct {
+	Name   string   `pulumi:"name"`
+	Regex  *bool    `pulumi:"regex"`
+	Values []string `pulumi:"values"`
+}
+
+// GetNotebookSessionsFilterInput is an input type that accepts GetNotebookSessionsFilterArgs and GetNotebookSessionsFilterOutput values.
+// You can construct a concrete instance of `GetNotebookSessionsFilterInput` via:
+//
+//	GetNotebookSessionsFilterArgs{...}
+type GetNotebookSessionsFilterInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionsFilterOutput() GetNotebookSessionsFilterOutput
+	ToGetNotebookSessionsFilterOutputWithContext(context.Context) GetNotebookSessionsFilterOutput
+}
+
+type GetNotebookSessionsFilterArgs struct {
+	Name   pulumi.StringInput      `pulumi:"name"`
+	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetNotebookSessionsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionsFilter)(nil)).Elem()
+}
+
+func (i GetNotebookSessionsFilterArgs) ToGetNotebookSessionsFilterOutput() GetNotebookSessionsFilterOutput {
+	return i.ToGetNotebookSessionsFilterOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionsFilterArgs) ToGetNotebookSessionsFilterOutputWithContext(ctx context.Context) GetNotebookSessionsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionsFilterOutput)
+}
+
+// GetNotebookSessionsFilterArrayInput is an input type that accepts GetNotebookSessionsFilterArray and GetNotebookSessionsFilterArrayOutput values.
+// You can construct a concrete instance of `GetNotebookSessionsFilterArrayInput` via:
+//
+//	GetNotebookSessionsFilterArray{ GetNotebookSessionsFilterArgs{...} }
+type GetNotebookSessionsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionsFilterArrayOutput() GetNotebookSessionsFilterArrayOutput
+	ToGetNotebookSessionsFilterArrayOutputWithContext(context.Context) GetNotebookSessionsFilterArrayOutput
+}
+
+type GetNotebookSessionsFilterArray []GetNotebookSessionsFilterInput
+
+func (GetNotebookSessionsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionsFilter)(nil)).Elem()
+}
+
+func (i GetNotebookSessionsFilterArray) ToGetNotebookSessionsFilterArrayOutput() GetNotebookSessionsFilterArrayOutput {
+	return i.ToGetNotebookSessionsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionsFilterArray) ToGetNotebookSessionsFilterArrayOutputWithContext(ctx context.Context) GetNotebookSessionsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionsFilterArrayOutput)
+}
+
+type GetNotebookSessionsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionsFilter)(nil)).Elem()
+}
+
+func (o GetNotebookSessionsFilterOutput) ToGetNotebookSessionsFilterOutput() GetNotebookSessionsFilterOutput {
+	return o
+}
+
+func (o GetNotebookSessionsFilterOutput) ToGetNotebookSessionsFilterOutputWithContext(ctx context.Context) GetNotebookSessionsFilterOutput {
+	return o
+}
+
+func (o GetNotebookSessionsFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionsFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetNotebookSessionsFilterOutput) Regex() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetNotebookSessionsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
+}
+
+func (o GetNotebookSessionsFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNotebookSessionsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetNotebookSessionsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionsFilter)(nil)).Elem()
+}
+
+func (o GetNotebookSessionsFilterArrayOutput) ToGetNotebookSessionsFilterArrayOutput() GetNotebookSessionsFilterArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionsFilterArrayOutput) ToGetNotebookSessionsFilterArrayOutputWithContext(ctx context.Context) GetNotebookSessionsFilterArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionsFilterArrayOutput) Index(i pulumi.IntInput) GetNotebookSessionsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNotebookSessionsFilter {
+		return vs[0].([]GetNotebookSessionsFilter)[vs[1].(int)]
+	}).(GetNotebookSessionsFilterOutput)
+}
+
+type GetNotebookSessionsNotebookSession struct {
+	// <b>Filter</b> results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment.
+	CompartmentId string `pulumi:"compartmentId"`
+	// <b>Filter</b> results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the user who created the resource.
+	CreatedBy string `pulumi:"createdBy"`
+	// Defined tags for this resource. Each key is predefined and scoped to a namespace. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Operations.CostCenter": "42"}`
+	DefinedTags map[string]string `pulumi:"definedTags"`
+	// <b>Filter</b> results by its user-friendly name.
+	DisplayName string `pulumi:"displayName"`
+	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
+	FreeformTags map[string]string `pulumi:"freeformTags"`
+	// <b>Filter</b> results by [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm). Must be an OCID of the correct type for the resource type.
+	Id string `pulumi:"id"`
+	// Details about the state of the notebook session.
+	LifecycleDetails string `pulumi:"lifecycleDetails"`
+	// Details for the notebook session configuration.
+	NotebookSessionConfigDetails []GetNotebookSessionsNotebookSessionNotebookSessionConfigDetail `pulumi:"notebookSessionConfigDetails"`
+	// Details for the notebook session configuration.
+	NotebookSessionConfigurationDetails []GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetail `pulumi:"notebookSessionConfigurationDetails"`
+	// Notebook Session Ingress configuration details.
+	NotebookSessionIngressConfigDetails []GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail `pulumi:"notebookSessionIngressConfigDetails"`
+	// Notebook Session runtime configuration details.
+	NotebookSessionRuntimeConfigDetails []GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetail `pulumi:"notebookSessionRuntimeConfigDetails"`
+	// Collection of NotebookSessionStorageMountConfigurationDetails.
+	NotebookSessionStorageMountConfigurationDetailsLists []GetNotebookSessionsNotebookSessionNotebookSessionStorageMountConfigurationDetailsList `pulumi:"notebookSessionStorageMountConfigurationDetailsLists"`
+	// The URL to interact with the notebook session.
+	NotebookSessionUrl string `pulumi:"notebookSessionUrl"`
+	// <b>Filter</b> results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the project.
+	ProjectId string `pulumi:"projectId"`
+	// <b>Filter</b> results by the specified lifecycle state. Must be a valid state for the resource type.
+	State string `pulumi:"state"`
+	// The date and time the resource was created in the timestamp format defined by [RFC3339](https://tools.ietf.org/html/rfc3339). Example: 2019-08-25T21:10:29.41Z
+	TimeCreated string `pulumi:"timeCreated"`
+}
+
+// GetNotebookSessionsNotebookSessionInput is an input type that accepts GetNotebookSessionsNotebookSessionArgs and GetNotebookSessionsNotebookSessionOutput values.
+// You can construct a concrete instance of `GetNotebookSessionsNotebookSessionInput` via:
+//
+//	GetNotebookSessionsNotebookSessionArgs{...}
+type GetNotebookSessionsNotebookSessionInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionsNotebookSessionOutput() GetNotebookSessionsNotebookSessionOutput
+	ToGetNotebookSessionsNotebookSessionOutputWithContext(context.Context) GetNotebookSessionsNotebookSessionOutput
+}
+
+type GetNotebookSessionsNotebookSessionArgs struct {
+	// <b>Filter</b> results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment.
+	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
+	// <b>Filter</b> results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the user who created the resource.
+	CreatedBy pulumi.StringInput `pulumi:"createdBy"`
+	// Defined tags for this resource. Each key is predefined and scoped to a namespace. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Operations.CostCenter": "42"}`
+	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
+	// <b>Filter</b> results by its user-friendly name.
+	DisplayName pulumi.StringInput `pulumi:"displayName"`
+	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
+	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
+	// <b>Filter</b> results by [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm). Must be an OCID of the correct type for the resource type.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Details about the state of the notebook session.
+	LifecycleDetails pulumi.StringInput `pulumi:"lifecycleDetails"`
+	// Details for the notebook session configuration.
+	NotebookSessionConfigDetails GetNotebookSessionsNotebookSessionNotebookSessionConfigDetailArrayInput `pulumi:"notebookSessionConfigDetails"`
+	// Details for the notebook session configuration.
+	NotebookSessionConfigurationDetails GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailArrayInput `pulumi:"notebookSessionConfigurationDetails"`
+	// Notebook Session Ingress configuration details.
+	NotebookSessionIngressConfigDetails GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayInput `pulumi:"notebookSessionIngressConfigDetails"`
+	// Notebook Session runtime configuration details.
+	NotebookSessionRuntimeConfigDetails GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailArrayInput `pulumi:"notebookSessionRuntimeConfigDetails"`
+	// Collection of NotebookSessionStorageMountConfigurationDetails.
+	NotebookSessionStorageMountConfigurationDetailsLists GetNotebookSessionsNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayInput `pulumi:"notebookSessionStorageMountConfigurationDetailsLists"`
+	// The URL to interact with the notebook session.
+	NotebookSessionUrl pulumi.StringInput `pulumi:"notebookSessionUrl"`
+	// <b>Filter</b> results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the project.
+	ProjectId pulumi.StringInput `pulumi:"projectId"`
+	// <b>Filter</b> results by the specified lifecycle state. Must be a valid state for the resource type.
+	State pulumi.StringInput `pulumi:"state"`
+	// The date and time the resource was created in the timestamp format defined by [RFC3339](https://tools.ietf.org/html/rfc3339). Example: 2019-08-25T21:10:29.41Z
+	TimeCreated pulumi.StringInput `pulumi:"timeCreated"`
+}
+
+func (GetNotebookSessionsNotebookSessionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionsNotebookSession)(nil)).Elem()
+}
+
+func (i GetNotebookSessionsNotebookSessionArgs) ToGetNotebookSessionsNotebookSessionOutput() GetNotebookSessionsNotebookSessionOutput {
+	return i.ToGetNotebookSessionsNotebookSessionOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionsNotebookSessionArgs) ToGetNotebookSessionsNotebookSessionOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionsNotebookSessionOutput)
+}
+
+// GetNotebookSessionsNotebookSessionArrayInput is an input type that accepts GetNotebookSessionsNotebookSessionArray and GetNotebookSessionsNotebookSessionArrayOutput values.
+// You can construct a concrete instance of `GetNotebookSessionsNotebookSessionArrayInput` via:
+//
+//	GetNotebookSessionsNotebookSessionArray{ GetNotebookSessionsNotebookSessionArgs{...} }
+type GetNotebookSessionsNotebookSessionArrayInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionsNotebookSessionArrayOutput() GetNotebookSessionsNotebookSessionArrayOutput
+	ToGetNotebookSessionsNotebookSessionArrayOutputWithContext(context.Context) GetNotebookSessionsNotebookSessionArrayOutput
+}
+
+type GetNotebookSessionsNotebookSessionArray []GetNotebookSessionsNotebookSessionInput
+
+func (GetNotebookSessionsNotebookSessionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionsNotebookSession)(nil)).Elem()
+}
+
+func (i GetNotebookSessionsNotebookSessionArray) ToGetNotebookSessionsNotebookSessionArrayOutput() GetNotebookSessionsNotebookSessionArrayOutput {
+	return i.ToGetNotebookSessionsNotebookSessionArrayOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionsNotebookSessionArray) ToGetNotebookSessionsNotebookSessionArrayOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionsNotebookSessionArrayOutput)
+}
+
+type GetNotebookSessionsNotebookSessionOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionsNotebookSessionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionsNotebookSession)(nil)).Elem()
+}
+
+func (o GetNotebookSessionsNotebookSessionOutput) ToGetNotebookSessionsNotebookSessionOutput() GetNotebookSessionsNotebookSessionOutput {
+	return o
+}
+
+func (o GetNotebookSessionsNotebookSessionOutput) ToGetNotebookSessionsNotebookSessionOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionOutput {
+	return o
+}
+
+// <b>Filter</b> results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment.
+func (o GetNotebookSessionsNotebookSessionOutput) CompartmentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) string { return v.CompartmentId }).(pulumi.StringOutput)
+}
+
+// <b>Filter</b> results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the user who created the resource.
+func (o GetNotebookSessionsNotebookSessionOutput) CreatedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) string { return v.CreatedBy }).(pulumi.StringOutput)
+}
+
+// Defined tags for this resource. Each key is predefined and scoped to a namespace. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Operations.CostCenter": "42"}`
+func (o GetNotebookSessionsNotebookSessionOutput) DefinedTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) map[string]string { return v.DefinedTags }).(pulumi.StringMapOutput)
+}
+
+// <b>Filter</b> results by its user-friendly name.
+func (o GetNotebookSessionsNotebookSessionOutput) DisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) string { return v.DisplayName }).(pulumi.StringOutput)
+}
+
+// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
+func (o GetNotebookSessionsNotebookSessionOutput) FreeformTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) map[string]string { return v.FreeformTags }).(pulumi.StringMapOutput)
+}
+
+// <b>Filter</b> results by [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm). Must be an OCID of the correct type for the resource type.
+func (o GetNotebookSessionsNotebookSessionOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Details about the state of the notebook session.
+func (o GetNotebookSessionsNotebookSessionOutput) LifecycleDetails() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) string { return v.LifecycleDetails }).(pulumi.StringOutput)
+}
+
+// Details for the notebook session configuration.
+func (o GetNotebookSessionsNotebookSessionOutput) NotebookSessionConfigDetails() GetNotebookSessionsNotebookSessionNotebookSessionConfigDetailArrayOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) []GetNotebookSessionsNotebookSessionNotebookSessionConfigDetail {
+		return v.NotebookSessionConfigDetails
+	}).(GetNotebookSessionsNotebookSessionNotebookSessionConfigDetailArrayOutput)
+}
+
+// Details for the notebook session configuration.
+func (o GetNotebookSessionsNotebookSessionOutput) NotebookSessionConfigurationDetails() GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailArrayOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) []GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetail {
+		return v.NotebookSessionConfigurationDetails
+	}).(GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailArrayOutput)
+}
+
+// Notebook Session Ingress configuration details.
+func (o GetNotebookSessionsNotebookSessionOutput) NotebookSessionIngressConfigDetails() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) []GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail {
+		return v.NotebookSessionIngressConfigDetails
+	}).(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput)
+}
+
+// Notebook Session runtime configuration details.
+func (o GetNotebookSessionsNotebookSessionOutput) NotebookSessionRuntimeConfigDetails() GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailArrayOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) []GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetail {
+		return v.NotebookSessionRuntimeConfigDetails
+	}).(GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailArrayOutput)
+}
+
+// Collection of NotebookSessionStorageMountConfigurationDetails.
+func (o GetNotebookSessionsNotebookSessionOutput) NotebookSessionStorageMountConfigurationDetailsLists() GetNotebookSessionsNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) []GetNotebookSessionsNotebookSessionNotebookSessionStorageMountConfigurationDetailsList {
+		return v.NotebookSessionStorageMountConfigurationDetailsLists
+	}).(GetNotebookSessionsNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput)
+}
+
+// The URL to interact with the notebook session.
+func (o GetNotebookSessionsNotebookSessionOutput) NotebookSessionUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) string { return v.NotebookSessionUrl }).(pulumi.StringOutput)
+}
+
+// <b>Filter</b> results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the project.
+func (o GetNotebookSessionsNotebookSessionOutput) ProjectId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) string { return v.ProjectId }).(pulumi.StringOutput)
+}
+
+// <b>Filter</b> results by the specified lifecycle state. Must be a valid state for the resource type.
+func (o GetNotebookSessionsNotebookSessionOutput) State() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) string { return v.State }).(pulumi.StringOutput)
+}
+
+// The date and time the resource was created in the timestamp format defined by [RFC3339](https://tools.ietf.org/html/rfc3339). Example: 2019-08-25T21:10:29.41Z
+func (o GetNotebookSessionsNotebookSessionOutput) TimeCreated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSession) string { return v.TimeCreated }).(pulumi.StringOutput)
+}
+
+type GetNotebookSessionsNotebookSessionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionsNotebookSessionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionsNotebookSession)(nil)).Elem()
+}
+
+func (o GetNotebookSessionsNotebookSessionArrayOutput) ToGetNotebookSessionsNotebookSessionArrayOutput() GetNotebookSessionsNotebookSessionArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionsNotebookSessionArrayOutput) ToGetNotebookSessionsNotebookSessionArrayOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionsNotebookSessionArrayOutput) Index(i pulumi.IntInput) GetNotebookSessionsNotebookSessionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNotebookSessionsNotebookSession {
+		return vs[0].([]GetNotebookSessionsNotebookSession)[vs[1].(int)]
+	}).(GetNotebookSessionsNotebookSessionOutput)
+}
 
 type GetNotebookSessionsNotebookSessionNotebookSessionConfigDetail struct {
 	// A notebook session instance is provided with a block storage volume. This specifies the size of the volume in GBs.
@@ -553,6 +1405,337 @@ func (o GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailNote
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailNotebookSessionShapeConfigDetail {
 		return vs[0].([]GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailNotebookSessionShapeConfigDetail)[vs[1].(int)]
 	}).(GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailNotebookSessionShapeConfigDetailOutput)
+}
+
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail struct {
+	// This is a collection of port mapping pairs, where the route represents a URI path prefix, and the port specifies the corresponding port. For example, a PortMapping entity like, { "route": "/exampleRoute", "port": 9999 }  If a customer attempts to access /exampleRoute/{xyz}, the traffic will be routed to port 9999, equivalent to request host:9999/{xyz}. Constraints: Key: Must be a valid URI path and cannot exceed 128 characters in length. Value: Must be within the valid port range. Maximum accepted key-value pairs is 5.
+	PortMappings []GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMapping `pulumi:"portMappings"`
+	// This is a list of SSH users allowed to access the Notebook session. Each entry includes the user's OCID and their full public key in OpenSSH format. For example, an object like, { "userId": "ocid1.user.oc1..exampleuniqueID", "pubKey": "ssh-rsa AAAAB3NzaC1yc2EA...== user"}  Constraints:
+	// * userId: Must be a string of a valid user ocid.
+	// * pubKey : Must be a full public key in OpenSSH format
+	// * userTenancy: Optional value supplied if the user belongs to a tenancy other than the notebook. Must be a string of a valid tenancy ocid.
+	// * Maximum accepted entities is 10.
+	SshUsers []GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUser `pulumi:"sshUsers"`
+}
+
+// GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailInput is an input type that accepts GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArgs and GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput values.
+// You can construct a concrete instance of `GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailInput` via:
+//
+//	GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArgs{...}
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput
+	ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutputWithContext(context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput
+}
+
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArgs struct {
+	// This is a collection of port mapping pairs, where the route represents a URI path prefix, and the port specifies the corresponding port. For example, a PortMapping entity like, { "route": "/exampleRoute", "port": 9999 }  If a customer attempts to access /exampleRoute/{xyz}, the traffic will be routed to port 9999, equivalent to request host:9999/{xyz}. Constraints: Key: Must be a valid URI path and cannot exceed 128 characters in length. Value: Must be within the valid port range. Maximum accepted key-value pairs is 5.
+	PortMappings GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayInput `pulumi:"portMappings"`
+	// This is a list of SSH users allowed to access the Notebook session. Each entry includes the user's OCID and their full public key in OpenSSH format. For example, an object like, { "userId": "ocid1.user.oc1..exampleuniqueID", "pubKey": "ssh-rsa AAAAB3NzaC1yc2EA...== user"}  Constraints:
+	// * userId: Must be a string of a valid user ocid.
+	// * pubKey : Must be a full public key in OpenSSH format
+	// * userTenancy: Optional value supplied if the user belongs to a tenancy other than the notebook. Must be a string of a valid tenancy ocid.
+	// * Maximum accepted entities is 10.
+	SshUsers GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayInput `pulumi:"sshUsers"`
+}
+
+func (GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail)(nil)).Elem()
+}
+
+func (i GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArgs) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput {
+	return i.ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArgs) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput)
+}
+
+// GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayInput is an input type that accepts GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArray and GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput values.
+// You can construct a concrete instance of `GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayInput` via:
+//
+//	GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArray{ GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArgs{...} }
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput
+	ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutputWithContext(context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput
+}
+
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArray []GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailInput
+
+func (GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail)(nil)).Elem()
+}
+
+func (i GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArray) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput {
+	return i.ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArray) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput)
+}
+
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail)(nil)).Elem()
+}
+
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput {
+	return o
+}
+
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput {
+	return o
+}
+
+// This is a collection of port mapping pairs, where the route represents a URI path prefix, and the port specifies the corresponding port. For example, a PortMapping entity like, { "route": "/exampleRoute", "port": 9999 }  If a customer attempts to access /exampleRoute/{xyz}, the traffic will be routed to port 9999, equivalent to request host:9999/{xyz}. Constraints: Key: Must be a valid URI path and cannot exceed 128 characters in length. Value: Must be within the valid port range. Maximum accepted key-value pairs is 5.
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput) PortMappings() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail) []GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMapping {
+		return v.PortMappings
+	}).(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput)
+}
+
+// This is a list of SSH users allowed to access the Notebook session. Each entry includes the user's OCID and their full public key in OpenSSH format. For example, an object like, { "userId": "ocid1.user.oc1..exampleuniqueID", "pubKey": "ssh-rsa AAAAB3NzaC1yc2EA...== user"}  Constraints:
+// * userId: Must be a string of a valid user ocid.
+// * pubKey : Must be a full public key in OpenSSH format
+// * userTenancy: Optional value supplied if the user belongs to a tenancy other than the notebook. Must be a string of a valid tenancy ocid.
+// * Maximum accepted entities is 10.
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput) SshUsers() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail) []GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUser {
+		return v.SshUsers
+	}).(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput)
+}
+
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail)(nil)).Elem()
+}
+
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput) Index(i pulumi.IntInput) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail {
+		return vs[0].([]GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail)[vs[1].(int)]
+	}).(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput)
+}
+
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMapping struct {
+	// Port to be exposed on the Notebook container. Should be an integer value between 1024-65535.
+	Port int `pulumi:"port"`
+	// The URI path prefix. Must be a valid URI path and cannot exceed 128 characters in length.
+	Route string `pulumi:"route"`
+}
+
+// GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingInput is an input type that accepts GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArgs and GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput values.
+// You can construct a concrete instance of `GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingInput` via:
+//
+//	GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArgs{...}
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput
+	ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutputWithContext(context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput
+}
+
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArgs struct {
+	// Port to be exposed on the Notebook container. Should be an integer value between 1024-65535.
+	Port pulumi.IntInput `pulumi:"port"`
+	// The URI path prefix. Must be a valid URI path and cannot exceed 128 characters in length.
+	Route pulumi.StringInput `pulumi:"route"`
+}
+
+func (GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMapping)(nil)).Elem()
+}
+
+func (i GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArgs) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput {
+	return i.ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArgs) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput)
+}
+
+// GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayInput is an input type that accepts GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArray and GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput values.
+// You can construct a concrete instance of `GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayInput` via:
+//
+//	GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArray{ GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArgs{...} }
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput
+	ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutputWithContext(context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput
+}
+
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArray []GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingInput
+
+func (GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMapping)(nil)).Elem()
+}
+
+func (i GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArray) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput {
+	return i.ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArray) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput)
+}
+
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMapping)(nil)).Elem()
+}
+
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput {
+	return o
+}
+
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput {
+	return o
+}
+
+// Port to be exposed on the Notebook container. Should be an integer value between 1024-65535.
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMapping) int {
+		return v.Port
+	}).(pulumi.IntOutput)
+}
+
+// The URI path prefix. Must be a valid URI path and cannot exceed 128 characters in length.
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput) Route() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMapping) string {
+		return v.Route
+	}).(pulumi.StringOutput)
+}
+
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMapping)(nil)).Elem()
+}
+
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput) Index(i pulumi.IntInput) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMapping {
+		return vs[0].([]GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMapping)[vs[1].(int)]
+	}).(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput)
+}
+
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUser struct {
+	// The full public key associated with the user. Must be a full public key in OpenSSH format
+	PubKey string `pulumi:"pubKey"`
+}
+
+// GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserInput is an input type that accepts GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArgs and GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput values.
+// You can construct a concrete instance of `GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserInput` via:
+//
+//	GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArgs{...}
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput
+	ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutputWithContext(context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput
+}
+
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArgs struct {
+	// The full public key associated with the user. Must be a full public key in OpenSSH format
+	PubKey pulumi.StringInput `pulumi:"pubKey"`
+}
+
+func (GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUser)(nil)).Elem()
+}
+
+func (i GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArgs) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput {
+	return i.ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArgs) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput)
+}
+
+// GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayInput is an input type that accepts GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArray and GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput values.
+// You can construct a concrete instance of `GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayInput` via:
+//
+//	GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArray{ GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArgs{...} }
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayInput interface {
+	pulumi.Input
+
+	ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput
+	ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutputWithContext(context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput
+}
+
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArray []GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserInput
+
+func (GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUser)(nil)).Elem()
+}
+
+func (i GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArray) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput {
+	return i.ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutputWithContext(context.Background())
+}
+
+func (i GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArray) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput)
+}
+
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUser)(nil)).Elem()
+}
+
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput {
+	return o
+}
+
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput {
+	return o
+}
+
+// The full public key associated with the user. Must be a full public key in OpenSSH format
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput) PubKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUser) string {
+		return v.PubKey
+	}).(pulumi.StringOutput)
+}
+
+type GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUser)(nil)).Elem()
+}
+
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput() GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput) ToGetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutputWithContext(ctx context.Context) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput {
+	return o
+}
+
+func (o GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput) Index(i pulumi.IntInput) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUser {
+		return vs[0].([]GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUser)[vs[1].(int)]
+	}).(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput)
 }
 
 type GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetail struct {
@@ -16863,6 +18046,18 @@ func (o GetSchedulesScheduleTriggerArrayOutput) Index(i pulumi.IntInput) GetSche
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionInput)(nil)).Elem(), GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayInput)(nil)).Elem(), GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListInput)(nil)).Elem(), GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayInput)(nil)).Elem(), GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionShapesFilterInput)(nil)).Elem(), GetNotebookSessionShapesFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionShapesFilterArrayInput)(nil)).Elem(), GetNotebookSessionShapesFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionShapesNotebookSessionShapeInput)(nil)).Elem(), GetNotebookSessionShapesNotebookSessionShapeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionShapesNotebookSessionShapeArrayInput)(nil)).Elem(), GetNotebookSessionShapesNotebookSessionShapeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsFilterInput)(nil)).Elem(), GetNotebookSessionsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsFilterArrayInput)(nil)).Elem(), GetNotebookSessionsFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionArrayInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionConfigDetailInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionNotebookSessionConfigDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionConfigDetailArrayInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionNotebookSessionConfigDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionConfigDetailNotebookSessionShapeConfigDetailInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionNotebookSessionConfigDetailNotebookSessionShapeConfigDetailArgs{})
@@ -16871,6 +18066,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailArrayInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailNotebookSessionShapeConfigDetailInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailNotebookSessionShapeConfigDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailNotebookSessionShapeConfigDetailArrayInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailNotebookSessionShapeConfigDetailArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailArrayInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailInput)(nil)).Elem(), GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailArgs{})
@@ -17099,6 +18300,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesScheduleLogDetailArrayInput)(nil)).Elem(), GetSchedulesScheduleLogDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesScheduleTriggerInput)(nil)).Elem(), GetSchedulesScheduleTriggerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesScheduleTriggerArrayInput)(nil)).Elem(), GetSchedulesScheduleTriggerArray{})
+	pulumi.RegisterOutputType(GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionArrayOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArrayOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionShapesFilterOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionShapesFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionShapesNotebookSessionShapeOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionShapesNotebookSessionShapeArrayOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionsFilterOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionsFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionArrayOutput{})
 	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionNotebookSessionConfigDetailOutput{})
 	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionNotebookSessionConfigDetailArrayOutput{})
 	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionNotebookSessionConfigDetailNotebookSessionShapeConfigDetailOutput{})
@@ -17107,6 +18320,12 @@ func init() {
 	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailArrayOutput{})
 	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailNotebookSessionShapeConfigDetailOutput{})
 	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailNotebookSessionShapeConfigDetailArrayOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArrayOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArrayOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserOutput{})
+	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArrayOutput{})
 	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailOutput{})
 	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailArrayOutput{})
 	pulumi.RegisterOutputType(GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailOutput{})

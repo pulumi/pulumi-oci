@@ -48,6 +48,11 @@ public final class GetFleetJavaMigrationAnalysisResultsResult {
     private @Nullable String managedInstanceId;
     private @Nullable String timeEnd;
     private @Nullable String timeStart;
+    /**
+     * @return The OCID of the work request of this analysis.
+     * 
+     */
+    private @Nullable String workRequestId;
 
     private GetFleetJavaMigrationAnalysisResultsResult() {}
     /**
@@ -101,6 +106,13 @@ public final class GetFleetJavaMigrationAnalysisResultsResult {
     public Optional<String> timeStart() {
         return Optional.ofNullable(this.timeStart);
     }
+    /**
+     * @return The OCID of the work request of this analysis.
+     * 
+     */
+    public Optional<String> workRequestId() {
+        return Optional.ofNullable(this.workRequestId);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -120,6 +132,7 @@ public final class GetFleetJavaMigrationAnalysisResultsResult {
         private @Nullable String managedInstanceId;
         private @Nullable String timeEnd;
         private @Nullable String timeStart;
+        private @Nullable String workRequestId;
         public Builder() {}
         public Builder(GetFleetJavaMigrationAnalysisResultsResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -132,6 +145,7 @@ public final class GetFleetJavaMigrationAnalysisResultsResult {
     	      this.managedInstanceId = defaults.managedInstanceId;
     	      this.timeEnd = defaults.timeEnd;
     	      this.timeStart = defaults.timeStart;
+    	      this.workRequestId = defaults.workRequestId;
         }
 
         @CustomType.Setter
@@ -200,6 +214,12 @@ public final class GetFleetJavaMigrationAnalysisResultsResult {
             this.timeStart = timeStart;
             return this;
         }
+        @CustomType.Setter
+        public Builder workRequestId(@Nullable String workRequestId) {
+
+            this.workRequestId = workRequestId;
+            return this;
+        }
         public GetFleetJavaMigrationAnalysisResultsResult build() {
             final var _resultValue = new GetFleetJavaMigrationAnalysisResultsResult();
             _resultValue.applicationName = applicationName;
@@ -211,6 +231,7 @@ public final class GetFleetJavaMigrationAnalysisResultsResult {
             _resultValue.managedInstanceId = managedInstanceId;
             _resultValue.timeEnd = timeEnd;
             _resultValue.timeStart = timeStart;
+            _resultValue.workRequestId = workRequestId;
             return _resultValue;
         }
     }

@@ -21,14 +21,14 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
     public static final FleetState Empty = new FleetState();
 
     /**
-     * The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     @Import(name="approximateApplicationCount")
     private @Nullable Output<Integer> approximateApplicationCount;
 
     /**
-     * @return The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Optional<Output<Integer>> approximateApplicationCount() {
@@ -36,14 +36,14 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     @Import(name="approximateInstallationCount")
     private @Nullable Output<Integer> approximateInstallationCount;
 
     /**
-     * @return The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Optional<Output<Integer>> approximateInstallationCount() {
@@ -51,14 +51,14 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     @Import(name="approximateJavaServerCount")
     private @Nullable Output<Integer> approximateJavaServerCount;
 
     /**
-     * @return The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Optional<Output<Integer>> approximateJavaServerCount() {
@@ -66,14 +66,14 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     @Import(name="approximateJreCount")
     private @Nullable Output<Integer> approximateJreCount;
 
     /**
-     * @return The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Optional<Output<Integer>> approximateJreCount() {
@@ -81,14 +81,14 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     @Import(name="approximateLibraryCount")
     private @Nullable Output<Integer> approximateLibraryCount;
 
     /**
-     * @return The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Optional<Output<Integer>> approximateLibraryCount() {
@@ -96,14 +96,14 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     @Import(name="approximateLibraryVulnerabilityCount")
     private @Nullable Output<Integer> approximateLibraryVulnerabilityCount;
 
     /**
-     * @return The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Optional<Output<Integer>> approximateLibraryVulnerabilityCount() {
@@ -111,14 +111,14 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     @Import(name="approximateManagedInstanceCount")
     private @Nullable Output<Integer> approximateManagedInstanceCount;
 
     /**
-     * @return The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Optional<Output<Integer>> approximateManagedInstanceCount() {
@@ -231,14 +231,14 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether or not export setting is enabled in this Fleet.
+     * Deprecated Whether or not export setting is enabled in this Fleet.
      * 
      */
     @Import(name="isExportSettingEnabled")
     private @Nullable Output<Boolean> isExportSettingEnabled;
 
     /**
-     * @return Whether or not export setting is enabled in this Fleet.
+     * @return Deprecated Whether or not export setting is enabled in this Fleet.
      * 
      */
     public Optional<Output<Boolean>> isExportSettingEnabled() {
@@ -348,7 +348,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param approximateApplicationCount The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+         * @param approximateApplicationCount The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
          * 
          * @return builder
          * 
@@ -359,7 +359,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param approximateApplicationCount The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+         * @param approximateApplicationCount The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
          * 
          * @return builder
          * 
@@ -369,7 +369,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param approximateInstallationCount The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+         * @param approximateInstallationCount The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
          * 
          * @return builder
          * 
@@ -380,7 +380,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param approximateInstallationCount The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+         * @param approximateInstallationCount The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
          * 
          * @return builder
          * 
@@ -390,7 +390,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param approximateJavaServerCount The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+         * @param approximateJavaServerCount The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
          * 
          * @return builder
          * 
@@ -401,7 +401,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param approximateJavaServerCount The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+         * @param approximateJavaServerCount The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
          * 
          * @return builder
          * 
@@ -411,7 +411,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param approximateJreCount The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+         * @param approximateJreCount The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
          * 
          * @return builder
          * 
@@ -422,7 +422,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param approximateJreCount The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+         * @param approximateJreCount The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
          * 
          * @return builder
          * 
@@ -432,7 +432,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param approximateLibraryCount The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+         * @param approximateLibraryCount The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
          * 
          * @return builder
          * 
@@ -443,7 +443,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param approximateLibraryCount The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+         * @param approximateLibraryCount The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
          * 
          * @return builder
          * 
@@ -453,7 +453,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param approximateLibraryVulnerabilityCount The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+         * @param approximateLibraryVulnerabilityCount The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
          * 
          * @return builder
          * 
@@ -464,7 +464,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param approximateLibraryVulnerabilityCount The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+         * @param approximateLibraryVulnerabilityCount The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
          * 
          * @return builder
          * 
@@ -474,7 +474,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param approximateManagedInstanceCount The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+         * @param approximateManagedInstanceCount The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
          * 
          * @return builder
          * 
@@ -485,7 +485,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param approximateManagedInstanceCount The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+         * @param approximateManagedInstanceCount The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
          * 
          * @return builder
          * 
@@ -642,7 +642,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isExportSettingEnabled Whether or not export setting is enabled in this Fleet.
+         * @param isExportSettingEnabled Deprecated Whether or not export setting is enabled in this Fleet.
          * 
          * @return builder
          * 
@@ -653,7 +653,7 @@ public final class FleetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isExportSettingEnabled Whether or not export setting is enabled in this Fleet.
+         * @param isExportSettingEnabled Deprecated Whether or not export setting is enabled in this Fleet.
          * 
          * @return builder
          * 

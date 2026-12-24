@@ -92,7 +92,7 @@ public final class GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResu
      */
     private String timeCreated;
     /**
-     * @return The OCID of the work request of this analysis.
+     * @return Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
      * 
      */
     private String workRequestId;
@@ -211,7 +211,7 @@ public final class GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResu
         return this.timeCreated;
     }
     /**
-     * @return The OCID of the work request of this analysis.
+     * @return Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
      * 
      */
     public String workRequestId() {

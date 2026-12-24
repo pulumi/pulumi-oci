@@ -2096,6 +2096,7 @@ class GetRedisClustersRedisClusterCollectionItemResult(dict):
                  compartment_id: _builtins.str,
                  defined_tags: Mapping[str, _builtins.str],
                  discovery_endpoint_ip_address: _builtins.str,
+                 discovery_endpoint_ipv6address: _builtins.str,
                  discovery_fqdn: _builtins.str,
                  display_name: _builtins.str,
                  freeform_tags: Mapping[str, _builtins.str],
@@ -2109,8 +2110,10 @@ class GetRedisClustersRedisClusterCollectionItemResult(dict):
                  oci_cache_config_set_id: _builtins.str,
                  primary_cluster_id: _builtins.str,
                  primary_endpoint_ip_address: _builtins.str,
+                 primary_endpoint_ipv6address: _builtins.str,
                  primary_fqdn: _builtins.str,
                  replicas_endpoint_ip_address: _builtins.str,
+                 replicas_endpoint_ipv6address: _builtins.str,
                  replicas_fqdn: _builtins.str,
                  security_attributes: Mapping[str, _builtins.str],
                  shard_count: _builtins.int,
@@ -2128,6 +2131,7 @@ class GetRedisClustersRedisClusterCollectionItemResult(dict):
         :param _builtins.str compartment_id: The ID of the compartment in which to list resources.
         :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param _builtins.str discovery_endpoint_ip_address: The private IP address of the API endpoint for sharded cluster discovery.
+        :param _builtins.str discovery_endpoint_ipv6address: The private IPv6 address of the API endpoint for sharded cluster discovery.
         :param _builtins.str discovery_fqdn: The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
         :param _builtins.str display_name: A filter to return only resources that match the entire display name given.
         :param Mapping[str, _builtins.str] freeform_tags: Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
@@ -2141,8 +2145,10 @@ class GetRedisClustersRedisClusterCollectionItemResult(dict):
         :param _builtins.str oci_cache_config_set_id: The ID of the corresponding Oracle Cloud Infrastructure Cache Config Set for the cluster.
         :param _builtins.str primary_cluster_id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm#Oracle) of the primary cluster in CRR.
         :param _builtins.str primary_endpoint_ip_address: The private IP address of the API endpoint for the cluster's primary node.
+        :param _builtins.str primary_endpoint_ipv6address: The private IPv6 address of the API endpoint for the cluster's primary node.
         :param _builtins.str primary_fqdn: The fully qualified domain name (FQDN) of the API endpoint for the cluster's primary node.
         :param _builtins.str replicas_endpoint_ip_address: The private IP address of the API endpoint for the cluster's replica nodes.
+        :param _builtins.str replicas_endpoint_ipv6address: The private IPv6 address of the API endpoint for the cluster's replica nodes.
         :param _builtins.str replicas_fqdn: The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica nodes.
         :param Mapping[str, _builtins.str] security_attributes: Security attributes for redis cluster resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Oracle-ZPR": {"MaxEgressCount": {"value": "42", "mode": "enforce"}}}`
         :param _builtins.int shard_count: The number of shards in a sharded cluster. Only applicable when clusterMode is SHARDED.
@@ -2160,6 +2166,7 @@ class GetRedisClustersRedisClusterCollectionItemResult(dict):
         pulumi.set(__self__, "compartment_id", compartment_id)
         pulumi.set(__self__, "defined_tags", defined_tags)
         pulumi.set(__self__, "discovery_endpoint_ip_address", discovery_endpoint_ip_address)
+        pulumi.set(__self__, "discovery_endpoint_ipv6address", discovery_endpoint_ipv6address)
         pulumi.set(__self__, "discovery_fqdn", discovery_fqdn)
         pulumi.set(__self__, "display_name", display_name)
         pulumi.set(__self__, "freeform_tags", freeform_tags)
@@ -2173,8 +2180,10 @@ class GetRedisClustersRedisClusterCollectionItemResult(dict):
         pulumi.set(__self__, "oci_cache_config_set_id", oci_cache_config_set_id)
         pulumi.set(__self__, "primary_cluster_id", primary_cluster_id)
         pulumi.set(__self__, "primary_endpoint_ip_address", primary_endpoint_ip_address)
+        pulumi.set(__self__, "primary_endpoint_ipv6address", primary_endpoint_ipv6address)
         pulumi.set(__self__, "primary_fqdn", primary_fqdn)
         pulumi.set(__self__, "replicas_endpoint_ip_address", replicas_endpoint_ip_address)
+        pulumi.set(__self__, "replicas_endpoint_ipv6address", replicas_endpoint_ipv6address)
         pulumi.set(__self__, "replicas_fqdn", replicas_fqdn)
         pulumi.set(__self__, "security_attributes", security_attributes)
         pulumi.set(__self__, "shard_count", shard_count)
@@ -2240,6 +2249,14 @@ class GetRedisClustersRedisClusterCollectionItemResult(dict):
         The private IP address of the API endpoint for sharded cluster discovery.
         """
         return pulumi.get(self, "discovery_endpoint_ip_address")
+
+    @_builtins.property
+    @pulumi.getter(name="discoveryEndpointIpv6address")
+    def discovery_endpoint_ipv6address(self) -> _builtins.str:
+        """
+        The private IPv6 address of the API endpoint for sharded cluster discovery.
+        """
+        return pulumi.get(self, "discovery_endpoint_ipv6address")
 
     @_builtins.property
     @pulumi.getter(name="discoveryFqdn")
@@ -2346,6 +2363,14 @@ class GetRedisClustersRedisClusterCollectionItemResult(dict):
         return pulumi.get(self, "primary_endpoint_ip_address")
 
     @_builtins.property
+    @pulumi.getter(name="primaryEndpointIpv6address")
+    def primary_endpoint_ipv6address(self) -> _builtins.str:
+        """
+        The private IPv6 address of the API endpoint for the cluster's primary node.
+        """
+        return pulumi.get(self, "primary_endpoint_ipv6address")
+
+    @_builtins.property
     @pulumi.getter(name="primaryFqdn")
     def primary_fqdn(self) -> _builtins.str:
         """
@@ -2360,6 +2385,14 @@ class GetRedisClustersRedisClusterCollectionItemResult(dict):
         The private IP address of the API endpoint for the cluster's replica nodes.
         """
         return pulumi.get(self, "replicas_endpoint_ip_address")
+
+    @_builtins.property
+    @pulumi.getter(name="replicasEndpointIpv6address")
+    def replicas_endpoint_ipv6address(self) -> _builtins.str:
+        """
+        The private IPv6 address of the API endpoint for the cluster's replica nodes.
+        """
+        return pulumi.get(self, "replicas_endpoint_ipv6address")
 
     @_builtins.property
     @pulumi.getter(name="replicasFqdn")

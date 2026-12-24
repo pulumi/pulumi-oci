@@ -6,7 +6,11 @@ package com.pulumi.oci.oci.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.oci.oci.inputs.DifStackServiceDetailAdditionalDetailAssignedConnectionArgs;
+import com.pulumi.oci.oci.inputs.DifStackServiceDetailAdditionalDetailConfigSetArgs;
 import com.pulumi.oci.oci.inputs.DifStackServiceDetailAdditionalDetailEndpointDetailArgs;
+import com.pulumi.oci.oci.inputs.DifStackServiceDetailAdditionalDetailHelmReleaseArgs;
+import com.pulumi.oci.oci.inputs.DifStackServiceDetailAdditionalDetailNodePoolArgs;
+import com.pulumi.oci.oci.inputs.DifStackServiceDetailAdditionalDetailUsersAttachedArgs;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -49,6 +53,21 @@ public final class DifStackServiceDetailAdditionalDetailArgs extends com.pulumi.
     }
 
     /**
+     * Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+     * 
+     */
+    @Import(name="configSets")
+    private @Nullable Output<List<DifStackServiceDetailAdditionalDetailConfigSetArgs>> configSets;
+
+    /**
+     * @return Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+     * 
+     */
+    public Optional<Output<List<DifStackServiceDetailAdditionalDetailConfigSetArgs>>> configSets() {
+        return Optional.ofNullable(this.configSets);
+    }
+
+    /**
      * details of all endpoints assigned to cluster
      * 
      */
@@ -61,6 +80,66 @@ public final class DifStackServiceDetailAdditionalDetailArgs extends com.pulumi.
      */
     public Optional<Output<List<DifStackServiceDetailAdditionalDetailEndpointDetailArgs>>> endpointDetails() {
         return Optional.ofNullable(this.endpointDetails);
+    }
+
+    /**
+     * OCID of Enterprise AI private endpoint.
+     * 
+     */
+    @Import(name="enterpriseAiPrivateEndpointId")
+    private @Nullable Output<String> enterpriseAiPrivateEndpointId;
+
+    /**
+     * @return OCID of Enterprise AI private endpoint.
+     * 
+     */
+    public Optional<Output<String>> enterpriseAiPrivateEndpointId() {
+        return Optional.ofNullable(this.enterpriseAiPrivateEndpointId);
+    }
+
+    /**
+     * Helm releases deployed to the OKE cluster.
+     * 
+     */
+    @Import(name="helmReleases")
+    private @Nullable Output<List<DifStackServiceDetailAdditionalDetailHelmReleaseArgs>> helmReleases;
+
+    /**
+     * @return Helm releases deployed to the OKE cluster.
+     * 
+     */
+    public Optional<Output<List<DifStackServiceDetailAdditionalDetailHelmReleaseArgs>>> helmReleases() {
+        return Optional.ofNullable(this.helmReleases);
+    }
+
+    /**
+     * OCID of Cluster Config for the Kafka Cluster
+     * 
+     */
+    @Import(name="kafkaClusterConfigId")
+    private @Nullable Output<String> kafkaClusterConfigId;
+
+    /**
+     * @return OCID of Cluster Config for the Kafka Cluster
+     * 
+     */
+    public Optional<Output<String>> kafkaClusterConfigId() {
+        return Optional.ofNullable(this.kafkaClusterConfigId);
+    }
+
+    /**
+     * Owner of the lifecycle management.
+     * 
+     */
+    @Import(name="managedBy")
+    private @Nullable Output<String> managedBy;
+
+    /**
+     * @return Owner of the lifecycle management.
+     * 
+     */
+    public Optional<Output<String>> managedBy() {
+        return Optional.ofNullable(this.managedBy);
     }
 
     /**
@@ -109,6 +188,21 @@ public final class DifStackServiceDetailAdditionalDetailArgs extends com.pulumi.
     }
 
     /**
+     * OKE node pools created for the cluster.
+     * 
+     */
+    @Import(name="nodePools")
+    private @Nullable Output<List<DifStackServiceDetailAdditionalDetailNodePoolArgs>> nodePools;
+
+    /**
+     * @return OKE node pools created for the cluster.
+     * 
+     */
+    public Optional<Output<List<DifStackServiceDetailAdditionalDetailNodePoolArgs>>> nodePools() {
+        return Optional.ofNullable(this.nodePools);
+    }
+
+    /**
      * region of cluster
      * 
      */
@@ -124,18 +218,63 @@ public final class DifStackServiceDetailAdditionalDetailArgs extends com.pulumi.
     }
 
     /**
-     * OCID of model
+     * The OCID of Private Endpoint when endpointMode=Private.
      * 
      */
     @Import(name="privateEndpointId")
     private @Nullable Output<String> privateEndpointId;
 
     /**
-     * @return OCID of model
+     * @return The OCID of Private Endpoint when endpointMode=Private.
      * 
      */
     public Optional<Output<String>> privateEndpointId() {
         return Optional.ofNullable(this.privateEndpointId);
+    }
+
+    /**
+     * OCID of Enterprise AI project.
+     * 
+     */
+    @Import(name="projectId")
+    private @Nullable Output<String> projectId;
+
+    /**
+     * @return OCID of Enterprise AI project.
+     * 
+     */
+    public Optional<Output<String>> projectId() {
+        return Optional.ofNullable(this.projectId);
+    }
+
+    /**
+     * Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+     * 
+     */
+    @Import(name="usersAttacheds")
+    private @Nullable Output<List<DifStackServiceDetailAdditionalDetailUsersAttachedArgs>> usersAttacheds;
+
+    /**
+     * @return Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+     * 
+     */
+    public Optional<Output<List<DifStackServiceDetailAdditionalDetailUsersAttachedArgs>>> usersAttacheds() {
+        return Optional.ofNullable(this.usersAttacheds);
+    }
+
+    /**
+     * Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+     * 
+     */
+    @Import(name="vectorStoreId")
+    private @Nullable Output<String> vectorStoreId;
+
+    /**
+     * @return Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+     * 
+     */
+    public Optional<Output<String>> vectorStoreId() {
+        return Optional.ofNullable(this.vectorStoreId);
     }
 
     private DifStackServiceDetailAdditionalDetailArgs() {}
@@ -143,12 +282,21 @@ public final class DifStackServiceDetailAdditionalDetailArgs extends com.pulumi.
     private DifStackServiceDetailAdditionalDetailArgs(DifStackServiceDetailAdditionalDetailArgs $) {
         this.assignedConnections = $.assignedConnections;
         this.clusterId = $.clusterId;
+        this.configSets = $.configSets;
         this.endpointDetails = $.endpointDetails;
+        this.enterpriseAiPrivateEndpointId = $.enterpriseAiPrivateEndpointId;
+        this.helmReleases = $.helmReleases;
+        this.kafkaClusterConfigId = $.kafkaClusterConfigId;
+        this.managedBy = $.managedBy;
         this.modelId = $.modelId;
         this.modelVersion = $.modelVersion;
         this.namespace = $.namespace;
+        this.nodePools = $.nodePools;
         this.ociRegion = $.ociRegion;
         this.privateEndpointId = $.privateEndpointId;
+        this.projectId = $.projectId;
+        this.usersAttacheds = $.usersAttacheds;
+        this.vectorStoreId = $.vectorStoreId;
     }
 
     public static Builder builder() {
@@ -222,6 +370,37 @@ public final class DifStackServiceDetailAdditionalDetailArgs extends com.pulumi.
         }
 
         /**
+         * @param configSets Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder configSets(@Nullable Output<List<DifStackServiceDetailAdditionalDetailConfigSetArgs>> configSets) {
+            $.configSets = configSets;
+            return this;
+        }
+
+        /**
+         * @param configSets Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder configSets(List<DifStackServiceDetailAdditionalDetailConfigSetArgs> configSets) {
+            return configSets(Output.of(configSets));
+        }
+
+        /**
+         * @param configSets Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder configSets(DifStackServiceDetailAdditionalDetailConfigSetArgs... configSets) {
+            return configSets(List.of(configSets));
+        }
+
+        /**
          * @param endpointDetails details of all endpoints assigned to cluster
          * 
          * @return builder
@@ -250,6 +429,100 @@ public final class DifStackServiceDetailAdditionalDetailArgs extends com.pulumi.
          */
         public Builder endpointDetails(DifStackServiceDetailAdditionalDetailEndpointDetailArgs... endpointDetails) {
             return endpointDetails(List.of(endpointDetails));
+        }
+
+        /**
+         * @param enterpriseAiPrivateEndpointId OCID of Enterprise AI private endpoint.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enterpriseAiPrivateEndpointId(@Nullable Output<String> enterpriseAiPrivateEndpointId) {
+            $.enterpriseAiPrivateEndpointId = enterpriseAiPrivateEndpointId;
+            return this;
+        }
+
+        /**
+         * @param enterpriseAiPrivateEndpointId OCID of Enterprise AI private endpoint.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enterpriseAiPrivateEndpointId(String enterpriseAiPrivateEndpointId) {
+            return enterpriseAiPrivateEndpointId(Output.of(enterpriseAiPrivateEndpointId));
+        }
+
+        /**
+         * @param helmReleases Helm releases deployed to the OKE cluster.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder helmReleases(@Nullable Output<List<DifStackServiceDetailAdditionalDetailHelmReleaseArgs>> helmReleases) {
+            $.helmReleases = helmReleases;
+            return this;
+        }
+
+        /**
+         * @param helmReleases Helm releases deployed to the OKE cluster.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder helmReleases(List<DifStackServiceDetailAdditionalDetailHelmReleaseArgs> helmReleases) {
+            return helmReleases(Output.of(helmReleases));
+        }
+
+        /**
+         * @param helmReleases Helm releases deployed to the OKE cluster.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder helmReleases(DifStackServiceDetailAdditionalDetailHelmReleaseArgs... helmReleases) {
+            return helmReleases(List.of(helmReleases));
+        }
+
+        /**
+         * @param kafkaClusterConfigId OCID of Cluster Config for the Kafka Cluster
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kafkaClusterConfigId(@Nullable Output<String> kafkaClusterConfigId) {
+            $.kafkaClusterConfigId = kafkaClusterConfigId;
+            return this;
+        }
+
+        /**
+         * @param kafkaClusterConfigId OCID of Cluster Config for the Kafka Cluster
+         * 
+         * @return builder
+         * 
+         */
+        public Builder kafkaClusterConfigId(String kafkaClusterConfigId) {
+            return kafkaClusterConfigId(Output.of(kafkaClusterConfigId));
+        }
+
+        /**
+         * @param managedBy Owner of the lifecycle management.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder managedBy(@Nullable Output<String> managedBy) {
+            $.managedBy = managedBy;
+            return this;
+        }
+
+        /**
+         * @param managedBy Owner of the lifecycle management.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder managedBy(String managedBy) {
+            return managedBy(Output.of(managedBy));
         }
 
         /**
@@ -316,6 +589,37 @@ public final class DifStackServiceDetailAdditionalDetailArgs extends com.pulumi.
         }
 
         /**
+         * @param nodePools OKE node pools created for the cluster.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nodePools(@Nullable Output<List<DifStackServiceDetailAdditionalDetailNodePoolArgs>> nodePools) {
+            $.nodePools = nodePools;
+            return this;
+        }
+
+        /**
+         * @param nodePools OKE node pools created for the cluster.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nodePools(List<DifStackServiceDetailAdditionalDetailNodePoolArgs> nodePools) {
+            return nodePools(Output.of(nodePools));
+        }
+
+        /**
+         * @param nodePools OKE node pools created for the cluster.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nodePools(DifStackServiceDetailAdditionalDetailNodePoolArgs... nodePools) {
+            return nodePools(List.of(nodePools));
+        }
+
+        /**
          * @param ociRegion region of cluster
          * 
          * @return builder
@@ -337,7 +641,7 @@ public final class DifStackServiceDetailAdditionalDetailArgs extends com.pulumi.
         }
 
         /**
-         * @param privateEndpointId OCID of model
+         * @param privateEndpointId The OCID of Private Endpoint when endpointMode=Private.
          * 
          * @return builder
          * 
@@ -348,13 +652,86 @@ public final class DifStackServiceDetailAdditionalDetailArgs extends com.pulumi.
         }
 
         /**
-         * @param privateEndpointId OCID of model
+         * @param privateEndpointId The OCID of Private Endpoint when endpointMode=Private.
          * 
          * @return builder
          * 
          */
         public Builder privateEndpointId(String privateEndpointId) {
             return privateEndpointId(Output.of(privateEndpointId));
+        }
+
+        /**
+         * @param projectId OCID of Enterprise AI project.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder projectId(@Nullable Output<String> projectId) {
+            $.projectId = projectId;
+            return this;
+        }
+
+        /**
+         * @param projectId OCID of Enterprise AI project.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder projectId(String projectId) {
+            return projectId(Output.of(projectId));
+        }
+
+        /**
+         * @param usersAttacheds Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder usersAttacheds(@Nullable Output<List<DifStackServiceDetailAdditionalDetailUsersAttachedArgs>> usersAttacheds) {
+            $.usersAttacheds = usersAttacheds;
+            return this;
+        }
+
+        /**
+         * @param usersAttacheds Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder usersAttacheds(List<DifStackServiceDetailAdditionalDetailUsersAttachedArgs> usersAttacheds) {
+            return usersAttacheds(Output.of(usersAttacheds));
+        }
+
+        /**
+         * @param usersAttacheds Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder usersAttacheds(DifStackServiceDetailAdditionalDetailUsersAttachedArgs... usersAttacheds) {
+            return usersAttacheds(List.of(usersAttacheds));
+        }
+
+        /**
+         * @param vectorStoreId Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder vectorStoreId(@Nullable Output<String> vectorStoreId) {
+            $.vectorStoreId = vectorStoreId;
+            return this;
+        }
+
+        /**
+         * @param vectorStoreId Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder vectorStoreId(String vectorStoreId) {
+            return vectorStoreId(Output.of(vectorStoreId));
         }
 
         public DifStackServiceDetailAdditionalDetailArgs build() {

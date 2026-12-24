@@ -44,31 +44,31 @@ export interface GetFleetArgs {
  */
 export interface GetFleetResult {
     /**
-     * The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     readonly approximateApplicationCount: number;
     /**
-     * The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     readonly approximateInstallationCount: number;
     /**
-     * The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     readonly approximateJavaServerCount: number;
     /**
-     * The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     readonly approximateJreCount: number;
     /**
-     * The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     readonly approximateLibraryCount: number;
     /**
-     * The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     readonly approximateLibraryVulnerabilityCount: number;
     /**
-     * The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     readonly approximateManagedInstanceCount: number;
     /**
@@ -105,7 +105,7 @@ export interface GetFleetResult {
      */
     readonly isAdvancedFeaturesEnabled: boolean;
     /**
-     * Whether or not export setting is enabled in this Fleet.
+     * Deprecated Whether or not export setting is enabled in this Fleet.
      */
     readonly isExportSettingEnabled: boolean;
     /**

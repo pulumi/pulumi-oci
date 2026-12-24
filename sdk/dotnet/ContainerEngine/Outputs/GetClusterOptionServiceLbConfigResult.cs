@@ -25,6 +25,10 @@ namespace Pulumi.Oci.ContainerEngine.Outputs
         /// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         /// </summary>
         public readonly ImmutableDictionary<string, string> FreeformTags;
+        /// <summary>
+        /// Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetClusterOptionServiceLbConfigLoadBalancerSubnetSetResult> LoadBalancerSubnetSets;
 
         [OutputConstructor]
         private GetClusterOptionServiceLbConfigResult(
@@ -32,11 +36,14 @@ namespace Pulumi.Oci.ContainerEngine.Outputs
 
             ImmutableDictionary<string, string> definedTags,
 
-            ImmutableDictionary<string, string> freeformTags)
+            ImmutableDictionary<string, string> freeformTags,
+
+            ImmutableArray<Outputs.GetClusterOptionServiceLbConfigLoadBalancerSubnetSetResult> loadBalancerSubnetSets)
         {
             BackendNsgIds = backendNsgIds;
             DefinedTags = definedTags;
             FreeformTags = freeformTags;
+            LoadBalancerSubnetSets = loadBalancerSubnetSets;
         }
     }
 }

@@ -12,12 +12,18 @@ import com.pulumi.oci.oci.DifStackArgs;
 import com.pulumi.oci.oci.inputs.DifStackState;
 import com.pulumi.oci.oci.outputs.DifStackAdb;
 import com.pulumi.oci.oci.outputs.DifStackAidataplatform;
+import com.pulumi.oci.oci.outputs.DifStackCache;
 import com.pulumi.oci.oci.outputs.DifStackDataflow;
+import com.pulumi.oci.oci.outputs.DifStackDataintegration;
+import com.pulumi.oci.oci.outputs.DifStackEnterpriseai;
 import com.pulumi.oci.oci.outputs.DifStackGenai;
 import com.pulumi.oci.oci.outputs.DifStackGgc;
+import com.pulumi.oci.oci.outputs.DifStackManagedkafka;
 import com.pulumi.oci.oci.outputs.DifStackObjectstorage;
 import com.pulumi.oci.oci.outputs.DifStackOke;
 import com.pulumi.oci.oci.outputs.DifStackOmk;
+import com.pulumi.oci.oci.outputs.DifStackOpensearch;
+import com.pulumi.oci.oci.outputs.DifStackPostgresql;
 import com.pulumi.oci.oci.outputs.DifStackServiceDetail;
 import java.lang.Integer;
 import java.lang.String;
@@ -42,6 +48,37 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.oci.oci.DifStack;
  * import com.pulumi.oci.oci.DifStackArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackCacheArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackCacheClusterArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackCacheClusterConfigSetDetailArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackCacheClusterDifDependencyArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackCacheUserArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackCacheUserAuthenticationModeArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackDataintegrationArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackEnterpriseaiArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackEnterpriseaiApplicationArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackEnterpriseaiApplicationInboundAuthConfigArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackEnterpriseaiApplicationInboundNetworkingConfigArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackEnterpriseaiApplicationOutboundNetworkingConfigArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackEnterpriseaiApplicationEnvironmentVariableArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackEnterpriseaiApplicationScalingConfigArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackEnterpriseaiApplicationStorageConfigArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackEnterpriseaiPrivateEndpointArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackEnterpriseaiProjectArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackEnterpriseaiProjectConversationConfigArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackEnterpriseaiProjectLongTermMemoryConfigArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfigArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackEnterpriseaiVectorStoreArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackManagedkafkaArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackManagedkafkaBrokerShapeArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackOpensearchArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackOpensearchDashboardNodeArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackOpensearchDataNodeArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackOpensearchMasterNodeArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackPostgresqlArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackPostgresqlCredentialsArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackPostgresqlNetworkDetailsArgs;
+ * import com.pulumi.oci.oci.inputs.DifStackPostgresqlNodeDetailArgs;
  * import com.pulumi.oci.oci.inputs.DifStackAdbArgs;
  * import com.pulumi.oci.oci.inputs.DifStackAdbDbCredentialArgs;
  * import com.pulumi.oci.oci.inputs.DifStackAidataplatformArgs;
@@ -86,8 +123,167 @@ import javax.annotation.Nullable;
  *             .displayName(stackDisplayName)
  *             .services(stackServices)
  *             .stackTemplates(stackStackTemplates)
+ *             .caches(DifStackCacheArgs.builder()
+ *                 .clusters(DifStackCacheClusterArgs.builder()
+ *                     .clusterMode(stackCacheClustersClusterMode)
+ *                     .instanceId(testInstance.get("id"))
+ *                     .nodeCount(stackCacheClustersNodeCount)
+ *                     .nodeMemoryInGbs(stackCacheClustersNodeMemoryInGbs)
+ *                     .softwareVersion(stackCacheClustersSoftwareVersion)
+ *                     .subnetId(testSubnet.get("id"))
+ *                     .configSetDetails(DifStackCacheClusterConfigSetDetailArgs.builder()
+ *                         .configKey(stackCacheClustersConfigSetDetailConfigKey)
+ *                         .configValue(stackCacheClustersConfigSetDetailConfigValue)
+ *                         .build())
+ *                     .configSetId(stackCacheConfigSetId)
+ *                     .difDependencies(DifStackCacheClusterDifDependencyArgs.builder()
+ *                         .serviceInstanceId(testInstance.get("id"))
+ *                         .serviceType(stackCacheClustersDifDependenciesServiceType)
+ *                         .build())
+ *                     .nsgIds(stackCacheClustersNsgIds)
+ *                     .shardCount(stackCacheClustersShardCount)
+ *                     .build())
+ *                 .users(DifStackCacheUserArgs.builder()
+ *                     .aclString(stackCacheUsersAclString)
+ *                     .authenticationMode(DifStackCacheUserAuthenticationModeArgs.builder()
+ *                         .type(stackCacheUsersAuthenticationModeType)
+ *                         .secretId(testSecret.get("id"))
+ *                         .build())
+ *                     .instanceId(testInstance.get("id"))
+ *                     .status(stackCacheUsersStatus)
+ *                     .build())
+ *                 .build())
+ *             .dataintegrations(DifStackDataintegrationArgs.builder()
+ *                 .instanceId(testInstance.get("id"))
+ *                 .isPrivateNetworkEnabled(stackDataintegrationIsPrivateNetworkEnabled)
+ *                 .subnetId(testSubnet.get("id"))
+ *                 .build())
+ *             .enterpriseais(DifStackEnterpriseaiArgs.builder()
+ *                 .instanceId(testInstance.get("id"))
+ *                 .application(DifStackEnterpriseaiApplicationArgs.builder()
+ *                     .inboundAuthConfig(DifStackEnterpriseaiApplicationInboundAuthConfigArgs.builder()
+ *                         .domainUrl(stackEnterpriseaiApplicationInboundAuthConfigDomainUrl)
+ *                         .scope(stackEnterpriseaiApplicationInboundAuthConfigScope)
+ *                         .audience(stackEnterpriseaiApplicationInboundAuthConfigAudience)
+ *                         .build())
+ *                     .inboundNetworkingConfig(DifStackEnterpriseaiApplicationInboundNetworkingConfigArgs.builder()
+ *                         .endpointMode(stackEnterpriseaiApplicationInboundNetworkingConfigEndpointMode)
+ *                         .privateEndpointId(testPrivateEndpoint.get("id"))
+ *                         .build())
+ *                     .outboundNetworkingConfig(DifStackEnterpriseaiApplicationOutboundNetworkingConfigArgs.builder()
+ *                         .networkMode(stackEnterpriseaiApplicationOutboundNetworkingConfigNetworkMode)
+ *                         .customSubnetId(testSubnet.get("id"))
+ *                         .nsgIds(stackEnterpriseaiApplicationOutboundNetworkingConfigNsgIds)
+ *                         .build())
+ *                     .environmentVariables(DifStackEnterpriseaiApplicationEnvironmentVariableArgs.builder()
+ *                         .name(stackEnterpriseaiApplicationEnvironmentVariablesName)
+ *                         .type(stackEnterpriseaiApplicationEnvironmentVariablesType)
+ *                         .value(stackEnterpriseaiApplicationEnvironmentVariablesValue)
+ *                         .build())
+ *                     .scalingConfig(DifStackEnterpriseaiApplicationScalingConfigArgs.builder()
+ *                         .maxReplica(stackEnterpriseaiApplicationScalingConfigMaxReplica)
+ *                         .minReplica(stackEnterpriseaiApplicationScalingConfigMinReplica)
+ *                         .scalingType(stackEnterpriseaiApplicationScalingConfigScalingType)
+ *                         .targetConcurrencyThreshold(stackEnterpriseaiApplicationScalingConfigTargetConcurrencyThreshold)
+ *                         .targetCpuThreshold(stackEnterpriseaiApplicationScalingConfigTargetCpuThreshold)
+ *                         .targetMemoryThreshold(stackEnterpriseaiApplicationScalingConfigTargetMemoryThreshold)
+ *                         .targetRpsThreshold(stackEnterpriseaiApplicationScalingConfigTargetRpsThreshold)
+ *                         .build())
+ *                     .storageConfigs(DifStackEnterpriseaiApplicationStorageConfigArgs.builder()
+ *                         .environmentVariableKey(stackEnterpriseaiApplicationStorageConfigsEnvironmentVariableKey)
+ *                         .storageId(enterpriseaiStorageId)
+ *                         .build())
+ *                     .build())
+ *                 .privateEndpoint(DifStackEnterpriseaiPrivateEndpointArgs.builder()
+ *                     .dnsPrefix(stackEnterpriseaiPrivateEndpointDnsPrefix)
+ *                     .subnetId(testSubnet.get("id"))
+ *                     .isAllowOnDemand(stackEnterpriseaiPrivateEndpointIsAllowOnDemand)
+ *                     .nsgIds(stackEnterpriseaiPrivateEndpointNsgIds)
+ *                     .resourceType(stackEnterpriseaiPrivateEndpointResourceType)
+ *                     .build())
+ *                 .project(DifStackEnterpriseaiProjectArgs.builder()
+ *                     .conversationConfig(DifStackEnterpriseaiProjectConversationConfigArgs.builder()
+ *                         .conversationsRetentionInHours(stackEnterpriseaiProjectConversationConfigConversationsRetentionInHours)
+ *                         .responsesRetentionInHours(stackEnterpriseaiProjectConversationConfigResponsesRetentionInHours)
+ *                         .build())
+ *                     .longTermMemoryConfig(DifStackEnterpriseaiProjectLongTermMemoryConfigArgs.builder()
+ *                         .embeddingModelId(testModel.get("id"))
+ *                         .extractionModelId(testModel.get("id"))
+ *                         .build())
+ *                     .shortTermMemoryOptimizationConfig(DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfigArgs.builder()
+ *                         .condenserConfigModelId(testModel.get("id"))
+ *                         .build())
+ *                     .build())
+ *                 .vectorStore(DifStackEnterpriseaiVectorStoreArgs.builder()
+ *                     .dataSourceType(stackEnterpriseaiVectorStoreDataSourceType)
+ *                     .enrichmentConnectionId(testConnection.get("id"))
+ *                     .queryingConnectionId(testConnection.get("id"))
+ *                     .refreshSchedule(stackEnterpriseaiVectorStoreRefreshSchedule)
+ *                     .schemas(stackEnterpriseaiVectorStoreSchemas)
+ *                     .build())
+ *                 .build())
+ *             .managedkafkas(DifStackManagedkafkaArgs.builder()
+ *                 .accessSubnets(stackManagedkafkaAccessSubnets)
+ *                 .brokerShape(DifStackManagedkafkaBrokerShapeArgs.builder()
+ *                     .nodeCount(stackManagedkafkaBrokerShapeNodeCount)
+ *                     .ocpuCount(stackManagedkafkaBrokerShapeOcpuCount)
+ *                     .nodeShape(stackManagedkafkaBrokerShapeNodeShape)
+ *                     .storageSizeInGbs(stackManagedkafkaBrokerShapeStorageSizeInGbs)
+ *                     .build())
+ *                 .coordinationType(stackManagedkafkaCoordinationType)
+ *                 .instanceId(testInstance.get("id"))
+ *                 .kafkaVersion(stackManagedkafkaKafkaVersion)
+ *                 .superUserSecretId(testSecret.get("id"))
+ *                 .build())
+ *             .opensearches(DifStackOpensearchArgs.builder()
+ *                 .dashboardNode(DifStackOpensearchDashboardNodeArgs.builder()
+ *                     .opendashboardNodeCount(stackOpensearchDashboardNodeOpendashboardNodeCount)
+ *                     .opendashboardNodeHostMemoryGb(stackOpensearchDashboardNodeOpendashboardNodeHostMemoryGb)
+ *                     .opendashboardNodeHostOcpuCount(stackOpensearchDashboardNodeOpendashboardNodeHostOcpuCount)
+ *                     .build())
+ *                 .dataNode(DifStackOpensearchDataNodeArgs.builder()
+ *                     .dataNodeCount(stackOpensearchDataNodeDataNodeCount)
+ *                     .dataNodeHostMemoryGb(stackOpensearchDataNodeDataNodeHostMemoryGb)
+ *                     .dataNodeHostOcpuCount(stackOpensearchDataNodeDataNodeHostOcpuCount)
+ *                     .dataNodeStorageGb(stackOpensearchDataNodeDataNodeStorageGb)
+ *                     .build())
+ *                 .instanceId(testInstance.get("id"))
+ *                 .masterNode(DifStackOpensearchMasterNodeArgs.builder()
+ *                     .masterNodeCount(stackOpensearchMasterNodeMasterNodeCount)
+ *                     .masterNodeHostMemoryGb(stackOpensearchMasterNodeMasterNodeHostMemoryGb)
+ *                     .masterNodeHostOcpuCount(stackOpensearchMasterNodeMasterNodeHostOcpuCount)
+ *                     .build())
+ *                 .masterSecretId(testSecret.get("id"))
+ *                 .subnetId(testSubnet.get("id"))
+ *                 .version(stackOpensearchVersion)
+ *                 .build())
+ *             .postgresqls(DifStackPostgresqlArgs.builder()
+ *                 .credentials(DifStackPostgresqlCredentialsArgs.builder()
+ *                     .secretId(testSecret.get("id"))
+ *                     .username(stackPostgresqlCredentialsUsername)
+ *                     .secretVersion(stackPostgresqlCredentialsSecretVersion)
+ *                     .build())
+ *                 .dbVersion(stackPostgresqlDbVersion)
+ *                 .instanceId(testInstance.get("id"))
+ *                 .iops(stackPostgresqlIops)
+ *                 .networkDetails(DifStackPostgresqlNetworkDetailsArgs.builder()
+ *                     .subnetId(testSubnet.get("id"))
+ *                     .isReaderEndpointEnabled(stackPostgresqlNetworkDetailsIsReaderEndpointEnabled)
+ *                     .nsgIds(stackPostgresqlNetworkDetailsNsgIds)
+ *                     .primaryDbEndpointPrivateIp(stackPostgresqlNetworkDetailsPrimaryDbEndpointPrivateIp)
+ *                     .build())
+ *                 .shape(stackPostgresqlShape)
+ *                 .configId(testConfig.get("id"))
+ *                 .instanceMemorySizeInGbs(stackPostgresqlInstanceMemorySizeInGbs)
+ *                 .instanceOcpuCount(stackPostgresqlInstanceOcpuCount)
+ *                 .nodeCount(stackPostgresqlNodeCount)
+ *                 .nodeDetails(DifStackPostgresqlNodeDetailArgs.builder()
+ *                     .displayName(stackPostgresqlNodeDetailsDisplayName)
+ *                     .privateIp(stackPostgresqlNodeDetailsPrivateIp)
+ *                     .build())
+ *                 .build())
  *             .adbs(DifStackAdbArgs.builder()
- *                 .adminPasswordId(testAdminPassword.get("id"))
+ *                 .adminPasswordId(stackAdminPasswordId)
  *                 .dataStorageSizeInTbs(stackAdbDataStorageSizeInTbs)
  *                 .dbVersion(stackAdbDbVersion)
  *                 .dbWorkload(stackAdbDbWorkload)
@@ -157,8 +353,8 @@ import javax.annotation.Nullable;
  *                 .passwordSecretId(testSecret.get("id"))
  *                 .subnetId(testSubnet.get("id"))
  *                 .connections(DifStackGgcConnectionArgs.builder()
- *                     .connectionName(testConnection.get("name"))
- *                     .connectionId(testConnection.get("id"))
+ *                     .connectionName(testConnectionOciGoldenGateConnection.get("name"))
+ *                     .connectionId(testConnectionOciGoldenGateConnection.get("id"))
  *                     .difDependencies(DifStackGgcConnectionDifDependencyArgs.builder()
  *                         .serviceInstanceId(stackDependencyInstanceId)
  *                         .serviceType(stackGgcsConnectionsDifDependenciesServiceType)
@@ -287,6 +483,38 @@ public class DifStack extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.aidataplatforms);
     }
     /**
+     * DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+     * 
+     * Artifact fields are submitted when `deployArtifactsTrigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+     * 
+     */
+    @Export(name="archiveBucketInstanceId", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> archiveBucketInstanceId;
+
+    /**
+     * @return DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+     * 
+     * Artifact fields are submitted when `deployArtifactsTrigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+     * 
+     */
+    public Output<Optional<String>> archiveBucketInstanceId() {
+        return Codegen.optional(this.archiveBucketInstanceId);
+    }
+    /**
+     * Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+     * 
+     */
+    @Export(name="caches", refs={List.class,DifStackCache.class}, tree="[0,1]")
+    private Output<List<DifStackCache>> caches;
+
+    /**
+     * @return Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+     * 
+     */
+    public Output<List<DifStackCache>> caches() {
+        return this.caches;
+    }
+    /**
      * (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment to create the Stack in.
      * 
      */
@@ -315,6 +543,20 @@ public class DifStack extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dataflows);
     }
     /**
+     * DataIntegration Details if DataIntegration is included in services.
+     * 
+     */
+    @Export(name="dataintegrations", refs={List.class,DifStackDataintegration.class}, tree="[0,1]")
+    private Output<List<DifStackDataintegration>> dataintegrations;
+
+    /**
+     * @return DataIntegration Details if DataIntegration is included in services.
+     * 
+     */
+    public Output<List<DifStackDataintegration>> dataintegrations() {
+        return this.dataintegrations;
+    }
+    /**
      * (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{&#34;Operations.CostCenter&#34;: &#34;42&#34;}`
      * 
      */
@@ -339,7 +581,7 @@ public class DifStack extends com.pulumi.resources.CustomResource {
      * - Change compartment (update compartment_id)
      * - Standard update (all other updatable fields such as tags, service block parameters, etc.)
      *   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-     * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+     * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
      * 
      */
     @Export(name="deployArtifactsTrigger", refs={Integer.class}, tree="[0]")
@@ -356,7 +598,7 @@ public class DifStack extends com.pulumi.resources.CustomResource {
      * - Change compartment (update compartment_id)
      * - Standard update (all other updatable fields such as tags, service block parameters, etc.)
      *   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-     * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+     * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
      * 
      */
     public Output<Optional<Integer>> deployArtifactsTrigger() {
@@ -375,6 +617,20 @@ public class DifStack extends com.pulumi.resources.CustomResource {
      */
     public Output<String> displayName() {
         return this.displayName;
+    }
+    /**
+     * (Updatable) Enterprise AI details if enterpriseai is included in services.
+     * 
+     */
+    @Export(name="enterpriseais", refs={List.class,DifStackEnterpriseai.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<DifStackEnterpriseai>> enterpriseais;
+
+    /**
+     * @return (Updatable) Enterprise AI details if enterpriseai is included in services.
+     * 
+     */
+    public Output<Optional<List<DifStackEnterpriseai>>> enterpriseais() {
+        return Codegen.optional(this.enterpriseais);
     }
     /**
      * (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{&#34;Department&#34;: &#34;Finance&#34;}`
@@ -433,6 +689,20 @@ public class DifStack extends com.pulumi.resources.CustomResource {
         return this.lifecycleDetails;
     }
     /**
+     * (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+     * 
+     */
+    @Export(name="managedkafkas", refs={List.class,DifStackManagedkafka.class}, tree="[0,1]")
+    private Output<List<DifStackManagedkafka>> managedkafkas;
+
+    /**
+     * @return (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+     * 
+     */
+    public Output<List<DifStackManagedkafka>> managedkafkas() {
+        return this.managedkafkas;
+    }
+    /**
      * email id to which the stack notifications would be sent.
      * 
      */
@@ -487,6 +757,68 @@ public class DifStack extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<List<DifStackOmk>>> omks() {
         return Codegen.optional(this.omks);
+    }
+    /**
+     * (Updatable) OpenSearch details if opensearch is included in services.
+     * 
+     */
+    @Export(name="opensearches", refs={List.class,DifStackOpensearch.class}, tree="[0,1]")
+    private Output<List<DifStackOpensearch>> opensearches;
+
+    /**
+     * @return (Updatable) OpenSearch details if opensearch is included in services.
+     * 
+     */
+    public Output<List<DifStackOpensearch>> opensearches() {
+        return this.opensearches;
+    }
+    /**
+     * (Updatable) PostgreSql DB System details if postgresql is included in the services.
+     * 
+     */
+    @Export(name="postgresqls", refs={List.class,DifStackPostgresql.class}, tree="[0,1]")
+    private Output<List<DifStackPostgresql>> postgresqls;
+
+    /**
+     * @return (Updatable) PostgreSql DB System details if postgresql is included in the services.
+     * 
+     */
+    public Output<List<DifStackPostgresql>> postgresqls() {
+        return this.postgresqls;
+    }
+    /**
+     * (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+     * 
+     * ** IMPORTANT **
+     * - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+     * - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+     * - Add service (increase add_service_trigger)
+     * - Deploy artifacts (increase deploy_artifacts_trigger)
+     * - Change compartment (update compartment_id)
+     * - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+     *   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+     * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+     * 
+     */
+    @Export(name="retryTrigger", refs={Integer.class}, tree="[0]")
+    private Output</* @Nullable */ Integer> retryTrigger;
+
+    /**
+     * @return (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+     * 
+     * ** IMPORTANT **
+     * - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+     * - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+     * - Add service (increase add_service_trigger)
+     * - Deploy artifacts (increase deploy_artifacts_trigger)
+     * - Change compartment (update compartment_id)
+     * - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+     *   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+     * - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+     * 
+     */
+    public Output<Optional<Integer>> retryTrigger() {
+        return Codegen.optional(this.retryTrigger);
     }
     /**
      * Details of the service onboarded for the data intelligence stack.

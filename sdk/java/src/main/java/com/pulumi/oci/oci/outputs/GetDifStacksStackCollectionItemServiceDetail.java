@@ -28,7 +28,7 @@ public final class GetDifStacksStackCollectionItemServiceDetail {
      */
     private String displayName;
     /**
-     * @return ID for the service instance.
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     private String instanceId;
@@ -38,7 +38,7 @@ public final class GetDifStacksStackCollectionItemServiceDetail {
      */
     private String serviceId;
     /**
-     * @return name of the cloud service
+     * @return Supported service name.
      * 
      */
     private String serviceType;
@@ -48,7 +48,7 @@ public final class GetDifStacksStackCollectionItemServiceDetail {
      */
     private String serviceUrl;
     /**
-     * @return state of the service
+     * @return Oracle Cloud Infrastructure Cache user status.
      * 
      */
     private String status;
@@ -76,7 +76,7 @@ public final class GetDifStacksStackCollectionItemServiceDetail {
         return this.displayName;
     }
     /**
-     * @return ID for the service instance.
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     public String instanceId() {
@@ -90,7 +90,7 @@ public final class GetDifStacksStackCollectionItemServiceDetail {
         return this.serviceId;
     }
     /**
-     * @return name of the cloud service
+     * @return Supported service name.
      * 
      */
     public String serviceType() {
@@ -104,7 +104,7 @@ public final class GetDifStacksStackCollectionItemServiceDetail {
         return this.serviceUrl;
     }
     /**
-     * @return state of the service
+     * @return Oracle Cloud Infrastructure Cache user status.
      * 
      */
     public String status() {

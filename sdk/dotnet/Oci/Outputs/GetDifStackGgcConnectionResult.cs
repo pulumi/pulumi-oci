@@ -22,7 +22,7 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly string ConnectionName;
         /// <summary>
-        /// List of Service Dependency Details for connection creation.
+        /// Cache users to attach to this Cluster.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDifStackGgcConnectionDifDependencyResult> DifDependencies;
         /// <summary>

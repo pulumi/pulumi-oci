@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -26,7 +26,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/capacitymanagement"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/capacitymanagement"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -65,6 +65,8 @@ type OccmDemandSignal struct {
 
 	// The OCID of the tenancy where we would like to create a demand signal.
 	CompartmentId pulumi.StringOutput `pulumi:"compartmentId"`
+	// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+	CreationSource pulumi.StringOutput `pulumi:"creationSource"`
 	// (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
 	DefinedTags pulumi.StringMapOutput `pulumi:"definedTags"`
 	// (Updatable) A short description of the demand signal.
@@ -78,6 +80,8 @@ type OccmDemandSignal struct {
 	FreeformTags pulumi.StringMapOutput `pulumi:"freeformTags"`
 	// The different states associated with a demand signal.
 	LifecycleDetails pulumi.StringOutput `pulumi:"lifecycleDetails"`
+	// Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+	SerialNumber pulumi.StringOutput `pulumi:"serialNumber"`
 	// The current lifecycle state of the resource.
 	State pulumi.StringOutput `pulumi:"state"`
 	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
@@ -126,6 +130,8 @@ func GetOccmDemandSignal(ctx *pulumi.Context,
 type occmDemandSignalState struct {
 	// The OCID of the tenancy where we would like to create a demand signal.
 	CompartmentId *string `pulumi:"compartmentId"`
+	// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+	CreationSource *string `pulumi:"creationSource"`
 	// (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// (Updatable) A short description of the demand signal.
@@ -139,6 +145,8 @@ type occmDemandSignalState struct {
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// The different states associated with a demand signal.
 	LifecycleDetails *string `pulumi:"lifecycleDetails"`
+	// Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+	SerialNumber *string `pulumi:"serialNumber"`
 	// The current lifecycle state of the resource.
 	State *string `pulumi:"state"`
 	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
@@ -152,6 +160,8 @@ type occmDemandSignalState struct {
 type OccmDemandSignalState struct {
 	// The OCID of the tenancy where we would like to create a demand signal.
 	CompartmentId pulumi.StringPtrInput
+	// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+	CreationSource pulumi.StringPtrInput
 	// (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
 	DefinedTags pulumi.StringMapInput
 	// (Updatable) A short description of the demand signal.
@@ -165,6 +175,8 @@ type OccmDemandSignalState struct {
 	FreeformTags pulumi.StringMapInput
 	// The different states associated with a demand signal.
 	LifecycleDetails pulumi.StringPtrInput
+	// Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+	SerialNumber pulumi.StringPtrInput
 	// The current lifecycle state of the resource.
 	State pulumi.StringPtrInput
 	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
@@ -314,6 +326,11 @@ func (o OccmDemandSignalOutput) CompartmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OccmDemandSignal) pulumi.StringOutput { return v.CompartmentId }).(pulumi.StringOutput)
 }
 
+// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+func (o OccmDemandSignalOutput) CreationSource() pulumi.StringOutput {
+	return o.ApplyT(func(v *OccmDemandSignal) pulumi.StringOutput { return v.CreationSource }).(pulumi.StringOutput)
+}
+
 // (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
 func (o OccmDemandSignalOutput) DefinedTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *OccmDemandSignal) pulumi.StringMapOutput { return v.DefinedTags }).(pulumi.StringMapOutput)
@@ -340,6 +357,11 @@ func (o OccmDemandSignalOutput) FreeformTags() pulumi.StringMapOutput {
 // The different states associated with a demand signal.
 func (o OccmDemandSignalOutput) LifecycleDetails() pulumi.StringOutput {
 	return o.ApplyT(func(v *OccmDemandSignal) pulumi.StringOutput { return v.LifecycleDetails }).(pulumi.StringOutput)
+}
+
+// Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+func (o OccmDemandSignalOutput) SerialNumber() pulumi.StringOutput {
+	return o.ApplyT(func(v *OccmDemandSignal) pulumi.StringOutput { return v.SerialNumber }).(pulumi.StringOutput)
 }
 
 // The current lifecycle state of the resource.

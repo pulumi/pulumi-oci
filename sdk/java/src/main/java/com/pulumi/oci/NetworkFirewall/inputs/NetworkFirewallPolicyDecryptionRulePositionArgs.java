@@ -36,6 +36,8 @@ public final class NetworkFirewallPolicyDecryptionRulePositionArgs extends com.p
      * ** IMPORTANT **
      * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
      * 
+     * To clear `condition.predefined_url_category`, `condition.url`, or `condition.services`, set the corresponding list to `[]`. The provider sends a JSON null for an empty criterion, as required by the API. Omitting one of these optional computed criteria preserves its existing value in Terraform state.
+     * 
      */
     @Import(name="beforeRule")
     private @Nullable Output<String> beforeRule;
@@ -45,6 +47,8 @@ public final class NetworkFirewallPolicyDecryptionRulePositionArgs extends com.p
      * 
      * ** IMPORTANT **
      * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * 
+     * To clear `condition.predefined_url_category`, `condition.url`, or `condition.services`, set the corresponding list to `[]`. The provider sends a JSON null for an empty criterion, as required by the API. Omitting one of these optional computed criteria preserves its existing value in Terraform state.
      * 
      */
     public Optional<Output<String>> beforeRule() {
@@ -103,6 +107,8 @@ public final class NetworkFirewallPolicyDecryptionRulePositionArgs extends com.p
          * ** IMPORTANT **
          * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
          * 
+         * To clear `condition.predefined_url_category`, `condition.url`, or `condition.services`, set the corresponding list to `[]`. The provider sends a JSON null for an empty criterion, as required by the API. Omitting one of these optional computed criteria preserves its existing value in Terraform state.
+         * 
          * @return builder
          * 
          */
@@ -116,6 +122,8 @@ public final class NetworkFirewallPolicyDecryptionRulePositionArgs extends com.p
          * 
          * ** IMPORTANT **
          * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+         * 
+         * To clear `condition.predefined_url_category`, `condition.url`, or `condition.services`, set the corresponding list to `[]`. The provider sends a JSON null for an empty criterion, as required by the API. Omitting one of these optional computed criteria preserves its existing value in Terraform state.
          * 
          * @return builder
          * 

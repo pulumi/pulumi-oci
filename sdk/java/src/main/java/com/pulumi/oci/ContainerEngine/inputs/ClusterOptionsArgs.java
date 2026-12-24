@@ -144,14 +144,14 @@ public final class ClusterOptionsArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The OCIDs of the subnets used for Kubernetes services load balancers.
+     * The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
      * 
      */
     @Import(name="serviceLbSubnetIds")
     private @Nullable Output<List<String>> serviceLbSubnetIds;
 
     /**
-     * @return The OCIDs of the subnets used for Kubernetes services load balancers.
+     * @return The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
      * 
      */
     public Optional<Output<List<String>>> serviceLbSubnetIds() {
@@ -369,7 +369,7 @@ public final class ClusterOptionsArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param serviceLbSubnetIds The OCIDs of the subnets used for Kubernetes services load balancers.
+         * @param serviceLbSubnetIds The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
          * 
          * @return builder
          * 
@@ -380,7 +380,7 @@ public final class ClusterOptionsArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param serviceLbSubnetIds The OCIDs of the subnets used for Kubernetes services load balancers.
+         * @param serviceLbSubnetIds The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
          * 
          * @return builder
          * 
@@ -390,7 +390,7 @@ public final class ClusterOptionsArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param serviceLbSubnetIds The OCIDs of the subnets used for Kubernetes services load balancers.
+         * @param serviceLbSubnetIds The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
          * 
          * @return builder
          * 

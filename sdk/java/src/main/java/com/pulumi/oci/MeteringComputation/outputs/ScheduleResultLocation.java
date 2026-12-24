@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class ScheduleResultLocation {
     /**
-     * @return (Updatable) The bucket name where usage or cost CSVs will be uploaded.
+     * @return (Updatable) The name of the bucket where generated report files are uploaded.
      * 
      */
     private String bucket;
     /**
-     * @return (Updatable) Defines the type of location where the usage or cost CSVs will be stored.
+     * @return (Updatable) The type of destination where generated report files are stored.
      * 
      */
     private String locationType;
@@ -33,14 +33,14 @@ public final class ScheduleResultLocation {
 
     private ScheduleResultLocation() {}
     /**
-     * @return (Updatable) The bucket name where usage or cost CSVs will be uploaded.
+     * @return (Updatable) The name of the bucket where generated report files are uploaded.
      * 
      */
     public String bucket() {
         return this.bucket;
     }
     /**
-     * @return (Updatable) Defines the type of location where the usage or cost CSVs will be stored.
+     * @return (Updatable) The type of destination where generated report files are stored.
      * 
      */
     public String locationType() {

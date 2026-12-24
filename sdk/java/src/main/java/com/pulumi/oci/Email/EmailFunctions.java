@@ -2570,6 +2570,7 @@ public final class EmailFunctions {
      *             .domain(senderDomain)
      *             .emailAddress(senderEmailAddress)
      *             .emailIpPoolId(testEmailIpPool.get("id"))
+     *             .emailDomainId(testEmailDomain.get("id"))
      *             .state(senderState)
      *             .build());
      * 
@@ -2616,6 +2617,7 @@ public final class EmailFunctions {
      *             .domain(senderDomain)
      *             .emailAddress(senderEmailAddress)
      *             .emailIpPoolId(testEmailIpPool.get("id"))
+     *             .emailDomainId(testEmailDomain.get("id"))
      *             .state(senderState)
      *             .build());
      * 
@@ -2662,6 +2664,7 @@ public final class EmailFunctions {
      *             .domain(senderDomain)
      *             .emailAddress(senderEmailAddress)
      *             .emailIpPoolId(testEmailIpPool.get("id"))
+     *             .emailDomainId(testEmailDomain.get("id"))
      *             .state(senderState)
      *             .build());
      * 
@@ -2708,6 +2711,7 @@ public final class EmailFunctions {
      *             .domain(senderDomain)
      *             .emailAddress(senderEmailAddress)
      *             .emailIpPoolId(testEmailIpPool.get("id"))
+     *             .emailDomainId(testEmailDomain.get("id"))
      *             .state(senderState)
      *             .build());
      * 
@@ -2754,6 +2758,7 @@ public final class EmailFunctions {
      *             .domain(senderDomain)
      *             .emailAddress(senderEmailAddress)
      *             .emailIpPoolId(testEmailIpPool.get("id"))
+     *             .emailDomainId(testEmailDomain.get("id"))
      *             .state(senderState)
      *             .build());
      * 

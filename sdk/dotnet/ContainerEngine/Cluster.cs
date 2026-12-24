@@ -131,6 +131,14 @@ namespace Pulumi.Oci.ContainerEngine
     ///                 {
     ///                     { "Department", "Finance" },
     ///                 },
+    ///                 LoadBalancerSubnetSets = new[]
+    ///                 {
+    ///                     new Oci.ContainerEngine.Inputs.ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs
+    ///                     {
+    ///                         SubnetIds = clusterOptionsServiceLbConfigLoadBalancerSubnetSetsSubnetIds,
+    ///                         Visibility = clusterOptionsServiceLbConfigLoadBalancerSubnetSetsVisibility,
+    ///                     },
+    ///                 },
     ///             },
     ///             ServiceLbSubnetIds = clusterOptionsServiceLbSubnetIds,
     ///         },

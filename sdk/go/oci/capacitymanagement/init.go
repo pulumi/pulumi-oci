@@ -7,7 +7,7 @@ import (
 	"fmt"
 
 	"github.com/blang/semver"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -21,10 +21,6 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
-	case "oci:CapacityManagement/internalOccmDemandSignal:InternalOccmDemandSignal":
-		r = &InternalOccmDemandSignal{}
-	case "oci:CapacityManagement/internalOccmDemandSignalDelivery:InternalOccmDemandSignalDelivery":
-		r = &InternalOccmDemandSignalDelivery{}
 	case "oci:CapacityManagement/occAvailabilityCatalog:OccAvailabilityCatalog":
 		r = &OccAvailabilityCatalog{}
 	case "oci:CapacityManagement/occCapacityRequest:OccCapacityRequest":
@@ -37,6 +33,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &OccmDemandSignal{}
 	case "oci:CapacityManagement/occmDemandSignalItem:OccmDemandSignalItem":
 		r = &OccmDemandSignalItem{}
+	case "oci:CapacityManagement/occmDemandSignalNotificationConf:OccmDemandSignalNotificationConf":
+		r = &OccmDemandSignalNotificationConf{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -50,16 +48,6 @@ func init() {
 	if err != nil {
 		version = semver.Version{Major: 1}
 	}
-	pulumi.RegisterResourceModule(
-		"oci",
-		"CapacityManagement/internalOccmDemandSignal",
-		&module{version},
-	)
-	pulumi.RegisterResourceModule(
-		"oci",
-		"CapacityManagement/internalOccmDemandSignalDelivery",
-		&module{version},
-	)
 	pulumi.RegisterResourceModule(
 		"oci",
 		"CapacityManagement/occAvailabilityCatalog",
@@ -88,6 +76,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"oci",
 		"CapacityManagement/occmDemandSignalItem",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"oci",
+		"CapacityManagement/occmDemandSignalNotificationConf",
 		&module{version},
 	)
 }

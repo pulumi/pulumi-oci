@@ -5,6 +5,7 @@ package com.pulumi.oci.Queue.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.Queue.outputs.GetQueuesQueueCollectionItemFifoConfig;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -14,7 +15,7 @@ import java.util.Objects;
 @CustomType
 public final class GetQueuesQueueCollectionItem {
     /**
-     * @return The list of capabilities enabled on the queue
+     * @return The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
      * 
      */
     private List<String> capabilities;
@@ -49,6 +50,11 @@ public final class GetQueuesQueueCollectionItem {
      */
     private String displayName;
     /**
+     * @return FIFO-specific configuration selected at creation and immutable after creation. This field is only applicable when `queueType` is `FIFO`.
+     * 
+     */
+    private List<GetQueuesQueueCollectionItemFifoConfig> fifoConfigs;
+    /**
      * @return Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{&#34;bar-key&#34;: &#34;value&#34;}`
      * 
      */
@@ -70,6 +76,11 @@ public final class GetQueuesQueueCollectionItem {
     private String messagesEndpoint;
     private Integer purgeTrigger;
     private String purgeType;
+    /**
+     * @return The queue type. Queue type is immutable after creation.
+     * 
+     */
+    private String queueType;
     /**
      * @return The retention period of the messages in the queue, in seconds.
      * 
@@ -108,7 +119,7 @@ public final class GetQueuesQueueCollectionItem {
 
     private GetQueuesQueueCollectionItem() {}
     /**
-     * @return The list of capabilities enabled on the queue
+     * @return The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
      * 
      */
     public List<String> capabilities() {
@@ -157,6 +168,13 @@ public final class GetQueuesQueueCollectionItem {
         return this.displayName;
     }
     /**
+     * @return FIFO-specific configuration selected at creation and immutable after creation. This field is only applicable when `queueType` is `FIFO`.
+     * 
+     */
+    public List<GetQueuesQueueCollectionItemFifoConfig> fifoConfigs() {
+        return this.fifoConfigs;
+    }
+    /**
      * @return Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{&#34;bar-key&#34;: &#34;value&#34;}`
      * 
      */
@@ -189,6 +207,13 @@ public final class GetQueuesQueueCollectionItem {
     }
     public String purgeType() {
         return this.purgeType;
+    }
+    /**
+     * @return The queue type. Queue type is immutable after creation.
+     * 
+     */
+    public String queueType() {
+        return this.queueType;
     }
     /**
      * @return The retention period of the messages in the queue, in seconds.
@@ -256,12 +281,14 @@ public final class GetQueuesQueueCollectionItem {
         private Integer deadLetterQueueDeliveryCount;
         private Map<String,String> definedTags;
         private String displayName;
+        private List<GetQueuesQueueCollectionItemFifoConfig> fifoConfigs;
         private Map<String,String> freeformTags;
         private String id;
         private String lifecycleDetails;
         private String messagesEndpoint;
         private Integer purgeTrigger;
         private String purgeType;
+        private String queueType;
         private Integer retentionInSeconds;
         private String state;
         private Map<String,String> systemTags;
@@ -279,12 +306,14 @@ public final class GetQueuesQueueCollectionItem {
     	      this.deadLetterQueueDeliveryCount = defaults.deadLetterQueueDeliveryCount;
     	      this.definedTags = defaults.definedTags;
     	      this.displayName = defaults.displayName;
+    	      this.fifoConfigs = defaults.fifoConfigs;
     	      this.freeformTags = defaults.freeformTags;
     	      this.id = defaults.id;
     	      this.lifecycleDetails = defaults.lifecycleDetails;
     	      this.messagesEndpoint = defaults.messagesEndpoint;
     	      this.purgeTrigger = defaults.purgeTrigger;
     	      this.purgeType = defaults.purgeType;
+    	      this.queueType = defaults.queueType;
     	      this.retentionInSeconds = defaults.retentionInSeconds;
     	      this.state = defaults.state;
     	      this.systemTags = defaults.systemTags;
@@ -354,6 +383,17 @@ public final class GetQueuesQueueCollectionItem {
             return this;
         }
         @CustomType.Setter
+        public Builder fifoConfigs(List<GetQueuesQueueCollectionItemFifoConfig> fifoConfigs) {
+            if (fifoConfigs == null) {
+              throw new MissingRequiredPropertyException("GetQueuesQueueCollectionItem", "fifoConfigs");
+            }
+            this.fifoConfigs = fifoConfigs;
+            return this;
+        }
+        public Builder fifoConfigs(GetQueuesQueueCollectionItemFifoConfig... fifoConfigs) {
+            return fifoConfigs(List.of(fifoConfigs));
+        }
+        @CustomType.Setter
         public Builder freeformTags(Map<String,String> freeformTags) {
             if (freeformTags == null) {
               throw new MissingRequiredPropertyException("GetQueuesQueueCollectionItem", "freeformTags");
@@ -399,6 +439,14 @@ public final class GetQueuesQueueCollectionItem {
               throw new MissingRequiredPropertyException("GetQueuesQueueCollectionItem", "purgeType");
             }
             this.purgeType = purgeType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder queueType(String queueType) {
+            if (queueType == null) {
+              throw new MissingRequiredPropertyException("GetQueuesQueueCollectionItem", "queueType");
+            }
+            this.queueType = queueType;
             return this;
         }
         @CustomType.Setter
@@ -466,12 +514,14 @@ public final class GetQueuesQueueCollectionItem {
             _resultValue.deadLetterQueueDeliveryCount = deadLetterQueueDeliveryCount;
             _resultValue.definedTags = definedTags;
             _resultValue.displayName = displayName;
+            _resultValue.fifoConfigs = fifoConfigs;
             _resultValue.freeformTags = freeformTags;
             _resultValue.id = id;
             _resultValue.lifecycleDetails = lifecycleDetails;
             _resultValue.messagesEndpoint = messagesEndpoint;
             _resultValue.purgeTrigger = purgeTrigger;
             _resultValue.purgeType = purgeType;
+            _resultValue.queueType = queueType;
             _resultValue.retentionInSeconds = retentionInSeconds;
             _resultValue.state = state;
             _resultValue.systemTags = systemTags;

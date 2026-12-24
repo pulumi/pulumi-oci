@@ -68,6 +68,11 @@ export interface GetNetworkFirewallPolicyUrlListResult {
      */
     readonly totalUrls: number;
     /**
+     * The type of pattern.
+     * * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+     */
+    readonly type: string;
+    /**
      * List of urls.
      */
     readonly urls: outputs.NetworkFirewall.GetNetworkFirewallPolicyUrlListUrl[];

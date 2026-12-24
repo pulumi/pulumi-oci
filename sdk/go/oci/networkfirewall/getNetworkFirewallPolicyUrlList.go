@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/networkfirewall"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/networkfirewall"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -71,6 +71,9 @@ type LookupNetworkFirewallPolicyUrlListResult struct {
 	ParentResourceId string `pulumi:"parentResourceId"`
 	// Total count of URLs in the URL List
 	TotalUrls int `pulumi:"totalUrls"`
+	// The type of pattern.
+	// * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+	Type string `pulumi:"type"`
 	// List of urls.
 	Urls []GetNetworkFirewallPolicyUrlListUrl `pulumi:"urls"`
 }
@@ -133,6 +136,12 @@ func (o LookupNetworkFirewallPolicyUrlListResultOutput) ParentResourceId() pulum
 // Total count of URLs in the URL List
 func (o LookupNetworkFirewallPolicyUrlListResultOutput) TotalUrls() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupNetworkFirewallPolicyUrlListResult) int { return v.TotalUrls }).(pulumi.IntOutput)
+}
+
+// The type of pattern.
+// * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+func (o LookupNetworkFirewallPolicyUrlListResultOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupNetworkFirewallPolicyUrlListResult) string { return v.Type }).(pulumi.StringOutput)
 }
 
 // List of urls.

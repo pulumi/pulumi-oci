@@ -8,14 +8,14 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
 // This resource provides the Child Tenancy resource in Oracle Cloud Infrastructure Tenantmanagercontrolplane service.
-// Api doc link for the resource: https://docs.oracle.com/iaas/api/#/en/organizations/latest/ChildTenancy
+// API reference: [CreateChildTenancy](https://docs.oracle.com/en-us/iaas/api/#/en/organizations/20230401/methods/CreateChildTenancy).
 //
-// Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/tenantmanagercontrolplane
+// See the runnable child tenancy example for prerequisites and setup.
 //
 // Creates a child tenancy asynchronously.
 //
@@ -26,21 +26,18 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/tenantmanagercontrolplane"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/tenantmanagercontrolplane"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := tenantmanagercontrolplane.NewChildTenancy(ctx, "test_child_tenancy", &tenantmanagercontrolplane.ChildTenancyArgs{
-//				AdminEmail:       pulumi.Any(childTenancyAdminEmail),
-//				CompartmentId:    pulumi.Any(compartmentId),
-//				HomeRegion:       pulumi.Any(childTenancyHomeRegion),
-//				TenancyName:      pulumi.Any(testTenancy.Name),
-//				Features:         pulumi.Any(childTenancyFeatures),
-//				GovernanceStatus: pulumi.Any(childTenancyGovernanceStatus),
-//				PolicyName:       pulumi.Any(testPolicy.Name),
+//			_, err := tenantmanagercontrolplane.NewChildTenancy(ctx, "example", &tenantmanagercontrolplane.ChildTenancyArgs{
+//				AdminEmail:    pulumi.Any(childAdminEmail),
+//				CompartmentId: pulumi.Any(parentTenancyOcid),
+//				HomeRegion:    pulumi.Any(childHomeRegion),
+//				TenancyName:   pulumi.Any(childTenancyName),
 //			})
 //			if err != nil {
 //				return err
@@ -75,8 +72,8 @@ type ChildTenancy struct {
 	PolicyName pulumi.StringPtrOutput `pulumi:"policyName"`
 	// The tenancy name to use for the child tenancy.
 	//
-	// ** IMPORTANT **
-	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	// **IMPORTANT**
+	// Changing a creation argument can cause Terraform to create another child tenancy. Terraform destroy removes the resource from state. To delete the child tenancy in OCI, follow [Delete a Created Child Tenancy of an Organization](https://docs.oracle.com/en-us/iaas/Content/General/Tasks/deleting_tenancy.htm).
 	TenancyName pulumi.StringOutput `pulumi:"tenancyName"`
 }
 
@@ -136,8 +133,8 @@ type childTenancyState struct {
 	PolicyName *string `pulumi:"policyName"`
 	// The tenancy name to use for the child tenancy.
 	//
-	// ** IMPORTANT **
-	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	// **IMPORTANT**
+	// Changing a creation argument can cause Terraform to create another child tenancy. Terraform destroy removes the resource from state. To delete the child tenancy in OCI, follow [Delete a Created Child Tenancy of an Organization](https://docs.oracle.com/en-us/iaas/Content/General/Tasks/deleting_tenancy.htm).
 	TenancyName *string `pulumi:"tenancyName"`
 }
 
@@ -156,8 +153,8 @@ type ChildTenancyState struct {
 	PolicyName pulumi.StringPtrInput
 	// The tenancy name to use for the child tenancy.
 	//
-	// ** IMPORTANT **
-	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	// **IMPORTANT**
+	// Changing a creation argument can cause Terraform to create another child tenancy. Terraform destroy removes the resource from state. To delete the child tenancy in OCI, follow [Delete a Created Child Tenancy of an Organization](https://docs.oracle.com/en-us/iaas/Content/General/Tasks/deleting_tenancy.htm).
 	TenancyName pulumi.StringPtrInput
 }
 
@@ -186,8 +183,8 @@ type childTenancyArgs struct {
 	PolicyName *string `pulumi:"policyName"`
 	// The tenancy name to use for the child tenancy.
 	//
-	// ** IMPORTANT **
-	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	// **IMPORTANT**
+	// Changing a creation argument can cause Terraform to create another child tenancy. Terraform destroy removes the resource from state. To delete the child tenancy in OCI, follow [Delete a Created Child Tenancy of an Organization](https://docs.oracle.com/en-us/iaas/Content/General/Tasks/deleting_tenancy.htm).
 	TenancyName string `pulumi:"tenancyName"`
 }
 
@@ -207,8 +204,8 @@ type ChildTenancyArgs struct {
 	PolicyName pulumi.StringPtrInput
 	// The tenancy name to use for the child tenancy.
 	//
-	// ** IMPORTANT **
-	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	// **IMPORTANT**
+	// Changing a creation argument can cause Terraform to create another child tenancy. Terraform destroy removes the resource from state. To delete the child tenancy in OCI, follow [Delete a Created Child Tenancy of an Organization](https://docs.oracle.com/en-us/iaas/Content/General/Tasks/deleting_tenancy.htm).
 	TenancyName pulumi.StringInput
 }
 
@@ -331,8 +328,8 @@ func (o ChildTenancyOutput) PolicyName() pulumi.StringPtrOutput {
 
 // The tenancy name to use for the child tenancy.
 //
-// ** IMPORTANT **
-// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+// **IMPORTANT**
+// Changing a creation argument can cause Terraform to create another child tenancy. Terraform destroy removes the resource from state. To delete the child tenancy in OCI, follow [Delete a Created Child Tenancy of an Organization](https://docs.oracle.com/en-us/iaas/Content/General/Tasks/deleting_tenancy.htm).
 func (o ChildTenancyOutput) TenancyName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ChildTenancy) pulumi.StringOutput { return v.TenancyName }).(pulumi.StringOutput)
 }

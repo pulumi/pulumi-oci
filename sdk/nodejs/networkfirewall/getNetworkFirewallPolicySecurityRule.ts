@@ -73,6 +73,10 @@ export interface GetNetworkFirewallPolicySecurityRuleResult {
      */
     readonly inspection: string;
     /**
+     * Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+     */
+    readonly inspectionProfiles: outputs.NetworkFirewall.GetNetworkFirewallPolicySecurityRuleInspectionProfile[];
+    /**
      * Name for the Security rule, must be unique within the policy.
      */
     readonly name: string;

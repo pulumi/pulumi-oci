@@ -69,7 +69,7 @@ export interface GetDifStacksResult {
      */
     readonly compartmentId?: string;
     /**
-     * name of the service
+     * Display name of the database node. It must be unique within the DB System.
      */
     readonly displayName?: string;
     readonly filters?: outputs.oci.GetDifStacksFilter[];

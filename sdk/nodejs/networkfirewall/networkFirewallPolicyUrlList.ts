@@ -99,6 +99,11 @@ export class NetworkFirewallPolicyUrlList extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly totalUrls: pulumi.Output<number>;
     /**
+     * The type of pattern.
+     * * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+     */
+    declare public /*out*/ readonly type: pulumi.Output<string>;
+    /**
      * (Updatable) List of urls.
      */
     declare public readonly urls: pulumi.Output<outputs.NetworkFirewall.NetworkFirewallPolicyUrlListUrl[]>;
@@ -121,6 +126,7 @@ export class NetworkFirewallPolicyUrlList extends pulumi.CustomResource {
             resourceInputs["networkFirewallPolicyId"] = state?.networkFirewallPolicyId;
             resourceInputs["parentResourceId"] = state?.parentResourceId;
             resourceInputs["totalUrls"] = state?.totalUrls;
+            resourceInputs["type"] = state?.type;
             resourceInputs["urls"] = state?.urls;
         } else {
             const args = argsOrState as NetworkFirewallPolicyUrlListArgs | undefined;
@@ -136,6 +142,7 @@ export class NetworkFirewallPolicyUrlList extends pulumi.CustomResource {
             resourceInputs["urls"] = args?.urls;
             resourceInputs["parentResourceId"] = undefined /*out*/;
             resourceInputs["totalUrls"] = undefined /*out*/;
+            resourceInputs["type"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(NetworkFirewallPolicyUrlList.__pulumiType, name, resourceInputs, opts);
@@ -166,6 +173,11 @@ export interface NetworkFirewallPolicyUrlListState {
      * Total count of URLs in the URL List
      */
     totalUrls?: pulumi.Input<number | undefined>;
+    /**
+     * The type of pattern.
+     * * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+     */
+    type?: pulumi.Input<string | undefined>;
     /**
      * (Updatable) List of urls.
      */

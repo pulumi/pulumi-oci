@@ -17,17 +17,9 @@ public final class DifStackGgcTargetArgs extends com.pulumi.resources.ResourceAr
 
     public static final DifStackGgcTargetArgs Empty = new DifStackGgcTargetArgs();
 
-    /**
-     * Action to be done over the user. Allowed values are &#34;CREATE&#34; or &#34;UPDATE&#34;.
-     * 
-     */
     @Import(name="action", required=true)
     private Output<String> action;
 
-    /**
-     * @return Action to be done over the user. Allowed values are &#34;CREATE&#34; or &#34;UPDATE&#34;.
-     * 
-     */
     public Output<String> action() {
         return this.action;
     }
@@ -120,23 +112,11 @@ public final class DifStackGgcTargetArgs extends com.pulumi.resources.ResourceAr
             $ = new DifStackGgcTargetArgs(Objects.requireNonNull(defaults));
         }
 
-        /**
-         * @param action Action to be done over the user. Allowed values are &#34;CREATE&#34; or &#34;UPDATE&#34;.
-         * 
-         * @return builder
-         * 
-         */
         public Builder action(Output<String> action) {
             $.action = action;
             return this;
         }
 
-        /**
-         * @param action Action to be done over the user. Allowed values are &#34;CREATE&#34; or &#34;UPDATE&#34;.
-         * 
-         * @return builder
-         * 
-         */
         public Builder action(String action) {
             return action(Output.of(action));
         }

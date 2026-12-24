@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.oci.inputs.DifStackAdbDbCredentialArgs;
+import com.pulumi.oci.oci.inputs.DifStackAdbExternalDataLakeArgs;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
@@ -118,6 +119,21 @@ public final class DifStackAdbArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Details of the bring your own ADB instance.
+     * 
+     */
+    @Import(name="externalDataLake")
+    private @Nullable Output<DifStackAdbExternalDataLakeArgs> externalDataLake;
+
+    /**
+     * @return Details of the bring your own ADB instance.
+     * 
+     */
+    public Optional<Output<DifStackAdbExternalDataLakeArgs>> externalDataLake() {
+        return Optional.ofNullable(this.externalDataLake);
+    }
+
+    /**
      * Id for the adw instance.
      * 
      */
@@ -202,6 +218,7 @@ public final class DifStackAdbArgs extends com.pulumi.resources.ResourceArgs {
         this.dbVersion = $.dbVersion;
         this.dbWorkload = $.dbWorkload;
         this.ecpu = $.ecpu;
+        this.externalDataLake = $.externalDataLake;
         this.instanceId = $.instanceId;
         this.isMtlsConnectionRequired = $.isMtlsConnectionRequired;
         this.isPublic = $.isPublic;
@@ -370,6 +387,27 @@ public final class DifStackAdbArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder ecpu(Integer ecpu) {
             return ecpu(Output.of(ecpu));
+        }
+
+        /**
+         * @param externalDataLake Details of the bring your own ADB instance.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalDataLake(@Nullable Output<DifStackAdbExternalDataLakeArgs> externalDataLake) {
+            $.externalDataLake = externalDataLake;
+            return this;
+        }
+
+        /**
+         * @param externalDataLake Details of the bring your own ADB instance.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalDataLake(DifStackAdbExternalDataLakeArgs externalDataLake) {
+            return externalDataLake(Output.of(externalDataLake));
         }
 
         /**

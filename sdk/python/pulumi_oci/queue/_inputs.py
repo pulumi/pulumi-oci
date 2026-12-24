@@ -17,6 +17,8 @@ from .. import _utilities
 __all__ = [
     'QueueCapabilityArgs',
     'QueueCapabilityArgsDict',
+    'QueueFifoConfigArgs',
+    'QueueFifoConfigArgsDict',
     'GetConsumerGroupsFilterArgs',
     'GetConsumerGroupsFilterArgsDict',
     'GetQueuesFilterArgs',
@@ -130,6 +132,75 @@ class QueueCapabilityArgs:
     @type.setter
     def type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "type", value)
+
+
+class QueueFifoConfigArgsDict(TypedDict):
+    deduplication_window_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The deduplication window in seconds, from `60` through `86400`. The service default on creation is `300`. Immutable after creation.
+    """
+    is_content_based_dedup_enabled: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    `"TRUE"` or `"FALSE"`. When `"TRUE"`, deduplication is derived from the message payload when a deduplication ID is not provided. The service default on creation is `"FALSE"`. Immutable after creation.
+    """
+    max_inflight_per_channel: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum number of in-flight messages per channel for a single-message receive. The only supported value is `1`. Immutable after creation. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+    """
+
+@pulumi.input_type
+class QueueFifoConfigArgs:
+    def __init__(__self__, *,
+                 deduplication_window_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 is_content_based_dedup_enabled: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_inflight_per_channel: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] deduplication_window_seconds: The deduplication window in seconds, from `60` through `86400`. The service default on creation is `300`. Immutable after creation.
+        :param pulumi.Input[_builtins.str] is_content_based_dedup_enabled: `"TRUE"` or `"FALSE"`. When `"TRUE"`, deduplication is derived from the message payload when a deduplication ID is not provided. The service default on creation is `"FALSE"`. Immutable after creation.
+        :param pulumi.Input[_builtins.int] max_inflight_per_channel: The maximum number of in-flight messages per channel for a single-message receive. The only supported value is `1`. Immutable after creation. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+        """
+        if deduplication_window_seconds is not None:
+            pulumi.set(__self__, "deduplication_window_seconds", deduplication_window_seconds)
+        if is_content_based_dedup_enabled is not None:
+            pulumi.set(__self__, "is_content_based_dedup_enabled", is_content_based_dedup_enabled)
+        if max_inflight_per_channel is not None:
+            pulumi.set(__self__, "max_inflight_per_channel", max_inflight_per_channel)
+
+    @_builtins.property
+    @pulumi.getter(name="deduplicationWindowSeconds")
+    def deduplication_window_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The deduplication window in seconds, from `60` through `86400`. The service default on creation is `300`. Immutable after creation.
+        """
+        return pulumi.get(self, "deduplication_window_seconds")
+
+    @deduplication_window_seconds.setter
+    def deduplication_window_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "deduplication_window_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isContentBasedDedupEnabled")
+    def is_content_based_dedup_enabled(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        `"TRUE"` or `"FALSE"`. When `"TRUE"`, deduplication is derived from the message payload when a deduplication ID is not provided. The service default on creation is `"FALSE"`. Immutable after creation.
+        """
+        return pulumi.get(self, "is_content_based_dedup_enabled")
+
+    @is_content_based_dedup_enabled.setter
+    def is_content_based_dedup_enabled(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "is_content_based_dedup_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxInflightPerChannel")
+    def max_inflight_per_channel(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum number of in-flight messages per channel for a single-message receive. The only supported value is `1`. Immutable after creation. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+        """
+        return pulumi.get(self, "max_inflight_per_channel")
+
+    @max_inflight_per_channel.setter
+    def max_inflight_per_channel(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_inflight_per_channel", value)
 
 
 class GetConsumerGroupsFilterArgsDict(TypedDict):

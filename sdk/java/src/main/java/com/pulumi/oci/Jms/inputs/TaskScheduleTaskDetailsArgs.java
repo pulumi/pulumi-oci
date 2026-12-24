@@ -9,6 +9,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.Jms.inputs.TaskScheduleTaskDetailsAddInstallationSiteTaskRequestArgs;
 import com.pulumi.oci.Jms.inputs.TaskScheduleTaskDetailsCryptoTaskRequestArgs;
 import com.pulumi.oci.Jms.inputs.TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestArgs;
+import com.pulumi.oci.Jms.inputs.TaskScheduleTaskDetailsExportDataTaskRequestArgs;
 import com.pulumi.oci.Jms.inputs.TaskScheduleTaskDetailsJavaMigrationTaskRequestArgs;
 import com.pulumi.oci.Jms.inputs.TaskScheduleTaskDetailsJfrTaskRequestArgs;
 import com.pulumi.oci.Jms.inputs.TaskScheduleTaskDetailsPerformanceTuningTaskRequestArgs;
@@ -68,6 +69,21 @@ public final class TaskScheduleTaskDetailsArgs extends com.pulumi.resources.Reso
      */
     public Optional<Output<TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestArgs>> deployedApplicationMigrationTaskRequest() {
         return Optional.ofNullable(this.deployedApplicationMigrationTaskRequest);
+    }
+
+    /**
+     * (Updatable) Details of the request to start data export.
+     * 
+     */
+    @Import(name="exportDataTaskRequest")
+    private @Nullable Output<TaskScheduleTaskDetailsExportDataTaskRequestArgs> exportDataTaskRequest;
+
+    /**
+     * @return (Updatable) Details of the request to start data export.
+     * 
+     */
+    public Optional<Output<TaskScheduleTaskDetailsExportDataTaskRequestArgs>> exportDataTaskRequest() {
+        return Optional.ofNullable(this.exportDataTaskRequest);
     }
 
     /**
@@ -187,6 +203,7 @@ public final class TaskScheduleTaskDetailsArgs extends com.pulumi.resources.Reso
         this.addInstallationSiteTaskRequest = $.addInstallationSiteTaskRequest;
         this.cryptoTaskRequest = $.cryptoTaskRequest;
         this.deployedApplicationMigrationTaskRequest = $.deployedApplicationMigrationTaskRequest;
+        this.exportDataTaskRequest = $.exportDataTaskRequest;
         this.javaMigrationTaskRequest = $.javaMigrationTaskRequest;
         this.jfrTaskRequest = $.jfrTaskRequest;
         this.performanceTuningTaskRequest = $.performanceTuningTaskRequest;
@@ -275,6 +292,27 @@ public final class TaskScheduleTaskDetailsArgs extends com.pulumi.resources.Reso
          */
         public Builder deployedApplicationMigrationTaskRequest(TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestArgs deployedApplicationMigrationTaskRequest) {
             return deployedApplicationMigrationTaskRequest(Output.of(deployedApplicationMigrationTaskRequest));
+        }
+
+        /**
+         * @param exportDataTaskRequest (Updatable) Details of the request to start data export.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder exportDataTaskRequest(@Nullable Output<TaskScheduleTaskDetailsExportDataTaskRequestArgs> exportDataTaskRequest) {
+            $.exportDataTaskRequest = exportDataTaskRequest;
+            return this;
+        }
+
+        /**
+         * @param exportDataTaskRequest (Updatable) Details of the request to start data export.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder exportDataTaskRequest(TaskScheduleTaskDetailsExportDataTaskRequestArgs exportDataTaskRequest) {
+            return exportDataTaskRequest(Output.of(exportDataTaskRequest));
         }
 
         /**

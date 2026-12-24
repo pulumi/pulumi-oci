@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,13 +22,20 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/jms"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/jms"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			// The JMS work-request OCID returned when starting the crypto analysis.
+//			cryptoAnalysisWorkRequestId := nil
+//			if param := cfg.GetObject("cryptoAnalysisWorkRequestId"); param != nil {
+//				cryptoAnalysisWorkRequestId = param
+//			}
 //			_, err := jms.GetFleetCryptoAnalysisResults(ctx, &jms.GetFleetCryptoAnalysisResultsArgs{
 //				FleetId:                             testFleet.Id,
 //				AggregationMode:                     pulumi.StringRef(fleetCryptoAnalysisResultAggregationMode),
@@ -40,6 +47,7 @@ import (
 //				NonCompliantFindingCountGreaterThan: pulumi.IntRef(fleetCryptoAnalysisResultNonCompliantFindingCountGreaterThan),
 //				TimeEnd:                             pulumi.StringRef(fleetCryptoAnalysisResultTimeEnd),
 //				TimeStart:                           pulumi.StringRef(fleetCryptoAnalysisResultTimeStart),
+//				WorkRequestId:                       pulumi.StringRef(cryptoAnalysisWorkRequestId),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -82,6 +90,8 @@ type GetFleetCryptoAnalysisResultsArgs struct {
 	TimeEnd *string `pulumi:"timeEnd"`
 	// The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
 	TimeStart *string `pulumi:"timeStart"`
+	// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
+	WorkRequestId *string `pulumi:"workRequestId"`
 }
 
 // A collection of values returned by getFleetCryptoAnalysisResults.
@@ -107,6 +117,8 @@ type GetFleetCryptoAnalysisResultsResult struct {
 	NonCompliantFindingCountGreaterThan *int    `pulumi:"nonCompliantFindingCountGreaterThan"`
 	TimeEnd                             *string `pulumi:"timeEnd"`
 	TimeStart                           *string `pulumi:"timeStart"`
+	// The OCID of the work request to start the analysis.
+	WorkRequestId *string `pulumi:"workRequestId"`
 }
 
 func GetFleetCryptoAnalysisResultsOutput(ctx *pulumi.Context, args GetFleetCryptoAnalysisResultsOutputArgs, opts ...pulumi.InvokeOption) GetFleetCryptoAnalysisResultsResultOutput {
@@ -137,6 +149,8 @@ type GetFleetCryptoAnalysisResultsOutputArgs struct {
 	TimeEnd pulumi.StringPtrInput `pulumi:"timeEnd"`
 	// The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
 	TimeStart pulumi.StringPtrInput `pulumi:"timeStart"`
+	// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
+	WorkRequestId pulumi.StringPtrInput `pulumi:"workRequestId"`
 }
 
 func (GetFleetCryptoAnalysisResultsOutputArgs) ElementType() reflect.Type {
@@ -218,6 +232,11 @@ func (o GetFleetCryptoAnalysisResultsResultOutput) TimeEnd() pulumi.StringPtrOut
 
 func (o GetFleetCryptoAnalysisResultsResultOutput) TimeStart() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFleetCryptoAnalysisResultsResult) *string { return v.TimeStart }).(pulumi.StringPtrOutput)
+}
+
+// The OCID of the work request to start the analysis.
+func (o GetFleetCryptoAnalysisResultsResultOutput) WorkRequestId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetFleetCryptoAnalysisResultsResult) *string { return v.WorkRequestId }).(pulumi.StringPtrOutput)
 }
 
 func init() {

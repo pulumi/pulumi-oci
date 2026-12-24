@@ -28,9 +28,11 @@ class QueueArgs:
                  custom_encryption_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dead_letter_queue_delivery_count: pulumi.Input[Optional[_builtins.int]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 fifo_config: pulumi.Input[Optional['QueueFifoConfigArgs']] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  purge_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  purge_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 queue_type: pulumi.Input[Optional[_builtins.str]] = None,
                  retention_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  timeout_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  visibility_in_seconds: pulumi.Input[Optional[_builtins.int]] = None):
@@ -39,17 +41,19 @@ class QueueArgs:
 
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment containing the queue.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The user-friendly name of the queue.
-        :param pulumi.Input[Sequence[pulumi.Input['QueueCapabilityArgs']]] capabilities: (Updatable) The capability to add on the queue
+        :param pulumi.Input[Sequence[pulumi.Input['QueueCapabilityArgs']]] capabilities: (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
         :param pulumi.Input[_builtins.int] channel_consumption_limit: (Updatable) The percentage of allocated queue resources that can be consumed by a single channel. For example, if a queue has a storage limit of 2Gb, and a single channel consumption limit is 0.1 (10%), that means data size of a single channel  can't exceed 200Mb. Consumption limit of 100% (default) means that a single channel can consume up-to all allocated queue's resources.
         :param pulumi.Input[_builtins.str] custom_encryption_key_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the custom encryption key to be used to encrypt messages content.
         :param pulumi.Input[_builtins.int] dead_letter_queue_delivery_count: (Updatable) The number of times a message can be delivered to a consumer before being moved to the dead letter queue. A value of 0 indicates that the DLQ is not used.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
+        :param pulumi.Input['QueueFifoConfigArgs'] fifo_config: FIFO-specific configuration for `queue_type = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
         :param pulumi.Input[_builtins.int] purge_trigger: (Updatable) An optional property when incremented triggers Purge. Could be set to any integer value.
         :param pulumi.Input[_builtins.str] purge_type: (Updatable) An optional value that specifies the purge behavior for the Queue. Could be set to NORMAL, DLQ or BOTH. If unset, the default value is NORMAL
                
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        :param pulumi.Input[_builtins.str] queue_type: `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
         :param pulumi.Input[_builtins.int] retention_in_seconds: The retention period of messages in the queue, in seconds.
         :param pulumi.Input[_builtins.int] timeout_in_seconds: (Updatable) The default polling timeout of the messages in the queue, in seconds.
         :param pulumi.Input[_builtins.int] visibility_in_seconds: (Updatable) The default visibility timeout of the messages consumed from the queue, in seconds.
@@ -66,12 +70,16 @@ class QueueArgs:
             pulumi.set(__self__, "dead_letter_queue_delivery_count", dead_letter_queue_delivery_count)
         if defined_tags is not None:
             pulumi.set(__self__, "defined_tags", defined_tags)
+        if fifo_config is not None:
+            pulumi.set(__self__, "fifo_config", fifo_config)
         if freeform_tags is not None:
             pulumi.set(__self__, "freeform_tags", freeform_tags)
         if purge_trigger is not None:
             pulumi.set(__self__, "purge_trigger", purge_trigger)
         if purge_type is not None:
             pulumi.set(__self__, "purge_type", purge_type)
+        if queue_type is not None:
+            pulumi.set(__self__, "queue_type", queue_type)
         if retention_in_seconds is not None:
             pulumi.set(__self__, "retention_in_seconds", retention_in_seconds)
         if timeout_in_seconds is not None:
@@ -107,7 +115,7 @@ class QueueArgs:
     @pulumi.getter
     def capabilities(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['QueueCapabilityArgs']]]]:
         """
-        (Updatable) The capability to add on the queue
+        (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
         """
         return pulumi.get(self, "capabilities")
 
@@ -164,6 +172,18 @@ class QueueArgs:
         pulumi.set(self, "defined_tags", value)
 
     @_builtins.property
+    @pulumi.getter(name="fifoConfig")
+    def fifo_config(self) -> pulumi.Input[Optional['QueueFifoConfigArgs']]:
+        """
+        FIFO-specific configuration for `queue_type = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
+        """
+        return pulumi.get(self, "fifo_config")
+
+    @fifo_config.setter
+    def fifo_config(self, value: pulumi.Input[Optional['QueueFifoConfigArgs']]):
+        pulumi.set(self, "fifo_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="freeformTags")
     def freeform_tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -201,6 +221,18 @@ class QueueArgs:
     @purge_type.setter
     def purge_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "purge_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="queueType")
+    def queue_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+        """
+        return pulumi.get(self, "queue_type")
+
+    @queue_type.setter
+    def queue_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "queue_type", value)
 
     @_builtins.property
     @pulumi.getter(name="retentionInSeconds")
@@ -249,11 +281,13 @@ class _QueueState:
                  dead_letter_queue_delivery_count: pulumi.Input[Optional[_builtins.int]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 fifo_config: pulumi.Input[Optional['QueueFifoConfigArgs']] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
                  messages_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  purge_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  purge_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 queue_type: pulumi.Input[Optional[_builtins.str]] = None,
                  retention_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
                  system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -264,13 +298,14 @@ class _QueueState:
         """
         Input properties used for looking up and filtering Queue resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['QueueCapabilityArgs']]] capabilities: (Updatable) The capability to add on the queue
+        :param pulumi.Input[Sequence[pulumi.Input['QueueCapabilityArgs']]] capabilities: (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
         :param pulumi.Input[_builtins.int] channel_consumption_limit: (Updatable) The percentage of allocated queue resources that can be consumed by a single channel. For example, if a queue has a storage limit of 2Gb, and a single channel consumption limit is 0.1 (10%), that means data size of a single channel  can't exceed 200Mb. Consumption limit of 100% (default) means that a single channel can consume up-to all allocated queue's resources.
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment containing the queue.
         :param pulumi.Input[_builtins.str] custom_encryption_key_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the custom encryption key to be used to encrypt messages content.
         :param pulumi.Input[_builtins.int] dead_letter_queue_delivery_count: (Updatable) The number of times a message can be delivered to a consumer before being moved to the dead letter queue. A value of 0 indicates that the DLQ is not used.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The user-friendly name of the queue.
+        :param pulumi.Input['QueueFifoConfigArgs'] fifo_config: FIFO-specific configuration for `queue_type = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
         :param pulumi.Input[_builtins.str] lifecycle_details: Any additional details about the current state of the queue.
         :param pulumi.Input[_builtins.str] messages_endpoint: The endpoint to use to consume or publish messages in the queue.
@@ -279,6 +314,7 @@ class _QueueState:
                
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        :param pulumi.Input[_builtins.str] queue_type: `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
         :param pulumi.Input[_builtins.int] retention_in_seconds: The retention period of messages in the queue, in seconds.
         :param pulumi.Input[_builtins.str] state: The current state of the queue.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
@@ -301,6 +337,8 @@ class _QueueState:
             pulumi.set(__self__, "defined_tags", defined_tags)
         if display_name is not None:
             pulumi.set(__self__, "display_name", display_name)
+        if fifo_config is not None:
+            pulumi.set(__self__, "fifo_config", fifo_config)
         if freeform_tags is not None:
             pulumi.set(__self__, "freeform_tags", freeform_tags)
         if lifecycle_details is not None:
@@ -311,6 +349,8 @@ class _QueueState:
             pulumi.set(__self__, "purge_trigger", purge_trigger)
         if purge_type is not None:
             pulumi.set(__self__, "purge_type", purge_type)
+        if queue_type is not None:
+            pulumi.set(__self__, "queue_type", queue_type)
         if retention_in_seconds is not None:
             pulumi.set(__self__, "retention_in_seconds", retention_in_seconds)
         if state is not None:
@@ -330,7 +370,7 @@ class _QueueState:
     @pulumi.getter
     def capabilities(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['QueueCapabilityArgs']]]]:
         """
-        (Updatable) The capability to add on the queue
+        (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
         """
         return pulumi.get(self, "capabilities")
 
@@ -411,6 +451,18 @@ class _QueueState:
         pulumi.set(self, "display_name", value)
 
     @_builtins.property
+    @pulumi.getter(name="fifoConfig")
+    def fifo_config(self) -> pulumi.Input[Optional['QueueFifoConfigArgs']]:
+        """
+        FIFO-specific configuration for `queue_type = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
+        """
+        return pulumi.get(self, "fifo_config")
+
+    @fifo_config.setter
+    def fifo_config(self, value: pulumi.Input[Optional['QueueFifoConfigArgs']]):
+        pulumi.set(self, "fifo_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="freeformTags")
     def freeform_tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -472,6 +524,18 @@ class _QueueState:
     @purge_type.setter
     def purge_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "purge_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="queueType")
+    def queue_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+        """
+        return pulumi.get(self, "queue_type")
+
+    @queue_type.setter
+    def queue_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "queue_type", value)
 
     @_builtins.property
     @pulumi.getter(name="retentionInSeconds")
@@ -571,9 +635,11 @@ class Queue(pulumi.CustomResource):
                  dead_letter_queue_delivery_count: pulumi.Input[Optional[_builtins.int]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 fifo_config: pulumi.Input[Optional[Union['QueueFifoConfigArgs', 'QueueFifoConfigArgsDict', 'outputs.QueueFifoConfig']]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  purge_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  purge_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 queue_type: pulumi.Input[Optional[_builtins.str]] = None,
                  retention_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  timeout_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  visibility_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
@@ -610,10 +676,30 @@ class Queue(pulumi.CustomResource):
             freeform_tags={
                 "bar-key": "value",
             },
+            queue_type="STANDARD",
             retention_in_seconds=queue_retention_in_seconds,
             timeout_in_seconds=queue_timeout_in_seconds,
             visibility_in_seconds=queue_visibility_in_seconds)
         ```
+
+        To create a FIFO queue, use `queue_type = "FIFO"` and omit the `CONSUMER_GROUPS` capability:
+
+        ```python
+        import pulumi
+        import pulumi_oci as oci
+
+        fifo_queue = oci.queue.Queue("fifo_queue",
+            compartment_id=compartment_id,
+            display_name="fifo-queue",
+            queue_type="FIFO",
+            fifo_config={
+                "deduplication_window_seconds": 300,
+                "is_content_based_dedup_enabled": "TRUE",
+                "max_inflight_per_channel": 1,
+            })
+        ```
+
+        Omitting `fifo_config` when creating a FIFO queue uses the service defaults: a 300-second deduplication window, content-based deduplication disabled (`"FALSE"`), and one in-flight message per channel. Changing `queue_type` or a configured FIFO setting replaces the queue. Omitting these optional fields on an existing queue preserves its current policy.
 
         ## Import
 
@@ -626,19 +712,21 @@ class Queue(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['QueueCapabilityArgs', 'QueueCapabilityArgsDict', 'outputs.QueueCapability']]]] capabilities: (Updatable) The capability to add on the queue
+        :param pulumi.Input[Sequence[pulumi.Input[Union['QueueCapabilityArgs', 'QueueCapabilityArgsDict', 'outputs.QueueCapability']]]] capabilities: (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
         :param pulumi.Input[_builtins.int] channel_consumption_limit: (Updatable) The percentage of allocated queue resources that can be consumed by a single channel. For example, if a queue has a storage limit of 2Gb, and a single channel consumption limit is 0.1 (10%), that means data size of a single channel  can't exceed 200Mb. Consumption limit of 100% (default) means that a single channel can consume up-to all allocated queue's resources.
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment containing the queue.
         :param pulumi.Input[_builtins.str] custom_encryption_key_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the custom encryption key to be used to encrypt messages content.
         :param pulumi.Input[_builtins.int] dead_letter_queue_delivery_count: (Updatable) The number of times a message can be delivered to a consumer before being moved to the dead letter queue. A value of 0 indicates that the DLQ is not used.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The user-friendly name of the queue.
+        :param pulumi.Input[Union['QueueFifoConfigArgs', 'QueueFifoConfigArgsDict', 'outputs.QueueFifoConfig']] fifo_config: FIFO-specific configuration for `queue_type = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
         :param pulumi.Input[_builtins.int] purge_trigger: (Updatable) An optional property when incremented triggers Purge. Could be set to any integer value.
         :param pulumi.Input[_builtins.str] purge_type: (Updatable) An optional value that specifies the purge behavior for the Queue. Could be set to NORMAL, DLQ or BOTH. If unset, the default value is NORMAL
                
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        :param pulumi.Input[_builtins.str] queue_type: `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
         :param pulumi.Input[_builtins.int] retention_in_seconds: The retention period of messages in the queue, in seconds.
         :param pulumi.Input[_builtins.int] timeout_in_seconds: (Updatable) The default polling timeout of the messages in the queue, in seconds.
         :param pulumi.Input[_builtins.int] visibility_in_seconds: (Updatable) The default visibility timeout of the messages consumed from the queue, in seconds.
@@ -681,10 +769,30 @@ class Queue(pulumi.CustomResource):
             freeform_tags={
                 "bar-key": "value",
             },
+            queue_type="STANDARD",
             retention_in_seconds=queue_retention_in_seconds,
             timeout_in_seconds=queue_timeout_in_seconds,
             visibility_in_seconds=queue_visibility_in_seconds)
         ```
+
+        To create a FIFO queue, use `queue_type = "FIFO"` and omit the `CONSUMER_GROUPS` capability:
+
+        ```python
+        import pulumi
+        import pulumi_oci as oci
+
+        fifo_queue = oci.queue.Queue("fifo_queue",
+            compartment_id=compartment_id,
+            display_name="fifo-queue",
+            queue_type="FIFO",
+            fifo_config={
+                "deduplication_window_seconds": 300,
+                "is_content_based_dedup_enabled": "TRUE",
+                "max_inflight_per_channel": 1,
+            })
+        ```
+
+        Omitting `fifo_config` when creating a FIFO queue uses the service defaults: a 300-second deduplication window, content-based deduplication disabled (`"FALSE"`), and one in-flight message per channel. Changing `queue_type` or a configured FIFO setting replaces the queue. Omitting these optional fields on an existing queue preserves its current policy.
 
         ## Import
 
@@ -717,9 +825,11 @@ class Queue(pulumi.CustomResource):
                  dead_letter_queue_delivery_count: pulumi.Input[Optional[_builtins.int]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 fifo_config: pulumi.Input[Optional[Union['QueueFifoConfigArgs', 'QueueFifoConfigArgsDict', 'outputs.QueueFifoConfig']]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  purge_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  purge_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 queue_type: pulumi.Input[Optional[_builtins.str]] = None,
                  retention_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  timeout_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
                  visibility_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
@@ -743,9 +853,11 @@ class Queue(pulumi.CustomResource):
             if display_name is None and not opts.urn:
                 raise TypeError("Missing required property 'display_name'")
             __props__.__dict__["display_name"] = display_name
+            __props__.__dict__["fifo_config"] = fifo_config
             __props__.__dict__["freeform_tags"] = freeform_tags
             __props__.__dict__["purge_trigger"] = purge_trigger
             __props__.__dict__["purge_type"] = purge_type
+            __props__.__dict__["queue_type"] = queue_type
             __props__.__dict__["retention_in_seconds"] = retention_in_seconds
             __props__.__dict__["timeout_in_seconds"] = timeout_in_seconds
             __props__.__dict__["visibility_in_seconds"] = visibility_in_seconds
@@ -772,11 +884,13 @@ class Queue(pulumi.CustomResource):
             dead_letter_queue_delivery_count: pulumi.Input[Optional[_builtins.int]] = None,
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+            fifo_config: pulumi.Input[Optional[Union['QueueFifoConfigArgs', 'QueueFifoConfigArgsDict', 'outputs.QueueFifoConfig']]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
             messages_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
             purge_trigger: pulumi.Input[Optional[_builtins.int]] = None,
             purge_type: pulumi.Input[Optional[_builtins.str]] = None,
+            queue_type: pulumi.Input[Optional[_builtins.str]] = None,
             retention_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
             system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -791,13 +905,14 @@ class Queue(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['QueueCapabilityArgs', 'QueueCapabilityArgsDict', 'outputs.QueueCapability']]]] capabilities: (Updatable) The capability to add on the queue
+        :param pulumi.Input[Sequence[pulumi.Input[Union['QueueCapabilityArgs', 'QueueCapabilityArgsDict', 'outputs.QueueCapability']]]] capabilities: (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
         :param pulumi.Input[_builtins.int] channel_consumption_limit: (Updatable) The percentage of allocated queue resources that can be consumed by a single channel. For example, if a queue has a storage limit of 2Gb, and a single channel consumption limit is 0.1 (10%), that means data size of a single channel  can't exceed 200Mb. Consumption limit of 100% (default) means that a single channel can consume up-to all allocated queue's resources.
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment containing the queue.
         :param pulumi.Input[_builtins.str] custom_encryption_key_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the custom encryption key to be used to encrypt messages content.
         :param pulumi.Input[_builtins.int] dead_letter_queue_delivery_count: (Updatable) The number of times a message can be delivered to a consumer before being moved to the dead letter queue. A value of 0 indicates that the DLQ is not used.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The user-friendly name of the queue.
+        :param pulumi.Input[Union['QueueFifoConfigArgs', 'QueueFifoConfigArgsDict', 'outputs.QueueFifoConfig']] fifo_config: FIFO-specific configuration for `queue_type = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
         :param pulumi.Input[_builtins.str] lifecycle_details: Any additional details about the current state of the queue.
         :param pulumi.Input[_builtins.str] messages_endpoint: The endpoint to use to consume or publish messages in the queue.
@@ -806,6 +921,7 @@ class Queue(pulumi.CustomResource):
                
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        :param pulumi.Input[_builtins.str] queue_type: `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
         :param pulumi.Input[_builtins.int] retention_in_seconds: The retention period of messages in the queue, in seconds.
         :param pulumi.Input[_builtins.str] state: The current state of the queue.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
@@ -825,11 +941,13 @@ class Queue(pulumi.CustomResource):
         __props__.__dict__["dead_letter_queue_delivery_count"] = dead_letter_queue_delivery_count
         __props__.__dict__["defined_tags"] = defined_tags
         __props__.__dict__["display_name"] = display_name
+        __props__.__dict__["fifo_config"] = fifo_config
         __props__.__dict__["freeform_tags"] = freeform_tags
         __props__.__dict__["lifecycle_details"] = lifecycle_details
         __props__.__dict__["messages_endpoint"] = messages_endpoint
         __props__.__dict__["purge_trigger"] = purge_trigger
         __props__.__dict__["purge_type"] = purge_type
+        __props__.__dict__["queue_type"] = queue_type
         __props__.__dict__["retention_in_seconds"] = retention_in_seconds
         __props__.__dict__["state"] = state
         __props__.__dict__["system_tags"] = system_tags
@@ -849,11 +967,13 @@ class Queue(pulumi.CustomResource):
             dead_letter_queue_delivery_count: pulumi.Input[Optional[_builtins.int]] = None,
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+            fifo_config: pulumi.Input[Optional[Union['QueueFifoConfigArgs', 'QueueFifoConfigArgsDict', 'outputs.QueueFifoConfig']]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
             messages_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
             purge_trigger: pulumi.Input[Optional[_builtins.int]] = None,
             purge_type: pulumi.Input[Optional[_builtins.str]] = None,
+            queue_type: pulumi.Input[Optional[_builtins.str]] = None,
             retention_in_seconds: pulumi.Input[Optional[_builtins.int]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
             system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -869,11 +989,13 @@ class Queue(pulumi.CustomResource):
         __props__["deadLetterQueueDeliveryCount"] = dead_letter_queue_delivery_count
         __props__["definedTags"] = defined_tags
         __props__["displayName"] = display_name
+        __props__["fifoConfig"] = fifo_config
         __props__["freeformTags"] = freeform_tags
         __props__["lifecycleDetails"] = lifecycle_details
         __props__["messagesEndpoint"] = messages_endpoint
         __props__["purgeTrigger"] = purge_trigger
         __props__["purgeType"] = purge_type
+        __props__["queueType"] = queue_type
         __props__["retentionInSeconds"] = retention_in_seconds
         __props__["state"] = state
         __props__["systemTags"] = system_tags
@@ -887,7 +1009,7 @@ class Queue(pulumi.CustomResource):
     @pulumi.getter
     def capabilities(self) -> pulumi.Output[Sequence['outputs.QueueCapability']]:
         """
-        (Updatable) The capability to add on the queue
+        (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
         """
         return pulumi.get(self, "capabilities")
 
@@ -940,6 +1062,14 @@ class Queue(pulumi.CustomResource):
         return pulumi.get(self, "display_name")
 
     @_builtins.property
+    @pulumi.getter(name="fifoConfig")
+    def fifo_config(self) -> pulumi.Output['outputs.QueueFifoConfig']:
+        """
+        FIFO-specific configuration for `queue_type = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
+        """
+        return pulumi.get(self, "fifo_config")
+
+    @_builtins.property
     @pulumi.getter(name="freeformTags")
     def freeform_tags(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
@@ -981,6 +1111,14 @@ class Queue(pulumi.CustomResource):
         Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         """
         return pulumi.get(self, "purge_type")
+
+    @_builtins.property
+    @pulumi.getter(name="queueType")
+    def queue_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+        """
+        return pulumi.get(self, "queue_type")
 
     @_builtins.property
     @pulumi.getter(name="retentionInSeconds")

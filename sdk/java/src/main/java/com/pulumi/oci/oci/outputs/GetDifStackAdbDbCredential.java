@@ -10,11 +10,19 @@ import java.util.Objects;
 
 @CustomType
 public final class GetDifStackAdbDbCredential {
+    /**
+     * @return OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+     * 
+     */
     private String secretId;
     private String userName;
     private String userType;
 
     private GetDifStackAdbDbCredential() {}
+    /**
+     * @return OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+     * 
+     */
     public String secretId() {
         return this.secretId;
     }

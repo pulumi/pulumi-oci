@@ -18,9 +18,17 @@ public final class GetDifStacksFilterArgs extends com.pulumi.resources.ResourceA
 
     public static final GetDifStacksFilterArgs Empty = new GetDifStacksFilterArgs();
 
+    /**
+     * Name of the environment variable.
+     * 
+     */
     @Import(name="name", required=true)
     private Output<String> name;
 
+    /**
+     * @return Name of the environment variable.
+     * 
+     */
     public Output<String> name() {
         return this.name;
     }
@@ -65,11 +73,23 @@ public final class GetDifStacksFilterArgs extends com.pulumi.resources.ResourceA
             $ = new GetDifStacksFilterArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param name Name of the environment variable.
+         * 
+         * @return builder
+         * 
+         */
         public Builder name(Output<String> name) {
             $.name = name;
             return this;
         }
 
+        /**
+         * @param name Name of the environment variable.
+         * 
+         * @return builder
+         * 
+         */
         public Builder name(String name) {
             return name(Output.of(name));
         }

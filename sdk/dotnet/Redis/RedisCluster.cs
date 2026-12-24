@@ -85,6 +85,12 @@ namespace Pulumi.Oci.Redis
         public Output<string> DiscoveryEndpointIpAddress { get; private set; } = null!;
 
         /// <summary>
+        /// The private IPv6 address of the API endpoint for sharded cluster discovery.
+        /// </summary>
+        [Output("discoveryEndpointIpv6address")]
+        public Output<string> DiscoveryEndpointIpv6address { get; private set; } = null!;
+
+        /// <summary>
         /// The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
         /// </summary>
         [Output("discoveryFqdn")]
@@ -157,6 +163,12 @@ namespace Pulumi.Oci.Redis
         public Output<string> PrimaryEndpointIpAddress { get; private set; } = null!;
 
         /// <summary>
+        /// The private IPv6 address of the API endpoint for the cluster's primary node.
+        /// </summary>
+        [Output("primaryEndpointIpv6address")]
+        public Output<string> PrimaryEndpointIpv6address { get; private set; } = null!;
+
+        /// <summary>
         /// The fully qualified domain name (FQDN) of the API endpoint for the cluster's primary node.
         /// </summary>
         [Output("primaryFqdn")]
@@ -167,6 +179,12 @@ namespace Pulumi.Oci.Redis
         /// </summary>
         [Output("replicasEndpointIpAddress")]
         public Output<string> ReplicasEndpointIpAddress { get; private set; } = null!;
+
+        /// <summary>
+        /// The private IPv6 address of the API endpoint for the cluster's replica nodes.
+        /// </summary>
+        [Output("replicasEndpointIpv6address")]
+        public Output<string> ReplicasEndpointIpv6address { get; private set; } = null!;
 
         /// <summary>
         /// The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica nodes.
@@ -457,6 +475,12 @@ namespace Pulumi.Oci.Redis
         public Input<string>? DiscoveryEndpointIpAddress { get; set; }
 
         /// <summary>
+        /// The private IPv6 address of the API endpoint for sharded cluster discovery.
+        /// </summary>
+        [Input("discoveryEndpointIpv6address")]
+        public Input<string>? DiscoveryEndpointIpv6address { get; set; }
+
+        /// <summary>
         /// The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
         /// </summary>
         [Input("discoveryFqdn")]
@@ -547,6 +571,12 @@ namespace Pulumi.Oci.Redis
         public Input<string>? PrimaryEndpointIpAddress { get; set; }
 
         /// <summary>
+        /// The private IPv6 address of the API endpoint for the cluster's primary node.
+        /// </summary>
+        [Input("primaryEndpointIpv6address")]
+        public Input<string>? PrimaryEndpointIpv6address { get; set; }
+
+        /// <summary>
         /// The fully qualified domain name (FQDN) of the API endpoint for the cluster's primary node.
         /// </summary>
         [Input("primaryFqdn")]
@@ -557,6 +587,12 @@ namespace Pulumi.Oci.Redis
         /// </summary>
         [Input("replicasEndpointIpAddress")]
         public Input<string>? ReplicasEndpointIpAddress { get; set; }
+
+        /// <summary>
+        /// The private IPv6 address of the API endpoint for the cluster's replica nodes.
+        /// </summary>
+        [Input("replicasEndpointIpv6address")]
+        public Input<string>? ReplicasEndpointIpv6address { get; set; }
 
         /// <summary>
         /// The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica nodes.

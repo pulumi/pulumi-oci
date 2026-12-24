@@ -68,6 +68,10 @@ export interface GetOpensearchClusterPipelineResult {
      */
     readonly id: string;
     /**
+     * Specifies logging configuration for the given cluster or pipeline
+     */
+    readonly loggingConfigs: outputs.Opensearch.GetOpensearchClusterPipelineLoggingConfig[];
+    /**
      * The amount of memory in GB, for each pipeline node.
      */
     readonly memoryGb: number;

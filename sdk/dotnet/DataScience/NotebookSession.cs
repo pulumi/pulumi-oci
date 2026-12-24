@@ -68,6 +68,24 @@ namespace Pulumi.Oci.DataScience
     ///             },
     ///             PrivateEndpointId = testPrivateEndpoint.Id,
     ///         },
+    ///         NotebookSessionIngressConfigDetails = new Oci.DataScience.Inputs.NotebookSessionNotebookSessionIngressConfigDetailsArgs
+    ///         {
+    ///             PortMappings = new[]
+    ///             {
+    ///                 new Oci.DataScience.Inputs.NotebookSessionNotebookSessionIngressConfigDetailsPortMappingArgs
+    ///                 {
+    ///                     Port = notebookSessionNotebookSessionIngressConfigDetailsPortMappingsPort,
+    ///                     Route = notebookSessionNotebookSessionIngressConfigDetailsPortMappingsRoute,
+    ///                 },
+    ///             },
+    ///             SshUsers = new[]
+    ///             {
+    ///                 new Oci.DataScience.Inputs.NotebookSessionNotebookSessionIngressConfigDetailsSshUserArgs
+    ///                 {
+    ///                     PubKey = notebookSessionNotebookSessionIngressConfigDetailsSshUsersPubKey,
+    ///                 },
+    ///             },
+    ///         },
     ///         NotebookSessionRuntimeConfigDetails = new Oci.DataScience.Inputs.NotebookSessionNotebookSessionRuntimeConfigDetailsArgs
     ///         {
     ///             CustomEnvironmentVariables = notebookSessionNotebookSessionRuntimeConfigDetailsCustomEnvironmentVariables,
@@ -159,6 +177,12 @@ namespace Pulumi.Oci.DataScience
         /// </summary>
         [Output("notebookSessionConfigurationDetails")]
         public Output<Outputs.NotebookSessionNotebookSessionConfigurationDetails> NotebookSessionConfigurationDetails { get; private set; } = null!;
+
+        /// <summary>
+        /// (Updatable) Notebook Session Ingress configuration details.
+        /// </summary>
+        [Output("notebookSessionIngressConfigDetails")]
+        public Output<Outputs.NotebookSessionNotebookSessionIngressConfigDetails> NotebookSessionIngressConfigDetails { get; private set; } = null!;
 
         /// <summary>
         /// (Updatable) Notebook Session runtime configuration details.
@@ -294,6 +318,12 @@ namespace Pulumi.Oci.DataScience
         public Input<Inputs.NotebookSessionNotebookSessionConfigurationDetailsArgs>? NotebookSessionConfigurationDetails { get; set; }
 
         /// <summary>
+        /// (Updatable) Notebook Session Ingress configuration details.
+        /// </summary>
+        [Input("notebookSessionIngressConfigDetails")]
+        public Input<Inputs.NotebookSessionNotebookSessionIngressConfigDetailsArgs>? NotebookSessionIngressConfigDetails { get; set; }
+
+        /// <summary>
         /// (Updatable) Notebook Session runtime configuration details.
         /// </summary>
         [Input("notebookSessionRuntimeConfigDetails")]
@@ -393,6 +423,12 @@ namespace Pulumi.Oci.DataScience
         /// </summary>
         [Input("notebookSessionConfigurationDetails")]
         public Input<Inputs.NotebookSessionNotebookSessionConfigurationDetailsGetArgs>? NotebookSessionConfigurationDetails { get; set; }
+
+        /// <summary>
+        /// (Updatable) Notebook Session Ingress configuration details.
+        /// </summary>
+        [Input("notebookSessionIngressConfigDetails")]
+        public Input<Inputs.NotebookSessionNotebookSessionIngressConfigDetailsGetArgs>? NotebookSessionIngressConfigDetails { get; set; }
 
         /// <summary>
         /// (Updatable) Notebook Session runtime configuration details.

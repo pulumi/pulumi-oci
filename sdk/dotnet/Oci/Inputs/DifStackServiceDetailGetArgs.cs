@@ -37,7 +37,7 @@ namespace Pulumi.Oci.Oci.Inputs
         public Input<string>? DisplayName { get; set; }
 
         /// <summary>
-        /// ID for the service instance.
+        /// Logical identifier of the PostgreSql DB System within the stack.
         /// </summary>
         [Input("instanceId")]
         public Input<string>? InstanceId { get; set; }
@@ -49,7 +49,7 @@ namespace Pulumi.Oci.Oci.Inputs
         public Input<string>? ServiceId { get; set; }
 
         /// <summary>
-        /// name of the cloud service
+        /// Supported service name.
         /// </summary>
         [Input("serviceType")]
         public Input<string>? ServiceType { get; set; }
@@ -61,7 +61,7 @@ namespace Pulumi.Oci.Oci.Inputs
         public Input<string>? ServiceUrl { get; set; }
 
         /// <summary>
-        /// state of the service
+        /// Oracle Cloud Infrastructure Cache user status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

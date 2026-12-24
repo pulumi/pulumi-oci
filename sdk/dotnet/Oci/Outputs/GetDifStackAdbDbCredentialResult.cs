@@ -13,6 +13,9 @@ namespace Pulumi.Oci.Oci.Outputs
     [OutputType]
     public sealed class GetDifStackAdbDbCredentialResult
     {
+        /// <summary>
+        /// OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        /// </summary>
         public readonly string SecretId;
         public readonly string UserName;
         public readonly string UserType;

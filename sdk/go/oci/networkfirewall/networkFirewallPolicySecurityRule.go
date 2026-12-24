@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -26,7 +26,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/networkfirewall"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/networkfirewall"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -46,6 +46,9 @@ import (
 //				NetworkFirewallPolicyId: pulumi.Any(testNetworkFirewallPolicy.Id),
 //				Description:             pulumi.Any(networkFirewallPolicySecurityRuleDescription),
 //				Inspection:              pulumi.Any(networkFirewallPolicySecurityRuleInspection),
+//				InspectionProfiles: &networkfirewall.NetworkFirewallPolicySecurityRuleInspectionProfilesArgs{
+//					UrlFilteringProfileName: pulumi.Any(testNetworkFirewallPolicyProfileUrlFiltering.Name),
+//				},
 //				Positions: networkfirewall.NetworkFirewallPolicySecurityRulePositionArray{
 //					&networkfirewall.NetworkFirewallPolicySecurityRulePositionArgs{
 //						AfterRule:  pulumi.Any(networkFirewallPolicySecurityRulePositionAfterRule),
@@ -86,6 +89,8 @@ type NetworkFirewallPolicySecurityRule struct {
 	// * INTRUSION_DETECTION - Intrusion detection.
 	// * INTRUSION_PREVENTION - Intrusion detection and prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
 	Inspection pulumi.StringPtrOutput `pulumi:"inspection"`
+	// (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+	InspectionProfiles NetworkFirewallPolicySecurityRuleInspectionProfilesOutput `pulumi:"inspectionProfiles"`
 	// Name for the Security rule, must be unique within the policy.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Unique Network Firewall Policy identifier
@@ -150,6 +155,8 @@ type networkFirewallPolicySecurityRuleState struct {
 	// * INTRUSION_DETECTION - Intrusion detection.
 	// * INTRUSION_PREVENTION - Intrusion detection and prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
 	Inspection *string `pulumi:"inspection"`
+	// (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+	InspectionProfiles *NetworkFirewallPolicySecurityRuleInspectionProfiles `pulumi:"inspectionProfiles"`
 	// Name for the Security rule, must be unique within the policy.
 	Name *string `pulumi:"name"`
 	// Unique Network Firewall Policy identifier
@@ -176,6 +183,8 @@ type NetworkFirewallPolicySecurityRuleState struct {
 	// * INTRUSION_DETECTION - Intrusion detection.
 	// * INTRUSION_PREVENTION - Intrusion detection and prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
 	Inspection pulumi.StringPtrInput
+	// (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+	InspectionProfiles NetworkFirewallPolicySecurityRuleInspectionProfilesPtrInput
 	// Name for the Security rule, must be unique within the policy.
 	Name pulumi.StringPtrInput
 	// Unique Network Firewall Policy identifier
@@ -212,6 +221,8 @@ type networkFirewallPolicySecurityRuleArgs struct {
 	// * INTRUSION_DETECTION - Intrusion detection.
 	// * INTRUSION_PREVENTION - Intrusion detection and prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
 	Inspection *string `pulumi:"inspection"`
+	// (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+	InspectionProfiles *NetworkFirewallPolicySecurityRuleInspectionProfiles `pulumi:"inspectionProfiles"`
 	// Name for the Security rule, must be unique within the policy.
 	Name *string `pulumi:"name"`
 	// Unique Network Firewall Policy identifier
@@ -237,6 +248,8 @@ type NetworkFirewallPolicySecurityRuleArgs struct {
 	// * INTRUSION_DETECTION - Intrusion detection.
 	// * INTRUSION_PREVENTION - Intrusion detection and prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
 	Inspection pulumi.StringPtrInput
+	// (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+	InspectionProfiles NetworkFirewallPolicySecurityRuleInspectionProfilesPtrInput
 	// Name for the Security rule, must be unique within the policy.
 	Name pulumi.StringPtrInput
 	// Unique Network Firewall Policy identifier
@@ -359,6 +372,13 @@ func (o NetworkFirewallPolicySecurityRuleOutput) Description() pulumi.StringPtrO
 // * INTRUSION_PREVENTION - Intrusion detection and prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
 func (o NetworkFirewallPolicySecurityRuleOutput) Inspection() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NetworkFirewallPolicySecurityRule) pulumi.StringPtrOutput { return v.Inspection }).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+func (o NetworkFirewallPolicySecurityRuleOutput) InspectionProfiles() NetworkFirewallPolicySecurityRuleInspectionProfilesOutput {
+	return o.ApplyT(func(v *NetworkFirewallPolicySecurityRule) NetworkFirewallPolicySecurityRuleInspectionProfilesOutput {
+		return v.InspectionProfiles
+	}).(NetworkFirewallPolicySecurityRuleInspectionProfilesOutput)
 }
 
 // Name for the Security rule, must be unique within the policy.

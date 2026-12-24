@@ -7,6 +7,8 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.oci.inputs.DifStackOkeComponentValueOverrideArgs;
+import com.pulumi.oci.oci.inputs.DifStackOkeHelmChartDetailArgs;
+import com.pulumi.oci.oci.inputs.DifStackOkeNewOkeDetailsArgs;
 import com.pulumi.oci.oci.inputs.DifStackOkeSecretArgs;
 import java.lang.String;
 import java.util.List;
@@ -20,18 +22,33 @@ public final class DifStackOkeArgs extends com.pulumi.resources.ResourceArgs {
     public static final DifStackOkeArgs Empty = new DifStackOkeArgs();
 
     /**
-     * OCID of existing OKE cluster.
+     * Helm deployment action (`CREATE` or `DELETE`). Required when `helmChartDetails` is provided; omit both for a non-Helm deployment.
      * 
      */
-    @Import(name="clusterId", required=true)
-    private Output<String> clusterId;
+    @Import(name="action")
+    private @Nullable Output<String> action;
 
     /**
-     * @return OCID of existing OKE cluster.
+     * @return Helm deployment action (`CREATE` or `DELETE`). Required when `helmChartDetails` is provided; omit both for a non-Helm deployment.
      * 
      */
-    public Output<String> clusterId() {
-        return this.clusterId;
+    public Optional<Output<String>> action() {
+        return Optional.ofNullable(this.action);
+    }
+
+    /**
+     * OCID of existing OKE cluster. Required when newOkeDetails is not provided.
+     * 
+     */
+    @Import(name="clusterId")
+    private @Nullable Output<String> clusterId;
+
+    /**
+     * @return OCID of existing OKE cluster. Required when newOkeDetails is not provided.
+     * 
+     */
+    public Optional<Output<String>> clusterId() {
+        return Optional.ofNullable(this.clusterId);
     }
 
     /**
@@ -47,6 +64,21 @@ public final class DifStackOkeArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<List<DifStackOkeComponentValueOverrideArgs>>> componentValueOverrides() {
         return Optional.ofNullable(this.componentValueOverrides);
+    }
+
+    /**
+     * Independent Helm releases. Required when `action` is provided. Release names must be unique.
+     * 
+     */
+    @Import(name="helmChartDetails")
+    private @Nullable Output<List<DifStackOkeHelmChartDetailArgs>> helmChartDetails;
+
+    /**
+     * @return Independent Helm releases. Required when `action` is provided. Release names must be unique.
+     * 
+     */
+    public Optional<Output<List<DifStackOkeHelmChartDetailArgs>>> helmChartDetails() {
+        return Optional.ofNullable(this.helmChartDetails);
     }
 
     /**
@@ -95,6 +127,21 @@ public final class DifStackOkeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * (Updatable) Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+     * 
+     */
+    @Import(name="newOkeDetails")
+    private @Nullable Output<DifStackOkeNewOkeDetailsArgs> newOkeDetails;
+
+    /**
+     * @return (Updatable) Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+     * 
+     */
+    public Optional<Output<DifStackOkeNewOkeDetailsArgs>> newOkeDetails() {
+        return Optional.ofNullable(this.newOkeDetails);
+    }
+
+    /**
      * List of kubernetes secrets to create or update in the namespace-name of the target cluster. Each entry source secret values from OCI vault.
      * 
      */
@@ -112,11 +159,14 @@ public final class DifStackOkeArgs extends com.pulumi.resources.ResourceArgs {
     private DifStackOkeArgs() {}
 
     private DifStackOkeArgs(DifStackOkeArgs $) {
+        this.action = $.action;
         this.clusterId = $.clusterId;
         this.componentValueOverrides = $.componentValueOverrides;
+        this.helmChartDetails = $.helmChartDetails;
         this.instanceId = $.instanceId;
         this.manifestObjectStoragePath = $.manifestObjectStoragePath;
         this.namespaceName = $.namespaceName;
+        this.newOkeDetails = $.newOkeDetails;
         this.secrets = $.secrets;
     }
 
@@ -139,18 +189,39 @@ public final class DifStackOkeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterId OCID of existing OKE cluster.
+         * @param action Helm deployment action (`CREATE` or `DELETE`). Required when `helmChartDetails` is provided; omit both for a non-Helm deployment.
          * 
          * @return builder
          * 
          */
-        public Builder clusterId(Output<String> clusterId) {
+        public Builder action(@Nullable Output<String> action) {
+            $.action = action;
+            return this;
+        }
+
+        /**
+         * @param action Helm deployment action (`CREATE` or `DELETE`). Required when `helmChartDetails` is provided; omit both for a non-Helm deployment.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder action(String action) {
+            return action(Output.of(action));
+        }
+
+        /**
+         * @param clusterId OCID of existing OKE cluster. Required when newOkeDetails is not provided.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder clusterId(@Nullable Output<String> clusterId) {
             $.clusterId = clusterId;
             return this;
         }
 
         /**
-         * @param clusterId OCID of existing OKE cluster.
+         * @param clusterId OCID of existing OKE cluster. Required when newOkeDetails is not provided.
          * 
          * @return builder
          * 
@@ -188,6 +259,37 @@ public final class DifStackOkeArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder componentValueOverrides(DifStackOkeComponentValueOverrideArgs... componentValueOverrides) {
             return componentValueOverrides(List.of(componentValueOverrides));
+        }
+
+        /**
+         * @param helmChartDetails Independent Helm releases. Required when `action` is provided. Release names must be unique.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder helmChartDetails(@Nullable Output<List<DifStackOkeHelmChartDetailArgs>> helmChartDetails) {
+            $.helmChartDetails = helmChartDetails;
+            return this;
+        }
+
+        /**
+         * @param helmChartDetails Independent Helm releases. Required when `action` is provided. Release names must be unique.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder helmChartDetails(List<DifStackOkeHelmChartDetailArgs> helmChartDetails) {
+            return helmChartDetails(Output.of(helmChartDetails));
+        }
+
+        /**
+         * @param helmChartDetails Independent Helm releases. Required when `action` is provided. Release names must be unique.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder helmChartDetails(DifStackOkeHelmChartDetailArgs... helmChartDetails) {
+            return helmChartDetails(List.of(helmChartDetails));
         }
 
         /**
@@ -254,6 +356,27 @@ public final class DifStackOkeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param newOkeDetails (Updatable) Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder newOkeDetails(@Nullable Output<DifStackOkeNewOkeDetailsArgs> newOkeDetails) {
+            $.newOkeDetails = newOkeDetails;
+            return this;
+        }
+
+        /**
+         * @param newOkeDetails (Updatable) Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder newOkeDetails(DifStackOkeNewOkeDetailsArgs newOkeDetails) {
+            return newOkeDetails(Output.of(newOkeDetails));
+        }
+
+        /**
          * @param secrets List of kubernetes secrets to create or update in the namespace-name of the target cluster. Each entry source secret values from OCI vault.
          * 
          * @return builder
@@ -285,9 +408,6 @@ public final class DifStackOkeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         public DifStackOkeArgs build() {
-            if ($.clusterId == null) {
-                throw new MissingRequiredPropertyException("DifStackOkeArgs", "clusterId");
-            }
             if ($.instanceId == null) {
                 throw new MissingRequiredPropertyException("DifStackOkeArgs", "instanceId");
             }

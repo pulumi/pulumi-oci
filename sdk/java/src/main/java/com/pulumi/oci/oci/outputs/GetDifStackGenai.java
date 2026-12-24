@@ -29,7 +29,7 @@ public final class GetDifStackGenai {
      */
     private List<GetDifStackGenaiEndpoint> endpoints;
     /**
-     * @return ID for the service instance.
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     private String instanceId;
@@ -67,7 +67,7 @@ public final class GetDifStackGenai {
         return this.endpoints;
     }
     /**
-     * @return ID for the service instance.
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     public String instanceId() {

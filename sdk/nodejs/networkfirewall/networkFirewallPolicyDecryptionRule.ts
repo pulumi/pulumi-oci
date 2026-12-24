@@ -28,7 +28,10 @@ import * as utilities from "../utilities";
  *     action: networkFirewallPolicyDecryptionRuleAction,
  *     condition: {
  *         destinationAddresses: networkFirewallPolicyDecryptionRuleConditionDestinationAddress,
+ *         predefinedUrlCategories: networkFirewallPolicyDecryptionRuleConditionPredefinedUrlCategory,
+ *         services: networkFirewallPolicyDecryptionRuleConditionServices,
  *         sourceAddresses: networkFirewallPolicyDecryptionRuleConditionSourceAddress,
+ *         urls: networkFirewallPolicyDecryptionRuleConditionUrl,
  *     },
  *     networkFirewallPolicyId: testNetworkFirewallPolicy.id,
  *     description: networkFirewallPolicyDecryptionRuleDescription,

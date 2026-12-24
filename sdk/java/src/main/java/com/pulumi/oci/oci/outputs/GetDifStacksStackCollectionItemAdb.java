@@ -6,6 +6,7 @@ package com.pulumi.oci.oci.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.oci.outputs.GetDifStacksStackCollectionItemAdbDbCredential;
+import com.pulumi.oci.oci.outputs.GetDifStacksStackCollectionItemAdbExternalDataLake;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
@@ -15,7 +16,7 @@ import java.util.Objects;
 @CustomType
 public final class GetDifStacksStackCollectionItemAdb {
     /**
-     * @return The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for admin password.
+     * @return The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
      * 
      */
     private String adminPasswordId;
@@ -27,7 +28,7 @@ public final class GetDifStacksStackCollectionItemAdb {
     private Integer dataStorageSizeInTbs;
     private List<GetDifStacksStackCollectionItemAdbDbCredential> dbCredentials;
     /**
-     * @return A valid Oracle Database version for Autonomous Database.
+     * @return PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
      * 
      */
     private String dbVersion;
@@ -42,7 +43,12 @@ public final class GetDifStacksStackCollectionItemAdb {
      */
     private Integer ecpu;
     /**
-     * @return ID for the service instance.
+     * @return Details of the bring your own object-storage bucket.
+     * 
+     */
+    private List<GetDifStacksStackCollectionItemAdbExternalDataLake> externalDataLakes;
+    /**
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     private String instanceId;
@@ -57,7 +63,7 @@ public final class GetDifStacksStackCollectionItemAdb {
      */
     private Boolean isPublic;
     /**
-     * @return The OCID of the subnet of the GGCS deployment&#39;s private endpoint.
+     * @return OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
      * 
      */
     private String subnetId;
@@ -69,7 +75,7 @@ public final class GetDifStacksStackCollectionItemAdb {
 
     private GetDifStacksStackCollectionItemAdb() {}
     /**
-     * @return The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for admin password.
+     * @return The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
      * 
      */
     public String adminPasswordId() {
@@ -89,7 +95,7 @@ public final class GetDifStacksStackCollectionItemAdb {
         return this.dbCredentials;
     }
     /**
-     * @return A valid Oracle Database version for Autonomous Database.
+     * @return PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
      * 
      */
     public String dbVersion() {
@@ -110,7 +116,14 @@ public final class GetDifStacksStackCollectionItemAdb {
         return this.ecpu;
     }
     /**
-     * @return ID for the service instance.
+     * @return Details of the bring your own object-storage bucket.
+     * 
+     */
+    public List<GetDifStacksStackCollectionItemAdbExternalDataLake> externalDataLakes() {
+        return this.externalDataLakes;
+    }
+    /**
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     public String instanceId() {
@@ -131,7 +144,7 @@ public final class GetDifStacksStackCollectionItemAdb {
         return this.isPublic;
     }
     /**
-     * @return The OCID of the subnet of the GGCS deployment&#39;s private endpoint.
+     * @return OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
      * 
      */
     public String subnetId() {
@@ -161,6 +174,7 @@ public final class GetDifStacksStackCollectionItemAdb {
         private String dbVersion;
         private String dbWorkload;
         private Integer ecpu;
+        private List<GetDifStacksStackCollectionItemAdbExternalDataLake> externalDataLakes;
         private String instanceId;
         private Boolean isMtlsConnectionRequired;
         private Boolean isPublic;
@@ -176,6 +190,7 @@ public final class GetDifStacksStackCollectionItemAdb {
     	      this.dbVersion = defaults.dbVersion;
     	      this.dbWorkload = defaults.dbWorkload;
     	      this.ecpu = defaults.ecpu;
+    	      this.externalDataLakes = defaults.externalDataLakes;
     	      this.instanceId = defaults.instanceId;
     	      this.isMtlsConnectionRequired = defaults.isMtlsConnectionRequired;
     	      this.isPublic = defaults.isPublic;
@@ -243,6 +258,17 @@ public final class GetDifStacksStackCollectionItemAdb {
             return this;
         }
         @CustomType.Setter
+        public Builder externalDataLakes(List<GetDifStacksStackCollectionItemAdbExternalDataLake> externalDataLakes) {
+            if (externalDataLakes == null) {
+              throw new MissingRequiredPropertyException("GetDifStacksStackCollectionItemAdb", "externalDataLakes");
+            }
+            this.externalDataLakes = externalDataLakes;
+            return this;
+        }
+        public Builder externalDataLakes(GetDifStacksStackCollectionItemAdbExternalDataLake... externalDataLakes) {
+            return externalDataLakes(List.of(externalDataLakes));
+        }
+        @CustomType.Setter
         public Builder instanceId(String instanceId) {
             if (instanceId == null) {
               throw new MissingRequiredPropertyException("GetDifStacksStackCollectionItemAdb", "instanceId");
@@ -291,6 +317,7 @@ public final class GetDifStacksStackCollectionItemAdb {
             _resultValue.dbVersion = dbVersion;
             _resultValue.dbWorkload = dbWorkload;
             _resultValue.ecpu = ecpu;
+            _resultValue.externalDataLakes = externalDataLakes;
             _resultValue.instanceId = instanceId;
             _resultValue.isMtlsConnectionRequired = isMtlsConnectionRequired;
             _resultValue.isPublic = isPublic;

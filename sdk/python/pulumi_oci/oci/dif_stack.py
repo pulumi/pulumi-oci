@@ -28,16 +28,24 @@ class DifStackArgs:
                  adbs: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackAdbArgs']]]] = None,
                  add_service_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  aidataplatforms: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackAidataplatformArgs']]]] = None,
+                 archive_bucket_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 caches: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackCacheArgs']]]] = None,
                  dataflows: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackDataflowArgs']]]] = None,
+                 dataintegrations: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackDataintegrationArgs']]]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  deploy_artifacts_trigger: pulumi.Input[Optional[_builtins.int]] = None,
+                 enterpriseais: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackEnterpriseaiArgs']]]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  genais: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackGenaiArgs']]]] = None,
                  ggcs: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackGgcArgs']]]] = None,
+                 managedkafkas: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackManagedkafkaArgs']]]] = None,
                  notification_email: pulumi.Input[Optional[_builtins.str]] = None,
                  objectstorages: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackObjectstorageArgs']]]] = None,
                  okes: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackOkeArgs']]]] = None,
                  omks: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackOmkArgs']]]] = None,
+                 opensearches: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackOpensearchArgs']]]] = None,
+                 postgresqls: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackPostgresqlArgs']]]] = None,
+                 retry_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a DifStack resource.
@@ -49,7 +57,12 @@ class DifStackArgs:
         :param pulumi.Input[Sequence[pulumi.Input['DifStackAdbArgs']]] adbs: (Updatable) ADB details if adb is included in the services.
         :param pulumi.Input[_builtins.int] add_service_trigger: (Updatable) An optional property when incremented triggers Add Service. Could be set to any integer value.
         :param pulumi.Input[Sequence[pulumi.Input['DifStackAidataplatformArgs']]] aidataplatforms: AI Data Platform Details if aidataplatform is included in services.
+        :param pulumi.Input[_builtins.str] archive_bucket_instance_id: DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+               
+               Artifact fields are submitted when `deploy_artifacts_trigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+        :param pulumi.Input[Sequence[pulumi.Input['DifStackCacheArgs']]] caches: Oracle Cloud Infrastructure Cache details if CACHE is included in services.
         :param pulumi.Input[Sequence[pulumi.Input['DifStackDataflowArgs']]] dataflows: (Updatable) DATAFLOW details if dataflow is included in the services.
+        :param pulumi.Input[Sequence[pulumi.Input['DifStackDataintegrationArgs']]] dataintegrations: DataIntegration Details if DataIntegration is included in services.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
         :param pulumi.Input[_builtins.int] deploy_artifacts_trigger: (Updatable) An optional property when incremented triggers Deploy Artifacts. Could be set to any integer value.
                
@@ -61,14 +74,29 @@ class DifStackArgs:
                - Change compartment (update compartment_id)
                - Standard update (all other updatable fields such as tags, service block parameters, etc.)
                  Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-               - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+               - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+        :param pulumi.Input[Sequence[pulumi.Input['DifStackEnterpriseaiArgs']]] enterpriseais: (Updatable) Enterprise AI details if enterpriseai is included in services.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
         :param pulumi.Input[Sequence[pulumi.Input['DifStackGenaiArgs']]] genais: (Updatable) GenAi Details if genai is included in services.
         :param pulumi.Input[Sequence[pulumi.Input['DifStackGgcArgs']]] ggcs: (Updatable) GGCS details if ggcs is included in the services.
+        :param pulumi.Input[Sequence[pulumi.Input['DifStackManagedkafkaArgs']]] managedkafkas: (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
         :param pulumi.Input[_builtins.str] notification_email: email id to which the stack notifications would be sent.
         :param pulumi.Input[Sequence[pulumi.Input['DifStackObjectstorageArgs']]] objectstorages: (Updatable) Object Storage Details if object storage is included in services.
         :param pulumi.Input[Sequence[pulumi.Input['DifStackOkeArgs']]] okes: OKE Details if oke is included in services.
         :param pulumi.Input[Sequence[pulumi.Input['DifStackOmkArgs']]] omks: OMK Details if omk is included in services.
+        :param pulumi.Input[Sequence[pulumi.Input['DifStackOpensearchArgs']]] opensearches: (Updatable) OpenSearch details if opensearch is included in services.
+        :param pulumi.Input[Sequence[pulumi.Input['DifStackPostgresqlArgs']]] postgresqls: (Updatable) PostgreSql DB System details if postgresql is included in the services.
+        :param pulumi.Input[_builtins.int] retry_trigger: (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+               
+               ** IMPORTANT **
+               - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+               - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+               - Add service (increase add_service_trigger)
+               - Deploy artifacts (increase deploy_artifacts_trigger)
+               - Change compartment (update compartment_id)
+               - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+                 Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+               - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
         :param pulumi.Input[_builtins.str] subnet_id: (Updatable) Subnet id for the Private Endpoint creation for artifact deployment.
         """
         pulumi.set(__self__, "compartment_id", compartment_id)
@@ -81,18 +109,28 @@ class DifStackArgs:
             pulumi.set(__self__, "add_service_trigger", add_service_trigger)
         if aidataplatforms is not None:
             pulumi.set(__self__, "aidataplatforms", aidataplatforms)
+        if archive_bucket_instance_id is not None:
+            pulumi.set(__self__, "archive_bucket_instance_id", archive_bucket_instance_id)
+        if caches is not None:
+            pulumi.set(__self__, "caches", caches)
         if dataflows is not None:
             pulumi.set(__self__, "dataflows", dataflows)
+        if dataintegrations is not None:
+            pulumi.set(__self__, "dataintegrations", dataintegrations)
         if defined_tags is not None:
             pulumi.set(__self__, "defined_tags", defined_tags)
         if deploy_artifacts_trigger is not None:
             pulumi.set(__self__, "deploy_artifacts_trigger", deploy_artifacts_trigger)
+        if enterpriseais is not None:
+            pulumi.set(__self__, "enterpriseais", enterpriseais)
         if freeform_tags is not None:
             pulumi.set(__self__, "freeform_tags", freeform_tags)
         if genais is not None:
             pulumi.set(__self__, "genais", genais)
         if ggcs is not None:
             pulumi.set(__self__, "ggcs", ggcs)
+        if managedkafkas is not None:
+            pulumi.set(__self__, "managedkafkas", managedkafkas)
         if notification_email is not None:
             pulumi.set(__self__, "notification_email", notification_email)
         if objectstorages is not None:
@@ -101,6 +139,12 @@ class DifStackArgs:
             pulumi.set(__self__, "okes", okes)
         if omks is not None:
             pulumi.set(__self__, "omks", omks)
+        if opensearches is not None:
+            pulumi.set(__self__, "opensearches", opensearches)
+        if postgresqls is not None:
+            pulumi.set(__self__, "postgresqls", postgresqls)
+        if retry_trigger is not None:
+            pulumi.set(__self__, "retry_trigger", retry_trigger)
         if subnet_id is not None:
             pulumi.set(__self__, "subnet_id", subnet_id)
 
@@ -189,6 +233,32 @@ class DifStackArgs:
         pulumi.set(self, "aidataplatforms", value)
 
     @_builtins.property
+    @pulumi.getter(name="archiveBucketInstanceId")
+    def archive_bucket_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+
+        Artifact fields are submitted when `deploy_artifacts_trigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+        """
+        return pulumi.get(self, "archive_bucket_instance_id")
+
+    @archive_bucket_instance_id.setter
+    def archive_bucket_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "archive_bucket_instance_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def caches(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DifStackCacheArgs']]]]:
+        """
+        Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+        """
+        return pulumi.get(self, "caches")
+
+    @caches.setter
+    def caches(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackCacheArgs']]]]):
+        pulumi.set(self, "caches", value)
+
+    @_builtins.property
     @pulumi.getter
     def dataflows(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DifStackDataflowArgs']]]]:
         """
@@ -199,6 +269,18 @@ class DifStackArgs:
     @dataflows.setter
     def dataflows(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackDataflowArgs']]]]):
         pulumi.set(self, "dataflows", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def dataintegrations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DifStackDataintegrationArgs']]]]:
+        """
+        DataIntegration Details if DataIntegration is included in services.
+        """
+        return pulumi.get(self, "dataintegrations")
+
+    @dataintegrations.setter
+    def dataintegrations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackDataintegrationArgs']]]]):
+        pulumi.set(self, "dataintegrations", value)
 
     @_builtins.property
     @pulumi.getter(name="definedTags")
@@ -226,13 +308,25 @@ class DifStackArgs:
         - Change compartment (update compartment_id)
         - Standard update (all other updatable fields such as tags, service block parameters, etc.)
           Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-        - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+        - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
         """
         return pulumi.get(self, "deploy_artifacts_trigger")
 
     @deploy_artifacts_trigger.setter
     def deploy_artifacts_trigger(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "deploy_artifacts_trigger", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enterpriseais(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DifStackEnterpriseaiArgs']]]]:
+        """
+        (Updatable) Enterprise AI details if enterpriseai is included in services.
+        """
+        return pulumi.get(self, "enterpriseais")
+
+    @enterpriseais.setter
+    def enterpriseais(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackEnterpriseaiArgs']]]]):
+        pulumi.set(self, "enterpriseais", value)
 
     @_builtins.property
     @pulumi.getter(name="freeformTags")
@@ -269,6 +363,18 @@ class DifStackArgs:
     @ggcs.setter
     def ggcs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackGgcArgs']]]]):
         pulumi.set(self, "ggcs", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def managedkafkas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DifStackManagedkafkaArgs']]]]:
+        """
+        (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+        """
+        return pulumi.get(self, "managedkafkas")
+
+    @managedkafkas.setter
+    def managedkafkas(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackManagedkafkaArgs']]]]):
+        pulumi.set(self, "managedkafkas", value)
 
     @_builtins.property
     @pulumi.getter(name="notificationEmail")
@@ -319,6 +425,52 @@ class DifStackArgs:
         pulumi.set(self, "omks", value)
 
     @_builtins.property
+    @pulumi.getter
+    def opensearches(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DifStackOpensearchArgs']]]]:
+        """
+        (Updatable) OpenSearch details if opensearch is included in services.
+        """
+        return pulumi.get(self, "opensearches")
+
+    @opensearches.setter
+    def opensearches(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackOpensearchArgs']]]]):
+        pulumi.set(self, "opensearches", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def postgresqls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DifStackPostgresqlArgs']]]]:
+        """
+        (Updatable) PostgreSql DB System details if postgresql is included in the services.
+        """
+        return pulumi.get(self, "postgresqls")
+
+    @postgresqls.setter
+    def postgresqls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackPostgresqlArgs']]]]):
+        pulumi.set(self, "postgresqls", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retryTrigger")
+    def retry_trigger(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+
+        ** IMPORTANT **
+        - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+        - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+        - Add service (increase add_service_trigger)
+        - Deploy artifacts (increase deploy_artifacts_trigger)
+        - Change compartment (update compartment_id)
+        - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+          Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+        - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+        """
+        return pulumi.get(self, "retry_trigger")
+
+    @retry_trigger.setter
+    def retry_trigger(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "retry_trigger", value)
+
+    @_builtins.property
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -337,19 +489,27 @@ class _DifStackState:
                  adbs: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackAdbArgs']]]] = None,
                  add_service_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  aidataplatforms: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackAidataplatformArgs']]]] = None,
+                 archive_bucket_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 caches: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackCacheArgs']]]] = None,
                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dataflows: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackDataflowArgs']]]] = None,
+                 dataintegrations: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackDataintegrationArgs']]]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  deploy_artifacts_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 enterpriseais: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackEnterpriseaiArgs']]]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  genais: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackGenaiArgs']]]] = None,
                  ggcs: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackGgcArgs']]]] = None,
                  lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
+                 managedkafkas: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackManagedkafkaArgs']]]] = None,
                  notification_email: pulumi.Input[Optional[_builtins.str]] = None,
                  objectstorages: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackObjectstorageArgs']]]] = None,
                  okes: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackOkeArgs']]]] = None,
                  omks: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackOmkArgs']]]] = None,
+                 opensearches: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackOpensearchArgs']]]] = None,
+                 postgresqls: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackPostgresqlArgs']]]] = None,
+                 retry_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  service_details: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackServiceDetailArgs']]]] = None,
                  services: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  stack_templates: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -364,8 +524,13 @@ class _DifStackState:
         :param pulumi.Input[Sequence[pulumi.Input['DifStackAdbArgs']]] adbs: (Updatable) ADB details if adb is included in the services.
         :param pulumi.Input[_builtins.int] add_service_trigger: (Updatable) An optional property when incremented triggers Add Service. Could be set to any integer value.
         :param pulumi.Input[Sequence[pulumi.Input['DifStackAidataplatformArgs']]] aidataplatforms: AI Data Platform Details if aidataplatform is included in services.
+        :param pulumi.Input[_builtins.str] archive_bucket_instance_id: DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+               
+               Artifact fields are submitted when `deploy_artifacts_trigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+        :param pulumi.Input[Sequence[pulumi.Input['DifStackCacheArgs']]] caches: Oracle Cloud Infrastructure Cache details if CACHE is included in services.
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment to create the Stack in.
         :param pulumi.Input[Sequence[pulumi.Input['DifStackDataflowArgs']]] dataflows: (Updatable) DATAFLOW details if dataflow is included in the services.
+        :param pulumi.Input[Sequence[pulumi.Input['DifStackDataintegrationArgs']]] dataintegrations: DataIntegration Details if DataIntegration is included in services.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
         :param pulumi.Input[_builtins.int] deploy_artifacts_trigger: (Updatable) An optional property when incremented triggers Deploy Artifacts. Could be set to any integer value.
                
@@ -377,16 +542,31 @@ class _DifStackState:
                - Change compartment (update compartment_id)
                - Standard update (all other updatable fields such as tags, service block parameters, etc.)
                  Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-               - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+               - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
         :param pulumi.Input[_builtins.str] display_name: A user-friendly name. Should be unique per compartment. Avoid entering confidential information.
+        :param pulumi.Input[Sequence[pulumi.Input['DifStackEnterpriseaiArgs']]] enterpriseais: (Updatable) Enterprise AI details if enterpriseai is included in services.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
         :param pulumi.Input[Sequence[pulumi.Input['DifStackGenaiArgs']]] genais: (Updatable) GenAi Details if genai is included in services.
         :param pulumi.Input[Sequence[pulumi.Input['DifStackGgcArgs']]] ggcs: (Updatable) GGCS details if ggcs is included in the services.
         :param pulumi.Input[_builtins.str] lifecycle_details: A message that describes the current state of the Stack in more detail. For example, can be used to provide actionable information for a resource in the Failed state.
+        :param pulumi.Input[Sequence[pulumi.Input['DifStackManagedkafkaArgs']]] managedkafkas: (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
         :param pulumi.Input[_builtins.str] notification_email: email id to which the stack notifications would be sent.
         :param pulumi.Input[Sequence[pulumi.Input['DifStackObjectstorageArgs']]] objectstorages: (Updatable) Object Storage Details if object storage is included in services.
         :param pulumi.Input[Sequence[pulumi.Input['DifStackOkeArgs']]] okes: OKE Details if oke is included in services.
         :param pulumi.Input[Sequence[pulumi.Input['DifStackOmkArgs']]] omks: OMK Details if omk is included in services.
+        :param pulumi.Input[Sequence[pulumi.Input['DifStackOpensearchArgs']]] opensearches: (Updatable) OpenSearch details if opensearch is included in services.
+        :param pulumi.Input[Sequence[pulumi.Input['DifStackPostgresqlArgs']]] postgresqls: (Updatable) PostgreSql DB System details if postgresql is included in the services.
+        :param pulumi.Input[_builtins.int] retry_trigger: (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+               
+               ** IMPORTANT **
+               - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+               - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+               - Add service (increase add_service_trigger)
+               - Deploy artifacts (increase deploy_artifacts_trigger)
+               - Change compartment (update compartment_id)
+               - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+                 Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+               - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
         :param pulumi.Input[Sequence[pulumi.Input['DifStackServiceDetailArgs']]] service_details: Details of the service onboarded for the data intelligence stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] services: (Updatable) List of services to be onboarded for the stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] stack_templates: (Updatable) List of templates to be onboarded for the stack.
@@ -402,16 +582,24 @@ class _DifStackState:
             pulumi.set(__self__, "add_service_trigger", add_service_trigger)
         if aidataplatforms is not None:
             pulumi.set(__self__, "aidataplatforms", aidataplatforms)
+        if archive_bucket_instance_id is not None:
+            pulumi.set(__self__, "archive_bucket_instance_id", archive_bucket_instance_id)
+        if caches is not None:
+            pulumi.set(__self__, "caches", caches)
         if compartment_id is not None:
             pulumi.set(__self__, "compartment_id", compartment_id)
         if dataflows is not None:
             pulumi.set(__self__, "dataflows", dataflows)
+        if dataintegrations is not None:
+            pulumi.set(__self__, "dataintegrations", dataintegrations)
         if defined_tags is not None:
             pulumi.set(__self__, "defined_tags", defined_tags)
         if deploy_artifacts_trigger is not None:
             pulumi.set(__self__, "deploy_artifacts_trigger", deploy_artifacts_trigger)
         if display_name is not None:
             pulumi.set(__self__, "display_name", display_name)
+        if enterpriseais is not None:
+            pulumi.set(__self__, "enterpriseais", enterpriseais)
         if freeform_tags is not None:
             pulumi.set(__self__, "freeform_tags", freeform_tags)
         if genais is not None:
@@ -420,6 +608,8 @@ class _DifStackState:
             pulumi.set(__self__, "ggcs", ggcs)
         if lifecycle_details is not None:
             pulumi.set(__self__, "lifecycle_details", lifecycle_details)
+        if managedkafkas is not None:
+            pulumi.set(__self__, "managedkafkas", managedkafkas)
         if notification_email is not None:
             pulumi.set(__self__, "notification_email", notification_email)
         if objectstorages is not None:
@@ -428,6 +618,12 @@ class _DifStackState:
             pulumi.set(__self__, "okes", okes)
         if omks is not None:
             pulumi.set(__self__, "omks", omks)
+        if opensearches is not None:
+            pulumi.set(__self__, "opensearches", opensearches)
+        if postgresqls is not None:
+            pulumi.set(__self__, "postgresqls", postgresqls)
+        if retry_trigger is not None:
+            pulumi.set(__self__, "retry_trigger", retry_trigger)
         if service_details is not None:
             pulumi.set(__self__, "service_details", service_details)
         if services is not None:
@@ -482,6 +678,32 @@ class _DifStackState:
         pulumi.set(self, "aidataplatforms", value)
 
     @_builtins.property
+    @pulumi.getter(name="archiveBucketInstanceId")
+    def archive_bucket_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+
+        Artifact fields are submitted when `deploy_artifacts_trigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+        """
+        return pulumi.get(self, "archive_bucket_instance_id")
+
+    @archive_bucket_instance_id.setter
+    def archive_bucket_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "archive_bucket_instance_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def caches(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DifStackCacheArgs']]]]:
+        """
+        Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+        """
+        return pulumi.get(self, "caches")
+
+    @caches.setter
+    def caches(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackCacheArgs']]]]):
+        pulumi.set(self, "caches", value)
+
+    @_builtins.property
     @pulumi.getter(name="compartmentId")
     def compartment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -504,6 +726,18 @@ class _DifStackState:
     @dataflows.setter
     def dataflows(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackDataflowArgs']]]]):
         pulumi.set(self, "dataflows", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def dataintegrations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DifStackDataintegrationArgs']]]]:
+        """
+        DataIntegration Details if DataIntegration is included in services.
+        """
+        return pulumi.get(self, "dataintegrations")
+
+    @dataintegrations.setter
+    def dataintegrations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackDataintegrationArgs']]]]):
+        pulumi.set(self, "dataintegrations", value)
 
     @_builtins.property
     @pulumi.getter(name="definedTags")
@@ -531,7 +765,7 @@ class _DifStackState:
         - Change compartment (update compartment_id)
         - Standard update (all other updatable fields such as tags, service block parameters, etc.)
           Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-        - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+        - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
         """
         return pulumi.get(self, "deploy_artifacts_trigger")
 
@@ -550,6 +784,18 @@ class _DifStackState:
     @display_name.setter
     def display_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enterpriseais(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DifStackEnterpriseaiArgs']]]]:
+        """
+        (Updatable) Enterprise AI details if enterpriseai is included in services.
+        """
+        return pulumi.get(self, "enterpriseais")
+
+    @enterpriseais.setter
+    def enterpriseais(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackEnterpriseaiArgs']]]]):
+        pulumi.set(self, "enterpriseais", value)
 
     @_builtins.property
     @pulumi.getter(name="freeformTags")
@@ -600,6 +846,18 @@ class _DifStackState:
         pulumi.set(self, "lifecycle_details", value)
 
     @_builtins.property
+    @pulumi.getter
+    def managedkafkas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DifStackManagedkafkaArgs']]]]:
+        """
+        (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+        """
+        return pulumi.get(self, "managedkafkas")
+
+    @managedkafkas.setter
+    def managedkafkas(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackManagedkafkaArgs']]]]):
+        pulumi.set(self, "managedkafkas", value)
+
+    @_builtins.property
     @pulumi.getter(name="notificationEmail")
     def notification_email(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -646,6 +904,52 @@ class _DifStackState:
     @omks.setter
     def omks(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackOmkArgs']]]]):
         pulumi.set(self, "omks", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def opensearches(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DifStackOpensearchArgs']]]]:
+        """
+        (Updatable) OpenSearch details if opensearch is included in services.
+        """
+        return pulumi.get(self, "opensearches")
+
+    @opensearches.setter
+    def opensearches(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackOpensearchArgs']]]]):
+        pulumi.set(self, "opensearches", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def postgresqls(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DifStackPostgresqlArgs']]]]:
+        """
+        (Updatable) PostgreSql DB System details if postgresql is included in the services.
+        """
+        return pulumi.get(self, "postgresqls")
+
+    @postgresqls.setter
+    def postgresqls(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DifStackPostgresqlArgs']]]]):
+        pulumi.set(self, "postgresqls", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retryTrigger")
+    def retry_trigger(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+
+        ** IMPORTANT **
+        - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+        - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+        - Add service (increase add_service_trigger)
+        - Deploy artifacts (increase deploy_artifacts_trigger)
+        - Change compartment (update compartment_id)
+        - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+          Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+        - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+        """
+        return pulumi.get(self, "retry_trigger")
+
+    @retry_trigger.setter
+    def retry_trigger(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "retry_trigger", value)
 
     @_builtins.property
     @pulumi.getter(name="serviceDetails")
@@ -753,18 +1057,26 @@ class DifStack(pulumi.CustomResource):
                  adbs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackAdbArgs', 'DifStackAdbArgsDict', 'outputs.DifStackAdb']]]]] = None,
                  add_service_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  aidataplatforms: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackAidataplatformArgs', 'DifStackAidataplatformArgsDict', 'outputs.DifStackAidataplatform']]]]] = None,
+                 archive_bucket_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 caches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackCacheArgs', 'DifStackCacheArgsDict', 'outputs.DifStackCache']]]]] = None,
                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dataflows: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackDataflowArgs', 'DifStackDataflowArgsDict', 'outputs.DifStackDataflow']]]]] = None,
+                 dataintegrations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackDataintegrationArgs', 'DifStackDataintegrationArgsDict', 'outputs.DifStackDataintegration']]]]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  deploy_artifacts_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 enterpriseais: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackEnterpriseaiArgs', 'DifStackEnterpriseaiArgsDict', 'outputs.DifStackEnterpriseai']]]]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  genais: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackGenaiArgs', 'DifStackGenaiArgsDict', 'outputs.DifStackGenai']]]]] = None,
                  ggcs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackGgcArgs', 'DifStackGgcArgsDict', 'outputs.DifStackGgc']]]]] = None,
+                 managedkafkas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackManagedkafkaArgs', 'DifStackManagedkafkaArgsDict', 'outputs.DifStackManagedkafka']]]]] = None,
                  notification_email: pulumi.Input[Optional[_builtins.str]] = None,
                  objectstorages: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackObjectstorageArgs', 'DifStackObjectstorageArgsDict', 'outputs.DifStackObjectstorage']]]]] = None,
                  okes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackOkeArgs', 'DifStackOkeArgsDict', 'outputs.DifStackOke']]]]] = None,
                  omks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackOmkArgs', 'DifStackOmkArgsDict', 'outputs.DifStackOmk']]]]] = None,
+                 opensearches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackOpensearchArgs', 'DifStackOpensearchArgsDict', 'outputs.DifStackOpensearch']]]]] = None,
+                 postgresqls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackPostgresqlArgs', 'DifStackPostgresqlArgsDict', 'outputs.DifStackPostgresql']]]]] = None,
+                 retry_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  services: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  stack_templates: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -785,8 +1097,167 @@ class DifStack(pulumi.CustomResource):
             display_name=stack_display_name,
             services=stack_services,
             stack_templates=stack_stack_templates,
+            caches=[{
+                "clusters": [{
+                    "cluster_mode": stack_cache_clusters_cluster_mode,
+                    "instance_id": test_instance["id"],
+                    "node_count": stack_cache_clusters_node_count,
+                    "node_memory_in_gbs": stack_cache_clusters_node_memory_in_gbs,
+                    "software_version": stack_cache_clusters_software_version,
+                    "subnet_id": test_subnet["id"],
+                    "config_set_details": [{
+                        "config_key": stack_cache_clusters_config_set_detail_config_key,
+                        "config_value": stack_cache_clusters_config_set_detail_config_value,
+                    }],
+                    "config_set_id": stack_cache_config_set_id,
+                    "dif_dependencies": [{
+                        "service_instance_id": test_instance["id"],
+                        "service_type": stack_cache_clusters_dif_dependencies_service_type,
+                    }],
+                    "nsg_ids": stack_cache_clusters_nsg_ids,
+                    "shard_count": stack_cache_clusters_shard_count,
+                }],
+                "users": [{
+                    "acl_string": stack_cache_users_acl_string,
+                    "authentication_mode": {
+                        "type": stack_cache_users_authentication_mode_type,
+                        "secret_id": test_secret["id"],
+                    },
+                    "instance_id": test_instance["id"],
+                    "status": stack_cache_users_status,
+                }],
+            }],
+            dataintegrations=[{
+                "instance_id": test_instance["id"],
+                "is_private_network_enabled": stack_dataintegration_is_private_network_enabled,
+                "subnet_id": test_subnet["id"],
+            }],
+            enterpriseais=[{
+                "instance_id": test_instance["id"],
+                "application": {
+                    "inbound_auth_config": {
+                        "domain_url": stack_enterpriseai_application_inbound_auth_config_domain_url,
+                        "scope": stack_enterpriseai_application_inbound_auth_config_scope,
+                        "audience": stack_enterpriseai_application_inbound_auth_config_audience,
+                    },
+                    "inbound_networking_config": {
+                        "endpoint_mode": stack_enterpriseai_application_inbound_networking_config_endpoint_mode,
+                        "private_endpoint_id": test_private_endpoint["id"],
+                    },
+                    "outbound_networking_config": {
+                        "network_mode": stack_enterpriseai_application_outbound_networking_config_network_mode,
+                        "custom_subnet_id": test_subnet["id"],
+                        "nsg_ids": stack_enterpriseai_application_outbound_networking_config_nsg_ids,
+                    },
+                    "environment_variables": [{
+                        "name": stack_enterpriseai_application_environment_variables_name,
+                        "type": stack_enterpriseai_application_environment_variables_type,
+                        "value": stack_enterpriseai_application_environment_variables_value,
+                    }],
+                    "scaling_config": {
+                        "max_replica": stack_enterpriseai_application_scaling_config_max_replica,
+                        "min_replica": stack_enterpriseai_application_scaling_config_min_replica,
+                        "scaling_type": stack_enterpriseai_application_scaling_config_scaling_type,
+                        "target_concurrency_threshold": stack_enterpriseai_application_scaling_config_target_concurrency_threshold,
+                        "target_cpu_threshold": stack_enterpriseai_application_scaling_config_target_cpu_threshold,
+                        "target_memory_threshold": stack_enterpriseai_application_scaling_config_target_memory_threshold,
+                        "target_rps_threshold": stack_enterpriseai_application_scaling_config_target_rps_threshold,
+                    },
+                    "storage_configs": [{
+                        "environment_variable_key": stack_enterpriseai_application_storage_configs_environment_variable_key,
+                        "storage_id": enterpriseai_storage_id,
+                    }],
+                },
+                "private_endpoint": {
+                    "dns_prefix": stack_enterpriseai_private_endpoint_dns_prefix,
+                    "subnet_id": test_subnet["id"],
+                    "is_allow_on_demand": stack_enterpriseai_private_endpoint_is_allow_on_demand,
+                    "nsg_ids": stack_enterpriseai_private_endpoint_nsg_ids,
+                    "resource_type": stack_enterpriseai_private_endpoint_resource_type,
+                },
+                "project": {
+                    "conversation_config": {
+                        "conversations_retention_in_hours": stack_enterpriseai_project_conversation_config_conversations_retention_in_hours,
+                        "responses_retention_in_hours": stack_enterpriseai_project_conversation_config_responses_retention_in_hours,
+                    },
+                    "long_term_memory_config": {
+                        "embedding_model_id": test_model["id"],
+                        "extraction_model_id": test_model["id"],
+                    },
+                    "short_term_memory_optimization_config": {
+                        "condenser_config_model_id": test_model["id"],
+                    },
+                },
+                "vector_store": {
+                    "data_source_type": stack_enterpriseai_vector_store_data_source_type,
+                    "enrichment_connection_id": test_connection["id"],
+                    "querying_connection_id": test_connection["id"],
+                    "refresh_schedule": stack_enterpriseai_vector_store_refresh_schedule,
+                    "schemas": stack_enterpriseai_vector_store_schemas,
+                },
+            }],
+            managedkafkas=[{
+                "access_subnets": stack_managedkafka_access_subnets,
+                "broker_shape": {
+                    "node_count": stack_managedkafka_broker_shape_node_count,
+                    "ocpu_count": stack_managedkafka_broker_shape_ocpu_count,
+                    "node_shape": stack_managedkafka_broker_shape_node_shape,
+                    "storage_size_in_gbs": stack_managedkafka_broker_shape_storage_size_in_gbs,
+                },
+                "coordination_type": stack_managedkafka_coordination_type,
+                "instance_id": test_instance["id"],
+                "kafka_version": stack_managedkafka_kafka_version,
+                "super_user_secret_id": test_secret["id"],
+            }],
+            opensearches=[{
+                "dashboard_node": {
+                    "opendashboard_node_count": stack_opensearch_dashboard_node_opendashboard_node_count,
+                    "opendashboard_node_host_memory_gb": stack_opensearch_dashboard_node_opendashboard_node_host_memory_gb,
+                    "opendashboard_node_host_ocpu_count": stack_opensearch_dashboard_node_opendashboard_node_host_ocpu_count,
+                },
+                "data_node": {
+                    "data_node_count": stack_opensearch_data_node_data_node_count,
+                    "data_node_host_memory_gb": stack_opensearch_data_node_data_node_host_memory_gb,
+                    "data_node_host_ocpu_count": stack_opensearch_data_node_data_node_host_ocpu_count,
+                    "data_node_storage_gb": stack_opensearch_data_node_data_node_storage_gb,
+                },
+                "instance_id": test_instance["id"],
+                "master_node": {
+                    "master_node_count": stack_opensearch_master_node_master_node_count,
+                    "master_node_host_memory_gb": stack_opensearch_master_node_master_node_host_memory_gb,
+                    "master_node_host_ocpu_count": stack_opensearch_master_node_master_node_host_ocpu_count,
+                },
+                "master_secret_id": test_secret["id"],
+                "subnet_id": test_subnet["id"],
+                "version": stack_opensearch_version,
+            }],
+            postgresqls=[{
+                "credentials": {
+                    "secret_id": test_secret["id"],
+                    "username": stack_postgresql_credentials_username,
+                    "secret_version": stack_postgresql_credentials_secret_version,
+                },
+                "db_version": stack_postgresql_db_version,
+                "instance_id": test_instance["id"],
+                "iops": stack_postgresql_iops,
+                "network_details": {
+                    "subnet_id": test_subnet["id"],
+                    "is_reader_endpoint_enabled": stack_postgresql_network_details_is_reader_endpoint_enabled,
+                    "nsg_ids": stack_postgresql_network_details_nsg_ids,
+                    "primary_db_endpoint_private_ip": stack_postgresql_network_details_primary_db_endpoint_private_ip,
+                },
+                "shape": stack_postgresql_shape,
+                "config_id": test_config["id"],
+                "instance_memory_size_in_gbs": stack_postgresql_instance_memory_size_in_gbs,
+                "instance_ocpu_count": stack_postgresql_instance_ocpu_count,
+                "node_count": stack_postgresql_node_count,
+                "node_details": [{
+                    "display_name": stack_postgresql_node_details_display_name,
+                    "private_ip": stack_postgresql_node_details_private_ip,
+                }],
+            }],
             adbs=[{
-                "admin_password_id": test_admin_password["id"],
+                "admin_password_id": stack_admin_password_id,
                 "data_storage_size_in_tbs": stack_adb_data_storage_size_in_tbs,
                 "db_version": stack_adb_db_version,
                 "db_workload": stack_adb_db_workload,
@@ -860,8 +1331,8 @@ class DifStack(pulumi.CustomResource):
                 "password_secret_id": test_secret["id"],
                 "subnet_id": test_subnet["id"],
                 "connections": [{
-                    "connection_name": test_connection["name"],
-                    "connection_id": test_connection["id"],
+                    "connection_name": test_connection_oci_golden_gate_connection["name"],
+                    "connection_id": test_connection_oci_golden_gate_connection["id"],
                     "dif_dependencies": [{
                         "service_instance_id": stack_dependency_instance_id,
                         "service_type": stack_ggcs_connections_dif_dependencies_service_type,
@@ -945,8 +1416,13 @@ class DifStack(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackAdbArgs', 'DifStackAdbArgsDict', 'outputs.DifStackAdb']]]] adbs: (Updatable) ADB details if adb is included in the services.
         :param pulumi.Input[_builtins.int] add_service_trigger: (Updatable) An optional property when incremented triggers Add Service. Could be set to any integer value.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackAidataplatformArgs', 'DifStackAidataplatformArgsDict', 'outputs.DifStackAidataplatform']]]] aidataplatforms: AI Data Platform Details if aidataplatform is included in services.
+        :param pulumi.Input[_builtins.str] archive_bucket_instance_id: DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+               
+               Artifact fields are submitted when `deploy_artifacts_trigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackCacheArgs', 'DifStackCacheArgsDict', 'outputs.DifStackCache']]]] caches: Oracle Cloud Infrastructure Cache details if CACHE is included in services.
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment to create the Stack in.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackDataflowArgs', 'DifStackDataflowArgsDict', 'outputs.DifStackDataflow']]]] dataflows: (Updatable) DATAFLOW details if dataflow is included in the services.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackDataintegrationArgs', 'DifStackDataintegrationArgsDict', 'outputs.DifStackDataintegration']]]] dataintegrations: DataIntegration Details if DataIntegration is included in services.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
         :param pulumi.Input[_builtins.int] deploy_artifacts_trigger: (Updatable) An optional property when incremented triggers Deploy Artifacts. Could be set to any integer value.
                
@@ -958,15 +1434,30 @@ class DifStack(pulumi.CustomResource):
                - Change compartment (update compartment_id)
                - Standard update (all other updatable fields such as tags, service block parameters, etc.)
                  Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-               - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+               - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
         :param pulumi.Input[_builtins.str] display_name: A user-friendly name. Should be unique per compartment. Avoid entering confidential information.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackEnterpriseaiArgs', 'DifStackEnterpriseaiArgsDict', 'outputs.DifStackEnterpriseai']]]] enterpriseais: (Updatable) Enterprise AI details if enterpriseai is included in services.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackGenaiArgs', 'DifStackGenaiArgsDict', 'outputs.DifStackGenai']]]] genais: (Updatable) GenAi Details if genai is included in services.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackGgcArgs', 'DifStackGgcArgsDict', 'outputs.DifStackGgc']]]] ggcs: (Updatable) GGCS details if ggcs is included in the services.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackManagedkafkaArgs', 'DifStackManagedkafkaArgsDict', 'outputs.DifStackManagedkafka']]]] managedkafkas: (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
         :param pulumi.Input[_builtins.str] notification_email: email id to which the stack notifications would be sent.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackObjectstorageArgs', 'DifStackObjectstorageArgsDict', 'outputs.DifStackObjectstorage']]]] objectstorages: (Updatable) Object Storage Details if object storage is included in services.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackOkeArgs', 'DifStackOkeArgsDict', 'outputs.DifStackOke']]]] okes: OKE Details if oke is included in services.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackOmkArgs', 'DifStackOmkArgsDict', 'outputs.DifStackOmk']]]] omks: OMK Details if omk is included in services.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackOpensearchArgs', 'DifStackOpensearchArgsDict', 'outputs.DifStackOpensearch']]]] opensearches: (Updatable) OpenSearch details if opensearch is included in services.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackPostgresqlArgs', 'DifStackPostgresqlArgsDict', 'outputs.DifStackPostgresql']]]] postgresqls: (Updatable) PostgreSql DB System details if postgresql is included in the services.
+        :param pulumi.Input[_builtins.int] retry_trigger: (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+               
+               ** IMPORTANT **
+               - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+               - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+               - Add service (increase add_service_trigger)
+               - Deploy artifacts (increase deploy_artifacts_trigger)
+               - Change compartment (update compartment_id)
+               - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+                 Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+               - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] services: (Updatable) List of services to be onboarded for the stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] stack_templates: (Updatable) List of templates to be onboarded for the stack.
         :param pulumi.Input[_builtins.str] subnet_id: (Updatable) Subnet id for the Private Endpoint creation for artifact deployment.
@@ -993,8 +1484,167 @@ class DifStack(pulumi.CustomResource):
             display_name=stack_display_name,
             services=stack_services,
             stack_templates=stack_stack_templates,
+            caches=[{
+                "clusters": [{
+                    "cluster_mode": stack_cache_clusters_cluster_mode,
+                    "instance_id": test_instance["id"],
+                    "node_count": stack_cache_clusters_node_count,
+                    "node_memory_in_gbs": stack_cache_clusters_node_memory_in_gbs,
+                    "software_version": stack_cache_clusters_software_version,
+                    "subnet_id": test_subnet["id"],
+                    "config_set_details": [{
+                        "config_key": stack_cache_clusters_config_set_detail_config_key,
+                        "config_value": stack_cache_clusters_config_set_detail_config_value,
+                    }],
+                    "config_set_id": stack_cache_config_set_id,
+                    "dif_dependencies": [{
+                        "service_instance_id": test_instance["id"],
+                        "service_type": stack_cache_clusters_dif_dependencies_service_type,
+                    }],
+                    "nsg_ids": stack_cache_clusters_nsg_ids,
+                    "shard_count": stack_cache_clusters_shard_count,
+                }],
+                "users": [{
+                    "acl_string": stack_cache_users_acl_string,
+                    "authentication_mode": {
+                        "type": stack_cache_users_authentication_mode_type,
+                        "secret_id": test_secret["id"],
+                    },
+                    "instance_id": test_instance["id"],
+                    "status": stack_cache_users_status,
+                }],
+            }],
+            dataintegrations=[{
+                "instance_id": test_instance["id"],
+                "is_private_network_enabled": stack_dataintegration_is_private_network_enabled,
+                "subnet_id": test_subnet["id"],
+            }],
+            enterpriseais=[{
+                "instance_id": test_instance["id"],
+                "application": {
+                    "inbound_auth_config": {
+                        "domain_url": stack_enterpriseai_application_inbound_auth_config_domain_url,
+                        "scope": stack_enterpriseai_application_inbound_auth_config_scope,
+                        "audience": stack_enterpriseai_application_inbound_auth_config_audience,
+                    },
+                    "inbound_networking_config": {
+                        "endpoint_mode": stack_enterpriseai_application_inbound_networking_config_endpoint_mode,
+                        "private_endpoint_id": test_private_endpoint["id"],
+                    },
+                    "outbound_networking_config": {
+                        "network_mode": stack_enterpriseai_application_outbound_networking_config_network_mode,
+                        "custom_subnet_id": test_subnet["id"],
+                        "nsg_ids": stack_enterpriseai_application_outbound_networking_config_nsg_ids,
+                    },
+                    "environment_variables": [{
+                        "name": stack_enterpriseai_application_environment_variables_name,
+                        "type": stack_enterpriseai_application_environment_variables_type,
+                        "value": stack_enterpriseai_application_environment_variables_value,
+                    }],
+                    "scaling_config": {
+                        "max_replica": stack_enterpriseai_application_scaling_config_max_replica,
+                        "min_replica": stack_enterpriseai_application_scaling_config_min_replica,
+                        "scaling_type": stack_enterpriseai_application_scaling_config_scaling_type,
+                        "target_concurrency_threshold": stack_enterpriseai_application_scaling_config_target_concurrency_threshold,
+                        "target_cpu_threshold": stack_enterpriseai_application_scaling_config_target_cpu_threshold,
+                        "target_memory_threshold": stack_enterpriseai_application_scaling_config_target_memory_threshold,
+                        "target_rps_threshold": stack_enterpriseai_application_scaling_config_target_rps_threshold,
+                    },
+                    "storage_configs": [{
+                        "environment_variable_key": stack_enterpriseai_application_storage_configs_environment_variable_key,
+                        "storage_id": enterpriseai_storage_id,
+                    }],
+                },
+                "private_endpoint": {
+                    "dns_prefix": stack_enterpriseai_private_endpoint_dns_prefix,
+                    "subnet_id": test_subnet["id"],
+                    "is_allow_on_demand": stack_enterpriseai_private_endpoint_is_allow_on_demand,
+                    "nsg_ids": stack_enterpriseai_private_endpoint_nsg_ids,
+                    "resource_type": stack_enterpriseai_private_endpoint_resource_type,
+                },
+                "project": {
+                    "conversation_config": {
+                        "conversations_retention_in_hours": stack_enterpriseai_project_conversation_config_conversations_retention_in_hours,
+                        "responses_retention_in_hours": stack_enterpriseai_project_conversation_config_responses_retention_in_hours,
+                    },
+                    "long_term_memory_config": {
+                        "embedding_model_id": test_model["id"],
+                        "extraction_model_id": test_model["id"],
+                    },
+                    "short_term_memory_optimization_config": {
+                        "condenser_config_model_id": test_model["id"],
+                    },
+                },
+                "vector_store": {
+                    "data_source_type": stack_enterpriseai_vector_store_data_source_type,
+                    "enrichment_connection_id": test_connection["id"],
+                    "querying_connection_id": test_connection["id"],
+                    "refresh_schedule": stack_enterpriseai_vector_store_refresh_schedule,
+                    "schemas": stack_enterpriseai_vector_store_schemas,
+                },
+            }],
+            managedkafkas=[{
+                "access_subnets": stack_managedkafka_access_subnets,
+                "broker_shape": {
+                    "node_count": stack_managedkafka_broker_shape_node_count,
+                    "ocpu_count": stack_managedkafka_broker_shape_ocpu_count,
+                    "node_shape": stack_managedkafka_broker_shape_node_shape,
+                    "storage_size_in_gbs": stack_managedkafka_broker_shape_storage_size_in_gbs,
+                },
+                "coordination_type": stack_managedkafka_coordination_type,
+                "instance_id": test_instance["id"],
+                "kafka_version": stack_managedkafka_kafka_version,
+                "super_user_secret_id": test_secret["id"],
+            }],
+            opensearches=[{
+                "dashboard_node": {
+                    "opendashboard_node_count": stack_opensearch_dashboard_node_opendashboard_node_count,
+                    "opendashboard_node_host_memory_gb": stack_opensearch_dashboard_node_opendashboard_node_host_memory_gb,
+                    "opendashboard_node_host_ocpu_count": stack_opensearch_dashboard_node_opendashboard_node_host_ocpu_count,
+                },
+                "data_node": {
+                    "data_node_count": stack_opensearch_data_node_data_node_count,
+                    "data_node_host_memory_gb": stack_opensearch_data_node_data_node_host_memory_gb,
+                    "data_node_host_ocpu_count": stack_opensearch_data_node_data_node_host_ocpu_count,
+                    "data_node_storage_gb": stack_opensearch_data_node_data_node_storage_gb,
+                },
+                "instance_id": test_instance["id"],
+                "master_node": {
+                    "master_node_count": stack_opensearch_master_node_master_node_count,
+                    "master_node_host_memory_gb": stack_opensearch_master_node_master_node_host_memory_gb,
+                    "master_node_host_ocpu_count": stack_opensearch_master_node_master_node_host_ocpu_count,
+                },
+                "master_secret_id": test_secret["id"],
+                "subnet_id": test_subnet["id"],
+                "version": stack_opensearch_version,
+            }],
+            postgresqls=[{
+                "credentials": {
+                    "secret_id": test_secret["id"],
+                    "username": stack_postgresql_credentials_username,
+                    "secret_version": stack_postgresql_credentials_secret_version,
+                },
+                "db_version": stack_postgresql_db_version,
+                "instance_id": test_instance["id"],
+                "iops": stack_postgresql_iops,
+                "network_details": {
+                    "subnet_id": test_subnet["id"],
+                    "is_reader_endpoint_enabled": stack_postgresql_network_details_is_reader_endpoint_enabled,
+                    "nsg_ids": stack_postgresql_network_details_nsg_ids,
+                    "primary_db_endpoint_private_ip": stack_postgresql_network_details_primary_db_endpoint_private_ip,
+                },
+                "shape": stack_postgresql_shape,
+                "config_id": test_config["id"],
+                "instance_memory_size_in_gbs": stack_postgresql_instance_memory_size_in_gbs,
+                "instance_ocpu_count": stack_postgresql_instance_ocpu_count,
+                "node_count": stack_postgresql_node_count,
+                "node_details": [{
+                    "display_name": stack_postgresql_node_details_display_name,
+                    "private_ip": stack_postgresql_node_details_private_ip,
+                }],
+            }],
             adbs=[{
-                "admin_password_id": test_admin_password["id"],
+                "admin_password_id": stack_admin_password_id,
                 "data_storage_size_in_tbs": stack_adb_data_storage_size_in_tbs,
                 "db_version": stack_adb_db_version,
                 "db_workload": stack_adb_db_workload,
@@ -1068,8 +1718,8 @@ class DifStack(pulumi.CustomResource):
                 "password_secret_id": test_secret["id"],
                 "subnet_id": test_subnet["id"],
                 "connections": [{
-                    "connection_name": test_connection["name"],
-                    "connection_id": test_connection["id"],
+                    "connection_name": test_connection_oci_golden_gate_connection["name"],
+                    "connection_id": test_connection_oci_golden_gate_connection["id"],
                     "dif_dependencies": [{
                         "service_instance_id": stack_dependency_instance_id,
                         "service_type": stack_ggcs_connections_dif_dependencies_service_type,
@@ -1166,18 +1816,26 @@ class DifStack(pulumi.CustomResource):
                  adbs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackAdbArgs', 'DifStackAdbArgsDict', 'outputs.DifStackAdb']]]]] = None,
                  add_service_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  aidataplatforms: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackAidataplatformArgs', 'DifStackAidataplatformArgsDict', 'outputs.DifStackAidataplatform']]]]] = None,
+                 archive_bucket_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 caches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackCacheArgs', 'DifStackCacheArgsDict', 'outputs.DifStackCache']]]]] = None,
                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                  dataflows: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackDataflowArgs', 'DifStackDataflowArgsDict', 'outputs.DifStackDataflow']]]]] = None,
+                 dataintegrations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackDataintegrationArgs', 'DifStackDataintegrationArgsDict', 'outputs.DifStackDataintegration']]]]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  deploy_artifacts_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 enterpriseais: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackEnterpriseaiArgs', 'DifStackEnterpriseaiArgsDict', 'outputs.DifStackEnterpriseai']]]]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  genais: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackGenaiArgs', 'DifStackGenaiArgsDict', 'outputs.DifStackGenai']]]]] = None,
                  ggcs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackGgcArgs', 'DifStackGgcArgsDict', 'outputs.DifStackGgc']]]]] = None,
+                 managedkafkas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackManagedkafkaArgs', 'DifStackManagedkafkaArgsDict', 'outputs.DifStackManagedkafka']]]]] = None,
                  notification_email: pulumi.Input[Optional[_builtins.str]] = None,
                  objectstorages: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackObjectstorageArgs', 'DifStackObjectstorageArgsDict', 'outputs.DifStackObjectstorage']]]]] = None,
                  okes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackOkeArgs', 'DifStackOkeArgsDict', 'outputs.DifStackOke']]]]] = None,
                  omks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackOmkArgs', 'DifStackOmkArgsDict', 'outputs.DifStackOmk']]]]] = None,
+                 opensearches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackOpensearchArgs', 'DifStackOpensearchArgsDict', 'outputs.DifStackOpensearch']]]]] = None,
+                 postgresqls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackPostgresqlArgs', 'DifStackPostgresqlArgsDict', 'outputs.DifStackPostgresql']]]]] = None,
+                 retry_trigger: pulumi.Input[Optional[_builtins.int]] = None,
                  services: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  stack_templates: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1193,22 +1851,30 @@ class DifStack(pulumi.CustomResource):
             __props__.__dict__["adbs"] = adbs
             __props__.__dict__["add_service_trigger"] = add_service_trigger
             __props__.__dict__["aidataplatforms"] = aidataplatforms
+            __props__.__dict__["archive_bucket_instance_id"] = archive_bucket_instance_id
+            __props__.__dict__["caches"] = caches
             if compartment_id is None and not opts.urn:
                 raise TypeError("Missing required property 'compartment_id'")
             __props__.__dict__["compartment_id"] = compartment_id
             __props__.__dict__["dataflows"] = dataflows
+            __props__.__dict__["dataintegrations"] = dataintegrations
             __props__.__dict__["defined_tags"] = defined_tags
             __props__.__dict__["deploy_artifacts_trigger"] = deploy_artifacts_trigger
             if display_name is None and not opts.urn:
                 raise TypeError("Missing required property 'display_name'")
             __props__.__dict__["display_name"] = display_name
+            __props__.__dict__["enterpriseais"] = enterpriseais
             __props__.__dict__["freeform_tags"] = freeform_tags
             __props__.__dict__["genais"] = genais
             __props__.__dict__["ggcs"] = ggcs
+            __props__.__dict__["managedkafkas"] = managedkafkas
             __props__.__dict__["notification_email"] = notification_email
             __props__.__dict__["objectstorages"] = objectstorages
             __props__.__dict__["okes"] = okes
             __props__.__dict__["omks"] = omks
+            __props__.__dict__["opensearches"] = opensearches
+            __props__.__dict__["postgresqls"] = postgresqls
+            __props__.__dict__["retry_trigger"] = retry_trigger
             if services is None and not opts.urn:
                 raise TypeError("Missing required property 'services'")
             __props__.__dict__["services"] = services
@@ -1235,19 +1901,27 @@ class DifStack(pulumi.CustomResource):
             adbs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackAdbArgs', 'DifStackAdbArgsDict', 'outputs.DifStackAdb']]]]] = None,
             add_service_trigger: pulumi.Input[Optional[_builtins.int]] = None,
             aidataplatforms: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackAidataplatformArgs', 'DifStackAidataplatformArgsDict', 'outputs.DifStackAidataplatform']]]]] = None,
+            archive_bucket_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+            caches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackCacheArgs', 'DifStackCacheArgsDict', 'outputs.DifStackCache']]]]] = None,
             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
             dataflows: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackDataflowArgs', 'DifStackDataflowArgsDict', 'outputs.DifStackDataflow']]]]] = None,
+            dataintegrations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackDataintegrationArgs', 'DifStackDataintegrationArgsDict', 'outputs.DifStackDataintegration']]]]] = None,
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             deploy_artifacts_trigger: pulumi.Input[Optional[_builtins.int]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+            enterpriseais: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackEnterpriseaiArgs', 'DifStackEnterpriseaiArgsDict', 'outputs.DifStackEnterpriseai']]]]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             genais: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackGenaiArgs', 'DifStackGenaiArgsDict', 'outputs.DifStackGenai']]]]] = None,
             ggcs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackGgcArgs', 'DifStackGgcArgsDict', 'outputs.DifStackGgc']]]]] = None,
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
+            managedkafkas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackManagedkafkaArgs', 'DifStackManagedkafkaArgsDict', 'outputs.DifStackManagedkafka']]]]] = None,
             notification_email: pulumi.Input[Optional[_builtins.str]] = None,
             objectstorages: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackObjectstorageArgs', 'DifStackObjectstorageArgsDict', 'outputs.DifStackObjectstorage']]]]] = None,
             okes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackOkeArgs', 'DifStackOkeArgsDict', 'outputs.DifStackOke']]]]] = None,
             omks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackOmkArgs', 'DifStackOmkArgsDict', 'outputs.DifStackOmk']]]]] = None,
+            opensearches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackOpensearchArgs', 'DifStackOpensearchArgsDict', 'outputs.DifStackOpensearch']]]]] = None,
+            postgresqls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackPostgresqlArgs', 'DifStackPostgresqlArgsDict', 'outputs.DifStackPostgresql']]]]] = None,
+            retry_trigger: pulumi.Input[Optional[_builtins.int]] = None,
             service_details: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackServiceDetailArgs', 'DifStackServiceDetailArgsDict', 'outputs.DifStackServiceDetail']]]]] = None,
             services: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             stack_templates: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1266,8 +1940,13 @@ class DifStack(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackAdbArgs', 'DifStackAdbArgsDict', 'outputs.DifStackAdb']]]] adbs: (Updatable) ADB details if adb is included in the services.
         :param pulumi.Input[_builtins.int] add_service_trigger: (Updatable) An optional property when incremented triggers Add Service. Could be set to any integer value.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackAidataplatformArgs', 'DifStackAidataplatformArgsDict', 'outputs.DifStackAidataplatform']]]] aidataplatforms: AI Data Platform Details if aidataplatform is included in services.
+        :param pulumi.Input[_builtins.str] archive_bucket_instance_id: DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+               
+               Artifact fields are submitted when `deploy_artifacts_trigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackCacheArgs', 'DifStackCacheArgsDict', 'outputs.DifStackCache']]]] caches: Oracle Cloud Infrastructure Cache details if CACHE is included in services.
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment to create the Stack in.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackDataflowArgs', 'DifStackDataflowArgsDict', 'outputs.DifStackDataflow']]]] dataflows: (Updatable) DATAFLOW details if dataflow is included in the services.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackDataintegrationArgs', 'DifStackDataintegrationArgsDict', 'outputs.DifStackDataintegration']]]] dataintegrations: DataIntegration Details if DataIntegration is included in services.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
         :param pulumi.Input[_builtins.int] deploy_artifacts_trigger: (Updatable) An optional property when incremented triggers Deploy Artifacts. Could be set to any integer value.
                
@@ -1279,16 +1958,31 @@ class DifStack(pulumi.CustomResource):
                - Change compartment (update compartment_id)
                - Standard update (all other updatable fields such as tags, service block parameters, etc.)
                  Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-               - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+               - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
         :param pulumi.Input[_builtins.str] display_name: A user-friendly name. Should be unique per compartment. Avoid entering confidential information.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackEnterpriseaiArgs', 'DifStackEnterpriseaiArgsDict', 'outputs.DifStackEnterpriseai']]]] enterpriseais: (Updatable) Enterprise AI details if enterpriseai is included in services.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackGenaiArgs', 'DifStackGenaiArgsDict', 'outputs.DifStackGenai']]]] genais: (Updatable) GenAi Details if genai is included in services.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackGgcArgs', 'DifStackGgcArgsDict', 'outputs.DifStackGgc']]]] ggcs: (Updatable) GGCS details if ggcs is included in the services.
         :param pulumi.Input[_builtins.str] lifecycle_details: A message that describes the current state of the Stack in more detail. For example, can be used to provide actionable information for a resource in the Failed state.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackManagedkafkaArgs', 'DifStackManagedkafkaArgsDict', 'outputs.DifStackManagedkafka']]]] managedkafkas: (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
         :param pulumi.Input[_builtins.str] notification_email: email id to which the stack notifications would be sent.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackObjectstorageArgs', 'DifStackObjectstorageArgsDict', 'outputs.DifStackObjectstorage']]]] objectstorages: (Updatable) Object Storage Details if object storage is included in services.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackOkeArgs', 'DifStackOkeArgsDict', 'outputs.DifStackOke']]]] okes: OKE Details if oke is included in services.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackOmkArgs', 'DifStackOmkArgsDict', 'outputs.DifStackOmk']]]] omks: OMK Details if omk is included in services.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackOpensearchArgs', 'DifStackOpensearchArgsDict', 'outputs.DifStackOpensearch']]]] opensearches: (Updatable) OpenSearch details if opensearch is included in services.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackPostgresqlArgs', 'DifStackPostgresqlArgsDict', 'outputs.DifStackPostgresql']]]] postgresqls: (Updatable) PostgreSql DB System details if postgresql is included in the services.
+        :param pulumi.Input[_builtins.int] retry_trigger: (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+               
+               ** IMPORTANT **
+               - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+               - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+               - Add service (increase add_service_trigger)
+               - Deploy artifacts (increase deploy_artifacts_trigger)
+               - Change compartment (update compartment_id)
+               - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+                 Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+               - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DifStackServiceDetailArgs', 'DifStackServiceDetailArgsDict', 'outputs.DifStackServiceDetail']]]] service_details: Details of the service onboarded for the data intelligence stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] services: (Updatable) List of services to be onboarded for the stack.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] stack_templates: (Updatable) List of templates to be onboarded for the stack.
@@ -1305,19 +1999,27 @@ class DifStack(pulumi.CustomResource):
         __props__.__dict__["adbs"] = adbs
         __props__.__dict__["add_service_trigger"] = add_service_trigger
         __props__.__dict__["aidataplatforms"] = aidataplatforms
+        __props__.__dict__["archive_bucket_instance_id"] = archive_bucket_instance_id
+        __props__.__dict__["caches"] = caches
         __props__.__dict__["compartment_id"] = compartment_id
         __props__.__dict__["dataflows"] = dataflows
+        __props__.__dict__["dataintegrations"] = dataintegrations
         __props__.__dict__["defined_tags"] = defined_tags
         __props__.__dict__["deploy_artifacts_trigger"] = deploy_artifacts_trigger
         __props__.__dict__["display_name"] = display_name
+        __props__.__dict__["enterpriseais"] = enterpriseais
         __props__.__dict__["freeform_tags"] = freeform_tags
         __props__.__dict__["genais"] = genais
         __props__.__dict__["ggcs"] = ggcs
         __props__.__dict__["lifecycle_details"] = lifecycle_details
+        __props__.__dict__["managedkafkas"] = managedkafkas
         __props__.__dict__["notification_email"] = notification_email
         __props__.__dict__["objectstorages"] = objectstorages
         __props__.__dict__["okes"] = okes
         __props__.__dict__["omks"] = omks
+        __props__.__dict__["opensearches"] = opensearches
+        __props__.__dict__["postgresqls"] = postgresqls
+        __props__.__dict__["retry_trigger"] = retry_trigger
         __props__.__dict__["service_details"] = service_details
         __props__.__dict__["services"] = services
         __props__.__dict__["stack_templates"] = stack_templates
@@ -1334,19 +2036,27 @@ class DifStack(pulumi.CustomResource):
             adbs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackAdbArgs', 'DifStackAdbArgsDict', 'outputs.DifStackAdb']]]]] = None,
             add_service_trigger: pulumi.Input[Optional[_builtins.int]] = None,
             aidataplatforms: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackAidataplatformArgs', 'DifStackAidataplatformArgsDict', 'outputs.DifStackAidataplatform']]]]] = None,
+            archive_bucket_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+            caches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackCacheArgs', 'DifStackCacheArgsDict', 'outputs.DifStackCache']]]]] = None,
             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
             dataflows: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackDataflowArgs', 'DifStackDataflowArgsDict', 'outputs.DifStackDataflow']]]]] = None,
+            dataintegrations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackDataintegrationArgs', 'DifStackDataintegrationArgsDict', 'outputs.DifStackDataintegration']]]]] = None,
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             deploy_artifacts_trigger: pulumi.Input[Optional[_builtins.int]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+            enterpriseais: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackEnterpriseaiArgs', 'DifStackEnterpriseaiArgsDict', 'outputs.DifStackEnterpriseai']]]]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             genais: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackGenaiArgs', 'DifStackGenaiArgsDict', 'outputs.DifStackGenai']]]]] = None,
             ggcs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackGgcArgs', 'DifStackGgcArgsDict', 'outputs.DifStackGgc']]]]] = None,
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
+            managedkafkas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackManagedkafkaArgs', 'DifStackManagedkafkaArgsDict', 'outputs.DifStackManagedkafka']]]]] = None,
             notification_email: pulumi.Input[Optional[_builtins.str]] = None,
             objectstorages: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackObjectstorageArgs', 'DifStackObjectstorageArgsDict', 'outputs.DifStackObjectstorage']]]]] = None,
             okes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackOkeArgs', 'DifStackOkeArgsDict', 'outputs.DifStackOke']]]]] = None,
             omks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackOmkArgs', 'DifStackOmkArgsDict', 'outputs.DifStackOmk']]]]] = None,
+            opensearches: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackOpensearchArgs', 'DifStackOpensearchArgsDict', 'outputs.DifStackOpensearch']]]]] = None,
+            postgresqls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackPostgresqlArgs', 'DifStackPostgresqlArgsDict', 'outputs.DifStackPostgresql']]]]] = None,
+            retry_trigger: pulumi.Input[Optional[_builtins.int]] = None,
             service_details: pulumi.Input[Optional[Sequence[pulumi.Input[Union['DifStackServiceDetailArgs', 'DifStackServiceDetailArgsDict', 'outputs.DifStackServiceDetail']]]]] = None,
             services: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             stack_templates: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -1359,19 +2069,27 @@ class DifStack(pulumi.CustomResource):
         __props__["adbs"] = adbs
         __props__["addServiceTrigger"] = add_service_trigger
         __props__["aidataplatforms"] = aidataplatforms
+        __props__["archiveBucketInstanceId"] = archive_bucket_instance_id
+        __props__["caches"] = caches
         __props__["compartmentId"] = compartment_id
         __props__["dataflows"] = dataflows
+        __props__["dataintegrations"] = dataintegrations
         __props__["definedTags"] = defined_tags
         __props__["deployArtifactsTrigger"] = deploy_artifacts_trigger
         __props__["displayName"] = display_name
+        __props__["enterpriseais"] = enterpriseais
         __props__["freeformTags"] = freeform_tags
         __props__["genais"] = genais
         __props__["ggcs"] = ggcs
         __props__["lifecycleDetails"] = lifecycle_details
+        __props__["managedkafkas"] = managedkafkas
         __props__["notificationEmail"] = notification_email
         __props__["objectstorages"] = objectstorages
         __props__["okes"] = okes
         __props__["omks"] = omks
+        __props__["opensearches"] = opensearches
+        __props__["postgresqls"] = postgresqls
+        __props__["retryTrigger"] = retry_trigger
         __props__["serviceDetails"] = service_details
         __props__["services"] = services
         __props__["stackTemplates"] = stack_templates
@@ -1407,6 +2125,24 @@ class DifStack(pulumi.CustomResource):
         return pulumi.get(self, "aidataplatforms")
 
     @_builtins.property
+    @pulumi.getter(name="archiveBucketInstanceId")
+    def archive_bucket_instance_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+
+        Artifact fields are submitted when `deploy_artifacts_trigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+        """
+        return pulumi.get(self, "archive_bucket_instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def caches(self) -> pulumi.Output[Sequence['outputs.DifStackCache']]:
+        """
+        Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+        """
+        return pulumi.get(self, "caches")
+
+    @_builtins.property
     @pulumi.getter(name="compartmentId")
     def compartment_id(self) -> pulumi.Output[_builtins.str]:
         """
@@ -1421,6 +2157,14 @@ class DifStack(pulumi.CustomResource):
         (Updatable) DATAFLOW details if dataflow is included in the services.
         """
         return pulumi.get(self, "dataflows")
+
+    @_builtins.property
+    @pulumi.getter
+    def dataintegrations(self) -> pulumi.Output[Sequence['outputs.DifStackDataintegration']]:
+        """
+        DataIntegration Details if DataIntegration is included in services.
+        """
+        return pulumi.get(self, "dataintegrations")
 
     @_builtins.property
     @pulumi.getter(name="definedTags")
@@ -1444,7 +2188,7 @@ class DifStack(pulumi.CustomResource):
         - Change compartment (update compartment_id)
         - Standard update (all other updatable fields such as tags, service block parameters, etc.)
           Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-        - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+        - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
         """
         return pulumi.get(self, "deploy_artifacts_trigger")
 
@@ -1455,6 +2199,14 @@ class DifStack(pulumi.CustomResource):
         A user-friendly name. Should be unique per compartment. Avoid entering confidential information.
         """
         return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def enterpriseais(self) -> pulumi.Output[Optional[Sequence['outputs.DifStackEnterpriseai']]]:
+        """
+        (Updatable) Enterprise AI details if enterpriseai is included in services.
+        """
+        return pulumi.get(self, "enterpriseais")
 
     @_builtins.property
     @pulumi.getter(name="freeformTags")
@@ -1489,6 +2241,14 @@ class DifStack(pulumi.CustomResource):
         return pulumi.get(self, "lifecycle_details")
 
     @_builtins.property
+    @pulumi.getter
+    def managedkafkas(self) -> pulumi.Output[Sequence['outputs.DifStackManagedkafka']]:
+        """
+        (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+        """
+        return pulumi.get(self, "managedkafkas")
+
+    @_builtins.property
     @pulumi.getter(name="notificationEmail")
     def notification_email(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
@@ -1519,6 +2279,40 @@ class DifStack(pulumi.CustomResource):
         OMK Details if omk is included in services.
         """
         return pulumi.get(self, "omks")
+
+    @_builtins.property
+    @pulumi.getter
+    def opensearches(self) -> pulumi.Output[Sequence['outputs.DifStackOpensearch']]:
+        """
+        (Updatable) OpenSearch details if opensearch is included in services.
+        """
+        return pulumi.get(self, "opensearches")
+
+    @_builtins.property
+    @pulumi.getter
+    def postgresqls(self) -> pulumi.Output[Sequence['outputs.DifStackPostgresql']]:
+        """
+        (Updatable) PostgreSql DB System details if postgresql is included in the services.
+        """
+        return pulumi.get(self, "postgresqls")
+
+    @_builtins.property
+    @pulumi.getter(name="retryTrigger")
+    def retry_trigger(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+
+        ** IMPORTANT **
+        - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+        - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+        - Add service (increase add_service_trigger)
+        - Deploy artifacts (increase deploy_artifacts_trigger)
+        - Change compartment (update compartment_id)
+        - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+          Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+        - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+        """
+        return pulumi.get(self, "retry_trigger")
 
     @_builtins.property
     @pulumi.getter(name="serviceDetails")

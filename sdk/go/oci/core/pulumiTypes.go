@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -59228,6 +59228,8 @@ func (o GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionArr
 type GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItem struct {
 	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compute capacity topology.
 	ComputeCapacityTopologyId string `pulumi:"computeCapacityTopologyId"`
+	// RDMA fabric configuration for a compute HPC island. Terraform returns an empty list when the API omits fabric details. For partially populated fabric details, Terraform uses an empty string for unknown `fabricType`, `false` for unknown `isIpv6enabled`, and `0` for unknown `planes`. If all three attributes are unknown, Terraform returns `null` for each. An explicit `false` or `0` in the API response produces the same Terraform value.
+	FabricDetails []GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail `pulumi:"fabricDetails"`
 	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compute HPC island.
 	Id string `pulumi:"id"`
 	// The current state of the compute HPC island.
@@ -59254,6 +59256,8 @@ type GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemIn
 type GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemArgs struct {
 	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compute capacity topology.
 	ComputeCapacityTopologyId pulumi.StringInput `pulumi:"computeCapacityTopologyId"`
+	// RDMA fabric configuration for a compute HPC island. Terraform returns an empty list when the API omits fabric details. For partially populated fabric details, Terraform uses an empty string for unknown `fabricType`, `false` for unknown `isIpv6enabled`, and `0` for unknown `planes`. If all three attributes are unknown, Terraform returns `null` for each. An explicit `false` or `0` in the API response produces the same Terraform value.
+	FabricDetails GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayInput `pulumi:"fabricDetails"`
 	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compute HPC island.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The current state of the compute HPC island.
@@ -59324,6 +59328,13 @@ func (o GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionIte
 	}).(pulumi.StringOutput)
 }
 
+// RDMA fabric configuration for a compute HPC island. Terraform returns an empty list when the API omits fabric details. For partially populated fabric details, Terraform uses an empty string for unknown `fabricType`, `false` for unknown `isIpv6enabled`, and `0` for unknown `planes`. If all three attributes are unknown, Terraform returns `null` for each. An explicit `false` or `0` in the API response produces the same Terraform value.
+func (o GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemOutput) FabricDetails() GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput {
+	return o.ApplyT(func(v GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItem) []GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail {
+		return v.FabricDetails
+	}).(GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput)
+}
+
 // The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compute HPC island.
 func (o GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItem) string { return v.Id }).(pulumi.StringOutput)
@@ -59375,6 +59386,127 @@ func (o GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionIte
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItem {
 		return vs[0].([]GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItem)[vs[1].(int)]
 	}).(GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemOutput)
+}
+
+type GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail struct {
+	// The RDMA fabric type. Example: `GFAB`.
+	FabricType string `pulumi:"fabricType"`
+	// Whether the RDMA fabric uses IPv6. VNIC addressing is configured separately.
+	IsIpv6enabled bool `pulumi:"isIpv6enabled"`
+	// The number of RDMA fabric planes. A zero returned by the API indicates a fabric without multiple planes.
+	Planes int `pulumi:"planes"`
+}
+
+// GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailInput is an input type that accepts GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArgs and GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput values.
+// You can construct a concrete instance of `GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailInput` via:
+//
+//	GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArgs{...}
+type GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailInput interface {
+	pulumi.Input
+
+	ToGetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput() GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput
+	ToGetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutputWithContext(context.Context) GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput
+}
+
+type GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArgs struct {
+	// The RDMA fabric type. Example: `GFAB`.
+	FabricType pulumi.StringInput `pulumi:"fabricType"`
+	// Whether the RDMA fabric uses IPv6. VNIC addressing is configured separately.
+	IsIpv6enabled pulumi.BoolInput `pulumi:"isIpv6enabled"`
+	// The number of RDMA fabric planes. A zero returned by the API indicates a fabric without multiple planes.
+	Planes pulumi.IntInput `pulumi:"planes"`
+}
+
+func (GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail)(nil)).Elem()
+}
+
+func (i GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArgs) ToGetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput() GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput {
+	return i.ToGetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutputWithContext(context.Background())
+}
+
+func (i GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArgs) ToGetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutputWithContext(ctx context.Context) GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput)
+}
+
+// GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayInput is an input type that accepts GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArray and GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput values.
+// You can construct a concrete instance of `GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayInput` via:
+//
+//	GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArray{ GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArgs{...} }
+type GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayInput interface {
+	pulumi.Input
+
+	ToGetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput() GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput
+	ToGetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutputWithContext(context.Context) GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput
+}
+
+type GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArray []GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailInput
+
+func (GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail)(nil)).Elem()
+}
+
+func (i GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArray) ToGetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput() GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput {
+	return i.ToGetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutputWithContext(context.Background())
+}
+
+func (i GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArray) ToGetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutputWithContext(ctx context.Context) GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput)
+}
+
+type GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput struct{ *pulumi.OutputState }
+
+func (GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail)(nil)).Elem()
+}
+
+func (o GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput) ToGetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput() GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput {
+	return o
+}
+
+func (o GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput) ToGetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutputWithContext(ctx context.Context) GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput {
+	return o
+}
+
+// The RDMA fabric type. Example: `GFAB`.
+func (o GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput) FabricType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail) string {
+		return v.FabricType
+	}).(pulumi.StringOutput)
+}
+
+// Whether the RDMA fabric uses IPv6. VNIC addressing is configured separately.
+func (o GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput) IsIpv6enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail) bool {
+		return v.IsIpv6enabled
+	}).(pulumi.BoolOutput)
+}
+
+// The number of RDMA fabric planes. A zero returned by the API indicates a fabric without multiple planes.
+func (o GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput) Planes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail) int {
+		return v.Planes
+	}).(pulumi.IntOutput)
+}
+
+type GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput struct{ *pulumi.OutputState }
+
+func (GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail)(nil)).Elem()
+}
+
+func (o GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput) ToGetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput() GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput {
+	return o
+}
+
+func (o GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput) ToGetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutputWithContext(ctx context.Context) GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput {
+	return o
+}
+
+func (o GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput) Index(i pulumi.IntInput) GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail {
+		return vs[0].([]GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail)[vs[1].(int)]
+	}).(GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput)
 }
 
 type GetComputeCapacityTopologyComputeHpcIslandsFilter struct {
@@ -77533,125 +77665,6 @@ func (o GetInstanceConfigurationInstanceDetailArrayOutput) Index(i pulumi.IntInp
 	}).(GetInstanceConfigurationInstanceDetailOutput)
 }
 
-type GetInstanceConfigurationInstanceDetailBlockVolume struct {
-	// Volume attachmentDetails. Please see [AttachVolumeDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/AttachVolumeDetails/)
-	AttachDetails []GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetail `pulumi:"attachDetails"`
-	// Creates a new block volume. Please see [CreateVolumeDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVolumeDetails/)
-	CreateDetails []GetInstanceConfigurationInstanceDetailBlockVolumeCreateDetail `pulumi:"createDetails"`
-	// The OCID of the volume.
-	VolumeId string `pulumi:"volumeId"`
-}
-
-// GetInstanceConfigurationInstanceDetailBlockVolumeInput is an input type that accepts GetInstanceConfigurationInstanceDetailBlockVolumeArgs and GetInstanceConfigurationInstanceDetailBlockVolumeOutput values.
-// You can construct a concrete instance of `GetInstanceConfigurationInstanceDetailBlockVolumeInput` via:
-//
-//	GetInstanceConfigurationInstanceDetailBlockVolumeArgs{...}
-type GetInstanceConfigurationInstanceDetailBlockVolumeInput interface {
-	pulumi.Input
-
-	ToGetInstanceConfigurationInstanceDetailBlockVolumeOutput() GetInstanceConfigurationInstanceDetailBlockVolumeOutput
-	ToGetInstanceConfigurationInstanceDetailBlockVolumeOutputWithContext(context.Context) GetInstanceConfigurationInstanceDetailBlockVolumeOutput
-}
-
-type GetInstanceConfigurationInstanceDetailBlockVolumeArgs struct {
-	// Volume attachmentDetails. Please see [AttachVolumeDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/AttachVolumeDetails/)
-	AttachDetails GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetailArrayInput `pulumi:"attachDetails"`
-	// Creates a new block volume. Please see [CreateVolumeDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVolumeDetails/)
-	CreateDetails GetInstanceConfigurationInstanceDetailBlockVolumeCreateDetailArrayInput `pulumi:"createDetails"`
-	// The OCID of the volume.
-	VolumeId pulumi.StringInput `pulumi:"volumeId"`
-}
-
-func (GetInstanceConfigurationInstanceDetailBlockVolumeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInstanceConfigurationInstanceDetailBlockVolume)(nil)).Elem()
-}
-
-func (i GetInstanceConfigurationInstanceDetailBlockVolumeArgs) ToGetInstanceConfigurationInstanceDetailBlockVolumeOutput() GetInstanceConfigurationInstanceDetailBlockVolumeOutput {
-	return i.ToGetInstanceConfigurationInstanceDetailBlockVolumeOutputWithContext(context.Background())
-}
-
-func (i GetInstanceConfigurationInstanceDetailBlockVolumeArgs) ToGetInstanceConfigurationInstanceDetailBlockVolumeOutputWithContext(ctx context.Context) GetInstanceConfigurationInstanceDetailBlockVolumeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceConfigurationInstanceDetailBlockVolumeOutput)
-}
-
-// GetInstanceConfigurationInstanceDetailBlockVolumeArrayInput is an input type that accepts GetInstanceConfigurationInstanceDetailBlockVolumeArray and GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput values.
-// You can construct a concrete instance of `GetInstanceConfigurationInstanceDetailBlockVolumeArrayInput` via:
-//
-//	GetInstanceConfigurationInstanceDetailBlockVolumeArray{ GetInstanceConfigurationInstanceDetailBlockVolumeArgs{...} }
-type GetInstanceConfigurationInstanceDetailBlockVolumeArrayInput interface {
-	pulumi.Input
-
-	ToGetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput() GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput
-	ToGetInstanceConfigurationInstanceDetailBlockVolumeArrayOutputWithContext(context.Context) GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput
-}
-
-type GetInstanceConfigurationInstanceDetailBlockVolumeArray []GetInstanceConfigurationInstanceDetailBlockVolumeInput
-
-func (GetInstanceConfigurationInstanceDetailBlockVolumeArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInstanceConfigurationInstanceDetailBlockVolume)(nil)).Elem()
-}
-
-func (i GetInstanceConfigurationInstanceDetailBlockVolumeArray) ToGetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput() GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput {
-	return i.ToGetInstanceConfigurationInstanceDetailBlockVolumeArrayOutputWithContext(context.Background())
-}
-
-func (i GetInstanceConfigurationInstanceDetailBlockVolumeArray) ToGetInstanceConfigurationInstanceDetailBlockVolumeArrayOutputWithContext(ctx context.Context) GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput)
-}
-
-type GetInstanceConfigurationInstanceDetailBlockVolumeOutput struct{ *pulumi.OutputState }
-
-func (GetInstanceConfigurationInstanceDetailBlockVolumeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInstanceConfigurationInstanceDetailBlockVolume)(nil)).Elem()
-}
-
-func (o GetInstanceConfigurationInstanceDetailBlockVolumeOutput) ToGetInstanceConfigurationInstanceDetailBlockVolumeOutput() GetInstanceConfigurationInstanceDetailBlockVolumeOutput {
-	return o
-}
-
-func (o GetInstanceConfigurationInstanceDetailBlockVolumeOutput) ToGetInstanceConfigurationInstanceDetailBlockVolumeOutputWithContext(ctx context.Context) GetInstanceConfigurationInstanceDetailBlockVolumeOutput {
-	return o
-}
-
-// Volume attachmentDetails. Please see [AttachVolumeDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/AttachVolumeDetails/)
-func (o GetInstanceConfigurationInstanceDetailBlockVolumeOutput) AttachDetails() GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetailArrayOutput {
-	return o.ApplyT(func(v GetInstanceConfigurationInstanceDetailBlockVolume) []GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetail {
-		return v.AttachDetails
-	}).(GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetailArrayOutput)
-}
-
-// Creates a new block volume. Please see [CreateVolumeDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVolumeDetails/)
-func (o GetInstanceConfigurationInstanceDetailBlockVolumeOutput) CreateDetails() GetInstanceConfigurationInstanceDetailBlockVolumeCreateDetailArrayOutput {
-	return o.ApplyT(func(v GetInstanceConfigurationInstanceDetailBlockVolume) []GetInstanceConfigurationInstanceDetailBlockVolumeCreateDetail {
-		return v.CreateDetails
-	}).(GetInstanceConfigurationInstanceDetailBlockVolumeCreateDetailArrayOutput)
-}
-
-// The OCID of the volume.
-func (o GetInstanceConfigurationInstanceDetailBlockVolumeOutput) VolumeId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInstanceConfigurationInstanceDetailBlockVolume) string { return v.VolumeId }).(pulumi.StringOutput)
-}
-
-type GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInstanceConfigurationInstanceDetailBlockVolume)(nil)).Elem()
-}
-
-func (o GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput) ToGetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput() GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput {
-	return o
-}
-
-func (o GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput) ToGetInstanceConfigurationInstanceDetailBlockVolumeArrayOutputWithContext(ctx context.Context) GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput {
-	return o
-}
-
-func (o GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput) Index(i pulumi.IntInput) GetInstanceConfigurationInstanceDetailBlockVolumeOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceConfigurationInstanceDetailBlockVolume {
-		return vs[0].([]GetInstanceConfigurationInstanceDetailBlockVolume)[vs[1].(int)]
-	}).(GetInstanceConfigurationInstanceDetailBlockVolumeOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*BootVolumeAutotunePolicyInput)(nil)).Elem(), BootVolumeAutotunePolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BootVolumeAutotunePolicyArrayInput)(nil)).Elem(), BootVolumeAutotunePolicyArray{})
@@ -78375,6 +78388,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionArrayInput)(nil)).Elem(), GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemInput)(nil)).Elem(), GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemArrayInput)(nil)).Elem(), GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailInput)(nil)).Elem(), GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayInput)(nil)).Elem(), GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetComputeCapacityTopologyComputeHpcIslandsFilterInput)(nil)).Elem(), GetComputeCapacityTopologyComputeHpcIslandsFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetComputeCapacityTopologyComputeHpcIslandsFilterArrayInput)(nil)).Elem(), GetComputeCapacityTopologyComputeHpcIslandsFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetComputeCapacityTopologyComputeNetworkBlocksComputeNetworkBlockCollectionInput)(nil)).Elem(), GetComputeCapacityTopologyComputeNetworkBlocksComputeNetworkBlockCollectionArgs{})
@@ -78649,8 +78664,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceConfigurationGmcConfigGpuMemoryClusterScaleConfigArrayInput)(nil)).Elem(), GetInstanceConfigurationGmcConfigGpuMemoryClusterScaleConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceConfigurationInstanceDetailInput)(nil)).Elem(), GetInstanceConfigurationInstanceDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceConfigurationInstanceDetailArrayInput)(nil)).Elem(), GetInstanceConfigurationInstanceDetailArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceConfigurationInstanceDetailBlockVolumeInput)(nil)).Elem(), GetInstanceConfigurationInstanceDetailBlockVolumeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceConfigurationInstanceDetailBlockVolumeArrayInput)(nil)).Elem(), GetInstanceConfigurationInstanceDetailBlockVolumeArray{})
 	pulumi.RegisterOutputType(BootVolumeAutotunePolicyOutput{})
 	pulumi.RegisterOutputType(BootVolumeAutotunePolicyArrayOutput{})
 	pulumi.RegisterOutputType(BootVolumeBackupRetentionPeriodOutput{})
@@ -79373,6 +79386,8 @@ func init() {
 	pulumi.RegisterOutputType(GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionArrayOutput{})
 	pulumi.RegisterOutputType(GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemOutput{})
 	pulumi.RegisterOutputType(GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailOutput{})
+	pulumi.RegisterOutputType(GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArrayOutput{})
 	pulumi.RegisterOutputType(GetComputeCapacityTopologyComputeHpcIslandsFilterOutput{})
 	pulumi.RegisterOutputType(GetComputeCapacityTopologyComputeHpcIslandsFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetComputeCapacityTopologyComputeNetworkBlocksComputeNetworkBlockCollectionOutput{})
@@ -79647,6 +79662,4 @@ func init() {
 	pulumi.RegisterOutputType(GetInstanceConfigurationGmcConfigGpuMemoryClusterScaleConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetInstanceConfigurationInstanceDetailOutput{})
 	pulumi.RegisterOutputType(GetInstanceConfigurationInstanceDetailArrayOutput{})
-	pulumi.RegisterOutputType(GetInstanceConfigurationInstanceDetailBlockVolumeOutput{})
-	pulumi.RegisterOutputType(GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput{})
 }

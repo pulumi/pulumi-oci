@@ -5,6 +5,7 @@ package com.pulumi.oci.ContainerEngine.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.ContainerEngine.outputs.GetClusterOptionServiceLbConfigLoadBalancerSubnetSet;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -27,6 +28,11 @@ public final class GetClusterOptionServiceLbConfig {
      * 
      */
     private Map<String,String> freeformTags;
+    /**
+     * @return Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+     * 
+     */
+    private List<GetClusterOptionServiceLbConfigLoadBalancerSubnetSet> loadBalancerSubnetSets;
 
     private GetClusterOptionServiceLbConfig() {}
     /**
@@ -50,6 +56,13 @@ public final class GetClusterOptionServiceLbConfig {
     public Map<String,String> freeformTags() {
         return this.freeformTags;
     }
+    /**
+     * @return Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+     * 
+     */
+    public List<GetClusterOptionServiceLbConfigLoadBalancerSubnetSet> loadBalancerSubnetSets() {
+        return this.loadBalancerSubnetSets;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -63,12 +76,14 @@ public final class GetClusterOptionServiceLbConfig {
         private List<String> backendNsgIds;
         private Map<String,String> definedTags;
         private Map<String,String> freeformTags;
+        private List<GetClusterOptionServiceLbConfigLoadBalancerSubnetSet> loadBalancerSubnetSets;
         public Builder() {}
         public Builder(GetClusterOptionServiceLbConfig defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.backendNsgIds = defaults.backendNsgIds;
     	      this.definedTags = defaults.definedTags;
     	      this.freeformTags = defaults.freeformTags;
+    	      this.loadBalancerSubnetSets = defaults.loadBalancerSubnetSets;
         }
 
         @CustomType.Setter
@@ -98,11 +113,23 @@ public final class GetClusterOptionServiceLbConfig {
             this.freeformTags = freeformTags;
             return this;
         }
+        @CustomType.Setter
+        public Builder loadBalancerSubnetSets(List<GetClusterOptionServiceLbConfigLoadBalancerSubnetSet> loadBalancerSubnetSets) {
+            if (loadBalancerSubnetSets == null) {
+              throw new MissingRequiredPropertyException("GetClusterOptionServiceLbConfig", "loadBalancerSubnetSets");
+            }
+            this.loadBalancerSubnetSets = loadBalancerSubnetSets;
+            return this;
+        }
+        public Builder loadBalancerSubnetSets(GetClusterOptionServiceLbConfigLoadBalancerSubnetSet... loadBalancerSubnetSets) {
+            return loadBalancerSubnetSets(List.of(loadBalancerSubnetSets));
+        }
         public GetClusterOptionServiceLbConfig build() {
             final var _resultValue = new GetClusterOptionServiceLbConfig();
             _resultValue.backendNsgIds = backendNsgIds;
             _resultValue.definedTags = definedTags;
             _resultValue.freeformTags = freeformTags;
+            _resultValue.loadBalancerSubnetSets = loadBalancerSubnetSets;
             return _resultValue;
         }
     }

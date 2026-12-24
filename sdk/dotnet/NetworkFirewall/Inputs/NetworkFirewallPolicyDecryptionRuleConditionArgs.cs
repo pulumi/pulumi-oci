@@ -24,6 +24,30 @@ namespace Pulumi.Oci.NetworkFirewall.Inputs
             set => _destinationAddresses = value;
         }
 
+        [Input("predefinedUrlCategories")]
+        private InputList<string>? _predefinedUrlCategories;
+
+        /// <summary>
+        /// (Updatable) An array of predefined URL category names to be evaluated against the request URL.
+        /// </summary>
+        public InputList<string> PredefinedUrlCategories
+        {
+            get => _predefinedUrlCategories ?? (_predefinedUrlCategories = new InputList<string>());
+            set => _predefinedUrlCategories = value;
+        }
+
+        [Input("services")]
+        private InputList<string>? _services;
+
+        /// <summary>
+        /// (Updatable) An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+        /// </summary>
+        public InputList<string> Services
+        {
+            get => _services ?? (_services = new InputList<string>());
+            set => _services = value;
+        }
+
         [Input("sourceAddresses")]
         private InputList<string>? _sourceAddresses;
 
@@ -34,6 +58,18 @@ namespace Pulumi.Oci.NetworkFirewall.Inputs
         {
             get => _sourceAddresses ?? (_sourceAddresses = new InputList<string>());
             set => _sourceAddresses = value;
+        }
+
+        [Input("urls")]
+        private InputList<string>? _urls;
+
+        /// <summary>
+        /// (Updatable) An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+        /// </summary>
+        public InputList<string> Urls
+        {
+            get => _urls ?? (_urls = new InputList<string>());
+            set => _urls = value;
         }
 
         public NetworkFirewallPolicyDecryptionRuleConditionArgs()

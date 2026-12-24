@@ -14,13 +14,21 @@ namespace Pulumi.Oci.Oci.Outputs
     public sealed class DifStackOke
     {
         /// <summary>
-        /// OCID of existing OKE cluster.
+        /// Helm deployment action (`CREATE` or `DELETE`). Required when `HelmChartDetails` is provided; omit both for a non-Helm deployment.
         /// </summary>
-        public readonly string ClusterId;
+        public readonly string? Action;
+        /// <summary>
+        /// OCID of existing OKE cluster. Required when NewOkeDetails is not provided.
+        /// </summary>
+        public readonly string? ClusterId;
         /// <summary>
         /// Component overrides for stack specific parameters applied during artifact template rendering.
         /// </summary>
         public readonly ImmutableArray<Outputs.DifStackOkeComponentValueOverride> ComponentValueOverrides;
+        /// <summary>
+        /// Independent Helm releases. Required when `Action` is provided. Release names must be unique.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.DifStackOkeHelmChartDetail> HelmChartDetails;
         /// <summary>
         /// Unique identifier for an oke instance.
         /// </summary>
@@ -34,15 +42,23 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly string NamespaceName;
         /// <summary>
+        /// (Updatable) Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+        /// </summary>
+        public readonly Outputs.DifStackOkeNewOkeDetails? NewOkeDetails;
+        /// <summary>
         /// List of kubernetes secrets to create or update in the namespace-name of the target cluster. Each entry source secret values from OCI vault.
         /// </summary>
         public readonly ImmutableArray<Outputs.DifStackOkeSecret> Secrets;
 
         [OutputConstructor]
         private DifStackOke(
-            string clusterId,
+            string? action,
+
+            string? clusterId,
 
             ImmutableArray<Outputs.DifStackOkeComponentValueOverride> componentValueOverrides,
+
+            ImmutableArray<Outputs.DifStackOkeHelmChartDetail> helmChartDetails,
 
             string instanceId,
 
@@ -50,13 +66,18 @@ namespace Pulumi.Oci.Oci.Outputs
 
             string namespaceName,
 
+            Outputs.DifStackOkeNewOkeDetails? newOkeDetails,
+
             ImmutableArray<Outputs.DifStackOkeSecret> secrets)
         {
+            Action = action;
             ClusterId = clusterId;
             ComponentValueOverrides = componentValueOverrides;
+            HelmChartDetails = helmChartDetails;
             InstanceId = instanceId;
             ManifestObjectStoragePath = manifestObjectStoragePath;
             NamespaceName = namespaceName;
+            NewOkeDetails = newOkeDetails;
             Secrets = secrets;
         }
     }

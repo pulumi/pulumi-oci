@@ -37,6 +37,9 @@ import javax.annotation.Nullable;
  * import com.pulumi.oci.oci.SelfSubscription;
  * import com.pulumi.oci.oci.SelfSubscriptionArgs;
  * import com.pulumi.oci.oci.inputs.SelfSubscriptionSubscriptionDetailsArgs;
+ * import com.pulumi.oci.oci.inputs.SelfSubscriptionSubscriptionDetailsBillingDetailArgs;
+ * import com.pulumi.oci.oci.inputs.SelfSubscriptionSubscriptionDetailsBillingDetailMeterArgs;
+ * import com.pulumi.oci.oci.inputs.SelfSubscriptionSubscriptionDetailsBillingDetailMeterExtendedMetadataArgs;
  * import com.pulumi.oci.oci.inputs.SelfSubscriptionSubscriptionDetailsPricingPlanArgs;
  * import com.pulumi.oci.oci.inputs.SelfSubscriptionSubscriptionDetailsPricingPlanRateArgs;
  * import com.pulumi.oci.oci.inputs.SelfSubscriptionSubscriptionDetailsPricingPlanDimensionArgs;
@@ -60,12 +63,12 @@ import javax.annotation.Nullable;
  *             .productId(testProduct.get("id"))
  *             .sellerId(testSeller.get("id"))
  *             .subscriptionDetails(SelfSubscriptionSubscriptionDetailsArgs.builder()
- *                 .billingDetails(com.pulumi.oci.oci.inputs.SelfSubscriptionSubscriptionDetailsBillingDetailsArgs.builder()
+ *                 .billingDetails(SelfSubscriptionSubscriptionDetailsBillingDetailArgs.builder()
  *                     .billingModel(subscriptionSubscriptionDetailsBillingDetailsBillingModel)
- *                     .meters(com.pulumi.oci.oci.inputs.SelfSubscriptionSubscriptionDetailsBillingDetailsMeterArgs.builder()
+ *                     .meters(SelfSubscriptionSubscriptionDetailsBillingDetailMeterArgs.builder()
  *                         .name(subscriptionSubscriptionDetailsBillingDetailsMetersName)
  *                         .rateAllocation(subscriptionSubscriptionDetailsBillingDetailsMetersRateAllocation)
- *                         .extendedMetadatas(com.pulumi.oci.oci.inputs.SelfSubscriptionSubscriptionDetailsBillingDetailsMeterExtendedMetadataArgs.builder()
+ *                         .extendedMetadatas(SelfSubscriptionSubscriptionDetailsBillingDetailMeterExtendedMetadataArgs.builder()
  *                             .key(subscriptionSubscriptionDetailsBillingDetailsMetersExtendedMetadataKey)
  *                             .value(subscriptionSubscriptionDetailsBillingDetailsMetersExtendedMetadataValue)
  *                             .build())

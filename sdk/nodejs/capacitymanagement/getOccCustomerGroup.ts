@@ -48,6 +48,10 @@ export interface GetOccCustomerGroupResult {
      */
     readonly compartmentId: string;
     /**
+     * Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+     */
+    readonly config: {[key: string]: string};
+    /**
      * A list containing all the customers that belong to this customer group
      */
     readonly customersLists: outputs.CapacityManagement.GetOccCustomerGroupCustomersList[];

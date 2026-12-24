@@ -13,6 +13,24 @@ namespace Pulumi.Oci.Oci.Inputs
     public sealed class DifStackAidataplatformGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Lakehouse Configuration for enabling AI features in AIDP instance.
+        /// </summary>
+        [Input("alhConfiguration")]
+        public Input<Inputs.DifStackAidataplatformAlhConfigurationGetArgs>? AlhConfiguration { get; set; }
+
+        [Input("catalogs")]
+        private InputList<Inputs.DifStackAidataplatformCatalogGetArgs>? _catalogs;
+
+        /// <summary>
+        /// Catalogs to configure during artifact deployment.
+        /// </summary>
+        public InputList<Inputs.DifStackAidataplatformCatalogGetArgs> Catalogs
+        {
+            get => _catalogs ?? (_catalogs = new InputList<Inputs.DifStackAidataplatformCatalogGetArgs>());
+            set => _catalogs = value;
+        }
+
+        /// <summary>
         /// A default workspace will be created with this name.
         /// </summary>
         [Input("defaultWorkspaceName", required: true)]
@@ -23,6 +41,24 @@ namespace Pulumi.Oci.Oci.Inputs
         /// </summary>
         [Input("instanceId", required: true)]
         public Input<string> InstanceId { get; set; } = null!;
+
+        /// <summary>
+        /// Object Storage path to the AIDP deployment manifest.
+        /// </summary>
+        [Input("manifestObjectStoragePath")]
+        public Input<string>? ManifestObjectStoragePath { get; set; }
+
+        [Input("workspaces")]
+        private InputList<Inputs.DifStackAidataplatformWorkspaceGetArgs>? _workspaces;
+
+        /// <summary>
+        /// Workspaces to create or update during artifact deployment.
+        /// </summary>
+        public InputList<Inputs.DifStackAidataplatformWorkspaceGetArgs> Workspaces
+        {
+            get => _workspaces ?? (_workspaces = new InputList<Inputs.DifStackAidataplatformWorkspaceGetArgs>());
+            set => _workspaces = value;
+        }
 
         public DifStackAidataplatformGetArgs()
         {

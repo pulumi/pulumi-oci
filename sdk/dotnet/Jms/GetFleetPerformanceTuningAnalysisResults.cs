@@ -26,6 +26,9 @@ namespace Pulumi.Oci.Jms
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var config = new Config();
+        ///     // The JMS work-request OCID returned when starting the performance tuning analysis.
+        ///     var performanceTuningAnalysisWorkRequestId = config.Get("performanceTuningAnalysisWorkRequestId");
         ///     var testFleetPerformanceTuningAnalysisResults = Oci.Jms.GetFleetPerformanceTuningAnalysisResults.Invoke(new()
         ///     {
         ///         FleetId = testFleet.Id,
@@ -35,6 +38,7 @@ namespace Pulumi.Oci.Jms
         ///         ManagedInstanceId = fleetPerformanceTuningAnalysisResultManagedInstanceId,
         ///         TimeEnd = fleetPerformanceTuningAnalysisResultTimeEnd,
         ///         TimeStart = fleetPerformanceTuningAnalysisResultTimeStart,
+        ///         WorkRequestId = performanceTuningAnalysisWorkRequestId,
         ///     });
         /// 
         /// });
@@ -58,6 +62,9 @@ namespace Pulumi.Oci.Jms
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var config = new Config();
+        ///     // The JMS work-request OCID returned when starting the performance tuning analysis.
+        ///     var performanceTuningAnalysisWorkRequestId = config.Get("performanceTuningAnalysisWorkRequestId");
         ///     var testFleetPerformanceTuningAnalysisResults = Oci.Jms.GetFleetPerformanceTuningAnalysisResults.Invoke(new()
         ///     {
         ///         FleetId = testFleet.Id,
@@ -67,6 +74,7 @@ namespace Pulumi.Oci.Jms
         ///         ManagedInstanceId = fleetPerformanceTuningAnalysisResultManagedInstanceId,
         ///         TimeEnd = fleetPerformanceTuningAnalysisResultTimeEnd,
         ///         TimeStart = fleetPerformanceTuningAnalysisResultTimeStart,
+        ///         WorkRequestId = performanceTuningAnalysisWorkRequestId,
         ///     });
         /// 
         /// });
@@ -90,6 +98,9 @@ namespace Pulumi.Oci.Jms
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var config = new Config();
+        ///     // The JMS work-request OCID returned when starting the performance tuning analysis.
+        ///     var performanceTuningAnalysisWorkRequestId = config.Get("performanceTuningAnalysisWorkRequestId");
         ///     var testFleetPerformanceTuningAnalysisResults = Oci.Jms.GetFleetPerformanceTuningAnalysisResults.Invoke(new()
         ///     {
         ///         FleetId = testFleet.Id,
@@ -99,6 +110,7 @@ namespace Pulumi.Oci.Jms
         ///         ManagedInstanceId = fleetPerformanceTuningAnalysisResultManagedInstanceId,
         ///         TimeEnd = fleetPerformanceTuningAnalysisResultTimeEnd,
         ///         TimeStart = fleetPerformanceTuningAnalysisResultTimeStart,
+        ///         WorkRequestId = performanceTuningAnalysisWorkRequestId,
         ///     });
         /// 
         /// });
@@ -161,6 +173,12 @@ namespace Pulumi.Oci.Jms
         [Input("timeStart")]
         public string? TimeStart { get; set; }
 
+        /// <summary>
+        /// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
+        /// </summary>
+        [Input("workRequestId")]
+        public string? WorkRequestId { get; set; }
+
         public GetFleetPerformanceTuningAnalysisResultsArgs()
         {
         }
@@ -219,6 +237,12 @@ namespace Pulumi.Oci.Jms
         [Input("timeStart")]
         public Input<string>? TimeStart { get; set; }
 
+        /// <summary>
+        /// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
+        /// </summary>
+        [Input("workRequestId")]
+        public Input<string>? WorkRequestId { get; set; }
+
         public GetFleetPerformanceTuningAnalysisResultsInvokeArgs()
         {
         }
@@ -260,6 +284,10 @@ namespace Pulumi.Oci.Jms
         public readonly ImmutableArray<Outputs.GetFleetPerformanceTuningAnalysisResultsPerformanceTuningAnalysisResultCollectionResult> PerformanceTuningAnalysisResultCollections;
         public readonly string? TimeEnd;
         public readonly string? TimeStart;
+        /// <summary>
+        /// The OCID of the work request to start the analysis.
+        /// </summary>
+        public readonly string? WorkRequestId;
 
         [OutputConstructor]
         private GetFleetPerformanceTuningAnalysisResultsResult(
@@ -281,7 +309,9 @@ namespace Pulumi.Oci.Jms
 
             string? timeEnd,
 
-            string? timeStart)
+            string? timeStart,
+
+            string? workRequestId)
         {
             ApplicationId = applicationId;
             ApplicationName = applicationName;
@@ -293,6 +323,7 @@ namespace Pulumi.Oci.Jms
             PerformanceTuningAnalysisResultCollections = performanceTuningAnalysisResultCollections;
             TimeEnd = timeEnd;
             TimeStart = timeStart;
+            WorkRequestId = workRequestId;
         }
     }
 }

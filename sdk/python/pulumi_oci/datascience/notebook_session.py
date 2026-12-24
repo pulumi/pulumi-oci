@@ -28,6 +28,7 @@ class NotebookSessionArgs:
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  notebook_session_config_details: pulumi.Input[Optional['NotebookSessionNotebookSessionConfigDetailsArgs']] = None,
                  notebook_session_configuration_details: pulumi.Input[Optional['NotebookSessionNotebookSessionConfigurationDetailsArgs']] = None,
+                 notebook_session_ingress_config_details: pulumi.Input[Optional['NotebookSessionNotebookSessionIngressConfigDetailsArgs']] = None,
                  notebook_session_runtime_config_details: pulumi.Input[Optional['NotebookSessionNotebookSessionRuntimeConfigDetailsArgs']] = None,
                  notebook_session_storage_mount_configuration_details_lists: pulumi.Input[Optional[Sequence[pulumi.Input['NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs']]]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None):
@@ -44,6 +45,7 @@ class NotebookSessionArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         :param pulumi.Input['NotebookSessionNotebookSessionConfigDetailsArgs'] notebook_session_config_details: Details for the notebook session configuration.
         :param pulumi.Input['NotebookSessionNotebookSessionConfigurationDetailsArgs'] notebook_session_configuration_details: (Updatable) Details for the notebook session configuration.
+        :param pulumi.Input['NotebookSessionNotebookSessionIngressConfigDetailsArgs'] notebook_session_ingress_config_details: (Updatable) Notebook Session Ingress configuration details.
         :param pulumi.Input['NotebookSessionNotebookSessionRuntimeConfigDetailsArgs'] notebook_session_runtime_config_details: (Updatable) Notebook Session runtime configuration details.
         :param pulumi.Input[Sequence[pulumi.Input['NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs']]] notebook_session_storage_mount_configuration_details_lists: (Updatable) Collection of NotebookSessionStorageMountConfigurationDetails.
         :param pulumi.Input[_builtins.str] state: The state of the notebook session.
@@ -60,6 +62,8 @@ class NotebookSessionArgs:
             pulumi.set(__self__, "notebook_session_config_details", notebook_session_config_details)
         if notebook_session_configuration_details is not None:
             pulumi.set(__self__, "notebook_session_configuration_details", notebook_session_configuration_details)
+        if notebook_session_ingress_config_details is not None:
+            pulumi.set(__self__, "notebook_session_ingress_config_details", notebook_session_ingress_config_details)
         if notebook_session_runtime_config_details is not None:
             pulumi.set(__self__, "notebook_session_runtime_config_details", notebook_session_runtime_config_details)
         if notebook_session_storage_mount_configuration_details_lists is not None:
@@ -155,6 +159,18 @@ class NotebookSessionArgs:
         pulumi.set(self, "notebook_session_configuration_details", value)
 
     @_builtins.property
+    @pulumi.getter(name="notebookSessionIngressConfigDetails")
+    def notebook_session_ingress_config_details(self) -> pulumi.Input[Optional['NotebookSessionNotebookSessionIngressConfigDetailsArgs']]:
+        """
+        (Updatable) Notebook Session Ingress configuration details.
+        """
+        return pulumi.get(self, "notebook_session_ingress_config_details")
+
+    @notebook_session_ingress_config_details.setter
+    def notebook_session_ingress_config_details(self, value: pulumi.Input[Optional['NotebookSessionNotebookSessionIngressConfigDetailsArgs']]):
+        pulumi.set(self, "notebook_session_ingress_config_details", value)
+
+    @_builtins.property
     @pulumi.getter(name="notebookSessionRuntimeConfigDetails")
     def notebook_session_runtime_config_details(self) -> pulumi.Input[Optional['NotebookSessionNotebookSessionRuntimeConfigDetailsArgs']]:
         """
@@ -202,6 +218,7 @@ class _NotebookSessionState:
                  lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
                  notebook_session_config_details: pulumi.Input[Optional['NotebookSessionNotebookSessionConfigDetailsArgs']] = None,
                  notebook_session_configuration_details: pulumi.Input[Optional['NotebookSessionNotebookSessionConfigurationDetailsArgs']] = None,
+                 notebook_session_ingress_config_details: pulumi.Input[Optional['NotebookSessionNotebookSessionIngressConfigDetailsArgs']] = None,
                  notebook_session_runtime_config_details: pulumi.Input[Optional['NotebookSessionNotebookSessionRuntimeConfigDetailsArgs']] = None,
                  notebook_session_storage_mount_configuration_details_lists: pulumi.Input[Optional[Sequence[pulumi.Input['NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs']]]] = None,
                  notebook_session_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -219,6 +236,7 @@ class _NotebookSessionState:
         :param pulumi.Input[_builtins.str] lifecycle_details: Details about the state of the notebook session.
         :param pulumi.Input['NotebookSessionNotebookSessionConfigDetailsArgs'] notebook_session_config_details: Details for the notebook session configuration.
         :param pulumi.Input['NotebookSessionNotebookSessionConfigurationDetailsArgs'] notebook_session_configuration_details: (Updatable) Details for the notebook session configuration.
+        :param pulumi.Input['NotebookSessionNotebookSessionIngressConfigDetailsArgs'] notebook_session_ingress_config_details: (Updatable) Notebook Session Ingress configuration details.
         :param pulumi.Input['NotebookSessionNotebookSessionRuntimeConfigDetailsArgs'] notebook_session_runtime_config_details: (Updatable) Notebook Session runtime configuration details.
         :param pulumi.Input[Sequence[pulumi.Input['NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs']]] notebook_session_storage_mount_configuration_details_lists: (Updatable) Collection of NotebookSessionStorageMountConfigurationDetails.
         :param pulumi.Input[_builtins.str] notebook_session_url: The URL to interact with the notebook session.
@@ -245,6 +263,8 @@ class _NotebookSessionState:
             pulumi.set(__self__, "notebook_session_config_details", notebook_session_config_details)
         if notebook_session_configuration_details is not None:
             pulumi.set(__self__, "notebook_session_configuration_details", notebook_session_configuration_details)
+        if notebook_session_ingress_config_details is not None:
+            pulumi.set(__self__, "notebook_session_ingress_config_details", notebook_session_ingress_config_details)
         if notebook_session_runtime_config_details is not None:
             pulumi.set(__self__, "notebook_session_runtime_config_details", notebook_session_runtime_config_details)
         if notebook_session_storage_mount_configuration_details_lists is not None:
@@ -355,6 +375,18 @@ class _NotebookSessionState:
         pulumi.set(self, "notebook_session_configuration_details", value)
 
     @_builtins.property
+    @pulumi.getter(name="notebookSessionIngressConfigDetails")
+    def notebook_session_ingress_config_details(self) -> pulumi.Input[Optional['NotebookSessionNotebookSessionIngressConfigDetailsArgs']]:
+        """
+        (Updatable) Notebook Session Ingress configuration details.
+        """
+        return pulumi.get(self, "notebook_session_ingress_config_details")
+
+    @notebook_session_ingress_config_details.setter
+    def notebook_session_ingress_config_details(self, value: pulumi.Input[Optional['NotebookSessionNotebookSessionIngressConfigDetailsArgs']]):
+        pulumi.set(self, "notebook_session_ingress_config_details", value)
+
+    @_builtins.property
     @pulumi.getter(name="notebookSessionRuntimeConfigDetails")
     def notebook_session_runtime_config_details(self) -> pulumi.Input[Optional['NotebookSessionNotebookSessionRuntimeConfigDetailsArgs']]:
         """
@@ -442,6 +474,7 @@ class NotebookSession(pulumi.CustomResource):
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  notebook_session_config_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionConfigDetailsArgs', 'NotebookSessionNotebookSessionConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionConfigDetails']]] = None,
                  notebook_session_configuration_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionConfigurationDetailsArgs', 'NotebookSessionNotebookSessionConfigurationDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionConfigurationDetails']]] = None,
+                 notebook_session_ingress_config_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionIngressConfigDetailsArgs', 'NotebookSessionNotebookSessionIngressConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionIngressConfigDetails']]] = None,
                  notebook_session_runtime_config_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionRuntimeConfigDetailsArgs', 'NotebookSessionNotebookSessionRuntimeConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionRuntimeConfigDetails']]] = None,
                  notebook_session_storage_mount_configuration_details_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs', 'NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgsDict', 'outputs.NotebookSessionNotebookSessionStorageMountConfigurationDetailsList']]]]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -495,6 +528,15 @@ class NotebookSession(pulumi.CustomResource):
                 },
                 "private_endpoint_id": test_private_endpoint["id"],
             },
+            notebook_session_ingress_config_details={
+                "port_mappings": [{
+                    "port": notebook_session_notebook_session_ingress_config_details_port_mappings_port,
+                    "route": notebook_session_notebook_session_ingress_config_details_port_mappings_route,
+                }],
+                "ssh_users": [{
+                    "pub_key": notebook_session_notebook_session_ingress_config_details_ssh_users_pub_key,
+                }],
+            },
             notebook_session_runtime_config_details={
                 "custom_environment_variables": notebook_session_notebook_session_runtime_config_details_custom_environment_variables,
                 "notebook_session_git_config_details": {
@@ -532,6 +574,7 @@ class NotebookSession(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
         :param pulumi.Input[Union['NotebookSessionNotebookSessionConfigDetailsArgs', 'NotebookSessionNotebookSessionConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionConfigDetails']] notebook_session_config_details: Details for the notebook session configuration.
         :param pulumi.Input[Union['NotebookSessionNotebookSessionConfigurationDetailsArgs', 'NotebookSessionNotebookSessionConfigurationDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionConfigurationDetails']] notebook_session_configuration_details: (Updatable) Details for the notebook session configuration.
+        :param pulumi.Input[Union['NotebookSessionNotebookSessionIngressConfigDetailsArgs', 'NotebookSessionNotebookSessionIngressConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionIngressConfigDetails']] notebook_session_ingress_config_details: (Updatable) Notebook Session Ingress configuration details.
         :param pulumi.Input[Union['NotebookSessionNotebookSessionRuntimeConfigDetailsArgs', 'NotebookSessionNotebookSessionRuntimeConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionRuntimeConfigDetails']] notebook_session_runtime_config_details: (Updatable) Notebook Session runtime configuration details.
         :param pulumi.Input[Sequence[pulumi.Input[Union['NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs', 'NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgsDict', 'outputs.NotebookSessionNotebookSessionStorageMountConfigurationDetailsList']]]] notebook_session_storage_mount_configuration_details_lists: (Updatable) Collection of NotebookSessionStorageMountConfigurationDetails.
         :param pulumi.Input[_builtins.str] project_id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the project to associate with the notebook session.
@@ -594,6 +637,15 @@ class NotebookSession(pulumi.CustomResource):
                 },
                 "private_endpoint_id": test_private_endpoint["id"],
             },
+            notebook_session_ingress_config_details={
+                "port_mappings": [{
+                    "port": notebook_session_notebook_session_ingress_config_details_port_mappings_port,
+                    "route": notebook_session_notebook_session_ingress_config_details_port_mappings_route,
+                }],
+                "ssh_users": [{
+                    "pub_key": notebook_session_notebook_session_ingress_config_details_ssh_users_pub_key,
+                }],
+            },
             notebook_session_runtime_config_details={
                 "custom_environment_variables": notebook_session_notebook_session_runtime_config_details_custom_environment_variables,
                 "notebook_session_git_config_details": {
@@ -644,6 +696,7 @@ class NotebookSession(pulumi.CustomResource):
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  notebook_session_config_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionConfigDetailsArgs', 'NotebookSessionNotebookSessionConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionConfigDetails']]] = None,
                  notebook_session_configuration_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionConfigurationDetailsArgs', 'NotebookSessionNotebookSessionConfigurationDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionConfigurationDetails']]] = None,
+                 notebook_session_ingress_config_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionIngressConfigDetailsArgs', 'NotebookSessionNotebookSessionIngressConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionIngressConfigDetails']]] = None,
                  notebook_session_runtime_config_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionRuntimeConfigDetailsArgs', 'NotebookSessionNotebookSessionRuntimeConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionRuntimeConfigDetails']]] = None,
                  notebook_session_storage_mount_configuration_details_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs', 'NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgsDict', 'outputs.NotebookSessionNotebookSessionStorageMountConfigurationDetailsList']]]]] = None,
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -665,6 +718,7 @@ class NotebookSession(pulumi.CustomResource):
             __props__.__dict__["freeform_tags"] = freeform_tags
             __props__.__dict__["notebook_session_config_details"] = notebook_session_config_details
             __props__.__dict__["notebook_session_configuration_details"] = notebook_session_configuration_details
+            __props__.__dict__["notebook_session_ingress_config_details"] = notebook_session_ingress_config_details
             __props__.__dict__["notebook_session_runtime_config_details"] = notebook_session_runtime_config_details
             __props__.__dict__["notebook_session_storage_mount_configuration_details_lists"] = notebook_session_storage_mount_configuration_details_lists
             if project_id is None and not opts.urn:
@@ -693,6 +747,7 @@ class NotebookSession(pulumi.CustomResource):
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
             notebook_session_config_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionConfigDetailsArgs', 'NotebookSessionNotebookSessionConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionConfigDetails']]] = None,
             notebook_session_configuration_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionConfigurationDetailsArgs', 'NotebookSessionNotebookSessionConfigurationDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionConfigurationDetails']]] = None,
+            notebook_session_ingress_config_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionIngressConfigDetailsArgs', 'NotebookSessionNotebookSessionIngressConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionIngressConfigDetails']]] = None,
             notebook_session_runtime_config_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionRuntimeConfigDetailsArgs', 'NotebookSessionNotebookSessionRuntimeConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionRuntimeConfigDetails']]] = None,
             notebook_session_storage_mount_configuration_details_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs', 'NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgsDict', 'outputs.NotebookSessionNotebookSessionStorageMountConfigurationDetailsList']]]]] = None,
             notebook_session_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -714,6 +769,7 @@ class NotebookSession(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] lifecycle_details: Details about the state of the notebook session.
         :param pulumi.Input[Union['NotebookSessionNotebookSessionConfigDetailsArgs', 'NotebookSessionNotebookSessionConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionConfigDetails']] notebook_session_config_details: Details for the notebook session configuration.
         :param pulumi.Input[Union['NotebookSessionNotebookSessionConfigurationDetailsArgs', 'NotebookSessionNotebookSessionConfigurationDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionConfigurationDetails']] notebook_session_configuration_details: (Updatable) Details for the notebook session configuration.
+        :param pulumi.Input[Union['NotebookSessionNotebookSessionIngressConfigDetailsArgs', 'NotebookSessionNotebookSessionIngressConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionIngressConfigDetails']] notebook_session_ingress_config_details: (Updatable) Notebook Session Ingress configuration details.
         :param pulumi.Input[Union['NotebookSessionNotebookSessionRuntimeConfigDetailsArgs', 'NotebookSessionNotebookSessionRuntimeConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionRuntimeConfigDetails']] notebook_session_runtime_config_details: (Updatable) Notebook Session runtime configuration details.
         :param pulumi.Input[Sequence[pulumi.Input[Union['NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs', 'NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgsDict', 'outputs.NotebookSessionNotebookSessionStorageMountConfigurationDetailsList']]]] notebook_session_storage_mount_configuration_details_lists: (Updatable) Collection of NotebookSessionStorageMountConfigurationDetails.
         :param pulumi.Input[_builtins.str] notebook_session_url: The URL to interact with the notebook session.
@@ -736,6 +792,7 @@ class NotebookSession(pulumi.CustomResource):
         __props__.__dict__["lifecycle_details"] = lifecycle_details
         __props__.__dict__["notebook_session_config_details"] = notebook_session_config_details
         __props__.__dict__["notebook_session_configuration_details"] = notebook_session_configuration_details
+        __props__.__dict__["notebook_session_ingress_config_details"] = notebook_session_ingress_config_details
         __props__.__dict__["notebook_session_runtime_config_details"] = notebook_session_runtime_config_details
         __props__.__dict__["notebook_session_storage_mount_configuration_details_lists"] = notebook_session_storage_mount_configuration_details_lists
         __props__.__dict__["notebook_session_url"] = notebook_session_url
@@ -755,6 +812,7 @@ class NotebookSession(pulumi.CustomResource):
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
             notebook_session_config_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionConfigDetailsArgs', 'NotebookSessionNotebookSessionConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionConfigDetails']]] = None,
             notebook_session_configuration_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionConfigurationDetailsArgs', 'NotebookSessionNotebookSessionConfigurationDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionConfigurationDetails']]] = None,
+            notebook_session_ingress_config_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionIngressConfigDetailsArgs', 'NotebookSessionNotebookSessionIngressConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionIngressConfigDetails']]] = None,
             notebook_session_runtime_config_details: pulumi.Input[Optional[Union['NotebookSessionNotebookSessionRuntimeConfigDetailsArgs', 'NotebookSessionNotebookSessionRuntimeConfigDetailsArgsDict', 'outputs.NotebookSessionNotebookSessionRuntimeConfigDetails']]] = None,
             notebook_session_storage_mount_configuration_details_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs', 'NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgsDict', 'outputs.NotebookSessionNotebookSessionStorageMountConfigurationDetailsList']]]]] = None,
             notebook_session_url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -770,6 +828,7 @@ class NotebookSession(pulumi.CustomResource):
         __props__["lifecycleDetails"] = lifecycle_details
         __props__["notebookSessionConfigDetails"] = notebook_session_config_details
         __props__["notebookSessionConfigurationDetails"] = notebook_session_configuration_details
+        __props__["notebookSessionIngressConfigDetails"] = notebook_session_ingress_config_details
         __props__["notebookSessionRuntimeConfigDetails"] = notebook_session_runtime_config_details
         __props__["notebookSessionStorageMountConfigurationDetailsLists"] = notebook_session_storage_mount_configuration_details_lists
         __props__["notebookSessionUrl"] = notebook_session_url
@@ -841,6 +900,14 @@ class NotebookSession(pulumi.CustomResource):
         (Updatable) Details for the notebook session configuration.
         """
         return pulumi.get(self, "notebook_session_configuration_details")
+
+    @_builtins.property
+    @pulumi.getter(name="notebookSessionIngressConfigDetails")
+    def notebook_session_ingress_config_details(self) -> pulumi.Output['outputs.NotebookSessionNotebookSessionIngressConfigDetails']:
+        """
+        (Updatable) Notebook Session Ingress configuration details.
+        """
+        return pulumi.get(self, "notebook_session_ingress_config_details")
 
     @_builtins.property
     @pulumi.getter(name="notebookSessionRuntimeConfigDetails")

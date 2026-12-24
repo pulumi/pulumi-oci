@@ -6,11 +6,12 @@ package com.pulumi.oci.oci.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import com.pulumi.oci.oci.inputs.SelfSubscriptionSubscriptionDetailsBillingDetailsArgs;
+import com.pulumi.oci.oci.inputs.SelfSubscriptionSubscriptionDetailsBillingDetailArgs;
 import com.pulumi.oci.oci.inputs.SelfSubscriptionSubscriptionDetailsPricingPlanArgs;
 import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -40,13 +41,13 @@ public final class SelfSubscriptionSubscriptionDetailsArgs extends com.pulumi.re
      * 
      */
     @Import(name="billingDetails", required=true)
-    private Output<SelfSubscriptionSubscriptionDetailsBillingDetailsArgs> billingDetails;
+    private Output<List<SelfSubscriptionSubscriptionDetailsBillingDetailArgs>> billingDetails;
 
     /**
      * @return Billing details associated with the subscription plan and its usage dimensions.
      * 
      */
-    public Output<SelfSubscriptionSubscriptionDetailsBillingDetailsArgs> billingDetails() {
+    public Output<List<SelfSubscriptionSubscriptionDetailsBillingDetailArgs>> billingDetails() {
         return this.billingDetails;
     }
 
@@ -166,7 +167,7 @@ public final class SelfSubscriptionSubscriptionDetailsArgs extends com.pulumi.re
          * @return builder
          * 
          */
-        public Builder billingDetails(Output<SelfSubscriptionSubscriptionDetailsBillingDetailsArgs> billingDetails) {
+        public Builder billingDetails(Output<List<SelfSubscriptionSubscriptionDetailsBillingDetailArgs>> billingDetails) {
             $.billingDetails = billingDetails;
             return this;
         }
@@ -177,8 +178,18 @@ public final class SelfSubscriptionSubscriptionDetailsArgs extends com.pulumi.re
          * @return builder
          * 
          */
-        public Builder billingDetails(SelfSubscriptionSubscriptionDetailsBillingDetailsArgs billingDetails) {
+        public Builder billingDetails(List<SelfSubscriptionSubscriptionDetailsBillingDetailArgs> billingDetails) {
             return billingDetails(Output.of(billingDetails));
+        }
+
+        /**
+         * @param billingDetails Billing details associated with the subscription plan and its usage dimensions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder billingDetails(SelfSubscriptionSubscriptionDetailsBillingDetailArgs... billingDetails) {
+            return billingDetails(List.of(billingDetails));
         }
 
         /**

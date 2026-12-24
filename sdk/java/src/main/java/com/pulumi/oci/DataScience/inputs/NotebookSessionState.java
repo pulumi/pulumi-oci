@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.oci.DataScience.inputs.NotebookSessionNotebookSessionConfigDetailsArgs;
 import com.pulumi.oci.DataScience.inputs.NotebookSessionNotebookSessionConfigurationDetailsArgs;
+import com.pulumi.oci.DataScience.inputs.NotebookSessionNotebookSessionIngressConfigDetailsArgs;
 import com.pulumi.oci.DataScience.inputs.NotebookSessionNotebookSessionRuntimeConfigDetailsArgs;
 import com.pulumi.oci.DataScience.inputs.NotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs;
 import java.lang.String;
@@ -142,6 +143,21 @@ public final class NotebookSessionState extends com.pulumi.resources.ResourceArg
     }
 
     /**
+     * (Updatable) Notebook Session Ingress configuration details.
+     * 
+     */
+    @Import(name="notebookSessionIngressConfigDetails")
+    private @Nullable Output<NotebookSessionNotebookSessionIngressConfigDetailsArgs> notebookSessionIngressConfigDetails;
+
+    /**
+     * @return (Updatable) Notebook Session Ingress configuration details.
+     * 
+     */
+    public Optional<Output<NotebookSessionNotebookSessionIngressConfigDetailsArgs>> notebookSessionIngressConfigDetails() {
+        return Optional.ofNullable(this.notebookSessionIngressConfigDetails);
+    }
+
+    /**
      * (Updatable) Notebook Session runtime configuration details.
      * 
      */
@@ -248,6 +264,7 @@ public final class NotebookSessionState extends com.pulumi.resources.ResourceArg
         this.lifecycleDetails = $.lifecycleDetails;
         this.notebookSessionConfigDetails = $.notebookSessionConfigDetails;
         this.notebookSessionConfigurationDetails = $.notebookSessionConfigurationDetails;
+        this.notebookSessionIngressConfigDetails = $.notebookSessionIngressConfigDetails;
         this.notebookSessionRuntimeConfigDetails = $.notebookSessionRuntimeConfigDetails;
         this.notebookSessionStorageMountConfigurationDetailsLists = $.notebookSessionStorageMountConfigurationDetailsLists;
         this.notebookSessionUrl = $.notebookSessionUrl;
@@ -440,6 +457,27 @@ public final class NotebookSessionState extends com.pulumi.resources.ResourceArg
          */
         public Builder notebookSessionConfigurationDetails(NotebookSessionNotebookSessionConfigurationDetailsArgs notebookSessionConfigurationDetails) {
             return notebookSessionConfigurationDetails(Output.of(notebookSessionConfigurationDetails));
+        }
+
+        /**
+         * @param notebookSessionIngressConfigDetails (Updatable) Notebook Session Ingress configuration details.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder notebookSessionIngressConfigDetails(@Nullable Output<NotebookSessionNotebookSessionIngressConfigDetailsArgs> notebookSessionIngressConfigDetails) {
+            $.notebookSessionIngressConfigDetails = notebookSessionIngressConfigDetails;
+            return this;
+        }
+
+        /**
+         * @param notebookSessionIngressConfigDetails (Updatable) Notebook Session Ingress configuration details.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder notebookSessionIngressConfigDetails(NotebookSessionNotebookSessionIngressConfigDetailsArgs notebookSessionIngressConfigDetails) {
+            return notebookSessionIngressConfigDetails(Output.of(notebookSessionIngressConfigDetails));
         }
 
         /**

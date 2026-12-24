@@ -1007,22 +1007,6 @@ _utilities.register(
  },
  {
   "pkg": "oci",
-  "mod": "CapacityManagement/internalOccmDemandSignal",
-  "fqn": "pulumi_oci.capacitymanagement",
-  "classes": {
-   "oci:CapacityManagement/internalOccmDemandSignal:InternalOccmDemandSignal": "InternalOccmDemandSignal"
-  }
- },
- {
-  "pkg": "oci",
-  "mod": "CapacityManagement/internalOccmDemandSignalDelivery",
-  "fqn": "pulumi_oci.capacitymanagement",
-  "classes": {
-   "oci:CapacityManagement/internalOccmDemandSignalDelivery:InternalOccmDemandSignalDelivery": "InternalOccmDemandSignalDelivery"
-  }
- },
- {
-  "pkg": "oci",
   "mod": "CapacityManagement/occAvailabilityCatalog",
   "fqn": "pulumi_oci.capacitymanagement",
   "classes": {
@@ -1067,6 +1051,14 @@ _utilities.register(
   "fqn": "pulumi_oci.capacitymanagement",
   "classes": {
    "oci:CapacityManagement/occmDemandSignalItem:OccmDemandSignalItem": "OccmDemandSignalItem"
+  }
+ },
+ {
+  "pkg": "oci",
+  "mod": "CapacityManagement/occmDemandSignalNotificationConf",
+  "fqn": "pulumi_oci.capacitymanagement",
+  "classes": {
+   "oci:CapacityManagement/occmDemandSignalNotificationConf:OccmDemandSignalNotificationConf": "OccmDemandSignalNotificationConf"
   }
  },
  {
@@ -5775,6 +5767,14 @@ _utilities.register(
  },
  {
   "pkg": "oci",
+  "mod": "Jms/fleetLabel",
+  "fqn": "pulumi_oci.jms",
+  "classes": {
+   "oci:Jms/fleetLabel:FleetLabel": "FleetLabel"
+  }
+ },
+ {
+  "pkg": "oci",
   "mod": "Jms/javaDownloadsJavaDownloadReport",
   "fqn": "pulumi_oci.jms",
   "classes": {
@@ -6563,6 +6563,14 @@ _utilities.register(
   "fqn": "pulumi_oci.networkfirewall",
   "classes": {
    "oci:NetworkFirewall/networkFirewallPolicyNatRule:NetworkFirewallPolicyNatRule": "NetworkFirewallPolicyNatRule"
+  }
+ },
+ {
+  "pkg": "oci",
+  "mod": "NetworkFirewall/networkFirewallPolicyProfileUrlFiltering",
+  "fqn": "pulumi_oci.networkfirewall",
+  "classes": {
+   "oci:NetworkFirewall/networkFirewallPolicyProfileUrlFiltering:NetworkFirewallPolicyProfileUrlFiltering": "NetworkFirewallPolicyProfileUrlFiltering"
   }
  },
  {

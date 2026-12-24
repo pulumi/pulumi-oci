@@ -34,6 +34,11 @@ import * as utilities from "../utilities";
  *     freeformTags: {
  *         "bar-key": "value",
  *     },
+ *     loggingConfig: {
+ *         openSearchLoggingConfigs: [{
+ *             logRetentionDays: opensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigLogRetentionDays,
+ *         }],
+ *     },
  *     nodeShape: opensearchClusterPipelineNodeShape,
  *     nsgId: testNsg.id,
  *     opcDryRun: opensearchClusterPipelineOpcDryRun,
@@ -115,6 +120,10 @@ export class OpensearchClusterPipeline extends pulumi.CustomResource {
      * (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
      */
     declare public readonly freeformTags: pulumi.Output<{[key: string]: string}>;
+    /**
+     * (Updatable) Specifies logging configuration for the given cluster or pipeline
+     */
+    declare public readonly loggingConfig: pulumi.Output<outputs.Opensearch.OpensearchClusterPipelineLoggingConfig>;
     /**
      * (Updatable) The amount of memory in GB, for each pipeline node.
      */
@@ -213,6 +222,7 @@ export class OpensearchClusterPipeline extends pulumi.CustomResource {
             resourceInputs["definedTags"] = state?.definedTags;
             resourceInputs["displayName"] = state?.displayName;
             resourceInputs["freeformTags"] = state?.freeformTags;
+            resourceInputs["loggingConfig"] = state?.loggingConfig;
             resourceInputs["memoryGb"] = state?.memoryGb;
             resourceInputs["nodeCount"] = state?.nodeCount;
             resourceInputs["nodeShape"] = state?.nodeShape;
@@ -260,6 +270,7 @@ export class OpensearchClusterPipeline extends pulumi.CustomResource {
             resourceInputs["definedTags"] = args?.definedTags;
             resourceInputs["displayName"] = args?.displayName;
             resourceInputs["freeformTags"] = args?.freeformTags;
+            resourceInputs["loggingConfig"] = args?.loggingConfig;
             resourceInputs["memoryGb"] = args?.memoryGb;
             resourceInputs["nodeCount"] = args?.nodeCount;
             resourceInputs["nodeShape"] = args?.nodeShape;
@@ -309,6 +320,10 @@ export interface OpensearchClusterPipelineState {
      * (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
      */
     freeformTags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * (Updatable) Specifies logging configuration for the given cluster or pipeline
+     */
+    loggingConfig?: pulumi.Input<inputs.Opensearch.OpensearchClusterPipelineLoggingConfig | undefined>;
     /**
      * (Updatable) The amount of memory in GB, for each pipeline node.
      */
@@ -414,6 +429,10 @@ export interface OpensearchClusterPipelineArgs {
      * (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
      */
     freeformTags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * (Updatable) Specifies logging configuration for the given cluster or pipeline
+     */
+    loggingConfig?: pulumi.Input<inputs.Opensearch.OpensearchClusterPipelineLoggingConfig | undefined>;
     /**
      * (Updatable) The amount of memory in GB, for each pipeline node.
      */

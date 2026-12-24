@@ -5,6 +5,7 @@ package com.pulumi.oci.ContainerEngine.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.oci.ContainerEngine.inputs.ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -62,12 +63,28 @@ public final class ClusterOptionsServiceLbConfigArgs extends com.pulumi.resource
         return Optional.ofNullable(this.freeformTags);
     }
 
+    /**
+     * (Updatable) Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+     * 
+     */
+    @Import(name="loadBalancerSubnetSets")
+    private @Nullable Output<List<ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs>> loadBalancerSubnetSets;
+
+    /**
+     * @return (Updatable) Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+     * 
+     */
+    public Optional<Output<List<ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs>>> loadBalancerSubnetSets() {
+        return Optional.ofNullable(this.loadBalancerSubnetSets);
+    }
+
     private ClusterOptionsServiceLbConfigArgs() {}
 
     private ClusterOptionsServiceLbConfigArgs(ClusterOptionsServiceLbConfigArgs $) {
         this.backendNsgIds = $.backendNsgIds;
         this.definedTags = $.definedTags;
         this.freeformTags = $.freeformTags;
+        this.loadBalancerSubnetSets = $.loadBalancerSubnetSets;
     }
 
     public static Builder builder() {
@@ -159,6 +176,37 @@ public final class ClusterOptionsServiceLbConfigArgs extends com.pulumi.resource
          */
         public Builder freeformTags(Map<String,String> freeformTags) {
             return freeformTags(Output.of(freeformTags));
+        }
+
+        /**
+         * @param loadBalancerSubnetSets (Updatable) Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder loadBalancerSubnetSets(@Nullable Output<List<ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs>> loadBalancerSubnetSets) {
+            $.loadBalancerSubnetSets = loadBalancerSubnetSets;
+            return this;
+        }
+
+        /**
+         * @param loadBalancerSubnetSets (Updatable) Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder loadBalancerSubnetSets(List<ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs> loadBalancerSubnetSets) {
+            return loadBalancerSubnetSets(Output.of(loadBalancerSubnetSets));
+        }
+
+        /**
+         * @param loadBalancerSubnetSets (Updatable) Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder loadBalancerSubnetSets(ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs... loadBalancerSubnetSets) {
+            return loadBalancerSubnetSets(List.of(loadBalancerSubnetSets));
         }
 
         public ClusterOptionsServiceLbConfigArgs build() {

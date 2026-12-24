@@ -59,7 +59,7 @@ public final class GetClusterOption {
      */
     private List<GetClusterOptionServiceLbConfig> serviceLbConfigs;
     /**
-     * @return The OCIDs of the subnets used for Kubernetes services load balancers.
+     * @return The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
      * 
      */
     private List<String> serviceLbSubnetIds;
@@ -122,7 +122,7 @@ public final class GetClusterOption {
         return this.serviceLbConfigs;
     }
     /**
-     * @return The OCIDs of the subnets used for Kubernetes services load balancers.
+     * @return The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
      * 
      */
     public List<String> serviceLbSubnetIds() {

@@ -13,13 +13,13 @@ namespace Pulumi.Oci.MeteringComputation.Inputs
     public sealed class ScheduleResultLocationGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Updatable) The bucket name where usage or cost CSVs will be uploaded.
+        /// (Updatable) The name of the bucket where generated report files are uploaded.
         /// </summary>
         [Input("bucket", required: true)]
         public Input<string> Bucket { get; set; } = null!;
 
         /// <summary>
-        /// (Updatable) Defines the type of location where the usage or cost CSVs will be stored.
+        /// (Updatable) The type of destination where generated report files are stored.
         /// </summary>
         [Input("locationType", required: true)]
         public Input<string> LocationType { get; set; } = null!;

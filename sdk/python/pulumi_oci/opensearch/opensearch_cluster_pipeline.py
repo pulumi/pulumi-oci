@@ -30,6 +30,7 @@ class OpensearchClusterPipelineArgs:
                  pipeline_configuration_body: pulumi.Input[_builtins.str],
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 logging_config: pulumi.Input[Optional['OpensearchClusterPipelineLoggingConfigArgs']] = None,
                  node_shape: pulumi.Input[Optional[_builtins.str]] = None,
                  nsg_id: pulumi.Input[Optional[_builtins.str]] = None,
                  opc_dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -50,6 +51,7 @@ class OpensearchClusterPipelineArgs:
         :param pulumi.Input[_builtins.str] pipeline_configuration_body: (Updatable) The pipeline configuration in YAML format. The command accepts the pipeline configuration as a string or within a .yaml file. If you provide the configuration as a string, each new line must be escaped with \\.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        :param pulumi.Input['OpensearchClusterPipelineLoggingConfigArgs'] logging_config: (Updatable) Specifies logging configuration for the given cluster or pipeline
         :param pulumi.Input[_builtins.str] node_shape: (Updatable) The pipeline node shape.
         :param pulumi.Input[_builtins.str] nsg_id: (Updatable) The OCID of the NSG where the pipeline private endpoint vnic will be attached.
         :param pulumi.Input[_builtins.bool] opc_dry_run: (Updatable) Indicates that the request is a dry run, if set to "true". A dry run request does not modify the configuration item details and is used only to perform validation on the submitted data.
@@ -73,6 +75,8 @@ class OpensearchClusterPipelineArgs:
             pulumi.set(__self__, "defined_tags", defined_tags)
         if freeform_tags is not None:
             pulumi.set(__self__, "freeform_tags", freeform_tags)
+        if logging_config is not None:
+            pulumi.set(__self__, "logging_config", logging_config)
         if node_shape is not None:
             pulumi.set(__self__, "node_shape", node_shape)
         if nsg_id is not None:
@@ -199,6 +203,18 @@ class OpensearchClusterPipelineArgs:
         pulumi.set(self, "freeform_tags", value)
 
     @_builtins.property
+    @pulumi.getter(name="loggingConfig")
+    def logging_config(self) -> pulumi.Input[Optional['OpensearchClusterPipelineLoggingConfigArgs']]:
+        """
+        (Updatable) Specifies logging configuration for the given cluster or pipeline
+        """
+        return pulumi.get(self, "logging_config")
+
+    @logging_config.setter
+    def logging_config(self, value: pulumi.Input[Optional['OpensearchClusterPipelineLoggingConfigArgs']]):
+        pulumi.set(self, "logging_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="nodeShape")
     def node_shape(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -306,6 +322,7 @@ class _OpensearchClusterPipelineState:
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 logging_config: pulumi.Input[Optional['OpensearchClusterPipelineLoggingConfigArgs']] = None,
                  memory_gb: pulumi.Input[Optional[_builtins.int]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  node_shape: pulumi.Input[Optional[_builtins.str]] = None,
@@ -333,6 +350,7 @@ class _OpensearchClusterPipelineState:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The name of the cluster pipeline. Avoid entering confidential information.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        :param pulumi.Input['OpensearchClusterPipelineLoggingConfigArgs'] logging_config: (Updatable) Specifies logging configuration for the given cluster or pipeline
         :param pulumi.Input[_builtins.int] memory_gb: (Updatable) The amount of memory in GB, for each pipeline node.
         :param pulumi.Input[_builtins.int] node_count: (Updatable) The number of nodes configured for the pipeline.
         :param pulumi.Input[_builtins.str] node_shape: (Updatable) The pipeline node shape.
@@ -366,6 +384,8 @@ class _OpensearchClusterPipelineState:
             pulumi.set(__self__, "display_name", display_name)
         if freeform_tags is not None:
             pulumi.set(__self__, "freeform_tags", freeform_tags)
+        if logging_config is not None:
+            pulumi.set(__self__, "logging_config", logging_config)
         if memory_gb is not None:
             pulumi.set(__self__, "memory_gb", memory_gb)
         if node_count is not None:
@@ -464,6 +484,18 @@ class _OpensearchClusterPipelineState:
     @freeform_tags.setter
     def freeform_tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "freeform_tags", value)
+
+    @_builtins.property
+    @pulumi.getter(name="loggingConfig")
+    def logging_config(self) -> pulumi.Input[Optional['OpensearchClusterPipelineLoggingConfigArgs']]:
+        """
+        (Updatable) Specifies logging configuration for the given cluster or pipeline
+        """
+        return pulumi.get(self, "logging_config")
+
+    @logging_config.setter
+    def logging_config(self, value: pulumi.Input[Optional['OpensearchClusterPipelineLoggingConfigArgs']]):
+        pulumi.set(self, "logging_config", value)
 
     @_builtins.property
     @pulumi.getter(name="memoryGb")
@@ -708,6 +740,7 @@ class OpensearchClusterPipeline(pulumi.CustomResource):
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 logging_config: pulumi.Input[Optional[Union['OpensearchClusterPipelineLoggingConfigArgs', 'OpensearchClusterPipelineLoggingConfigArgsDict', 'outputs.OpensearchClusterPipelineLoggingConfig']]] = None,
                  memory_gb: pulumi.Input[Optional[_builtins.int]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  node_shape: pulumi.Input[Optional[_builtins.str]] = None,
@@ -749,6 +782,11 @@ class OpensearchClusterPipeline(pulumi.CustomResource):
             freeform_tags={
                 "bar-key": "value",
             },
+            logging_config={
+                "open_search_logging_configs": [{
+                    "log_retention_days": opensearch_cluster_pipeline_logging_config_open_search_logging_config_log_retention_days,
+                }],
+            },
             node_shape=opensearch_cluster_pipeline_node_shape,
             nsg_id=test_nsg["id"],
             opc_dry_run=opensearch_cluster_pipeline_opc_dry_run,
@@ -778,6 +816,7 @@ class OpensearchClusterPipeline(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The name of the cluster pipeline. Avoid entering confidential information.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        :param pulumi.Input[Union['OpensearchClusterPipelineLoggingConfigArgs', 'OpensearchClusterPipelineLoggingConfigArgsDict', 'outputs.OpensearchClusterPipelineLoggingConfig']] logging_config: (Updatable) Specifies logging configuration for the given cluster or pipeline
         :param pulumi.Input[_builtins.int] memory_gb: (Updatable) The amount of memory in GB, for each pipeline node.
         :param pulumi.Input[_builtins.int] node_count: (Updatable) The number of nodes configured for the pipeline.
         :param pulumi.Input[_builtins.str] node_shape: (Updatable) The pipeline node shape.
@@ -828,6 +867,11 @@ class OpensearchClusterPipeline(pulumi.CustomResource):
             freeform_tags={
                 "bar-key": "value",
             },
+            logging_config={
+                "open_search_logging_configs": [{
+                    "log_retention_days": opensearch_cluster_pipeline_logging_config_open_search_logging_config_log_retention_days,
+                }],
+            },
             node_shape=opensearch_cluster_pipeline_node_shape,
             nsg_id=test_nsg["id"],
             opc_dry_run=opensearch_cluster_pipeline_opc_dry_run,
@@ -870,6 +914,7 @@ class OpensearchClusterPipeline(pulumi.CustomResource):
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 logging_config: pulumi.Input[Optional[Union['OpensearchClusterPipelineLoggingConfigArgs', 'OpensearchClusterPipelineLoggingConfigArgsDict', 'outputs.OpensearchClusterPipelineLoggingConfig']]] = None,
                  memory_gb: pulumi.Input[Optional[_builtins.int]] = None,
                  node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  node_shape: pulumi.Input[Optional[_builtins.str]] = None,
@@ -902,6 +947,7 @@ class OpensearchClusterPipeline(pulumi.CustomResource):
                 raise TypeError("Missing required property 'display_name'")
             __props__.__dict__["display_name"] = display_name
             __props__.__dict__["freeform_tags"] = freeform_tags
+            __props__.__dict__["logging_config"] = logging_config
             if memory_gb is None and not opts.urn:
                 raise TypeError("Missing required property 'memory_gb'")
             __props__.__dict__["memory_gb"] = memory_gb
@@ -944,6 +990,7 @@ class OpensearchClusterPipeline(pulumi.CustomResource):
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            logging_config: pulumi.Input[Optional[Union['OpensearchClusterPipelineLoggingConfigArgs', 'OpensearchClusterPipelineLoggingConfigArgsDict', 'outputs.OpensearchClusterPipelineLoggingConfig']]] = None,
             memory_gb: pulumi.Input[Optional[_builtins.int]] = None,
             node_count: pulumi.Input[Optional[_builtins.int]] = None,
             node_shape: pulumi.Input[Optional[_builtins.str]] = None,
@@ -975,6 +1022,7 @@ class OpensearchClusterPipeline(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The name of the cluster pipeline. Avoid entering confidential information.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        :param pulumi.Input[Union['OpensearchClusterPipelineLoggingConfigArgs', 'OpensearchClusterPipelineLoggingConfigArgsDict', 'outputs.OpensearchClusterPipelineLoggingConfig']] logging_config: (Updatable) Specifies logging configuration for the given cluster or pipeline
         :param pulumi.Input[_builtins.int] memory_gb: (Updatable) The amount of memory in GB, for each pipeline node.
         :param pulumi.Input[_builtins.int] node_count: (Updatable) The number of nodes configured for the pipeline.
         :param pulumi.Input[_builtins.str] node_shape: (Updatable) The pipeline node shape.
@@ -1007,6 +1055,7 @@ class OpensearchClusterPipeline(pulumi.CustomResource):
         __props__.__dict__["defined_tags"] = defined_tags
         __props__.__dict__["display_name"] = display_name
         __props__.__dict__["freeform_tags"] = freeform_tags
+        __props__.__dict__["logging_config"] = logging_config
         __props__.__dict__["memory_gb"] = memory_gb
         __props__.__dict__["node_count"] = node_count
         __props__.__dict__["node_shape"] = node_shape
@@ -1036,6 +1085,7 @@ class OpensearchClusterPipeline(pulumi.CustomResource):
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            logging_config: pulumi.Input[Optional[Union['OpensearchClusterPipelineLoggingConfigArgs', 'OpensearchClusterPipelineLoggingConfigArgsDict', 'outputs.OpensearchClusterPipelineLoggingConfig']]] = None,
             memory_gb: pulumi.Input[Optional[_builtins.int]] = None,
             node_count: pulumi.Input[Optional[_builtins.int]] = None,
             node_shape: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1061,6 +1111,7 @@ class OpensearchClusterPipeline(pulumi.CustomResource):
         __props__["definedTags"] = defined_tags
         __props__["displayName"] = display_name
         __props__["freeformTags"] = freeform_tags
+        __props__["loggingConfig"] = logging_config
         __props__["memoryGb"] = memory_gb
         __props__["nodeCount"] = node_count
         __props__["nodeShape"] = node_shape
@@ -1121,6 +1172,14 @@ class OpensearchClusterPipeline(pulumi.CustomResource):
         (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
         """
         return pulumi.get(self, "freeform_tags")
+
+    @_builtins.property
+    @pulumi.getter(name="loggingConfig")
+    def logging_config(self) -> pulumi.Output['outputs.OpensearchClusterPipelineLoggingConfig']:
+        """
+        (Updatable) Specifies logging configuration for the given cluster or pipeline
+        """
+        return pulumi.get(self, "logging_config")
 
     @_builtins.property
     @pulumi.getter(name="memoryGb")

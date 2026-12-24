@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -31,7 +31,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/opensearch"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/opensearch"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -114,6 +114,8 @@ type GetOpensearchClusterResult struct {
 	LifecycleDetails string `pulumi:"lifecycleDetails"`
 	// This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
 	LoadBalancerConfigs []GetOpensearchClusterLoadBalancerConfig `pulumi:"loadBalancerConfigs"`
+	// Specifies logging configuration for the given cluster or pipeline
+	LoggingConfigs []GetOpensearchClusterLoggingConfig `pulumi:"loggingConfigs"`
 	// Details for the maintenance activity.
 	MaintenanceDetails []GetOpensearchClusterMaintenanceDetail `pulumi:"maintenanceDetails"`
 	// The number of master nodes configured for the cluster.
@@ -365,6 +367,11 @@ func (o GetOpensearchClusterResultOutput) LoadBalancerConfigs() GetOpensearchClu
 	return o.ApplyT(func(v GetOpensearchClusterResult) []GetOpensearchClusterLoadBalancerConfig {
 		return v.LoadBalancerConfigs
 	}).(GetOpensearchClusterLoadBalancerConfigArrayOutput)
+}
+
+// Specifies logging configuration for the given cluster or pipeline
+func (o GetOpensearchClusterResultOutput) LoggingConfigs() GetOpensearchClusterLoggingConfigArrayOutput {
+	return o.ApplyT(func(v GetOpensearchClusterResult) []GetOpensearchClusterLoggingConfig { return v.LoggingConfigs }).(GetOpensearchClusterLoggingConfigArrayOutput)
 }
 
 // Details for the maintenance activity.

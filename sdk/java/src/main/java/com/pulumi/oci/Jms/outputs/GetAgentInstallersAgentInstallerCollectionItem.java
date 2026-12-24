@@ -46,7 +46,7 @@ public final class GetAgentInstallersAgentInstallerCollectionItem {
      */
     private String osFamily;
     /**
-     * @return The package type (typically the file extension) of the agent software included in the installer.
+     * @return Deprecated. The package type (typically the file extension) of the agent software included in the installer.
      * 
      */
     private String packageType;
@@ -112,7 +112,7 @@ public final class GetAgentInstallersAgentInstallerCollectionItem {
         return this.osFamily;
     }
     /**
-     * @return The package type (typically the file extension) of the agent software included in the installer.
+     * @return Deprecated. The package type (typically the file extension) of the agent software included in the installer.
      * 
      */
     public String packageType() {

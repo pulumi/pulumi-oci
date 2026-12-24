@@ -88,6 +88,10 @@ export interface GetUnifiedAgentConfigurationResult {
      */
     readonly state: string;
     /**
+     * Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+     */
+    readonly systemTags: {[key: string]: string};
+    /**
      * Time the resource was created.
      */
     readonly timeCreated: string;

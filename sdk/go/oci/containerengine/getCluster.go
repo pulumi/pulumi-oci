@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/containerengine"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/containerengine"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -97,7 +97,7 @@ type LookupClusterResult struct {
 	// Optional attributes for the cluster.
 	Options                     []GetClusterOption `pulumi:"options"`
 	ShouldIncludeOidcConfigFile *bool              `pulumi:"shouldIncludeOidcConfigFile"`
-	// The state of the cluster masters.
+	// The state of the cluster masters. For more information, see [Monitoring Clusters](https://docs.cloud.oracle.com/iaas/Content/ContEng/Tasks/contengmonitoringclusters.htm)
 	State string `pulumi:"state"`
 	// Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
 	SystemTags map[string]string `pulumi:"systemTags"`
@@ -232,7 +232,7 @@ func (o LookupClusterResultOutput) ShouldIncludeOidcConfigFile() pulumi.BoolPtrO
 	return o.ApplyT(func(v LookupClusterResult) *bool { return v.ShouldIncludeOidcConfigFile }).(pulumi.BoolPtrOutput)
 }
 
-// The state of the cluster masters.
+// The state of the cluster masters. For more information, see [Monitoring Clusters](https://docs.cloud.oracle.com/iaas/Content/ContEng/Tasks/contengmonitoringclusters.htm)
 func (o LookupClusterResultOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupClusterResult) string { return v.State }).(pulumi.StringOutput)
 }

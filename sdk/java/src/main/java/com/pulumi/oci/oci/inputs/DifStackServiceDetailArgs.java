@@ -63,14 +63,14 @@ public final class DifStackServiceDetailArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * ID for the service instance.
+     * Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     @Import(name="instanceId")
     private @Nullable Output<String> instanceId;
 
     /**
-     * @return ID for the service instance.
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     public Optional<Output<String>> instanceId() {
@@ -93,14 +93,14 @@ public final class DifStackServiceDetailArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * name of the cloud service
+     * Supported service name.
      * 
      */
     @Import(name="serviceType")
     private @Nullable Output<String> serviceType;
 
     /**
-     * @return name of the cloud service
+     * @return Supported service name.
      * 
      */
     public Optional<Output<String>> serviceType() {
@@ -123,14 +123,14 @@ public final class DifStackServiceDetailArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * state of the service
+     * Oracle Cloud Infrastructure Cache user status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return state of the service
+     * @return Oracle Cloud Infrastructure Cache user status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -242,7 +242,7 @@ public final class DifStackServiceDetailArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceId ID for the service instance.
+         * @param instanceId Logical identifier of the PostgreSql DB System within the stack.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class DifStackServiceDetailArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param instanceId ID for the service instance.
+         * @param instanceId Logical identifier of the PostgreSql DB System within the stack.
          * 
          * @return builder
          * 
@@ -284,7 +284,7 @@ public final class DifStackServiceDetailArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param serviceType name of the cloud service
+         * @param serviceType Supported service name.
          * 
          * @return builder
          * 
@@ -295,7 +295,7 @@ public final class DifStackServiceDetailArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param serviceType name of the cloud service
+         * @param serviceType Supported service name.
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class DifStackServiceDetailArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status state of the service
+         * @param status Oracle Cloud Infrastructure Cache user status.
          * 
          * @return builder
          * 
@@ -337,7 +337,7 @@ public final class DifStackServiceDetailArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status state of the service
+         * @param status Oracle Cloud Infrastructure Cache user status.
          * 
          * @return builder
          * 

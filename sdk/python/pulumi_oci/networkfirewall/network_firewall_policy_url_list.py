@@ -97,6 +97,7 @@ class _NetworkFirewallPolicyUrlListState:
                  network_firewall_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
                  total_urls: pulumi.Input[Optional[_builtins.int]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
                  urls: pulumi.Input[Optional[Sequence[pulumi.Input['NetworkFirewallPolicyUrlListUrlArgs']]]] = None):
         """
         Input properties used for looking up and filtering NetworkFirewallPolicyUrlList resources.
@@ -106,6 +107,8 @@ class _NetworkFirewallPolicyUrlListState:
         :param pulumi.Input[_builtins.str] network_firewall_policy_id: Unique Network Firewall Policy identifier
         :param pulumi.Input[_builtins.str] parent_resource_id: OCID of the Network Firewall Policy this URL List belongs to.
         :param pulumi.Input[_builtins.int] total_urls: Total count of URLs in the URL List
+        :param pulumi.Input[_builtins.str] type: The type of pattern.
+               * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
         :param pulumi.Input[Sequence[pulumi.Input['NetworkFirewallPolicyUrlListUrlArgs']]] urls: (Updatable) List of urls.
         """
         if description is not None:
@@ -118,6 +121,8 @@ class _NetworkFirewallPolicyUrlListState:
             pulumi.set(__self__, "parent_resource_id", parent_resource_id)
         if total_urls is not None:
             pulumi.set(__self__, "total_urls", total_urls)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
         if urls is not None:
             pulumi.set(__self__, "urls", urls)
 
@@ -180,6 +185,19 @@ class _NetworkFirewallPolicyUrlListState:
     @total_urls.setter
     def total_urls(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "total_urls", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of pattern.
+        * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter
@@ -322,6 +340,7 @@ class NetworkFirewallPolicyUrlList(pulumi.CustomResource):
             __props__.__dict__["urls"] = urls
             __props__.__dict__["parent_resource_id"] = None
             __props__.__dict__["total_urls"] = None
+            __props__.__dict__["type"] = None
         super(NetworkFirewallPolicyUrlList, __self__).__init__(
             'oci:NetworkFirewall/networkFirewallPolicyUrlList:NetworkFirewallPolicyUrlList',
             resource_name,
@@ -337,6 +356,7 @@ class NetworkFirewallPolicyUrlList(pulumi.CustomResource):
             network_firewall_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
             parent_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
             total_urls: pulumi.Input[Optional[_builtins.int]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None,
             urls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NetworkFirewallPolicyUrlListUrlArgs', 'NetworkFirewallPolicyUrlListUrlArgsDict', 'outputs.NetworkFirewallPolicyUrlListUrl']]]]] = None) -> 'NetworkFirewallPolicyUrlList':
         """
         Get an existing NetworkFirewallPolicyUrlList resource's state with the given name, id, and optional extra
@@ -350,6 +370,8 @@ class NetworkFirewallPolicyUrlList(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] network_firewall_policy_id: Unique Network Firewall Policy identifier
         :param pulumi.Input[_builtins.str] parent_resource_id: OCID of the Network Firewall Policy this URL List belongs to.
         :param pulumi.Input[_builtins.int] total_urls: Total count of URLs in the URL List
+        :param pulumi.Input[_builtins.str] type: The type of pattern.
+               * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
         :param pulumi.Input[Sequence[pulumi.Input[Union['NetworkFirewallPolicyUrlListUrlArgs', 'NetworkFirewallPolicyUrlListUrlArgsDict', 'outputs.NetworkFirewallPolicyUrlListUrl']]]] urls: (Updatable) List of urls.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -361,6 +383,7 @@ class NetworkFirewallPolicyUrlList(pulumi.CustomResource):
         __props__.__dict__["network_firewall_policy_id"] = network_firewall_policy_id
         __props__.__dict__["parent_resource_id"] = parent_resource_id
         __props__.__dict__["total_urls"] = total_urls
+        __props__.__dict__["type"] = type
         __props__.__dict__["urls"] = urls
         return NetworkFirewallPolicyUrlList(resource_name, opts=opts, __props__=__props__)
 
@@ -372,6 +395,7 @@ class NetworkFirewallPolicyUrlList(pulumi.CustomResource):
             network_firewall_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
             parent_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
             total_urls: pulumi.Input[Optional[_builtins.int]] = None,
+            type: pulumi.Input[Optional[_builtins.str]] = None,
             urls: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NetworkFirewallPolicyUrlListUrlArgs', 'NetworkFirewallPolicyUrlListUrlArgsDict', 'outputs.NetworkFirewallPolicyUrlListUrl']]]]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["description"] = description
@@ -379,6 +403,7 @@ class NetworkFirewallPolicyUrlList(pulumi.CustomResource):
         __props__["networkFirewallPolicyId"] = network_firewall_policy_id
         __props__["parentResourceId"] = parent_resource_id
         __props__["totalUrls"] = total_urls
+        __props__["type"] = type
         __props__["urls"] = urls
         return pulumi.runtime.exists_resource(None, 'oci:NetworkFirewall/networkFirewallPolicyUrlList:NetworkFirewallPolicyUrlList', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -421,6 +446,15 @@ class NetworkFirewallPolicyUrlList(pulumi.CustomResource):
         Total count of URLs in the URL List
         """
         return pulumi.get(self, "total_urls")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Output[_builtins.str]:
+        """
+        The type of pattern.
+        * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+        """
+        return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter

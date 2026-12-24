@@ -6,6 +6,7 @@ package com.pulumi.oci.MeteringComputation;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.MeteringComputation.inputs.ScheduleOutputOptionsArgs;
 import com.pulumi.oci.MeteringComputation.inputs.ScheduleQueryPropertiesArgs;
 import com.pulumi.oci.MeteringComputation.inputs.ScheduleResultLocationArgs;
 import java.lang.String;
@@ -80,6 +81,21 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+     * 
+     */
+    @Import(name="invoiceId")
+    private @Nullable Output<String> invoiceId;
+
+    /**
+     * @return The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+     * 
+     */
+    public Optional<Output<String>> invoiceId() {
+        return Optional.ofNullable(this.invoiceId);
+    }
+
+    /**
      * The unique name of the user-created schedule.
      * 
      */
@@ -110,6 +126,21 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * (Updatable) Optional output settings, scoped to the selected output file format.
+     * 
+     */
+    @Import(name="outputOptions")
+    private @Nullable Output<ScheduleOutputOptionsArgs> outputOptions;
+
+    /**
+     * @return (Updatable) Optional output settings, scoped to the selected output file format.
+     * 
+     */
+    public Optional<Output<ScheduleOutputOptionsArgs>> outputOptions() {
+        return Optional.ofNullable(this.outputOptions);
+    }
+
+    /**
      * The query properties.
      * 
      */
@@ -125,14 +156,29 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+     * (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+     * 
+     */
+    @Import(name="reportType")
+    private @Nullable Output<String> reportType;
+
+    /**
+     * @return (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+     * 
+     */
+    public Optional<Output<String>> reportType() {
+        return Optional.ofNullable(this.reportType);
+    }
+
+    /**
+     * (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
      * 
      */
     @Import(name="resultLocation", required=true)
     private Output<ScheduleResultLocationArgs> resultLocation;
 
     /**
-     * @return (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+     * @return (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
      * 
      */
     public Output<ScheduleResultLocationArgs> resultLocation() {
@@ -140,14 +186,14 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The saved report ID which can also be used to generate a query.
+     * The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
      * 
      */
     @Import(name="savedReportId")
     private @Nullable Output<String> savedReportId;
 
     /**
-     * @return The saved report ID which can also be used to generate a query.
+     * @return The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
      * 
      */
     public Optional<Output<String>> savedReportId() {
@@ -155,18 +201,33 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+     * Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
      * 
      */
     @Import(name="scheduleRecurrences", required=true)
     private Output<String> scheduleRecurrences;
 
     /**
-     * @return Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+     * @return Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
      * 
      */
     public Output<String> scheduleRecurrences() {
         return this.scheduleRecurrences;
+    }
+
+    /**
+     * (Updatable) The date and time after which no new scheduled runs are created.
+     * 
+     */
+    @Import(name="timeScheduleEnded")
+    private @Nullable Output<String> timeScheduleEnded;
+
+    /**
+     * @return (Updatable) The date and time after which no new scheduled runs are created.
+     * 
+     */
+    public Optional<Output<String>> timeScheduleEnded() {
+        return Optional.ofNullable(this.timeScheduleEnded);
     }
 
     /**
@@ -197,12 +258,16 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
         this.definedTags = $.definedTags;
         this.description = $.description;
         this.freeformTags = $.freeformTags;
+        this.invoiceId = $.invoiceId;
         this.name = $.name;
         this.outputFileFormat = $.outputFileFormat;
+        this.outputOptions = $.outputOptions;
         this.queryProperties = $.queryProperties;
+        this.reportType = $.reportType;
         this.resultLocation = $.resultLocation;
         this.savedReportId = $.savedReportId;
         this.scheduleRecurrences = $.scheduleRecurrences;
+        this.timeScheduleEnded = $.timeScheduleEnded;
         this.timeScheduled = $.timeScheduled;
     }
 
@@ -309,6 +374,27 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param invoiceId The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder invoiceId(@Nullable Output<String> invoiceId) {
+            $.invoiceId = invoiceId;
+            return this;
+        }
+
+        /**
+         * @param invoiceId The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder invoiceId(String invoiceId) {
+            return invoiceId(Output.of(invoiceId));
+        }
+
+        /**
          * @param name The unique name of the user-created schedule.
          * 
          * @return builder
@@ -351,6 +437,27 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param outputOptions (Updatable) Optional output settings, scoped to the selected output file format.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder outputOptions(@Nullable Output<ScheduleOutputOptionsArgs> outputOptions) {
+            $.outputOptions = outputOptions;
+            return this;
+        }
+
+        /**
+         * @param outputOptions (Updatable) Optional output settings, scoped to the selected output file format.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder outputOptions(ScheduleOutputOptionsArgs outputOptions) {
+            return outputOptions(Output.of(outputOptions));
+        }
+
+        /**
          * @param queryProperties The query properties.
          * 
          * @return builder
@@ -372,7 +479,28 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resultLocation (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+         * @param reportType (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder reportType(@Nullable Output<String> reportType) {
+            $.reportType = reportType;
+            return this;
+        }
+
+        /**
+         * @param reportType (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder reportType(String reportType) {
+            return reportType(Output.of(reportType));
+        }
+
+        /**
+         * @param resultLocation (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
          * 
          * @return builder
          * 
@@ -383,7 +511,7 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resultLocation (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+         * @param resultLocation (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
          * 
          * @return builder
          * 
@@ -393,7 +521,7 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param savedReportId The saved report ID which can also be used to generate a query.
+         * @param savedReportId The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
          * 
          * @return builder
          * 
@@ -404,7 +532,7 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param savedReportId The saved report ID which can also be used to generate a query.
+         * @param savedReportId The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
          * 
          * @return builder
          * 
@@ -414,7 +542,7 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scheduleRecurrences Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+         * @param scheduleRecurrences Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
          * 
          * @return builder
          * 
@@ -425,13 +553,34 @@ public final class ScheduleArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scheduleRecurrences Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+         * @param scheduleRecurrences Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
          * 
          * @return builder
          * 
          */
         public Builder scheduleRecurrences(String scheduleRecurrences) {
             return scheduleRecurrences(Output.of(scheduleRecurrences));
+        }
+
+        /**
+         * @param timeScheduleEnded (Updatable) The date and time after which no new scheduled runs are created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder timeScheduleEnded(@Nullable Output<String> timeScheduleEnded) {
+            $.timeScheduleEnded = timeScheduleEnded;
+            return this;
+        }
+
+        /**
+         * @param timeScheduleEnded (Updatable) The date and time after which no new scheduled runs are created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder timeScheduleEnded(String timeScheduleEnded) {
+            return timeScheduleEnded(Output.of(timeScheduleEnded));
         }
 
         /**

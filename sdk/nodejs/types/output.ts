@@ -23847,701 +23847,6 @@ export namespace Budget {
 }
 
 export namespace CapacityManagement {
-    export interface GetInternalNamespaceOccOverviewsFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalNamespaceOccOverviewsOccOverviewCollection {
-        /**
-         * An array of overview summary.
-         */
-        items: outputs.CapacityManagement.GetInternalNamespaceOccOverviewsOccOverviewCollectionItem[];
-    }
-
-    export interface GetInternalNamespaceOccOverviewsOccOverviewCollectionItem {
-        /**
-         * A raw json blob containing all the capacity requests corresponding to the resource name
-         */
-        capacityRequestsBlob: string;
-        /**
-         * The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-         */
-        compartmentId: string;
-        /**
-         * The name of the month along with year for which this summary corresponds to.
-         */
-        periodValue: string;
-        /**
-         * The name of the resource for which we have aggregated the value.
-         */
-        resourceName: string;
-        /**
-         * The quantity of the resource which is available at the end of the period of aggregationDetails model in consideration.
-         */
-        totalAvailable: string;
-        /**
-         * The quantity of the resource which is cancelled by the customer. Once the capacity request was submitted, the customer can still cancel it. This field sums up those values.
-         */
-        totalCancelled: string;
-        /**
-         * The quantity of the resource which is demanded by customers via capacity requests against the resource name at the end of the time period in consideration for overview.
-         */
-        totalDemanded: string;
-        /**
-         * The quantity of the resource which is rejected by Oracle.
-         */
-        totalRejected: string;
-        /**
-         * The quantity of the resource which is supplied by Oracle to the customer against the resource name at the end of the time period in consideration.
-         */
-        totalSupplied: string;
-        /**
-         * The quantity of the resource which Oracle was unable to supply. For a given capacity request, Oracle sometimes cannot supply the entire value demanded by the customer. In such cases a partial value is provided, thereby leaving behind a portion of unfulfilled values. This field sums that up.
-         */
-        totalUnfulfilled: string;
-        /**
-         * The unit e.g SERVER in which the above values like totalAvailable, totalSupplied etc is measured.
-         */
-        unit: string;
-        /**
-         * A raw json blob containing breakdown of totalAvailable, totalDemanded, totalSupplied, totalRejected, totalCancelled and totalUnfulfilled by workload types
-         */
-        workloadTypeBreakdownBlob: string;
-    }
-
-    export interface GetInternalOccAvailabilityCatalogsFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollection {
-        /**
-         * An array of availability catalogs.
-         */
-        items: outputs.CapacityManagement.GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem[];
-    }
-
-    export interface GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem {
-        /**
-         * Filter the list of availability catalogs based on the catalog state.
-         */
-        catalogState: string;
-        /**
-         * The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-         */
-        compartmentId: string;
-        /**
-         * Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-         */
-        definedTags: {[key: string]: string};
-        /**
-         * Text information about the availability catalog.
-         */
-        description: string;
-        /**
-         * A filter to return only the resources that match the entire display name. The match is not case sensitive.
-         */
-        displayName: string;
-        /**
-         * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-         */
-        freeformTags: {[key: string]: string};
-        /**
-         * The OCID of the availability catalog to filter the list of availability catalogs.
-         */
-        id: string;
-        /**
-         * A message describing the current state in more detail. For example, can be used to provide actionable information for a resource in a Failed State.
-         */
-        lifecycleDetails: string;
-        /**
-         * Used for representing the metadata of the catalog. This denotes the version and format of the CSV file for parsing.
-         */
-        metadataDetails: outputs.CapacityManagement.GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetail[];
-        /**
-         * The namespace by which we would filter the list.
-         */
-        namespace: string;
-        /**
-         * The customer group ocid by which we would filter the list.
-         */
-        occCustomerGroupId: string;
-        /**
-         * The current lifecycle state of the customer group.
-         */
-        state: string;
-        /**
-         * System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-         */
-        systemTags: {[key: string]: string};
-        /**
-         * The time when the availability catalog was created.
-         */
-        timeCreated: string;
-        /**
-         * The time when the availability catalog was last updated.
-         */
-        timeUpdated: string;
-    }
-
-    export interface GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetail {
-        /**
-         * The version for the format of the catalog file being uploaded.
-         */
-        formatVersion: string;
-    }
-
-    export interface GetInternalOccHandoverResourceBlockDetailsFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollection {
-        /**
-         * An array of details about an occ handover resource block.
-         */
-        items: outputs.CapacityManagement.GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItem[];
-    }
-
-    export interface GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItem {
-        /**
-         * A map that contains additional details for a given handover resource. For example for compute namespace this includes host ocid, host serial etc.
-         */
-        details: {[key: string]: string};
-        /**
-         * The OCID of the occResourceHandoverBlock.
-         */
-        occResourceHandoverBlockId: string;
-    }
-
-    export interface GetInternalOccHandoverResourceBlocksFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollection {
-        /**
-         * An array of occ handover resource blocks.
-         */
-        items: outputs.CapacityManagement.GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem[];
-    }
-
-    export interface GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem {
-        /**
-         * A list containing details about the capacity requests against which the resources were provisioned by oracle.
-         */
-        associatedCapacityRequests: outputs.CapacityManagement.GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequest[];
-        /**
-         * The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-         */
-        compartmentId: string;
-        /**
-         * The date on which the resource was handed over to the customer.
-         */
-        handoverDate: string;
-        /**
-         * A filter to return only the list of resources that match the name provided in this filter.
-         */
-        handoverResourceName: string;
-        /**
-         * The OCID of the resource block.
-         */
-        id: string;
-        /**
-         * The namespace enum value that needs to be passed as a required query parameter.
-         */
-        namespace: string;
-        /**
-         * The customer group ocid by which we would filter the list.
-         */
-        occCustomerGroupId: string;
-        /**
-         * Details like building, room and block where the resource was placed after provisioning in the datacenter.
-         */
-        placementDetails: outputs.CapacityManagement.GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail[];
-        /**
-         * The total quantity of the resource that was made available to the customer by Oracle.
-         */
-        totalHandoverQuantity: string;
-    }
-
-    export interface GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequest {
-        /**
-         * The total quantity of the bare metal hardware that was made available corresponding to the capacity request ocid.
-         */
-        handoverQuantity: string;
-        /**
-         * The OCID of the capacity request against which the resources were provisioned.
-         */
-        occCapacityRequestId: string;
-    }
-
-    export interface GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail {
-        /**
-         * The availability domain (AD) for which the resources were provisioned.
-         */
-        availabilityDomain: string;
-        /**
-         * The block in the datacenter room where the resource was placed.
-         */
-        block: string;
-        /**
-         * The datacenter building where the resource was placed.
-         */
-        building: string;
-        /**
-         * The name of the region for which the resources were provisioned.
-         */
-        region: string;
-        /**
-         * The name of the room in the dataacenter building where the resource was placed.
-         */
-        room: string;
-        /**
-         * The type of workload to which these resources were provisioned.
-         */
-        workloadType: string;
-    }
-
-    export interface GetInternalOccmDemandSignalCatalogResourcesFilter {
-        /**
-         * A query parameter to filter the list of demand signal catalog resource based on the resource name.
-         */
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollection {
-        /**
-         * An array of items containing detailed information about a resource's property dependecies.
-         */
-        items: outputs.CapacityManagement.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem[];
-    }
-
-    export interface GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem {
-        /**
-         * The name of the availability domain for which you want to request the Oracle Cloud Infrastructure resource. This is an optional parameter.
-         */
-        availabilityDomain: string;
-        /**
-         * The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-         */
-        compartmentId: string;
-        /**
-         * Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-         */
-        definedTags: {[key: string]: string};
-        /**
-         * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-         */
-        freeformTags: {[key: string]: string};
-        /**
-         * The OCID of the demand signal catalog resource.
-         */
-        id: string;
-        /**
-         * A query parameter to filter the list of demand signal catalog resource based on the resource name.
-         */
-        name: string;
-        /**
-         * The name of the Oracle Cloud Infrastructure service in consideration for demand signal submission. For example: COMPUTE, NETWORK, GPU etc.
-         */
-        namespace: string;
-        /**
-         * The customer group ocid by which we would filter the list.
-         */
-        occCustomerGroupId: string;
-        /**
-         * The ocid of demand signal catalog id.
-         */
-        occmDemandSignalCatalogId: string;
-        /**
-         * The name of region for which you want to request the Oracle Cloud Infrastructure resource. This is an optional parameter.
-         */
-        region: string;
-        /**
-         * A list containing detailed information about a resource's properties.
-         */
-        resourceProperties: outputs.CapacityManagement.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourceProperty[];
-        /**
-         * A list containing detailed information about a resource's property constraints.
-         */
-        resourcePropertyConstraints: outputs.CapacityManagement.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint[];
-        /**
-         * The current lifecycle state of the demand signal catalog resource.
-         */
-        state: string;
-        /**
-         * System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-         */
-        systemTags: {[key: string]: string};
-        /**
-         * The OCID of the customer tenancy for which this resource will be available for the customer to order against.
-         */
-        targetCompartmentId: string;
-        /**
-         * The time when the demand signal catalog resource was created.
-         */
-        timeCreated: string;
-        /**
-         * The time when the demand signal catalog resource was last updated.
-         */
-        timeUpdated: string;
-    }
-
-    export interface GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourceProperty {
-        /**
-         * An array of items containing detailed information about a resource's property dependecies.
-         */
-        items: outputs.CapacityManagement.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem[];
-    }
-
-    export interface GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint {
-        /**
-         * An array of items containing detailed information about a resource's property dependecies.
-         */
-        items: outputs.CapacityManagement.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem[];
-    }
-
-    export interface GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem {
-        /**
-         * The name of demand signal resource's property constraint.
-         */
-        constraintName: string;
-        /**
-         * The value of demand signal resource's property constraint.
-         */
-        constraintValue: string;
-    }
-
-    export interface GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem {
-        /**
-         * This will indicate if demand signal resource's property is editable.
-         */
-        isEditable: boolean;
-        /**
-         * The maximum value of demand signal resource's property. This is an optional parameter.
-         */
-        propertyMaxValue: string;
-        /**
-         * The minimum value of demand signal resource's property. This is an optional parameter.
-         */
-        propertyMinValue: string;
-        /**
-         * The name of demand signal resource's property.
-         */
-        propertyName: string;
-        /**
-         * Predefined options for demand signal resource's property. This is an optional parameter.
-         */
-        propertyOptions: outputs.CapacityManagement.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOption[];
-        /**
-         * Unit for demand signal resource's property.
-         */
-        propertyUnit: string;
-        /**
-         * Default value of demand signal resource's property.
-         */
-        propertyValue: string;
-    }
-
-    export interface GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOption {
-        /**
-         * key of a property option like memoryValue, ocpuValue.
-         */
-        optionKey: string;
-        /**
-         * value of a property option like 64, 2 fastconnect etc.
-         */
-        optionValue: string;
-    }
-
-    export interface GetInternalOccmDemandSignalCatalogsFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollection {
-        items: outputs.CapacityManagement.GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem[];
-    }
-
-    export interface GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem {
-        /**
-         * The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-         */
-        compartmentId: string;
-        /**
-         * Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-         */
-        definedTags: {[key: string]: string};
-        /**
-         * description of demand signal catalog.
-         */
-        description: string;
-        /**
-         * A filter to return only the resources that match the entire display name. The match is not case sensitive.
-         */
-        displayName: string;
-        /**
-         * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-         */
-        freeformTags: {[key: string]: string};
-        /**
-         * The ocid of demand signal catalog.
-         */
-        id: string;
-        /**
-         * The customer group ocid by which we would filter the list.
-         */
-        occCustomerGroupId: string;
-        /**
-         * The current lifecycle state of the resource.
-         */
-        state: string;
-        /**
-         * System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-         */
-        systemTags: {[key: string]: string};
-        /**
-         * The time when the demand signal catalog was created.
-         */
-        timeCreated: string;
-        /**
-         * The time when the demand signal catalog was last updated.
-         */
-        timeUpdated: string;
-    }
-
-    export interface GetInternalOccmDemandSignalDeliveriesFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollection {
-        items: outputs.CapacityManagement.GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem[];
-    }
-
-    export interface GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem {
-        /**
-         * The quantity of the resource that Oracle Cloud Infrastructure will supply to the customer.
-         */
-        acceptedQuantity: string;
-        /**
-         * The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-         */
-        compartmentId: string;
-        /**
-         * Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-         */
-        definedTags: {[key: string]: string};
-        /**
-         * The OCID of the demand signal under which this delivery will be grouped.
-         */
-        demandSignalId: string;
-        /**
-         * The OCID of the demand signal item corresponding to which this delivery is made.
-         */
-        demandSignalItemId: string;
-        /**
-         * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-         */
-        freeformTags: {[key: string]: string};
-        /**
-         * A query parameter to filter the list of demand signals based on it's OCID.
-         */
-        id: string;
-        /**
-         * This field could be used by Oracle Cloud Infrastructure to communicate the reason for accepting or declining the request.
-         */
-        justification: string;
-        /**
-         * The enum values corresponding to the various states associated with the delivery resource.
-         */
-        lifecycleDetails: string;
-        /**
-         * This field acts as a notes section for operators.
-         */
-        notes: string;
-        /**
-         * The customer group ocid by which we would filter the list.
-         */
-        occCustomerGroupId: string;
-        /**
-         * The current lifecycle state of the resource.
-         */
-        state: string;
-        /**
-         * System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-         */
-        systemTags: {[key: string]: string};
-        /**
-         * The date on which the Oracle Cloud Infrastructure delivered the resource to the customers. The default value for this will be the corresponding demand signal item resource's need by date.
-         */
-        timeDelivered: string;
-    }
-
-    export interface GetInternalOccmDemandSignalItemsFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollection {
-        /**
-         * An array of items containing detailed information about different resource demanded as part of a demand signal.
-         */
-        items: outputs.CapacityManagement.GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem[];
-    }
-
-    export interface GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem {
-        /**
-         * The name of the availability domain for which you want to request the Oracle Cloud Infrastructure resource.
-         */
-        availabilityDomain: string;
-        /**
-         * The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-         */
-        compartmentId: string;
-        /**
-         * Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-         */
-        definedTags: {[key: string]: string};
-        /**
-         * The OCID of the corresponding demand signal catalog resource.
-         */
-        demandSignalCatalogResourceId: string;
-        /**
-         * The OCID of the demand signal under which this item will be grouped.
-         */
-        demandSignalId: string;
-        /**
-         * A query parameter to filter the list of demand signal details based on the namespace.
-         */
-        demandSignalNamespace: string;
-        /**
-         * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-         */
-        freeformTags: {[key: string]: string};
-        /**
-         * The OCID of the demand signal resource request.
-         */
-        id: string;
-        /**
-         * This field will serve as notes section for you. You can use this section to convey a message to Oracle Cloud Infrastructure regarding your resource request.
-         */
-        notes: string;
-        /**
-         * The customer group ocid by which we would filter the list.
-         */
-        occCustomerGroupId: string;
-        /**
-         * The quantity of the resource that you want to demand from Oracle Cloud Infrastructure or return to OCI.
-         */
-        quantity: string;
-        /**
-         * The name of region for which you want to request the Oracle Cloud Infrastructure resource.
-         */
-        region: string;
-        /**
-         * The type of request (DEMAND or RETURN) made against a particular demand signal item.
-         */
-        requestType: string;
-        /**
-         * A query parameter to filter the list of demand signal details based on the resource name.
-         */
-        resourceName: string;
-        /**
-         * A map of various properties associated with the Oracle Cloud Infrastructure resource.
-         */
-        resourceProperties: {[key: string]: string};
-        /**
-         * The current lifecycle state of the demand signal item.
-         */
-        state: string;
-        /**
-         * System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-         */
-        systemTags: {[key: string]: string};
-        /**
-         * The ocid of the tenancy for which you want to request the Oracle Cloud Infrastructure resource for. This is an optional parameter.
-         */
-        targetCompartmentId: string;
-        /**
-         * the date before which you would ideally like the Oracle Cloud Infrastructure resource to be delivered to you.
-         */
-        timeNeededBefore: string;
-    }
-
-    export interface GetInternalOccmDemandSignalsFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccmDemandSignalsInternalOccmDemandSignalCollection {
-        items: outputs.CapacityManagement.GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem[];
-    }
-
-    export interface GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem {
-        /**
-         * The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-         */
-        compartmentId: string;
-        /**
-         * Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-         */
-        definedTags: {[key: string]: string};
-        /**
-         * A short description about the demand signal.
-         */
-        description: string;
-        /**
-         * A filter to return only the resources that match the entire display name. The match is not case sensitive.
-         */
-        displayName: string;
-        /**
-         * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-         */
-        freeformTags: {[key: string]: string};
-        /**
-         * A query parameter to filter the list of demand signals based on it's OCID.
-         */
-        id: string;
-        /**
-         * A query parameter to filter the list of demand signals based on its state.
-         */
-        lifecycleDetails: string;
-        /**
-         * The customer group ocid by which we would filter the list.
-         */
-        occCustomerGroupId: string;
-        occmDemandSignalId: string;
-        /**
-         * The current lifecycle state of the demand signal.
-         */
-        state: string;
-        /**
-         * System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-         */
-        systemTags: {[key: string]: string};
-        /**
-         * The time when the demand signal was created.
-         */
-        timeCreated: string;
-        /**
-         * The time when the demand signal was last updated.
-         */
-        timeUpdated: string;
-    }
-
     export interface GetNamespaceOccOverviewsFilter {
         name: string;
         regex?: boolean;
@@ -25131,6 +24436,10 @@ export namespace CapacityManagement {
          */
         compartmentId: string;
         /**
+         * Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+         */
+        config: {[key: string]: string};
+        /**
          * A list containing all the customers that belong to this customer group
          */
         customersLists: outputs.CapacityManagement.GetOccCustomerGroupsOccCustomerGroupCollectionItemCustomersList[];
@@ -25317,6 +24626,86 @@ export namespace CapacityManagement {
         workloadType: string;
     }
 
+    export interface GetOccmCapacityMoveRequestsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollection {
+        items: outputs.CapacityManagement.GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem[];
+    }
+
+    export interface GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem {
+        /**
+         * Filter by the saved capacity movement request identifier.
+         */
+        capacityMoveRequestId: string;
+        /**
+         * The OCID of the compartment or tenancy in which movement requests are to be listed. Required unless capacityMoveRequestId is supplied. For an ID-only lookup, authorization uses the request's saved owning compartment. When both filters are supplied, the request must belong to the specified compartment.
+         */
+        compartmentId: string;
+        /**
+         * The exact demand signal OCID pinned to the instruction.
+         */
+        demandSignalId: string;
+        /**
+         * The existing demand signal item OCID targeted by this instruction.
+         */
+        demandSignalItemId: string;
+        /**
+         * Customer-safe details of the current lifecycle state. PARTIALLY_SUCCEEDED and FAILED include the authoritative shortfall or rejection reason. Partial success retains suppliedQuantity and outstandingQuantity, and confirmed resources remain available through the paginated delivery resource LIST. Uncertain outcomes do not establish a final shortfall or authorize release of protected quantity.
+         */
+        lifecycleDetails: string;
+        /**
+         * The immutable requestedQuantity minus confirmed suppliedQuantity. Retained after a terminal shortfall.
+         */
+        outstandingQuantity: string;
+        /**
+         * The reason for registration, distinguishing customer acceptance, acceptance expiry, SCE handover on behalf of the customer, and direct SCE handover.
+         */
+        requestReason: string;
+        /**
+         * The immutable positive quantity originally admitted for this instruction.
+         */
+        requestedQuantity: string;
+        /**
+         * Filter by the current capacity movement instruction lifecycle state. Values match OccmCapacityMoveRequestSummary.lifecycleState.
+         */
+        state: string;
+        /**
+         * The cumulative quantity of distinct, fully validated resources supplied for this request.
+         */
+        suppliedQuantity: string;
+        /**
+         * System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+         */
+        systemTags: {[key: string]: string};
+        /**
+         * The authoritative actual time all requested resources were confirmed supplied. Returned as null until full completion, including on final partial success or failure.
+         */
+        timeCompleted: string;
+        /**
+         * The time the request record was durably created in SDS.
+         */
+        timeCreated: string;
+        /**
+         * The time the customer-visible request projection last changed.
+         */
+        timeUpdated: string;
+    }
+
+    export interface GetOccmCustomerGroupConfigItem {
+        /**
+         * The top-level key in the stored customer group configuration, such as key1 or key2.
+         */
+        item: string;
+        /**
+         * The complete property object associated with this item in the stored configuration. Property names and nested JSON structures depend on the item. Each value is a string and may contain serialized JSON that clients parse separately. An empty map indicates that no item properties are configured.
+         */
+        itemProperties: {[key: string]: string};
+    }
+
     export interface GetOccmDemandSignalCatalogResourcesFilter {
         /**
          * A query parameter to filter the list of demand signal catalog resource based on the resource name.
@@ -25328,7 +24717,7 @@ export namespace CapacityManagement {
 
     export interface GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollection {
         /**
-         * An array of items containing detailed information about a resource's property dependecies.
+         * An array of items containing detailed information about a resource's property dependencies.
          */
         items: outputs.CapacityManagement.GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItem[];
     }
@@ -25398,14 +24787,14 @@ export namespace CapacityManagement {
 
     export interface GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourceProperty {
         /**
-         * An array of items containing detailed information about a resource's property dependecies.
+         * An array of items containing detailed information about a resource's property dependencies.
          */
         items: outputs.CapacityManagement.GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem[];
     }
 
     export interface GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint {
         /**
-         * An array of items containing detailed information about a resource's property dependecies.
+         * An array of items containing detailed information about a resource's property dependencies.
          */
         items: outputs.CapacityManagement.GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem[];
     }
@@ -25527,6 +24916,293 @@ export namespace CapacityManagement {
         timeDelivered: string;
     }
 
+    export interface GetOccmDemandSignalDeliveryFulfillmentsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollection {
+        items: outputs.CapacityManagement.GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem[];
+    }
+
+    export interface GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem {
+        /**
+         * The owning compartment or tenancy OCID. Required unless occmDemandSignalDeliveryId is supplied. For an ID-only lookup, resolve and authorize the saved owning compartment internally using DELIVERY_INSPECT; the caller does not need DELIVERY_READ. Other filters do not replace this scope requirement. When both parameters are supplied, the resource must belong to this compartment.
+         */
+        compartmentId: string;
+        /**
+         * Quantity actually made available in holding after the corresponding delivery's current Oracle Cloud Infrastructure committed date (timeDelivered). Use the latest persisted date, including revisions; rescheduling can change whether an existing arrival is delayed. Compare each distinct arrival quantity with its own delivery commitment before aggregating; availability exactly at the committed time is on time. An item sums this quantity across its deliveries. Capacity that has not arrived is not included. Later production supply does not remove an arrival from this calculation, so this value may overlap suppliedQuantity or exceed remainingQuantity. Return null when the arrival or current commitment facts needed for an exact total are unavailable.
+         */
+        delayedQuantity: string;
+        /**
+         * The OCID of the exact demand signal delivery version selected by this summary.
+         */
+        demandSignalDeliveryId: string;
+        /**
+         * The OCID of the demand signal owning the selected resource.
+         */
+        demandSignalId: string;
+        /**
+         * The OCID of the exact parent demand signal item version.
+         */
+        demandSignalItemId: string;
+        /**
+         * Oracle Cloud Infrastructure committed quantity for the selected scope. For an item, sum acceptedQuantity across its exact version's schedules whose stored business state is ACCEPTED or DELIVERED. Do not include internal SUBMITTED or IN_REVIEW schedules merely because their public state projects as ACCEPTED. For a delivery, its acceptedQuantity contributes only while its stored business state is ACCEPTED or DELIVERED; otherwise its committed contribution is zero. This is not the original demand quantity.
+         */
+        ociCommittedQuantity: string;
+        /**
+         * Oracle Cloud Infrastructure committed quantity whose current delivery commitment date (timeDelivered) has passed and which has not yet been made available in holding. Use the latest persisted date, including revisions; rescheduling into the future can reduce or clear this quantity. Calculate per delivery and sum for an item. Use cumulative distinct holding arrivals, not current holding balance: capacity already supplied to production must not become overdue again merely because it left holding. Unlike delayedQuantity, this measures capacity still awaiting holding availability. Return null when the required attribution, arrival history or current commitment date is unknown.
+         */
+        overdueQuantity: string;
+        /**
+         * Outstanding unsupplied quantity covered by customer or automatic movement, including expired holding awaiting automatic movement even before an instruction is recorded. Count expired holding already covered by an outstanding instruction only once. Item totals include instructions awaiting CCMS acceptance; partially supplied instructions contribute only their outstanding quantity. Delivery totals require CCMS attribution. Return null when missing facts or unresolved attribution prevent an exact total; do not present a partial attributed total as complete. Attribution transfers existing protection and must not add or release the same quantity a second time.
+         */
+        pendingSupplyQuantity: string;
+        /**
+         * ociCommittedQuantity minus suppliedQuantity for the selected scope. Return null when suppliedQuantity is unknown. Includes pending supply and capacity not currently requestable, so it need not equal pendingSupplyQuantity plus requestableQuantity. Never clamp an inconsistent negative result to zero.
+         */
+        remainingQuantity: string;
+        /**
+         * Eligible holding quantity available for a new item-level movement request after accounting for saved protected claims and eligibility cutoffs without double counting. An item's value includes claims awaiting CCMS attribution and is not a sum of only the known delivery values. A delivery's value is informational and does not permit a schedule-level customer action. Return null when unresolved item claims or unavailable facts prevent the exact delivery quantity from being known. Eligibility is revalidated atomically when an item movement instruction is submitted.
+         */
+        requestableQuantity: string;
+        /**
+         * Filter by the current fulfillment status. Unknown status matches only when this filter is omitted.
+         */
+        status: string;
+        /**
+         * Quantity confirmed supplied to production for the selected scope. Count each confirmed supply once and only after the complete associated resource set has been stored and validated. Item totals cover the exact item version; delivery totals include only supply attributed to that schedule. Return null when confirmed supply is unavailable; a legacy DELIVERED label alone does not establish this quantity.
+         */
+        suppliedQuantity: string;
+        /**
+         * System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+         */
+        systemTags: {[key: string]: string};
+    }
+
+    export interface GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollection {
+        /**
+         * The matching records in this page.
+         */
+        items: outputs.CapacityManagement.GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem[];
+    }
+
+    export interface GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem {
+        /**
+         * The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+         */
+        compartmentId: string;
+        /**
+         * Read-only labels projected from the authorized, pinned demand and item. Named optional fields may be added.
+         */
+        contexts: outputs.CapacityManagement.GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContext[];
+        /**
+         * The demand signal delivery OCID associated with the reported holding entry.
+         */
+        demandSignalDeliveryId: string;
+        /**
+         * The exact demand signal OCID.
+         */
+        demandSignalId: string;
+        /**
+         * The exact demand signal item OCID.
+         */
+        demandSignalItemId: string;
+        /**
+         * Complete elapsed UTC days between max(timeOciCommitted, timeAvailable) and the stored timeExpires. Discard partial days. Return null when an input is unknown or expiry precedes the later input. This field does not recalculate or change the stored expiry.
+         */
+        expiryIntervalInDays: string;
+        /**
+         * Effective physical quantity in this entry, including capacity covered by pending movement requests. When a split creates an accepted child, deduct that child's whole portion from the original's latest reported balance while movement is pending. The accepted child has a separate holding entry. After its final update reports the original's reduced balance, stop deducting the completed child and exclude its entry. Never subtract the same portion twice or write inferred balances on read. Saving a movement request alone does not reduce holding. The fulfillment requestableQuantity determines how much more the customer can request; this entry's quantity is not an action limit.
+         */
+        holdingQuantity: string;
+        /**
+         * Authoritative reported capacity location. Return unknown location attributes as JSON null.
+         */
+        sourceLocations: outputs.CapacityManagement.GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocation[];
+        /**
+         * System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+         */
+        systemTags: {[key: string]: string};
+        /**
+         * PARTNER_ALLOCATION_CREATION_TIME, the authoritative date and time capacity first became physically available in this holding entry, in RFC 3339 format. Quantity reductions, newer snapshots and retries do not reset this time. Preserve actual arrival history for any later additions. This field is always present and non-null. Missing saved physical availability is an internal data error; the API returns 500 rather than substituting another timestamp. Do not infer it from SDS record creation, receipt time or partner snapshot version.
+         */
+        timeAvailable: string;
+        /**
+         * The stored OCCM_PARTNER_ALLOCATION.TIME_EXPIRES, returned directly in UTC without recomputing a deadline. Expired entries remain visible while holdingQuantity is positive. Return null when the stored expiry is unknown.
+         */
+        timeExpires: string;
+        /**
+         * The latest saved timeDelivered of the associated Kiev delivery, rendered in UTC. Return null when missing or invalid. A saved date-only value is interpreted at UTC midnight.
+         */
+        timeOciCommitted: string;
+        /**
+         * The reported PARTNER_ALLOCATION_UPDATE_TIME, separate from database audit UPDATED_AT. Return null when unknown. Equivalent reads do not modify this value.
+         */
+        timeUpdated: string;
+    }
+
+    export interface GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContext {
+        /**
+         * The display name of the demand signal.
+         */
+        demandDisplayName: string;
+        /**
+         * The service namespace of the demand signal item.
+         */
+        demandSignalNamespace: string;
+        /**
+         * The name of the requested resource.
+         */
+        resourceName: string;
+    }
+
+    export interface GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocation {
+        /**
+         * The logical availability domain visible to the caller.
+         */
+        availabilityDomain: string;
+        /**
+         * The Oracle Cloud Infrastructure region.
+         */
+        region: string;
+    }
+
+    export interface GetOccmDemandSignalDeliveryResourcesFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollection {
+        /**
+         * The matching records in this page.
+         */
+        items: outputs.CapacityManagement.GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem[];
+    }
+
+    export interface GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem {
+        /**
+         * Filter by the exact customer-visible availability domain of the supplied resource.
+         */
+        availabilityDomain: string;
+        /**
+         * Filter by the saved capacity movement request identifier.
+         */
+        capacityMoveRequestId: string;
+        /**
+         * The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+         */
+        compartmentId: string;
+        /**
+         * The demand signal delivery OCID attributed by the confirmed supply.
+         */
+        demandSignalDeliveryId: string;
+        /**
+         * The exact demand signal OCID fulfilled by this resource.
+         */
+        demandSignalId: string;
+        /**
+         * The exact demand signal item OCID fulfilled by this resource.
+         */
+        demandSignalItemId: string;
+        /**
+         * Filter by the exact region where the resource became available to the customer.
+         */
+        region: string;
+        /**
+         * The capacity allocation identifier and quantity associated with the confirmed delivery.
+         */
+        resourceProperties: outputs.CapacityManagement.GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourceProperty[];
+        /**
+         * System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+         */
+        systemTags: {[key: string]: string};
+        /**
+         * The authoritative date and time the resource became available for use by the customer, in RFC 3339 UTC format. Read DELIVERY_HANDOVER_TIME, which is actual resource availability. Never substitute notification or record receipt time. Missing saved supply time is an internal data error; the API returns 500 rather than substituting another timestamp.
+         */
+        timeSupplied: string;
+    }
+
+    export interface GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourceProperty {
+        /**
+         * The capacity allocation identifier reported in the partner execution details.
+         */
+        capacityAllocationId: string;
+        /**
+         * The delivered quantity reported as the partner execution report's top-level quantity.
+         */
+        quantity: string;
+    }
+
+    export interface GetOccmDemandSignalItemFulfillmentsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollection {
+        items: outputs.CapacityManagement.GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem[];
+    }
+
+    export interface GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem {
+        /**
+         * The owning compartment or tenancy OCID. Required unless occmDemandSignalItemId is supplied. For an ID-only lookup, resolve and authorize the saved owning compartment internally using DELIVERY_INSPECT; the caller does not need DELIVERY_READ. Other filters do not replace this scope requirement. When both parameters are supplied, the resource must belong to this compartment.
+         */
+        compartmentId: string;
+        /**
+         * Quantity actually made available in holding after the corresponding delivery's current Oracle Cloud Infrastructure committed date (timeDelivered). Use the latest persisted date, including revisions. Compare each distinct arrival quantity with its own delivery commitment before aggregating; availability exactly at the committed time is on time. An item sums this quantity across its deliveries. Capacity that has not arrived is not included. Later production supply does not remove an arrival from this calculation, so this value may overlap suppliedQuantity or exceed remainingQuantity. Return null when the arrival or current commitment facts needed for an exact total are unavailable.
+         */
+        delayedQuantity: string;
+        /**
+         * The OCID of the demand signal owning the selected resource.
+         */
+        demandSignalId: string;
+        /**
+         * The OCID of the exact demand signal item version selected by this summary.
+         */
+        demandSignalItemId: string;
+        /**
+         * Oracle Cloud Infrastructure committed quantity for the selected scope. For an item, sum acceptedQuantity across its exact version's schedules whose stored business state is ACCEPTED or DELIVERED. Do not include internal SUBMITTED or IN_REVIEW schedules merely because their public state projects as ACCEPTED. For a delivery, its acceptedQuantity contributes only while its stored business state is ACCEPTED or DELIVERED; otherwise its committed contribution is zero. This is not the original demand quantity.
+         */
+        ociCommittedQuantity: string;
+        /**
+         * Oracle Cloud Infrastructure committed quantity whose current delivery commitment date (timeDelivered) has passed and which has not yet been made available in holding. Use the latest persisted date, including revisions; rescheduling into the future can reduce or clear this quantity. Calculate per delivery and sum for an item. Use cumulative distinct holding arrivals, not current holding balance: capacity already supplied to production must not become overdue again merely because it left holding. Unlike delayedQuantity, this measures capacity still awaiting holding availability. Return null when the required attribution, arrival history or current commitment date is unknown.
+         */
+        overdueQuantity: string;
+        /**
+         * Outstanding unsupplied quantity covered by customer or automatic movement, including expired holding awaiting automatic movement even before an instruction is recorded. Count expired holding already covered by an outstanding instruction only once. Item totals include instructions awaiting CCMS acceptance; partially supplied instructions contribute only their outstanding quantity. Delivery totals require CCMS attribution. Return null when missing facts or unresolved attribution prevent an exact total; do not present a partial attributed total as complete. Attribution transfers existing protection and must not add or release the same quantity a second time.
+         */
+        pendingSupplyQuantity: string;
+        /**
+         * ociCommittedQuantity minus suppliedQuantity for the selected scope. Return null when suppliedQuantity is unknown. Includes pending supply and capacity not currently requestable, so it need not equal pendingSupplyQuantity plus requestableQuantity. Never clamp an inconsistent negative result to zero.
+         */
+        remainingQuantity: string;
+        /**
+         * Eligible holding quantity available for a new item-level movement request after accounting for saved protected claims and eligibility cutoffs without double counting. An item's value includes claims awaiting CCMS attribution and is not a sum of only the known delivery values. A delivery's value is informational and does not permit a schedule-level customer action. Return null when unresolved item claims or unavailable facts prevent the exact delivery quantity from being known. Eligibility is revalidated atomically when an item movement instruction is submitted.
+         */
+        requestableQuantity: string;
+        /**
+         * Filter by the current fulfillment status. Unknown status matches only when this filter is omitted.
+         */
+        status: string;
+        /**
+         * Quantity confirmed supplied to production for the selected scope. Count each confirmed supply once and only after the complete associated resource set has been stored and validated. Item totals cover the exact item version; delivery totals include only supply attributed to that schedule. Return null when confirmed supply is unavailable; a legacy DELIVERED label alone does not establish this quantity.
+         */
+        suppliedQuantity: string;
+        /**
+         * System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+         */
+        systemTags: {[key: string]: string};
+    }
+
     export interface GetOccmDemandSignalItemsFilter {
         name: string;
         regex?: boolean;
@@ -25612,6 +25288,75 @@ export namespace CapacityManagement {
         timeNeededBefore: string;
     }
 
+    export interface GetOccmDemandSignalNotificationConfsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollection {
+        items: outputs.CapacityManagement.GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem[];
+    }
+
+    export interface GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem {
+        /**
+         * The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+         */
+        compartmentId: string;
+        /**
+         * Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
+         */
+        definedTags: {[key: string]: string};
+        /**
+         * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+         */
+        freeformTags: {[key: string]: string};
+        /**
+         * OCID of demand signal notification configuration
+         */
+        id: string;
+        /**
+         * Filter notification configurations by the notification type.
+         */
+        notificationType: string;
+        /**
+         * Customer topic region
+         */
+        region: string;
+        /**
+         * Filter notification configurations by lifecycle state. When omitted, return configurations in all lifecycle states.
+         */
+        state: string;
+        /**
+         * System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+         */
+        systemTags: {[key: string]: string};
+        /**
+         * The time when the demand signal notification configuration was created.
+         */
+        timeCreated: string;
+        /**
+         * The time when the demand signal notification configuration was last updated.
+         */
+        timeUpdated: string;
+        /**
+         * The OCID of the compartment containing the destination ONS topic. This is separate from the notification configuration's owning tenancy.
+         */
+        topicCompartmentId: string;
+        /**
+         * Filter notification configurations by the notification topic OCID.
+         */
+        topicId: string;
+        /**
+         * Validation status of the demand signal notification configuration
+         */
+        validationStatus: string;
+        /**
+         * Latest error message getting from Oracle Cloud Infrastructure notification service
+         */
+        warning: string;
+    }
+
     export interface GetOccmDemandSignalsFilter {
         name: string;
         regex?: boolean;
@@ -25627,6 +25372,10 @@ export namespace CapacityManagement {
          * The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
          */
         compartmentId: string;
+        /**
+         * The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+         */
+        creationSource: string;
         /**
          * Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
          */
@@ -25648,9 +25397,13 @@ export namespace CapacityManagement {
          */
         id: string;
         /**
-         * A query parameter to filter the list of demand signals based on its state.
+         * Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
          */
         lifecycleDetails: string;
+        /**
+         * Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+         */
+        serialNumber: string;
         /**
          * The current lifecycle state of the resource.
          */
@@ -42398,7 +42151,7 @@ export namespace ContainerEngine {
          */
         serviceLbConfig: outputs.ContainerEngine.ClusterOptionsServiceLbConfig;
         /**
-         * The OCIDs of the subnets used for Kubernetes services load balancers.
+         * The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
          */
         serviceLbSubnetIds: string[];
     }
@@ -42521,6 +42274,21 @@ export namespace ContainerEngine {
          * (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
          */
         freeformTags: {[key: string]: string};
+        /**
+         * (Updatable) Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+         */
+        loadBalancerSubnetSets?: outputs.ContainerEngine.ClusterOptionsServiceLbConfigLoadBalancerSubnetSet[];
+    }
+
+    export interface ClusterOptionsServiceLbConfigLoadBalancerSubnetSet {
+        /**
+         * (Updatable) The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+         */
+        subnetIds: string[];
+        /**
+         * (Updatable) The frontend visibility for Services that use this subnet selection.
+         */
+        visibility: string;
     }
 
     export interface ContainerInstanceContainer {
@@ -43348,7 +43116,7 @@ export namespace ContainerEngine {
          */
         serviceLbConfigs: outputs.ContainerEngine.GetClusterOptionServiceLbConfig[];
         /**
-         * The OCIDs of the subnets used for Kubernetes services load balancers.
+         * The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
          */
         serviceLbSubnetIds: string[];
     }
@@ -43478,6 +43246,21 @@ export namespace ContainerEngine {
          * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
          */
         freeformTags: {[key: string]: string};
+        /**
+         * Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+         */
+        loadBalancerSubnetSets: outputs.ContainerEngine.GetClusterOptionServiceLbConfigLoadBalancerSubnetSet[];
+    }
+
+    export interface GetClusterOptionServiceLbConfigLoadBalancerSubnetSet {
+        /**
+         * The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+         */
+        subnetIds: string[];
+        /**
+         * The frontend visibility for Services that use this subnet selection.
+         */
+        visibility: string;
     }
 
     export interface GetClusterWorkloadMappingsFilter {
@@ -43879,6 +43662,21 @@ export namespace ContainerEngine {
          * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
          */
         freeformTags: {[key: string]: string};
+        /**
+         * Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+         */
+        loadBalancerSubnetSets: outputs.ContainerEngine.GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSet[];
+    }
+
+    export interface GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSet {
+        /**
+         * The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+         */
+        subnetIds: string[];
+        /**
+         * The frontend visibility for Services that use this subnet selection.
+         */
+        visibility: string;
     }
 
     export interface GetClustersFilter {
@@ -50447,6 +50245,10 @@ export namespace Core {
          */
         computeCapacityTopologyId: string;
         /**
+         * RDMA fabric configuration for a compute HPC island. Terraform returns an empty list when the API omits fabric details. For partially populated fabric details, Terraform uses an empty string for unknown `fabricType`, `false` for unknown `isIpv6enabled`, and `0` for unknown `planes`. If all three attributes are unknown, Terraform returns `null` for each. An explicit `false` or `0` in the API response produces the same Terraform value.
+         */
+        fabricDetails: outputs.Core.GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail[];
+        /**
          * The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compute HPC island.
          */
         id: string;
@@ -50466,6 +50268,21 @@ export namespace Core {
          * The total number of compute bare metal hosts located in this compute HPC island.
          */
         totalComputeBareMetalHostCount: string;
+    }
+
+    export interface GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail {
+        /**
+         * The RDMA fabric type. Example: `GFAB`.
+         */
+        fabricType: string;
+        /**
+         * Whether the RDMA fabric uses IPv6. VNIC addressing is configured separately.
+         */
+        isIpv6enabled: boolean;
+        /**
+         * The number of RDMA fabric planes. A zero returned by the API indicates a fabric without multiple planes.
+         */
+        planes: number;
     }
 
     export interface GetComputeCapacityTopologyComputeHpcIslandsFilter {
@@ -99718,6 +99535,39 @@ export namespace DataScience {
         ocpus: number;
     }
 
+    export interface GetNotebookSessionNotebookSessionIngressConfigDetail {
+        /**
+         * This is a collection of port mapping pairs, where the route represents a URI path prefix, and the port specifies the corresponding port. For example, a PortMapping entity like, { "route": "/exampleRoute", "port": 9999 }  If a customer attempts to access /exampleRoute/{xyz}, the traffic will be routed to port 9999, equivalent to request host:9999/{xyz}. Constraints: Key: Must be a valid URI path and cannot exceed 128 characters in length. Value: Must be within the valid port range. Maximum accepted key-value pairs is 5.
+         */
+        portMappings: outputs.DataScience.GetNotebookSessionNotebookSessionIngressConfigDetailPortMapping[];
+        /**
+         * This is a list of SSH users allowed to access the Notebook session. Each entry includes the user's OCID and their full public key in OpenSSH format. For example, an object like, { "userId": "ocid1.user.oc1..exampleuniqueID", "pubKey": "ssh-rsa AAAAB3NzaC1yc2EA...== user"}  Constraints:
+         * * userId: Must be a string of a valid user ocid.
+         * * pubKey : Must be a full public key in OpenSSH format
+         * * userTenancy: Optional value supplied if the user belongs to a tenancy other than the notebook. Must be a string of a valid tenancy ocid.
+         * * Maximum accepted entities is 10.
+         */
+        sshUsers: outputs.DataScience.GetNotebookSessionNotebookSessionIngressConfigDetailSshUser[];
+    }
+
+    export interface GetNotebookSessionNotebookSessionIngressConfigDetailPortMapping {
+        /**
+         * Port to be exposed on the Notebook container. Should be an integer value between 1024-65535.
+         */
+        port: number;
+        /**
+         * The URI path prefix. Must be a valid URI path and cannot exceed 128 characters in length.
+         */
+        route: string;
+    }
+
+    export interface GetNotebookSessionNotebookSessionIngressConfigDetailSshUser {
+        /**
+         * The full public key associated with the user. Must be a full public key in OpenSSH format
+         */
+        pubKey: string;
+    }
+
     export interface GetNotebookSessionNotebookSessionRuntimeConfigDetail {
         /**
          * Custom environment variables for Notebook Session. These key-value pairs will be available for customers in Notebook Sessions.
@@ -99850,6 +99700,10 @@ export namespace DataScience {
          */
         notebookSessionConfigurationDetails: outputs.DataScience.GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetail[];
         /**
+         * Notebook Session Ingress configuration details.
+         */
+        notebookSessionIngressConfigDetails: outputs.DataScience.GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail[];
+        /**
          * Notebook Session runtime configuration details.
          */
         notebookSessionRuntimeConfigDetails: outputs.DataScience.GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetail[];
@@ -99957,6 +99811,39 @@ export namespace DataScience {
          * The total number of OCPUs available to the notebook session instance.
          */
         ocpus: number;
+    }
+
+    export interface GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail {
+        /**
+         * This is a collection of port mapping pairs, where the route represents a URI path prefix, and the port specifies the corresponding port. For example, a PortMapping entity like, { "route": "/exampleRoute", "port": 9999 }  If a customer attempts to access /exampleRoute/{xyz}, the traffic will be routed to port 9999, equivalent to request host:9999/{xyz}. Constraints: Key: Must be a valid URI path and cannot exceed 128 characters in length. Value: Must be within the valid port range. Maximum accepted key-value pairs is 5.
+         */
+        portMappings: outputs.DataScience.GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMapping[];
+        /**
+         * This is a list of SSH users allowed to access the Notebook session. Each entry includes the user's OCID and their full public key in OpenSSH format. For example, an object like, { "userId": "ocid1.user.oc1..exampleuniqueID", "pubKey": "ssh-rsa AAAAB3NzaC1yc2EA...== user"}  Constraints:
+         * * userId: Must be a string of a valid user ocid.
+         * * pubKey : Must be a full public key in OpenSSH format
+         * * userTenancy: Optional value supplied if the user belongs to a tenancy other than the notebook. Must be a string of a valid tenancy ocid.
+         * * Maximum accepted entities is 10.
+         */
+        sshUsers: outputs.DataScience.GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUser[];
+    }
+
+    export interface GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMapping {
+        /**
+         * Port to be exposed on the Notebook container. Should be an integer value between 1024-65535.
+         */
+        port: number;
+        /**
+         * The URI path prefix. Must be a valid URI path and cannot exceed 128 characters in length.
+         */
+        route: string;
+    }
+
+    export interface GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUser {
+        /**
+         * The full public key associated with the user. Must be a full public key in OpenSSH format
+         */
+        pubKey: string;
     }
 
     export interface GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetail {
@@ -105095,6 +104982,39 @@ export namespace DataScience {
          * (Updatable) The total number of OCPUs available to the notebook session instance.
          */
         ocpus: number;
+    }
+
+    export interface NotebookSessionNotebookSessionIngressConfigDetails {
+        /**
+         * (Updatable) This is a collection of port mapping pairs, where the route represents a URI path prefix, and the port specifies the corresponding port. For example, a PortMapping entity like, { "route": "/exampleRoute", "port": 9999 }  If a customer attempts to access /exampleRoute/{xyz}, the traffic will be routed to port 9999, equivalent to request host:9999/{xyz}. Constraints: Key: Must be a valid URI path and cannot exceed 128 characters in length. Value: Must be within the valid port range. Maximum accepted key-value pairs is 5.
+         */
+        portMappings: outputs.DataScience.NotebookSessionNotebookSessionIngressConfigDetailsPortMapping[];
+        /**
+         * (Updatable) This is a list of SSH users allowed to access the Notebook session. Each entry includes the user's OCID and their full public key in OpenSSH format. For example, an object like, { "userId": "ocid1.user.oc1..exampleuniqueID", "pubKey": "ssh-rsa AAAAB3NzaC1yc2EA...== user"}  Constraints:
+         * * userId: Must be a string of a valid user ocid.
+         * * pubKey : Must be a full public key in OpenSSH format
+         * * userTenancy: Optional value supplied if the user belongs to a tenancy other than the notebook. Must be a string of a valid tenancy ocid.
+         * * Maximum accepted entities is 10.
+         */
+        sshUsers: outputs.DataScience.NotebookSessionNotebookSessionIngressConfigDetailsSshUser[];
+    }
+
+    export interface NotebookSessionNotebookSessionIngressConfigDetailsPortMapping {
+        /**
+         * (Updatable) Port to be exposed on the Notebook container. Should be an integer value between 1024-65535.
+         */
+        port: number;
+        /**
+         * (Updatable) The URI path prefix. Must be a valid URI path and cannot exceed 128 characters in length.
+         */
+        route: string;
+    }
+
+    export interface NotebookSessionNotebookSessionIngressConfigDetailsSshUser {
+        /**
+         * (Updatable) The full public key associated with the user. Must be a full public key in OpenSSH format
+         */
+        pubKey: string;
     }
 
     export interface NotebookSessionNotebookSessionRuntimeConfigDetails {
@@ -167372,7 +167292,7 @@ export namespace Email {
          */
         emailAddress: string;
         /**
-         * The email domain used to assert responsibility for emails sent from this sender.
+         * A filter to only return resources that match the given email domain resource exactly.
          */
         emailDomainId: string;
         /**
@@ -178781,6 +178701,10 @@ export namespace FleetSoftwareUpdate {
 
     export interface FsuCollectionComponentFleetDiscoveryFilter {
         /**
+         * Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+         */
+        customExadataReleases: string[];
+        /**
          * Type of resource to match in the discovery.
          */
         entityType: string;
@@ -178853,6 +178777,10 @@ export namespace FleetSoftwareUpdate {
     }
 
     export interface FsuCollectionFleetDiscoveryFilter {
+        /**
+         * Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+         */
+        customExadataReleases: string[];
         /**
          * Type of resource to match in the discovery.
          */
@@ -179141,6 +179069,10 @@ export namespace FleetSoftwareUpdate {
 
     export interface GetFsuCollectionComponentFleetDiscoveryFilter {
         /**
+         * Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+         */
+        customExadataReleases: string[];
+        /**
          * Type of resource to match in the discovery.
          */
         entityType: string;
@@ -179213,6 +179145,10 @@ export namespace FleetSoftwareUpdate {
     }
 
     export interface GetFsuCollectionFleetDiscoveryFilter {
+        /**
+         * Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+         */
+        customExadataReleases: string[];
         /**
          * Type of resource to match in the discovery.
          */
@@ -179402,6 +179338,10 @@ export namespace FleetSoftwareUpdate {
 
     export interface GetFsuCollectionsFsuCollectionSummaryCollectionItemComponentFleetDiscoveryFilter {
         /**
+         * Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+         */
+        customExadataReleases: string[];
+        /**
          * Type of resource to match in the discovery.
          */
         entityType: string;
@@ -179474,6 +179414,10 @@ export namespace FleetSoftwareUpdate {
     }
 
     export interface GetFsuCollectionsFsuCollectionSummaryCollectionItemFleetDiscoveryFilter {
+        /**
+         * Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+         */
+        customExadataReleases: string[];
         /**
          * Type of resource to match in the discovery.
          */
@@ -180092,6 +180036,42 @@ export namespace FleetSoftwareUpdate {
          * Resource entity type
          */
         entityType: string;
+    }
+
+    export interface GetReleaseVersionsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetReleaseVersionsReleaseVersionCollection {
+        /**
+         * Catalog entries for the requested release version category.
+         */
+        items: outputs.FleetSoftwareUpdate.GetReleaseVersionsReleaseVersionCollectionItem[];
+    }
+
+    export interface GetReleaseVersionsReleaseVersionCollectionItem {
+        /**
+         * Display name for the release version.
+         */
+        displayName: string;
+        /**
+         * Whether this entry is the latest supported release version for the category.
+         */
+        isLatest: boolean;
+        /**
+         * A filter to return only release versions that belong to the specified major version family.
+         */
+        majorFamily: string;
+        /**
+         * Release version key
+         */
+        releaseVersionKey: string;
+        /**
+         * Status of the release version.
+         */
+        status: string;
     }
 
 }
@@ -251952,7 +251932,7 @@ export namespace Jms {
          */
         globalLoggingLevel: string;
         /**
-         * (Updatable) test
+         * (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
          */
         minimumKeySizeSettings: outputs.Jms.FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettings;
         /**
@@ -251977,13 +251957,13 @@ export namespace Jms {
         /**
          * (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
          * * Changing minimum key length for RSA signed jars
-         * * Changing minimum key length for EC
          * * Changing minimum key length for DSA
          */
         jars: outputs.Jms.FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsJar[];
         /**
          * (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
          * * Changing minimum key length for Diffie-Hellman
+         * * Changing minimum key length for EC
          */
         tls: outputs.Jms.FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsTl[];
     }
@@ -252114,6 +252094,33 @@ export namespace Jms {
         logId: string;
     }
 
+    export interface FleetLabelRuleSet {
+        /**
+         * (Updatable) The rules that must be satisfied within the rule set.
+         */
+        rules: outputs.Jms.FleetLabelRuleSetRule[];
+    }
+
+    export interface FleetLabelRuleSetRule {
+        /**
+         * (Updatable) The application attribute used by the rule.
+         */
+        attribute: string;
+        /**
+         * (Updatable) The operator used by the rule. `GLOB` supports the following wildcards:
+         * * `*` matches one or more characters.
+         * * `?` matches exactly one character.
+         */
+        operator: string;
+        /**
+         * (Updatable) The value compared by the rule.
+         *
+         * ** IMPORTANT **
+         * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+         */
+        value: string;
+    }
+
     export interface FleetOperationLog {
         /**
          * (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the log group.
@@ -252165,7 +252172,7 @@ export namespace Jms {
          */
         osFamily: string;
         /**
-         * The package type (typically the file extension) of the agent software included in the installer.
+         * Deprecated. The package type (typically the file extension) of the agent software included in the installer.
          */
         packageType: string;
         /**
@@ -252285,7 +252292,7 @@ export namespace Jms {
          */
         globalLoggingLevel: string;
         /**
-         * test
+         * Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
          */
         minimumKeySizeSettings: outputs.Jms.GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSetting[];
         /**
@@ -252310,13 +252317,13 @@ export namespace Jms {
         /**
          * Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
          * * Changing minimum key length for RSA signed jars
-         * * Changing minimum key length for EC
          * * Changing minimum key length for DSA
          */
         jars: outputs.Jms.GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingJar[];
         /**
          * Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
          * * Changing minimum key length for Diffie-Hellman
+         * * Changing minimum key length for EC
          */
         tls: outputs.Jms.GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingTl[];
     }
@@ -252619,7 +252626,7 @@ export namespace Jms {
          */
         totalEventCount: number;
         /**
-         * The OCID of the work request to start the analysis.
+         * Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
          */
         workRequestId: string;
     }
@@ -252799,6 +252806,10 @@ export namespace Jms {
 
     export interface GetFleetExportSettingExportDataFilter {
         /**
+         * List of application labels to filter by exact match
+         */
+        applicationLabels: string[];
+        /**
          * List of application names to filter by partial match
          */
         applicationNameContains: string[];
@@ -252806,6 +252817,14 @@ export namespace Jms {
          * List of application names to filter by exact match
          */
         applicationNameEqualTos: string[];
+        /**
+         * Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+         */
+        cvssScoreGreaterThan: number;
+        /**
+         * Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+         */
+        cvssScoreLessThan: number;
         /**
          * List of Java major versions to filter by
          */
@@ -252819,9 +252838,25 @@ export namespace Jms {
          */
         javaVersions: string[];
         /**
+         * List of library names to filter by partial match
+         */
+        libraryNameContains: string[];
+        /**
+         * List of library names to filter by exact match
+         */
+        libraryNameEqualTos: string[];
+        /**
          * The security statuses of the Java Runtime
          */
         securityStatuses: string[];
+        /**
+         * List of vulnerability keys to filter by partial match
+         */
+        vulnerabilityKeyContains: string[];
+        /**
+         * List of vulnerability keys to filter by exact match
+         */
+        vulnerabilityKeyEqualTos: string[];
     }
 
     export interface GetFleetInventoryLog {
@@ -252911,9 +252946,106 @@ export namespace Jms {
          */
         timeCreated: string;
         /**
-         * The OCID of the work request of this analysis.
+         * Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
          */
         workRequestId: string;
+    }
+
+    export interface GetFleetLabelRuleSet {
+        /**
+         * The rules that must be satisfied within the rule set.
+         */
+        rules: outputs.Jms.GetFleetLabelRuleSetRule[];
+    }
+
+    export interface GetFleetLabelRuleSetRule {
+        /**
+         * The application attribute used by the rule.
+         */
+        attribute: string;
+        /**
+         * The operator used by the rule. `GLOB` supports the following wildcards:
+         * * `*` matches one or more characters.
+         * * `?` matches exactly one character.
+         */
+        operator: string;
+        /**
+         * The value compared by the rule.
+         */
+        value: string;
+    }
+
+    export interface GetFleetLabelsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetFleetLabelsLabelCollection {
+        items: outputs.Jms.GetFleetLabelsLabelCollectionItem[];
+    }
+
+    export interface GetFleetLabelsLabelCollectionItem {
+        /**
+         * The count of applications assigned to the label.
+         */
+        assignedApplicationCount: number;
+        /**
+         * The count of deployed applications assigned to the label.
+         */
+        assignedDeployedApplicationCount: number;
+        /**
+         * The description of the label. Must not be blank when provided.
+         */
+        description?: string;
+        /**
+         * The display name of the label.
+         */
+        displayName: string;
+        /**
+         * The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Fleet.
+         */
+        fleetId: string;
+        /**
+         * The UUID unique identifier of the label.
+         */
+        labelKey: string;
+        /**
+         * The label matching rule sets. If null, this label is manually assigned.
+         */
+        ruleSets?: outputs.Jms.GetFleetLabelsLabelCollectionItemRuleSet[];
+        /**
+         * The creation date and time of the label (formatted according to RFC3339).
+         */
+        timeCreated: string;
+        /**
+         * The date and time the label was last modified (formatted according to RFC3339).
+         */
+        timeLastModified: string;
+    }
+
+    export interface GetFleetLabelsLabelCollectionItemRuleSet {
+        /**
+         * The rules that must be satisfied within the rule set.
+         */
+        rules: outputs.Jms.GetFleetLabelsLabelCollectionItemRuleSetRule[];
+    }
+
+    export interface GetFleetLabelsLabelCollectionItemRuleSetRule {
+        /**
+         * The application attribute used by the rule.
+         */
+        attribute: string;
+        /**
+         * The operator used by the rule. `GLOB` supports the following wildcards:
+         * * `*` matches one or more characters.
+         * * `?` matches exactly one character.
+         */
+        operator: string;
+        /**
+         * The value compared by the rule.
+         */
+        value: string;
     }
 
     export interface GetFleetLibraryApplicationsFilter {
@@ -253083,7 +253215,7 @@ export namespace Jms {
          */
         warningCount: number;
         /**
-         * The OCID of the work request to start the analysis.
+         * Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
          */
         workRequestId: string;
     }
@@ -253196,31 +253328,31 @@ export namespace Jms {
 
     export interface GetFleetsFleetCollectionItem {
         /**
-         * The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+         * The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
          */
         approximateApplicationCount: number;
         /**
-         * The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+         * The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
          */
         approximateInstallationCount: number;
         /**
-         * The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+         * The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
          */
         approximateJavaServerCount: number;
         /**
-         * The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+         * The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
          */
         approximateJreCount: number;
         /**
-         * The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+         * The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
          */
         approximateLibraryCount: number;
         /**
-         * The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+         * The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
          */
         approximateLibraryVulnerabilityCount: number;
         /**
-         * The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+         * The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
          */
         approximateManagedInstanceCount: number;
         /**
@@ -253256,7 +253388,7 @@ export namespace Jms {
          */
         isAdvancedFeaturesEnabled: boolean;
         /**
-         * Whether or not export setting is enabled in this Fleet.
+         * Deprecated Whether or not export setting is enabled in this Fleet.
          */
         isExportSettingEnabled: boolean;
         /**
@@ -253413,7 +253545,7 @@ export namespace Jms {
 
     export interface GetInstallationSitesInstallationSiteCollectionItem {
         /**
-         * The approximate count of applications running on this installation
+         * The approximate count of applications running on this installation in the last 24 hours.
          */
         approximateApplicationCount: number;
         /**
@@ -254848,6 +254980,10 @@ export namespace Jms {
          */
         deployedApplicationMigrationTaskRequests: outputs.Jms.GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequest[];
         /**
+         * Details of the request to start data export.
+         */
+        exportDataTaskRequests: outputs.Jms.GetTaskScheduleTaskDetailExportDataTaskRequest[];
+        /**
          * Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
          */
         javaMigrationTaskRequests: outputs.Jms.GetTaskScheduleTaskDetailJavaMigrationTaskRequest[];
@@ -254985,6 +255121,96 @@ export namespace Jms {
          * The JDK version against which the migration analysis was performed to identify effort required to move from source JDK.
          */
         targetJdkVersion: string;
+    }
+
+    export interface GetTaskScheduleTaskDetailExportDataTaskRequest {
+        /**
+         * The name of the scheduled data export.
+         */
+        displayName: string;
+        /**
+         * Filters applied when exporting data
+         */
+        exportDataFilters: outputs.Jms.GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter[];
+        /**
+         * The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+         */
+        exportDuration: string;
+        /**
+         * Resource to export data associated from the fleets.
+         */
+        exportResources: string;
+        /**
+         * Acknowledgement for cross region target bucket configuration.
+         */
+        isCrossRegionAcknowledged: boolean;
+        /**
+         * The name of the bucket where data will be exported.
+         */
+        targetBucketName: string;
+        /**
+         * The namespace of the bucket where data will be exported.
+         */
+        targetBucketNamespace: string;
+        /**
+         * The id of the region of the target bucket.
+         */
+        targetBucketRegion: string;
+    }
+
+    export interface GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter {
+        /**
+         * List of application labels to filter by exact match
+         */
+        applicationLabels: string[];
+        /**
+         * List of application names to filter by partial match
+         */
+        applicationNameContains: string[];
+        /**
+         * List of application names to filter by exact match
+         */
+        applicationNameEqualTos: string[];
+        /**
+         * Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+         */
+        cvssScoreGreaterThan: number;
+        /**
+         * Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+         */
+        cvssScoreLessThan: number;
+        /**
+         * List of Java major versions to filter by
+         */
+        javaMajorVersions: string[];
+        /**
+         * List of Java vendors to filter by
+         */
+        javaVendors: string[];
+        /**
+         * List of Java versions to filter by
+         */
+        javaVersions: string[];
+        /**
+         * List of library names to filter by partial match
+         */
+        libraryNameContains: string[];
+        /**
+         * List of library names to filter by exact match
+         */
+        libraryNameEqualTos: string[];
+        /**
+         * The security statuses of the Java Runtime
+         */
+        securityStatuses: string[];
+        /**
+         * List of vulnerability keys to filter by partial match
+         */
+        vulnerabilityKeyContains: string[];
+        /**
+         * List of vulnerability keys to filter by exact match
+         */
+        vulnerabilityKeyEqualTos: string[];
     }
 
     export interface GetTaskScheduleTaskDetailJavaMigrationTaskRequest {
@@ -255227,6 +255453,10 @@ export namespace Jms {
          */
         deployedApplicationMigrationTaskRequests: outputs.Jms.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequest[];
         /**
+         * Details of the request to start data export.
+         */
+        exportDataTaskRequests: outputs.Jms.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest[];
+        /**
          * Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
          */
         javaMigrationTaskRequests: outputs.Jms.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequest[];
@@ -255364,6 +255594,96 @@ export namespace Jms {
          * The JDK version against which the migration analysis was performed to identify effort required to move from source JDK.
          */
         targetJdkVersion: string;
+    }
+
+    export interface GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest {
+        /**
+         * The name of the scheduled data export.
+         */
+        displayName: string;
+        /**
+         * Filters applied when exporting data
+         */
+        exportDataFilters: outputs.Jms.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter[];
+        /**
+         * The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+         */
+        exportDuration: string;
+        /**
+         * Resource to export data associated from the fleets.
+         */
+        exportResources: string;
+        /**
+         * Acknowledgement for cross region target bucket configuration.
+         */
+        isCrossRegionAcknowledged: boolean;
+        /**
+         * The name of the bucket where data will be exported.
+         */
+        targetBucketName: string;
+        /**
+         * The namespace of the bucket where data will be exported.
+         */
+        targetBucketNamespace: string;
+        /**
+         * The id of the region of the target bucket.
+         */
+        targetBucketRegion: string;
+    }
+
+    export interface GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter {
+        /**
+         * List of application labels to filter by exact match
+         */
+        applicationLabels: string[];
+        /**
+         * List of application names to filter by partial match
+         */
+        applicationNameContains: string[];
+        /**
+         * List of application names to filter by exact match
+         */
+        applicationNameEqualTos: string[];
+        /**
+         * Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+         */
+        cvssScoreGreaterThan: number;
+        /**
+         * Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+         */
+        cvssScoreLessThan: number;
+        /**
+         * List of Java major versions to filter by
+         */
+        javaMajorVersions: string[];
+        /**
+         * List of Java vendors to filter by
+         */
+        javaVendors: string[];
+        /**
+         * List of Java versions to filter by
+         */
+        javaVersions: string[];
+        /**
+         * List of library names to filter by partial match
+         */
+        libraryNameContains: string[];
+        /**
+         * List of library names to filter by exact match
+         */
+        libraryNameEqualTos: string[];
+        /**
+         * The security statuses of the Java Runtime
+         */
+        securityStatuses: string[];
+        /**
+         * List of vulnerability keys to filter by partial match
+         */
+        vulnerabilityKeyContains: string[];
+        /**
+         * List of vulnerability keys to filter by exact match
+         */
+        vulnerabilityKeyEqualTos: string[];
     }
 
     export interface GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequest {
@@ -255799,6 +256119,10 @@ export namespace Jms {
          */
         deployedApplicationMigrationTaskRequest: outputs.Jms.TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequest;
         /**
+         * (Updatable) Details of the request to start data export.
+         */
+        exportDataTaskRequest: outputs.Jms.TaskScheduleTaskDetailsExportDataTaskRequest;
+        /**
          * (Updatable) Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
          */
         javaMigrationTaskRequest: outputs.Jms.TaskScheduleTaskDetailsJavaMigrationTaskRequest;
@@ -255939,6 +256263,96 @@ export namespace Jms {
          * (Updatable) The JDK version against which the migration analyses was performed to identify effort required to move from source JDK.
          */
         targetJdkVersion: string;
+    }
+
+    export interface TaskScheduleTaskDetailsExportDataTaskRequest {
+        /**
+         * (Updatable) The name of the scheduled data export.
+         */
+        displayName: string;
+        /**
+         * (Updatable) Filters applied when exporting data
+         */
+        exportDataFilters: outputs.Jms.TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters;
+        /**
+         * (Updatable) The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+         */
+        exportDuration: string;
+        /**
+         * (Updatable) Resource to export data associated from the fleets.
+         */
+        exportResources: string;
+        /**
+         * (Updatable) Acknowledgement for cross region target bucket configuration.
+         */
+        isCrossRegionAcknowledged: boolean;
+        /**
+         * (Updatable) The name of the bucket where data will be exported.
+         */
+        targetBucketName: string;
+        /**
+         * (Updatable) The namespace of the bucket where data will be exported.
+         */
+        targetBucketNamespace: string;
+        /**
+         * (Updatable) The id of the region of the target bucket.
+         */
+        targetBucketRegion: string;
+    }
+
+    export interface TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters {
+        /**
+         * (Updatable) List of application labels to filter by exact match
+         */
+        applicationLabels: string[];
+        /**
+         * (Updatable) List of application names to filter by partial match
+         */
+        applicationNameContains: string[];
+        /**
+         * (Updatable) List of application names to filter by exact match
+         */
+        applicationNameEqualTos: string[];
+        /**
+         * (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+         */
+        cvssScoreGreaterThan: number;
+        /**
+         * (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+         */
+        cvssScoreLessThan: number;
+        /**
+         * (Updatable) List of Java major versions to filter by
+         */
+        javaMajorVersions: string[];
+        /**
+         * (Updatable) List of Java vendors to filter by
+         */
+        javaVendors: string[];
+        /**
+         * (Updatable) List of Java versions to filter by
+         */
+        javaVersions: string[];
+        /**
+         * (Updatable) List of library names to filter by partial match
+         */
+        libraryNameContains: string[];
+        /**
+         * (Updatable) List of library names to filter by exact match
+         */
+        libraryNameEqualTos: string[];
+        /**
+         * (Updatable) The security statuses of the Java Runtime
+         */
+        securityStatuses: string[];
+        /**
+         * (Updatable) List of vulnerability keys to filter by partial match
+         */
+        vulnerabilityKeyContains: string[];
+        /**
+         * (Updatable) List of vulnerability keys to filter by exact match
+         */
+        vulnerabilityKeyEqualTos: string[];
     }
 
     export interface TaskScheduleTaskDetailsJavaMigrationTaskRequest {
@@ -263123,6 +263537,10 @@ export namespace Logging {
          */
         state: string;
         /**
+         * Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+         */
+        systemTags: {[key: string]: string};
+        /**
          * Time the resource was created.
          */
         timeCreated: string;
@@ -269161,6 +269579,24 @@ export namespace MeteringComputation {
         value: string;
     }
 
+    export interface GetScheduleOutputOption {
+        /**
+         * Optional settings that apply when outputFileFormat is CSV.
+         */
+        csvs: outputs.MeteringComputation.GetScheduleOutputOptionCsv[];
+    }
+
+    export interface GetScheduleOutputOptionCsv {
+        /**
+         * Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+         */
+        rowCount: number;
+        /**
+         * Whether the CSV output is split into multiple files.
+         */
+        shouldSplitFiles: boolean;
+    }
+
     export interface GetScheduleQueryProperty {
         /**
          * The depth level of the compartment.
@@ -269179,7 +269615,7 @@ export namespace MeteringComputation {
          */
         granularity: string;
         /**
-         * Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+         * Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
          */
         groupBies: string[];
         /**
@@ -269229,11 +269665,11 @@ export namespace MeteringComputation {
 
     export interface GetScheduleResultLocation {
         /**
-         * The bucket name where usage or cost CSVs will be uploaded.
+         * The name of the bucket where generated report files are uploaded.
          */
         bucket: string;
         /**
-         * Defines the type of location where the usage or cost CSVs will be stored.
+         * The type of destination where generated report files are stored.
          */
         locationType: string;
         /**
@@ -269244,6 +269680,21 @@ export namespace MeteringComputation {
          * The destination Object Store Region specified by the customer.
          */
         region: string;
+    }
+
+    export interface GetScheduledRunReportMetadata {
+        /**
+         * The target report ID, such as an invoice ID.
+         */
+        targetReportId: string;
+        /**
+         * The end time of the report data.
+         */
+        timeRangeEnd: string;
+        /**
+         * The start time of the report data.
+         */
+        timeRangeStart: string;
     }
 
     export interface GetScheduledRunsFilter {
@@ -269266,6 +269717,10 @@ export namespace MeteringComputation {
          */
         lifecycleDetails: string;
         /**
+         * Metadata for reports generated by this scheduled run.
+         */
+        reportMetadatas: outputs.MeteringComputation.GetScheduledRunsScheduledRunCollectionItemReportMetadata[];
+        /**
          * The schedule unique ID.
          */
         scheduleId: string;
@@ -269281,6 +269736,21 @@ export namespace MeteringComputation {
          * The time the schedule finished executing.
          */
         timeFinished: string;
+    }
+
+    export interface GetScheduledRunsScheduledRunCollectionItemReportMetadata {
+        /**
+         * The target report ID, such as an invoice ID.
+         */
+        targetReportId: string;
+        /**
+         * The end time of the report data.
+         */
+        timeRangeEnd: string;
+        /**
+         * The start time of the report data.
+         */
+        timeRangeStart: string;
     }
 
     export interface GetSchedulesFilter {
@@ -269314,9 +269784,13 @@ export namespace MeteringComputation {
          */
         freeformTags: {[key: string]: string};
         /**
-         * The OCID representing a unique shedule.
+         * The OCID representing a unique schedule.
          */
         id: string;
+        /**
+         * The billing invoice OCID. Not returned by this list data source; use `oci.MeteringComputation.Schedule` to retrieve it.
+         */
+        invoiceId: string;
         /**
          * The query parameter for filtering by name.
          */
@@ -269326,19 +269800,27 @@ export namespace MeteringComputation {
          */
         outputFileFormat: string;
         /**
+         * Optional output settings, scoped to the selected output file format.
+         */
+        outputOptions: outputs.MeteringComputation.GetSchedulesScheduleCollectionItemOutputOption[];
+        /**
          * The query properties.
          */
         queryProperties: outputs.MeteringComputation.GetSchedulesScheduleCollectionItemQueryProperty[];
         /**
-         * The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+         * The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+         */
+        reportType: string;
+        /**
+         * The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
          */
         resultLocations: outputs.MeteringComputation.GetSchedulesScheduleCollectionItemResultLocation[];
         /**
-         * The saved report ID which can also be used to generate a query.
+         * The identifier of the saved Cost Analysis report used by this schedule. Populated only for schedules created using a saved report.
          */
         savedReportId: string;
         /**
-         * Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+         * Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
          */
         scheduleRecurrences: string;
         /**
@@ -269358,9 +269840,31 @@ export namespace MeteringComputation {
          */
         timeNextRun: string;
         /**
+         * The date and time after which no new scheduled runs are created. Defaults to one year after timeScheduled when omitted.
+         */
+        timeScheduleEnded: string;
+        /**
          * The date and time of the first time job execution.
          */
         timeScheduled: string;
+    }
+
+    export interface GetSchedulesScheduleCollectionItemOutputOption {
+        /**
+         * Optional settings that apply when outputFileFormat is CSV.
+         */
+        csvs: outputs.MeteringComputation.GetSchedulesScheduleCollectionItemOutputOptionCsv[];
+    }
+
+    export interface GetSchedulesScheduleCollectionItemOutputOptionCsv {
+        /**
+         * Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+         */
+        rowCount: number;
+        /**
+         * Whether the CSV output is split into multiple files.
+         */
+        shouldSplitFiles: boolean;
     }
 
     export interface GetSchedulesScheduleCollectionItemQueryProperty {
@@ -269381,7 +269885,7 @@ export namespace MeteringComputation {
          */
         granularity: string;
         /**
-         * Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+         * Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
          */
         groupBies: string[];
         /**
@@ -269431,11 +269935,11 @@ export namespace MeteringComputation {
 
     export interface GetSchedulesScheduleCollectionItemResultLocation {
         /**
-         * The bucket name where usage or cost CSVs will be uploaded.
+         * The name of the bucket where generated report files are uploaded.
          */
         bucket: string;
         /**
-         * Defines the type of location where the usage or cost CSVs will be stored.
+         * The type of destination where generated report files are stored.
          */
         locationType: string;
         /**
@@ -269536,7 +270040,7 @@ export namespace MeteringComputation {
          */
         granularity: string;
         /**
-         * Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+         * Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
          */
         groupBies: string[];
         /**
@@ -269632,7 +270136,7 @@ export namespace MeteringComputation {
          */
         granularity: string;
         /**
-         * Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+         * Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
          */
         groupBies: string[];
         /**
@@ -269867,6 +270371,24 @@ export namespace MeteringComputation {
         value: string;
     }
 
+    export interface ScheduleOutputOptions {
+        /**
+         * (Updatable) Optional settings that apply when outputFileFormat is CSV.
+         */
+        csv: outputs.MeteringComputation.ScheduleOutputOptionsCsv;
+    }
+
+    export interface ScheduleOutputOptionsCsv {
+        /**
+         * (Updatable) Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+         */
+        rowCount: number;
+        /**
+         * (Updatable) Whether the CSV output is split into multiple files.
+         */
+        shouldSplitFiles: boolean;
+    }
+
     export interface ScheduleQueryProperties {
         /**
          * The depth level of the compartment.
@@ -269885,7 +270407,7 @@ export namespace MeteringComputation {
          */
         granularity: string;
         /**
-         * Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+         * Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
          */
         groupBies: string[];
         /**
@@ -269935,11 +270457,11 @@ export namespace MeteringComputation {
 
     export interface ScheduleResultLocation {
         /**
-         * (Updatable) The bucket name where usage or cost CSVs will be uploaded.
+         * (Updatable) The name of the bucket where generated report files are uploaded.
          */
         bucket: string;
         /**
-         * (Updatable) Defines the type of location where the usage or cost CSVs will be stored.
+         * (Updatable) The type of destination where generated report files are stored.
          */
         locationType: string;
         /**
@@ -270120,7 +270642,7 @@ export namespace MeteringComputation {
          */
         granularity: string;
         /**
-         * (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+         * (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
          */
         groupBies: string[];
         /**
@@ -270235,6 +270757,10 @@ export namespace MeteringComputation {
          * The discretionary discount applied to the SKU.
          */
         discount: number;
+        /**
+         * The OCID of the billing invoice when the usage is associated with an invoice.
+         */
+        invoiceId: string;
         /**
          * The forecasted data.
          */
@@ -277481,9 +278007,21 @@ export namespace NetworkFirewall {
          */
         destinationAddresses: string[];
         /**
+         * An array of predefined URL category names to be evaluated against the request URL.
+         */
+        predefinedUrlCategories: string[];
+        /**
+         * An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+         */
+        services: string[];
+        /**
          * An array of address list names to be evaluated against the traffic source address.
          */
         sourceAddresses: string[];
+        /**
+         * An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+         */
+        urls: string[];
     }
 
     export interface GetNetworkFirewallPolicyDecryptionRulePosition {
@@ -277553,9 +278091,21 @@ export namespace NetworkFirewall {
          */
         destinationAddresses?: string[];
         /**
+         * An array of predefined URL category names to be evaluated against the request URL.
+         */
+        predefinedUrlCategories: string[];
+        /**
+         * An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+         */
+        services: string[];
+        /**
          * An array of address list names to be evaluated against the traffic source address.
          */
         sourceAddresses?: string[];
+        /**
+         * An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+         */
+        urls: string[];
     }
 
     export interface GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemPosition {
@@ -277725,6 +278275,49 @@ export namespace NetworkFirewall {
         beforeRule: string;
     }
 
+    export interface GetNetworkFirewallPolicyProfileUrlFilteringAction {
+        /**
+         * Action to take for matching traffic.
+         */
+        action: string;
+        /**
+         * Unique name identifier for URL filtering profiles in the scope of a Network Firewall Policy.
+         */
+        name: string;
+        /**
+         * Type of URL category referenced by the action.
+         */
+        type: string;
+    }
+
+    export interface GetNetworkFirewallPolicyProfileUrlFilteringsFilter {
+        /**
+         * Unique name identifier for the URL filtering profile within the Network Firewall Policy.
+         */
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollection {
+        items: outputs.NetworkFirewall.GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItem[];
+    }
+
+    export interface GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItem {
+        /**
+         * The description of the URL filtering profile. This field can be used to add additional information.
+         */
+        description: string;
+        /**
+         * Unique name identifier for the URL filtering profile within the Network Firewall Policy.
+         */
+        name: string;
+        /**
+         * OCID of the Network Firewall Policy this URL filtering profile belongs to.
+         */
+        parentResourceId: string;
+    }
+
     export interface GetNetworkFirewallPolicySecurityRuleCondition {
         /**
          * An array of application list names to be evaluated against the traffic protocol and protocol-specific parameters.
@@ -277746,6 +278339,13 @@ export namespace NetworkFirewall {
          * An array of URL pattern list names to be evaluated against the HTTP(S) request target.
          */
         urls: string[];
+    }
+
+    export interface GetNetworkFirewallPolicySecurityRuleInspectionProfile {
+        /**
+         * Name of a URL filtering profile in the same Network Firewall Policy.
+         */
+        urlFilteringProfileName: string;
     }
 
     export interface GetNetworkFirewallPolicySecurityRulePosition {
@@ -277796,6 +278396,10 @@ export namespace NetworkFirewall {
          */
         inspection?: string;
         /**
+         * Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+         */
+        inspectionProfiles: outputs.NetworkFirewall.GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfiles;
+        /**
          * Name for the Security rule, must be unique within the policy.
          */
         name: string;
@@ -277835,6 +278439,13 @@ export namespace NetworkFirewall {
          * An array of URL pattern list names to be evaluated against the HTTP(S) request target.
          */
         urls?: string[];
+    }
+
+    export interface GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfiles {
+        /**
+         * Name of a URL filtering profile in the same Network Firewall Policy.
+         */
+        urlFilteringProfileName: string;
     }
 
     export interface GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemPosition {
@@ -278114,6 +278725,11 @@ export namespace NetworkFirewall {
          */
         totalUrls: number;
         /**
+         * The type of pattern.
+         * * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+         */
+        type: string;
+        /**
          * List of urls.
          */
         urls: outputs.NetworkFirewall.GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItemUrl[];
@@ -278248,9 +278864,21 @@ export namespace NetworkFirewall {
          */
         destinationAddresses?: string[];
         /**
+         * (Updatable) An array of predefined URL category names to be evaluated against the request URL.
+         */
+        predefinedUrlCategories: string[];
+        /**
+         * (Updatable) An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+         */
+        services: string[];
+        /**
          * (Updatable) An array of IP address list names to be evaluated against the traffic source address.
          */
         sourceAddresses?: string[];
+        /**
+         * (Updatable) An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+         */
+        urls: string[];
     }
 
     export interface NetworkFirewallPolicyDecryptionRulePosition {
@@ -278263,6 +278891,8 @@ export namespace NetworkFirewall {
          *
          * ** IMPORTANT **
          * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+         *
+         * To clear `condition.predefined_url_category`, `condition.url`, or `condition.services`, set the corresponding list to `[]`. The provider sends a JSON null for an empty criterion, as required by the API. Omitting one of these optional computed criteria preserves its existing value in Terraform state.
          */
         beforeRule: string;
     }
@@ -278293,6 +278923,21 @@ export namespace NetworkFirewall {
         beforeRule: string;
     }
 
+    export interface NetworkFirewallPolicyProfileUrlFilteringAction {
+        /**
+         * (Updatable) Action to take for matching traffic.
+         */
+        action: string;
+        /**
+         * (Updatable) Name of the URL list or predefined URL category to match. When `type` is URL_LIST, this references a URL list in the same Network Firewall Policy. When `type` is PRE_DEFINED_CATEGORY, this references a category returned by `ListUrlLists` with `urlListType` set to `PREDEFINED`.
+         */
+        name: string;
+        /**
+         * (Updatable) Type of URL category referenced by the action.
+         */
+        type: string;
+    }
+
     export interface NetworkFirewallPolicySecurityRuleCondition {
         /**
          * (Updatable) An array of application group names to be evaluated against the traffic protocol and protocol-specific parameters.
@@ -278316,6 +278961,13 @@ export namespace NetworkFirewall {
         urls?: string[];
     }
 
+    export interface NetworkFirewallPolicySecurityRuleInspectionProfiles {
+        /**
+         * (Updatable) Name of a URL filtering profile in the same Network Firewall Policy.
+         */
+        urlFilteringProfileName: string;
+    }
+
     export interface NetworkFirewallPolicySecurityRulePosition {
         /**
          * (Updatable) Identifier for rule after which this rule lies.
@@ -278326,6 +278978,8 @@ export namespace NetworkFirewall {
          *
          * ** IMPORTANT **
          * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+         *
+         * Set `inspectionProfiles = []` to remove the attached URL filtering profile. At most one profile can be attached. Omitting this computed optional attribute preserves the existing attachment.
          */
         beforeRule: string;
     }
@@ -287069,6 +287723,20 @@ export namespace Opensearch {
         loadBalancerServiceType: string;
     }
 
+    export interface ClusterLoggingConfig {
+        /**
+         * (Updatable) Specifies configured sink clusters for logs
+         */
+        openSearchLoggingConfigs: outputs.Opensearch.ClusterLoggingConfigOpenSearchLoggingConfig[];
+    }
+
+    export interface ClusterLoggingConfigOpenSearchLoggingConfig {
+        /**
+         * (Updatable) the age of an index after which the index will get deleted by ISM policy
+         */
+        logRetentionDays: number;
+    }
+
     export interface ClusterMaintenanceDetails {
         /**
          * End time of the maintenance activity
@@ -287259,6 +287927,20 @@ export namespace Opensearch {
         loadBalancerServiceType: string;
     }
 
+    export interface GetOpensearchClusterLoggingConfig {
+        /**
+         * Specifies configured sink clusters for logs
+         */
+        openSearchLoggingConfigs: outputs.Opensearch.GetOpensearchClusterLoggingConfigOpenSearchLoggingConfig[];
+    }
+
+    export interface GetOpensearchClusterLoggingConfigOpenSearchLoggingConfig {
+        /**
+         * the age of an index after which the index will get deleted by ISM policy
+         */
+        logRetentionDays: number;
+    }
+
     export interface GetOpensearchClusterMaintenanceDetail {
         /**
          * End time of the maintenance activity
@@ -287312,6 +287994,20 @@ export namespace Opensearch {
         seedClusterId: string;
     }
 
+    export interface GetOpensearchClusterPipelineLoggingConfig {
+        /**
+         * Specifies configured sink clusters for logs
+         */
+        openSearchLoggingConfigs: outputs.Opensearch.GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig[];
+    }
+
+    export interface GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig {
+        /**
+         * the age of an index after which the index will get deleted by ISM policy
+         */
+        logRetentionDays: number;
+    }
+
     export interface GetOpensearchClusterPipelineReverseConnectionEndpoint {
         /**
          * The fully qualified domain name of the customerIp in the customer VCN
@@ -287358,6 +288054,10 @@ export namespace Opensearch {
          * unique OpensearchClusterPipeline identifier
          */
         id: string;
+        /**
+         * Specifies logging configuration for the given cluster or pipeline
+         */
+        loggingConfigs: outputs.Opensearch.GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig[];
         /**
          * The amount of memory in GB, for each pipeline node.
          */
@@ -287431,6 +288131,20 @@ export namespace Opensearch {
          * The OCID of the pipeline's VCN.
          */
         vcnId: string;
+    }
+
+    export interface GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig {
+        /**
+         * Specifies configured sink clusters for logs
+         */
+        openSearchLoggingConfigs: outputs.Opensearch.GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfig[];
+    }
+
+    export interface GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfig {
+        /**
+         * the age of an index after which the index will get deleted by ISM policy
+         */
+        logRetentionDays: number;
     }
 
     export interface GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemReverseConnectionEndpoint {
@@ -287615,6 +288329,10 @@ export namespace Opensearch {
          * This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
          */
         loadBalancerConfigs: outputs.Opensearch.GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfig[];
+        /**
+         * Specifies logging configuration for the given cluster or pipeline
+         */
+        loggingConfigs: outputs.Opensearch.GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfig[];
         /**
          * Details for the maintenance activity.
          */
@@ -287842,6 +288560,20 @@ export namespace Opensearch {
         loadBalancerServiceType: string;
     }
 
+    export interface GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfig {
+        /**
+         * Specifies configured sink clusters for logs
+         */
+        openSearchLoggingConfigs: outputs.Opensearch.GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfig[];
+    }
+
+    export interface GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfig {
+        /**
+         * the age of an index after which the index will get deleted by ISM policy
+         */
+        logRetentionDays: number;
+    }
+
     export interface GetOpensearchClustersOpensearchClusterCollectionItemMaintenanceDetail {
         /**
          * End time of the maintenance activity
@@ -287987,6 +288719,20 @@ export namespace Opensearch {
          * The version of OpenSearch.
          */
         version: string;
+    }
+
+    export interface OpensearchClusterPipelineLoggingConfig {
+        /**
+         * (Updatable) Specifies configured sink clusters for logs
+         */
+        openSearchLoggingConfigs: outputs.Opensearch.OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig[];
+    }
+
+    export interface OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig {
+        /**
+         * (Updatable) the age of an index after which the index will get deleted by ISM policy
+         */
+        logRetentionDays: number;
     }
 
     export interface OpensearchClusterPipelineReverseConnectionEndpoint {
@@ -304440,6 +305186,21 @@ export namespace Queue {
         type: string;
     }
 
+    export interface GetQueueFifoConfig {
+        /**
+         * The deduplication window for FIFO queues, in seconds. This setting is immutable after creation.
+         */
+        deduplicationWindowSeconds: number;
+        /**
+         * If TRUE, deduplication is derived from the message payload when a deduplication id is not provided. This setting is immutable after creation.
+         */
+        isContentBasedDedupEnabled: string;
+        /**
+         * The maximum number of in-flight messages per channel for a single-message receive. The only supported value is 1. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+         */
+        maxInflightPerChannel: number;
+    }
+
     export interface GetQueuesFilter {
         name: string;
         regex?: boolean;
@@ -304452,7 +305213,7 @@ export namespace Queue {
 
     export interface GetQueuesQueueCollectionItem {
         /**
-         * The list of capabilities enabled on the queue
+         * The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
          */
         capabilities: string[];
         /**
@@ -304480,6 +305241,10 @@ export namespace Queue {
          */
         displayName: string;
         /**
+         * FIFO-specific configuration selected at creation and immutable after creation. This field is only applicable when `queueType` is `FIFO`.
+         */
+        fifoConfigs: outputs.Queue.GetQueuesQueueCollectionItemFifoConfig[];
+        /**
          * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
          */
         freeformTags: {[key: string]: string};
@@ -304497,6 +305262,10 @@ export namespace Queue {
         messagesEndpoint: string;
         purgeTrigger: number;
         purgeType: string;
+        /**
+         * The queue type. Queue type is immutable after creation.
+         */
+        queueType: string;
         /**
          * The retention period of the messages in the queue, in seconds.
          */
@@ -304527,6 +305296,21 @@ export namespace Queue {
         visibilityInSeconds: number;
     }
 
+    export interface GetQueuesQueueCollectionItemFifoConfig {
+        /**
+         * The deduplication window for FIFO queues, in seconds. This setting is immutable after creation.
+         */
+        deduplicationWindowSeconds: number;
+        /**
+         * If TRUE, deduplication is derived from the message payload when a deduplication id is not provided. This setting is immutable after creation.
+         */
+        isContentBasedDedupEnabled: string;
+        /**
+         * The maximum number of in-flight messages per channel for a single-message receive. The only supported value is 1. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+         */
+        maxInflightPerChannel: number;
+    }
+
     export interface QueueCapability {
         /**
          * (Updatable) Specifies if the primary consumer group should be automatically enabled after adding the capability.
@@ -304548,6 +305332,21 @@ export namespace Queue {
          * (Updatable) The type of the capability. Could be CONSUMER_GROUPS and/or LARGE_MESSAGES
          */
         type: string;
+    }
+
+    export interface QueueFifoConfig {
+        /**
+         * The deduplication window in seconds, from `60` through `86400`. The service default on creation is `300`. Immutable after creation.
+         */
+        deduplicationWindowSeconds: number;
+        /**
+         * `"TRUE"` or `"FALSE"`. When `"TRUE"`, deduplication is derived from the message payload when a deduplication ID is not provided. The service default on creation is `"FALSE"`. Immutable after creation.
+         */
+        isContentBasedDedupEnabled: string;
+        /**
+         * The maximum number of in-flight messages per channel for a single-message receive. The only supported value is `1`. Immutable after creation. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+         */
+        maxInflightPerChannel: number;
     }
 
 }
@@ -305563,6 +306362,10 @@ export namespace Redis {
          */
         discoveryEndpointIpAddress: string;
         /**
+         * The private IPv6 address of the API endpoint for sharded cluster discovery.
+         */
+        discoveryEndpointIpv6address: string;
+        /**
          * The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
          */
         discoveryFqdn: string;
@@ -305615,6 +306418,10 @@ export namespace Redis {
          */
         primaryEndpointIpAddress: string;
         /**
+         * The private IPv6 address of the API endpoint for the cluster's primary node.
+         */
+        primaryEndpointIpv6address: string;
+        /**
          * The fully qualified domain name (FQDN) of the API endpoint for the cluster's primary node.
          */
         primaryFqdn: string;
@@ -305622,6 +306429,10 @@ export namespace Redis {
          * The private IP address of the API endpoint for the cluster's replica nodes.
          */
         replicasEndpointIpAddress: string;
+        /**
+         * The private IPv6 address of the API endpoint for the cluster's replica nodes.
+         */
+        replicasEndpointIpv6address: string;
         /**
          * The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica nodes.
          */
@@ -322458,6 +323269,10 @@ export namespace oci {
          */
         ecpu: number;
         /**
+         * Details of the bring your own ADB instance.
+         */
+        externalDataLake: outputs.oci.DifStackAdbExternalDataLake;
+        /**
          * Id for the adw instance.
          */
         instanceId: string;
@@ -322494,7 +323309,22 @@ export namespace oci {
         userType: string;
     }
 
+    export interface DifStackAdbExternalDataLake {
+        /**
+         * OCID of the bring your own ADB instance.
+         */
+        adbId: string;
+    }
+
     export interface DifStackAidataplatform {
+        /**
+         * Lakehouse Configuration for enabling AI features in AIDP instance.
+         */
+        alhConfiguration: outputs.oci.DifStackAidataplatformAlhConfiguration;
+        /**
+         * Catalogs to configure during artifact deployment.
+         */
+        catalogs?: outputs.oci.DifStackAidataplatformCatalog[];
         /**
          * A default workspace will be created with this name.
          */
@@ -322503,6 +323333,266 @@ export namespace oci {
          * Identifier for AIDP instance to be provisioned.
          */
         instanceId: string;
+        /**
+         * Object Storage path to the AIDP deployment manifest.
+         */
+        manifestObjectStoragePath?: string;
+        /**
+         * Workspaces to create or update during artifact deployment.
+         */
+        workspaces?: outputs.oci.DifStackAidataplatformWorkspace[];
+    }
+
+    export interface DifStackAidataplatformAlhConfiguration {
+        /**
+         * The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
+         */
+        adminPasswordId: string;
+        /**
+         * DIF Service Dependency Details.
+         */
+        difDependency: outputs.oci.DifStackAidataplatformAlhConfigurationDifDependency;
+    }
+
+    export interface DifStackAidataplatformAlhConfigurationDifDependency {
+        /**
+         * InstanceId of service which is part of the Stack.
+         */
+        serviceInstanceId: string;
+        /**
+         * Supported service name.
+         */
+        serviceType: string;
+    }
+
+    export interface DifStackAidataplatformCatalog {
+        /**
+         * action.
+         */
+        action: string;
+        /**
+         * catalog name.
+         */
+        catalogName: string;
+        /**
+         * catalog type.
+         */
+        catalogType?: string;
+        /**
+         * connection details.
+         */
+        connectionDetails?: outputs.oci.DifStackAidataplatformCatalogConnectionDetails;
+        /**
+         * source type.
+         */
+        sourceType?: string;
+    }
+
+    export interface DifStackAidataplatformCatalogConnectionDetails {
+        /**
+         * connection properties.
+         */
+        connectionProperties: outputs.oci.DifStackAidataplatformCatalogConnectionDetailsConnectionProperties;
+        /**
+         * dif dependency.
+         */
+        difDependency?: outputs.oci.DifStackAidataplatformCatalogConnectionDetailsDifDependency;
+    }
+
+    export interface DifStackAidataplatformCatalogConnectionDetailsConnectionProperties {
+        /**
+         * db connection profile.
+         */
+        dbConnectionProfile?: string;
+        /**
+         * db password secret id. Sensitive value.
+         */
+        dbPasswordSecretId?: string;
+        /**
+         * db user name.
+         */
+        dbUserName?: string;
+        /**
+         * private workspace name.
+         */
+        privateWorkspaceName?: string;
+    }
+
+    export interface DifStackAidataplatformCatalogConnectionDetailsDifDependency {
+        /**
+         * service instance id.
+         */
+        serviceInstanceId: string;
+        /**
+         * service type.
+         */
+        serviceType: string;
+    }
+
+    export interface DifStackAidataplatformWorkspace {
+        /**
+         * action.
+         */
+        action: string;
+        /**
+         * env configs object storage path.
+         */
+        envConfigsObjectStoragePath?: string;
+        /**
+         * name.
+         */
+        name: string;
+        /**
+         * workspace details.
+         */
+        workspaceDetails?: outputs.oci.DifStackAidataplatformWorkspaceWorkspaceDetails;
+    }
+
+    export interface DifStackAidataplatformWorkspaceWorkspaceDetails {
+        /**
+         * default catalog name.
+         */
+        defaultCatalogName?: string;
+        /**
+         * network.
+         */
+        network?: outputs.oci.DifStackAidataplatformWorkspaceWorkspaceDetailsNetwork;
+    }
+
+    export interface DifStackAidataplatformWorkspaceWorkspaceDetailsNetwork {
+        /**
+         * nsg ids.
+         */
+        nsgIds?: string[];
+        /**
+         * scan details.
+         */
+        scanDetails?: outputs.oci.DifStackAidataplatformWorkspaceWorkspaceDetailsNetworkScanDetail[];
+        /**
+         * subnet id.
+         */
+        subnetId?: string;
+    }
+
+    export interface DifStackAidataplatformWorkspaceWorkspaceDetailsNetworkScanDetail {
+        /**
+         * fqdn.
+         */
+        fqdn: string;
+        /**
+         * port.
+         */
+        port: string;
+    }
+
+    export interface DifStackCache {
+        /**
+         * Oracle Cloud Infrastructure Cache Cluster definitions.
+         */
+        clusters: outputs.oci.DifStackCacheCluster[];
+        /**
+         * Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+         */
+        users: outputs.oci.DifStackCacheUser[];
+    }
+
+    export interface DifStackCacheCluster {
+        /**
+         * Oracle Cloud Infrastructure Cache cluster topology mode.
+         */
+        clusterMode: string;
+        /**
+         * Inline Config Set parameter values. Only one of configSetId and configSetDetail can be provided.
+         */
+        configSetDetails: outputs.oci.DifStackCacheClusterConfigSetDetail[];
+        /**
+         * Existing Oracle Cloud Infrastructure Cache Config Set OCID. Only one of configSetId and configSetDetail can be provided.
+         */
+        configSetId: string;
+        /**
+         * Cache users to attach to this Cluster.
+         */
+        difDependencies: outputs.oci.DifStackCacheClusterDifDependency[];
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * Number of database nodes. One node is primary and additional nodes are read replicas.
+         */
+        nodeCount: number;
+        /**
+         * Memory in GB available to each node.
+         */
+        nodeMemoryInGbs: number;
+        /**
+         * Network Security Group OCIDs associated with the DB System.
+         */
+        nsgIds: string[];
+        /**
+         * Required for SHARDED Cluster mode and not allowed for NONSHARDED Cluster mode.
+         */
+        shardCount: number;
+        /**
+         * Oracle Cloud Infrastructure Cache software version.
+         */
+        softwareVersion: string;
+        /**
+         * (Updatable) Subnet id for the Private Endpoint creation for artifact deployment.
+         */
+        subnetId: string;
+    }
+
+    export interface DifStackCacheClusterConfigSetDetail {
+        /**
+         * Oracle Cloud Infrastructure Cache configuration parameter name.
+         */
+        configKey: string;
+        /**
+         * Oracle Cloud Infrastructure Cache configuration parameter value.
+         */
+        configValue: string;
+    }
+
+    export interface DifStackCacheClusterDifDependency {
+        /**
+         * InstanceId of service which is part of the Stack.
+         */
+        serviceInstanceId: string;
+        /**
+         * Supported service name.
+         */
+        serviceType: string;
+    }
+
+    export interface DifStackCacheUser {
+        /**
+         * Redis ACL rules applied to the Cache user.
+         */
+        aclString: string;
+        /**
+         * Oracle Cloud Infrastructure Cache user authentication details.
+         */
+        authenticationMode: outputs.oci.DifStackCacheUserAuthenticationMode;
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * Oracle Cloud Infrastructure Cache user status.
+         */
+        status: string;
+    }
+
+    export interface DifStackCacheUserAuthenticationMode {
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
+        secretId: string;
+        /**
+         * Type of the environment variable.
+         */
+        type: string;
     }
 
     export interface DifStackDataflow {
@@ -322615,6 +323705,460 @@ export namespace oci {
         ocpus: number;
     }
 
+    export interface DifStackDataintegration {
+        /**
+         * Data assets and their connections to configure.
+         */
+        dataAssets?: outputs.oci.DifStackDataintegrationDataAssets;
+        /**
+         * Data Integration applications or projects to import.
+         */
+        importRequests?: outputs.oci.DifStackDataintegrationImportRequest[];
+        /**
+         * Id for the DataIntegration instance to be provisioned. Keep this identifier unchanged for an existing instance.
+         */
+        instanceId: string;
+        /**
+         * Specifies whether the private network connection is enabled or disabled.
+         */
+        isPrivateNetworkEnabled: boolean;
+        /**
+         * The OCID of the private subnet.
+         */
+        subnetId: string;
+        /**
+         * Schedule updates for imported applications.
+         */
+        updateTaskSchedules?: outputs.oci.DifStackDataintegrationUpdateTaskSchedule[];
+    }
+
+    export interface DifStackDataintegrationDataAssets {
+        /**
+         * adb.
+         */
+        adbs?: outputs.oci.DifStackDataintegrationDataAssetsAdb[];
+        /**
+         * objectstorage.
+         */
+        objectstorages?: outputs.oci.DifStackDataintegrationDataAssetsObjectstorage[];
+    }
+
+    export interface DifStackDataintegrationDataAssetsAdb {
+        /**
+         * connections.
+         */
+        connections?: outputs.oci.DifStackDataintegrationDataAssetsAdbConnection[];
+        /**
+         * default connection.
+         */
+        defaultConnection?: string;
+        /**
+         * dif dependencies.
+         */
+        difDependencies?: outputs.oci.DifStackDataintegrationDataAssetsAdbDifDependency[];
+        /**
+         * identifier.
+         */
+        identifier?: string;
+        /**
+         * type.
+         */
+        type?: string;
+        /**
+         * wallet id.
+         */
+        walletId?: string;
+        /**
+         * wallet password id. Sensitive value.
+         */
+        walletPasswordId?: string;
+    }
+
+    export interface DifStackDataintegrationDataAssetsAdbConnection {
+        /**
+         * connection identifier.
+         */
+        connectionIdentifier?: string;
+        /**
+         * password id. Sensitive value.
+         */
+        passwordId?: string;
+        /**
+         * tns alias.
+         */
+        tnsAlias?: string;
+        /**
+         * username.
+         */
+        username?: string;
+    }
+
+    export interface DifStackDataintegrationDataAssetsAdbDifDependency {
+        /**
+         * service id.
+         */
+        serviceId?: string;
+        /**
+         * service instance id.
+         */
+        serviceInstanceId?: string;
+        /**
+         * service type.
+         */
+        serviceType: string;
+    }
+
+    export interface DifStackDataintegrationDataAssetsObjectstorage {
+        /**
+         * connection identifier.
+         */
+        connectionIdentifier?: string;
+        /**
+         * identifier.
+         */
+        identifier?: string;
+    }
+
+    export interface DifStackDataintegrationImportRequest {
+        /**
+         * are data asset references included.
+         */
+        areDataAssetReferencesIncluded?: boolean;
+        /**
+         * backup bucket id.
+         */
+        backupBucketId?: string;
+        /**
+         * bucket name.
+         */
+        bucketName: string;
+        /**
+         * file name.
+         */
+        fileName: string;
+        /**
+         * identifier.
+         */
+        identifier: string;
+        /**
+         * import conflict resolution.
+         */
+        importConflictResolution?: outputs.oci.DifStackDataintegrationImportRequestImportConflictResolution;
+        /**
+         * object type.
+         */
+        objectType: string;
+    }
+
+    export interface DifStackDataintegrationImportRequestImportConflictResolution {
+        /**
+         * duplicate prefix.
+         */
+        duplicatePrefix?: string;
+        /**
+         * duplicate suffix.
+         */
+        duplicateSuffix?: string;
+        /**
+         * import conflict resolution type.
+         */
+        importConflictResolutionType: string;
+    }
+
+    export interface DifStackDataintegrationUpdateTaskSchedule {
+        /**
+         * identifier.
+         */
+        identifier: string;
+        /**
+         * params.
+         */
+        params: outputs.oci.DifStackDataintegrationUpdateTaskScheduleParam[];
+        /**
+         * task schedule identifier.
+         */
+        taskScheduleIdentifier: string;
+    }
+
+    export interface DifStackDataintegrationUpdateTaskScheduleParam {
+        /**
+         * dif dependency.
+         */
+        difDependency?: outputs.oci.DifStackDataintegrationUpdateTaskScheduleParamDifDependency;
+        /**
+         * param name.
+         */
+        paramName: string;
+        /**
+         * param value.
+         */
+        paramValue?: string;
+    }
+
+    export interface DifStackDataintegrationUpdateTaskScheduleParamDifDependency {
+        /**
+         * service instance id.
+         */
+        serviceInstanceId: string;
+        /**
+         * service type.
+         */
+        serviceType: string;
+    }
+
+    export interface DifStackEnterpriseai {
+        /**
+         * (Updatable) Enterprise AI hosted application configuration.
+         */
+        application: outputs.oci.DifStackEnterpriseaiApplication;
+        /**
+         * Container image and tag for deploying an existing Enterprise AI application.
+         */
+        artifactApplication?: outputs.oci.DifStackEnterpriseaiArtifactApplication;
+        /**
+         * Identifier for the Enterprise AI application instance to be provisioned. Keep this identifier unchanged for an existing instance.
+         */
+        instanceId: string;
+        /**
+         * (Updatable) Private endpoint settings for the hosted application.
+         */
+        privateEndpoint: outputs.oci.DifStackEnterpriseaiPrivateEndpoint;
+        /**
+         * (Updatable) Configuration for Enterprise AI Project.
+         */
+        project: outputs.oci.DifStackEnterpriseaiProject;
+        /**
+         * (Updatable) Vector store configuration for Enterprise AI projects.
+         */
+        vectorStore: outputs.oci.DifStackEnterpriseaiVectorStore;
+    }
+
+    export interface DifStackEnterpriseaiApplication {
+        /**
+         * (Updatable) Environment variables for the application runtime.
+         */
+        environmentVariables?: outputs.oci.DifStackEnterpriseaiApplicationEnvironmentVariable[];
+        /**
+         * (Updatable) The client-side inbound authentication configuration for the Hosted Application.
+         */
+        inboundAuthConfig: outputs.oci.DifStackEnterpriseaiApplicationInboundAuthConfig;
+        /**
+         * (Updatable) The client-side inbound networking configuration for the Hosted Application.
+         */
+        inboundNetworkingConfig: outputs.oci.DifStackEnterpriseaiApplicationInboundNetworkingConfig;
+        /**
+         * (Updatable) Outbound networking configuration. customSubnetId and nsgIds are required when networkMode is CUSTOM.
+         */
+        outboundNetworkingConfig: outputs.oci.DifStackEnterpriseaiApplicationOutboundNetworkingConfig;
+        /**
+         * (Updatable) The auto scaling configuration for the Hosted Application.
+         */
+        scalingConfig: outputs.oci.DifStackEnterpriseaiApplicationScalingConfig;
+        /**
+         * (Updatable) Storage bindings to be injected into the application through environment variables.
+         */
+        storageConfigs: outputs.oci.DifStackEnterpriseaiApplicationStorageConfig[];
+    }
+
+    export interface DifStackEnterpriseaiApplicationEnvironmentVariable {
+        /**
+         * (Updatable) Name of the environment variable.
+         */
+        name: string;
+        /**
+         * (Updatable) Type of the environment variable.
+         */
+        type: string;
+        /**
+         * (Updatable) Value of the environment variable.
+         */
+        value: string;
+    }
+
+    export interface DifStackEnterpriseaiApplicationInboundAuthConfig {
+        /**
+         * (Updatable) Audience for IDCS.
+         */
+        audience: string;
+        /**
+         * (Updatable) Domain URL for IDCS.
+         */
+        domainUrl: string;
+        /**
+         * (Updatable) Scope for IDCS.
+         */
+        scope: string;
+    }
+
+    export interface DifStackEnterpriseaiApplicationInboundNetworkingConfig {
+        /**
+         * (Updatable) Inbounding from public or private endpoint.
+         */
+        endpointMode: string;
+        /**
+         * (Updatable) The OCID of Private Endpoint when endpointMode=Private.
+         */
+        privateEndpointId: string;
+    }
+
+    export interface DifStackEnterpriseaiApplicationOutboundNetworkingConfig {
+        /**
+         * (Updatable) OCID of customer subnet when networkMode=Custom.
+         */
+        customSubnetId: string;
+        /**
+         * (Updatable) Outbounding to managed internet or customer network.
+         */
+        networkMode: string;
+        /**
+         * (Updatable) A list of the OCIDs of the network security groups that the private endpoint's VNIC belongs to.
+         */
+        nsgIds: string[];
+    }
+
+    export interface DifStackEnterpriseaiApplicationScalingConfig {
+        /**
+         * (Updatable) Maximum number of replicas allowed. Must be greater than or equal to minReplica.
+         */
+        maxReplica: number;
+        /**
+         * (Updatable) Minimum number of replicas to keep running. Must be less than or equal to maxReplica.
+         */
+        minReplica: number;
+        /**
+         * (Updatable) Scaling type for application.
+         */
+        scalingType: string;
+        /**
+         * (Updatable) Number of simultaneous requests that can be processed by each replica.
+         */
+        targetConcurrencyThreshold: number;
+        /**
+         * (Updatable) Scale up if average CPU utilization exceeds this threshold.
+         */
+        targetCpuThreshold: number;
+        /**
+         * (Updatable) Scale up if average memory utilization exceeds this threshold.
+         */
+        targetMemoryThreshold: number;
+        /**
+         * (Updatable) Requests-per-second per replica of an application.
+         */
+        targetRpsThreshold: number;
+    }
+
+    export interface DifStackEnterpriseaiApplicationStorageConfig {
+        /**
+         * (Updatable) The key of environment variable to store the database connection.
+         */
+        environmentVariableKey: string;
+        /**
+         * (Updatable) The OCID of ApplicationStorage.
+         */
+        storageId: string;
+    }
+
+    export interface DifStackEnterpriseaiArtifactApplication {
+        /**
+         * container uri.
+         */
+        containerUri: string;
+        /**
+         * tag.
+         */
+        tag: string;
+    }
+
+    export interface DifStackEnterpriseaiPrivateEndpoint {
+        /**
+         * (Updatable) DNS Prefix of the private endpoint FQDN.
+         */
+        dnsPrefix: string;
+        /**
+         * (Updatable) Flag that allows access to on-demand models using this private endpoint.
+         */
+        isAllowOnDemand: boolean;
+        /**
+         * (Updatable) A list of the OCIDs of the network security groups (NSGs) to add the private endpoint's VNIC to.
+         */
+        nsgIds: string[];
+        /**
+         * The resource type for the Generative AI private endpoint. Immutable after the private endpoint exists.
+         */
+        resourceType: string;
+        /**
+         * OCID of the customer's subnet where the private endpoint VNIC resides. Immutable after the private endpoint exists.
+         */
+        subnetId: string;
+    }
+
+    export interface DifStackEnterpriseaiProject {
+        /**
+         * (Updatable) Holds configuration related to conversation retention
+         */
+        conversationConfig: outputs.oci.DifStackEnterpriseaiProjectConversationConfig;
+        /**
+         * (Updatable) Configuration settings for long-term memory behavior.
+         */
+        longTermMemoryConfig: outputs.oci.DifStackEnterpriseaiProjectLongTermMemoryConfig;
+        /**
+         * (Updatable) Configuration settings for short-term memory optimization.
+         */
+        shortTermMemoryOptimizationConfig: outputs.oci.DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfig;
+    }
+
+    export interface DifStackEnterpriseaiProjectConversationConfig {
+        /**
+         * (Updatable) Retention period (in hours) for conversations.
+         */
+        conversationsRetentionInHours: number;
+        /**
+         * (Updatable) Retention period (in hours) for responses.
+         */
+        responsesRetentionInHours: number;
+    }
+
+    export interface DifStackEnterpriseaiProjectLongTermMemoryConfig {
+        /**
+         * (Updatable) Identifier for the embedding model to use for long-term memory behavior.
+         */
+        embeddingModelId: string;
+        /**
+         * (Updatable) Identifier for the extraction model to use for long-term memory behavior.
+         */
+        extractionModelId: string;
+    }
+
+    export interface DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfig {
+        /**
+         * (Updatable) Identifier for the condenser model.
+         */
+        condenserConfigModelId: string;
+    }
+
+    export interface DifStackEnterpriseaiVectorStore {
+        /**
+         * (Updatable) Defines the data source that the semantic model connects to.
+         */
+        dataSourceType: string;
+        /**
+         * (Updatable) Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        enrichmentConnectionId: string;
+        /**
+         * (Updatable) Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        queryingConnectionId: string;
+        /**
+         * (Updatable) Optional when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        refreshSchedule: string;
+        /**
+         * (Updatable) Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        schemas: string[];
+    }
+
     export interface DifStackGenai {
         /**
          * Name of the base model.
@@ -322660,6 +324204,10 @@ export namespace oci {
          */
         connections?: outputs.oci.DifStackGgcConnection[];
         /**
+         * The type of GGCS Deployment.
+         */
+        deploymentType: string;
+        /**
          * Id for the GGCS instance to provision.
          */
         instanceId: string;
@@ -322692,7 +324240,7 @@ export namespace oci {
          */
         targets?: outputs.oci.DifStackGgcTarget[];
         /**
-         * Ggcs user details to be created or updated.
+         * Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
          */
         users?: outputs.oci.DifStackGgcUser[];
     }
@@ -322728,9 +324276,6 @@ export namespace oci {
     }
 
     export interface DifStackGgcSource {
-        /**
-         * Action to be done over the user. Allowed values are "CREATE" or "UPDATE".
-         */
         action: string;
         /**
          * Boolean value that determines source operations should start or not.
@@ -322751,9 +324296,6 @@ export namespace oci {
     }
 
     export interface DifStackGgcTarget {
-        /**
-         * Action to be done over the user. Allowed values are "CREATE" or "UPDATE".
-         */
         action: string;
         /**
          * Boolean value that determines target operations should start or not.
@@ -322774,13 +324316,63 @@ export namespace oci {
     }
 
     export interface DifStackGgcUser {
-        /**
-         * Action to be done over the user. Allowed values are "CREATE" or "UPDATE".
-         */
         action: string;
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
         secretId: string;
         userName: string;
         userType: string;
+    }
+
+    export interface DifStackManagedkafka {
+        /**
+         * (Updatable) Subnets where broker/coordinator VNICs will be created.
+         */
+        accessSubnets: string[];
+        /**
+         * Object Storage ZIP path containing Kafka artifact definitions.
+         */
+        artifactObjectStoragePath?: string;
+        /**
+         * (Updatable) Broker shape definition for a Kafka cluster.
+         */
+        brokerShape: outputs.oci.DifStackManagedkafkaBrokerShape;
+        /**
+         * (Updatable) The Kafka metadata management mode (coordinationType).
+         */
+        coordinationType: string;
+        /**
+         * Identifier for the Kafka cluster to be provisioned. Should be alphanumeric, ≤20 characters, unique per stack. Keep this identifier unchanged for an existing instance.
+         */
+        instanceId: string;
+        /**
+         * Kafka version for the cluster.
+         */
+        kafkaVersion: string;
+        /**
+         * (Updatable) OCID of the secret where the generated superuser password will be stored.
+         */
+        superUserSecretId: string;
+    }
+
+    export interface DifStackManagedkafkaBrokerShape {
+        /**
+         * (Updatable) Number of Kafka broker nodes.
+         */
+        nodeCount: number;
+        /**
+         * (Updatable) Node(VM) Shape for the Kafka Cluster.
+         */
+        nodeShape: string;
+        /**
+         * (Updatable) Number of OCPUs per node.
+         */
+        ocpuCount: number;
+        /**
+         * (Updatable) Storage size per node (in GB). Optional; default is 50.
+         */
+        storageSizeInGbs: number;
     }
 
     export interface DifStackObjectstorage {
@@ -322788,6 +324380,10 @@ export namespace oci {
          * (Updatable) It sets the auto-tiering status on the bucket.Allowed values are "DISABLED" / "INFREQUENTACCESS"
          */
         autoTiering: string;
+        /**
+         * Details of the bring your own object-storage bucket.
+         */
+        externalDataLake: outputs.oci.DifStackObjectstorageExternalDataLake;
         /**
          * (Updatable) Id for Object Storage instance to be provisioned.
          */
@@ -322802,15 +324398,34 @@ export namespace oci {
         storageTier: string;
     }
 
+    export interface DifStackObjectstorageExternalDataLake {
+        /**
+         * Name of the bring your own object-storage bucket.
+         */
+        bucket: string;
+        /**
+         * OCID of the bring your own object-storage bucket.
+         */
+        bucketId: string;
+    }
+
     export interface DifStackOke {
         /**
-         * OCID of existing OKE cluster.
+         * Helm deployment action (`CREATE` or `DELETE`). Required when `helmChartDetails` is provided; omit both for a non-Helm deployment.
          */
-        clusterId: string;
+        action?: string;
+        /**
+         * OCID of existing OKE cluster. Required when newOkeDetails is not provided.
+         */
+        clusterId?: string;
         /**
          * Component overrides for stack specific parameters applied during artifact template rendering.
          */
         componentValueOverrides?: outputs.oci.DifStackOkeComponentValueOverride[];
+        /**
+         * Independent Helm releases. Required when `action` is provided. Release names must be unique.
+         */
+        helmChartDetails?: outputs.oci.DifStackOkeHelmChartDetail[];
         /**
          * Unique identifier for an oke instance.
          */
@@ -322823,6 +324438,10 @@ export namespace oci {
          * Kubernetes namespace-name of OKE cluster.
          */
         namespaceName: string;
+        /**
+         * (Updatable) Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+         */
+        newOkeDetails: outputs.oci.DifStackOkeNewOkeDetails;
         /**
          * List of kubernetes secrets to create or update in the namespace-name of the target cluster. Each entry source secret values from OCI vault.
          */
@@ -322840,6 +324459,184 @@ export namespace oci {
          * Example: `{"WORKER_THREADS": "8"}`
          */
         valueOverrides: {[key: string]: string};
+    }
+
+    export interface DifStackOkeHelmChartDetail {
+        /**
+         * Version-pinned OCI Registry chart reference. Required for `CREATE`, for example `oci://phx.ocir.io/namespace/repository/chart:1.0.0`.
+         */
+        imageUrl?: string;
+        /**
+         * Helm release name; matches `component_value_overrides.component_name` when overrides are used.
+         */
+        releaseName: string;
+    }
+
+    export interface DifStackOkeNewOkeDetails {
+        /**
+         * CNI type for the OKE cluster.
+         */
+        cniType: string;
+        /**
+         * (Updatable) NSG OCIDs to associate with the Kubernetes API endpoint.
+         */
+        endpointNsgIds: string[];
+        /**
+         * OCID of the subnet used for the Kubernetes API endpoint. Required when type is ENHANCED_CLUSTER.
+         */
+        endpointSubnetId: string;
+        /**
+         * IP families for the OKE cluster.
+         */
+        ipFamilies: string[];
+        /**
+         * (Updatable) Whether a public IP should be enabled for the Kubernetes API endpoint.
+         */
+        isEndpointPublicIpEnabled: boolean;
+        /**
+         * (Updatable) Kubernetes version for the OKE cluster.
+         */
+        kubernetesVersion: string;
+        /**
+         * (Updatable) Node pools to create for the OKE cluster.
+         */
+        nodePools: outputs.oci.DifStackOkeNewOkeDetailsNodePool[];
+        /**
+         * CIDR block used for pod IP addresses when applicable.
+         */
+        podsCidr: string;
+        /**
+         * Subnet OCIDs used for Kubernetes service load balancers.
+         */
+        serviceLbSubnetIds: string[];
+        /**
+         * CIDR block used for Kubernetes service IP addresses.
+         */
+        servicesCidr: string;
+        /**
+         * OKE cluster type. If omitted, OKE service defaults may apply.
+         */
+        type: string;
+        /**
+         * OCID of the VCN used for the OKE cluster endpoint, load balancer subnets, worker subnets, and pod subnets.
+         */
+        vcnId: string;
+    }
+
+    export interface DifStackOkeNewOkeDetailsNodePool {
+        /**
+         * (Updatable) Boot volume size in GBs for worker nodes.
+         */
+        bootVolumeSizeInGbs: string;
+        /**
+         * (Updatable) OCID of the image to use for node pool workers.
+         */
+        imageId: string;
+        /**
+         * (Updatable) Initial labels that will be added to the Kubernetes Virtual Node object when it registers
+         */
+        initialVirtualNodeLabels: outputs.oci.DifStackOkeNewOkeDetailsNodePoolInitialVirtualNodeLabel[];
+        /**
+         * (Updatable) Flag to determine the nodePool Type
+         */
+        isVirtualNode: boolean;
+        /**
+         * (Updatable) Kubernetes version for the OKE node pool.
+         */
+        kubernetesVersion: string;
+        /**
+         * (Updatable) Maximum number of pods allowed per worker node.
+         */
+        maxPodsPerNode: number;
+        /**
+         * (Updatable) Memory in GBs for flexible node shapes.
+         */
+        memoryInGbs: number;
+        /**
+         * (Updatable) Metadata to apply to worker nodes.
+         */
+        nodeMetadata: {[key: string]: string};
+        /**
+         * (Updatable) NSG OCIDs to associate with worker nodes.
+         */
+        nodeNsgIds: string[];
+        /**
+         * (Updatable) Name of the OKE node pool. Must not exceed 32 characters.
+         */
+        nodePoolName: string;
+        /**
+         * (Updatable) Shape to use for worker nodes in the node pool.
+         */
+        nodeShape: string;
+        /**
+         * (Updatable) Number of OCPUs for flexible node shapes.
+         */
+        ocpus: number;
+        /**
+         * (Updatable) Placement configuration for worker nodes.
+         */
+        placementConfigs: outputs.oci.DifStackOkeNewOkeDetailsNodePoolPlacementConfig[];
+        /**
+         * (Updatable) NSG OCIDs to associate with pods.
+         */
+        podNsgIds: string[];
+        /**
+         * (Updatable) Shape of the pods for Virtual Node Pools
+         */
+        podShape: string;
+        /**
+         * (Updatable) Pod subnet OCIDs used when the cluster uses VCN-native pod networking.
+         */
+        podSubnetIds: string[];
+        /**
+         * (Updatable) Number of worker nodes in the node pool.
+         */
+        size: number;
+        /**
+         * (Updatable) Taints will be applied to the Virtual Nodes of this Virtual Node Pool for Kubernetes scheduling.
+         */
+        taints: outputs.oci.DifStackOkeNewOkeDetailsNodePoolTaint[];
+    }
+
+    export interface DifStackOkeNewOkeDetailsNodePoolInitialVirtualNodeLabel {
+        /**
+         * (Updatable) Key of InitialVirtualNodeLabel
+         */
+        key: string;
+        /**
+         * (Updatable) Value of InitialVirtualNodeLabel
+         */
+        value: string;
+    }
+
+    export interface DifStackOkeNewOkeDetailsNodePoolPlacementConfig {
+        /**
+         * (Updatable) Availability domain where worker nodes should be placed.
+         */
+        availabilityDomain: string;
+        /**
+         * (Updatable) Fault domains where worker nodes should be placed.
+         */
+        faultDomains: string[];
+        /**
+         * (Updatable) Worker subnet OCID for this placement.
+         */
+        subnetId: string;
+    }
+
+    export interface DifStackOkeNewOkeDetailsNodePoolTaint {
+        /**
+         * (Updatable) Effect of Taint
+         */
+        effect: string;
+        /**
+         * (Updatable) Key of Taint
+         */
+        key: string;
+        /**
+         * (Updatable) Value of Taint
+         */
+        value: string;
     }
 
     export interface DifStackOkeSecret {
@@ -322870,13 +324667,13 @@ export namespace oci {
 
     export interface DifStackOmk {
         /**
-         * OCID of cluster assigned to OMK cluster-namespace.
+         * OCID of cluster assigned to OMK cluster-namespace. Required when newOmkDetails is not provided.
          */
-        clusterId: string;
+        clusterId?: string;
         /**
-         * OCID of existing OMK cluster-namespace.
+         * OCID of existing OMK cluster-namespace. Required when newOmkDetails is not provided.
          */
-        clusterNamespaceId: string;
+        clusterNamespaceId?: string;
         /**
          * Component overrides for stack specific parameters applied during artifact template rendering.
          */
@@ -322890,9 +324687,13 @@ export namespace oci {
          */
         manifestObjectStoragePath?: string;
         /**
-         * Kubernetes namespace-name of OMK cluster-namespace.
+         * Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
          */
-        namespaceName: string;
+        namespaceName?: string;
+        /**
+         * (Updatable) Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+         */
+        newOmkDetails: outputs.oci.DifStackOmkNewOmkDetails;
         /**
          * List of kubernetes secrets to create or update in the namespace-name of target cluster-namespace. Each entry source secret values from OCI vault.
          */
@@ -322910,6 +324711,43 @@ export namespace oci {
          * Example: `{"WORKER_THREADS": "8"}`
          */
         valueOverrides: {[key: string]: string};
+    }
+
+    export interface DifStackOmkNewOmkDetails {
+        /**
+         * (Updatable) OCID of the cluster namespace profile version to use for creating the OMK cluster namespace.
+         */
+        clusterNamespaceProfileVersionId: string;
+        /**
+         * (Updatable) Namespace annotations to apply when creating the OMK cluster namespace. Annotation keys must be unique.
+         */
+        namespaceAnnotations: outputs.oci.DifStackOmkNewOmkDetailsNamespaceAnnotation[];
+        /**
+         * (Updatable) Namespace labels to apply when creating the OMK cluster namespace. Label keys must be unique.
+         */
+        namespaceLabels: outputs.oci.DifStackOmkNewOmkDetailsNamespaceLabel[];
+    }
+
+    export interface DifStackOmkNewOmkDetailsNamespaceAnnotation {
+        /**
+         * (Updatable) Metadata key.
+         */
+        key: string;
+        /**
+         * (Updatable) Metadata value.
+         */
+        value: string;
+    }
+
+    export interface DifStackOmkNewOmkDetailsNamespaceLabel {
+        /**
+         * (Updatable) Metadata key.
+         */
+        key: string;
+        /**
+         * (Updatable) Metadata value.
+         */
+        value: string;
     }
 
     export interface DifStackOmkSecret {
@@ -322938,6 +324776,201 @@ export namespace oci {
         secretId: string;
     }
 
+    export interface DifStackOpensearch {
+        /**
+         * (Updatable) OpenSearch Dashboard Node configuration.
+         */
+        dashboardNode: outputs.oci.DifStackOpensearchDashboardNode;
+        /**
+         * (Updatable) OpenSearch Data Node configuration.
+         */
+        dataNode: outputs.oci.DifStackOpensearchDataNode;
+        /**
+         * Identifier for the OpenSearch cluster to be provisioned. Keep this identifier unchanged for an existing instance.
+         */
+        instanceId: string;
+        /**
+         * (Updatable) OpenSearch Master Node configuration.
+         */
+        masterNode: outputs.oci.DifStackOpensearchMasterNode;
+        /**
+         * (Updatable) OCID of the secret containing the OpenSearch master user credentials.
+         */
+        masterSecretId: string;
+        /**
+         * OCID of the subnet where the OpenSearch cluster will be deployed.
+         */
+        subnetId: string;
+        /**
+         * (Updatable) OpenSearch version to deploy.
+         */
+        version: string;
+    }
+
+    export interface DifStackOpensearchDashboardNode {
+        /**
+         * (Updatable) The number of OpenSearch Dashboard nodes to configure for the cluster.
+         */
+        opendashboardNodeCount: number;
+        /**
+         * (Updatable) The amount of memory in GB, to configure for the cluster's OpenSearch Dashboard nodes.
+         */
+        opendashboardNodeHostMemoryGb: number;
+        /**
+         * (Updatable) The number of OCPUs to configure for the cluster's OpenSearch Dashboard nodes.
+         */
+        opendashboardNodeHostOcpuCount: number;
+    }
+
+    export interface DifStackOpensearchDataNode {
+        /**
+         * (Updatable) The number of data nodes to configure for the cluster.
+         */
+        dataNodeCount: number;
+        /**
+         * (Updatable) The amount of memory in GB, to configure per node for the cluster's data nodes.
+         */
+        dataNodeHostMemoryGb: number;
+        /**
+         * (Updatable) The number of OCPUs to configure for the cluster's data nodes.
+         */
+        dataNodeHostOcpuCount: number;
+        /**
+         * (Updatable) The amount of storage in GB, to configure per node for the cluster's data nodes.
+         */
+        dataNodeStorageGb: number;
+    }
+
+    export interface DifStackOpensearchMasterNode {
+        /**
+         * (Updatable) The number of master nodes to configure for the cluster.
+         */
+        masterNodeCount: number;
+        /**
+         * (Updatable) The amount of memory in GB, to configure per node for the cluster's master nodes.
+         */
+        masterNodeHostMemoryGb: number;
+        /**
+         * (Updatable) The number of OCPUs to configure for the cluser's master nodes.
+         */
+        masterNodeHostOcpuCount: number;
+    }
+
+    export interface DifStackPostgresql {
+        /**
+         * Object Storage ZIP path for PostgreSQL artifacts.
+         */
+        artifactObjectStoragePath?: string;
+        /**
+         * OCID of a compatible PostgreSql configuration. Oracle Cloud Infrastructure applies a compatible default configuration when omitted.
+         */
+        configId: string;
+        /**
+         * PostgreSql administrator credentials stored in Oracle Cloud Infrastructure Vault.
+         */
+        credentials: outputs.oci.DifStackPostgresqlCredentials;
+        /**
+         * Vault-backed PostgreSQL credentials for artifact execution.
+         */
+        dbCredentials?: outputs.oci.DifStackPostgresqlDbCredential[];
+        /**
+         * PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
+         */
+        dbVersion: string;
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack. Keep this identifier unchanged for an existing instance.
+         */
+        instanceId: string;
+        /**
+         * (Updatable) Memory in GB allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+         */
+        instanceMemorySizeInGbs: number;
+        /**
+         * (Updatable) Number of OCPUs allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+         */
+        instanceOcpuCount: number;
+        /**
+         * (Updatable) Storage performance in IOPS. Values of 375000 or greater require at least 16 OCPUs.
+         */
+        iops: string;
+        /**
+         * (Updatable) Network configuration for the PostgreSql DB System.
+         */
+        networkDetails: outputs.oci.DifStackPostgresqlNetworkDetails;
+        /**
+         * Number of database nodes. One node is primary and additional nodes are read replicas.
+         */
+        nodeCount: number;
+        /**
+         * Optional node details. When provided, the number of entries must match nodeCount.
+         */
+        nodeDetails: outputs.oci.DifStackPostgresqlNodeDetail[];
+        /**
+         * (Updatable) Oracle Cloud Infrastructure PostgreSql shape returned by the ListShapes operation in the selected region.
+         */
+        shape: string;
+    }
+
+    export interface DifStackPostgresqlCredentials {
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
+        secretId: string;
+        /**
+         * Version of the specified Vault secret. The current secret version is used when omitted.
+         */
+        secretVersion: string;
+        /**
+         * PostgreSql administrator username.
+         */
+        username: string;
+    }
+
+    export interface DifStackPostgresqlDbCredential {
+        /**
+         * Vault secret OCID containing the password. Sensitive value.
+         */
+        secretId: string;
+        /**
+         * Database username referenced by the artifact.
+         */
+        userName: string;
+        /**
+         * Credential type, such as `ADMIN` or `CUSTOM`, matching the artifact context.
+         */
+        userType: string;
+    }
+
+    export interface DifStackPostgresqlNetworkDetails {
+        /**
+         * (Updatable) Enables the reader endpoint. For a single-node DB System, connections are routed to the primary node.
+         */
+        isReaderEndpointEnabled: boolean;
+        /**
+         * (Updatable) Network Security Group OCIDs associated with the DB System.
+         */
+        nsgIds: string[];
+        /**
+         * Private IPv4 address for the primary read/write endpoint. Oracle Cloud Infrastructure assigns an available address when omitted.
+         */
+        primaryDbEndpointPrivateIp: string;
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: string;
+    }
+
+    export interface DifStackPostgresqlNodeDetail {
+        /**
+         * Display name of the database node. It must be unique within the DB System.
+         */
+        displayName: string;
+        /**
+         * Private IPv4 address within the selected subnet. Oracle Cloud Infrastructure assigns an available address when omitted.
+         */
+        privateIp: string;
+    }
+
     export interface DifStackServiceDetail {
         /**
          * Additional details about the provisioned services
@@ -322952,7 +324985,7 @@ export namespace oci {
          */
         displayName: string;
         /**
-         * ID for the service instance.
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         /**
@@ -322960,7 +324993,7 @@ export namespace oci {
          */
         serviceId: string;
         /**
-         * name of the cloud service
+         * Supported service name.
          */
         serviceType: string;
         /**
@@ -322968,7 +325001,7 @@ export namespace oci {
          */
         serviceUrl: string;
         /**
-         * state of the service
+         * Oracle Cloud Infrastructure Cache user status.
          */
         status: string;
     }
@@ -322983,9 +325016,29 @@ export namespace oci {
          */
         clusterId: string;
         /**
+         * Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+         */
+        configSets: outputs.oci.DifStackServiceDetailAdditionalDetailConfigSet[];
+        /**
          * details of all endpoints assigned to cluster
          */
         endpointDetails: outputs.oci.DifStackServiceDetailAdditionalDetailEndpointDetail[];
+        /**
+         * OCID of Enterprise AI private endpoint.
+         */
+        enterpriseAiPrivateEndpointId: string;
+        /**
+         * Helm releases deployed to the OKE cluster.
+         */
+        helmReleases: outputs.oci.DifStackServiceDetailAdditionalDetailHelmRelease[];
+        /**
+         * OCID of Cluster Config for the Kafka Cluster
+         */
+        kafkaClusterConfigId: string;
+        /**
+         * Owner of the lifecycle management.
+         */
+        managedBy: string;
         /**
          * OCID of model
          */
@@ -322999,13 +325052,29 @@ export namespace oci {
          */
         namespace: string;
         /**
+         * OKE node pools created for the cluster.
+         */
+        nodePools: outputs.oci.DifStackServiceDetailAdditionalDetailNodePool[];
+        /**
          * region of cluster
          */
         ociRegion: string;
         /**
-         * OCID of model
+         * The OCID of Private Endpoint when endpointMode=Private.
          */
         privateEndpointId: string;
+        /**
+         * OCID of Enterprise AI project.
+         */
+        projectId: string;
+        /**
+         * Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+         */
+        usersAttacheds: outputs.oci.DifStackServiceDetailAdditionalDetailUsersAttached[];
+        /**
+         * Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+         */
+        vectorStoreId: string;
     }
 
     export interface DifStackServiceDetailAdditionalDetailAssignedConnection {
@@ -323023,6 +325092,17 @@ export namespace oci {
         requestedBy: string;
     }
 
+    export interface DifStackServiceDetailAdditionalDetailConfigSet {
+        /**
+         * Owner of the lifecycle management.
+         */
+        managedBy: string;
+        /**
+         * OCID of the associated Oracle Cloud Infrastructure Cache Config Set.
+         */
+        ociCacheConfigSetId: string;
+    }
+
     export interface DifStackServiceDetailAdditionalDetailEndpointDetail {
         /**
          * OCID of the endpoint.
@@ -323032,6 +325112,43 @@ export namespace oci {
          * Identifier for each endpoint.
          */
         endpointName: string;
+    }
+
+    export interface DifStackServiceDetailAdditionalDetailHelmRelease {
+        /**
+         * Version of the deployed Helm chart.
+         */
+        helmChartVersion: string;
+        /**
+         * Name of the Helm release.
+         */
+        releaseName: string;
+    }
+
+    export interface DifStackServiceDetailAdditionalDetailNodePool {
+        /**
+         * OCID of the OKE node pool.
+         */
+        nodePoolId: string;
+        /**
+         * Name of the OKE node pool.
+         */
+        nodePoolName: string;
+        /**
+         * Type of the environment variable.
+         */
+        type: string;
+    }
+
+    export interface DifStackServiceDetailAdditionalDetailUsersAttached {
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * OCID of the attached Oracle Cloud Infrastructure Cache User.
+         */
+        ociCacheUserId: string;
     }
 
     export interface DistributedDatabaseDistributedAutonomousDatabaseAutoResourceManagementConfig {
@@ -335395,7 +337512,7 @@ export namespace oci {
 
     export interface GetDifStackAdb {
         /**
-         * The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for admin password.
+         * The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
          */
         adminPasswordId: string;
         artifactObjectStoragePath: string;
@@ -335405,7 +337522,7 @@ export namespace oci {
         dataStorageSizeInTbs: number;
         dbCredentials: outputs.oci.GetDifStackAdbDbCredential[];
         /**
-         * A valid Oracle Database version for Autonomous Database.
+         * PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
          */
         dbVersion: string;
         /**
@@ -335417,7 +337534,11 @@ export namespace oci {
          */
         ecpu: number;
         /**
-         * ID for the service instance.
+         * Details of the bring your own object-storage bucket.
+         */
+        externalDataLakes: outputs.oci.GetDifStackAdbExternalDataLake[];
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         /**
@@ -335429,7 +337550,7 @@ export namespace oci {
          */
         isPublic: boolean;
         /**
-         * The OCID of the subnet of the GGCS deployment's private endpoint.
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
          */
         subnetId: string;
         /**
@@ -335439,20 +337560,238 @@ export namespace oci {
     }
 
     export interface GetDifStackAdbDbCredential {
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
         secretId: string;
         userName: string;
         userType: string;
     }
 
+    export interface GetDifStackAdbExternalDataLake {
+        /**
+         * OCID of the bring your own ADB instance.
+         */
+        adbId: string;
+    }
+
     export interface GetDifStackAidataplatform {
+        /**
+         * Lakehouse Configuration for enabling AI features in AIDP instance.
+         */
+        alhConfigurations: outputs.oci.GetDifStackAidataplatformAlhConfiguration[];
+        catalogs: outputs.oci.GetDifStackAidataplatformCatalog[];
         /**
          * A default workspace will be created with this name.
          */
         defaultWorkspaceName: string;
         /**
-         * ID for the service instance.
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
+        manifestObjectStoragePath: string;
+        workspaces: outputs.oci.GetDifStackAidataplatformWorkspace[];
+    }
+
+    export interface GetDifStackAidataplatformAlhConfiguration {
+        /**
+         * The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
+         */
+        adminPasswordId: string;
+        /**
+         * DIF Service Dependency Details.
+         */
+        difDependencies: outputs.oci.GetDifStackAidataplatformAlhConfigurationDifDependency[];
+    }
+
+    export interface GetDifStackAidataplatformAlhConfigurationDifDependency {
+        /**
+         * InstanceId of service which is part of the Stack.
+         */
+        serviceInstanceId: string;
+        /**
+         * Supported service name.
+         */
+        serviceType: string;
+    }
+
+    export interface GetDifStackAidataplatformCatalog {
+        action: string;
+        catalogName: string;
+        catalogType: string;
+        /**
+         * Details of services to create private endpoint.
+         */
+        connectionDetails: outputs.oci.GetDifStackAidataplatformCatalogConnectionDetail[];
+        sourceType: string;
+    }
+
+    export interface GetDifStackAidataplatformCatalogConnectionDetail {
+        connectionProperties: outputs.oci.GetDifStackAidataplatformCatalogConnectionDetailConnectionProperty[];
+        /**
+         * DIF Service Dependency Details.
+         */
+        difDependencies: outputs.oci.GetDifStackAidataplatformCatalogConnectionDetailDifDependency[];
+    }
+
+    export interface GetDifStackAidataplatformCatalogConnectionDetailConnectionProperty {
+        dbConnectionProfile: string;
+        dbPasswordSecretId: string;
+        dbUserName: string;
+        privateWorkspaceName: string;
+    }
+
+    export interface GetDifStackAidataplatformCatalogConnectionDetailDifDependency {
+        /**
+         * InstanceId of service which is part of the Stack.
+         */
+        serviceInstanceId: string;
+        /**
+         * Supported service name.
+         */
+        serviceType: string;
+    }
+
+    export interface GetDifStackAidataplatformWorkspace {
+        action: string;
+        envConfigsObjectStoragePath: string;
+        /**
+         * Name of the environment variable.
+         */
+        name: string;
+        workspaceDetails: outputs.oci.GetDifStackAidataplatformWorkspaceWorkspaceDetail[];
+    }
+
+    export interface GetDifStackAidataplatformWorkspaceWorkspaceDetail {
+        defaultCatalogName: string;
+        networks: outputs.oci.GetDifStackAidataplatformWorkspaceWorkspaceDetailNetwork[];
+    }
+
+    export interface GetDifStackAidataplatformWorkspaceWorkspaceDetailNetwork {
+        /**
+         * Network Security Group OCIDs associated with the DB System.
+         */
+        nsgIds: string[];
+        scanDetails: outputs.oci.GetDifStackAidataplatformWorkspaceWorkspaceDetailNetworkScanDetail[];
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: string;
+    }
+
+    export interface GetDifStackAidataplatformWorkspaceWorkspaceDetailNetworkScanDetail {
+        fqdn: string;
+        port: string;
+    }
+
+    export interface GetDifStackCache {
+        /**
+         * Oracle Cloud Infrastructure Cache Cluster definitions.
+         */
+        clusters: outputs.oci.GetDifStackCacheCluster[];
+        /**
+         * Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+         */
+        users: outputs.oci.GetDifStackCacheUser[];
+    }
+
+    export interface GetDifStackCacheCluster {
+        /**
+         * Oracle Cloud Infrastructure Cache cluster topology mode.
+         */
+        clusterMode: string;
+        /**
+         * Inline Config Set parameter values. Only one of configSetId and configSetDetail can be provided.
+         */
+        configSetDetails: outputs.oci.GetDifStackCacheClusterConfigSetDetail[];
+        /**
+         * Existing Oracle Cloud Infrastructure Cache Config Set OCID. Only one of configSetId and configSetDetail can be provided.
+         */
+        configSetId: string;
+        /**
+         * Cache users to attach to this Cluster.
+         */
+        difDependencies: outputs.oci.GetDifStackCacheClusterDifDependency[];
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * Number of database nodes. One node is primary and additional nodes are read replicas.
+         */
+        nodeCount: number;
+        /**
+         * Memory in GB available to each node.
+         */
+        nodeMemoryInGbs: number;
+        /**
+         * Network Security Group OCIDs associated with the DB System.
+         */
+        nsgIds: string[];
+        /**
+         * Required for SHARDED Cluster mode and not allowed for NONSHARDED Cluster mode.
+         */
+        shardCount: number;
+        /**
+         * Oracle Cloud Infrastructure Cache software version.
+         */
+        softwareVersion: string;
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: string;
+    }
+
+    export interface GetDifStackCacheClusterConfigSetDetail {
+        /**
+         * Oracle Cloud Infrastructure Cache configuration parameter name.
+         */
+        configKey: string;
+        /**
+         * Oracle Cloud Infrastructure Cache configuration parameter value.
+         */
+        configValue: string;
+    }
+
+    export interface GetDifStackCacheClusterDifDependency {
+        /**
+         * InstanceId of service which is part of the Stack.
+         */
+        serviceInstanceId: string;
+        /**
+         * Supported service name.
+         */
+        serviceType: string;
+    }
+
+    export interface GetDifStackCacheUser {
+        /**
+         * Redis ACL rules applied to the Cache user.
+         */
+        aclString: string;
+        /**
+         * Oracle Cloud Infrastructure Cache user authentication details.
+         */
+        authenticationModes: outputs.oci.GetDifStackCacheUserAuthenticationMode[];
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * Oracle Cloud Infrastructure Cache user status.
+         */
+        status: string;
+    }
+
+    export interface GetDifStackCacheUserAuthenticationMode {
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
+        secretId: string;
+        /**
+         * Type of the environment variable.
+         */
+        type: string;
     }
 
     export interface GetDifStackDataflow {
@@ -335479,7 +337818,7 @@ export namespace oci {
          */
         executorShapeConfigs: outputs.oci.GetDifStackDataflowExecutorShapeConfig[];
         /**
-         * ID for the service instance.
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         /**
@@ -335491,7 +337830,7 @@ export namespace oci {
          */
         numExecutors: number;
         /**
-         * OCID of model
+         * The OCID of Private Endpoint when endpointMode=Private.
          */
         privateEndpointId: string;
         /**
@@ -335510,14 +337849,14 @@ export namespace oci {
          */
         connectionDetails: outputs.oci.GetDifStackDataflowConnectionConnectionDetail[];
         /**
-         * The OCID of the subnet of the GGCS deployment's private endpoint.
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
          */
         subnetId: string;
     }
 
     export interface GetDifStackDataflowConnectionConnectionDetail {
         /**
-         * List of Service Dependency Details for connection creation.
+         * Cache users to attach to this Cluster.
          */
         difDependencies: outputs.oci.GetDifStackDataflowConnectionConnectionDetailDifDependency[];
         /**
@@ -335532,31 +337871,395 @@ export namespace oci {
          */
         serviceInstanceId: string;
         /**
-         * name of the cloud service
+         * Supported service name.
          */
         serviceType: string;
     }
 
     export interface GetDifStackDataflowDriverShapeConfig {
         /**
-         * The amount of memory used for the driver or executors.
+         * Memory in GBs for flexible node shapes.
          */
         memoryInGbs: number;
         /**
-         * The total number of OCPUs used for the driver or executors. See here for details.
+         * Number of OCPUs for flexible node shapes.
          */
         ocpus: number;
     }
 
     export interface GetDifStackDataflowExecutorShapeConfig {
         /**
-         * The amount of memory used for the driver or executors.
+         * Memory in GBs for flexible node shapes.
          */
         memoryInGbs: number;
         /**
-         * The total number of OCPUs used for the driver or executors. See here for details.
+         * Number of OCPUs for flexible node shapes.
          */
         ocpus: number;
+    }
+
+    export interface GetDifStackDataintegration {
+        dataAssets: outputs.oci.GetDifStackDataintegrationDataAsset[];
+        importRequests: outputs.oci.GetDifStackDataintegrationImportRequest[];
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * Specifies whether the private network connection is enabled or disabled.
+         */
+        isPrivateNetworkEnabled: boolean;
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: string;
+        updateTaskSchedules: outputs.oci.GetDifStackDataintegrationUpdateTaskSchedule[];
+    }
+
+    export interface GetDifStackDataintegrationDataAsset {
+        /**
+         * ADB details if adb is included in the services.
+         */
+        adbs: outputs.oci.GetDifStackDataintegrationDataAssetAdb[];
+        /**
+         * Object Storage Details if object storage is included in services.
+         */
+        objectstorages: outputs.oci.GetDifStackDataintegrationDataAssetObjectstorage[];
+    }
+
+    export interface GetDifStackDataintegrationDataAssetAdb {
+        /**
+         * Connection details to be associated with the Goldengate deployment.
+         */
+        connections: outputs.oci.GetDifStackDataintegrationDataAssetAdbConnection[];
+        defaultConnection: string;
+        /**
+         * Cache users to attach to this Cluster.
+         */
+        difDependencies: outputs.oci.GetDifStackDataintegrationDataAssetAdbDifDependency[];
+        identifier: string;
+        /**
+         * Type of the environment variable.
+         */
+        type: string;
+        walletId: string;
+        walletPasswordId: string;
+    }
+
+    export interface GetDifStackDataintegrationDataAssetAdbConnection {
+        connectionIdentifier: string;
+        passwordId: string;
+        tnsAlias: string;
+        /**
+         * PostgreSql administrator username.
+         */
+        username: string;
+    }
+
+    export interface GetDifStackDataintegrationDataAssetAdbDifDependency {
+        /**
+         * ID for the service
+         */
+        serviceId: string;
+        /**
+         * InstanceId of service which is part of the Stack.
+         */
+        serviceInstanceId: string;
+        /**
+         * Supported service name.
+         */
+        serviceType: string;
+    }
+
+    export interface GetDifStackDataintegrationDataAssetObjectstorage {
+        connectionIdentifier: string;
+        identifier: string;
+    }
+
+    export interface GetDifStackDataintegrationImportRequest {
+        areDataAssetReferencesIncluded: boolean;
+        backupBucketId: string;
+        bucketName: string;
+        fileName: string;
+        identifier: string;
+        importConflictResolutions: outputs.oci.GetDifStackDataintegrationImportRequestImportConflictResolution[];
+        objectType: string;
+    }
+
+    export interface GetDifStackDataintegrationImportRequestImportConflictResolution {
+        duplicatePrefix: string;
+        duplicateSuffix: string;
+        importConflictResolutionType: string;
+    }
+
+    export interface GetDifStackDataintegrationUpdateTaskSchedule {
+        identifier: string;
+        params: outputs.oci.GetDifStackDataintegrationUpdateTaskScheduleParam[];
+        taskScheduleIdentifier: string;
+    }
+
+    export interface GetDifStackDataintegrationUpdateTaskScheduleParam {
+        /**
+         * DIF Service Dependency Details.
+         */
+        difDependencies: outputs.oci.GetDifStackDataintegrationUpdateTaskScheduleParamDifDependency[];
+        paramName: string;
+        paramValue: string;
+    }
+
+    export interface GetDifStackDataintegrationUpdateTaskScheduleParamDifDependency {
+        /**
+         * InstanceId of service which is part of the Stack.
+         */
+        serviceInstanceId: string;
+        /**
+         * Supported service name.
+         */
+        serviceType: string;
+    }
+
+    export interface GetDifStackEnterpriseai {
+        /**
+         * Enterprise AI hosted application configuration.
+         */
+        applications: outputs.oci.GetDifStackEnterpriseaiApplication[];
+        artifactApplications: outputs.oci.GetDifStackEnterpriseaiArtifactApplication[];
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * Private endpoint settings for the hosted application.
+         */
+        privateEndpoints: outputs.oci.GetDifStackEnterpriseaiPrivateEndpoint[];
+        /**
+         * Configuration for Enterprise AI Project.
+         */
+        projects: outputs.oci.GetDifStackEnterpriseaiProject[];
+        /**
+         * Vector store configuration for Enterprise AI projects.
+         */
+        vectorStores: outputs.oci.GetDifStackEnterpriseaiVectorStore[];
+    }
+
+    export interface GetDifStackEnterpriseaiApplication {
+        /**
+         * Environment variables for the application runtime.
+         */
+        environmentVariables: outputs.oci.GetDifStackEnterpriseaiApplicationEnvironmentVariable[];
+        /**
+         * The client-side inbound authentication configuration for the Hosted Application.
+         */
+        inboundAuthConfigs: outputs.oci.GetDifStackEnterpriseaiApplicationInboundAuthConfig[];
+        /**
+         * The client-side inbound networking configuration for the Hosted Application.
+         */
+        inboundNetworkingConfigs: outputs.oci.GetDifStackEnterpriseaiApplicationInboundNetworkingConfig[];
+        /**
+         * Outbound networking configuration. customSubnetId and nsgIds are required when networkMode is CUSTOM.
+         */
+        outboundNetworkingConfigs: outputs.oci.GetDifStackEnterpriseaiApplicationOutboundNetworkingConfig[];
+        /**
+         * The auto scaling configuration for the Hosted Application.
+         */
+        scalingConfigs: outputs.oci.GetDifStackEnterpriseaiApplicationScalingConfig[];
+        /**
+         * Storage bindings to be injected into the application through environment variables.
+         */
+        storageConfigs: outputs.oci.GetDifStackEnterpriseaiApplicationStorageConfig[];
+    }
+
+    export interface GetDifStackEnterpriseaiApplicationEnvironmentVariable {
+        /**
+         * Name of the environment variable.
+         */
+        name: string;
+        /**
+         * Type of the environment variable.
+         */
+        type: string;
+        /**
+         * Value of the environment variable.
+         */
+        value: string;
+    }
+
+    export interface GetDifStackEnterpriseaiApplicationInboundAuthConfig {
+        /**
+         * Audience for IDCS.
+         */
+        audience: string;
+        /**
+         * Domain URL for IDCS.
+         */
+        domainUrl: string;
+        /**
+         * Scope for IDCS.
+         */
+        scope: string;
+    }
+
+    export interface GetDifStackEnterpriseaiApplicationInboundNetworkingConfig {
+        /**
+         * Inbounding from public or private endpoint.
+         */
+        endpointMode: string;
+        /**
+         * The OCID of Private Endpoint when endpointMode=Private.
+         */
+        privateEndpointId: string;
+    }
+
+    export interface GetDifStackEnterpriseaiApplicationOutboundNetworkingConfig {
+        /**
+         * OCID of customer subnet when networkMode=Custom.
+         */
+        customSubnetId: string;
+        /**
+         * Outbounding to managed internet or customer network.
+         */
+        networkMode: string;
+        /**
+         * Network Security Group OCIDs associated with the DB System.
+         */
+        nsgIds: string[];
+    }
+
+    export interface GetDifStackEnterpriseaiApplicationScalingConfig {
+        /**
+         * Maximum number of replicas allowed. Must be greater than or equal to minReplica.
+         */
+        maxReplica: number;
+        /**
+         * Minimum number of replicas to keep running. Must be less than or equal to maxReplica.
+         */
+        minReplica: number;
+        /**
+         * Scaling type for application.
+         */
+        scalingType: string;
+        /**
+         * Number of simultaneous requests that can be processed by each replica.
+         */
+        targetConcurrencyThreshold: number;
+        /**
+         * Scale up if average CPU utilization exceeds this threshold.
+         */
+        targetCpuThreshold: number;
+        /**
+         * Scale up if average memory utilization exceeds this threshold.
+         */
+        targetMemoryThreshold: number;
+        /**
+         * Requests-per-second per replica of an application.
+         */
+        targetRpsThreshold: number;
+    }
+
+    export interface GetDifStackEnterpriseaiApplicationStorageConfig {
+        /**
+         * The key of environment variable to store the database connection.
+         */
+        environmentVariableKey: string;
+        /**
+         * The OCID of ApplicationStorage.
+         */
+        storageId: string;
+    }
+
+    export interface GetDifStackEnterpriseaiArtifactApplication {
+        containerUri: string;
+        tag: string;
+    }
+
+    export interface GetDifStackEnterpriseaiPrivateEndpoint {
+        /**
+         * DNS Prefix of the private endpoint FQDN.
+         */
+        dnsPrefix: string;
+        /**
+         * Flag that allows access to on-demand models using this private endpoint.
+         */
+        isAllowOnDemand: boolean;
+        /**
+         * Network Security Group OCIDs associated with the DB System.
+         */
+        nsgIds: string[];
+        /**
+         * The resource type that Generative AI private endpoint can be used for.
+         */
+        resourceType: string;
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: string;
+    }
+
+    export interface GetDifStackEnterpriseaiProject {
+        /**
+         * Holds configuration related to conversation retention
+         */
+        conversationConfigs: outputs.oci.GetDifStackEnterpriseaiProjectConversationConfig[];
+        /**
+         * Configuration settings for long-term memory behavior.
+         */
+        longTermMemoryConfigs: outputs.oci.GetDifStackEnterpriseaiProjectLongTermMemoryConfig[];
+        /**
+         * Configuration settings for short-term memory optimization.
+         */
+        shortTermMemoryOptimizationConfigs: outputs.oci.GetDifStackEnterpriseaiProjectShortTermMemoryOptimizationConfig[];
+    }
+
+    export interface GetDifStackEnterpriseaiProjectConversationConfig {
+        /**
+         * Retention period (in hours) for conversations.
+         */
+        conversationsRetentionInHours: number;
+        /**
+         * Retention period (in hours) for responses.
+         */
+        responsesRetentionInHours: number;
+    }
+
+    export interface GetDifStackEnterpriseaiProjectLongTermMemoryConfig {
+        /**
+         * Identifier for the embedding model to use for long-term memory behavior.
+         */
+        embeddingModelId: string;
+        /**
+         * Identifier for the extraction model to use for long-term memory behavior.
+         */
+        extractionModelId: string;
+    }
+
+    export interface GetDifStackEnterpriseaiProjectShortTermMemoryOptimizationConfig {
+        /**
+         * Identifier for the condenser model.
+         */
+        condenserConfigModelId: string;
+    }
+
+    export interface GetDifStackEnterpriseaiVectorStore {
+        /**
+         * Defines the data source that the semantic model connects to.
+         */
+        dataSourceType: string;
+        /**
+         * Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        enrichmentConnectionId: string;
+        /**
+         * Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        queryingConnectionId: string;
+        /**
+         * Optional when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        refreshSchedule: string;
+        /**
+         * Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        schemas: string[];
     }
 
     export interface GetDifStackGenai {
@@ -335573,7 +338276,7 @@ export namespace oci {
          */
         endpoints: outputs.oci.GetDifStackGenaiEndpoint[];
         /**
-         * ID for the service instance.
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         /**
@@ -335604,7 +338307,11 @@ export namespace oci {
          */
         connections: outputs.oci.GetDifStackGgcConnection[];
         /**
-         * ID for the service instance.
+         * The type of GGCS Deployment.
+         */
+        deploymentType: string;
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         /**
@@ -335625,10 +338332,13 @@ export namespace oci {
         publicSubnetId: string;
         sources: outputs.oci.GetDifStackGgcSource[];
         /**
-         * The OCID of the subnet of the GGCS deployment's private endpoint.
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
          */
         subnetId: string;
         targets: outputs.oci.GetDifStackGgcTarget[];
+        /**
+         * Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+         */
         users: outputs.oci.GetDifStackGgcUser[];
     }
 
@@ -335642,7 +338352,7 @@ export namespace oci {
          */
         connectionName: string;
         /**
-         * List of Service Dependency Details for connection creation.
+         * Cache users to attach to this Cluster.
          */
         difDependencies: outputs.oci.GetDifStackGgcConnectionDifDependency[];
         /**
@@ -335657,7 +338367,7 @@ export namespace oci {
          */
         serviceInstanceId: string;
         /**
-         * name of the cloud service
+         * Supported service name.
          */
         serviceType: string;
     }
@@ -335680,9 +338390,59 @@ export namespace oci {
 
     export interface GetDifStackGgcUser {
         action: string;
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
         secretId: string;
         userName: string;
         userType: string;
+    }
+
+    export interface GetDifStackManagedkafka {
+        /**
+         * Subnets where broker/coordinator VNICs will be created.
+         */
+        accessSubnets: string[];
+        artifactObjectStoragePath: string;
+        /**
+         * Broker shape definition for a Kafka cluster.
+         */
+        brokerShapes: outputs.oci.GetDifStackManagedkafkaBrokerShape[];
+        /**
+         * The Kafka metadata management mode (coordinationType).
+         */
+        coordinationType: string;
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * Kafka version for the cluster.
+         */
+        kafkaVersion: string;
+        /**
+         * OCID of the secret where the generated superuser password will be stored.
+         */
+        superUserSecretId: string;
+    }
+
+    export interface GetDifStackManagedkafkaBrokerShape {
+        /**
+         * Number of database nodes. One node is primary and additional nodes are read replicas.
+         */
+        nodeCount: number;
+        /**
+         * Node(VM) Shape for the Kafka Cluster.
+         */
+        nodeShape: string;
+        /**
+         * Number of OCPUs per node.
+         */
+        ocpuCount: number;
+        /**
+         * Storage size per node (in GB). Optional; default is 50.
+         */
+        storageSizeInGbs: number;
     }
 
     export interface GetDifStackObjectstorage {
@@ -335691,7 +338451,11 @@ export namespace oci {
          */
         autoTiering: string;
         /**
-         * ID for the service instance.
+         * Details of the bring your own object-storage bucket.
+         */
+        externalDataLakes: outputs.oci.GetDifStackObjectstorageExternalDataLake[];
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         /**
@@ -335704,24 +338468,219 @@ export namespace oci {
         storageTier: string;
     }
 
+    export interface GetDifStackObjectstorageExternalDataLake {
+        /**
+         * Name of the bring your own object-storage bucket.
+         */
+        bucket: string;
+        /**
+         * OCID of the bring your own object-storage bucket.
+         */
+        bucketId: string;
+    }
+
     export interface GetDifStackOke {
+        action: string;
         /**
          * OCID of cluster assigned to OMK cluster-namespace.
          */
         clusterId: string;
         componentValueOverrides: outputs.oci.GetDifStackOkeComponentValueOverride[];
+        helmChartDetails: outputs.oci.GetDifStackOkeHelmChartDetail[];
         /**
-         * ID for the service instance.
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         manifestObjectStoragePath: string;
+        /**
+         * Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+         */
         namespaceName: string;
+        /**
+         * Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+         */
+        newOkeDetails: outputs.oci.GetDifStackOkeNewOkeDetail[];
         secrets: outputs.oci.GetDifStackOkeSecret[];
     }
 
     export interface GetDifStackOkeComponentValueOverride {
         componentName: string;
         valueOverrides: {[key: string]: string};
+    }
+
+    export interface GetDifStackOkeHelmChartDetail {
+        imageUrl: string;
+        /**
+         * Name of the Helm release.
+         */
+        releaseName: string;
+    }
+
+    export interface GetDifStackOkeNewOkeDetail {
+        /**
+         * CNI type for the OKE cluster.
+         */
+        cniType: string;
+        /**
+         * NSG OCIDs to associate with the Kubernetes API endpoint.
+         */
+        endpointNsgIds: string[];
+        /**
+         * OCID of the subnet used for the Kubernetes API endpoint. Required when type is ENHANCED_CLUSTER.
+         */
+        endpointSubnetId: string;
+        /**
+         * IP families for the OKE cluster.
+         */
+        ipFamilies: string[];
+        /**
+         * Whether a public IP should be enabled for the Kubernetes API endpoint.
+         */
+        isEndpointPublicIpEnabled: boolean;
+        /**
+         * Kubernetes version for the OKE node pool.
+         */
+        kubernetesVersion: string;
+        /**
+         * OKE node pools created for the cluster.
+         */
+        nodePools: outputs.oci.GetDifStackOkeNewOkeDetailNodePool[];
+        /**
+         * CIDR block used for pod IP addresses when applicable.
+         */
+        podsCidr: string;
+        /**
+         * Subnet OCIDs used for Kubernetes service load balancers.
+         */
+        serviceLbSubnetIds: string[];
+        /**
+         * CIDR block used for Kubernetes service IP addresses.
+         */
+        servicesCidr: string;
+        /**
+         * Type of the environment variable.
+         */
+        type: string;
+        /**
+         * OCID of the VCN used for the OKE cluster endpoint, load balancer subnets, worker subnets, and pod subnets.
+         */
+        vcnId: string;
+    }
+
+    export interface GetDifStackOkeNewOkeDetailNodePool {
+        /**
+         * Boot volume size in GBs for worker nodes.
+         */
+        bootVolumeSizeInGbs: string;
+        /**
+         * OCID of the image to use for node pool workers.
+         */
+        imageId: string;
+        /**
+         * Initial labels that will be added to the Kubernetes Virtual Node object when it registers
+         */
+        initialVirtualNodeLabels: outputs.oci.GetDifStackOkeNewOkeDetailNodePoolInitialVirtualNodeLabel[];
+        /**
+         * Flag to determine the nodePool Type
+         */
+        isVirtualNode: boolean;
+        /**
+         * Kubernetes version for the OKE node pool.
+         */
+        kubernetesVersion: string;
+        /**
+         * Maximum number of pods allowed per worker node.
+         */
+        maxPodsPerNode: number;
+        /**
+         * Memory in GBs for flexible node shapes.
+         */
+        memoryInGbs: number;
+        /**
+         * Metadata to apply to worker nodes.
+         */
+        nodeMetadata: {[key: string]: string};
+        /**
+         * NSG OCIDs to associate with worker nodes.
+         */
+        nodeNsgIds: string[];
+        /**
+         * Name of the OKE node pool.
+         */
+        nodePoolName: string;
+        /**
+         * Node(VM) Shape for the Kafka Cluster.
+         */
+        nodeShape: string;
+        /**
+         * Number of OCPUs for flexible node shapes.
+         */
+        ocpus: number;
+        /**
+         * Placement configuration for worker nodes.
+         */
+        placementConfigs: outputs.oci.GetDifStackOkeNewOkeDetailNodePoolPlacementConfig[];
+        /**
+         * NSG OCIDs to associate with pods.
+         */
+        podNsgIds: string[];
+        /**
+         * Shape of the pods for Virtual Node Pools
+         */
+        podShape: string;
+        /**
+         * Pod subnet OCIDs used when the cluster uses VCN-native pod networking.
+         */
+        podSubnetIds: string[];
+        /**
+         * Number of worker nodes in the node pool.
+         */
+        size: number;
+        /**
+         * Taints will be applied to the Virtual Nodes of this Virtual Node Pool for Kubernetes scheduling.
+         */
+        taints: outputs.oci.GetDifStackOkeNewOkeDetailNodePoolTaint[];
+    }
+
+    export interface GetDifStackOkeNewOkeDetailNodePoolInitialVirtualNodeLabel {
+        /**
+         * Metadata key.
+         */
+        key: string;
+        /**
+         * Value of the environment variable.
+         */
+        value: string;
+    }
+
+    export interface GetDifStackOkeNewOkeDetailNodePoolPlacementConfig {
+        /**
+         * Availability domain where worker nodes should be placed.
+         */
+        availabilityDomain: string;
+        /**
+         * Fault domains where worker nodes should be placed.
+         */
+        faultDomains: string[];
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: string;
+    }
+
+    export interface GetDifStackOkeNewOkeDetailNodePoolTaint {
+        /**
+         * Effect of Taint
+         */
+        effect: string;
+        /**
+         * Metadata key.
+         */
+        key: string;
+        /**
+         * Value of the environment variable.
+         */
+        value: string;
     }
 
     export interface GetDifStackOkeSecret {
@@ -335731,7 +338690,13 @@ export namespace oci {
     }
 
     export interface GetDifStackOkeSecretSecretData {
+        /**
+         * Metadata key.
+         */
         key: string;
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
         secretId: string;
     }
 
@@ -335746,17 +338711,61 @@ export namespace oci {
         clusterNamespaceId: string;
         componentValueOverrides: outputs.oci.GetDifStackOmkComponentValueOverride[];
         /**
-         * ID for the service instance.
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         manifestObjectStoragePath: string;
+        /**
+         * Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+         */
         namespaceName: string;
+        /**
+         * Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+         */
+        newOmkDetails: outputs.oci.GetDifStackOmkNewOmkDetail[];
         secrets: outputs.oci.GetDifStackOmkSecret[];
     }
 
     export interface GetDifStackOmkComponentValueOverride {
         componentName: string;
         valueOverrides: {[key: string]: string};
+    }
+
+    export interface GetDifStackOmkNewOmkDetail {
+        /**
+         * OCID of the cluster namespace profile version to use for creating the OMK cluster namespace.
+         */
+        clusterNamespaceProfileVersionId: string;
+        /**
+         * Namespace annotations to apply when creating the OMK cluster namespace. Annotation keys must be unique.
+         */
+        namespaceAnnotations: outputs.oci.GetDifStackOmkNewOmkDetailNamespaceAnnotation[];
+        /**
+         * Namespace labels to apply when creating the OMK cluster namespace. Label keys must be unique.
+         */
+        namespaceLabels: outputs.oci.GetDifStackOmkNewOmkDetailNamespaceLabel[];
+    }
+
+    export interface GetDifStackOmkNewOmkDetailNamespaceAnnotation {
+        /**
+         * Metadata key.
+         */
+        key: string;
+        /**
+         * Value of the environment variable.
+         */
+        value: string;
+    }
+
+    export interface GetDifStackOmkNewOmkDetailNamespaceLabel {
+        /**
+         * Metadata key.
+         */
+        key: string;
+        /**
+         * Value of the environment variable.
+         */
+        value: string;
     }
 
     export interface GetDifStackOmkSecret {
@@ -335766,8 +338775,197 @@ export namespace oci {
     }
 
     export interface GetDifStackOmkSecretSecretData {
+        /**
+         * Metadata key.
+         */
         key: string;
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
         secretId: string;
+    }
+
+    export interface GetDifStackOpensearch {
+        /**
+         * OpenSearch Dashboard Node configuration.
+         */
+        dashboardNodes: outputs.oci.GetDifStackOpensearchDashboardNode[];
+        /**
+         * OpenSearch Data Node configuration.
+         */
+        dataNodes: outputs.oci.GetDifStackOpensearchDataNode[];
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * OpenSearch Master Node configuration.
+         */
+        masterNodes: outputs.oci.GetDifStackOpensearchMasterNode[];
+        /**
+         * OCID of the secret containing the OpenSearch master user credentials.
+         */
+        masterSecretId: string;
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: string;
+        /**
+         * OpenSearch version to deploy.
+         */
+        version: string;
+    }
+
+    export interface GetDifStackOpensearchDashboardNode {
+        /**
+         * The number of OpenSearch Dashboard nodes to configure for the cluster.
+         */
+        opendashboardNodeCount: number;
+        /**
+         * The amount of memory in GB, to configure for the cluster's OpenSearch Dashboard nodes.
+         */
+        opendashboardNodeHostMemoryGb: number;
+        /**
+         * The number of OCPUs to configure for the cluster's OpenSearch Dashboard nodes.
+         */
+        opendashboardNodeHostOcpuCount: number;
+    }
+
+    export interface GetDifStackOpensearchDataNode {
+        /**
+         * The number of data nodes to configure for the cluster.
+         */
+        dataNodeCount: number;
+        /**
+         * The amount of memory in GB, to configure per node for the cluster's data nodes.
+         */
+        dataNodeHostMemoryGb: number;
+        /**
+         * The number of OCPUs to configure for the cluster's data nodes.
+         */
+        dataNodeHostOcpuCount: number;
+        /**
+         * The amount of storage in GB, to configure per node for the cluster's data nodes.
+         */
+        dataNodeStorageGb: number;
+    }
+
+    export interface GetDifStackOpensearchMasterNode {
+        /**
+         * The number of master nodes to configure for the cluster.
+         */
+        masterNodeCount: number;
+        /**
+         * The amount of memory in GB, to configure per node for the cluster's master nodes.
+         */
+        masterNodeHostMemoryGb: number;
+        /**
+         * The number of OCPUs to configure for the cluser's master nodes.
+         */
+        masterNodeHostOcpuCount: number;
+    }
+
+    export interface GetDifStackPostgresql {
+        artifactObjectStoragePath: string;
+        /**
+         * OCID of a compatible PostgreSql configuration. Oracle Cloud Infrastructure applies a compatible default configuration when omitted.
+         */
+        configId: string;
+        /**
+         * PostgreSql administrator credentials stored in Oracle Cloud Infrastructure Vault.
+         */
+        credentials: outputs.oci.GetDifStackPostgresqlCredential[];
+        dbCredentials: outputs.oci.GetDifStackPostgresqlDbCredential[];
+        /**
+         * PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
+         */
+        dbVersion: string;
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * Memory in GB allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+         */
+        instanceMemorySizeInGbs: number;
+        /**
+         * Number of OCPUs allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+         */
+        instanceOcpuCount: number;
+        /**
+         * Storage performance in IOPS. Values of 375000 or greater require at least 16 OCPUs.
+         */
+        iops: string;
+        /**
+         * Network configuration for the PostgreSql DB System.
+         */
+        networkDetails: outputs.oci.GetDifStackPostgresqlNetworkDetail[];
+        /**
+         * Number of database nodes. One node is primary and additional nodes are read replicas.
+         */
+        nodeCount: number;
+        /**
+         * Optional node details. When provided, the number of entries must match nodeCount.
+         */
+        nodeDetails: outputs.oci.GetDifStackPostgresqlNodeDetail[];
+        /**
+         * Oracle Cloud Infrastructure PostgreSql shape returned by the ListShapes operation in the selected region.
+         */
+        shape: string;
+    }
+
+    export interface GetDifStackPostgresqlCredential {
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
+        secretId: string;
+        /**
+         * Version of the specified Vault secret. The current secret version is used when omitted.
+         */
+        secretVersion: string;
+        /**
+         * PostgreSql administrator username.
+         */
+        username: string;
+    }
+
+    export interface GetDifStackPostgresqlDbCredential {
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
+        secretId: string;
+        userName: string;
+        userType: string;
+    }
+
+    export interface GetDifStackPostgresqlNetworkDetail {
+        /**
+         * Enables the reader endpoint. For a single-node DB System, connections are routed to the primary node.
+         */
+        isReaderEndpointEnabled: boolean;
+        /**
+         * Network Security Group OCIDs associated with the DB System.
+         */
+        nsgIds: string[];
+        /**
+         * Private IPv4 address for the primary read/write endpoint. Oracle Cloud Infrastructure assigns an available address when omitted.
+         */
+        primaryDbEndpointPrivateIp: string;
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: string;
+    }
+
+    export interface GetDifStackPostgresqlNodeDetail {
+        /**
+         * Display name of the database node. It must be unique within the DB System.
+         */
+        displayName: string;
+        /**
+         * Private IPv4 address within the selected subnet. Oracle Cloud Infrastructure assigns an available address when omitted.
+         */
+        privateIp: string;
     }
 
     export interface GetDifStackServiceDetail {
@@ -335780,11 +338978,11 @@ export namespace oci {
          */
         currentArtifactPath: string;
         /**
-         * name of the service
+         * Display name of the database node. It must be unique within the DB System.
          */
         displayName: string;
         /**
-         * ID for the service instance.
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         /**
@@ -335792,7 +338990,7 @@ export namespace oci {
          */
         serviceId: string;
         /**
-         * name of the cloud service
+         * Supported service name.
          */
         serviceType: string;
         /**
@@ -335800,7 +338998,7 @@ export namespace oci {
          */
         serviceUrl: string;
         /**
-         * state of the service
+         * Oracle Cloud Infrastructure Cache user status.
          */
         status: string;
     }
@@ -335815,9 +339013,29 @@ export namespace oci {
          */
         clusterId: string;
         /**
+         * Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+         */
+        configSets: outputs.oci.GetDifStackServiceDetailAdditionalDetailConfigSet[];
+        /**
          * details of all endpoints assigned to cluster
          */
         endpointDetails: outputs.oci.GetDifStackServiceDetailAdditionalDetailEndpointDetail[];
+        /**
+         * OCID of Enterprise AI private endpoint.
+         */
+        enterpriseAiPrivateEndpointId: string;
+        /**
+         * Helm releases deployed to the OKE cluster.
+         */
+        helmReleases: outputs.oci.GetDifStackServiceDetailAdditionalDetailHelmRelease[];
+        /**
+         * OCID of Cluster Config for the Kafka Cluster
+         */
+        kafkaClusterConfigId: string;
+        /**
+         * Owner of the lifecycle management.
+         */
+        managedBy: string;
         /**
          * OCID of model
          */
@@ -335831,13 +339049,29 @@ export namespace oci {
          */
         namespace: string;
         /**
+         * OKE node pools created for the cluster.
+         */
+        nodePools: outputs.oci.GetDifStackServiceDetailAdditionalDetailNodePool[];
+        /**
          * region of cluster
          */
         ociRegion: string;
         /**
-         * OCID of model
+         * The OCID of Private Endpoint when endpointMode=Private.
          */
         privateEndpointId: string;
+        /**
+         * OCID of Enterprise AI project.
+         */
+        projectId: string;
+        /**
+         * Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+         */
+        usersAttacheds: outputs.oci.GetDifStackServiceDetailAdditionalDetailUsersAttached[];
+        /**
+         * Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+         */
+        vectorStoreId: string;
     }
 
     export interface GetDifStackServiceDetailAdditionalDetailAssignedConnection {
@@ -335855,6 +339089,17 @@ export namespace oci {
         requestedBy: string;
     }
 
+    export interface GetDifStackServiceDetailAdditionalDetailConfigSet {
+        /**
+         * Owner of the lifecycle management.
+         */
+        managedBy: string;
+        /**
+         * OCID of the associated Oracle Cloud Infrastructure Cache Config Set.
+         */
+        ociCacheConfigSetId: string;
+    }
+
     export interface GetDifStackServiceDetailAdditionalDetailEndpointDetail {
         /**
          * OCID of the endpoint.
@@ -335866,7 +339111,47 @@ export namespace oci {
         endpointName: string;
     }
 
+    export interface GetDifStackServiceDetailAdditionalDetailHelmRelease {
+        /**
+         * Version of the deployed Helm chart.
+         */
+        helmChartVersion: string;
+        /**
+         * Name of the Helm release.
+         */
+        releaseName: string;
+    }
+
+    export interface GetDifStackServiceDetailAdditionalDetailNodePool {
+        /**
+         * OCID of the OKE node pool.
+         */
+        nodePoolId: string;
+        /**
+         * Name of the OKE node pool.
+         */
+        nodePoolName: string;
+        /**
+         * Type of the environment variable.
+         */
+        type: string;
+    }
+
+    export interface GetDifStackServiceDetailAdditionalDetailUsersAttached {
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * OCID of the attached Oracle Cloud Infrastructure Cache User.
+         */
+        ociCacheUserId: string;
+    }
+
     export interface GetDifStacksFilter {
+        /**
+         * Name of the environment variable.
+         */
         name: string;
         regex?: boolean;
         values: string[];
@@ -335886,6 +339171,11 @@ export namespace oci {
          * AI Data Platform Details if aidataplatform is included in services.
          */
         aidataplatforms: outputs.oci.GetDifStacksStackCollectionItemAidataplatform[];
+        archiveBucketInstanceId: string;
+        /**
+         * Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+         */
+        caches: outputs.oci.GetDifStacksStackCollectionItemCache[];
         /**
          * The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment in which to list resources.
          */
@@ -335895,6 +339185,10 @@ export namespace oci {
          */
         dataflows: outputs.oci.GetDifStacksStackCollectionItemDataflow[];
         /**
+         * DataIntegration Details if DataIntegration is included in services.
+         */
+        dataintegrations: outputs.oci.GetDifStacksStackCollectionItemDataintegration[];
+        /**
          * Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
          */
         definedTags: {[key: string]: string};
@@ -335903,6 +339197,10 @@ export namespace oci {
          * A filter to return only resources that match the given display name exactly.
          */
         displayName: string;
+        /**
+         * Enterprise AI application details if enterpriseai is included in services.
+         */
+        enterpriseais: outputs.oci.GetDifStacksStackCollectionItemEnterpriseai[];
         /**
          * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
          */
@@ -335924,6 +339222,10 @@ export namespace oci {
          */
         lifecycleDetails: string;
         /**
+         * Managed Kafka cluster details if managedkafka is included in the services.
+         */
+        managedkafkas: outputs.oci.GetDifStacksStackCollectionItemManagedkafka[];
+        /**
          * email id to which the stack notifications would be sent.
          */
         notificationEmail: string;
@@ -335939,6 +339241,15 @@ export namespace oci {
          * OMK Details if omk is included in services.
          */
         omks: outputs.oci.GetDifStacksStackCollectionItemOmk[];
+        /**
+         * OpenSearch cluster details if opensearch is included in services.
+         */
+        opensearches: outputs.oci.GetDifStacksStackCollectionItemOpensearch[];
+        /**
+         * PostgreSql DB System details if postgresql is included in the services.
+         */
+        postgresqls: outputs.oci.GetDifStacksStackCollectionItemPostgresql[];
+        retryTrigger: number;
         /**
          * Details of the service onboarded for the data intelligence stack.
          */
@@ -335956,7 +339267,7 @@ export namespace oci {
          */
         state: string;
         /**
-         * The OCID of the subnet of the GGCS deployment's private endpoint.
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
          */
         subnetId: string;
         /**
@@ -335975,7 +339286,7 @@ export namespace oci {
 
     export interface GetDifStacksStackCollectionItemAdb {
         /**
-         * The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for admin password.
+         * The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
          */
         adminPasswordId: string;
         artifactObjectStoragePath: string;
@@ -335985,7 +339296,7 @@ export namespace oci {
         dataStorageSizeInTbs: number;
         dbCredentials: outputs.oci.GetDifStacksStackCollectionItemAdbDbCredential[];
         /**
-         * A valid Oracle Database version for Autonomous Database.
+         * PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
          */
         dbVersion: string;
         /**
@@ -335997,7 +339308,11 @@ export namespace oci {
          */
         ecpu: number;
         /**
-         * ID for the service instance.
+         * Details of the bring your own object-storage bucket.
+         */
+        externalDataLakes: outputs.oci.GetDifStacksStackCollectionItemAdbExternalDataLake[];
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         /**
@@ -336009,7 +339324,7 @@ export namespace oci {
          */
         isPublic: boolean;
         /**
-         * The OCID of the subnet of the GGCS deployment's private endpoint.
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
          */
         subnetId: string;
         /**
@@ -336019,20 +339334,238 @@ export namespace oci {
     }
 
     export interface GetDifStacksStackCollectionItemAdbDbCredential {
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
         secretId: string;
         userName: string;
         userType: string;
     }
 
+    export interface GetDifStacksStackCollectionItemAdbExternalDataLake {
+        /**
+         * OCID of the bring your own ADB instance.
+         */
+        adbId: string;
+    }
+
     export interface GetDifStacksStackCollectionItemAidataplatform {
+        /**
+         * Lakehouse Configuration for enabling AI features in AIDP instance.
+         */
+        alhConfigurations: outputs.oci.GetDifStacksStackCollectionItemAidataplatformAlhConfiguration[];
+        catalogs: outputs.oci.GetDifStacksStackCollectionItemAidataplatformCatalog[];
         /**
          * A default workspace will be created with this name.
          */
         defaultWorkspaceName: string;
         /**
-         * ID for the service instance.
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
+        manifestObjectStoragePath: string;
+        workspaces: outputs.oci.GetDifStacksStackCollectionItemAidataplatformWorkspace[];
+    }
+
+    export interface GetDifStacksStackCollectionItemAidataplatformAlhConfiguration {
+        /**
+         * The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
+         */
+        adminPasswordId: string;
+        /**
+         * DIF Service Dependency Details.
+         */
+        difDependencies: outputs.oci.GetDifStacksStackCollectionItemAidataplatformAlhConfigurationDifDependency[];
+    }
+
+    export interface GetDifStacksStackCollectionItemAidataplatformAlhConfigurationDifDependency {
+        /**
+         * InstanceId of service which is part of the Stack.
+         */
+        serviceInstanceId: string;
+        /**
+         * Supported service name.
+         */
+        serviceType: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemAidataplatformCatalog {
+        action: string;
+        catalogName: string;
+        catalogType: string;
+        /**
+         * Details of services to create private endpoint.
+         */
+        connectionDetails: outputs.oci.GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetail[];
+        sourceType: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetail {
+        connectionProperties: outputs.oci.GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailConnectionProperty[];
+        /**
+         * DIF Service Dependency Details.
+         */
+        difDependencies: outputs.oci.GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailDifDependency[];
+    }
+
+    export interface GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailConnectionProperty {
+        dbConnectionProfile: string;
+        dbPasswordSecretId: string;
+        dbUserName: string;
+        privateWorkspaceName: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailDifDependency {
+        /**
+         * InstanceId of service which is part of the Stack.
+         */
+        serviceInstanceId: string;
+        /**
+         * Supported service name.
+         */
+        serviceType: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemAidataplatformWorkspace {
+        action: string;
+        envConfigsObjectStoragePath: string;
+        /**
+         * Name of the environment variable.
+         */
+        name: string;
+        workspaceDetails: outputs.oci.GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetail[];
+    }
+
+    export interface GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetail {
+        defaultCatalogName: string;
+        networks: outputs.oci.GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailNetwork[];
+    }
+
+    export interface GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailNetwork {
+        /**
+         * Network Security Group OCIDs associated with the DB System.
+         */
+        nsgIds: string[];
+        scanDetails: outputs.oci.GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailNetworkScanDetail[];
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailNetworkScanDetail {
+        fqdn: string;
+        port: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemCache {
+        /**
+         * Oracle Cloud Infrastructure Cache Cluster definitions.
+         */
+        clusters: outputs.oci.GetDifStacksStackCollectionItemCacheCluster[];
+        /**
+         * Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+         */
+        users: outputs.oci.GetDifStacksStackCollectionItemCacheUser[];
+    }
+
+    export interface GetDifStacksStackCollectionItemCacheCluster {
+        /**
+         * Oracle Cloud Infrastructure Cache cluster topology mode.
+         */
+        clusterMode: string;
+        /**
+         * Inline Config Set parameter values. Only one of configSetId and configSetDetail can be provided.
+         */
+        configSetDetails: outputs.oci.GetDifStacksStackCollectionItemCacheClusterConfigSetDetail[];
+        /**
+         * Existing Oracle Cloud Infrastructure Cache Config Set OCID. Only one of configSetId and configSetDetail can be provided.
+         */
+        configSetId: string;
+        /**
+         * Cache users to attach to this Cluster.
+         */
+        difDependencies: outputs.oci.GetDifStacksStackCollectionItemCacheClusterDifDependency[];
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * Number of database nodes. One node is primary and additional nodes are read replicas.
+         */
+        nodeCount: number;
+        /**
+         * Memory in GB available to each node.
+         */
+        nodeMemoryInGbs: number;
+        /**
+         * Network Security Group OCIDs associated with the DB System.
+         */
+        nsgIds: string[];
+        /**
+         * Required for SHARDED Cluster mode and not allowed for NONSHARDED Cluster mode.
+         */
+        shardCount: number;
+        /**
+         * Oracle Cloud Infrastructure Cache software version.
+         */
+        softwareVersion: string;
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemCacheClusterConfigSetDetail {
+        /**
+         * Oracle Cloud Infrastructure Cache configuration parameter name.
+         */
+        configKey: string;
+        /**
+         * Oracle Cloud Infrastructure Cache configuration parameter value.
+         */
+        configValue: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemCacheClusterDifDependency {
+        /**
+         * InstanceId of service which is part of the Stack.
+         */
+        serviceInstanceId: string;
+        /**
+         * Supported service name.
+         */
+        serviceType: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemCacheUser {
+        /**
+         * Redis ACL rules applied to the Cache user.
+         */
+        aclString: string;
+        /**
+         * Oracle Cloud Infrastructure Cache user authentication details.
+         */
+        authenticationModes: outputs.oci.GetDifStacksStackCollectionItemCacheUserAuthenticationMode[];
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * Oracle Cloud Infrastructure Cache user status.
+         */
+        status: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemCacheUserAuthenticationMode {
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
+        secretId: string;
+        /**
+         * Type of the environment variable.
+         */
+        type: string;
     }
 
     export interface GetDifStacksStackCollectionItemDataflow {
@@ -336059,7 +339592,7 @@ export namespace oci {
          */
         executorShapeConfigs: outputs.oci.GetDifStacksStackCollectionItemDataflowExecutorShapeConfig[];
         /**
-         * ID for the service instance.
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         /**
@@ -336071,7 +339604,7 @@ export namespace oci {
          */
         numExecutors: number;
         /**
-         * OCID of model
+         * The OCID of Private Endpoint when endpointMode=Private.
          */
         privateEndpointId: string;
         /**
@@ -336090,14 +339623,14 @@ export namespace oci {
          */
         connectionDetails: outputs.oci.GetDifStacksStackCollectionItemDataflowConnectionConnectionDetail[];
         /**
-         * The OCID of the subnet of the GGCS deployment's private endpoint.
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
          */
         subnetId: string;
     }
 
     export interface GetDifStacksStackCollectionItemDataflowConnectionConnectionDetail {
         /**
-         * List of Service Dependency Details for connection creation.
+         * Cache users to attach to this Cluster.
          */
         difDependencies: outputs.oci.GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailDifDependency[];
         /**
@@ -336112,31 +339645,395 @@ export namespace oci {
          */
         serviceInstanceId: string;
         /**
-         * name of the cloud service
+         * Supported service name.
          */
         serviceType: string;
     }
 
     export interface GetDifStacksStackCollectionItemDataflowDriverShapeConfig {
         /**
-         * The amount of memory used for the driver or executors.
+         * Memory in GBs for flexible node shapes.
          */
         memoryInGbs: number;
         /**
-         * The total number of OCPUs used for the driver or executors. See here for details.
+         * Number of OCPUs for flexible node shapes.
          */
         ocpus: number;
     }
 
     export interface GetDifStacksStackCollectionItemDataflowExecutorShapeConfig {
         /**
-         * The amount of memory used for the driver or executors.
+         * Memory in GBs for flexible node shapes.
          */
         memoryInGbs: number;
         /**
-         * The total number of OCPUs used for the driver or executors. See here for details.
+         * Number of OCPUs for flexible node shapes.
          */
         ocpus: number;
+    }
+
+    export interface GetDifStacksStackCollectionItemDataintegration {
+        dataAssets: outputs.oci.GetDifStacksStackCollectionItemDataintegrationDataAsset[];
+        importRequests: outputs.oci.GetDifStacksStackCollectionItemDataintegrationImportRequest[];
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * Specifies whether the private network connection is enabled or disabled.
+         */
+        isPrivateNetworkEnabled: boolean;
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: string;
+        updateTaskSchedules: outputs.oci.GetDifStacksStackCollectionItemDataintegrationUpdateTaskSchedule[];
+    }
+
+    export interface GetDifStacksStackCollectionItemDataintegrationDataAsset {
+        /**
+         * ADB details if adb is included in the services.
+         */
+        adbs: outputs.oci.GetDifStacksStackCollectionItemDataintegrationDataAssetAdb[];
+        /**
+         * Object Storage Details if object storage is included in services.
+         */
+        objectstorages: outputs.oci.GetDifStacksStackCollectionItemDataintegrationDataAssetObjectstorage[];
+    }
+
+    export interface GetDifStacksStackCollectionItemDataintegrationDataAssetAdb {
+        /**
+         * Connection details to be associated with the Goldengate deployment.
+         */
+        connections: outputs.oci.GetDifStacksStackCollectionItemDataintegrationDataAssetAdbConnection[];
+        defaultConnection: string;
+        /**
+         * Cache users to attach to this Cluster.
+         */
+        difDependencies: outputs.oci.GetDifStacksStackCollectionItemDataintegrationDataAssetAdbDifDependency[];
+        identifier: string;
+        /**
+         * Type of the environment variable.
+         */
+        type: string;
+        walletId: string;
+        walletPasswordId: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemDataintegrationDataAssetAdbConnection {
+        connectionIdentifier: string;
+        passwordId: string;
+        tnsAlias: string;
+        /**
+         * PostgreSql administrator username.
+         */
+        username: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemDataintegrationDataAssetAdbDifDependency {
+        /**
+         * ID for the service
+         */
+        serviceId: string;
+        /**
+         * InstanceId of service which is part of the Stack.
+         */
+        serviceInstanceId: string;
+        /**
+         * Supported service name.
+         */
+        serviceType: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemDataintegrationDataAssetObjectstorage {
+        connectionIdentifier: string;
+        identifier: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemDataintegrationImportRequest {
+        areDataAssetReferencesIncluded: boolean;
+        backupBucketId: string;
+        bucketName: string;
+        fileName: string;
+        identifier: string;
+        importConflictResolutions: outputs.oci.GetDifStacksStackCollectionItemDataintegrationImportRequestImportConflictResolution[];
+        objectType: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemDataintegrationImportRequestImportConflictResolution {
+        duplicatePrefix: string;
+        duplicateSuffix: string;
+        importConflictResolutionType: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemDataintegrationUpdateTaskSchedule {
+        identifier: string;
+        params: outputs.oci.GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleParam[];
+        taskScheduleIdentifier: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleParam {
+        /**
+         * DIF Service Dependency Details.
+         */
+        difDependencies: outputs.oci.GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleParamDifDependency[];
+        paramName: string;
+        paramValue: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleParamDifDependency {
+        /**
+         * InstanceId of service which is part of the Stack.
+         */
+        serviceInstanceId: string;
+        /**
+         * Supported service name.
+         */
+        serviceType: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemEnterpriseai {
+        /**
+         * Enterprise AI hosted application configuration.
+         */
+        applications: outputs.oci.GetDifStacksStackCollectionItemEnterpriseaiApplication[];
+        artifactApplications: outputs.oci.GetDifStacksStackCollectionItemEnterpriseaiArtifactApplication[];
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * Private endpoint settings for the hosted application.
+         */
+        privateEndpoints: outputs.oci.GetDifStacksStackCollectionItemEnterpriseaiPrivateEndpoint[];
+        /**
+         * Configuration for Enterprise AI Project.
+         */
+        projects: outputs.oci.GetDifStacksStackCollectionItemEnterpriseaiProject[];
+        /**
+         * Vector store configuration for Enterprise AI projects.
+         */
+        vectorStores: outputs.oci.GetDifStacksStackCollectionItemEnterpriseaiVectorStore[];
+    }
+
+    export interface GetDifStacksStackCollectionItemEnterpriseaiApplication {
+        /**
+         * Environment variables for the application runtime.
+         */
+        environmentVariables: outputs.oci.GetDifStacksStackCollectionItemEnterpriseaiApplicationEnvironmentVariable[];
+        /**
+         * The client-side inbound authentication configuration for the Hosted Application.
+         */
+        inboundAuthConfigs: outputs.oci.GetDifStacksStackCollectionItemEnterpriseaiApplicationInboundAuthConfig[];
+        /**
+         * The client-side inbound networking configuration for the Hosted Application.
+         */
+        inboundNetworkingConfigs: outputs.oci.GetDifStacksStackCollectionItemEnterpriseaiApplicationInboundNetworkingConfig[];
+        /**
+         * Outbound networking configuration. customSubnetId and nsgIds are required when networkMode is CUSTOM.
+         */
+        outboundNetworkingConfigs: outputs.oci.GetDifStacksStackCollectionItemEnterpriseaiApplicationOutboundNetworkingConfig[];
+        /**
+         * The auto scaling configuration for the Hosted Application.
+         */
+        scalingConfigs: outputs.oci.GetDifStacksStackCollectionItemEnterpriseaiApplicationScalingConfig[];
+        /**
+         * Storage bindings to be injected into the application through environment variables.
+         */
+        storageConfigs: outputs.oci.GetDifStacksStackCollectionItemEnterpriseaiApplicationStorageConfig[];
+    }
+
+    export interface GetDifStacksStackCollectionItemEnterpriseaiApplicationEnvironmentVariable {
+        /**
+         * Name of the environment variable.
+         */
+        name: string;
+        /**
+         * Type of the environment variable.
+         */
+        type: string;
+        /**
+         * Value of the environment variable.
+         */
+        value: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemEnterpriseaiApplicationInboundAuthConfig {
+        /**
+         * Audience for IDCS.
+         */
+        audience: string;
+        /**
+         * Domain URL for IDCS.
+         */
+        domainUrl: string;
+        /**
+         * Scope for IDCS.
+         */
+        scope: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemEnterpriseaiApplicationInboundNetworkingConfig {
+        /**
+         * Inbounding from public or private endpoint.
+         */
+        endpointMode: string;
+        /**
+         * The OCID of Private Endpoint when endpointMode=Private.
+         */
+        privateEndpointId: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemEnterpriseaiApplicationOutboundNetworkingConfig {
+        /**
+         * OCID of customer subnet when networkMode=Custom.
+         */
+        customSubnetId: string;
+        /**
+         * Outbounding to managed internet or customer network.
+         */
+        networkMode: string;
+        /**
+         * Network Security Group OCIDs associated with the DB System.
+         */
+        nsgIds: string[];
+    }
+
+    export interface GetDifStacksStackCollectionItemEnterpriseaiApplicationScalingConfig {
+        /**
+         * Maximum number of replicas allowed. Must be greater than or equal to minReplica.
+         */
+        maxReplica: number;
+        /**
+         * Minimum number of replicas to keep running. Must be less than or equal to maxReplica.
+         */
+        minReplica: number;
+        /**
+         * Scaling type for application.
+         */
+        scalingType: string;
+        /**
+         * Number of simultaneous requests that can be processed by each replica.
+         */
+        targetConcurrencyThreshold: number;
+        /**
+         * Scale up if average CPU utilization exceeds this threshold.
+         */
+        targetCpuThreshold: number;
+        /**
+         * Scale up if average memory utilization exceeds this threshold.
+         */
+        targetMemoryThreshold: number;
+        /**
+         * Requests-per-second per replica of an application.
+         */
+        targetRpsThreshold: number;
+    }
+
+    export interface GetDifStacksStackCollectionItemEnterpriseaiApplicationStorageConfig {
+        /**
+         * The key of environment variable to store the database connection.
+         */
+        environmentVariableKey: string;
+        /**
+         * The OCID of ApplicationStorage.
+         */
+        storageId: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemEnterpriseaiArtifactApplication {
+        containerUri: string;
+        tag: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemEnterpriseaiPrivateEndpoint {
+        /**
+         * DNS Prefix of the private endpoint FQDN.
+         */
+        dnsPrefix: string;
+        /**
+         * Flag that allows access to on-demand models using this private endpoint.
+         */
+        isAllowOnDemand: boolean;
+        /**
+         * Network Security Group OCIDs associated with the DB System.
+         */
+        nsgIds: string[];
+        /**
+         * The resource type that Generative AI private endpoint can be used for.
+         */
+        resourceType: string;
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemEnterpriseaiProject {
+        /**
+         * Holds configuration related to conversation retention
+         */
+        conversationConfigs: outputs.oci.GetDifStacksStackCollectionItemEnterpriseaiProjectConversationConfig[];
+        /**
+         * Configuration settings for long-term memory behavior.
+         */
+        longTermMemoryConfigs: outputs.oci.GetDifStacksStackCollectionItemEnterpriseaiProjectLongTermMemoryConfig[];
+        /**
+         * Configuration settings for short-term memory optimization.
+         */
+        shortTermMemoryOptimizationConfigs: outputs.oci.GetDifStacksStackCollectionItemEnterpriseaiProjectShortTermMemoryOptimizationConfig[];
+    }
+
+    export interface GetDifStacksStackCollectionItemEnterpriseaiProjectConversationConfig {
+        /**
+         * Retention period (in hours) for conversations.
+         */
+        conversationsRetentionInHours: number;
+        /**
+         * Retention period (in hours) for responses.
+         */
+        responsesRetentionInHours: number;
+    }
+
+    export interface GetDifStacksStackCollectionItemEnterpriseaiProjectLongTermMemoryConfig {
+        /**
+         * Identifier for the embedding model to use for long-term memory behavior.
+         */
+        embeddingModelId: string;
+        /**
+         * Identifier for the extraction model to use for long-term memory behavior.
+         */
+        extractionModelId: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemEnterpriseaiProjectShortTermMemoryOptimizationConfig {
+        /**
+         * Identifier for the condenser model.
+         */
+        condenserConfigModelId: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemEnterpriseaiVectorStore {
+        /**
+         * Defines the data source that the semantic model connects to.
+         */
+        dataSourceType: string;
+        /**
+         * Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        enrichmentConnectionId: string;
+        /**
+         * Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        queryingConnectionId: string;
+        /**
+         * Optional when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        refreshSchedule: string;
+        /**
+         * Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        schemas: string[];
     }
 
     export interface GetDifStacksStackCollectionItemGenai {
@@ -336153,7 +340050,7 @@ export namespace oci {
          */
         endpoints: outputs.oci.GetDifStacksStackCollectionItemGenaiEndpoint[];
         /**
-         * ID for the service instance.
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         /**
@@ -336184,7 +340081,11 @@ export namespace oci {
          */
         connections: outputs.oci.GetDifStacksStackCollectionItemGgcConnection[];
         /**
-         * ID for the service instance.
+         * The type of GGCS Deployment.
+         */
+        deploymentType: string;
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         /**
@@ -336205,10 +340106,13 @@ export namespace oci {
         publicSubnetId: string;
         sources: outputs.oci.GetDifStacksStackCollectionItemGgcSource[];
         /**
-         * The OCID of the subnet of the GGCS deployment's private endpoint.
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
          */
         subnetId: string;
         targets: outputs.oci.GetDifStacksStackCollectionItemGgcTarget[];
+        /**
+         * Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+         */
         users: outputs.oci.GetDifStacksStackCollectionItemGgcUser[];
     }
 
@@ -336222,7 +340126,7 @@ export namespace oci {
          */
         connectionName: string;
         /**
-         * List of Service Dependency Details for connection creation.
+         * Cache users to attach to this Cluster.
          */
         difDependencies: outputs.oci.GetDifStacksStackCollectionItemGgcConnectionDifDependency[];
         /**
@@ -336237,7 +340141,7 @@ export namespace oci {
          */
         serviceInstanceId: string;
         /**
-         * name of the cloud service
+         * Supported service name.
          */
         serviceType: string;
     }
@@ -336260,9 +340164,59 @@ export namespace oci {
 
     export interface GetDifStacksStackCollectionItemGgcUser {
         action: string;
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
         secretId: string;
         userName: string;
         userType: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemManagedkafka {
+        /**
+         * Subnets where broker/coordinator VNICs will be created.
+         */
+        accessSubnets: string[];
+        artifactObjectStoragePath: string;
+        /**
+         * Broker shape definition for a Kafka cluster.
+         */
+        brokerShapes: outputs.oci.GetDifStacksStackCollectionItemManagedkafkaBrokerShape[];
+        /**
+         * The Kafka metadata management mode (coordinationType).
+         */
+        coordinationType: string;
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * Kafka version for the cluster.
+         */
+        kafkaVersion: string;
+        /**
+         * OCID of the secret where the generated superuser password will be stored.
+         */
+        superUserSecretId: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemManagedkafkaBrokerShape {
+        /**
+         * Number of database nodes. One node is primary and additional nodes are read replicas.
+         */
+        nodeCount: number;
+        /**
+         * Node(VM) Shape for the Kafka Cluster.
+         */
+        nodeShape: string;
+        /**
+         * Number of OCPUs per node.
+         */
+        ocpuCount: number;
+        /**
+         * Storage size per node (in GB). Optional; default is 50.
+         */
+        storageSizeInGbs: number;
     }
 
     export interface GetDifStacksStackCollectionItemObjectstorage {
@@ -336271,7 +340225,11 @@ export namespace oci {
          */
         autoTiering: string;
         /**
-         * ID for the service instance.
+         * Details of the bring your own object-storage bucket.
+         */
+        externalDataLakes: outputs.oci.GetDifStacksStackCollectionItemObjectstorageExternalDataLake[];
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         /**
@@ -336284,24 +340242,219 @@ export namespace oci {
         storageTier: string;
     }
 
+    export interface GetDifStacksStackCollectionItemObjectstorageExternalDataLake {
+        /**
+         * Name of the bring your own object-storage bucket.
+         */
+        bucket: string;
+        /**
+         * OCID of the bring your own object-storage bucket.
+         */
+        bucketId: string;
+    }
+
     export interface GetDifStacksStackCollectionItemOke {
+        action: string;
         /**
          * OCID of cluster assigned to OMK cluster-namespace.
          */
         clusterId: string;
         componentValueOverrides: outputs.oci.GetDifStacksStackCollectionItemOkeComponentValueOverride[];
+        helmChartDetails: outputs.oci.GetDifStacksStackCollectionItemOkeHelmChartDetail[];
         /**
-         * ID for the service instance.
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         manifestObjectStoragePath: string;
+        /**
+         * Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+         */
         namespaceName: string;
+        /**
+         * Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+         */
+        newOkeDetails: outputs.oci.GetDifStacksStackCollectionItemOkeNewOkeDetail[];
         secrets: outputs.oci.GetDifStacksStackCollectionItemOkeSecret[];
     }
 
     export interface GetDifStacksStackCollectionItemOkeComponentValueOverride {
         componentName: string;
         valueOverrides: {[key: string]: string};
+    }
+
+    export interface GetDifStacksStackCollectionItemOkeHelmChartDetail {
+        imageUrl: string;
+        /**
+         * Name of the Helm release.
+         */
+        releaseName: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemOkeNewOkeDetail {
+        /**
+         * CNI type for the OKE cluster.
+         */
+        cniType: string;
+        /**
+         * NSG OCIDs to associate with the Kubernetes API endpoint.
+         */
+        endpointNsgIds: string[];
+        /**
+         * OCID of the subnet used for the Kubernetes API endpoint. Required when type is ENHANCED_CLUSTER.
+         */
+        endpointSubnetId: string;
+        /**
+         * IP families for the OKE cluster.
+         */
+        ipFamilies: string[];
+        /**
+         * Whether a public IP should be enabled for the Kubernetes API endpoint.
+         */
+        isEndpointPublicIpEnabled: boolean;
+        /**
+         * Kubernetes version for the OKE node pool.
+         */
+        kubernetesVersion: string;
+        /**
+         * OKE node pools created for the cluster.
+         */
+        nodePools: outputs.oci.GetDifStacksStackCollectionItemOkeNewOkeDetailNodePool[];
+        /**
+         * CIDR block used for pod IP addresses when applicable.
+         */
+        podsCidr: string;
+        /**
+         * Subnet OCIDs used for Kubernetes service load balancers.
+         */
+        serviceLbSubnetIds: string[];
+        /**
+         * CIDR block used for Kubernetes service IP addresses.
+         */
+        servicesCidr: string;
+        /**
+         * Type of the environment variable.
+         */
+        type: string;
+        /**
+         * OCID of the VCN used for the OKE cluster endpoint, load balancer subnets, worker subnets, and pod subnets.
+         */
+        vcnId: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemOkeNewOkeDetailNodePool {
+        /**
+         * Boot volume size in GBs for worker nodes.
+         */
+        bootVolumeSizeInGbs: string;
+        /**
+         * OCID of the image to use for node pool workers.
+         */
+        imageId: string;
+        /**
+         * Initial labels that will be added to the Kubernetes Virtual Node object when it registers
+         */
+        initialVirtualNodeLabels: outputs.oci.GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolInitialVirtualNodeLabel[];
+        /**
+         * Flag to determine the nodePool Type
+         */
+        isVirtualNode: boolean;
+        /**
+         * Kubernetes version for the OKE node pool.
+         */
+        kubernetesVersion: string;
+        /**
+         * Maximum number of pods allowed per worker node.
+         */
+        maxPodsPerNode: number;
+        /**
+         * Memory in GBs for flexible node shapes.
+         */
+        memoryInGbs: number;
+        /**
+         * Metadata to apply to worker nodes.
+         */
+        nodeMetadata: {[key: string]: string};
+        /**
+         * NSG OCIDs to associate with worker nodes.
+         */
+        nodeNsgIds: string[];
+        /**
+         * Name of the OKE node pool.
+         */
+        nodePoolName: string;
+        /**
+         * Node(VM) Shape for the Kafka Cluster.
+         */
+        nodeShape: string;
+        /**
+         * Number of OCPUs for flexible node shapes.
+         */
+        ocpus: number;
+        /**
+         * Placement configuration for worker nodes.
+         */
+        placementConfigs: outputs.oci.GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolPlacementConfig[];
+        /**
+         * NSG OCIDs to associate with pods.
+         */
+        podNsgIds: string[];
+        /**
+         * Shape of the pods for Virtual Node Pools
+         */
+        podShape: string;
+        /**
+         * Pod subnet OCIDs used when the cluster uses VCN-native pod networking.
+         */
+        podSubnetIds: string[];
+        /**
+         * Number of worker nodes in the node pool.
+         */
+        size: number;
+        /**
+         * Taints will be applied to the Virtual Nodes of this Virtual Node Pool for Kubernetes scheduling.
+         */
+        taints: outputs.oci.GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolTaint[];
+    }
+
+    export interface GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolInitialVirtualNodeLabel {
+        /**
+         * Metadata key.
+         */
+        key: string;
+        /**
+         * Value of the environment variable.
+         */
+        value: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolPlacementConfig {
+        /**
+         * Availability domain where worker nodes should be placed.
+         */
+        availabilityDomain: string;
+        /**
+         * Fault domains where worker nodes should be placed.
+         */
+        faultDomains: string[];
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolTaint {
+        /**
+         * Effect of Taint
+         */
+        effect: string;
+        /**
+         * Metadata key.
+         */
+        key: string;
+        /**
+         * Value of the environment variable.
+         */
+        value: string;
     }
 
     export interface GetDifStacksStackCollectionItemOkeSecret {
@@ -336311,7 +340464,13 @@ export namespace oci {
     }
 
     export interface GetDifStacksStackCollectionItemOkeSecretSecretData {
+        /**
+         * Metadata key.
+         */
         key: string;
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
         secretId: string;
     }
 
@@ -336326,17 +340485,61 @@ export namespace oci {
         clusterNamespaceId: string;
         componentValueOverrides: outputs.oci.GetDifStacksStackCollectionItemOmkComponentValueOverride[];
         /**
-         * ID for the service instance.
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         manifestObjectStoragePath: string;
+        /**
+         * Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+         */
         namespaceName: string;
+        /**
+         * Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+         */
+        newOmkDetails: outputs.oci.GetDifStacksStackCollectionItemOmkNewOmkDetail[];
         secrets: outputs.oci.GetDifStacksStackCollectionItemOmkSecret[];
     }
 
     export interface GetDifStacksStackCollectionItemOmkComponentValueOverride {
         componentName: string;
         valueOverrides: {[key: string]: string};
+    }
+
+    export interface GetDifStacksStackCollectionItemOmkNewOmkDetail {
+        /**
+         * OCID of the cluster namespace profile version to use for creating the OMK cluster namespace.
+         */
+        clusterNamespaceProfileVersionId: string;
+        /**
+         * Namespace annotations to apply when creating the OMK cluster namespace. Annotation keys must be unique.
+         */
+        namespaceAnnotations: outputs.oci.GetDifStacksStackCollectionItemOmkNewOmkDetailNamespaceAnnotation[];
+        /**
+         * Namespace labels to apply when creating the OMK cluster namespace. Label keys must be unique.
+         */
+        namespaceLabels: outputs.oci.GetDifStacksStackCollectionItemOmkNewOmkDetailNamespaceLabel[];
+    }
+
+    export interface GetDifStacksStackCollectionItemOmkNewOmkDetailNamespaceAnnotation {
+        /**
+         * Metadata key.
+         */
+        key: string;
+        /**
+         * Value of the environment variable.
+         */
+        value: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemOmkNewOmkDetailNamespaceLabel {
+        /**
+         * Metadata key.
+         */
+        key: string;
+        /**
+         * Value of the environment variable.
+         */
+        value: string;
     }
 
     export interface GetDifStacksStackCollectionItemOmkSecret {
@@ -336346,8 +340549,197 @@ export namespace oci {
     }
 
     export interface GetDifStacksStackCollectionItemOmkSecretSecretData {
+        /**
+         * Metadata key.
+         */
         key: string;
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
         secretId: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemOpensearch {
+        /**
+         * OpenSearch Dashboard Node configuration.
+         */
+        dashboardNodes: outputs.oci.GetDifStacksStackCollectionItemOpensearchDashboardNode[];
+        /**
+         * OpenSearch Data Node configuration.
+         */
+        dataNodes: outputs.oci.GetDifStacksStackCollectionItemOpensearchDataNode[];
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * OpenSearch Master Node configuration.
+         */
+        masterNodes: outputs.oci.GetDifStacksStackCollectionItemOpensearchMasterNode[];
+        /**
+         * OCID of the secret containing the OpenSearch master user credentials.
+         */
+        masterSecretId: string;
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: string;
+        /**
+         * OpenSearch version to deploy.
+         */
+        version: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemOpensearchDashboardNode {
+        /**
+         * The number of OpenSearch Dashboard nodes to configure for the cluster.
+         */
+        opendashboardNodeCount: number;
+        /**
+         * The amount of memory in GB, to configure for the cluster's OpenSearch Dashboard nodes.
+         */
+        opendashboardNodeHostMemoryGb: number;
+        /**
+         * The number of OCPUs to configure for the cluster's OpenSearch Dashboard nodes.
+         */
+        opendashboardNodeHostOcpuCount: number;
+    }
+
+    export interface GetDifStacksStackCollectionItemOpensearchDataNode {
+        /**
+         * The number of data nodes to configure for the cluster.
+         */
+        dataNodeCount: number;
+        /**
+         * The amount of memory in GB, to configure per node for the cluster's data nodes.
+         */
+        dataNodeHostMemoryGb: number;
+        /**
+         * The number of OCPUs to configure for the cluster's data nodes.
+         */
+        dataNodeHostOcpuCount: number;
+        /**
+         * The amount of storage in GB, to configure per node for the cluster's data nodes.
+         */
+        dataNodeStorageGb: number;
+    }
+
+    export interface GetDifStacksStackCollectionItemOpensearchMasterNode {
+        /**
+         * The number of master nodes to configure for the cluster.
+         */
+        masterNodeCount: number;
+        /**
+         * The amount of memory in GB, to configure per node for the cluster's master nodes.
+         */
+        masterNodeHostMemoryGb: number;
+        /**
+         * The number of OCPUs to configure for the cluser's master nodes.
+         */
+        masterNodeHostOcpuCount: number;
+    }
+
+    export interface GetDifStacksStackCollectionItemPostgresql {
+        artifactObjectStoragePath: string;
+        /**
+         * OCID of a compatible PostgreSql configuration. Oracle Cloud Infrastructure applies a compatible default configuration when omitted.
+         */
+        configId: string;
+        /**
+         * PostgreSql administrator credentials stored in Oracle Cloud Infrastructure Vault.
+         */
+        credentials: outputs.oci.GetDifStacksStackCollectionItemPostgresqlCredential[];
+        dbCredentials: outputs.oci.GetDifStacksStackCollectionItemPostgresqlDbCredential[];
+        /**
+         * PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
+         */
+        dbVersion: string;
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * Memory in GB allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+         */
+        instanceMemorySizeInGbs: number;
+        /**
+         * Number of OCPUs allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+         */
+        instanceOcpuCount: number;
+        /**
+         * Storage performance in IOPS. Values of 375000 or greater require at least 16 OCPUs.
+         */
+        iops: string;
+        /**
+         * Network configuration for the PostgreSql DB System.
+         */
+        networkDetails: outputs.oci.GetDifStacksStackCollectionItemPostgresqlNetworkDetail[];
+        /**
+         * Number of database nodes. One node is primary and additional nodes are read replicas.
+         */
+        nodeCount: number;
+        /**
+         * Optional node details. When provided, the number of entries must match nodeCount.
+         */
+        nodeDetails: outputs.oci.GetDifStacksStackCollectionItemPostgresqlNodeDetail[];
+        /**
+         * Oracle Cloud Infrastructure PostgreSql shape returned by the ListShapes operation in the selected region.
+         */
+        shape: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemPostgresqlCredential {
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
+        secretId: string;
+        /**
+         * Version of the specified Vault secret. The current secret version is used when omitted.
+         */
+        secretVersion: string;
+        /**
+         * PostgreSql administrator username.
+         */
+        username: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemPostgresqlDbCredential {
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
+        secretId: string;
+        userName: string;
+        userType: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemPostgresqlNetworkDetail {
+        /**
+         * Enables the reader endpoint. For a single-node DB System, connections are routed to the primary node.
+         */
+        isReaderEndpointEnabled: boolean;
+        /**
+         * Network Security Group OCIDs associated with the DB System.
+         */
+        nsgIds: string[];
+        /**
+         * Private IPv4 address for the primary read/write endpoint. Oracle Cloud Infrastructure assigns an available address when omitted.
+         */
+        primaryDbEndpointPrivateIp: string;
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemPostgresqlNodeDetail {
+        /**
+         * A filter to return only resources that match the given display name exactly.
+         */
+        displayName: string;
+        /**
+         * Private IPv4 address within the selected subnet. Oracle Cloud Infrastructure assigns an available address when omitted.
+         */
+        privateIp: string;
     }
 
     export interface GetDifStacksStackCollectionItemServiceDetail {
@@ -336364,7 +340756,7 @@ export namespace oci {
          */
         displayName: string;
         /**
-         * ID for the service instance.
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId: string;
         /**
@@ -336372,7 +340764,7 @@ export namespace oci {
          */
         serviceId: string;
         /**
-         * name of the cloud service
+         * Supported service name.
          */
         serviceType: string;
         /**
@@ -336380,7 +340772,7 @@ export namespace oci {
          */
         serviceUrl: string;
         /**
-         * state of the service
+         * Oracle Cloud Infrastructure Cache user status.
          */
         status: string;
     }
@@ -336395,9 +340787,29 @@ export namespace oci {
          */
         clusterId: string;
         /**
+         * Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+         */
+        configSets: outputs.oci.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailConfigSet[];
+        /**
          * details of all endpoints assigned to cluster
          */
         endpointDetails: outputs.oci.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailEndpointDetail[];
+        /**
+         * OCID of Enterprise AI private endpoint.
+         */
+        enterpriseAiPrivateEndpointId: string;
+        /**
+         * Helm releases deployed to the OKE cluster.
+         */
+        helmReleases: outputs.oci.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailHelmRelease[];
+        /**
+         * OCID of Cluster Config for the Kafka Cluster
+         */
+        kafkaClusterConfigId: string;
+        /**
+         * Owner of the lifecycle management.
+         */
+        managedBy: string;
         /**
          * OCID of model
          */
@@ -336411,13 +340823,29 @@ export namespace oci {
          */
         namespace: string;
         /**
+         * OKE node pools created for the cluster.
+         */
+        nodePools: outputs.oci.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailNodePool[];
+        /**
          * region of cluster
          */
         ociRegion: string;
         /**
-         * OCID of model
+         * The OCID of Private Endpoint when endpointMode=Private.
          */
         privateEndpointId: string;
+        /**
+         * OCID of Enterprise AI project.
+         */
+        projectId: string;
+        /**
+         * Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+         */
+        usersAttacheds: outputs.oci.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailUsersAttached[];
+        /**
+         * Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+         */
+        vectorStoreId: string;
     }
 
     export interface GetDifStacksStackCollectionItemServiceDetailAdditionalDetailAssignedConnection {
@@ -336435,6 +340863,17 @@ export namespace oci {
         requestedBy: string;
     }
 
+    export interface GetDifStacksStackCollectionItemServiceDetailAdditionalDetailConfigSet {
+        /**
+         * Owner of the lifecycle management.
+         */
+        managedBy: string;
+        /**
+         * OCID of the associated Oracle Cloud Infrastructure Cache Config Set.
+         */
+        ociCacheConfigSetId: string;
+    }
+
     export interface GetDifStacksStackCollectionItemServiceDetailAdditionalDetailEndpointDetail {
         /**
          * OCID of the endpoint.
@@ -336444,6 +340883,43 @@ export namespace oci {
          * Identifier for each endpoint.
          */
         endpointName: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemServiceDetailAdditionalDetailHelmRelease {
+        /**
+         * Version of the deployed Helm chart.
+         */
+        helmChartVersion: string;
+        /**
+         * Name of the Helm release.
+         */
+        releaseName: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemServiceDetailAdditionalDetailNodePool {
+        /**
+         * OCID of the OKE node pool.
+         */
+        nodePoolId: string;
+        /**
+         * Name of the OKE node pool.
+         */
+        nodePoolName: string;
+        /**
+         * Type of the environment variable.
+         */
+        type: string;
+    }
+
+    export interface GetDifStacksStackCollectionItemServiceDetailAdditionalDetailUsersAttached {
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: string;
+        /**
+         * OCID of the attached Oracle Cloud Infrastructure Cache User.
+         */
+        ociCacheUserId: string;
     }
 
     export interface GetDistributedDatabaseDistributedAutonomousDatabaseAutoResourceManagementConfig {
@@ -355519,7 +359995,7 @@ export namespace oci {
         /**
          * Billing details associated with the subscription plan and its usage dimensions.
          */
-        billingDetails: outputs.oci.SelfSubscriptionSubscriptionDetailsBillingDetails;
+        billingDetails: outputs.oci.SelfSubscriptionSubscriptionDetailsBillingDetail[];
         /**
          * The currency supported, in the format specified by ISO-4217
          */
@@ -355538,7 +360014,7 @@ export namespace oci {
         pricingPlan: outputs.oci.SelfSubscriptionSubscriptionDetailsPricingPlan;
     }
 
-    export interface SelfSubscriptionSubscriptionDetailsBillingDetails {
+    export interface SelfSubscriptionSubscriptionDetailsBillingDetail {
         /**
          * The billing model this billing detail applies to.
          */
@@ -355550,7 +360026,7 @@ export namespace oci {
         /**
          * The meters associated with sku.
          */
-        meters: outputs.oci.SelfSubscriptionSubscriptionDetailsBillingDetailsMeter[];
+        meters: outputs.oci.SelfSubscriptionSubscriptionDetailsBillingDetailMeter[];
         /**
          * The part's metric.
          */
@@ -355569,11 +360045,11 @@ export namespace oci {
         sku: string;
     }
 
-    export interface SelfSubscriptionSubscriptionDetailsBillingDetailsMeter {
+    export interface SelfSubscriptionSubscriptionDetailsBillingDetailMeter {
         /**
          * Additional data give by sku.
          */
-        extendedMetadatas: outputs.oci.SelfSubscriptionSubscriptionDetailsBillingDetailsMeterExtendedMetadata[];
+        extendedMetadatas: outputs.oci.SelfSubscriptionSubscriptionDetailsBillingDetailMeterExtendedMetadata[];
         /**
          * Name of meter.
          */
@@ -355584,7 +360060,7 @@ export namespace oci {
         rateAllocation: number;
     }
 
-    export interface SelfSubscriptionSubscriptionDetailsBillingDetailsMeterExtendedMetadata {
+    export interface SelfSubscriptionSubscriptionDetailsBillingDetailMeterExtendedMetadata {
         /**
          * Additional attribute for extendedMetadata.
          */

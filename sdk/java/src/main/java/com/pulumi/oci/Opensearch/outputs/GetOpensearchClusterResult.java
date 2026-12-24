@@ -7,6 +7,7 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.Opensearch.outputs.GetOpensearchClusterCertificateConfig;
 import com.pulumi.oci.Opensearch.outputs.GetOpensearchClusterLoadBalancerConfig;
+import com.pulumi.oci.Opensearch.outputs.GetOpensearchClusterLoggingConfig;
 import com.pulumi.oci.Opensearch.outputs.GetOpensearchClusterMaintenanceDetail;
 import com.pulumi.oci.Opensearch.outputs.GetOpensearchClusterOutboundClusterConfig;
 import com.pulumi.oci.Opensearch.outputs.GetOpensearchClusterRemoteReindexTrustConfig;
@@ -137,6 +138,11 @@ public final class GetOpensearchClusterResult {
      * 
      */
     private List<GetOpensearchClusterLoadBalancerConfig> loadBalancerConfigs;
+    /**
+     * @return Specifies logging configuration for the given cluster or pipeline
+     * 
+     */
+    private List<GetOpensearchClusterLoggingConfig> loggingConfigs;
     /**
      * @return Details for the maintenance activity.
      * 
@@ -543,6 +549,13 @@ public final class GetOpensearchClusterResult {
         return this.loadBalancerConfigs;
     }
     /**
+     * @return Specifies logging configuration for the given cluster or pipeline
+     * 
+     */
+    public List<GetOpensearchClusterLoggingConfig> loggingConfigs() {
+        return this.loggingConfigs;
+    }
+    /**
      * @return Details for the maintenance activity.
      * 
      */
@@ -917,6 +930,7 @@ public final class GetOpensearchClusterResult {
         private List<String> inboundClusterIds;
         private String lifecycleDetails;
         private List<GetOpensearchClusterLoadBalancerConfig> loadBalancerConfigs;
+        private List<GetOpensearchClusterLoggingConfig> loggingConfigs;
         private List<GetOpensearchClusterMaintenanceDetail> maintenanceDetails;
         private Integer masterNodeCount;
         private String masterNodeHostBareMetalShape;
@@ -995,6 +1009,7 @@ public final class GetOpensearchClusterResult {
     	      this.inboundClusterIds = defaults.inboundClusterIds;
     	      this.lifecycleDetails = defaults.lifecycleDetails;
     	      this.loadBalancerConfigs = defaults.loadBalancerConfigs;
+    	      this.loggingConfigs = defaults.loggingConfigs;
     	      this.maintenanceDetails = defaults.maintenanceDetails;
     	      this.masterNodeCount = defaults.masterNodeCount;
     	      this.masterNodeHostBareMetalShape = defaults.masterNodeHostBareMetalShape;
@@ -1251,6 +1266,17 @@ public final class GetOpensearchClusterResult {
         }
         public Builder loadBalancerConfigs(GetOpensearchClusterLoadBalancerConfig... loadBalancerConfigs) {
             return loadBalancerConfigs(List.of(loadBalancerConfigs));
+        }
+        @CustomType.Setter
+        public Builder loggingConfigs(List<GetOpensearchClusterLoggingConfig> loggingConfigs) {
+            if (loggingConfigs == null) {
+              throw new MissingRequiredPropertyException("GetOpensearchClusterResult", "loggingConfigs");
+            }
+            this.loggingConfigs = loggingConfigs;
+            return this;
+        }
+        public Builder loggingConfigs(GetOpensearchClusterLoggingConfig... loggingConfigs) {
+            return loggingConfigs(List.of(loggingConfigs));
         }
         @CustomType.Setter
         public Builder maintenanceDetails(List<GetOpensearchClusterMaintenanceDetail> maintenanceDetails) {
@@ -1707,6 +1733,7 @@ public final class GetOpensearchClusterResult {
             _resultValue.inboundClusterIds = inboundClusterIds;
             _resultValue.lifecycleDetails = lifecycleDetails;
             _resultValue.loadBalancerConfigs = loadBalancerConfigs;
+            _resultValue.loggingConfigs = loggingConfigs;
             _resultValue.maintenanceDetails = maintenanceDetails;
             _resultValue.masterNodeCount = masterNodeCount;
             _resultValue.masterNodeHostBareMetalShape = masterNodeHostBareMetalShape;

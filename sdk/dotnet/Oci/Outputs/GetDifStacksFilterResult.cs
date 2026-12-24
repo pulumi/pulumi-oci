@@ -13,6 +13,9 @@ namespace Pulumi.Oci.Oci.Outputs
     [OutputType]
     public sealed class GetDifStacksFilterResult
     {
+        /// <summary>
+        /// Name of the environment variable.
+        /// </summary>
         public readonly string Name;
         public readonly bool? Regex;
         public readonly ImmutableArray<string> Values;

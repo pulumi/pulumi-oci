@@ -71,6 +71,11 @@ public final class GetUnifiedAgentConfigurationResult {
      */
     private String state;
     /**
+     * @return Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{&#34;orcl-cloud.free-tier-retained&#34;: &#34;true&#34;}`
+     * 
+     */
+    private Map<String,String> systemTags;
+    /**
      * @return Time the resource was created.
      * 
      */
@@ -161,6 +166,13 @@ public final class GetUnifiedAgentConfigurationResult {
         return this.state;
     }
     /**
+     * @return Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{&#34;orcl-cloud.free-tier-retained&#34;: &#34;true&#34;}`
+     * 
+     */
+    public Map<String,String> systemTags() {
+        return this.systemTags;
+    }
+    /**
      * @return Time the resource was created.
      * 
      */
@@ -198,6 +210,7 @@ public final class GetUnifiedAgentConfigurationResult {
         private Boolean isEnabled;
         private List<GetUnifiedAgentConfigurationServiceConfiguration> serviceConfigurations;
         private String state;
+        private Map<String,String> systemTags;
         private String timeCreated;
         private String timeLastModified;
         private String unifiedAgentConfigurationId;
@@ -215,6 +228,7 @@ public final class GetUnifiedAgentConfigurationResult {
     	      this.isEnabled = defaults.isEnabled;
     	      this.serviceConfigurations = defaults.serviceConfigurations;
     	      this.state = defaults.state;
+    	      this.systemTags = defaults.systemTags;
     	      this.timeCreated = defaults.timeCreated;
     	      this.timeLastModified = defaults.timeLastModified;
     	      this.unifiedAgentConfigurationId = defaults.unifiedAgentConfigurationId;
@@ -315,6 +329,14 @@ public final class GetUnifiedAgentConfigurationResult {
             return this;
         }
         @CustomType.Setter
+        public Builder systemTags(Map<String,String> systemTags) {
+            if (systemTags == null) {
+              throw new MissingRequiredPropertyException("GetUnifiedAgentConfigurationResult", "systemTags");
+            }
+            this.systemTags = systemTags;
+            return this;
+        }
+        @CustomType.Setter
         public Builder timeCreated(String timeCreated) {
             if (timeCreated == null) {
               throw new MissingRequiredPropertyException("GetUnifiedAgentConfigurationResult", "timeCreated");
@@ -351,6 +373,7 @@ public final class GetUnifiedAgentConfigurationResult {
             _resultValue.isEnabled = isEnabled;
             _resultValue.serviceConfigurations = serviceConfigurations;
             _resultValue.state = state;
+            _resultValue.systemTags = systemTags;
             _resultValue.timeCreated = timeCreated;
             _resultValue.timeLastModified = timeLastModified;
             _resultValue.unifiedAgentConfigurationId = unifiedAgentConfigurationId;

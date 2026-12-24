@@ -6,13 +6,49 @@ package com.pulumi.oci.oci.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.oci.inputs.DifStackAidataplatformAlhConfigurationArgs;
+import com.pulumi.oci.oci.inputs.DifStackAidataplatformCatalogArgs;
+import com.pulumi.oci.oci.inputs.DifStackAidataplatformWorkspaceArgs;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class DifStackAidataplatformArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final DifStackAidataplatformArgs Empty = new DifStackAidataplatformArgs();
+
+    /**
+     * Lakehouse Configuration for enabling AI features in AIDP instance.
+     * 
+     */
+    @Import(name="alhConfiguration")
+    private @Nullable Output<DifStackAidataplatformAlhConfigurationArgs> alhConfiguration;
+
+    /**
+     * @return Lakehouse Configuration for enabling AI features in AIDP instance.
+     * 
+     */
+    public Optional<Output<DifStackAidataplatformAlhConfigurationArgs>> alhConfiguration() {
+        return Optional.ofNullable(this.alhConfiguration);
+    }
+
+    /**
+     * Catalogs to configure during artifact deployment.
+     * 
+     */
+    @Import(name="catalogs")
+    private @Nullable Output<List<DifStackAidataplatformCatalogArgs>> catalogs;
+
+    /**
+     * @return Catalogs to configure during artifact deployment.
+     * 
+     */
+    public Optional<Output<List<DifStackAidataplatformCatalogArgs>>> catalogs() {
+        return Optional.ofNullable(this.catalogs);
+    }
 
     /**
      * A default workspace will be created with this name.
@@ -44,11 +80,45 @@ public final class DifStackAidataplatformArgs extends com.pulumi.resources.Resou
         return this.instanceId;
     }
 
+    /**
+     * Object Storage path to the AIDP deployment manifest.
+     * 
+     */
+    @Import(name="manifestObjectStoragePath")
+    private @Nullable Output<String> manifestObjectStoragePath;
+
+    /**
+     * @return Object Storage path to the AIDP deployment manifest.
+     * 
+     */
+    public Optional<Output<String>> manifestObjectStoragePath() {
+        return Optional.ofNullable(this.manifestObjectStoragePath);
+    }
+
+    /**
+     * Workspaces to create or update during artifact deployment.
+     * 
+     */
+    @Import(name="workspaces")
+    private @Nullable Output<List<DifStackAidataplatformWorkspaceArgs>> workspaces;
+
+    /**
+     * @return Workspaces to create or update during artifact deployment.
+     * 
+     */
+    public Optional<Output<List<DifStackAidataplatformWorkspaceArgs>>> workspaces() {
+        return Optional.ofNullable(this.workspaces);
+    }
+
     private DifStackAidataplatformArgs() {}
 
     private DifStackAidataplatformArgs(DifStackAidataplatformArgs $) {
+        this.alhConfiguration = $.alhConfiguration;
+        this.catalogs = $.catalogs;
         this.defaultWorkspaceName = $.defaultWorkspaceName;
         this.instanceId = $.instanceId;
+        this.manifestObjectStoragePath = $.manifestObjectStoragePath;
+        this.workspaces = $.workspaces;
     }
 
     public static Builder builder() {
@@ -67,6 +137,58 @@ public final class DifStackAidataplatformArgs extends com.pulumi.resources.Resou
 
         public Builder(DifStackAidataplatformArgs defaults) {
             $ = new DifStackAidataplatformArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param alhConfiguration Lakehouse Configuration for enabling AI features in AIDP instance.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alhConfiguration(@Nullable Output<DifStackAidataplatformAlhConfigurationArgs> alhConfiguration) {
+            $.alhConfiguration = alhConfiguration;
+            return this;
+        }
+
+        /**
+         * @param alhConfiguration Lakehouse Configuration for enabling AI features in AIDP instance.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alhConfiguration(DifStackAidataplatformAlhConfigurationArgs alhConfiguration) {
+            return alhConfiguration(Output.of(alhConfiguration));
+        }
+
+        /**
+         * @param catalogs Catalogs to configure during artifact deployment.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder catalogs(@Nullable Output<List<DifStackAidataplatformCatalogArgs>> catalogs) {
+            $.catalogs = catalogs;
+            return this;
+        }
+
+        /**
+         * @param catalogs Catalogs to configure during artifact deployment.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder catalogs(List<DifStackAidataplatformCatalogArgs> catalogs) {
+            return catalogs(Output.of(catalogs));
+        }
+
+        /**
+         * @param catalogs Catalogs to configure during artifact deployment.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder catalogs(DifStackAidataplatformCatalogArgs... catalogs) {
+            return catalogs(List.of(catalogs));
         }
 
         /**
@@ -109,6 +231,58 @@ public final class DifStackAidataplatformArgs extends com.pulumi.resources.Resou
          */
         public Builder instanceId(String instanceId) {
             return instanceId(Output.of(instanceId));
+        }
+
+        /**
+         * @param manifestObjectStoragePath Object Storage path to the AIDP deployment manifest.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder manifestObjectStoragePath(@Nullable Output<String> manifestObjectStoragePath) {
+            $.manifestObjectStoragePath = manifestObjectStoragePath;
+            return this;
+        }
+
+        /**
+         * @param manifestObjectStoragePath Object Storage path to the AIDP deployment manifest.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder manifestObjectStoragePath(String manifestObjectStoragePath) {
+            return manifestObjectStoragePath(Output.of(manifestObjectStoragePath));
+        }
+
+        /**
+         * @param workspaces Workspaces to create or update during artifact deployment.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder workspaces(@Nullable Output<List<DifStackAidataplatformWorkspaceArgs>> workspaces) {
+            $.workspaces = workspaces;
+            return this;
+        }
+
+        /**
+         * @param workspaces Workspaces to create or update during artifact deployment.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder workspaces(List<DifStackAidataplatformWorkspaceArgs> workspaces) {
+            return workspaces(Output.of(workspaces));
+        }
+
+        /**
+         * @param workspaces Workspaces to create or update during artifact deployment.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder workspaces(DifStackAidataplatformWorkspaceArgs... workspaces) {
+            return workspaces(List.of(workspaces));
         }
 
         public DifStackAidataplatformArgs build() {

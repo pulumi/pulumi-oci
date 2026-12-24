@@ -42,7 +42,7 @@ namespace Pulumi.Oci.Jms.Outputs
         /// </summary>
         public readonly string OsFamily;
         /// <summary>
-        /// The package type (typically the file extension) of the agent software included in the installer.
+        /// Deprecated. The package type (typically the file extension) of the agent software included in the installer.
         /// </summary>
         public readonly string PackageType;
         /// <summary>

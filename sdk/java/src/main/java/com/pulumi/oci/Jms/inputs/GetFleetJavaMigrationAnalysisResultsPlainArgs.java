@@ -114,6 +114,21 @@ public final class GetFleetJavaMigrationAnalysisResultsPlainArgs extends com.pul
         return Optional.ofNullable(this.timeStart);
     }
 
+    /**
+     * Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
+     * 
+     */
+    @Import(name="workRequestId")
+    private @Nullable String workRequestId;
+
+    /**
+     * @return Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
+     * 
+     */
+    public Optional<String> workRequestId() {
+        return Optional.ofNullable(this.workRequestId);
+    }
+
     private GetFleetJavaMigrationAnalysisResultsPlainArgs() {}
 
     private GetFleetJavaMigrationAnalysisResultsPlainArgs(GetFleetJavaMigrationAnalysisResultsPlainArgs $) {
@@ -124,6 +139,7 @@ public final class GetFleetJavaMigrationAnalysisResultsPlainArgs extends com.pul
         this.managedInstanceId = $.managedInstanceId;
         this.timeEnd = $.timeEnd;
         this.timeStart = $.timeStart;
+        this.workRequestId = $.workRequestId;
     }
 
     public static Builder builder() {
@@ -216,6 +232,17 @@ public final class GetFleetJavaMigrationAnalysisResultsPlainArgs extends com.pul
          */
         public Builder timeStart(@Nullable String timeStart) {
             $.timeStart = timeStart;
+            return this;
+        }
+
+        /**
+         * @param workRequestId Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder workRequestId(@Nullable String workRequestId) {
+            $.workRequestId = workRequestId;
             return this;
         }
 

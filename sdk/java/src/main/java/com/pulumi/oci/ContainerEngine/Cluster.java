@@ -54,6 +54,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.oci.ContainerEngine.inputs.ClusterOptionsOpenIdConnectDiscoveryArgs;
  * import com.pulumi.oci.ContainerEngine.inputs.ClusterOptionsPersistentVolumeConfigArgs;
  * import com.pulumi.oci.ContainerEngine.inputs.ClusterOptionsServiceLbConfigArgs;
+ * import com.pulumi.oci.ContainerEngine.inputs.ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -130,6 +131,10 @@ import javax.annotation.Nullable;
  *                     .backendNsgIds(clusterOptionsServiceLbConfigBackendNsgIds)
  *                     .definedTags(Map.of("Operations.CostCenter", "42"))
  *                     .freeformTags(Map.of("Department", "Finance"))
+ *                     .loadBalancerSubnetSets(ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs.builder()
+ *                         .subnetIds(clusterOptionsServiceLbConfigLoadBalancerSubnetSetsSubnetIds)
+ *                         .visibility(clusterOptionsServiceLbConfigLoadBalancerSubnetSetsVisibility)
+ *                         .build())
  *                     .build())
  *                 .serviceLbSubnetIds(clusterOptionsServiceLbSubnetIds)
  *                 .build())

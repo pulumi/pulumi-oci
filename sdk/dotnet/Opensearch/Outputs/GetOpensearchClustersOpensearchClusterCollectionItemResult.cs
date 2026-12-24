@@ -107,6 +107,10 @@ namespace Pulumi.Oci.Opensearch.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigResult> LoadBalancerConfigs;
         /// <summary>
+        /// Specifies logging configuration for the given cluster or pipeline
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigResult> LoggingConfigs;
+        /// <summary>
         /// Details for the maintenance activity.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOpensearchClustersOpensearchClusterCollectionItemMaintenanceDetailResult> MaintenanceDetails;
@@ -348,6 +352,8 @@ namespace Pulumi.Oci.Opensearch.Outputs
 
             ImmutableArray<Outputs.GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigResult> loadBalancerConfigs,
 
+            ImmutableArray<Outputs.GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigResult> loggingConfigs,
+
             ImmutableArray<Outputs.GetOpensearchClustersOpensearchClusterCollectionItemMaintenanceDetailResult> maintenanceDetails,
 
             int masterNodeCount,
@@ -472,6 +478,7 @@ namespace Pulumi.Oci.Opensearch.Outputs
             InboundClusterIds = inboundClusterIds;
             LifecycleDetails = lifecycleDetails;
             LoadBalancerConfigs = loadBalancerConfigs;
+            LoggingConfigs = loggingConfigs;
             MaintenanceDetails = maintenanceDetails;
             MasterNodeCount = masterNodeCount;
             MasterNodeHostBareMetalShape = masterNodeHostBareMetalShape;

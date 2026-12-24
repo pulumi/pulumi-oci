@@ -200,7 +200,7 @@ namespace Pulumi.Oci.Jms
         /// </summary>
         public readonly string? OsFamily;
         /// <summary>
-        /// The target operating system architecture for the installer.
+        /// The target operating system architecture for the installer. Deprecated, X86 enum value.
         /// </summary>
         public readonly string? PlatformArchitecture;
 

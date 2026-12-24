@@ -63,6 +63,21 @@ public final class SenderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+     * 
+     */
+    @Import(name="emailDomainId")
+    private @Nullable Output<String> emailDomainId;
+
+    /**
+     * @return (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+     * 
+     */
+    public Optional<Output<String>> emailDomainId() {
+        return Optional.ofNullable(this.emailDomainId);
+    }
+
+    /**
      * (Updatable) An optional field. The IpPool [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) used to submit an email by Email Delivery when sent from this sender.
      * 
      */
@@ -104,6 +119,7 @@ public final class SenderArgs extends com.pulumi.resources.ResourceArgs {
         this.compartmentId = $.compartmentId;
         this.definedTags = $.definedTags;
         this.emailAddress = $.emailAddress;
+        this.emailDomainId = $.emailDomainId;
         this.emailIpPoolId = $.emailIpPoolId;
         this.freeformTags = $.freeformTags;
     }
@@ -187,6 +203,27 @@ public final class SenderArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder emailAddress(String emailAddress) {
             return emailAddress(Output.of(emailAddress));
+        }
+
+        /**
+         * @param emailDomainId (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder emailDomainId(@Nullable Output<String> emailDomainId) {
+            $.emailDomainId = emailDomainId;
+            return this;
+        }
+
+        /**
+         * @param emailDomainId (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder emailDomainId(String emailDomainId) {
+            return emailDomainId(Output.of(emailDomainId));
         }
 
         /**

@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -26,7 +26,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/capacitymanagement"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/capacitymanagement"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -36,6 +36,7 @@ import (
 //			_, err := capacitymanagement.NewOccCustomerGroup(ctx, "test_occ_customer_group", &capacitymanagement.OccCustomerGroupArgs{
 //				CompartmentId: pulumi.Any(compartmentId),
 //				DisplayName:   pulumi.Any(occCustomerGroupDisplayName),
+//				Config:        pulumi.Any(occCustomerGroupConfig),
 //				CustomersLists: capacitymanagement.OccCustomerGroupCustomersListArray{
 //					&capacitymanagement.OccCustomerGroupCustomersListArgs{
 //						DisplayName: pulumi.Any(occCustomerGroupCustomersListDisplayName),
@@ -75,6 +76,8 @@ type OccCustomerGroup struct {
 
 	// Since all resources are at tenancy level hence this will be the ocid of the tenancy where operation is to be performed.
 	CompartmentId pulumi.StringOutput `pulumi:"compartmentId"`
+	// (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+	Config pulumi.StringMapOutput `pulumi:"config"`
 	// A list containing all the customers that belong to this customer group.
 	CustomersLists OccCustomerGroupCustomersListArrayOutput `pulumi:"customersLists"`
 	// (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
@@ -140,6 +143,8 @@ func GetOccCustomerGroup(ctx *pulumi.Context,
 type occCustomerGroupState struct {
 	// Since all resources are at tenancy level hence this will be the ocid of the tenancy where operation is to be performed.
 	CompartmentId *string `pulumi:"compartmentId"`
+	// (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+	Config map[string]string `pulumi:"config"`
 	// A list containing all the customers that belong to this customer group.
 	CustomersLists []OccCustomerGroupCustomersList `pulumi:"customersLists"`
 	// (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
@@ -170,6 +175,8 @@ type occCustomerGroupState struct {
 type OccCustomerGroupState struct {
 	// Since all resources are at tenancy level hence this will be the ocid of the tenancy where operation is to be performed.
 	CompartmentId pulumi.StringPtrInput
+	// (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+	Config pulumi.StringMapInput
 	// A list containing all the customers that belong to this customer group.
 	CustomersLists OccCustomerGroupCustomersListArrayInput
 	// (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
@@ -210,6 +217,8 @@ func OccCustomerGroupExists(ctx *pulumi.Context,
 type occCustomerGroupArgs struct {
 	// Since all resources are at tenancy level hence this will be the ocid of the tenancy where operation is to be performed.
 	CompartmentId string `pulumi:"compartmentId"`
+	// (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+	Config map[string]string `pulumi:"config"`
 	// A list containing all the customers that belong to this customer group.
 	CustomersLists []OccCustomerGroupCustomersList `pulumi:"customersLists"`
 	// (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
@@ -233,6 +242,8 @@ type occCustomerGroupArgs struct {
 type OccCustomerGroupArgs struct {
 	// Since all resources are at tenancy level hence this will be the ocid of the tenancy where operation is to be performed.
 	CompartmentId pulumi.StringInput
+	// (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+	Config pulumi.StringMapInput
 	// A list containing all the customers that belong to this customer group.
 	CustomersLists OccCustomerGroupCustomersListArrayInput
 	// (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
@@ -342,6 +353,11 @@ func (o OccCustomerGroupOutput) ToOccCustomerGroupOutputWithContext(ctx context.
 // Since all resources are at tenancy level hence this will be the ocid of the tenancy where operation is to be performed.
 func (o OccCustomerGroupOutput) CompartmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *OccCustomerGroup) pulumi.StringOutput { return v.CompartmentId }).(pulumi.StringOutput)
+}
+
+// (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+func (o OccCustomerGroupOutput) Config() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *OccCustomerGroup) pulumi.StringMapOutput { return v.Config }).(pulumi.StringMapOutput)
 }
 
 // A list containing all the customers that belong to this customer group.

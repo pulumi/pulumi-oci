@@ -16,7 +16,7 @@ public final class GetDifStackGgcConnectionDifDependency {
      */
     private String serviceInstanceId;
     /**
-     * @return name of the cloud service
+     * @return Supported service name.
      * 
      */
     private String serviceType;
@@ -30,7 +30,7 @@ public final class GetDifStackGgcConnectionDifDependency {
         return this.serviceInstanceId;
     }
     /**
-     * @return name of the cloud service
+     * @return Supported service name.
      * 
      */
     public String serviceType() {

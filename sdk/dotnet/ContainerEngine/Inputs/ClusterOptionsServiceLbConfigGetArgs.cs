@@ -48,6 +48,18 @@ namespace Pulumi.Oci.ContainerEngine.Inputs
             set => _freeformTags = value;
         }
 
+        [Input("loadBalancerSubnetSets")]
+        private InputList<Inputs.ClusterOptionsServiceLbConfigLoadBalancerSubnetSetGetArgs>? _loadBalancerSubnetSets;
+
+        /// <summary>
+        /// (Updatable) Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+        /// </summary>
+        public InputList<Inputs.ClusterOptionsServiceLbConfigLoadBalancerSubnetSetGetArgs> LoadBalancerSubnetSets
+        {
+            get => _loadBalancerSubnetSets ?? (_loadBalancerSubnetSets = new InputList<Inputs.ClusterOptionsServiceLbConfigLoadBalancerSubnetSetGetArgs>());
+            set => _loadBalancerSubnetSets = value;
+        }
+
         public ClusterOptionsServiceLbConfigGetArgs()
         {
         }

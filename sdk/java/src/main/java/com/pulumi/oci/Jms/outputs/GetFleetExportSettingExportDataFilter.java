@@ -5,12 +5,18 @@ package com.pulumi.oci.Jms.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Double;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetFleetExportSettingExportDataFilter {
+    /**
+     * @return List of application labels to filter by exact match
+     * 
+     */
+    private List<String> applicationLabels;
     /**
      * @return List of application names to filter by partial match
      * 
@@ -21,6 +27,16 @@ public final class GetFleetExportSettingExportDataFilter {
      * 
      */
     private List<String> applicationNameEqualTos;
+    /**
+     * @return Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+     * 
+     */
+    private Double cvssScoreGreaterThan;
+    /**
+     * @return Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+     * 
+     */
+    private Double cvssScoreLessThan;
     /**
      * @return List of Java major versions to filter by
      * 
@@ -37,12 +53,39 @@ public final class GetFleetExportSettingExportDataFilter {
      */
     private List<String> javaVersions;
     /**
+     * @return List of library names to filter by partial match
+     * 
+     */
+    private List<String> libraryNameContains;
+    /**
+     * @return List of library names to filter by exact match
+     * 
+     */
+    private List<String> libraryNameEqualTos;
+    /**
      * @return The security statuses of the Java Runtime
      * 
      */
     private List<String> securityStatuses;
+    /**
+     * @return List of vulnerability keys to filter by partial match
+     * 
+     */
+    private List<String> vulnerabilityKeyContains;
+    /**
+     * @return List of vulnerability keys to filter by exact match
+     * 
+     */
+    private List<String> vulnerabilityKeyEqualTos;
 
     private GetFleetExportSettingExportDataFilter() {}
+    /**
+     * @return List of application labels to filter by exact match
+     * 
+     */
+    public List<String> applicationLabels() {
+        return this.applicationLabels;
+    }
     /**
      * @return List of application names to filter by partial match
      * 
@@ -56,6 +99,20 @@ public final class GetFleetExportSettingExportDataFilter {
      */
     public List<String> applicationNameEqualTos() {
         return this.applicationNameEqualTos;
+    }
+    /**
+     * @return Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+     * 
+     */
+    public Double cvssScoreGreaterThan() {
+        return this.cvssScoreGreaterThan;
+    }
+    /**
+     * @return Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+     * 
+     */
+    public Double cvssScoreLessThan() {
+        return this.cvssScoreLessThan;
     }
     /**
      * @return List of Java major versions to filter by
@@ -79,11 +136,39 @@ public final class GetFleetExportSettingExportDataFilter {
         return this.javaVersions;
     }
     /**
+     * @return List of library names to filter by partial match
+     * 
+     */
+    public List<String> libraryNameContains() {
+        return this.libraryNameContains;
+    }
+    /**
+     * @return List of library names to filter by exact match
+     * 
+     */
+    public List<String> libraryNameEqualTos() {
+        return this.libraryNameEqualTos;
+    }
+    /**
      * @return The security statuses of the Java Runtime
      * 
      */
     public List<String> securityStatuses() {
         return this.securityStatuses;
+    }
+    /**
+     * @return List of vulnerability keys to filter by partial match
+     * 
+     */
+    public List<String> vulnerabilityKeyContains() {
+        return this.vulnerabilityKeyContains;
+    }
+    /**
+     * @return List of vulnerability keys to filter by exact match
+     * 
+     */
+    public List<String> vulnerabilityKeyEqualTos() {
+        return this.vulnerabilityKeyEqualTos;
     }
 
     public static Builder builder() {
@@ -95,23 +180,48 @@ public final class GetFleetExportSettingExportDataFilter {
     }
     @CustomType.Builder
     public static final class Builder {
+        private List<String> applicationLabels;
         private List<String> applicationNameContains;
         private List<String> applicationNameEqualTos;
+        private Double cvssScoreGreaterThan;
+        private Double cvssScoreLessThan;
         private List<String> javaMajorVersions;
         private List<String> javaVendors;
         private List<String> javaVersions;
+        private List<String> libraryNameContains;
+        private List<String> libraryNameEqualTos;
         private List<String> securityStatuses;
+        private List<String> vulnerabilityKeyContains;
+        private List<String> vulnerabilityKeyEqualTos;
         public Builder() {}
         public Builder(GetFleetExportSettingExportDataFilter defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.applicationLabels = defaults.applicationLabels;
     	      this.applicationNameContains = defaults.applicationNameContains;
     	      this.applicationNameEqualTos = defaults.applicationNameEqualTos;
+    	      this.cvssScoreGreaterThan = defaults.cvssScoreGreaterThan;
+    	      this.cvssScoreLessThan = defaults.cvssScoreLessThan;
     	      this.javaMajorVersions = defaults.javaMajorVersions;
     	      this.javaVendors = defaults.javaVendors;
     	      this.javaVersions = defaults.javaVersions;
+    	      this.libraryNameContains = defaults.libraryNameContains;
+    	      this.libraryNameEqualTos = defaults.libraryNameEqualTos;
     	      this.securityStatuses = defaults.securityStatuses;
+    	      this.vulnerabilityKeyContains = defaults.vulnerabilityKeyContains;
+    	      this.vulnerabilityKeyEqualTos = defaults.vulnerabilityKeyEqualTos;
         }
 
+        @CustomType.Setter
+        public Builder applicationLabels(List<String> applicationLabels) {
+            if (applicationLabels == null) {
+              throw new MissingRequiredPropertyException("GetFleetExportSettingExportDataFilter", "applicationLabels");
+            }
+            this.applicationLabels = applicationLabels;
+            return this;
+        }
+        public Builder applicationLabels(String... applicationLabels) {
+            return applicationLabels(List.of(applicationLabels));
+        }
         @CustomType.Setter
         public Builder applicationNameContains(List<String> applicationNameContains) {
             if (applicationNameContains == null) {
@@ -133,6 +243,22 @@ public final class GetFleetExportSettingExportDataFilter {
         }
         public Builder applicationNameEqualTos(String... applicationNameEqualTos) {
             return applicationNameEqualTos(List.of(applicationNameEqualTos));
+        }
+        @CustomType.Setter
+        public Builder cvssScoreGreaterThan(Double cvssScoreGreaterThan) {
+            if (cvssScoreGreaterThan == null) {
+              throw new MissingRequiredPropertyException("GetFleetExportSettingExportDataFilter", "cvssScoreGreaterThan");
+            }
+            this.cvssScoreGreaterThan = cvssScoreGreaterThan;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder cvssScoreLessThan(Double cvssScoreLessThan) {
+            if (cvssScoreLessThan == null) {
+              throw new MissingRequiredPropertyException("GetFleetExportSettingExportDataFilter", "cvssScoreLessThan");
+            }
+            this.cvssScoreLessThan = cvssScoreLessThan;
+            return this;
         }
         @CustomType.Setter
         public Builder javaMajorVersions(List<String> javaMajorVersions) {
@@ -168,6 +294,28 @@ public final class GetFleetExportSettingExportDataFilter {
             return javaVersions(List.of(javaVersions));
         }
         @CustomType.Setter
+        public Builder libraryNameContains(List<String> libraryNameContains) {
+            if (libraryNameContains == null) {
+              throw new MissingRequiredPropertyException("GetFleetExportSettingExportDataFilter", "libraryNameContains");
+            }
+            this.libraryNameContains = libraryNameContains;
+            return this;
+        }
+        public Builder libraryNameContains(String... libraryNameContains) {
+            return libraryNameContains(List.of(libraryNameContains));
+        }
+        @CustomType.Setter
+        public Builder libraryNameEqualTos(List<String> libraryNameEqualTos) {
+            if (libraryNameEqualTos == null) {
+              throw new MissingRequiredPropertyException("GetFleetExportSettingExportDataFilter", "libraryNameEqualTos");
+            }
+            this.libraryNameEqualTos = libraryNameEqualTos;
+            return this;
+        }
+        public Builder libraryNameEqualTos(String... libraryNameEqualTos) {
+            return libraryNameEqualTos(List.of(libraryNameEqualTos));
+        }
+        @CustomType.Setter
         public Builder securityStatuses(List<String> securityStatuses) {
             if (securityStatuses == null) {
               throw new MissingRequiredPropertyException("GetFleetExportSettingExportDataFilter", "securityStatuses");
@@ -178,14 +326,43 @@ public final class GetFleetExportSettingExportDataFilter {
         public Builder securityStatuses(String... securityStatuses) {
             return securityStatuses(List.of(securityStatuses));
         }
+        @CustomType.Setter
+        public Builder vulnerabilityKeyContains(List<String> vulnerabilityKeyContains) {
+            if (vulnerabilityKeyContains == null) {
+              throw new MissingRequiredPropertyException("GetFleetExportSettingExportDataFilter", "vulnerabilityKeyContains");
+            }
+            this.vulnerabilityKeyContains = vulnerabilityKeyContains;
+            return this;
+        }
+        public Builder vulnerabilityKeyContains(String... vulnerabilityKeyContains) {
+            return vulnerabilityKeyContains(List.of(vulnerabilityKeyContains));
+        }
+        @CustomType.Setter
+        public Builder vulnerabilityKeyEqualTos(List<String> vulnerabilityKeyEqualTos) {
+            if (vulnerabilityKeyEqualTos == null) {
+              throw new MissingRequiredPropertyException("GetFleetExportSettingExportDataFilter", "vulnerabilityKeyEqualTos");
+            }
+            this.vulnerabilityKeyEqualTos = vulnerabilityKeyEqualTos;
+            return this;
+        }
+        public Builder vulnerabilityKeyEqualTos(String... vulnerabilityKeyEqualTos) {
+            return vulnerabilityKeyEqualTos(List.of(vulnerabilityKeyEqualTos));
+        }
         public GetFleetExportSettingExportDataFilter build() {
             final var _resultValue = new GetFleetExportSettingExportDataFilter();
+            _resultValue.applicationLabels = applicationLabels;
             _resultValue.applicationNameContains = applicationNameContains;
             _resultValue.applicationNameEqualTos = applicationNameEqualTos;
+            _resultValue.cvssScoreGreaterThan = cvssScoreGreaterThan;
+            _resultValue.cvssScoreLessThan = cvssScoreLessThan;
             _resultValue.javaMajorVersions = javaMajorVersions;
             _resultValue.javaVendors = javaVendors;
             _resultValue.javaVersions = javaVersions;
+            _resultValue.libraryNameContains = libraryNameContains;
+            _resultValue.libraryNameEqualTos = libraryNameEqualTos;
             _resultValue.securityStatuses = securityStatuses;
+            _resultValue.vulnerabilityKeyContains = vulnerabilityKeyContains;
+            _resultValue.vulnerabilityKeyEqualTos = vulnerabilityKeyEqualTos;
             return _resultValue;
         }
     }

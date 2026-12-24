@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/datascience"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/datascience"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -77,6 +77,8 @@ type LookupNotebookSessionResult struct {
 	// Details for the notebook session configuration.
 	NotebookSessionConfigurationDetails []GetNotebookSessionNotebookSessionConfigurationDetail `pulumi:"notebookSessionConfigurationDetails"`
 	NotebookSessionId                   string                                                 `pulumi:"notebookSessionId"`
+	// Notebook Session Ingress configuration details.
+	NotebookSessionIngressConfigDetails []GetNotebookSessionNotebookSessionIngressConfigDetail `pulumi:"notebookSessionIngressConfigDetails"`
 	// Notebook Session runtime configuration details.
 	NotebookSessionRuntimeConfigDetails []GetNotebookSessionNotebookSessionRuntimeConfigDetail `pulumi:"notebookSessionRuntimeConfigDetails"`
 	// Collection of NotebookSessionStorageMountConfigurationDetails.
@@ -172,6 +174,13 @@ func (o LookupNotebookSessionResultOutput) NotebookSessionConfigurationDetails()
 
 func (o LookupNotebookSessionResultOutput) NotebookSessionId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNotebookSessionResult) string { return v.NotebookSessionId }).(pulumi.StringOutput)
+}
+
+// Notebook Session Ingress configuration details.
+func (o LookupNotebookSessionResultOutput) NotebookSessionIngressConfigDetails() GetNotebookSessionNotebookSessionIngressConfigDetailArrayOutput {
+	return o.ApplyT(func(v LookupNotebookSessionResult) []GetNotebookSessionNotebookSessionIngressConfigDetail {
+		return v.NotebookSessionIngressConfigDetails
+	}).(GetNotebookSessionNotebookSessionIngressConfigDetailArrayOutput)
 }
 
 // Notebook Session runtime configuration details.

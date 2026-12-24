@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/opensearch"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/opensearch"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -70,6 +70,8 @@ type LookupOpensearchClusterPipelineResult struct {
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// The OCID of the cluster pipeline.
 	Id string `pulumi:"id"`
+	// Specifies logging configuration for the given cluster or pipeline
+	LoggingConfigs []GetOpensearchClusterPipelineLoggingConfig `pulumi:"loggingConfigs"`
 	// The amount of memory in GB, for each pipeline node.
 	MemoryGb int `pulumi:"memoryGb"`
 	// The number of nodes configured for the pipeline.
@@ -168,6 +170,13 @@ func (o LookupOpensearchClusterPipelineResultOutput) FreeformTags() pulumi.Strin
 // The OCID of the cluster pipeline.
 func (o LookupOpensearchClusterPipelineResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupOpensearchClusterPipelineResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Specifies logging configuration for the given cluster or pipeline
+func (o LookupOpensearchClusterPipelineResultOutput) LoggingConfigs() GetOpensearchClusterPipelineLoggingConfigArrayOutput {
+	return o.ApplyT(func(v LookupOpensearchClusterPipelineResult) []GetOpensearchClusterPipelineLoggingConfig {
+		return v.LoggingConfigs
+	}).(GetOpensearchClusterPipelineLoggingConfigArrayOutput)
 }
 
 // The amount of memory in GB, for each pipeline node.

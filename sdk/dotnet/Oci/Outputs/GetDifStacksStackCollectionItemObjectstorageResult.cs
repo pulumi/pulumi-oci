@@ -18,7 +18,11 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly string AutoTiering;
         /// <summary>
-        /// ID for the service instance.
+        /// Details of the bring your own object-storage bucket.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemObjectstorageExternalDataLakeResult> ExternalDataLakes;
+        /// <summary>
+        /// Logical identifier of the PostgreSql DB System within the stack.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
@@ -34,6 +38,8 @@ namespace Pulumi.Oci.Oci.Outputs
         private GetDifStacksStackCollectionItemObjectstorageResult(
             string autoTiering,
 
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemObjectstorageExternalDataLakeResult> externalDataLakes,
+
             string instanceId,
 
             string objectVersioning,
@@ -41,6 +47,7 @@ namespace Pulumi.Oci.Oci.Outputs
             string storageTier)
         {
             AutoTiering = autoTiering;
+            ExternalDataLakes = externalDataLakes;
             InstanceId = instanceId;
             ObjectVersioning = objectVersioning;
             StorageTier = storageTier;

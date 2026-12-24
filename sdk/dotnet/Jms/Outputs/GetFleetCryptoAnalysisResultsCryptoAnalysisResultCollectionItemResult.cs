@@ -86,7 +86,7 @@ namespace Pulumi.Oci.Jms.Outputs
         /// </summary>
         public readonly int TotalEventCount;
         /// <summary>
-        /// The OCID of the work request to start the analysis.
+        /// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
         /// </summary>
         public readonly string WorkRequestId;
 

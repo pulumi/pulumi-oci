@@ -6,6 +6,7 @@ package com.pulumi.oci.oci.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.oci.outputs.DifStackAdbDbCredential;
+import com.pulumi.oci.oci.outputs.DifStackAdbExternalDataLake;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
@@ -47,6 +48,11 @@ public final class DifStackAdb {
      * 
      */
     private Integer ecpu;
+    /**
+     * @return Details of the bring your own ADB instance.
+     * 
+     */
+    private @Nullable DifStackAdbExternalDataLake externalDataLake;
     /**
      * @return Id for the adw instance.
      * 
@@ -120,6 +126,13 @@ public final class DifStackAdb {
         return this.ecpu;
     }
     /**
+     * @return Details of the bring your own ADB instance.
+     * 
+     */
+    public Optional<DifStackAdbExternalDataLake> externalDataLake() {
+        return Optional.ofNullable(this.externalDataLake);
+    }
+    /**
      * @return Id for the adw instance.
      * 
      */
@@ -171,6 +184,7 @@ public final class DifStackAdb {
         private String dbVersion;
         private String dbWorkload;
         private Integer ecpu;
+        private @Nullable DifStackAdbExternalDataLake externalDataLake;
         private String instanceId;
         private @Nullable Boolean isMtlsConnectionRequired;
         private @Nullable Boolean isPublic;
@@ -186,6 +200,7 @@ public final class DifStackAdb {
     	      this.dbVersion = defaults.dbVersion;
     	      this.dbWorkload = defaults.dbWorkload;
     	      this.ecpu = defaults.ecpu;
+    	      this.externalDataLake = defaults.externalDataLake;
     	      this.instanceId = defaults.instanceId;
     	      this.isMtlsConnectionRequired = defaults.isMtlsConnectionRequired;
     	      this.isPublic = defaults.isPublic;
@@ -249,6 +264,12 @@ public final class DifStackAdb {
             return this;
         }
         @CustomType.Setter
+        public Builder externalDataLake(@Nullable DifStackAdbExternalDataLake externalDataLake) {
+
+            this.externalDataLake = externalDataLake;
+            return this;
+        }
+        @CustomType.Setter
         public Builder instanceId(String instanceId) {
             if (instanceId == null) {
               throw new MissingRequiredPropertyException("DifStackAdb", "instanceId");
@@ -289,6 +310,7 @@ public final class DifStackAdb {
             _resultValue.dbVersion = dbVersion;
             _resultValue.dbWorkload = dbWorkload;
             _resultValue.ecpu = ecpu;
+            _resultValue.externalDataLake = externalDataLake;
             _resultValue.instanceId = instanceId;
             _resultValue.isMtlsConnectionRequired = isMtlsConnectionRequired;
             _resultValue.isPublic = isPublic;

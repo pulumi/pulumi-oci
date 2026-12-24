@@ -176,6 +176,21 @@ public final class GetFleetCryptoAnalysisResultsArgs extends com.pulumi.resource
         return Optional.ofNullable(this.timeStart);
     }
 
+    /**
+     * Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
+     * 
+     */
+    @Import(name="workRequestId")
+    private @Nullable Output<String> workRequestId;
+
+    /**
+     * @return Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
+     * 
+     */
+    public Optional<Output<String>> workRequestId() {
+        return Optional.ofNullable(this.workRequestId);
+    }
+
     private GetFleetCryptoAnalysisResultsArgs() {}
 
     private GetFleetCryptoAnalysisResultsArgs(GetFleetCryptoAnalysisResultsArgs $) {
@@ -190,6 +205,7 @@ public final class GetFleetCryptoAnalysisResultsArgs extends com.pulumi.resource
         this.nonCompliantFindingCountGreaterThan = $.nonCompliantFindingCountGreaterThan;
         this.timeEnd = $.timeEnd;
         this.timeStart = $.timeStart;
+        this.workRequestId = $.workRequestId;
     }
 
     public static Builder builder() {
@@ -431,6 +447,27 @@ public final class GetFleetCryptoAnalysisResultsArgs extends com.pulumi.resource
          */
         public Builder timeStart(String timeStart) {
             return timeStart(Output.of(timeStart));
+        }
+
+        /**
+         * @param workRequestId Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder workRequestId(@Nullable Output<String> workRequestId) {
+            $.workRequestId = workRequestId;
+            return this;
+        }
+
+        /**
+         * @param workRequestId Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder workRequestId(String workRequestId) {
+            return workRequestId(Output.of(workRequestId));
         }
 
         public GetFleetCryptoAnalysisResultsArgs build() {

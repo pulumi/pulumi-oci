@@ -129,7 +129,7 @@ namespace Pulumi.Oci.CapacityManagement
         public string? Id { get; set; }
 
         /// <summary>
-        /// A query parameter to filter the list of demand signals based on its state.
+        /// Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
         /// </summary>
         [Input("lifecycleDetails")]
         public string? LifecycleDetails { get; set; }
@@ -169,7 +169,7 @@ namespace Pulumi.Oci.CapacityManagement
         public Input<string>? Id { get; set; }
 
         /// <summary>
-        /// A query parameter to filter the list of demand signals based on its state.
+        /// Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
         /// </summary>
         [Input("lifecycleDetails")]
         public Input<string>? LifecycleDetails { get; set; }

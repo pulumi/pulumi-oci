@@ -22,9 +22,29 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
+        /// Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailConfigSetResult> ConfigSets;
+        /// <summary>
         /// details of all endpoints assigned to cluster
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailEndpointDetailResult> EndpointDetails;
+        /// <summary>
+        /// OCID of Enterprise AI private endpoint.
+        /// </summary>
+        public readonly string EnterpriseAiPrivateEndpointId;
+        /// <summary>
+        /// Helm releases deployed to the OKE cluster.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailHelmReleaseResult> HelmReleases;
+        /// <summary>
+        /// OCID of Cluster Config for the Kafka Cluster
+        /// </summary>
+        public readonly string KafkaClusterConfigId;
+        /// <summary>
+        /// Owner of the lifecycle management.
+        /// </summary>
+        public readonly string ManagedBy;
         /// <summary>
         /// OCID of model
         /// </summary>
@@ -38,13 +58,29 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly string Namespace;
         /// <summary>
+        /// OKE node pools created for the cluster.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailNodePoolResult> NodePools;
+        /// <summary>
         /// region of cluster
         /// </summary>
         public readonly string OciRegion;
         /// <summary>
-        /// OCID of model
+        /// The OCID of Private Endpoint when endpointMode=Private.
         /// </summary>
         public readonly string PrivateEndpointId;
+        /// <summary>
+        /// OCID of Enterprise AI project.
+        /// </summary>
+        public readonly string ProjectId;
+        /// <summary>
+        /// Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailUsersAttachedResult> UsersAttacheds;
+        /// <summary>
+        /// Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+        /// </summary>
+        public readonly string VectorStoreId;
 
         [OutputConstructor]
         private GetDifStacksStackCollectionItemServiceDetailAdditionalDetailResult(
@@ -52,7 +88,17 @@ namespace Pulumi.Oci.Oci.Outputs
 
             string clusterId,
 
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailConfigSetResult> configSets,
+
             ImmutableArray<Outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailEndpointDetailResult> endpointDetails,
+
+            string enterpriseAiPrivateEndpointId,
+
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailHelmReleaseResult> helmReleases,
+
+            string kafkaClusterConfigId,
+
+            string managedBy,
 
             string modelId,
 
@@ -60,18 +106,35 @@ namespace Pulumi.Oci.Oci.Outputs
 
             string @namespace,
 
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailNodePoolResult> nodePools,
+
             string ociRegion,
 
-            string privateEndpointId)
+            string privateEndpointId,
+
+            string projectId,
+
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailUsersAttachedResult> usersAttacheds,
+
+            string vectorStoreId)
         {
             AssignedConnections = assignedConnections;
             ClusterId = clusterId;
+            ConfigSets = configSets;
             EndpointDetails = endpointDetails;
+            EnterpriseAiPrivateEndpointId = enterpriseAiPrivateEndpointId;
+            HelmReleases = helmReleases;
+            KafkaClusterConfigId = kafkaClusterConfigId;
+            ManagedBy = managedBy;
             ModelId = modelId;
             ModelVersion = modelVersion;
             Namespace = @namespace;
+            NodePools = nodePools;
             OciRegion = ociRegion;
             PrivateEndpointId = privateEndpointId;
+            ProjectId = projectId;
+            UsersAttacheds = usersAttacheds;
+            VectorStoreId = vectorStoreId;
         }
     }
 }

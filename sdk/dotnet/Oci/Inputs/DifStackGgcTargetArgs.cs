@@ -12,9 +12,6 @@ namespace Pulumi.Oci.Oci.Inputs
 
     public sealed class DifStackGgcTargetArgs : global::Pulumi.ResourceArgs
     {
-        /// <summary>
-        /// Action to be done over the user. Allowed values are "CREATE" or "UPDATE".
-        /// </summary>
         [Input("action", required: true)]
         public Input<string> Action { get; set; } = null!;
 

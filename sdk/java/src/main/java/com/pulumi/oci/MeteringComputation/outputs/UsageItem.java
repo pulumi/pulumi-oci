@@ -66,6 +66,11 @@ public final class UsageItem {
      */
     private @Nullable Double discount;
     /**
+     * @return The OCID of the billing invoice when the usage is associated with an invoice.
+     * 
+     */
+    private @Nullable String invoiceId;
+    /**
      * @return The forecasted data.
      * 
      */
@@ -246,6 +251,13 @@ public final class UsageItem {
         return Optional.ofNullable(this.discount);
     }
     /**
+     * @return The OCID of the billing invoice when the usage is associated with an invoice.
+     * 
+     */
+    public Optional<String> invoiceId() {
+        return Optional.ofNullable(this.invoiceId);
+    }
+    /**
      * @return The forecasted data.
      * 
      */
@@ -415,6 +427,7 @@ public final class UsageItem {
         private @Nullable Double computedQuantity;
         private @Nullable String currency;
         private @Nullable Double discount;
+        private @Nullable String invoiceId;
         private @Nullable Boolean isForecast;
         private @Nullable Double listRate;
         private @Nullable String overage;
@@ -449,6 +462,7 @@ public final class UsageItem {
     	      this.computedQuantity = defaults.computedQuantity;
     	      this.currency = defaults.currency;
     	      this.discount = defaults.discount;
+    	      this.invoiceId = defaults.invoiceId;
     	      this.isForecast = defaults.isForecast;
     	      this.listRate = defaults.listRate;
     	      this.overage = defaults.overage;
@@ -530,6 +544,12 @@ public final class UsageItem {
         public Builder discount(@Nullable Double discount) {
 
             this.discount = discount;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder invoiceId(@Nullable String invoiceId) {
+
+            this.invoiceId = invoiceId;
             return this;
         }
         @CustomType.Setter
@@ -673,6 +693,7 @@ public final class UsageItem {
             _resultValue.computedQuantity = computedQuantity;
             _resultValue.currency = currency;
             _resultValue.discount = discount;
+            _resultValue.invoiceId = invoiceId;
             _resultValue.isForecast = isForecast;
             _resultValue.listRate = listRate;
             _resultValue.overage = overage;

@@ -23,6 +23,7 @@ import * as utilities from "../utilities";
  * const testOccCustomerGroup = new oci.capacitymanagement.OccCustomerGroup("test_occ_customer_group", {
  *     compartmentId: compartmentId,
  *     displayName: occCustomerGroupDisplayName,
+ *     config: occCustomerGroupConfig,
  *     customersLists: [{
  *         displayName: occCustomerGroupCustomersListDisplayName,
  *         tenancyId: testTenancy.id,
@@ -93,6 +94,10 @@ export class OccCustomerGroup extends pulumi.CustomResource {
      */
     declare public readonly compartmentId: pulumi.Output<string>;
     /**
+     * (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+     */
+    declare public readonly config: pulumi.Output<{[key: string]: string}>;
+    /**
      * A list containing all the customers that belong to this customer group.
      */
     declare public readonly customersLists: pulumi.Output<outputs.CapacityManagement.OccCustomerGroupCustomersList[]>;
@@ -154,6 +159,7 @@ export class OccCustomerGroup extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as OccCustomerGroupState | undefined;
             resourceInputs["compartmentId"] = state?.compartmentId;
+            resourceInputs["config"] = state?.config;
             resourceInputs["customersLists"] = state?.customersLists;
             resourceInputs["definedTags"] = state?.definedTags;
             resourceInputs["description"] = state?.description;
@@ -174,6 +180,7 @@ export class OccCustomerGroup extends pulumi.CustomResource {
                 throw new Error("Missing required property 'displayName'");
             }
             resourceInputs["compartmentId"] = args?.compartmentId;
+            resourceInputs["config"] = args?.config;
             resourceInputs["customersLists"] = args?.customersLists;
             resourceInputs["definedTags"] = args?.definedTags;
             resourceInputs["description"] = args?.description;
@@ -199,6 +206,10 @@ export interface OccCustomerGroupState {
      * Since all resources are at tenancy level hence this will be the ocid of the tenancy where operation is to be performed.
      */
     compartmentId?: pulumi.Input<string | undefined>;
+    /**
+     * (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+     */
+    config?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * A list containing all the customers that belong to this customer group.
      */
@@ -256,6 +267,10 @@ export interface OccCustomerGroupArgs {
      * Since all resources are at tenancy level hence this will be the ocid of the tenancy where operation is to be performed.
      */
     compartmentId: pulumi.Input<string>;
+    /**
+     * (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+     */
+    config?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * A list containing all the customers that belong to this customer group.
      */

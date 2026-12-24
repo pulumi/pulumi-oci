@@ -24,7 +24,6 @@ public final class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMi
     /**
      * @return (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
      * * Changing minimum key length for RSA signed jars
-     * * Changing minimum key length for EC
      * * Changing minimum key length for DSA
      * 
      */
@@ -32,6 +31,7 @@ public final class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMi
     /**
      * @return (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
      * * Changing minimum key length for Diffie-Hellman
+     * * Changing minimum key length for EC
      * 
      */
     private @Nullable List<FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsTl> tls;
@@ -50,7 +50,6 @@ public final class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMi
     /**
      * @return (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
      * * Changing minimum key length for RSA signed jars
-     * * Changing minimum key length for EC
      * * Changing minimum key length for DSA
      * 
      */
@@ -60,6 +59,7 @@ public final class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMi
     /**
      * @return (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
      * * Changing minimum key length for Diffie-Hellman
+     * * Changing minimum key length for EC
      * 
      */
     public List<FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsTl> tls() {

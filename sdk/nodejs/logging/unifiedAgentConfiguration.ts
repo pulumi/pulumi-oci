@@ -102,6 +102,10 @@ export class UnifiedAgentConfiguration extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly state: pulumi.Output<string>;
     /**
+     * Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+     */
+    declare public /*out*/ readonly systemTags: pulumi.Output<{[key: string]: string}>;
+    /**
      * Time the resource was created.
      */
     declare public /*out*/ readonly timeCreated: pulumi.Output<string>;
@@ -133,6 +137,7 @@ export class UnifiedAgentConfiguration extends pulumi.CustomResource {
             resourceInputs["isEnabled"] = state?.isEnabled;
             resourceInputs["serviceConfiguration"] = state?.serviceConfiguration;
             resourceInputs["state"] = state?.state;
+            resourceInputs["systemTags"] = state?.systemTags;
             resourceInputs["timeCreated"] = state?.timeCreated;
             resourceInputs["timeLastModified"] = state?.timeLastModified;
         } else {
@@ -162,6 +167,7 @@ export class UnifiedAgentConfiguration extends pulumi.CustomResource {
             resourceInputs["serviceConfiguration"] = args?.serviceConfiguration;
             resourceInputs["configurationState"] = undefined /*out*/;
             resourceInputs["state"] = undefined /*out*/;
+            resourceInputs["systemTags"] = undefined /*out*/;
             resourceInputs["timeCreated"] = undefined /*out*/;
             resourceInputs["timeLastModified"] = undefined /*out*/;
         }
@@ -214,6 +220,10 @@ export interface UnifiedAgentConfigurationState {
      * The pipeline state.
      */
     state?: pulumi.Input<string | undefined>;
+    /**
+     * Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+     */
+    systemTags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * Time the resource was created.
      */

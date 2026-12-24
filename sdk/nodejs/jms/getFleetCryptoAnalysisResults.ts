@@ -17,6 +17,9 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as oci from "@pulumi/oci";
  *
+ * const config = new pulumi.Config();
+ * // The JMS work-request OCID returned when starting the crypto analysis.
+ * const cryptoAnalysisWorkRequestId = config.get("cryptoAnalysisWorkRequestId");
  * const testFleetCryptoAnalysisResults = oci.jms.getFleetCryptoAnalysisResults({
  *     fleetId: testFleet.id,
  *     aggregationMode: fleetCryptoAnalysisResultAggregationMode,
@@ -28,6 +31,7 @@ import * as utilities from "../utilities";
  *     nonCompliantFindingCountGreaterThan: fleetCryptoAnalysisResultNonCompliantFindingCountGreaterThan,
  *     timeEnd: fleetCryptoAnalysisResultTimeEnd,
  *     timeStart: fleetCryptoAnalysisResultTimeStart,
+ *     workRequestId: cryptoAnalysisWorkRequestId,
  * });
  * ```
  */
@@ -45,6 +49,7 @@ export function getFleetCryptoAnalysisResults(args: GetFleetCryptoAnalysisResult
         "nonCompliantFindingCountGreaterThan": args.nonCompliantFindingCountGreaterThan,
         "timeEnd": args.timeEnd,
         "timeStart": args.timeStart,
+        "workRequestId": args.workRequestId,
     }, opts);
 }
 
@@ -93,6 +98,10 @@ export interface GetFleetCryptoAnalysisResultsArgs {
      * The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
      */
     timeStart?: string;
+    /**
+     * Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
+     */
+    workRequestId?: string;
 }
 
 /**
@@ -136,6 +145,10 @@ export interface GetFleetCryptoAnalysisResultsResult {
     readonly nonCompliantFindingCountGreaterThan?: number;
     readonly timeEnd?: string;
     readonly timeStart?: string;
+    /**
+     * The OCID of the work request to start the analysis.
+     */
+    readonly workRequestId?: string;
 }
 /**
  * This data source provides the list of Fleet Crypto Analysis Results in Oracle Cloud Infrastructure Jms service.
@@ -148,6 +161,9 @@ export interface GetFleetCryptoAnalysisResultsResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as oci from "@pulumi/oci";
  *
+ * const config = new pulumi.Config();
+ * // The JMS work-request OCID returned when starting the crypto analysis.
+ * const cryptoAnalysisWorkRequestId = config.get("cryptoAnalysisWorkRequestId");
  * const testFleetCryptoAnalysisResults = oci.jms.getFleetCryptoAnalysisResults({
  *     fleetId: testFleet.id,
  *     aggregationMode: fleetCryptoAnalysisResultAggregationMode,
@@ -159,6 +175,7 @@ export interface GetFleetCryptoAnalysisResultsResult {
  *     nonCompliantFindingCountGreaterThan: fleetCryptoAnalysisResultNonCompliantFindingCountGreaterThan,
  *     timeEnd: fleetCryptoAnalysisResultTimeEnd,
  *     timeStart: fleetCryptoAnalysisResultTimeStart,
+ *     workRequestId: cryptoAnalysisWorkRequestId,
  * });
  * ```
  */
@@ -176,6 +193,7 @@ export function getFleetCryptoAnalysisResultsOutput(args: GetFleetCryptoAnalysis
         "nonCompliantFindingCountGreaterThan": args.nonCompliantFindingCountGreaterThan,
         "timeEnd": args.timeEnd,
         "timeStart": args.timeStart,
+        "workRequestId": args.workRequestId,
     }, opts);
 }
 
@@ -224,4 +242,8 @@ export interface GetFleetCryptoAnalysisResultsOutputArgs {
      * The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
      */
     timeStart?: pulumi.Input<string | undefined>;
+    /**
+     * Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
+     */
+    workRequestId?: pulumi.Input<string | undefined>;
 }

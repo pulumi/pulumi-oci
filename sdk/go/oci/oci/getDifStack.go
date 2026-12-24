@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/oci"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/oci"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -62,16 +62,23 @@ type LookupDifStackResult struct {
 	Adbs              []GetDifStackAdb `pulumi:"adbs"`
 	AddServiceTrigger int              `pulumi:"addServiceTrigger"`
 	// AI Data Platform Details if aidataplatform is included in services.
-	Aidataplatforms []GetDifStackAidataplatform `pulumi:"aidataplatforms"`
+	Aidataplatforms         []GetDifStackAidataplatform `pulumi:"aidataplatforms"`
+	ArchiveBucketInstanceId string                      `pulumi:"archiveBucketInstanceId"`
+	// Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+	Caches []GetDifStackCache `pulumi:"caches"`
 	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment.
 	CompartmentId string `pulumi:"compartmentId"`
 	// DATAFLOW details if dataflow is included in the services.
 	Dataflows []GetDifStackDataflow `pulumi:"dataflows"`
+	// DataIntegration Details if DataIntegration is included in services.
+	Dataintegrations []GetDifStackDataintegration `pulumi:"dataintegrations"`
 	// Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
 	DefinedTags            map[string]string `pulumi:"definedTags"`
 	DeployArtifactsTrigger int               `pulumi:"deployArtifactsTrigger"`
-	// name of the service
+	// Display name of the database node. It must be unique within the DB System.
 	DisplayName string `pulumi:"displayName"`
+	// Enterprise AI application details if enterpriseai is included in services.
+	Enterpriseais []GetDifStackEnterpriseai `pulumi:"enterpriseais"`
 	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// GenAI Details if genai is included in services.
@@ -82,6 +89,8 @@ type LookupDifStackResult struct {
 	Id string `pulumi:"id"`
 	// A message that describes the current state of the Stack in more detail. For example, can be used to provide actionable information for a resource in the Failed state.
 	LifecycleDetails string `pulumi:"lifecycleDetails"`
+	// Managed Kafka cluster details if managedkafka is included in the services.
+	Managedkafkas []GetDifStackManagedkafka `pulumi:"managedkafkas"`
 	// email id to which the stack notifications would be sent.
 	NotificationEmail string `pulumi:"notificationEmail"`
 	// Object Storage Details if object storage is included in services.
@@ -90,6 +99,11 @@ type LookupDifStackResult struct {
 	Okes []GetDifStackOke `pulumi:"okes"`
 	// OMK Details if omk is included in services.
 	Omks []GetDifStackOmk `pulumi:"omks"`
+	// OpenSearch cluster details if opensearch is included in services.
+	Opensearches []GetDifStackOpensearch `pulumi:"opensearches"`
+	// PostgreSql DB System details if postgresql is included in the services.
+	Postgresqls  []GetDifStackPostgresql `pulumi:"postgresqls"`
+	RetryTrigger int                     `pulumi:"retryTrigger"`
 	// Details of the service onboarded for the data intelligence stack.
 	ServiceDetails []GetDifStackServiceDetail `pulumi:"serviceDetails"`
 	// List of services to be onboarded for the stack.
@@ -99,7 +113,7 @@ type LookupDifStackResult struct {
 	StackTemplates []string `pulumi:"stackTemplates"`
 	// The current state of the Stack.
 	State string `pulumi:"state"`
-	// The OCID of the subnet of the GGCS deployment's private endpoint.
+	// OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
 	SubnetId string `pulumi:"subnetId"`
 	// System tags for this resource. Each key is predefined and scoped to a namespace.  Example: `{"orcl-cloud.free-tier-retained": "true"}`
 	SystemTags map[string]string `pulumi:"systemTags"`
@@ -153,6 +167,15 @@ func (o LookupDifStackResultOutput) Aidataplatforms() GetDifStackAidataplatformA
 	return o.ApplyT(func(v LookupDifStackResult) []GetDifStackAidataplatform { return v.Aidataplatforms }).(GetDifStackAidataplatformArrayOutput)
 }
 
+func (o LookupDifStackResultOutput) ArchiveBucketInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupDifStackResult) string { return v.ArchiveBucketInstanceId }).(pulumi.StringOutput)
+}
+
+// Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+func (o LookupDifStackResultOutput) Caches() GetDifStackCacheArrayOutput {
+	return o.ApplyT(func(v LookupDifStackResult) []GetDifStackCache { return v.Caches }).(GetDifStackCacheArrayOutput)
+}
+
 // The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment.
 func (o LookupDifStackResultOutput) CompartmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDifStackResult) string { return v.CompartmentId }).(pulumi.StringOutput)
@@ -161,6 +184,11 @@ func (o LookupDifStackResultOutput) CompartmentId() pulumi.StringOutput {
 // DATAFLOW details if dataflow is included in the services.
 func (o LookupDifStackResultOutput) Dataflows() GetDifStackDataflowArrayOutput {
 	return o.ApplyT(func(v LookupDifStackResult) []GetDifStackDataflow { return v.Dataflows }).(GetDifStackDataflowArrayOutput)
+}
+
+// DataIntegration Details if DataIntegration is included in services.
+func (o LookupDifStackResultOutput) Dataintegrations() GetDifStackDataintegrationArrayOutput {
+	return o.ApplyT(func(v LookupDifStackResult) []GetDifStackDataintegration { return v.Dataintegrations }).(GetDifStackDataintegrationArrayOutput)
 }
 
 // Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
@@ -172,9 +200,14 @@ func (o LookupDifStackResultOutput) DeployArtifactsTrigger() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupDifStackResult) int { return v.DeployArtifactsTrigger }).(pulumi.IntOutput)
 }
 
-// name of the service
+// Display name of the database node. It must be unique within the DB System.
 func (o LookupDifStackResultOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDifStackResult) string { return v.DisplayName }).(pulumi.StringOutput)
+}
+
+// Enterprise AI application details if enterpriseai is included in services.
+func (o LookupDifStackResultOutput) Enterpriseais() GetDifStackEnterpriseaiArrayOutput {
+	return o.ApplyT(func(v LookupDifStackResult) []GetDifStackEnterpriseai { return v.Enterpriseais }).(GetDifStackEnterpriseaiArrayOutput)
 }
 
 // Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
@@ -202,6 +235,11 @@ func (o LookupDifStackResultOutput) LifecycleDetails() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDifStackResult) string { return v.LifecycleDetails }).(pulumi.StringOutput)
 }
 
+// Managed Kafka cluster details if managedkafka is included in the services.
+func (o LookupDifStackResultOutput) Managedkafkas() GetDifStackManagedkafkaArrayOutput {
+	return o.ApplyT(func(v LookupDifStackResult) []GetDifStackManagedkafka { return v.Managedkafkas }).(GetDifStackManagedkafkaArrayOutput)
+}
+
 // email id to which the stack notifications would be sent.
 func (o LookupDifStackResultOutput) NotificationEmail() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDifStackResult) string { return v.NotificationEmail }).(pulumi.StringOutput)
@@ -220,6 +258,20 @@ func (o LookupDifStackResultOutput) Okes() GetDifStackOkeArrayOutput {
 // OMK Details if omk is included in services.
 func (o LookupDifStackResultOutput) Omks() GetDifStackOmkArrayOutput {
 	return o.ApplyT(func(v LookupDifStackResult) []GetDifStackOmk { return v.Omks }).(GetDifStackOmkArrayOutput)
+}
+
+// OpenSearch cluster details if opensearch is included in services.
+func (o LookupDifStackResultOutput) Opensearches() GetDifStackOpensearchArrayOutput {
+	return o.ApplyT(func(v LookupDifStackResult) []GetDifStackOpensearch { return v.Opensearches }).(GetDifStackOpensearchArrayOutput)
+}
+
+// PostgreSql DB System details if postgresql is included in the services.
+func (o LookupDifStackResultOutput) Postgresqls() GetDifStackPostgresqlArrayOutput {
+	return o.ApplyT(func(v LookupDifStackResult) []GetDifStackPostgresql { return v.Postgresqls }).(GetDifStackPostgresqlArrayOutput)
+}
+
+func (o LookupDifStackResultOutput) RetryTrigger() pulumi.IntOutput {
+	return o.ApplyT(func(v LookupDifStackResult) int { return v.RetryTrigger }).(pulumi.IntOutput)
 }
 
 // Details of the service onboarded for the data intelligence stack.
@@ -246,7 +298,7 @@ func (o LookupDifStackResultOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDifStackResult) string { return v.State }).(pulumi.StringOutput)
 }
 
-// The OCID of the subnet of the GGCS deployment's private endpoint.
+// OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
 func (o LookupDifStackResultOutput) SubnetId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDifStackResult) string { return v.SubnetId }).(pulumi.StringOutput)
 }

@@ -96,7 +96,7 @@ class GetSenderResult:
     @pulumi.getter(name="emailDomainId")
     def email_domain_id(self) -> _builtins.str:
         """
-        The email domain used to assert responsibility for emails sent from this sender.
+        The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
         """
         return pulumi.get(self, "email_domain_id")
 

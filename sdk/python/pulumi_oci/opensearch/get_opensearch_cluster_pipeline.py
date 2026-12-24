@@ -27,7 +27,7 @@ class GetOpensearchClusterPipelineResult:
     """
     A collection of values returned by getOpensearchClusterPipeline.
     """
-    def __init__(__self__, compartment_id=None, data_prepper_configuration_body=None, defined_tags=None, display_name=None, freeform_tags=None, id=None, memory_gb=None, node_count=None, node_shape=None, nsg_id=None, ocpu_count=None, opc_dry_run=None, opensearch_cluster_pipeline_id=None, opensearch_pipeline_fqdn=None, opensearch_pipeline_private_ip=None, pipeline_configuration_body=None, pipeline_mode=None, reverse_connection_endpoints=None, state=None, subnet_compartment_id=None, subnet_id=None, system_tags=None, time_created=None, time_updated=None, vcn_compartment_id=None, vcn_id=None):
+    def __init__(__self__, compartment_id=None, data_prepper_configuration_body=None, defined_tags=None, display_name=None, freeform_tags=None, id=None, logging_configs=None, memory_gb=None, node_count=None, node_shape=None, nsg_id=None, ocpu_count=None, opc_dry_run=None, opensearch_cluster_pipeline_id=None, opensearch_pipeline_fqdn=None, opensearch_pipeline_private_ip=None, pipeline_configuration_body=None, pipeline_mode=None, reverse_connection_endpoints=None, state=None, subnet_compartment_id=None, subnet_id=None, system_tags=None, time_created=None, time_updated=None, vcn_compartment_id=None, vcn_id=None):
         if compartment_id and not isinstance(compartment_id, str):
             raise TypeError("Expected argument 'compartment_id' to be a str")
         pulumi.set(__self__, "compartment_id", compartment_id)
@@ -46,6 +46,9 @@ class GetOpensearchClusterPipelineResult:
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if logging_configs and not isinstance(logging_configs, list):
+            raise TypeError("Expected argument 'logging_configs' to be a list")
+        pulumi.set(__self__, "logging_configs", logging_configs)
         if memory_gb and not isinstance(memory_gb, int):
             raise TypeError("Expected argument 'memory_gb' to be a int")
         pulumi.set(__self__, "memory_gb", memory_gb)
@@ -154,6 +157,14 @@ class GetOpensearchClusterPipelineResult:
         The OCID of the cluster pipeline.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="loggingConfigs")
+    def logging_configs(self) -> Sequence['outputs.GetOpensearchClusterPipelineLoggingConfigResult']:
+        """
+        Specifies logging configuration for the given cluster or pipeline
+        """
+        return pulumi.get(self, "logging_configs")
 
     @_builtins.property
     @pulumi.getter(name="memoryGb")
@@ -322,6 +333,7 @@ class AwaitableGetOpensearchClusterPipelineResult(GetOpensearchClusterPipelineRe
             display_name=self.display_name,
             freeform_tags=self.freeform_tags,
             id=self.id,
+            logging_configs=self.logging_configs,
             memory_gb=self.memory_gb,
             node_count=self.node_count,
             node_shape=self.node_shape,
@@ -375,6 +387,7 @@ def get_opensearch_cluster_pipeline(opensearch_cluster_pipeline_id: Optional[_bu
         display_name=pulumi.get(__ret__, 'display_name'),
         freeform_tags=pulumi.get(__ret__, 'freeform_tags'),
         id=pulumi.get(__ret__, 'id'),
+        logging_configs=pulumi.get(__ret__, 'logging_configs'),
         memory_gb=pulumi.get(__ret__, 'memory_gb'),
         node_count=pulumi.get(__ret__, 'node_count'),
         node_shape=pulumi.get(__ret__, 'node_shape'),
@@ -425,6 +438,7 @@ def get_opensearch_cluster_pipeline_output(opensearch_cluster_pipeline_id: pulum
         display_name=pulumi.get(__response__, 'display_name'),
         freeform_tags=pulumi.get(__response__, 'freeform_tags'),
         id=pulumi.get(__response__, 'id'),
+        logging_configs=pulumi.get(__response__, 'logging_configs'),
         memory_gb=pulumi.get(__response__, 'memory_gb'),
         node_count=pulumi.get(__response__, 'node_count'),
         node_shape=pulumi.get(__response__, 'node_shape'),

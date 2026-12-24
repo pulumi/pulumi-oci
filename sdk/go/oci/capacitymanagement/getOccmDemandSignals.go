@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/capacitymanagement"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/capacitymanagement"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -62,7 +62,7 @@ type GetOccmDemandSignalsArgs struct {
 	Filters     []GetOccmDemandSignalsFilter `pulumi:"filters"`
 	// A query parameter to filter the list of demand signals based on it's OCID.
 	Id *string `pulumi:"id"`
-	// A query parameter to filter the list of demand signals based on its state.
+	// Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
 	LifecycleDetails *string `pulumi:"lifecycleDetails"`
 }
 
@@ -95,7 +95,7 @@ type GetOccmDemandSignalsOutputArgs struct {
 	Filters     GetOccmDemandSignalsFilterArrayInput `pulumi:"filters"`
 	// A query parameter to filter the list of demand signals based on it's OCID.
 	Id pulumi.StringPtrInput `pulumi:"id"`
-	// A query parameter to filter the list of demand signals based on its state.
+	// Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
 	LifecycleDetails pulumi.StringPtrInput `pulumi:"lifecycleDetails"`
 }
 

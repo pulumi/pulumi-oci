@@ -32,6 +32,36 @@ public final class NetworkFirewallPolicyDecryptionRuleConditionArgs extends com.
     }
 
     /**
+     * (Updatable) An array of predefined URL category names to be evaluated against the request URL.
+     * 
+     */
+    @Import(name="predefinedUrlCategories")
+    private @Nullable Output<List<String>> predefinedUrlCategories;
+
+    /**
+     * @return (Updatable) An array of predefined URL category names to be evaluated against the request URL.
+     * 
+     */
+    public Optional<Output<List<String>>> predefinedUrlCategories() {
+        return Optional.ofNullable(this.predefinedUrlCategories);
+    }
+
+    /**
+     * (Updatable) An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+     * 
+     */
+    @Import(name="services")
+    private @Nullable Output<List<String>> services;
+
+    /**
+     * @return (Updatable) An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+     * 
+     */
+    public Optional<Output<List<String>>> services() {
+        return Optional.ofNullable(this.services);
+    }
+
+    /**
      * (Updatable) An array of IP address list names to be evaluated against the traffic source address.
      * 
      */
@@ -46,11 +76,29 @@ public final class NetworkFirewallPolicyDecryptionRuleConditionArgs extends com.
         return Optional.ofNullable(this.sourceAddresses);
     }
 
+    /**
+     * (Updatable) An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+     * 
+     */
+    @Import(name="urls")
+    private @Nullable Output<List<String>> urls;
+
+    /**
+     * @return (Updatable) An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+     * 
+     */
+    public Optional<Output<List<String>>> urls() {
+        return Optional.ofNullable(this.urls);
+    }
+
     private NetworkFirewallPolicyDecryptionRuleConditionArgs() {}
 
     private NetworkFirewallPolicyDecryptionRuleConditionArgs(NetworkFirewallPolicyDecryptionRuleConditionArgs $) {
         this.destinationAddresses = $.destinationAddresses;
+        this.predefinedUrlCategories = $.predefinedUrlCategories;
+        this.services = $.services;
         this.sourceAddresses = $.sourceAddresses;
+        this.urls = $.urls;
     }
 
     public static Builder builder() {
@@ -103,6 +151,68 @@ public final class NetworkFirewallPolicyDecryptionRuleConditionArgs extends com.
         }
 
         /**
+         * @param predefinedUrlCategories (Updatable) An array of predefined URL category names to be evaluated against the request URL.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder predefinedUrlCategories(@Nullable Output<List<String>> predefinedUrlCategories) {
+            $.predefinedUrlCategories = predefinedUrlCategories;
+            return this;
+        }
+
+        /**
+         * @param predefinedUrlCategories (Updatable) An array of predefined URL category names to be evaluated against the request URL.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder predefinedUrlCategories(List<String> predefinedUrlCategories) {
+            return predefinedUrlCategories(Output.of(predefinedUrlCategories));
+        }
+
+        /**
+         * @param predefinedUrlCategories (Updatable) An array of predefined URL category names to be evaluated against the request URL.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder predefinedUrlCategories(String... predefinedUrlCategories) {
+            return predefinedUrlCategories(List.of(predefinedUrlCategories));
+        }
+
+        /**
+         * @param services (Updatable) An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder services(@Nullable Output<List<String>> services) {
+            $.services = services;
+            return this;
+        }
+
+        /**
+         * @param services (Updatable) An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder services(List<String> services) {
+            return services(Output.of(services));
+        }
+
+        /**
+         * @param services (Updatable) An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder services(String... services) {
+            return services(List.of(services));
+        }
+
+        /**
          * @param sourceAddresses (Updatable) An array of IP address list names to be evaluated against the traffic source address.
          * 
          * @return builder
@@ -131,6 +241,37 @@ public final class NetworkFirewallPolicyDecryptionRuleConditionArgs extends com.
          */
         public Builder sourceAddresses(String... sourceAddresses) {
             return sourceAddresses(List.of(sourceAddresses));
+        }
+
+        /**
+         * @param urls (Updatable) An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urls(@Nullable Output<List<String>> urls) {
+            $.urls = urls;
+            return this;
+        }
+
+        /**
+         * @param urls (Updatable) An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urls(List<String> urls) {
+            return urls(Output.of(urls));
+        }
+
+        /**
+         * @param urls (Updatable) An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urls(String... urls) {
+            return urls(List.of(urls));
         }
 
         public NetworkFirewallPolicyDecryptionRuleConditionArgs build() {

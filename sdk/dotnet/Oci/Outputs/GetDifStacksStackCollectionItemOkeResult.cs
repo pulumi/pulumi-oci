@@ -13,24 +13,37 @@ namespace Pulumi.Oci.Oci.Outputs
     [OutputType]
     public sealed class GetDifStacksStackCollectionItemOkeResult
     {
+        public readonly string Action;
         /// <summary>
         /// OCID of cluster assigned to OMK cluster-namespace.
         /// </summary>
         public readonly string ClusterId;
         public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemOkeComponentValueOverrideResult> ComponentValueOverrides;
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemOkeHelmChartDetailResult> HelmChartDetails;
         /// <summary>
-        /// ID for the service instance.
+        /// Logical identifier of the PostgreSql DB System within the stack.
         /// </summary>
         public readonly string InstanceId;
         public readonly string ManifestObjectStoragePath;
+        /// <summary>
+        /// Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+        /// </summary>
         public readonly string NamespaceName;
+        /// <summary>
+        /// Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemOkeNewOkeDetailResult> NewOkeDetails;
         public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemOkeSecretResult> Secrets;
 
         [OutputConstructor]
         private GetDifStacksStackCollectionItemOkeResult(
+            string action,
+
             string clusterId,
 
             ImmutableArray<Outputs.GetDifStacksStackCollectionItemOkeComponentValueOverrideResult> componentValueOverrides,
+
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemOkeHelmChartDetailResult> helmChartDetails,
 
             string instanceId,
 
@@ -38,13 +51,18 @@ namespace Pulumi.Oci.Oci.Outputs
 
             string namespaceName,
 
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemOkeNewOkeDetailResult> newOkeDetails,
+
             ImmutableArray<Outputs.GetDifStacksStackCollectionItemOkeSecretResult> secrets)
         {
+            Action = action;
             ClusterId = clusterId;
             ComponentValueOverrides = componentValueOverrides;
+            HelmChartDetails = helmChartDetails;
             InstanceId = instanceId;
             ManifestObjectStoragePath = manifestObjectStoragePath;
             NamespaceName = namespaceName;
+            NewOkeDetails = newOkeDetails;
             Secrets = secrets;
         }
     }

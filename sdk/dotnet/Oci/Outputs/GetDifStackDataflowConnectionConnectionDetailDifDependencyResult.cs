@@ -18,7 +18,7 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly string ServiceInstanceId;
         /// <summary>
-        /// name of the cloud service
+        /// Supported service name.
         /// </summary>
         public readonly string ServiceType;
 

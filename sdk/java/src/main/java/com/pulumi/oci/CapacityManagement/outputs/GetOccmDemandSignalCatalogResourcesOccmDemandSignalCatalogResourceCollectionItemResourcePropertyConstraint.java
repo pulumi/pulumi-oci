@@ -12,14 +12,14 @@ import java.util.Objects;
 @CustomType
 public final class GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint {
     /**
-     * @return An array of items containing detailed information about a resource&#39;s property dependecies.
+     * @return An array of items containing detailed information about a resource&#39;s property dependencies.
      * 
      */
     private List<GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem> items;
 
     private GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint() {}
     /**
-     * @return An array of items containing detailed information about a resource&#39;s property dependecies.
+     * @return An array of items containing detailed information about a resource&#39;s property dependencies.
      * 
      */
     public List<GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem> items() {

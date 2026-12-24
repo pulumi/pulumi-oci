@@ -170,6 +170,21 @@ public final class UsageItemArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The OCID of the billing invoice when the usage is associated with an invoice.
+     * 
+     */
+    @Import(name="invoiceId")
+    private @Nullable Output<String> invoiceId;
+
+    /**
+     * @return The OCID of the billing invoice when the usage is associated with an invoice.
+     * 
+     */
+    public Optional<Output<String>> invoiceId() {
+        return Optional.ofNullable(this.invoiceId);
+    }
+
+    /**
      * The forecasted data.
      * 
      */
@@ -503,6 +518,7 @@ public final class UsageItemArgs extends com.pulumi.resources.ResourceArgs {
         this.computedQuantity = $.computedQuantity;
         this.currency = $.currency;
         this.discount = $.discount;
+        this.invoiceId = $.invoiceId;
         this.isForecast = $.isForecast;
         this.listRate = $.listRate;
         this.overage = $.overage;
@@ -752,6 +768,27 @@ public final class UsageItemArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder discount(Double discount) {
             return discount(Output.of(discount));
+        }
+
+        /**
+         * @param invoiceId The OCID of the billing invoice when the usage is associated with an invoice.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder invoiceId(@Nullable Output<String> invoiceId) {
+            $.invoiceId = invoiceId;
+            return this;
+        }
+
+        /**
+         * @param invoiceId The OCID of the billing invoice when the usage is associated with an invoice.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder invoiceId(String invoiceId) {
+            return invoiceId(Output.of(invoiceId));
         }
 
         /**

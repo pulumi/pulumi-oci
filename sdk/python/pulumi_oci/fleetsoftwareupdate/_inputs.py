@@ -59,6 +59,8 @@ __all__ = [
     'GetFsuCyclesFilterArgsDict',
     'GetFsuReadinessChecksFilterArgs',
     'GetFsuReadinessChecksFilterArgsDict',
+    'GetReleaseVersionsFilterArgs',
+    'GetReleaseVersionsFilterArgsDict',
 ]
 
 class FsuCollectionActiveFsuCycleArgsDict(TypedDict):
@@ -290,6 +292,10 @@ class FsuCollectionComponentFleetDiscoveryFilterArgsDict(TypedDict):
     """
     Filters supported for searching Exadata VM Cluster targets for a 'GUEST_OS' collection.
     """
+    custom_exadata_releases: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+    """
     entity_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Type of resource to match in the discovery.
@@ -323,6 +329,7 @@ class FsuCollectionComponentFleetDiscoveryFilterArgsDict(TypedDict):
 class FsuCollectionComponentFleetDiscoveryFilterArgs:
     def __init__(__self__, *,
                  type: pulumi.Input[_builtins.str],
+                 custom_exadata_releases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  entity_type: pulumi.Input[Optional[_builtins.str]] = None,
                  exadata_releases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  identifiers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -332,6 +339,7 @@ class FsuCollectionComponentFleetDiscoveryFilterArgs:
                  versions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.str] type: Filters supported for searching Exadata VM Cluster targets for a 'GUEST_OS' collection.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] custom_exadata_releases: Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
         :param pulumi.Input[_builtins.str] entity_type: Type of resource to match in the discovery.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] exadata_releases: List of Exadata Release versions to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] identifiers: The [OCIDs](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of associated resources to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.  Specified resources must match the specified 'entityType'. FsuCollection of type 'GI' or 'GUEST_OS' can be specified.
@@ -341,6 +349,8 @@ class FsuCollectionComponentFleetDiscoveryFilterArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] versions: List of Exadata Image (Guest OS) version strings to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
         """
         pulumi.set(__self__, "type", type)
+        if custom_exadata_releases is not None:
+            pulumi.set(__self__, "custom_exadata_releases", custom_exadata_releases)
         if entity_type is not None:
             pulumi.set(__self__, "entity_type", entity_type)
         if exadata_releases is not None:
@@ -367,6 +377,18 @@ class FsuCollectionComponentFleetDiscoveryFilterArgs:
     @type.setter
     def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="customExadataReleases")
+    def custom_exadata_releases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+        """
+        return pulumi.get(self, "custom_exadata_releases")
+
+    @custom_exadata_releases.setter
+    def custom_exadata_releases(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "custom_exadata_releases", value)
 
     @_builtins.property
     @pulumi.getter(name="entityType")
@@ -635,6 +657,10 @@ class FsuCollectionFleetDiscoveryFilterArgsDict(TypedDict):
     """
     Filters supported for searching Exadata VM Cluster targets for a 'GUEST_OS' collection.
     """
+    custom_exadata_releases: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+    """
     entity_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Type of resource to match in the discovery.
@@ -672,6 +698,7 @@ class FsuCollectionFleetDiscoveryFilterArgsDict(TypedDict):
 class FsuCollectionFleetDiscoveryFilterArgs:
     def __init__(__self__, *,
                  type: pulumi.Input[_builtins.str],
+                 custom_exadata_releases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  entity_type: pulumi.Input[Optional[_builtins.str]] = None,
                  exadata_releases: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  identifiers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -682,6 +709,7 @@ class FsuCollectionFleetDiscoveryFilterArgs:
                  versions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.str] type: Filters supported for searching Exadata VM Cluster targets for a 'GUEST_OS' collection.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] custom_exadata_releases: Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
         :param pulumi.Input[_builtins.str] entity_type: Type of resource to match in the discovery.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] exadata_releases: List of Exadata Release versions to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] identifiers: The [OCIDs](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of associated resources to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.  Specified resources must match the specified 'entityType'. FsuCollection of type 'GI' or 'GUEST_OS' can be specified.
@@ -692,6 +720,8 @@ class FsuCollectionFleetDiscoveryFilterArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] versions: List of Exadata Image (Guest OS) version strings to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
         """
         pulumi.set(__self__, "type", type)
+        if custom_exadata_releases is not None:
+            pulumi.set(__self__, "custom_exadata_releases", custom_exadata_releases)
         if entity_type is not None:
             pulumi.set(__self__, "entity_type", entity_type)
         if exadata_releases is not None:
@@ -720,6 +750,18 @@ class FsuCollectionFleetDiscoveryFilterArgs:
     @type.setter
     def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="customExadataReleases")
+    def custom_exadata_releases(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+        """
+        return pulumi.get(self, "custom_exadata_releases")
+
+    @custom_exadata_releases.setter
+    def custom_exadata_releases(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "custom_exadata_releases", value)
 
     @_builtins.property
     @pulumi.getter(name="entityType")
@@ -1839,6 +1881,50 @@ class GetFsuReadinessChecksFilterArgs:
         """
         Name of the patching issue.
         """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "regex")
+
+    @regex.setter
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "regex", value)
+
+
+class GetReleaseVersionsFilterArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+
+@pulumi.input_type
+class GetReleaseVersionsFilterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter

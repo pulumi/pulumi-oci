@@ -6,6 +6,7 @@ package com.pulumi.oci.Queue.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.oci.Queue.inputs.QueueCapabilityArgs;
+import com.pulumi.oci.Queue.inputs.QueueFifoConfigArgs;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -20,14 +21,14 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
     public static final QueueState Empty = new QueueState();
 
     /**
-     * (Updatable) The capability to add on the queue
+     * (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
      * 
      */
     @Import(name="capabilities")
     private @Nullable Output<List<QueueCapabilityArgs>> capabilities;
 
     /**
-     * @return (Updatable) The capability to add on the queue
+     * @return (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
      * 
      */
     public Optional<Output<List<QueueCapabilityArgs>>> capabilities() {
@@ -125,6 +126,21 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * FIFO-specific configuration for `queueType = &#34;FIFO&#34;`. Immutable after creation; changing a configured value replaces the queue.
+     * 
+     */
+    @Import(name="fifoConfig")
+    private @Nullable Output<QueueFifoConfigArgs> fifoConfig;
+
+    /**
+     * @return FIFO-specific configuration for `queueType = &#34;FIFO&#34;`. Immutable after creation; changing a configured value replaces the queue.
+     * 
+     */
+    public Optional<Output<QueueFifoConfigArgs>> fifoConfig() {
+        return Optional.ofNullable(this.fifoConfig);
+    }
+
+    /**
      * (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{&#34;bar-key&#34;: &#34;value&#34;}`
      * 
      */
@@ -203,6 +219,21 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> purgeType() {
         return Optional.ofNullable(this.purgeType);
+    }
+
+    /**
+     * `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+     * 
+     */
+    @Import(name="queueType")
+    private @Nullable Output<String> queueType;
+
+    /**
+     * @return `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+     * 
+     */
+    public Optional<Output<String>> queueType() {
+        return Optional.ofNullable(this.queueType);
     }
 
     /**
@@ -320,11 +351,13 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
         this.deadLetterQueueDeliveryCount = $.deadLetterQueueDeliveryCount;
         this.definedTags = $.definedTags;
         this.displayName = $.displayName;
+        this.fifoConfig = $.fifoConfig;
         this.freeformTags = $.freeformTags;
         this.lifecycleDetails = $.lifecycleDetails;
         this.messagesEndpoint = $.messagesEndpoint;
         this.purgeTrigger = $.purgeTrigger;
         this.purgeType = $.purgeType;
+        this.queueType = $.queueType;
         this.retentionInSeconds = $.retentionInSeconds;
         this.state = $.state;
         this.systemTags = $.systemTags;
@@ -353,7 +386,7 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capabilities (Updatable) The capability to add on the queue
+         * @param capabilities (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
          * 
          * @return builder
          * 
@@ -364,7 +397,7 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capabilities (Updatable) The capability to add on the queue
+         * @param capabilities (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
          * 
          * @return builder
          * 
@@ -374,7 +407,7 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capabilities (Updatable) The capability to add on the queue
+         * @param capabilities (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
          * 
          * @return builder
          * 
@@ -510,6 +543,27 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param fifoConfig FIFO-specific configuration for `queueType = &#34;FIFO&#34;`. Immutable after creation; changing a configured value replaces the queue.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fifoConfig(@Nullable Output<QueueFifoConfigArgs> fifoConfig) {
+            $.fifoConfig = fifoConfig;
+            return this;
+        }
+
+        /**
+         * @param fifoConfig FIFO-specific configuration for `queueType = &#34;FIFO&#34;`. Immutable after creation; changing a configured value replaces the queue.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fifoConfig(QueueFifoConfigArgs fifoConfig) {
+            return fifoConfig(Output.of(fifoConfig));
+        }
+
+        /**
          * @param freeformTags (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{&#34;bar-key&#34;: &#34;value&#34;}`
          * 
          * @return builder
@@ -618,6 +672,27 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder purgeType(String purgeType) {
             return purgeType(Output.of(purgeType));
+        }
+
+        /**
+         * @param queueType `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder queueType(@Nullable Output<String> queueType) {
+            $.queueType = queueType;
+            return this;
+        }
+
+        /**
+         * @param queueType `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder queueType(String queueType) {
+            return queueType(Output.of(queueType));
         }
 
         /**

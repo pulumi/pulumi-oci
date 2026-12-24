@@ -54,6 +54,10 @@ namespace Pulumi.Oci.Logging.Outputs
         /// </summary>
         public readonly string State;
         /// <summary>
+        /// Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        /// </summary>
+        public readonly ImmutableDictionary<string, string> SystemTags;
+        /// <summary>
         /// Time the resource was created.
         /// </summary>
         public readonly string TimeCreated;
@@ -84,6 +88,8 @@ namespace Pulumi.Oci.Logging.Outputs
 
             string state,
 
+            ImmutableDictionary<string, string> systemTags,
+
             string timeCreated,
 
             string timeLastModified)
@@ -98,6 +104,7 @@ namespace Pulumi.Oci.Logging.Outputs
             Id = id;
             IsEnabled = isEnabled;
             State = state;
+            SystemTags = systemTags;
             TimeCreated = timeCreated;
             TimeLastModified = timeLastModified;
         }

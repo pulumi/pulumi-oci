@@ -14,11 +14,19 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetDifStacksFilter {
+    /**
+     * @return Name of the environment variable.
+     * 
+     */
     private String name;
     private @Nullable Boolean regex;
     private List<String> values;
 
     private GetDifStacksFilter() {}
+    /**
+     * @return Name of the environment variable.
+     * 
+     */
     public String name() {
         return this.name;
     }

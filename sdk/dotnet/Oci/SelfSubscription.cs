@@ -36,30 +36,30 @@ namespace Pulumi.Oci.Oci
     ///         {
     ///             BillingDetails = new[]
     ///             {
-    ///                 
+    ///                 new Oci.Oci.Inputs.SelfSubscriptionSubscriptionDetailsBillingDetailArgs
     ///                 {
-    ///                     { "billingModel", subscriptionSubscriptionDetailsBillingDetailsBillingModel },
-    ///                     { "meters", new[]
+    ///                     BillingModel = subscriptionSubscriptionDetailsBillingDetailsBillingModel,
+    ///                     Meters = new[]
     ///                     {
-    ///                         
+    ///                         new Oci.Oci.Inputs.SelfSubscriptionSubscriptionDetailsBillingDetailMeterArgs
     ///                         {
-    ///                             { "name", subscriptionSubscriptionDetailsBillingDetailsMetersName },
-    ///                             { "rateAllocation", subscriptionSubscriptionDetailsBillingDetailsMetersRateAllocation },
-    ///                             { "extendedMetadatas", new[]
+    ///                             Name = subscriptionSubscriptionDetailsBillingDetailsMetersName,
+    ///                             RateAllocation = subscriptionSubscriptionDetailsBillingDetailsMetersRateAllocation,
+    ///                             ExtendedMetadatas = new[]
     ///                             {
-    ///                                 
+    ///                                 new Oci.Oci.Inputs.SelfSubscriptionSubscriptionDetailsBillingDetailMeterExtendedMetadataArgs
     ///                                 {
-    ///                                     { "key", subscriptionSubscriptionDetailsBillingDetailsMetersExtendedMetadataKey },
-    ///                                     { "value", subscriptionSubscriptionDetailsBillingDetailsMetersExtendedMetadataValue },
+    ///                                     Key = subscriptionSubscriptionDetailsBillingDetailsMetersExtendedMetadataKey,
+    ///                                     Value = subscriptionSubscriptionDetailsBillingDetailsMetersExtendedMetadataValue,
     ///                                 },
-    ///                             } },
+    ///                             },
     ///                         },
-    ///                     } },
-    ///                     { "metricType", subscriptionSubscriptionDetailsBillingDetailsMetricType },
-    ///                     { "pricingPlanKey", subscriptionSubscriptionDetailsBillingDetailsPricingPlanKey },
-    ///                     { "rateAllocation", subscriptionSubscriptionDetailsBillingDetailsRateAllocation },
-    ///                     { "sku", subscriptionSubscriptionDetailsBillingDetailsSku },
-    ///                     { "hasGovSku", subscriptionSubscriptionDetailsBillingDetailsHasGovSku },
+    ///                     },
+    ///                     MetricType = subscriptionSubscriptionDetailsBillingDetailsMetricType,
+    ///                     PricingPlanKey = subscriptionSubscriptionDetailsBillingDetailsPricingPlanKey,
+    ///                     RateAllocation = subscriptionSubscriptionDetailsBillingDetailsRateAllocation,
+    ///                     Sku = subscriptionSubscriptionDetailsBillingDetailsSku,
+    ///                     HasGovSku = subscriptionSubscriptionDetailsBillingDetailsHasGovSku,
     ///                 },
     ///             },
     ///             PartnerRegistrationUrl = subscriptionSubscriptionDetailsPartnerRegistrationUrl,

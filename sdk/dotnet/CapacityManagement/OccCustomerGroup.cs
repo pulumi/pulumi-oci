@@ -31,6 +31,7 @@ namespace Pulumi.Oci.CapacityManagement
     ///     {
     ///         CompartmentId = compartmentId,
     ///         DisplayName = occCustomerGroupDisplayName,
+    ///         Config = occCustomerGroupConfig,
     ///         CustomersLists = new[]
     ///         {
     ///             new Oci.CapacityManagement.Inputs.OccCustomerGroupCustomersListArgs
@@ -73,6 +74,12 @@ namespace Pulumi.Oci.CapacityManagement
         /// </summary>
         [Output("compartmentId")]
         public Output<string> CompartmentId { get; private set; } = null!;
+
+        /// <summary>
+        /// (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `Jsonencode` when setting values.
+        /// </summary>
+        [Output("config")]
+        public Output<ImmutableDictionary<string, string>> Config { get; private set; } = null!;
 
         /// <summary>
         /// A list containing all the customers that belong to this customer group.
@@ -195,6 +202,18 @@ namespace Pulumi.Oci.CapacityManagement
         [Input("compartmentId", required: true)]
         public Input<string> CompartmentId { get; set; } = null!;
 
+        [Input("config")]
+        private InputMap<string>? _config;
+
+        /// <summary>
+        /// (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `Jsonencode` when setting values.
+        /// </summary>
+        public InputMap<string> Config
+        {
+            get => _config ?? (_config = new InputMap<string>());
+            set => _config = value;
+        }
+
         [Input("customersLists")]
         private InputList<Inputs.OccCustomerGroupCustomersListArgs>? _customersLists;
 
@@ -271,6 +290,18 @@ namespace Pulumi.Oci.CapacityManagement
         /// </summary>
         [Input("compartmentId")]
         public Input<string>? CompartmentId { get; set; }
+
+        [Input("config")]
+        private InputMap<string>? _config;
+
+        /// <summary>
+        /// (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `Jsonencode` when setting values.
+        /// </summary>
+        public InputMap<string> Config
+        {
+            get => _config ?? (_config = new InputMap<string>());
+            set => _config = value;
+        }
 
         [Input("customersLists")]
         private InputList<Inputs.OccCustomerGroupCustomersListGetArgs>? _customersLists;

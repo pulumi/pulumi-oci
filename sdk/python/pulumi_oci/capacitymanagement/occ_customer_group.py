@@ -23,6 +23,7 @@ class OccCustomerGroupArgs:
     def __init__(__self__, *,
                  compartment_id: pulumi.Input[_builtins.str],
                  display_name: pulumi.Input[_builtins.str],
+                 config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  customers_lists: pulumi.Input[Optional[Sequence[pulumi.Input['OccCustomerGroupCustomersListArgs']]]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -34,6 +35,7 @@ class OccCustomerGroupArgs:
 
         :param pulumi.Input[_builtins.str] compartment_id: Since all resources are at tenancy level hence this will be the ocid of the tenancy where operation is to be performed.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The name of the customer group.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] config: (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
         :param pulumi.Input[Sequence[pulumi.Input['OccCustomerGroupCustomersListArgs']]] customers_lists: A list containing all the customers that belong to this customer group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] description: (Updatable) A description about the customer group.
@@ -46,6 +48,8 @@ class OccCustomerGroupArgs:
         """
         pulumi.set(__self__, "compartment_id", compartment_id)
         pulumi.set(__self__, "display_name", display_name)
+        if config is not None:
+            pulumi.set(__self__, "config", config)
         if customers_lists is not None:
             pulumi.set(__self__, "customers_lists", customers_lists)
         if defined_tags is not None:
@@ -82,6 +86,18 @@ class OccCustomerGroupArgs:
     @display_name.setter
     def display_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "config", value)
 
     @_builtins.property
     @pulumi.getter(name="customersLists")
@@ -163,6 +179,7 @@ class OccCustomerGroupArgs:
 class _OccCustomerGroupState:
     def __init__(__self__, *,
                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  customers_lists: pulumi.Input[Optional[Sequence[pulumi.Input['OccCustomerGroupCustomersListArgs']]]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -178,6 +195,7 @@ class _OccCustomerGroupState:
         Input properties used for looking up and filtering OccCustomerGroup resources.
 
         :param pulumi.Input[_builtins.str] compartment_id: Since all resources are at tenancy level hence this will be the ocid of the tenancy where operation is to be performed.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] config: (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
         :param pulumi.Input[Sequence[pulumi.Input['OccCustomerGroupCustomersListArgs']]] customers_lists: A list containing all the customers that belong to this customer group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] description: (Updatable) A description about the customer group.
@@ -195,6 +213,8 @@ class _OccCustomerGroupState:
         """
         if compartment_id is not None:
             pulumi.set(__self__, "compartment_id", compartment_id)
+        if config is not None:
+            pulumi.set(__self__, "config", config)
         if customers_lists is not None:
             pulumi.set(__self__, "customers_lists", customers_lists)
         if defined_tags is not None:
@@ -229,6 +249,18 @@ class _OccCustomerGroupState:
     @compartment_id.setter
     def compartment_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "compartment_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "config", value)
 
     @_builtins.property
     @pulumi.getter(name="customersLists")
@@ -373,6 +405,7 @@ class OccCustomerGroup(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  customers_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OccCustomerGroupCustomersListArgs', 'OccCustomerGroupCustomersListArgsDict', 'outputs.OccCustomerGroupCustomersList']]]]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -398,6 +431,7 @@ class OccCustomerGroup(pulumi.CustomResource):
         test_occ_customer_group = oci.capacitymanagement.OccCustomerGroup("test_occ_customer_group",
             compartment_id=compartment_id,
             display_name=occ_customer_group_display_name,
+            config=occ_customer_group_config,
             customers_lists=[{
                 "display_name": occ_customer_group_customers_list_display_name,
                 "tenancy_id": test_tenancy["id"],
@@ -427,6 +461,7 @@ class OccCustomerGroup(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] compartment_id: Since all resources are at tenancy level hence this will be the ocid of the tenancy where operation is to be performed.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] config: (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OccCustomerGroupCustomersListArgs', 'OccCustomerGroupCustomersListArgsDict', 'outputs.OccCustomerGroupCustomersList']]]] customers_lists: A list containing all the customers that belong to this customer group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] description: (Updatable) A description about the customer group.
@@ -461,6 +496,7 @@ class OccCustomerGroup(pulumi.CustomResource):
         test_occ_customer_group = oci.capacitymanagement.OccCustomerGroup("test_occ_customer_group",
             compartment_id=compartment_id,
             display_name=occ_customer_group_display_name,
+            config=occ_customer_group_config,
             customers_lists=[{
                 "display_name": occ_customer_group_customers_list_display_name,
                 "tenancy_id": test_tenancy["id"],
@@ -503,6 +539,7 @@ class OccCustomerGroup(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  customers_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OccCustomerGroupCustomersListArgs', 'OccCustomerGroupCustomersListArgsDict', 'outputs.OccCustomerGroupCustomersList']]]]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -522,6 +559,7 @@ class OccCustomerGroup(pulumi.CustomResource):
             if compartment_id is None and not opts.urn:
                 raise TypeError("Missing required property 'compartment_id'")
             __props__.__dict__["compartment_id"] = compartment_id
+            __props__.__dict__["config"] = config
             __props__.__dict__["customers_lists"] = customers_lists
             __props__.__dict__["defined_tags"] = defined_tags
             __props__.__dict__["description"] = description
@@ -546,6 +584,7 @@ class OccCustomerGroup(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+            config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             customers_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OccCustomerGroupCustomersListArgs', 'OccCustomerGroupCustomersListArgsDict', 'outputs.OccCustomerGroupCustomersList']]]]] = None,
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -565,6 +604,7 @@ class OccCustomerGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] compartment_id: Since all resources are at tenancy level hence this will be the ocid of the tenancy where operation is to be performed.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] config: (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OccCustomerGroupCustomersListArgs', 'OccCustomerGroupCustomersListArgsDict', 'outputs.OccCustomerGroupCustomersList']]]] customers_lists: A list containing all the customers that belong to this customer group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] description: (Updatable) A description about the customer group.
@@ -585,6 +625,7 @@ class OccCustomerGroup(pulumi.CustomResource):
         __props__ = _OccCustomerGroupState.__new__(_OccCustomerGroupState)
 
         __props__.__dict__["compartment_id"] = compartment_id
+        __props__.__dict__["config"] = config
         __props__.__dict__["customers_lists"] = customers_lists
         __props__.__dict__["defined_tags"] = defined_tags
         __props__.__dict__["description"] = description
@@ -602,6 +643,7 @@ class OccCustomerGroup(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+            config: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             customers_lists: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OccCustomerGroupCustomersListArgs', 'OccCustomerGroupCustomersListArgsDict', 'outputs.OccCustomerGroupCustomersList']]]]] = None,
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -615,6 +657,7 @@ class OccCustomerGroup(pulumi.CustomResource):
             time_updated: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["compartmentId"] = compartment_id
+        __props__["config"] = config
         __props__["customersLists"] = customers_lists
         __props__["definedTags"] = defined_tags
         __props__["description"] = description
@@ -635,6 +678,14 @@ class OccCustomerGroup(pulumi.CustomResource):
         Since all resources are at tenancy level hence this will be the ocid of the tenancy where operation is to be performed.
         """
         return pulumi.get(self, "compartment_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
+        """
+        (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+        """
+        return pulumi.get(self, "config")
 
     @_builtins.property
     @pulumi.getter(name="customersLists")

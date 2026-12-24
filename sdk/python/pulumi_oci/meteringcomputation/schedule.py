@@ -28,16 +28,20 @@ class ScheduleArgs:
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 invoice_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  output_file_format: pulumi.Input[Optional[_builtins.str]] = None,
+                 output_options: pulumi.Input[Optional['ScheduleOutputOptionsArgs']] = None,
                  query_properties: pulumi.Input[Optional['ScheduleQueryPropertiesArgs']] = None,
-                 saved_report_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 report_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 saved_report_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_schedule_ended: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Schedule resource.
 
         :param pulumi.Input[_builtins.str] compartment_id: The customer tenancy.
-        :param pulumi.Input['ScheduleResultLocationArgs'] result_location: (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
-        :param pulumi.Input[_builtins.str] schedule_recurrences: Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+        :param pulumi.Input['ScheduleResultLocationArgs'] result_location: (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
+        :param pulumi.Input[_builtins.str] schedule_recurrences: Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
         :param pulumi.Input[_builtins.str] time_scheduled: The date and time of the first time job execution.
                
                ** IMPORTANT **
@@ -45,10 +49,14 @@ class ScheduleArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] description: (Updatable) The description of the schedule.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"bar-key": "value"}`
+        :param pulumi.Input[_builtins.str] invoice_id: The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
         :param pulumi.Input[_builtins.str] name: The unique name of the user-created schedule.
         :param pulumi.Input[_builtins.str] output_file_format: (Updatable) Specifies the supported output file format.
+        :param pulumi.Input['ScheduleOutputOptionsArgs'] output_options: (Updatable) Optional output settings, scoped to the selected output file format.
         :param pulumi.Input['ScheduleQueryPropertiesArgs'] query_properties: The query properties.
-        :param pulumi.Input[_builtins.str] saved_report_id: The saved report ID which can also be used to generate a query.
+        :param pulumi.Input[_builtins.str] report_type: (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+        :param pulumi.Input[_builtins.str] saved_report_id: The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
+        :param pulumi.Input[_builtins.str] time_schedule_ended: (Updatable) The date and time after which no new scheduled runs are created.
         """
         pulumi.set(__self__, "compartment_id", compartment_id)
         pulumi.set(__self__, "result_location", result_location)
@@ -60,14 +68,22 @@ class ScheduleArgs:
             pulumi.set(__self__, "description", description)
         if freeform_tags is not None:
             pulumi.set(__self__, "freeform_tags", freeform_tags)
+        if invoice_id is not None:
+            pulumi.set(__self__, "invoice_id", invoice_id)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if output_file_format is not None:
             pulumi.set(__self__, "output_file_format", output_file_format)
+        if output_options is not None:
+            pulumi.set(__self__, "output_options", output_options)
         if query_properties is not None:
             pulumi.set(__self__, "query_properties", query_properties)
+        if report_type is not None:
+            pulumi.set(__self__, "report_type", report_type)
         if saved_report_id is not None:
             pulumi.set(__self__, "saved_report_id", saved_report_id)
+        if time_schedule_ended is not None:
+            pulumi.set(__self__, "time_schedule_ended", time_schedule_ended)
 
     @_builtins.property
     @pulumi.getter(name="compartmentId")
@@ -85,7 +101,7 @@ class ScheduleArgs:
     @pulumi.getter(name="resultLocation")
     def result_location(self) -> pulumi.Input['ScheduleResultLocationArgs']:
         """
-        (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+        (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
         """
         return pulumi.get(self, "result_location")
 
@@ -97,7 +113,7 @@ class ScheduleArgs:
     @pulumi.getter(name="scheduleRecurrences")
     def schedule_recurrences(self) -> pulumi.Input[_builtins.str]:
         """
-        Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+        Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
         """
         return pulumi.get(self, "schedule_recurrences")
 
@@ -157,6 +173,18 @@ class ScheduleArgs:
         pulumi.set(self, "freeform_tags", value)
 
     @_builtins.property
+    @pulumi.getter(name="invoiceId")
+    def invoice_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+        """
+        return pulumi.get(self, "invoice_id")
+
+    @invoice_id.setter
+    def invoice_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "invoice_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -181,6 +209,18 @@ class ScheduleArgs:
         pulumi.set(self, "output_file_format", value)
 
     @_builtins.property
+    @pulumi.getter(name="outputOptions")
+    def output_options(self) -> pulumi.Input[Optional['ScheduleOutputOptionsArgs']]:
+        """
+        (Updatable) Optional output settings, scoped to the selected output file format.
+        """
+        return pulumi.get(self, "output_options")
+
+    @output_options.setter
+    def output_options(self, value: pulumi.Input[Optional['ScheduleOutputOptionsArgs']]):
+        pulumi.set(self, "output_options", value)
+
+    @_builtins.property
     @pulumi.getter(name="queryProperties")
     def query_properties(self) -> pulumi.Input[Optional['ScheduleQueryPropertiesArgs']]:
         """
@@ -193,16 +233,40 @@ class ScheduleArgs:
         pulumi.set(self, "query_properties", value)
 
     @_builtins.property
+    @pulumi.getter(name="reportType")
+    def report_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+        """
+        return pulumi.get(self, "report_type")
+
+    @report_type.setter
+    def report_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "report_type", value)
+
+    @_builtins.property
     @pulumi.getter(name="savedReportId")
     def saved_report_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The saved report ID which can also be used to generate a query.
+        The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
         """
         return pulumi.get(self, "saved_report_id")
 
     @saved_report_id.setter
     def saved_report_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "saved_report_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="timeScheduleEnded")
+    def time_schedule_ended(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Updatable) The date and time after which no new scheduled runs are created.
+        """
+        return pulumi.get(self, "time_schedule_ended")
+
+    @time_schedule_ended.setter
+    def time_schedule_ended(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "time_schedule_ended", value)
 
 
 @pulumi.input_type
@@ -212,9 +276,12 @@ class _ScheduleState:
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 invoice_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  output_file_format: pulumi.Input[Optional[_builtins.str]] = None,
+                 output_options: pulumi.Input[Optional['ScheduleOutputOptionsArgs']] = None,
                  query_properties: pulumi.Input[Optional['ScheduleQueryPropertiesArgs']] = None,
+                 report_type: pulumi.Input[Optional[_builtins.str]] = None,
                  result_location: pulumi.Input[Optional['ScheduleResultLocationArgs']] = None,
                  saved_report_id: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_recurrences: pulumi.Input[Optional[_builtins.str]] = None,
@@ -222,6 +289,7 @@ class _ScheduleState:
                  system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  time_created: pulumi.Input[Optional[_builtins.str]] = None,
                  time_next_run: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_schedule_ended: pulumi.Input[Optional[_builtins.str]] = None,
                  time_scheduled: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Schedule resources.
@@ -230,16 +298,20 @@ class _ScheduleState:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] description: (Updatable) The description of the schedule.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"bar-key": "value"}`
+        :param pulumi.Input[_builtins.str] invoice_id: The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
         :param pulumi.Input[_builtins.str] name: The unique name of the user-created schedule.
         :param pulumi.Input[_builtins.str] output_file_format: (Updatable) Specifies the supported output file format.
+        :param pulumi.Input['ScheduleOutputOptionsArgs'] output_options: (Updatable) Optional output settings, scoped to the selected output file format.
         :param pulumi.Input['ScheduleQueryPropertiesArgs'] query_properties: The query properties.
-        :param pulumi.Input['ScheduleResultLocationArgs'] result_location: (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
-        :param pulumi.Input[_builtins.str] saved_report_id: The saved report ID which can also be used to generate a query.
-        :param pulumi.Input[_builtins.str] schedule_recurrences: Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+        :param pulumi.Input[_builtins.str] report_type: (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+        :param pulumi.Input['ScheduleResultLocationArgs'] result_location: (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
+        :param pulumi.Input[_builtins.str] saved_report_id: The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
+        :param pulumi.Input[_builtins.str] schedule_recurrences: Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
         :param pulumi.Input[_builtins.str] state: The schedule lifecycle state.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: Usage of system tag keys. These predefined keys are scoped to namespaces. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param pulumi.Input[_builtins.str] time_created: The date and time the schedule was created.
         :param pulumi.Input[_builtins.str] time_next_run: The date and time of the next job execution.
+        :param pulumi.Input[_builtins.str] time_schedule_ended: (Updatable) The date and time after which no new scheduled runs are created.
         :param pulumi.Input[_builtins.str] time_scheduled: The date and time of the first time job execution.
                
                ** IMPORTANT **
@@ -253,12 +325,18 @@ class _ScheduleState:
             pulumi.set(__self__, "description", description)
         if freeform_tags is not None:
             pulumi.set(__self__, "freeform_tags", freeform_tags)
+        if invoice_id is not None:
+            pulumi.set(__self__, "invoice_id", invoice_id)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if output_file_format is not None:
             pulumi.set(__self__, "output_file_format", output_file_format)
+        if output_options is not None:
+            pulumi.set(__self__, "output_options", output_options)
         if query_properties is not None:
             pulumi.set(__self__, "query_properties", query_properties)
+        if report_type is not None:
+            pulumi.set(__self__, "report_type", report_type)
         if result_location is not None:
             pulumi.set(__self__, "result_location", result_location)
         if saved_report_id is not None:
@@ -273,6 +351,8 @@ class _ScheduleState:
             pulumi.set(__self__, "time_created", time_created)
         if time_next_run is not None:
             pulumi.set(__self__, "time_next_run", time_next_run)
+        if time_schedule_ended is not None:
+            pulumi.set(__self__, "time_schedule_ended", time_schedule_ended)
         if time_scheduled is not None:
             pulumi.set(__self__, "time_scheduled", time_scheduled)
 
@@ -325,6 +405,18 @@ class _ScheduleState:
         pulumi.set(self, "freeform_tags", value)
 
     @_builtins.property
+    @pulumi.getter(name="invoiceId")
+    def invoice_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+        """
+        return pulumi.get(self, "invoice_id")
+
+    @invoice_id.setter
+    def invoice_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "invoice_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -349,6 +441,18 @@ class _ScheduleState:
         pulumi.set(self, "output_file_format", value)
 
     @_builtins.property
+    @pulumi.getter(name="outputOptions")
+    def output_options(self) -> pulumi.Input[Optional['ScheduleOutputOptionsArgs']]:
+        """
+        (Updatable) Optional output settings, scoped to the selected output file format.
+        """
+        return pulumi.get(self, "output_options")
+
+    @output_options.setter
+    def output_options(self, value: pulumi.Input[Optional['ScheduleOutputOptionsArgs']]):
+        pulumi.set(self, "output_options", value)
+
+    @_builtins.property
     @pulumi.getter(name="queryProperties")
     def query_properties(self) -> pulumi.Input[Optional['ScheduleQueryPropertiesArgs']]:
         """
@@ -361,10 +465,22 @@ class _ScheduleState:
         pulumi.set(self, "query_properties", value)
 
     @_builtins.property
+    @pulumi.getter(name="reportType")
+    def report_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+        """
+        return pulumi.get(self, "report_type")
+
+    @report_type.setter
+    def report_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "report_type", value)
+
+    @_builtins.property
     @pulumi.getter(name="resultLocation")
     def result_location(self) -> pulumi.Input[Optional['ScheduleResultLocationArgs']]:
         """
-        (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+        (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
         """
         return pulumi.get(self, "result_location")
 
@@ -376,7 +492,7 @@ class _ScheduleState:
     @pulumi.getter(name="savedReportId")
     def saved_report_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The saved report ID which can also be used to generate a query.
+        The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
         """
         return pulumi.get(self, "saved_report_id")
 
@@ -388,7 +504,7 @@ class _ScheduleState:
     @pulumi.getter(name="scheduleRecurrences")
     def schedule_recurrences(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+        Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
         """
         return pulumi.get(self, "schedule_recurrences")
 
@@ -445,6 +561,18 @@ class _ScheduleState:
         pulumi.set(self, "time_next_run", value)
 
     @_builtins.property
+    @pulumi.getter(name="timeScheduleEnded")
+    def time_schedule_ended(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Updatable) The date and time after which no new scheduled runs are created.
+        """
+        return pulumi.get(self, "time_schedule_ended")
+
+    @time_schedule_ended.setter
+    def time_schedule_ended(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "time_schedule_ended", value)
+
+    @_builtins.property
     @pulumi.getter(name="timeScheduled")
     def time_scheduled(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -470,12 +598,16 @@ class Schedule(pulumi.CustomResource):
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 invoice_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  output_file_format: pulumi.Input[Optional[_builtins.str]] = None,
+                 output_options: pulumi.Input[Optional[Union['ScheduleOutputOptionsArgs', 'ScheduleOutputOptionsArgsDict', 'outputs.ScheduleOutputOptions']]] = None,
                  query_properties: pulumi.Input[Optional[Union['ScheduleQueryPropertiesArgs', 'ScheduleQueryPropertiesArgsDict', 'outputs.ScheduleQueryProperties']]] = None,
+                 report_type: pulumi.Input[Optional[_builtins.str]] = None,
                  result_location: pulumi.Input[Optional[Union['ScheduleResultLocationArgs', 'ScheduleResultLocationArgsDict', 'outputs.ScheduleResultLocation']]] = None,
                  saved_report_id: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_recurrences: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_schedule_ended: pulumi.Input[Optional[_builtins.str]] = None,
                  time_scheduled: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
@@ -488,6 +620,12 @@ class Schedule(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Cost Analysis with an inline query
+
+        This example uses `query_properties`. To use a saved Cost Analysis report instead,
+        replace the entire `query_properties` block with `saved_report_id = var.saved_report_id`;
+        do not specify both. Cost Analysis schedules must not specify `invoice_id`.
+
         ```python
         import pulumi
         import pulumi_oci as oci
@@ -495,42 +633,56 @@ class Schedule(pulumi.CustomResource):
         test_schedule = oci.meteringcomputation.Schedule("test_schedule",
             compartment_id=compartment_id,
             name=schedule_name,
+            report_type="COST_ANALYSIS",
+            schedule_recurrences="DAILY",
+            time_scheduled=schedule_time_scheduled,
+            output_file_format="CSV",
+            query_properties={
+                "granularity": "DAILY",
+                "date_range": {
+                    "date_range_type": "DYNAMIC",
+                    "dynamic_date_range_type": "LAST_7_DAYS",
+                },
+            },
             result_location={
                 "bucket": schedule_result_location_bucket,
-                "location_type": schedule_result_location_location_type,
+                "location_type": "OBJECT_STORAGE",
                 "namespace": schedule_result_location_namespace,
                 "region": schedule_result_location_region,
             },
-            schedule_recurrences=schedule_schedule_recurrences,
-            time_scheduled=schedule_time_scheduled,
-            defined_tags={
-                "foo-namespace.bar-key": "value",
-            },
-            description=schedule_description,
-            freeform_tags={
-                "bar-key": "value",
-            },
-            output_file_format=schedule_output_file_format,
-            query_properties={
-                "date_range": {
-                    "date_range_type": schedule_query_properties_date_range_date_range_type,
-                    "dynamic_date_range_type": schedule_query_properties_date_range_dynamic_date_range_type,
-                    "time_usage_ended": schedule_query_properties_date_range_time_usage_ended,
-                    "time_usage_started": schedule_query_properties_date_range_time_usage_started,
+            output_options={
+                "csv": {
+                    "should_split_files": True,
+                    "row_count": 1000,
                 },
-                "granularity": schedule_query_properties_granularity,
-                "compartment_depth": schedule_query_properties_compartment_depth,
-                "filter": schedule_query_properties_filter,
-                "group_bies": schedule_query_properties_group_by,
-                "group_by_tags": [{
-                    "key": schedule_query_properties_group_by_tag_key,
-                    "namespace": schedule_query_properties_group_by_tag_namespace,
-                    "value": schedule_query_properties_group_by_tag_value,
-                }],
-                "is_aggregate_by_time": schedule_query_properties_is_aggregate_by_time,
-                "query_type": schedule_query_properties_query_type,
-            },
-            saved_report_id=test_report["id"])
+            })
+        ```
+
+        ### One-time invoice reconciliation
+
+        Set `var.invoice_id` to the billing invoice OCID. Invoice reconciliation schedules
+        must not specify `query_properties` or `saved_report_id`. For a recurring invoice
+        schedule, change `schedule_recurrences` to `"EVERY_INVOICE"` and omit `invoice_id`.
+        Supply `time_scheduled` as an RFC 3339 timestamp in both examples.
+
+        ```python
+        import pulumi
+        import pulumi_oci as oci
+
+        invoice_reconciliation = oci.meteringcomputation.Schedule("invoice_reconciliation",
+            compartment_id=compartment_id,
+            name=invoice_schedule_name,
+            report_type="INVOICE_RECONCILIATION",
+            schedule_recurrences="ONETIME",
+            invoice_id=invoice_id,
+            time_scheduled=schedule_time_scheduled,
+            output_file_format="PARQUET",
+            result_location={
+                "bucket": schedule_result_location_bucket,
+                "location_type": "OBJECT_STORAGE",
+                "namespace": schedule_result_location_namespace,
+                "region": schedule_result_location_region,
+            })
         ```
 
         ## Import
@@ -548,12 +700,16 @@ class Schedule(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] description: (Updatable) The description of the schedule.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"bar-key": "value"}`
+        :param pulumi.Input[_builtins.str] invoice_id: The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
         :param pulumi.Input[_builtins.str] name: The unique name of the user-created schedule.
         :param pulumi.Input[_builtins.str] output_file_format: (Updatable) Specifies the supported output file format.
+        :param pulumi.Input[Union['ScheduleOutputOptionsArgs', 'ScheduleOutputOptionsArgsDict', 'outputs.ScheduleOutputOptions']] output_options: (Updatable) Optional output settings, scoped to the selected output file format.
         :param pulumi.Input[Union['ScheduleQueryPropertiesArgs', 'ScheduleQueryPropertiesArgsDict', 'outputs.ScheduleQueryProperties']] query_properties: The query properties.
-        :param pulumi.Input[Union['ScheduleResultLocationArgs', 'ScheduleResultLocationArgsDict', 'outputs.ScheduleResultLocation']] result_location: (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
-        :param pulumi.Input[_builtins.str] saved_report_id: The saved report ID which can also be used to generate a query.
-        :param pulumi.Input[_builtins.str] schedule_recurrences: Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+        :param pulumi.Input[_builtins.str] report_type: (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+        :param pulumi.Input[Union['ScheduleResultLocationArgs', 'ScheduleResultLocationArgsDict', 'outputs.ScheduleResultLocation']] result_location: (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
+        :param pulumi.Input[_builtins.str] saved_report_id: The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
+        :param pulumi.Input[_builtins.str] schedule_recurrences: Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
+        :param pulumi.Input[_builtins.str] time_schedule_ended: (Updatable) The date and time after which no new scheduled runs are created.
         :param pulumi.Input[_builtins.str] time_scheduled: The date and time of the first time job execution.
                
                ** IMPORTANT **
@@ -575,6 +731,12 @@ class Schedule(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Cost Analysis with an inline query
+
+        This example uses `query_properties`. To use a saved Cost Analysis report instead,
+        replace the entire `query_properties` block with `saved_report_id = var.saved_report_id`;
+        do not specify both. Cost Analysis schedules must not specify `invoice_id`.
+
         ```python
         import pulumi
         import pulumi_oci as oci
@@ -582,42 +744,56 @@ class Schedule(pulumi.CustomResource):
         test_schedule = oci.meteringcomputation.Schedule("test_schedule",
             compartment_id=compartment_id,
             name=schedule_name,
+            report_type="COST_ANALYSIS",
+            schedule_recurrences="DAILY",
+            time_scheduled=schedule_time_scheduled,
+            output_file_format="CSV",
+            query_properties={
+                "granularity": "DAILY",
+                "date_range": {
+                    "date_range_type": "DYNAMIC",
+                    "dynamic_date_range_type": "LAST_7_DAYS",
+                },
+            },
             result_location={
                 "bucket": schedule_result_location_bucket,
-                "location_type": schedule_result_location_location_type,
+                "location_type": "OBJECT_STORAGE",
                 "namespace": schedule_result_location_namespace,
                 "region": schedule_result_location_region,
             },
-            schedule_recurrences=schedule_schedule_recurrences,
-            time_scheduled=schedule_time_scheduled,
-            defined_tags={
-                "foo-namespace.bar-key": "value",
-            },
-            description=schedule_description,
-            freeform_tags={
-                "bar-key": "value",
-            },
-            output_file_format=schedule_output_file_format,
-            query_properties={
-                "date_range": {
-                    "date_range_type": schedule_query_properties_date_range_date_range_type,
-                    "dynamic_date_range_type": schedule_query_properties_date_range_dynamic_date_range_type,
-                    "time_usage_ended": schedule_query_properties_date_range_time_usage_ended,
-                    "time_usage_started": schedule_query_properties_date_range_time_usage_started,
+            output_options={
+                "csv": {
+                    "should_split_files": True,
+                    "row_count": 1000,
                 },
-                "granularity": schedule_query_properties_granularity,
-                "compartment_depth": schedule_query_properties_compartment_depth,
-                "filter": schedule_query_properties_filter,
-                "group_bies": schedule_query_properties_group_by,
-                "group_by_tags": [{
-                    "key": schedule_query_properties_group_by_tag_key,
-                    "namespace": schedule_query_properties_group_by_tag_namespace,
-                    "value": schedule_query_properties_group_by_tag_value,
-                }],
-                "is_aggregate_by_time": schedule_query_properties_is_aggregate_by_time,
-                "query_type": schedule_query_properties_query_type,
-            },
-            saved_report_id=test_report["id"])
+            })
+        ```
+
+        ### One-time invoice reconciliation
+
+        Set `var.invoice_id` to the billing invoice OCID. Invoice reconciliation schedules
+        must not specify `query_properties` or `saved_report_id`. For a recurring invoice
+        schedule, change `schedule_recurrences` to `"EVERY_INVOICE"` and omit `invoice_id`.
+        Supply `time_scheduled` as an RFC 3339 timestamp in both examples.
+
+        ```python
+        import pulumi
+        import pulumi_oci as oci
+
+        invoice_reconciliation = oci.meteringcomputation.Schedule("invoice_reconciliation",
+            compartment_id=compartment_id,
+            name=invoice_schedule_name,
+            report_type="INVOICE_RECONCILIATION",
+            schedule_recurrences="ONETIME",
+            invoice_id=invoice_id,
+            time_scheduled=schedule_time_scheduled,
+            output_file_format="PARQUET",
+            result_location={
+                "bucket": schedule_result_location_bucket,
+                "location_type": "OBJECT_STORAGE",
+                "namespace": schedule_result_location_namespace,
+                "region": schedule_result_location_region,
+            })
         ```
 
         ## Import
@@ -648,12 +824,16 @@ class Schedule(pulumi.CustomResource):
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 invoice_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  output_file_format: pulumi.Input[Optional[_builtins.str]] = None,
+                 output_options: pulumi.Input[Optional[Union['ScheduleOutputOptionsArgs', 'ScheduleOutputOptionsArgsDict', 'outputs.ScheduleOutputOptions']]] = None,
                  query_properties: pulumi.Input[Optional[Union['ScheduleQueryPropertiesArgs', 'ScheduleQueryPropertiesArgsDict', 'outputs.ScheduleQueryProperties']]] = None,
+                 report_type: pulumi.Input[Optional[_builtins.str]] = None,
                  result_location: pulumi.Input[Optional[Union['ScheduleResultLocationArgs', 'ScheduleResultLocationArgsDict', 'outputs.ScheduleResultLocation']]] = None,
                  saved_report_id: pulumi.Input[Optional[_builtins.str]] = None,
                  schedule_recurrences: pulumi.Input[Optional[_builtins.str]] = None,
+                 time_schedule_ended: pulumi.Input[Optional[_builtins.str]] = None,
                  time_scheduled: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -670,9 +850,12 @@ class Schedule(pulumi.CustomResource):
             __props__.__dict__["defined_tags"] = defined_tags
             __props__.__dict__["description"] = description
             __props__.__dict__["freeform_tags"] = freeform_tags
+            __props__.__dict__["invoice_id"] = invoice_id
             __props__.__dict__["name"] = name
             __props__.__dict__["output_file_format"] = output_file_format
+            __props__.__dict__["output_options"] = output_options
             __props__.__dict__["query_properties"] = query_properties
+            __props__.__dict__["report_type"] = report_type
             if result_location is None and not opts.urn:
                 raise TypeError("Missing required property 'result_location'")
             __props__.__dict__["result_location"] = result_location
@@ -680,6 +863,7 @@ class Schedule(pulumi.CustomResource):
             if schedule_recurrences is None and not opts.urn:
                 raise TypeError("Missing required property 'schedule_recurrences'")
             __props__.__dict__["schedule_recurrences"] = schedule_recurrences
+            __props__.__dict__["time_schedule_ended"] = time_schedule_ended
             if time_scheduled is None and not opts.urn:
                 raise TypeError("Missing required property 'time_scheduled'")
             __props__.__dict__["time_scheduled"] = time_scheduled
@@ -701,9 +885,12 @@ class Schedule(pulumi.CustomResource):
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            invoice_id: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             output_file_format: pulumi.Input[Optional[_builtins.str]] = None,
+            output_options: pulumi.Input[Optional[Union['ScheduleOutputOptionsArgs', 'ScheduleOutputOptionsArgsDict', 'outputs.ScheduleOutputOptions']]] = None,
             query_properties: pulumi.Input[Optional[Union['ScheduleQueryPropertiesArgs', 'ScheduleQueryPropertiesArgsDict', 'outputs.ScheduleQueryProperties']]] = None,
+            report_type: pulumi.Input[Optional[_builtins.str]] = None,
             result_location: pulumi.Input[Optional[Union['ScheduleResultLocationArgs', 'ScheduleResultLocationArgsDict', 'outputs.ScheduleResultLocation']]] = None,
             saved_report_id: pulumi.Input[Optional[_builtins.str]] = None,
             schedule_recurrences: pulumi.Input[Optional[_builtins.str]] = None,
@@ -711,6 +898,7 @@ class Schedule(pulumi.CustomResource):
             system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             time_created: pulumi.Input[Optional[_builtins.str]] = None,
             time_next_run: pulumi.Input[Optional[_builtins.str]] = None,
+            time_schedule_ended: pulumi.Input[Optional[_builtins.str]] = None,
             time_scheduled: pulumi.Input[Optional[_builtins.str]] = None) -> 'Schedule':
         """
         Get an existing Schedule resource's state with the given name, id, and optional extra
@@ -723,16 +911,20 @@ class Schedule(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] description: (Updatable) The description of the schedule.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"bar-key": "value"}`
+        :param pulumi.Input[_builtins.str] invoice_id: The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
         :param pulumi.Input[_builtins.str] name: The unique name of the user-created schedule.
         :param pulumi.Input[_builtins.str] output_file_format: (Updatable) Specifies the supported output file format.
+        :param pulumi.Input[Union['ScheduleOutputOptionsArgs', 'ScheduleOutputOptionsArgsDict', 'outputs.ScheduleOutputOptions']] output_options: (Updatable) Optional output settings, scoped to the selected output file format.
         :param pulumi.Input[Union['ScheduleQueryPropertiesArgs', 'ScheduleQueryPropertiesArgsDict', 'outputs.ScheduleQueryProperties']] query_properties: The query properties.
-        :param pulumi.Input[Union['ScheduleResultLocationArgs', 'ScheduleResultLocationArgsDict', 'outputs.ScheduleResultLocation']] result_location: (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
-        :param pulumi.Input[_builtins.str] saved_report_id: The saved report ID which can also be used to generate a query.
-        :param pulumi.Input[_builtins.str] schedule_recurrences: Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+        :param pulumi.Input[_builtins.str] report_type: (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+        :param pulumi.Input[Union['ScheduleResultLocationArgs', 'ScheduleResultLocationArgsDict', 'outputs.ScheduleResultLocation']] result_location: (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
+        :param pulumi.Input[_builtins.str] saved_report_id: The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
+        :param pulumi.Input[_builtins.str] schedule_recurrences: Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
         :param pulumi.Input[_builtins.str] state: The schedule lifecycle state.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: Usage of system tag keys. These predefined keys are scoped to namespaces. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param pulumi.Input[_builtins.str] time_created: The date and time the schedule was created.
         :param pulumi.Input[_builtins.str] time_next_run: The date and time of the next job execution.
+        :param pulumi.Input[_builtins.str] time_schedule_ended: (Updatable) The date and time after which no new scheduled runs are created.
         :param pulumi.Input[_builtins.str] time_scheduled: The date and time of the first time job execution.
                
                ** IMPORTANT **
@@ -746,9 +938,12 @@ class Schedule(pulumi.CustomResource):
         __props__.__dict__["defined_tags"] = defined_tags
         __props__.__dict__["description"] = description
         __props__.__dict__["freeform_tags"] = freeform_tags
+        __props__.__dict__["invoice_id"] = invoice_id
         __props__.__dict__["name"] = name
         __props__.__dict__["output_file_format"] = output_file_format
+        __props__.__dict__["output_options"] = output_options
         __props__.__dict__["query_properties"] = query_properties
+        __props__.__dict__["report_type"] = report_type
         __props__.__dict__["result_location"] = result_location
         __props__.__dict__["saved_report_id"] = saved_report_id
         __props__.__dict__["schedule_recurrences"] = schedule_recurrences
@@ -756,6 +951,7 @@ class Schedule(pulumi.CustomResource):
         __props__.__dict__["system_tags"] = system_tags
         __props__.__dict__["time_created"] = time_created
         __props__.__dict__["time_next_run"] = time_next_run
+        __props__.__dict__["time_schedule_ended"] = time_schedule_ended
         __props__.__dict__["time_scheduled"] = time_scheduled
         return Schedule(resource_name, opts=opts, __props__=__props__)
 
@@ -766,9 +962,12 @@ class Schedule(pulumi.CustomResource):
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            invoice_id: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             output_file_format: pulumi.Input[Optional[_builtins.str]] = None,
+            output_options: pulumi.Input[Optional[Union['ScheduleOutputOptionsArgs', 'ScheduleOutputOptionsArgsDict', 'outputs.ScheduleOutputOptions']]] = None,
             query_properties: pulumi.Input[Optional[Union['ScheduleQueryPropertiesArgs', 'ScheduleQueryPropertiesArgsDict', 'outputs.ScheduleQueryProperties']]] = None,
+            report_type: pulumi.Input[Optional[_builtins.str]] = None,
             result_location: pulumi.Input[Optional[Union['ScheduleResultLocationArgs', 'ScheduleResultLocationArgsDict', 'outputs.ScheduleResultLocation']]] = None,
             saved_report_id: pulumi.Input[Optional[_builtins.str]] = None,
             schedule_recurrences: pulumi.Input[Optional[_builtins.str]] = None,
@@ -776,15 +975,19 @@ class Schedule(pulumi.CustomResource):
             system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             time_created: pulumi.Input[Optional[_builtins.str]] = None,
             time_next_run: pulumi.Input[Optional[_builtins.str]] = None,
+            time_schedule_ended: pulumi.Input[Optional[_builtins.str]] = None,
             time_scheduled: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["compartmentId"] = compartment_id
         __props__["definedTags"] = defined_tags
         __props__["description"] = description
         __props__["freeformTags"] = freeform_tags
+        __props__["invoiceId"] = invoice_id
         __props__["name"] = name
         __props__["outputFileFormat"] = output_file_format
+        __props__["outputOptions"] = output_options
         __props__["queryProperties"] = query_properties
+        __props__["reportType"] = report_type
         __props__["resultLocation"] = result_location
         __props__["savedReportId"] = saved_report_id
         __props__["scheduleRecurrences"] = schedule_recurrences
@@ -792,6 +995,7 @@ class Schedule(pulumi.CustomResource):
         __props__["systemTags"] = system_tags
         __props__["timeCreated"] = time_created
         __props__["timeNextRun"] = time_next_run
+        __props__["timeScheduleEnded"] = time_schedule_ended
         __props__["timeScheduled"] = time_scheduled
         return pulumi.runtime.exists_resource(None, 'oci:MeteringComputation/schedule:Schedule', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -828,6 +1032,14 @@ class Schedule(pulumi.CustomResource):
         return pulumi.get(self, "freeform_tags")
 
     @_builtins.property
+    @pulumi.getter(name="invoiceId")
+    def invoice_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+        """
+        return pulumi.get(self, "invoice_id")
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
@@ -844,6 +1056,14 @@ class Schedule(pulumi.CustomResource):
         return pulumi.get(self, "output_file_format")
 
     @_builtins.property
+    @pulumi.getter(name="outputOptions")
+    def output_options(self) -> pulumi.Output['outputs.ScheduleOutputOptions']:
+        """
+        (Updatable) Optional output settings, scoped to the selected output file format.
+        """
+        return pulumi.get(self, "output_options")
+
+    @_builtins.property
     @pulumi.getter(name="queryProperties")
     def query_properties(self) -> pulumi.Output['outputs.ScheduleQueryProperties']:
         """
@@ -852,10 +1072,18 @@ class Schedule(pulumi.CustomResource):
         return pulumi.get(self, "query_properties")
 
     @_builtins.property
+    @pulumi.getter(name="reportType")
+    def report_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+        """
+        return pulumi.get(self, "report_type")
+
+    @_builtins.property
     @pulumi.getter(name="resultLocation")
     def result_location(self) -> pulumi.Output['outputs.ScheduleResultLocation']:
         """
-        (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+        (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
         """
         return pulumi.get(self, "result_location")
 
@@ -863,7 +1091,7 @@ class Schedule(pulumi.CustomResource):
     @pulumi.getter(name="savedReportId")
     def saved_report_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The saved report ID which can also be used to generate a query.
+        The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
         """
         return pulumi.get(self, "saved_report_id")
 
@@ -871,7 +1099,7 @@ class Schedule(pulumi.CustomResource):
     @pulumi.getter(name="scheduleRecurrences")
     def schedule_recurrences(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+        Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
         """
         return pulumi.get(self, "schedule_recurrences")
 
@@ -906,6 +1134,14 @@ class Schedule(pulumi.CustomResource):
         The date and time of the next job execution.
         """
         return pulumi.get(self, "time_next_run")
+
+    @_builtins.property
+    @pulumi.getter(name="timeScheduleEnded")
+    def time_schedule_ended(self) -> pulumi.Output[_builtins.str]:
+        """
+        (Updatable) The date and time after which no new scheduled runs are created.
+        """
+        return pulumi.get(self, "time_schedule_ended")
 
     @_builtins.property
     @pulumi.getter(name="timeScheduled")

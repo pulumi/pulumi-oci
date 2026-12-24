@@ -22,6 +22,8 @@ public final class NetworkFirewallPolicySecurityRulePosition {
      * ** IMPORTANT **
      * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
      * 
+     * Set `inspectionProfiles = []` to remove the attached URL filtering profile. At most one profile can be attached. Omitting this computed optional attribute preserves the existing attachment.
+     * 
      */
     private @Nullable String beforeRule;
 
@@ -38,6 +40,8 @@ public final class NetworkFirewallPolicySecurityRulePosition {
      * 
      * ** IMPORTANT **
      * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * 
+     * Set `inspectionProfiles = []` to remove the attached URL filtering profile. At most one profile can be attached. Omitting this computed optional attribute preserves the existing attachment.
      * 
      */
     public Optional<String> beforeRule() {

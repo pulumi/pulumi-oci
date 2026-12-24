@@ -14,6 +14,14 @@ namespace Pulumi.Oci.Oci.Outputs
     public sealed class DifStackAidataplatform
     {
         /// <summary>
+        /// Lakehouse Configuration for enabling AI features in AIDP instance.
+        /// </summary>
+        public readonly Outputs.DifStackAidataplatformAlhConfiguration? AlhConfiguration;
+        /// <summary>
+        /// Catalogs to configure during artifact deployment.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.DifStackAidataplatformCatalog> Catalogs;
+        /// <summary>
         /// A default workspace will be created with this name.
         /// </summary>
         public readonly string DefaultWorkspaceName;
@@ -21,15 +29,35 @@ namespace Pulumi.Oci.Oci.Outputs
         /// Identifier for AIDP instance to be provisioned.
         /// </summary>
         public readonly string InstanceId;
+        /// <summary>
+        /// Object Storage path to the AIDP deployment manifest.
+        /// </summary>
+        public readonly string? ManifestObjectStoragePath;
+        /// <summary>
+        /// Workspaces to create or update during artifact deployment.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.DifStackAidataplatformWorkspace> Workspaces;
 
         [OutputConstructor]
         private DifStackAidataplatform(
+            Outputs.DifStackAidataplatformAlhConfiguration? alhConfiguration,
+
+            ImmutableArray<Outputs.DifStackAidataplatformCatalog> catalogs,
+
             string defaultWorkspaceName,
 
-            string instanceId)
+            string instanceId,
+
+            string? manifestObjectStoragePath,
+
+            ImmutableArray<Outputs.DifStackAidataplatformWorkspace> workspaces)
         {
+            AlhConfiguration = alhConfiguration;
+            Catalogs = catalogs;
             DefaultWorkspaceName = defaultWorkspaceName;
             InstanceId = instanceId;
+            ManifestObjectStoragePath = manifestObjectStoragePath;
+            Workspaces = workspaces;
         }
     }
 }

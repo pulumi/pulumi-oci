@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetDifStackDataflowDriverShapeConfig {
     /**
-     * @return The amount of memory used for the driver or executors.
+     * @return Memory in GBs for flexible node shapes.
      * 
      */
     private Integer memoryInGbs;
     /**
-     * @return The total number of OCPUs used for the driver or executors. See here for details.
+     * @return Number of OCPUs for flexible node shapes.
      * 
      */
     private Integer ocpus;
 
     private GetDifStackDataflowDriverShapeConfig() {}
     /**
-     * @return The amount of memory used for the driver or executors.
+     * @return Memory in GBs for flexible node shapes.
      * 
      */
     public Integer memoryInGbs() {
         return this.memoryInGbs;
     }
     /**
-     * @return The total number of OCPUs used for the driver or executors. See here for details.
+     * @return Number of OCPUs for flexible node shapes.
      * 
      */
     public Integer ocpus() {

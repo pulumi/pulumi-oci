@@ -46,6 +46,10 @@ export interface GetOccmDemandSignalResult {
      */
     readonly compartmentId: string;
     /**
+     * The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+     */
+    readonly creationSource: string;
+    /**
      * Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
      */
     readonly definedTags: {[key: string]: string};
@@ -70,6 +74,10 @@ export interface GetOccmDemandSignalResult {
      */
     readonly lifecycleDetails: string;
     readonly occmDemandSignalId: string;
+    /**
+     * Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+     */
+    readonly serialNumber: string;
     /**
      * The current lifecycle state of the resource.
      */

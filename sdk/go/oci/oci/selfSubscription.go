@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -26,7 +26,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/oci"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/oci"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -38,26 +38,26 @@ import (
 //				ProductId:     pulumi.Any(testProduct.Id),
 //				SellerId:      pulumi.Any(testSeller.Id),
 //				SubscriptionDetails: &oci.SelfSubscriptionSubscriptionDetailsArgs{
-//					BillingDetails: oci.SelfSubscriptionSubscriptionDetailsBillingDetailsArgs{
-//						map[string]interface{}{
-//							"billingModel": subscriptionSubscriptionDetailsBillingDetailsBillingModel,
-//							"meters": []map[string]interface{}{
-//								map[string]interface{}{
-//									"name":           subscriptionSubscriptionDetailsBillingDetailsMetersName,
-//									"rateAllocation": subscriptionSubscriptionDetailsBillingDetailsMetersRateAllocation,
-//									"extendedMetadatas": []map[string]interface{}{
-//										map[string]interface{}{
-//											"key":   subscriptionSubscriptionDetailsBillingDetailsMetersExtendedMetadataKey,
-//											"value": subscriptionSubscriptionDetailsBillingDetailsMetersExtendedMetadataValue,
+//					BillingDetails: oci.SelfSubscriptionSubscriptionDetailsBillingDetailArray{
+//						&oci.SelfSubscriptionSubscriptionDetailsBillingDetailArgs{
+//							BillingModel: pulumi.Any(subscriptionSubscriptionDetailsBillingDetailsBillingModel),
+//							Meters: oci.SelfSubscriptionSubscriptionDetailsBillingDetailMeterArray{
+//								&oci.SelfSubscriptionSubscriptionDetailsBillingDetailMeterArgs{
+//									Name:           pulumi.Any(subscriptionSubscriptionDetailsBillingDetailsMetersName),
+//									RateAllocation: pulumi.Any(subscriptionSubscriptionDetailsBillingDetailsMetersRateAllocation),
+//									ExtendedMetadatas: oci.SelfSubscriptionSubscriptionDetailsBillingDetailMeterExtendedMetadataArray{
+//										&oci.SelfSubscriptionSubscriptionDetailsBillingDetailMeterExtendedMetadataArgs{
+//											Key:   pulumi.Any(subscriptionSubscriptionDetailsBillingDetailsMetersExtendedMetadataKey),
+//											Value: pulumi.Any(subscriptionSubscriptionDetailsBillingDetailsMetersExtendedMetadataValue),
 //										},
 //									},
 //								},
 //							},
-//							"metricType":     subscriptionSubscriptionDetailsBillingDetailsMetricType,
-//							"pricingPlanKey": subscriptionSubscriptionDetailsBillingDetailsPricingPlanKey,
-//							"rateAllocation": subscriptionSubscriptionDetailsBillingDetailsRateAllocation,
-//							"sku":            subscriptionSubscriptionDetailsBillingDetailsSku,
-//							"hasGovSku":      subscriptionSubscriptionDetailsBillingDetailsHasGovSku,
+//							MetricType:     pulumi.Any(subscriptionSubscriptionDetailsBillingDetailsMetricType),
+//							PricingPlanKey: pulumi.Any(subscriptionSubscriptionDetailsBillingDetailsPricingPlanKey),
+//							RateAllocation: pulumi.Any(subscriptionSubscriptionDetailsBillingDetailsRateAllocation),
+//							Sku:            pulumi.Any(subscriptionSubscriptionDetailsBillingDetailsSku),
+//							HasGovSku:      pulumi.Any(subscriptionSubscriptionDetailsBillingDetailsHasGovSku),
 //						},
 //					},
 //					PartnerRegistrationUrl: pulumi.Any(subscriptionSubscriptionDetailsPartnerRegistrationUrl),

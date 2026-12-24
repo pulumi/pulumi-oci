@@ -33,6 +33,9 @@ import * as utilities from "../utilities";
  *     networkFirewallPolicyId: testNetworkFirewallPolicy.id,
  *     description: networkFirewallPolicySecurityRuleDescription,
  *     inspection: networkFirewallPolicySecurityRuleInspection,
+ *     inspectionProfiles: {
+ *         urlFilteringProfileName: testNetworkFirewallPolicyProfileUrlFiltering.name,
+ *     },
  *     positions: [{
  *         afterRule: networkFirewallPolicySecurityRulePositionAfterRule,
  *         beforeRule: networkFirewallPolicySecurityRulePositionBeforeRule,
@@ -110,6 +113,10 @@ export class NetworkFirewallPolicySecurityRule extends pulumi.CustomResource {
      */
     declare public readonly inspection: pulumi.Output<string | undefined>;
     /**
+     * (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+     */
+    declare public readonly inspectionProfiles: pulumi.Output<outputs.NetworkFirewall.NetworkFirewallPolicySecurityRuleInspectionProfiles>;
+    /**
      * Name for the Security rule, must be unique within the policy.
      */
     declare public readonly name: pulumi.Output<string>;
@@ -144,6 +151,7 @@ export class NetworkFirewallPolicySecurityRule extends pulumi.CustomResource {
             resourceInputs["condition"] = state?.condition;
             resourceInputs["description"] = state?.description;
             resourceInputs["inspection"] = state?.inspection;
+            resourceInputs["inspectionProfiles"] = state?.inspectionProfiles;
             resourceInputs["name"] = state?.name;
             resourceInputs["networkFirewallPolicyId"] = state?.networkFirewallPolicyId;
             resourceInputs["parentResourceId"] = state?.parentResourceId;
@@ -164,6 +172,7 @@ export class NetworkFirewallPolicySecurityRule extends pulumi.CustomResource {
             resourceInputs["condition"] = args?.condition;
             resourceInputs["description"] = args?.description;
             resourceInputs["inspection"] = args?.inspection;
+            resourceInputs["inspectionProfiles"] = args?.inspectionProfiles;
             resourceInputs["name"] = args?.name;
             resourceInputs["networkFirewallPolicyId"] = args?.networkFirewallPolicyId;
             resourceInputs["positions"] = args?.positions;
@@ -201,6 +210,10 @@ export interface NetworkFirewallPolicySecurityRuleState {
      * * INTRUSION_PREVENTION - Intrusion detection and prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
      */
     inspection?: pulumi.Input<string | undefined>;
+    /**
+     * (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+     */
+    inspectionProfiles?: pulumi.Input<inputs.NetworkFirewall.NetworkFirewallPolicySecurityRuleInspectionProfiles | undefined>;
     /**
      * Name for the Security rule, must be unique within the policy.
      */
@@ -246,6 +259,10 @@ export interface NetworkFirewallPolicySecurityRuleArgs {
      * * INTRUSION_PREVENTION - Intrusion detection and prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
      */
     inspection?: pulumi.Input<string | undefined>;
+    /**
+     * (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+     */
+    inspectionProfiles?: pulumi.Input<inputs.NetworkFirewall.NetworkFirewallPolicySecurityRuleInspectionProfiles | undefined>;
     /**
      * Name for the Security rule, must be unique within the policy.
      */

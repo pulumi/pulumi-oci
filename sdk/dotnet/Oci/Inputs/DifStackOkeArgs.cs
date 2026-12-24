@@ -13,10 +13,16 @@ namespace Pulumi.Oci.Oci.Inputs
     public sealed class DifStackOkeArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// OCID of existing OKE cluster.
+        /// Helm deployment action (`CREATE` or `DELETE`). Required when `HelmChartDetails` is provided; omit both for a non-Helm deployment.
         /// </summary>
-        [Input("clusterId", required: true)]
-        public Input<string> ClusterId { get; set; } = null!;
+        [Input("action")]
+        public Input<string>? Action { get; set; }
+
+        /// <summary>
+        /// OCID of existing OKE cluster. Required when NewOkeDetails is not provided.
+        /// </summary>
+        [Input("clusterId")]
+        public Input<string>? ClusterId { get; set; }
 
         [Input("componentValueOverrides")]
         private InputList<Inputs.DifStackOkeComponentValueOverrideArgs>? _componentValueOverrides;
@@ -28,6 +34,18 @@ namespace Pulumi.Oci.Oci.Inputs
         {
             get => _componentValueOverrides ?? (_componentValueOverrides = new InputList<Inputs.DifStackOkeComponentValueOverrideArgs>());
             set => _componentValueOverrides = value;
+        }
+
+        [Input("helmChartDetails")]
+        private InputList<Inputs.DifStackOkeHelmChartDetailArgs>? _helmChartDetails;
+
+        /// <summary>
+        /// Independent Helm releases. Required when `Action` is provided. Release names must be unique.
+        /// </summary>
+        public InputList<Inputs.DifStackOkeHelmChartDetailArgs> HelmChartDetails
+        {
+            get => _helmChartDetails ?? (_helmChartDetails = new InputList<Inputs.DifStackOkeHelmChartDetailArgs>());
+            set => _helmChartDetails = value;
         }
 
         /// <summary>
@@ -47,6 +65,12 @@ namespace Pulumi.Oci.Oci.Inputs
         /// </summary>
         [Input("namespaceName", required: true)]
         public Input<string> NamespaceName { get; set; } = null!;
+
+        /// <summary>
+        /// (Updatable) Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+        /// </summary>
+        [Input("newOkeDetails")]
+        public Input<Inputs.DifStackOkeNewOkeDetailsArgs>? NewOkeDetails { get; set; }
 
         [Input("secrets")]
         private InputList<Inputs.DifStackOkeSecretArgs>? _secrets;

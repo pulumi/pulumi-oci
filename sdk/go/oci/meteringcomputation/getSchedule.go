@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/meteringcomputation"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/meteringcomputation"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -66,20 +66,26 @@ type LookupScheduleResult struct {
 	Description string `pulumi:"description"`
 	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"bar-key": "value"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
-	// The OCID representing a unique shedule.
+	// The OCID representing a unique schedule.
 	Id string `pulumi:"id"`
+	// The OCID of the billing invoice associated with this schedule. Populated only for INVOICE_RECONCILIATION schedules with ONETIME recurrence.
+	InvoiceId string `pulumi:"invoiceId"`
 	// The unique name of the schedule created by the user.
 	Name string `pulumi:"name"`
 	// Specifies the supported output file format.
 	OutputFileFormat string `pulumi:"outputFileFormat"`
+	// Optional output settings, scoped to the selected output file format.
+	OutputOptions []GetScheduleOutputOption `pulumi:"outputOptions"`
 	// The query properties.
 	QueryProperties []GetScheduleQueryProperty `pulumi:"queryProperties"`
-	// The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+	// The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+	ReportType string `pulumi:"reportType"`
+	// The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
 	ResultLocations []GetScheduleResultLocation `pulumi:"resultLocations"`
-	// The saved report ID which can also be used to generate a query.
+	// The identifier of the saved Cost Analysis report used by this schedule. Populated only for schedules created using a saved report.
 	SavedReportId string `pulumi:"savedReportId"`
 	ScheduleId    string `pulumi:"scheduleId"`
-	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
 	ScheduleRecurrences string `pulumi:"scheduleRecurrences"`
 	// The schedule lifecycle state.
 	State string `pulumi:"state"`
@@ -89,6 +95,8 @@ type LookupScheduleResult struct {
 	TimeCreated string `pulumi:"timeCreated"`
 	// The date and time of the next job execution.
 	TimeNextRun string `pulumi:"timeNextRun"`
+	// The date and time after which no new scheduled runs are created. Defaults to one year after timeScheduled when omitted.
+	TimeScheduleEnded string `pulumi:"timeScheduleEnded"`
 	// The date and time of the first time job execution.
 	TimeScheduled string `pulumi:"timeScheduled"`
 }
@@ -143,9 +151,14 @@ func (o LookupScheduleResultOutput) FreeformTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupScheduleResult) map[string]string { return v.FreeformTags }).(pulumi.StringMapOutput)
 }
 
-// The OCID representing a unique shedule.
+// The OCID representing a unique schedule.
 func (o LookupScheduleResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupScheduleResult) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The OCID of the billing invoice associated with this schedule. Populated only for INVOICE_RECONCILIATION schedules with ONETIME recurrence.
+func (o LookupScheduleResultOutput) InvoiceId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupScheduleResult) string { return v.InvoiceId }).(pulumi.StringOutput)
 }
 
 // The unique name of the schedule created by the user.
@@ -158,17 +171,27 @@ func (o LookupScheduleResultOutput) OutputFileFormat() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupScheduleResult) string { return v.OutputFileFormat }).(pulumi.StringOutput)
 }
 
+// Optional output settings, scoped to the selected output file format.
+func (o LookupScheduleResultOutput) OutputOptions() GetScheduleOutputOptionArrayOutput {
+	return o.ApplyT(func(v LookupScheduleResult) []GetScheduleOutputOption { return v.OutputOptions }).(GetScheduleOutputOptionArrayOutput)
+}
+
 // The query properties.
 func (o LookupScheduleResultOutput) QueryProperties() GetScheduleQueryPropertyArrayOutput {
 	return o.ApplyT(func(v LookupScheduleResult) []GetScheduleQueryProperty { return v.QueryProperties }).(GetScheduleQueryPropertyArrayOutput)
 }
 
-// The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+// The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+func (o LookupScheduleResultOutput) ReportType() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupScheduleResult) string { return v.ReportType }).(pulumi.StringOutput)
+}
+
+// The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
 func (o LookupScheduleResultOutput) ResultLocations() GetScheduleResultLocationArrayOutput {
 	return o.ApplyT(func(v LookupScheduleResult) []GetScheduleResultLocation { return v.ResultLocations }).(GetScheduleResultLocationArrayOutput)
 }
 
-// The saved report ID which can also be used to generate a query.
+// The identifier of the saved Cost Analysis report used by this schedule. Populated only for schedules created using a saved report.
 func (o LookupScheduleResultOutput) SavedReportId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupScheduleResult) string { return v.SavedReportId }).(pulumi.StringOutput)
 }
@@ -177,7 +200,7 @@ func (o LookupScheduleResultOutput) ScheduleId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupScheduleResult) string { return v.ScheduleId }).(pulumi.StringOutput)
 }
 
-// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
 func (o LookupScheduleResultOutput) ScheduleRecurrences() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupScheduleResult) string { return v.ScheduleRecurrences }).(pulumi.StringOutput)
 }
@@ -200,6 +223,11 @@ func (o LookupScheduleResultOutput) TimeCreated() pulumi.StringOutput {
 // The date and time of the next job execution.
 func (o LookupScheduleResultOutput) TimeNextRun() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupScheduleResult) string { return v.TimeNextRun }).(pulumi.StringOutput)
+}
+
+// The date and time after which no new scheduled runs are created. Defaults to one year after timeScheduled when omitted.
+func (o LookupScheduleResultOutput) TimeScheduleEnded() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupScheduleResult) string { return v.TimeScheduleEnded }).(pulumi.StringOutput)
 }
 
 // The date and time of the first time job execution.

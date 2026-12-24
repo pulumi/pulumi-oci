@@ -535,6 +535,7 @@ class FsuCollection(pulumi.CustomResource):
                     "strategy": fsu_collection_components_fleet_discovery_strategy,
                     "filters": [{
                         "type": fsu_collection_components_fleet_discovery_filters_type,
+                        "custom_exadata_releases": fsu_collection_components_fleet_discovery_filters_custom_exadata_releases,
                         "entity_type": fsu_collection_components_fleet_discovery_filters_entity_type,
                         "exadata_releases": fsu_collection_components_fleet_discovery_filters_exadata_releases,
                         "identifiers": fsu_collection_components_fleet_discovery_filters_identifiers,
@@ -560,6 +561,7 @@ class FsuCollection(pulumi.CustomResource):
                 "strategy": fsu_collection_fleet_discovery_strategy,
                 "filters": [{
                     "type": fsu_collection_fleet_discovery_filters_type,
+                    "custom_exadata_releases": fsu_collection_fleet_discovery_filters_custom_exadata_releases,
                     "entity_type": fsu_collection_fleet_discovery_filters_entity_type,
                     "exadata_releases": fsu_collection_fleet_discovery_filters_exadata_releases,
                     "identifiers": fsu_collection_fleet_discovery_filters_identifiers,
@@ -639,6 +641,7 @@ class FsuCollection(pulumi.CustomResource):
                     "strategy": fsu_collection_components_fleet_discovery_strategy,
                     "filters": [{
                         "type": fsu_collection_components_fleet_discovery_filters_type,
+                        "custom_exadata_releases": fsu_collection_components_fleet_discovery_filters_custom_exadata_releases,
                         "entity_type": fsu_collection_components_fleet_discovery_filters_entity_type,
                         "exadata_releases": fsu_collection_components_fleet_discovery_filters_exadata_releases,
                         "identifiers": fsu_collection_components_fleet_discovery_filters_identifiers,
@@ -664,6 +667,7 @@ class FsuCollection(pulumi.CustomResource):
                 "strategy": fsu_collection_fleet_discovery_strategy,
                 "filters": [{
                     "type": fsu_collection_fleet_discovery_filters_type,
+                    "custom_exadata_releases": fsu_collection_fleet_discovery_filters_custom_exadata_releases,
                     "entity_type": fsu_collection_fleet_discovery_filters_entity_type,
                     "exadata_releases": fsu_collection_fleet_discovery_filters_exadata_releases,
                     "identifiers": fsu_collection_fleet_discovery_filters_identifiers,

@@ -52,6 +52,7 @@ import javax.annotation.Nullable;
  *         var testOccCustomerGroup = new OccCustomerGroup("testOccCustomerGroup", OccCustomerGroupArgs.builder()
  *             .compartmentId(compartmentId)
  *             .displayName(occCustomerGroupDisplayName)
+ *             .config(occCustomerGroupConfig)
  *             .customersLists(OccCustomerGroupCustomersListArgs.builder()
  *                 .displayName(occCustomerGroupCustomersListDisplayName)
  *                 .tenancyId(testTenancy.get("id"))
@@ -94,6 +95,20 @@ public class OccCustomerGroup extends com.pulumi.resources.CustomResource {
      */
     public Output<String> compartmentId() {
         return this.compartmentId;
+    }
+    /**
+     * (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+     * 
+     */
+    @Export(name="config", refs={Map.class,String.class}, tree="[0,1,1]")
+    private Output<Map<String,String>> config;
+
+    /**
+     * @return (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+     * 
+     */
+    public Output<Map<String,String>> config() {
+        return this.config;
     }
     /**
      * A list containing all the customers that belong to this customer group.

@@ -209,7 +209,7 @@ namespace Pulumi.Oci.ContainerEngine
         public readonly ImmutableArray<Outputs.GetClusterOptionResult> Options;
         public readonly bool? ShouldIncludeOidcConfigFile;
         /// <summary>
-        /// The state of the cluster masters.
+        /// The state of the cluster masters. For more information, see [Monitoring Clusters](https://docs.cloud.oracle.com/iaas/Content/ContEng/Tasks/contengmonitoringclusters.htm)
         /// </summary>
         public readonly string State;
         /// <summary>

@@ -16,7 +16,7 @@ public final class GetDifStackDataflowConnectionConnectionDetailDifDependency {
      */
     private String serviceInstanceId;
     /**
-     * @return name of the cloud service
+     * @return Supported service name.
      * 
      */
     private String serviceType;
@@ -30,7 +30,7 @@ public final class GetDifStackDataflowConnectionConnectionDetailDifDependency {
         return this.serviceInstanceId;
     }
     /**
-     * @return name of the cloud service
+     * @return Supported service name.
      * 
      */
     public String serviceType() {

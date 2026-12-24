@@ -18,7 +18,7 @@ public final class GetDifStacksStackCollectionItemDataflowConnection {
      */
     private List<GetDifStacksStackCollectionItemDataflowConnectionConnectionDetail> connectionDetails;
     /**
-     * @return The OCID of the subnet of the GGCS deployment&#39;s private endpoint.
+     * @return OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
      * 
      */
     private String subnetId;
@@ -32,7 +32,7 @@ public final class GetDifStacksStackCollectionItemDataflowConnection {
         return this.connectionDetails;
     }
     /**
-     * @return The OCID of the subnet of the GGCS deployment&#39;s private endpoint.
+     * @return OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
      * 
      */
     public String subnetId() {

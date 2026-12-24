@@ -5,6 +5,7 @@ package com.pulumi.oci.Opensearch.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.Opensearch.outputs.GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig;
 import com.pulumi.oci.Opensearch.outputs.GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemReverseConnectionEndpoint;
 import java.lang.Boolean;
 import java.lang.Integer;
@@ -45,6 +46,11 @@ public final class GetOpensearchClusterPipelinesOpensearchClusterPipelineCollect
      * 
      */
     private String id;
+    /**
+     * @return Specifies logging configuration for the given cluster or pipeline
+     * 
+     */
+    private List<GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig> loggingConfigs;
     /**
      * @return The amount of memory in GB, for each pipeline node.
      * 
@@ -179,6 +185,13 @@ public final class GetOpensearchClusterPipelinesOpensearchClusterPipelineCollect
      */
     public String id() {
         return this.id;
+    }
+    /**
+     * @return Specifies logging configuration for the given cluster or pipeline
+     * 
+     */
+    public List<GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig> loggingConfigs() {
+        return this.loggingConfigs;
     }
     /**
      * @return The amount of memory in GB, for each pipeline node.
@@ -325,6 +338,7 @@ public final class GetOpensearchClusterPipelinesOpensearchClusterPipelineCollect
         private String displayName;
         private Map<String,String> freeformTags;
         private String id;
+        private List<GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig> loggingConfigs;
         private Integer memoryGb;
         private Integer nodeCount;
         private String nodeShape;
@@ -353,6 +367,7 @@ public final class GetOpensearchClusterPipelinesOpensearchClusterPipelineCollect
     	      this.displayName = defaults.displayName;
     	      this.freeformTags = defaults.freeformTags;
     	      this.id = defaults.id;
+    	      this.loggingConfigs = defaults.loggingConfigs;
     	      this.memoryGb = defaults.memoryGb;
     	      this.nodeCount = defaults.nodeCount;
     	      this.nodeShape = defaults.nodeShape;
@@ -421,6 +436,17 @@ public final class GetOpensearchClusterPipelinesOpensearchClusterPipelineCollect
             }
             this.id = id;
             return this;
+        }
+        @CustomType.Setter
+        public Builder loggingConfigs(List<GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig> loggingConfigs) {
+            if (loggingConfigs == null) {
+              throw new MissingRequiredPropertyException("GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItem", "loggingConfigs");
+            }
+            this.loggingConfigs = loggingConfigs;
+            return this;
+        }
+        public Builder loggingConfigs(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig... loggingConfigs) {
+            return loggingConfigs(List.of(loggingConfigs));
         }
         @CustomType.Setter
         public Builder memoryGb(Integer memoryGb) {
@@ -585,6 +611,7 @@ public final class GetOpensearchClusterPipelinesOpensearchClusterPipelineCollect
             _resultValue.displayName = displayName;
             _resultValue.freeformTags = freeformTags;
             _resultValue.id = id;
+            _resultValue.loggingConfigs = loggingConfigs;
             _resultValue.memoryGb = memoryGb;
             _resultValue.nodeCount = nodeCount;
             _resultValue.nodeShape = nodeShape;

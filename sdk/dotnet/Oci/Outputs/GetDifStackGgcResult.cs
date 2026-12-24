@@ -19,7 +19,11 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDifStackGgcConnectionResult> Connections;
         /// <summary>
-        /// ID for the service instance.
+        /// The type of GGCS Deployment.
+        /// </summary>
+        public readonly string DeploymentType;
+        /// <summary>
+        /// Logical identifier of the PostgreSql DB System within the stack.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
@@ -40,10 +44,13 @@ namespace Pulumi.Oci.Oci.Outputs
         public readonly string PublicSubnetId;
         public readonly ImmutableArray<Outputs.GetDifStackGgcSourceResult> Sources;
         /// <summary>
-        /// The OCID of the subnet of the GGCS deployment's private endpoint.
+        /// OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         /// </summary>
         public readonly string SubnetId;
         public readonly ImmutableArray<Outputs.GetDifStackGgcTargetResult> Targets;
+        /// <summary>
+        /// Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetDifStackGgcUserResult> Users;
 
         [OutputConstructor]
@@ -51,6 +58,8 @@ namespace Pulumi.Oci.Oci.Outputs
             string artifactObjectStoragePath,
 
             ImmutableArray<Outputs.GetDifStackGgcConnectionResult> connections,
+
+            string deploymentType,
 
             string instanceId,
 
@@ -72,6 +81,7 @@ namespace Pulumi.Oci.Oci.Outputs
         {
             ArtifactObjectStoragePath = artifactObjectStoragePath;
             Connections = connections;
+            DeploymentType = deploymentType;
             InstanceId = instanceId;
             Ocpu = ocpu;
             OggVersion = oggVersion;

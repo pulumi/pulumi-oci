@@ -665,6 +665,10 @@ class Cluster(pulumi.CustomResource):
                     "freeform_tags": {
                         "Department": "Finance",
                     },
+                    "load_balancer_subnet_sets": [{
+                        "subnet_ids": cluster_options_service_lb_config_load_balancer_subnet_sets_subnet_ids,
+                        "visibility": cluster_options_service_lb_config_load_balancer_subnet_sets_visibility,
+                    }],
                 },
                 "service_lb_subnet_ids": cluster_options_service_lb_subnet_ids,
             },
@@ -793,6 +797,10 @@ class Cluster(pulumi.CustomResource):
                     "freeform_tags": {
                         "Department": "Finance",
                     },
+                    "load_balancer_subnet_sets": [{
+                        "subnet_ids": cluster_options_service_lb_config_load_balancer_subnet_sets_subnet_ids,
+                        "visibility": cluster_options_service_lb_config_load_balancer_subnet_sets_visibility,
+                    }],
                 },
                 "service_lb_subnet_ids": cluster_options_service_lb_subnet_ids,
             },

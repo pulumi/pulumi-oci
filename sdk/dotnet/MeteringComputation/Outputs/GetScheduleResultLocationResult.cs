@@ -14,11 +14,11 @@ namespace Pulumi.Oci.MeteringComputation.Outputs
     public sealed class GetScheduleResultLocationResult
     {
         /// <summary>
-        /// The bucket name where usage or cost CSVs will be uploaded.
+        /// The name of the bucket where generated report files are uploaded.
         /// </summary>
         public readonly string Bucket;
         /// <summary>
-        /// Defines the type of location where the usage or cost CSVs will be stored.
+        /// The type of destination where generated report files are stored.
         /// </summary>
         public readonly string LocationType;
         /// <summary>

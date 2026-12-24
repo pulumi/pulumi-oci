@@ -16,7 +16,7 @@ import java.util.Objects;
 @CustomType
 public final class GetInstallationSitesInstallationSiteCollectionItem {
     /**
-     * @return The approximate count of applications running on this installation
+     * @return The approximate count of applications running on this installation in the last 24 hours.
      * 
      */
     private Integer approximateApplicationCount;
@@ -68,7 +68,7 @@ public final class GetInstallationSitesInstallationSiteCollectionItem {
 
     private GetInstallationSitesInstallationSiteCollectionItem() {}
     /**
-     * @return The approximate count of applications running on this installation
+     * @return The approximate count of applications running on this installation in the last 24 hours.
      * 
      */
     public Integer approximateApplicationCount() {

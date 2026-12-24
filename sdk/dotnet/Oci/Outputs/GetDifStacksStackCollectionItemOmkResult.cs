@@ -23,11 +23,18 @@ namespace Pulumi.Oci.Oci.Outputs
         public readonly string ClusterNamespaceId;
         public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemOmkComponentValueOverrideResult> ComponentValueOverrides;
         /// <summary>
-        /// ID for the service instance.
+        /// Logical identifier of the PostgreSql DB System within the stack.
         /// </summary>
         public readonly string InstanceId;
         public readonly string ManifestObjectStoragePath;
+        /// <summary>
+        /// Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+        /// </summary>
         public readonly string NamespaceName;
+        /// <summary>
+        /// Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemOmkNewOmkDetailResult> NewOmkDetails;
         public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemOmkSecretResult> Secrets;
 
         [OutputConstructor]
@@ -44,6 +51,8 @@ namespace Pulumi.Oci.Oci.Outputs
 
             string namespaceName,
 
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemOmkNewOmkDetailResult> newOmkDetails,
+
             ImmutableArray<Outputs.GetDifStacksStackCollectionItemOmkSecretResult> secrets)
         {
             ClusterId = clusterId;
@@ -52,6 +61,7 @@ namespace Pulumi.Oci.Oci.Outputs
             InstanceId = instanceId;
             ManifestObjectStoragePath = manifestObjectStoragePath;
             NamespaceName = namespaceName;
+            NewOmkDetails = newOmkDetails;
             Secrets = secrets;
         }
     }

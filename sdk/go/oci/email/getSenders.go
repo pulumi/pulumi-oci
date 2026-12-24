@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/email"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/email"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -34,6 +34,7 @@ import (
 //				Domain:        pulumi.StringRef(senderDomain),
 //				EmailAddress:  pulumi.StringRef(senderEmailAddress),
 //				EmailIpPoolId: pulumi.StringRef(testEmailIpPool.Id),
+//				EmailDomainId: pulumi.StringRef(testEmailDomain.Id),
 //				State:         pulumi.StringRef(senderState),
 //			}, nil)
 //			if err != nil {
@@ -62,6 +63,8 @@ type GetSendersArgs struct {
 	Domain *string `pulumi:"domain"`
 	// The email address of the approved sender.
 	EmailAddress *string `pulumi:"emailAddress"`
+	// A filter to only return resources that match the given email domain resource exactly.
+	EmailDomainId *string `pulumi:"emailDomainId"`
 	// A filter to only return resources that match the given IpPool resource exactly.
 	EmailIpPoolId *string            `pulumi:"emailIpPoolId"`
 	Filters       []GetSendersFilter `pulumi:"filters"`
@@ -76,6 +79,8 @@ type GetSendersResult struct {
 	Domain        *string `pulumi:"domain"`
 	// The email address of the sender.
 	EmailAddress *string `pulumi:"emailAddress"`
+	// The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+	EmailDomainId *string `pulumi:"emailDomainId"`
 	// The IpPool [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) used to submit an email by Email Delivery when sent from this sender.
 	EmailIpPoolId *string            `pulumi:"emailIpPoolId"`
 	Filters       []GetSendersFilter `pulumi:"filters"`
@@ -100,6 +105,8 @@ type GetSendersOutputArgs struct {
 	Domain pulumi.StringPtrInput `pulumi:"domain"`
 	// The email address of the approved sender.
 	EmailAddress pulumi.StringPtrInput `pulumi:"emailAddress"`
+	// A filter to only return resources that match the given email domain resource exactly.
+	EmailDomainId pulumi.StringPtrInput `pulumi:"emailDomainId"`
 	// A filter to only return resources that match the given IpPool resource exactly.
 	EmailIpPoolId pulumi.StringPtrInput      `pulumi:"emailIpPoolId"`
 	Filters       GetSendersFilterArrayInput `pulumi:"filters"`
@@ -138,6 +145,11 @@ func (o GetSendersResultOutput) Domain() pulumi.StringPtrOutput {
 // The email address of the sender.
 func (o GetSendersResultOutput) EmailAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSendersResult) *string { return v.EmailAddress }).(pulumi.StringPtrOutput)
+}
+
+// The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+func (o GetSendersResultOutput) EmailDomainId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetSendersResult) *string { return v.EmailDomainId }).(pulumi.StringPtrOutput)
 }
 
 // The IpPool [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) used to submit an email by Email Delivery when sent from this sender.

@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/networkfirewall"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/networkfirewall"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -76,6 +76,8 @@ type LookupNetworkFirewallPolicySecurityRuleResult struct {
 	// * INTRUSION_DETECTION - Intrusion Detection.
 	// * INTRUSION_PREVENTION - Intrusion Detection and Prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
 	Inspection string `pulumi:"inspection"`
+	// Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+	InspectionProfiles []GetNetworkFirewallPolicySecurityRuleInspectionProfile `pulumi:"inspectionProfiles"`
 	// Name for the Security rule, must be unique within the policy.
 	Name                    string `pulumi:"name"`
 	NetworkFirewallPolicyId string `pulumi:"networkFirewallPolicyId"`
@@ -148,6 +150,13 @@ func (o LookupNetworkFirewallPolicySecurityRuleResultOutput) Id() pulumi.StringO
 // * INTRUSION_PREVENTION - Intrusion Detection and Prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
 func (o LookupNetworkFirewallPolicySecurityRuleResultOutput) Inspection() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupNetworkFirewallPolicySecurityRuleResult) string { return v.Inspection }).(pulumi.StringOutput)
+}
+
+// Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+func (o LookupNetworkFirewallPolicySecurityRuleResultOutput) InspectionProfiles() GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput {
+	return o.ApplyT(func(v LookupNetworkFirewallPolicySecurityRuleResult) []GetNetworkFirewallPolicySecurityRuleInspectionProfile {
+		return v.InspectionProfiles
+	}).(GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput)
 }
 
 // Name for the Security rule, must be unique within the policy.

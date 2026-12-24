@@ -14,7 +14,7 @@ namespace Pulumi.Oci.CapacityManagement.Outputs
     public sealed class GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionResult
     {
         /// <summary>
-        /// An array of items containing detailed information about a resource's property dependecies.
+        /// An array of items containing detailed information about a resource's property dependencies.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResult> Items;
 

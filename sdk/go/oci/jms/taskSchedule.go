@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -26,7 +26,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/jms"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/jms"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -73,6 +73,27 @@ import (
 //								ManagedInstanceId:                  pulumi.String("example-managed-instance-ocid"),
 //								SourceJdkVersion:                   pulumi.String("11"),
 //								TargetJdkVersion:                   pulumi.String("21"),
+//							},
+//						},
+//					},
+//					ExportDataTaskRequest: &jms.TaskScheduleTaskDetailsExportDataTaskRequestArgs{
+//						DisplayName:               pulumi.String("Weekly fleet export"),
+//						ExportDuration:            pulumi.String("LAST_30_DAYS"),
+//						ExportResources:           pulumi.String("MANAGED_INSTANCE_JAVA_RUNTIME_APPLICATION_LIBRARY"),
+//						IsCrossRegionAcknowledged: pulumi.Bool(false),
+//						TargetBucketName:          pulumi.Any(exportBucketName),
+//						TargetBucketNamespace:     pulumi.Any(exportBucketNamespace),
+//						TargetBucketRegion:        pulumi.Any(region),
+//						ExportDataFilters: &jms.TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs{
+//							ApplicationLabels: pulumi.StringArray{
+//								pulumi.String("production"),
+//							},
+//							LibraryNameContains: pulumi.StringArray{
+//								pulumi.String("logging"),
+//							},
+//							CvssScoreGreaterThan: pulumi.Float64(7),
+//							VulnerabilityKeyContains: pulumi.StringArray{
+//								pulumi.String("CVE-"),
 //							},
 //						},
 //					},
@@ -147,11 +168,13 @@ import (
 //
 // ## Import
 //
-// TaskSchedules can be imported using the `id`, e.g.
+// TaskSchedules can be imported using the fleet ID and task schedule ID, e.g.
 //
 // ```sh
-// $ pulumi import oci:Jms/taskSchedule:TaskSchedule test_task_schedule "id"
+// $ pulumi import oci:Jms/taskSchedule:TaskSchedule test_task_schedule "fleets/<fleetId>/taskSchedules/<taskScheduleId>"
 // ```
+//
+// The importer also accepts a task schedule ID alone for endpoints that support reads without a fleet ID.
 type TaskSchedule struct {
 	pulumi.CustomResourceState
 

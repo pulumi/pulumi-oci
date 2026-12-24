@@ -5,7 +5,11 @@ package com.pulumi.oci.oci.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.oci.oci.outputs.DifStackServiceDetailAdditionalDetailAssignedConnection;
+import com.pulumi.oci.oci.outputs.DifStackServiceDetailAdditionalDetailConfigSet;
 import com.pulumi.oci.oci.outputs.DifStackServiceDetailAdditionalDetailEndpointDetail;
+import com.pulumi.oci.oci.outputs.DifStackServiceDetailAdditionalDetailHelmRelease;
+import com.pulumi.oci.oci.outputs.DifStackServiceDetailAdditionalDetailNodePool;
+import com.pulumi.oci.oci.outputs.DifStackServiceDetailAdditionalDetailUsersAttached;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -25,10 +29,35 @@ public final class DifStackServiceDetailAdditionalDetail {
      */
     private @Nullable String clusterId;
     /**
+     * @return Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+     * 
+     */
+    private @Nullable List<DifStackServiceDetailAdditionalDetailConfigSet> configSets;
+    /**
      * @return details of all endpoints assigned to cluster
      * 
      */
     private @Nullable List<DifStackServiceDetailAdditionalDetailEndpointDetail> endpointDetails;
+    /**
+     * @return OCID of Enterprise AI private endpoint.
+     * 
+     */
+    private @Nullable String enterpriseAiPrivateEndpointId;
+    /**
+     * @return Helm releases deployed to the OKE cluster.
+     * 
+     */
+    private @Nullable List<DifStackServiceDetailAdditionalDetailHelmRelease> helmReleases;
+    /**
+     * @return OCID of Cluster Config for the Kafka Cluster
+     * 
+     */
+    private @Nullable String kafkaClusterConfigId;
+    /**
+     * @return Owner of the lifecycle management.
+     * 
+     */
+    private @Nullable String managedBy;
     /**
      * @return OCID of model
      * 
@@ -45,15 +74,35 @@ public final class DifStackServiceDetailAdditionalDetail {
      */
     private @Nullable String namespace;
     /**
+     * @return OKE node pools created for the cluster.
+     * 
+     */
+    private @Nullable List<DifStackServiceDetailAdditionalDetailNodePool> nodePools;
+    /**
      * @return region of cluster
      * 
      */
     private @Nullable String ociRegion;
     /**
-     * @return OCID of model
+     * @return The OCID of Private Endpoint when endpointMode=Private.
      * 
      */
     private @Nullable String privateEndpointId;
+    /**
+     * @return OCID of Enterprise AI project.
+     * 
+     */
+    private @Nullable String projectId;
+    /**
+     * @return Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+     * 
+     */
+    private @Nullable List<DifStackServiceDetailAdditionalDetailUsersAttached> usersAttacheds;
+    /**
+     * @return Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+     * 
+     */
+    private @Nullable String vectorStoreId;
 
     private DifStackServiceDetailAdditionalDetail() {}
     /**
@@ -71,11 +120,46 @@ public final class DifStackServiceDetailAdditionalDetail {
         return Optional.ofNullable(this.clusterId);
     }
     /**
+     * @return Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+     * 
+     */
+    public List<DifStackServiceDetailAdditionalDetailConfigSet> configSets() {
+        return this.configSets == null ? List.of() : this.configSets;
+    }
+    /**
      * @return details of all endpoints assigned to cluster
      * 
      */
     public List<DifStackServiceDetailAdditionalDetailEndpointDetail> endpointDetails() {
         return this.endpointDetails == null ? List.of() : this.endpointDetails;
+    }
+    /**
+     * @return OCID of Enterprise AI private endpoint.
+     * 
+     */
+    public Optional<String> enterpriseAiPrivateEndpointId() {
+        return Optional.ofNullable(this.enterpriseAiPrivateEndpointId);
+    }
+    /**
+     * @return Helm releases deployed to the OKE cluster.
+     * 
+     */
+    public List<DifStackServiceDetailAdditionalDetailHelmRelease> helmReleases() {
+        return this.helmReleases == null ? List.of() : this.helmReleases;
+    }
+    /**
+     * @return OCID of Cluster Config for the Kafka Cluster
+     * 
+     */
+    public Optional<String> kafkaClusterConfigId() {
+        return Optional.ofNullable(this.kafkaClusterConfigId);
+    }
+    /**
+     * @return Owner of the lifecycle management.
+     * 
+     */
+    public Optional<String> managedBy() {
+        return Optional.ofNullable(this.managedBy);
     }
     /**
      * @return OCID of model
@@ -99,6 +183,13 @@ public final class DifStackServiceDetailAdditionalDetail {
         return Optional.ofNullable(this.namespace);
     }
     /**
+     * @return OKE node pools created for the cluster.
+     * 
+     */
+    public List<DifStackServiceDetailAdditionalDetailNodePool> nodePools() {
+        return this.nodePools == null ? List.of() : this.nodePools;
+    }
+    /**
      * @return region of cluster
      * 
      */
@@ -106,11 +197,32 @@ public final class DifStackServiceDetailAdditionalDetail {
         return Optional.ofNullable(this.ociRegion);
     }
     /**
-     * @return OCID of model
+     * @return The OCID of Private Endpoint when endpointMode=Private.
      * 
      */
     public Optional<String> privateEndpointId() {
         return Optional.ofNullable(this.privateEndpointId);
+    }
+    /**
+     * @return OCID of Enterprise AI project.
+     * 
+     */
+    public Optional<String> projectId() {
+        return Optional.ofNullable(this.projectId);
+    }
+    /**
+     * @return Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+     * 
+     */
+    public List<DifStackServiceDetailAdditionalDetailUsersAttached> usersAttacheds() {
+        return this.usersAttacheds == null ? List.of() : this.usersAttacheds;
+    }
+    /**
+     * @return Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+     * 
+     */
+    public Optional<String> vectorStoreId() {
+        return Optional.ofNullable(this.vectorStoreId);
     }
 
     public static Builder builder() {
@@ -124,23 +236,41 @@ public final class DifStackServiceDetailAdditionalDetail {
     public static final class Builder {
         private @Nullable List<DifStackServiceDetailAdditionalDetailAssignedConnection> assignedConnections;
         private @Nullable String clusterId;
+        private @Nullable List<DifStackServiceDetailAdditionalDetailConfigSet> configSets;
         private @Nullable List<DifStackServiceDetailAdditionalDetailEndpointDetail> endpointDetails;
+        private @Nullable String enterpriseAiPrivateEndpointId;
+        private @Nullable List<DifStackServiceDetailAdditionalDetailHelmRelease> helmReleases;
+        private @Nullable String kafkaClusterConfigId;
+        private @Nullable String managedBy;
         private @Nullable String modelId;
         private @Nullable String modelVersion;
         private @Nullable String namespace;
+        private @Nullable List<DifStackServiceDetailAdditionalDetailNodePool> nodePools;
         private @Nullable String ociRegion;
         private @Nullable String privateEndpointId;
+        private @Nullable String projectId;
+        private @Nullable List<DifStackServiceDetailAdditionalDetailUsersAttached> usersAttacheds;
+        private @Nullable String vectorStoreId;
         public Builder() {}
         public Builder(DifStackServiceDetailAdditionalDetail defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.assignedConnections = defaults.assignedConnections;
     	      this.clusterId = defaults.clusterId;
+    	      this.configSets = defaults.configSets;
     	      this.endpointDetails = defaults.endpointDetails;
+    	      this.enterpriseAiPrivateEndpointId = defaults.enterpriseAiPrivateEndpointId;
+    	      this.helmReleases = defaults.helmReleases;
+    	      this.kafkaClusterConfigId = defaults.kafkaClusterConfigId;
+    	      this.managedBy = defaults.managedBy;
     	      this.modelId = defaults.modelId;
     	      this.modelVersion = defaults.modelVersion;
     	      this.namespace = defaults.namespace;
+    	      this.nodePools = defaults.nodePools;
     	      this.ociRegion = defaults.ociRegion;
     	      this.privateEndpointId = defaults.privateEndpointId;
+    	      this.projectId = defaults.projectId;
+    	      this.usersAttacheds = defaults.usersAttacheds;
+    	      this.vectorStoreId = defaults.vectorStoreId;
         }
 
         @CustomType.Setter
@@ -159,6 +289,15 @@ public final class DifStackServiceDetailAdditionalDetail {
             return this;
         }
         @CustomType.Setter
+        public Builder configSets(@Nullable List<DifStackServiceDetailAdditionalDetailConfigSet> configSets) {
+
+            this.configSets = configSets;
+            return this;
+        }
+        public Builder configSets(DifStackServiceDetailAdditionalDetailConfigSet... configSets) {
+            return configSets(List.of(configSets));
+        }
+        @CustomType.Setter
         public Builder endpointDetails(@Nullable List<DifStackServiceDetailAdditionalDetailEndpointDetail> endpointDetails) {
 
             this.endpointDetails = endpointDetails;
@@ -166,6 +305,33 @@ public final class DifStackServiceDetailAdditionalDetail {
         }
         public Builder endpointDetails(DifStackServiceDetailAdditionalDetailEndpointDetail... endpointDetails) {
             return endpointDetails(List.of(endpointDetails));
+        }
+        @CustomType.Setter
+        public Builder enterpriseAiPrivateEndpointId(@Nullable String enterpriseAiPrivateEndpointId) {
+
+            this.enterpriseAiPrivateEndpointId = enterpriseAiPrivateEndpointId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder helmReleases(@Nullable List<DifStackServiceDetailAdditionalDetailHelmRelease> helmReleases) {
+
+            this.helmReleases = helmReleases;
+            return this;
+        }
+        public Builder helmReleases(DifStackServiceDetailAdditionalDetailHelmRelease... helmReleases) {
+            return helmReleases(List.of(helmReleases));
+        }
+        @CustomType.Setter
+        public Builder kafkaClusterConfigId(@Nullable String kafkaClusterConfigId) {
+
+            this.kafkaClusterConfigId = kafkaClusterConfigId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder managedBy(@Nullable String managedBy) {
+
+            this.managedBy = managedBy;
+            return this;
         }
         @CustomType.Setter
         public Builder modelId(@Nullable String modelId) {
@@ -186,6 +352,15 @@ public final class DifStackServiceDetailAdditionalDetail {
             return this;
         }
         @CustomType.Setter
+        public Builder nodePools(@Nullable List<DifStackServiceDetailAdditionalDetailNodePool> nodePools) {
+
+            this.nodePools = nodePools;
+            return this;
+        }
+        public Builder nodePools(DifStackServiceDetailAdditionalDetailNodePool... nodePools) {
+            return nodePools(List.of(nodePools));
+        }
+        @CustomType.Setter
         public Builder ociRegion(@Nullable String ociRegion) {
 
             this.ociRegion = ociRegion;
@@ -197,16 +372,46 @@ public final class DifStackServiceDetailAdditionalDetail {
             this.privateEndpointId = privateEndpointId;
             return this;
         }
+        @CustomType.Setter
+        public Builder projectId(@Nullable String projectId) {
+
+            this.projectId = projectId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder usersAttacheds(@Nullable List<DifStackServiceDetailAdditionalDetailUsersAttached> usersAttacheds) {
+
+            this.usersAttacheds = usersAttacheds;
+            return this;
+        }
+        public Builder usersAttacheds(DifStackServiceDetailAdditionalDetailUsersAttached... usersAttacheds) {
+            return usersAttacheds(List.of(usersAttacheds));
+        }
+        @CustomType.Setter
+        public Builder vectorStoreId(@Nullable String vectorStoreId) {
+
+            this.vectorStoreId = vectorStoreId;
+            return this;
+        }
         public DifStackServiceDetailAdditionalDetail build() {
             final var _resultValue = new DifStackServiceDetailAdditionalDetail();
             _resultValue.assignedConnections = assignedConnections;
             _resultValue.clusterId = clusterId;
+            _resultValue.configSets = configSets;
             _resultValue.endpointDetails = endpointDetails;
+            _resultValue.enterpriseAiPrivateEndpointId = enterpriseAiPrivateEndpointId;
+            _resultValue.helmReleases = helmReleases;
+            _resultValue.kafkaClusterConfigId = kafkaClusterConfigId;
+            _resultValue.managedBy = managedBy;
             _resultValue.modelId = modelId;
             _resultValue.modelVersion = modelVersion;
             _resultValue.namespace = namespace;
+            _resultValue.nodePools = nodePools;
             _resultValue.ociRegion = ociRegion;
             _resultValue.privateEndpointId = privateEndpointId;
+            _resultValue.projectId = projectId;
+            _resultValue.usersAttacheds = usersAttacheds;
+            _resultValue.vectorStoreId = vectorStoreId;
             return _resultValue;
         }
     }

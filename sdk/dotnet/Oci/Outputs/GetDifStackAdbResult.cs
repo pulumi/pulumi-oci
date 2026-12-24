@@ -14,7 +14,7 @@ namespace Pulumi.Oci.Oci.Outputs
     public sealed class GetDifStackAdbResult
     {
         /// <summary>
-        /// The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for admin password.
+        /// The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
         /// </summary>
         public readonly string AdminPasswordId;
         public readonly string ArtifactObjectStoragePath;
@@ -24,7 +24,7 @@ namespace Pulumi.Oci.Oci.Outputs
         public readonly int DataStorageSizeInTbs;
         public readonly ImmutableArray<Outputs.GetDifStackAdbDbCredentialResult> DbCredentials;
         /// <summary>
-        /// A valid Oracle Database version for Autonomous Database.
+        /// PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
         /// </summary>
         public readonly string DbVersion;
         /// <summary>
@@ -36,7 +36,11 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly int Ecpu;
         /// <summary>
-        /// ID for the service instance.
+        /// Details of the bring your own object-storage bucket.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDifStackAdbExternalDataLakeResult> ExternalDataLakes;
+        /// <summary>
+        /// Logical identifier of the PostgreSql DB System within the stack.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
@@ -48,7 +52,7 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly bool IsPublic;
         /// <summary>
-        /// The OCID of the subnet of the GGCS deployment's private endpoint.
+        /// OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         /// </summary>
         public readonly string SubnetId;
         /// <summary>
@@ -72,6 +76,8 @@ namespace Pulumi.Oci.Oci.Outputs
 
             int ecpu,
 
+            ImmutableArray<Outputs.GetDifStackAdbExternalDataLakeResult> externalDataLakes,
+
             string instanceId,
 
             bool isMtlsConnectionRequired,
@@ -89,6 +95,7 @@ namespace Pulumi.Oci.Oci.Outputs
             DbVersion = dbVersion;
             DbWorkload = dbWorkload;
             Ecpu = ecpu;
+            ExternalDataLakes = externalDataLakes;
             InstanceId = instanceId;
             IsMtlsConnectionRequired = isMtlsConnectionRequired;
             IsPublic = isPublic;

@@ -23,6 +23,8 @@ __all__ = [
     'QueryQueryDefinitionReportQuery',
     'QueryQueryDefinitionReportQueryForecast',
     'QueryQueryDefinitionReportQueryGroupByTag',
+    'ScheduleOutputOptions',
+    'ScheduleOutputOptionsCsv',
     'ScheduleQueryProperties',
     'ScheduleQueryPropertiesDateRange',
     'ScheduleQueryPropertiesGroupByTag',
@@ -60,16 +62,22 @@ __all__ = [
     'GetQueryQueryDefinitionReportQueryResult',
     'GetQueryQueryDefinitionReportQueryForecastResult',
     'GetQueryQueryDefinitionReportQueryGroupByTagResult',
+    'GetScheduleOutputOptionResult',
+    'GetScheduleOutputOptionCsvResult',
     'GetScheduleQueryPropertyResult',
     'GetScheduleQueryPropertyDateRangeResult',
     'GetScheduleQueryPropertyGroupByTagResult',
     'GetScheduleResultLocationResult',
+    'GetScheduledRunReportMetadataResult',
     'GetScheduledRunsFilterResult',
     'GetScheduledRunsScheduledRunCollectionResult',
     'GetScheduledRunsScheduledRunCollectionItemResult',
+    'GetScheduledRunsScheduledRunCollectionItemReportMetadataResult',
     'GetSchedulesFilterResult',
     'GetSchedulesScheduleCollectionResult',
     'GetSchedulesScheduleCollectionItemResult',
+    'GetSchedulesScheduleCollectionItemOutputOptionResult',
+    'GetSchedulesScheduleCollectionItemOutputOptionCsvResult',
     'GetSchedulesScheduleCollectionItemQueryPropertyResult',
     'GetSchedulesScheduleCollectionItemQueryPropertyDateRangeResult',
     'GetSchedulesScheduleCollectionItemQueryPropertyGroupByTagResult',
@@ -664,6 +672,75 @@ class QueryQueryDefinitionReportQueryGroupByTag(dict):
 
 
 @pulumi.output_type
+class ScheduleOutputOptions(dict):
+    def __init__(__self__, *,
+                 csv: Optional['outputs.ScheduleOutputOptionsCsv'] = None):
+        """
+        :param 'ScheduleOutputOptionsCsvArgs' csv: (Updatable) Optional settings that apply when outputFileFormat is CSV.
+        """
+        if csv is not None:
+            pulumi.set(__self__, "csv", csv)
+
+    @_builtins.property
+    @pulumi.getter
+    def csv(self) -> Optional['outputs.ScheduleOutputOptionsCsv']:
+        """
+        (Updatable) Optional settings that apply when outputFileFormat is CSV.
+        """
+        return pulumi.get(self, "csv")
+
+
+@pulumi.output_type
+class ScheduleOutputOptionsCsv(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "rowCount":
+            suggest = "row_count"
+        elif key == "shouldSplitFiles":
+            suggest = "should_split_files"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ScheduleOutputOptionsCsv. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ScheduleOutputOptionsCsv.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ScheduleOutputOptionsCsv.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 row_count: Optional[_builtins.int] = None,
+                 should_split_files: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.int row_count: (Updatable) Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+        :param _builtins.bool should_split_files: (Updatable) Whether the CSV output is split into multiple files.
+        """
+        if row_count is not None:
+            pulumi.set(__self__, "row_count", row_count)
+        if should_split_files is not None:
+            pulumi.set(__self__, "should_split_files", should_split_files)
+
+    @_builtins.property
+    @pulumi.getter(name="rowCount")
+    def row_count(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+        """
+        return pulumi.get(self, "row_count")
+
+    @_builtins.property
+    @pulumi.getter(name="shouldSplitFiles")
+    def should_split_files(self) -> Optional[_builtins.bool]:
+        """
+        (Updatable) Whether the CSV output is split into multiple files.
+        """
+        return pulumi.get(self, "should_split_files")
+
+
+@pulumi.output_type
 class ScheduleQueryProperties(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -706,7 +783,7 @@ class ScheduleQueryProperties(dict):
         :param _builtins.str granularity: The usage granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation. Allowed values are: DAILY MONTHLY
         :param _builtins.float compartment_depth: The depth level of the compartment.
         :param _builtins.str filter: The filter object for query usage.
-        :param Sequence[_builtins.str] group_bies: Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+        :param Sequence[_builtins.str] group_bies: Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
         :param Sequence['ScheduleQueryPropertiesGroupByTagArgs'] group_by_tags: GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: [ { "namespace": "oracle", "key": "createdBy" ]
         :param _builtins.bool is_aggregate_by_time: Specifies whether aggregated by time. If isAggregateByTime is true, all usage or cost over the query time period will be added up.
         :param _builtins.str query_type: The query usage type. COST by default if it is missing. Usage - Query the usage data. Cost - Query the cost/billing data. Allowed values are: USAGE COST USAGE_AND_COST
@@ -762,7 +839,7 @@ class ScheduleQueryProperties(dict):
     @pulumi.getter(name="groupBies")
     def group_bies(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+        Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
         """
         return pulumi.get(self, "group_bies")
 
@@ -932,8 +1009,8 @@ class ScheduleResultLocation(dict):
                  namespace: _builtins.str,
                  region: _builtins.str):
         """
-        :param _builtins.str bucket: (Updatable) The bucket name where usage or cost CSVs will be uploaded.
-        :param _builtins.str location_type: (Updatable) Defines the type of location where the usage or cost CSVs will be stored.
+        :param _builtins.str bucket: (Updatable) The name of the bucket where generated report files are uploaded.
+        :param _builtins.str location_type: (Updatable) The type of destination where generated report files are stored.
         :param _builtins.str namespace: (Updatable) The namespace needed to determine the object storage bucket.
         :param _builtins.str region: (Updatable) The destination Object Store Region specified by the customer.
         """
@@ -946,7 +1023,7 @@ class ScheduleResultLocation(dict):
     @pulumi.getter
     def bucket(self) -> _builtins.str:
         """
-        (Updatable) The bucket name where usage or cost CSVs will be uploaded.
+        (Updatable) The name of the bucket where generated report files are uploaded.
         """
         return pulumi.get(self, "bucket")
 
@@ -954,7 +1031,7 @@ class ScheduleResultLocation(dict):
     @pulumi.getter(name="locationType")
     def location_type(self) -> _builtins.str:
         """
-        (Updatable) Defines the type of location where the usage or cost CSVs will be stored.
+        (Updatable) The type of destination where generated report files are stored.
         """
         return pulumi.get(self, "location_type")
 
@@ -1538,7 +1615,7 @@ class UsageCarbonEmissionsQueryQueryDefinitionReportQuery(dict):
         :param _builtins.str emission_calculation_method: (Updatable) Specifies the method used for emission calculation, such as POWER_BASED or SPEND_BASED
         :param _builtins.str emission_type: (Updatable) Specifies the type of emission, such as MARKET_BASED or LOCATION_BASED.
         :param _builtins.str granularity: (Updatable) The carbon emission granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation.
-        :param Sequence[_builtins.str] group_bies: (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+        :param Sequence[_builtins.str] group_bies: (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
         :param Sequence['UsageCarbonEmissionsQueryQueryDefinitionReportQueryGroupByTagArgs'] group_by_tags: (Updatable) GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: `[{"namespace":"oracle", "key":"createdBy"]`
         :param _builtins.bool is_aggregate_by_time: (Updatable) Specifies whether aggregated by time. If isAggregateByTime is true, all usage or costs over the query time period are summed.
         :param _builtins.str time_usage_ended: (Updatable) The usage end time.
@@ -1621,7 +1698,7 @@ class UsageCarbonEmissionsQueryQueryDefinitionReportQuery(dict):
     @pulumi.getter(name="groupBies")
     def group_bies(self) -> Optional[Sequence[_builtins.str]]:
         """
-        (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+        (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
         """
         return pulumi.get(self, "group_bies")
 
@@ -1834,6 +1911,8 @@ class UsageItem(dict):
             suggest = "computed_amount"
         elif key == "computedQuantity":
             suggest = "computed_quantity"
+        elif key == "invoiceId":
+            suggest = "invoice_id"
         elif key == "isForecast":
             suggest = "is_forecast"
         elif key == "listRate":
@@ -1883,6 +1962,7 @@ class UsageItem(dict):
                  computed_quantity: Optional[_builtins.float] = None,
                  currency: Optional[_builtins.str] = None,
                  discount: Optional[_builtins.float] = None,
+                 invoice_id: Optional[_builtins.str] = None,
                  is_forecast: Optional[_builtins.bool] = None,
                  list_rate: Optional[_builtins.float] = None,
                  overage: Optional[_builtins.str] = None,
@@ -1915,6 +1995,7 @@ class UsageItem(dict):
         :param _builtins.float computed_quantity: The usage number.
         :param _builtins.str currency: The price currency.
         :param _builtins.float discount: The discretionary discount applied to the SKU.
+        :param _builtins.str invoice_id: The OCID of the billing invoice when the usage is associated with an invoice.
         :param _builtins.bool is_forecast: The forecasted data.
         :param _builtins.float list_rate: The SKU list rate (not discount).
         :param _builtins.str overage: The overage usage.
@@ -1960,6 +2041,8 @@ class UsageItem(dict):
             pulumi.set(__self__, "currency", currency)
         if discount is not None:
             pulumi.set(__self__, "discount", discount)
+        if invoice_id is not None:
+            pulumi.set(__self__, "invoice_id", invoice_id)
         if is_forecast is not None:
             pulumi.set(__self__, "is_forecast", is_forecast)
         if list_rate is not None:
@@ -2082,6 +2165,14 @@ class UsageItem(dict):
         The discretionary discount applied to the SKU.
         """
         return pulumi.get(self, "discount")
+
+    @_builtins.property
+    @pulumi.getter(name="invoiceId")
+    def invoice_id(self) -> Optional[_builtins.str]:
+        """
+        The OCID of the billing invoice when the usage is associated with an invoice.
+        """
+        return pulumi.get(self, "invoice_id")
 
     @_builtins.property
     @pulumi.getter(name="isForecast")
@@ -3415,6 +3506,53 @@ class GetQueryQueryDefinitionReportQueryGroupByTagResult(dict):
 
 
 @pulumi.output_type
+class GetScheduleOutputOptionResult(dict):
+    def __init__(__self__, *,
+                 csvs: Sequence['outputs.GetScheduleOutputOptionCsvResult']):
+        """
+        :param Sequence['GetScheduleOutputOptionCsvArgs'] csvs: Optional settings that apply when outputFileFormat is CSV.
+        """
+        pulumi.set(__self__, "csvs", csvs)
+
+    @_builtins.property
+    @pulumi.getter
+    def csvs(self) -> Sequence['outputs.GetScheduleOutputOptionCsvResult']:
+        """
+        Optional settings that apply when outputFileFormat is CSV.
+        """
+        return pulumi.get(self, "csvs")
+
+
+@pulumi.output_type
+class GetScheduleOutputOptionCsvResult(dict):
+    def __init__(__self__, *,
+                 row_count: _builtins.int,
+                 should_split_files: _builtins.bool):
+        """
+        :param _builtins.int row_count: Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+        :param _builtins.bool should_split_files: Whether the CSV output is split into multiple files.
+        """
+        pulumi.set(__self__, "row_count", row_count)
+        pulumi.set(__self__, "should_split_files", should_split_files)
+
+    @_builtins.property
+    @pulumi.getter(name="rowCount")
+    def row_count(self) -> _builtins.int:
+        """
+        Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+        """
+        return pulumi.get(self, "row_count")
+
+    @_builtins.property
+    @pulumi.getter(name="shouldSplitFiles")
+    def should_split_files(self) -> _builtins.bool:
+        """
+        Whether the CSV output is split into multiple files.
+        """
+        return pulumi.get(self, "should_split_files")
+
+
+@pulumi.output_type
 class GetScheduleQueryPropertyResult(dict):
     def __init__(__self__, *,
                  compartment_depth: _builtins.float,
@@ -3430,7 +3568,7 @@ class GetScheduleQueryPropertyResult(dict):
         :param Sequence['GetScheduleQueryPropertyDateRangeArgs'] date_ranges: Static or dynamic date range `dateRangeType`, which corresponds with type-specific characteristics.
         :param _builtins.str filter: The filter object for query usage.
         :param _builtins.str granularity: The usage granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation. Allowed values are: DAILY MONTHLY
-        :param Sequence[_builtins.str] group_bies: Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+        :param Sequence[_builtins.str] group_bies: Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
         :param Sequence['GetScheduleQueryPropertyGroupByTagArgs'] group_by_tags: GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: [ { "namespace": "oracle", "key": "createdBy" ]
         :param _builtins.bool is_aggregate_by_time: Specifies whether aggregated by time. If isAggregateByTime is true, all usage or cost over the query time period will be added up.
         :param _builtins.str query_type: The query usage type. COST by default if it is missing. Usage - Query the usage data. Cost - Query the cost/billing data. Allowed values are: USAGE COST USAGE_AND_COST
@@ -3480,7 +3618,7 @@ class GetScheduleQueryPropertyResult(dict):
     @pulumi.getter(name="groupBies")
     def group_bies(self) -> Sequence[_builtins.str]:
         """
-        Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+        Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
         """
         return pulumi.get(self, "group_bies")
 
@@ -3604,8 +3742,8 @@ class GetScheduleResultLocationResult(dict):
                  namespace: _builtins.str,
                  region: _builtins.str):
         """
-        :param _builtins.str bucket: The bucket name where usage or cost CSVs will be uploaded.
-        :param _builtins.str location_type: Defines the type of location where the usage or cost CSVs will be stored.
+        :param _builtins.str bucket: The name of the bucket where generated report files are uploaded.
+        :param _builtins.str location_type: The type of destination where generated report files are stored.
         :param _builtins.str namespace: The namespace needed to determine the object storage bucket.
         :param _builtins.str region: The destination Object Store Region specified by the customer.
         """
@@ -3618,7 +3756,7 @@ class GetScheduleResultLocationResult(dict):
     @pulumi.getter
     def bucket(self) -> _builtins.str:
         """
-        The bucket name where usage or cost CSVs will be uploaded.
+        The name of the bucket where generated report files are uploaded.
         """
         return pulumi.get(self, "bucket")
 
@@ -3626,7 +3764,7 @@ class GetScheduleResultLocationResult(dict):
     @pulumi.getter(name="locationType")
     def location_type(self) -> _builtins.str:
         """
-        Defines the type of location where the usage or cost CSVs will be stored.
+        The type of destination where generated report files are stored.
         """
         return pulumi.get(self, "location_type")
 
@@ -3645,6 +3783,46 @@ class GetScheduleResultLocationResult(dict):
         The destination Object Store Region specified by the customer.
         """
         return pulumi.get(self, "region")
+
+
+@pulumi.output_type
+class GetScheduledRunReportMetadataResult(dict):
+    def __init__(__self__, *,
+                 target_report_id: _builtins.str,
+                 time_range_end: _builtins.str,
+                 time_range_start: _builtins.str):
+        """
+        :param _builtins.str target_report_id: The target report ID, such as an invoice ID.
+        :param _builtins.str time_range_end: The end time of the report data.
+        :param _builtins.str time_range_start: The start time of the report data.
+        """
+        pulumi.set(__self__, "target_report_id", target_report_id)
+        pulumi.set(__self__, "time_range_end", time_range_end)
+        pulumi.set(__self__, "time_range_start", time_range_start)
+
+    @_builtins.property
+    @pulumi.getter(name="targetReportId")
+    def target_report_id(self) -> _builtins.str:
+        """
+        The target report ID, such as an invoice ID.
+        """
+        return pulumi.get(self, "target_report_id")
+
+    @_builtins.property
+    @pulumi.getter(name="timeRangeEnd")
+    def time_range_end(self) -> _builtins.str:
+        """
+        The end time of the report data.
+        """
+        return pulumi.get(self, "time_range_end")
+
+    @_builtins.property
+    @pulumi.getter(name="timeRangeStart")
+    def time_range_start(self) -> _builtins.str:
+        """
+        The start time of the report data.
+        """
+        return pulumi.get(self, "time_range_start")
 
 
 @pulumi.output_type
@@ -3691,6 +3869,7 @@ class GetScheduledRunsScheduledRunCollectionItemResult(dict):
     def __init__(__self__, *,
                  id: _builtins.str,
                  lifecycle_details: _builtins.str,
+                 report_metadatas: Sequence['outputs.GetScheduledRunsScheduledRunCollectionItemReportMetadataResult'],
                  schedule_id: _builtins.str,
                  state: _builtins.str,
                  time_created: _builtins.str,
@@ -3698,6 +3877,7 @@ class GetScheduledRunsScheduledRunCollectionItemResult(dict):
         """
         :param _builtins.str id: The OCID representing a unique shedule run.
         :param _builtins.str lifecycle_details: Additional details about the scheduled run.
+        :param Sequence['GetScheduledRunsScheduledRunCollectionItemReportMetadataArgs'] report_metadatas: Metadata for reports generated by this scheduled run.
         :param _builtins.str schedule_id: The schedule unique ID.
         :param _builtins.str state: Specifies whether or not the schedule job was successfully run.
         :param _builtins.str time_created: The time the schedule started executing.
@@ -3705,6 +3885,7 @@ class GetScheduledRunsScheduledRunCollectionItemResult(dict):
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "lifecycle_details", lifecycle_details)
+        pulumi.set(__self__, "report_metadatas", report_metadatas)
         pulumi.set(__self__, "schedule_id", schedule_id)
         pulumi.set(__self__, "state", state)
         pulumi.set(__self__, "time_created", time_created)
@@ -3725,6 +3906,14 @@ class GetScheduledRunsScheduledRunCollectionItemResult(dict):
         Additional details about the scheduled run.
         """
         return pulumi.get(self, "lifecycle_details")
+
+    @_builtins.property
+    @pulumi.getter(name="reportMetadatas")
+    def report_metadatas(self) -> Sequence['outputs.GetScheduledRunsScheduledRunCollectionItemReportMetadataResult']:
+        """
+        Metadata for reports generated by this scheduled run.
+        """
+        return pulumi.get(self, "report_metadatas")
 
     @_builtins.property
     @pulumi.getter(name="scheduleId")
@@ -3757,6 +3946,46 @@ class GetScheduledRunsScheduledRunCollectionItemResult(dict):
         The time the schedule finished executing.
         """
         return pulumi.get(self, "time_finished")
+
+
+@pulumi.output_type
+class GetScheduledRunsScheduledRunCollectionItemReportMetadataResult(dict):
+    def __init__(__self__, *,
+                 target_report_id: _builtins.str,
+                 time_range_end: _builtins.str,
+                 time_range_start: _builtins.str):
+        """
+        :param _builtins.str target_report_id: The target report ID, such as an invoice ID.
+        :param _builtins.str time_range_end: The end time of the report data.
+        :param _builtins.str time_range_start: The start time of the report data.
+        """
+        pulumi.set(__self__, "target_report_id", target_report_id)
+        pulumi.set(__self__, "time_range_end", time_range_end)
+        pulumi.set(__self__, "time_range_start", time_range_start)
+
+    @_builtins.property
+    @pulumi.getter(name="targetReportId")
+    def target_report_id(self) -> _builtins.str:
+        """
+        The target report ID, such as an invoice ID.
+        """
+        return pulumi.get(self, "target_report_id")
+
+    @_builtins.property
+    @pulumi.getter(name="timeRangeEnd")
+    def time_range_end(self) -> _builtins.str:
+        """
+        The end time of the report data.
+        """
+        return pulumi.get(self, "time_range_end")
+
+    @_builtins.property
+    @pulumi.getter(name="timeRangeStart")
+    def time_range_start(self) -> _builtins.str:
+        """
+        The start time of the report data.
+        """
+        return pulumi.get(self, "time_range_start")
 
 
 @pulumi.output_type
@@ -3812,9 +4041,12 @@ class GetSchedulesScheduleCollectionItemResult(dict):
                  description: _builtins.str,
                  freeform_tags: Mapping[str, _builtins.str],
                  id: _builtins.str,
+                 invoice_id: _builtins.str,
                  name: _builtins.str,
                  output_file_format: _builtins.str,
+                 output_options: Sequence['outputs.GetSchedulesScheduleCollectionItemOutputOptionResult'],
                  query_properties: Sequence['outputs.GetSchedulesScheduleCollectionItemQueryPropertyResult'],
+                 report_type: _builtins.str,
                  result_locations: Sequence['outputs.GetSchedulesScheduleCollectionItemResultLocationResult'],
                  saved_report_id: _builtins.str,
                  schedule_recurrences: _builtins.str,
@@ -3822,23 +4054,28 @@ class GetSchedulesScheduleCollectionItemResult(dict):
                  system_tags: Mapping[str, _builtins.str],
                  time_created: _builtins.str,
                  time_next_run: _builtins.str,
+                 time_schedule_ended: _builtins.str,
                  time_scheduled: _builtins.str):
         """
         :param _builtins.str compartment_id: The compartment ID in which to list resources.
         :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"foo-namespace.bar-key": "value"}`
         :param _builtins.str description: The description of the schedule.
         :param Mapping[str, _builtins.str] freeform_tags: Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"bar-key": "value"}`
-        :param _builtins.str id: The OCID representing a unique shedule.
+        :param _builtins.str id: The OCID representing a unique schedule.
+        :param _builtins.str invoice_id: The billing invoice OCID. Not returned by this list data source; use `MeteringComputation.Schedule` to retrieve it.
         :param _builtins.str name: The query parameter for filtering by name.
         :param _builtins.str output_file_format: Specifies the supported output file format.
+        :param Sequence['GetSchedulesScheduleCollectionItemOutputOptionArgs'] output_options: Optional output settings, scoped to the selected output file format.
         :param Sequence['GetSchedulesScheduleCollectionItemQueryPropertyArgs'] query_properties: The query properties.
-        :param Sequence['GetSchedulesScheduleCollectionItemResultLocationArgs'] result_locations: The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
-        :param _builtins.str saved_report_id: The saved report ID which can also be used to generate a query.
-        :param _builtins.str schedule_recurrences: Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+        :param _builtins.str report_type: The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+        :param Sequence['GetSchedulesScheduleCollectionItemResultLocationArgs'] result_locations: The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
+        :param _builtins.str saved_report_id: The identifier of the saved Cost Analysis report used by this schedule. Populated only for schedules created using a saved report.
+        :param _builtins.str schedule_recurrences: Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
         :param _builtins.str state: The schedule lifecycle state.
         :param Mapping[str, _builtins.str] system_tags: Usage of system tag keys. These predefined keys are scoped to namespaces. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param _builtins.str time_created: The date and time the schedule was created.
         :param _builtins.str time_next_run: The date and time of the next job execution.
+        :param _builtins.str time_schedule_ended: The date and time after which no new scheduled runs are created. Defaults to one year after timeScheduled when omitted.
         :param _builtins.str time_scheduled: The date and time of the first time job execution.
         """
         pulumi.set(__self__, "compartment_id", compartment_id)
@@ -3846,9 +4083,12 @@ class GetSchedulesScheduleCollectionItemResult(dict):
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "freeform_tags", freeform_tags)
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "invoice_id", invoice_id)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "output_file_format", output_file_format)
+        pulumi.set(__self__, "output_options", output_options)
         pulumi.set(__self__, "query_properties", query_properties)
+        pulumi.set(__self__, "report_type", report_type)
         pulumi.set(__self__, "result_locations", result_locations)
         pulumi.set(__self__, "saved_report_id", saved_report_id)
         pulumi.set(__self__, "schedule_recurrences", schedule_recurrences)
@@ -3856,6 +4096,7 @@ class GetSchedulesScheduleCollectionItemResult(dict):
         pulumi.set(__self__, "system_tags", system_tags)
         pulumi.set(__self__, "time_created", time_created)
         pulumi.set(__self__, "time_next_run", time_next_run)
+        pulumi.set(__self__, "time_schedule_ended", time_schedule_ended)
         pulumi.set(__self__, "time_scheduled", time_scheduled)
 
     @_builtins.property
@@ -3894,9 +4135,17 @@ class GetSchedulesScheduleCollectionItemResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The OCID representing a unique shedule.
+        The OCID representing a unique schedule.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="invoiceId")
+    def invoice_id(self) -> _builtins.str:
+        """
+        The billing invoice OCID. Not returned by this list data source; use `MeteringComputation.Schedule` to retrieve it.
+        """
+        return pulumi.get(self, "invoice_id")
 
     @_builtins.property
     @pulumi.getter
@@ -3915,6 +4164,14 @@ class GetSchedulesScheduleCollectionItemResult(dict):
         return pulumi.get(self, "output_file_format")
 
     @_builtins.property
+    @pulumi.getter(name="outputOptions")
+    def output_options(self) -> Sequence['outputs.GetSchedulesScheduleCollectionItemOutputOptionResult']:
+        """
+        Optional output settings, scoped to the selected output file format.
+        """
+        return pulumi.get(self, "output_options")
+
+    @_builtins.property
     @pulumi.getter(name="queryProperties")
     def query_properties(self) -> Sequence['outputs.GetSchedulesScheduleCollectionItemQueryPropertyResult']:
         """
@@ -3923,10 +4180,18 @@ class GetSchedulesScheduleCollectionItemResult(dict):
         return pulumi.get(self, "query_properties")
 
     @_builtins.property
+    @pulumi.getter(name="reportType")
+    def report_type(self) -> _builtins.str:
+        """
+        The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+        """
+        return pulumi.get(self, "report_type")
+
+    @_builtins.property
     @pulumi.getter(name="resultLocations")
     def result_locations(self) -> Sequence['outputs.GetSchedulesScheduleCollectionItemResultLocationResult']:
         """
-        The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+        The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
         """
         return pulumi.get(self, "result_locations")
 
@@ -3934,7 +4199,7 @@ class GetSchedulesScheduleCollectionItemResult(dict):
     @pulumi.getter(name="savedReportId")
     def saved_report_id(self) -> _builtins.str:
         """
-        The saved report ID which can also be used to generate a query.
+        The identifier of the saved Cost Analysis report used by this schedule. Populated only for schedules created using a saved report.
         """
         return pulumi.get(self, "saved_report_id")
 
@@ -3942,7 +4207,7 @@ class GetSchedulesScheduleCollectionItemResult(dict):
     @pulumi.getter(name="scheduleRecurrences")
     def schedule_recurrences(self) -> _builtins.str:
         """
-        Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+        Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
         """
         return pulumi.get(self, "schedule_recurrences")
 
@@ -3979,12 +4244,67 @@ class GetSchedulesScheduleCollectionItemResult(dict):
         return pulumi.get(self, "time_next_run")
 
     @_builtins.property
+    @pulumi.getter(name="timeScheduleEnded")
+    def time_schedule_ended(self) -> _builtins.str:
+        """
+        The date and time after which no new scheduled runs are created. Defaults to one year after timeScheduled when omitted.
+        """
+        return pulumi.get(self, "time_schedule_ended")
+
+    @_builtins.property
     @pulumi.getter(name="timeScheduled")
     def time_scheduled(self) -> _builtins.str:
         """
         The date and time of the first time job execution.
         """
         return pulumi.get(self, "time_scheduled")
+
+
+@pulumi.output_type
+class GetSchedulesScheduleCollectionItemOutputOptionResult(dict):
+    def __init__(__self__, *,
+                 csvs: Sequence['outputs.GetSchedulesScheduleCollectionItemOutputOptionCsvResult']):
+        """
+        :param Sequence['GetSchedulesScheduleCollectionItemOutputOptionCsvArgs'] csvs: Optional settings that apply when outputFileFormat is CSV.
+        """
+        pulumi.set(__self__, "csvs", csvs)
+
+    @_builtins.property
+    @pulumi.getter
+    def csvs(self) -> Sequence['outputs.GetSchedulesScheduleCollectionItemOutputOptionCsvResult']:
+        """
+        Optional settings that apply when outputFileFormat is CSV.
+        """
+        return pulumi.get(self, "csvs")
+
+
+@pulumi.output_type
+class GetSchedulesScheduleCollectionItemOutputOptionCsvResult(dict):
+    def __init__(__self__, *,
+                 row_count: _builtins.int,
+                 should_split_files: _builtins.bool):
+        """
+        :param _builtins.int row_count: Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+        :param _builtins.bool should_split_files: Whether the CSV output is split into multiple files.
+        """
+        pulumi.set(__self__, "row_count", row_count)
+        pulumi.set(__self__, "should_split_files", should_split_files)
+
+    @_builtins.property
+    @pulumi.getter(name="rowCount")
+    def row_count(self) -> _builtins.int:
+        """
+        Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+        """
+        return pulumi.get(self, "row_count")
+
+    @_builtins.property
+    @pulumi.getter(name="shouldSplitFiles")
+    def should_split_files(self) -> _builtins.bool:
+        """
+        Whether the CSV output is split into multiple files.
+        """
+        return pulumi.get(self, "should_split_files")
 
 
 @pulumi.output_type
@@ -4003,7 +4323,7 @@ class GetSchedulesScheduleCollectionItemQueryPropertyResult(dict):
         :param Sequence['GetSchedulesScheduleCollectionItemQueryPropertyDateRangeArgs'] date_ranges: Static or dynamic date range `dateRangeType`, which corresponds with type-specific characteristics.
         :param _builtins.str filter: The filter object for query usage.
         :param _builtins.str granularity: The usage granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation. Allowed values are: DAILY MONTHLY
-        :param Sequence[_builtins.str] group_bies: Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+        :param Sequence[_builtins.str] group_bies: Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
         :param Sequence['GetSchedulesScheduleCollectionItemQueryPropertyGroupByTagArgs'] group_by_tags: GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: [ { "namespace": "oracle", "key": "createdBy" ]
         :param _builtins.bool is_aggregate_by_time: Specifies whether aggregated by time. If isAggregateByTime is true, all usage or cost over the query time period will be added up.
         :param _builtins.str query_type: The query usage type. COST by default if it is missing. Usage - Query the usage data. Cost - Query the cost/billing data. Allowed values are: USAGE COST USAGE_AND_COST
@@ -4053,7 +4373,7 @@ class GetSchedulesScheduleCollectionItemQueryPropertyResult(dict):
     @pulumi.getter(name="groupBies")
     def group_bies(self) -> Sequence[_builtins.str]:
         """
-        Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+        Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
         """
         return pulumi.get(self, "group_bies")
 
@@ -4177,8 +4497,8 @@ class GetSchedulesScheduleCollectionItemResultLocationResult(dict):
                  namespace: _builtins.str,
                  region: _builtins.str):
         """
-        :param _builtins.str bucket: The bucket name where usage or cost CSVs will be uploaded.
-        :param _builtins.str location_type: Defines the type of location where the usage or cost CSVs will be stored.
+        :param _builtins.str bucket: The name of the bucket where generated report files are uploaded.
+        :param _builtins.str location_type: The type of destination where generated report files are stored.
         :param _builtins.str namespace: The namespace needed to determine the object storage bucket.
         :param _builtins.str region: The destination Object Store Region specified by the customer.
         """
@@ -4191,7 +4511,7 @@ class GetSchedulesScheduleCollectionItemResultLocationResult(dict):
     @pulumi.getter
     def bucket(self) -> _builtins.str:
         """
-        The bucket name where usage or cost CSVs will be uploaded.
+        The name of the bucket where generated report files are uploaded.
         """
         return pulumi.get(self, "bucket")
 
@@ -4199,7 +4519,7 @@ class GetSchedulesScheduleCollectionItemResultLocationResult(dict):
     @pulumi.getter(name="locationType")
     def location_type(self) -> _builtins.str:
         """
-        Defines the type of location where the usage or cost CSVs will be stored.
+        The type of destination where generated report files are stored.
         """
         return pulumi.get(self, "location_type")
 
@@ -4429,7 +4749,7 @@ class GetUsageCarbonEmissionsQueriesUsageCarbonEmissionsQueryCollectionItemQuery
         :param _builtins.str emission_calculation_method: Specifies the method used for emission calculation, such as POWER_BASED or SPEND_BASED
         :param _builtins.str emission_type: Specifies the type of emission, such as MARKET_BASED or LOCATION_BASED.
         :param _builtins.str granularity: The carbon emission granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation.
-        :param Sequence[_builtins.str] group_bies: Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+        :param Sequence[_builtins.str] group_bies: Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
         :param Sequence['GetUsageCarbonEmissionsQueriesUsageCarbonEmissionsQueryCollectionItemQueryDefinitionReportQueryGroupByTagArgs'] group_by_tags: GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: `[{"namespace":"oracle", "key":"createdBy"]`
         :param _builtins.bool is_aggregate_by_time: Specifies whether aggregated by time. If isAggregateByTime is true, all usage or costs over the query time period are summed.
         :param _builtins.str tenant_id: Tenant ID.
@@ -4494,7 +4814,7 @@ class GetUsageCarbonEmissionsQueriesUsageCarbonEmissionsQueryCollectionItemQuery
     @pulumi.getter(name="groupBies")
     def group_bies(self) -> Sequence[_builtins.str]:
         """
-        Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+        Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
         """
         return pulumi.get(self, "group_bies")
 
@@ -4688,7 +5008,7 @@ class GetUsageCarbonEmissionsQueryQueryDefinitionReportQueryResult(dict):
         :param _builtins.str emission_calculation_method: Specifies the method used for emission calculation, such as POWER_BASED or SPEND_BASED
         :param _builtins.str emission_type: Specifies the type of emission, such as MARKET_BASED or LOCATION_BASED.
         :param _builtins.str granularity: The carbon emission granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation.
-        :param Sequence[_builtins.str] group_bies: Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+        :param Sequence[_builtins.str] group_bies: Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
         :param Sequence['GetUsageCarbonEmissionsQueryQueryDefinitionReportQueryGroupByTagArgs'] group_by_tags: GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: `[{"namespace":"oracle", "key":"createdBy"]`
         :param _builtins.bool is_aggregate_by_time: Specifies whether aggregated by time. If isAggregateByTime is true, all usage or costs over the query time period are summed.
         :param _builtins.str tenant_id: Tenant ID.
@@ -4753,7 +5073,7 @@ class GetUsageCarbonEmissionsQueryQueryDefinitionReportQueryResult(dict):
     @pulumi.getter(name="groupBies")
     def group_bies(self) -> Sequence[_builtins.str]:
         """
-        Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+        Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
         """
         return pulumi.get(self, "group_bies")
 

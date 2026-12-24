@@ -60,9 +60,13 @@ export interface GetScheduleResult {
      */
     readonly freeformTags: {[key: string]: string};
     /**
-     * The OCID representing a unique shedule.
+     * The OCID representing a unique schedule.
      */
     readonly id: string;
+    /**
+     * The OCID of the billing invoice associated with this schedule. Populated only for INVOICE_RECONCILIATION schedules with ONETIME recurrence.
+     */
+    readonly invoiceId: string;
     /**
      * The unique name of the schedule created by the user.
      */
@@ -72,20 +76,28 @@ export interface GetScheduleResult {
      */
     readonly outputFileFormat: string;
     /**
+     * Optional output settings, scoped to the selected output file format.
+     */
+    readonly outputOptions: outputs.MeteringComputation.GetScheduleOutputOption[];
+    /**
      * The query properties.
      */
     readonly queryProperties: outputs.MeteringComputation.GetScheduleQueryProperty[];
     /**
-     * The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+     * The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+     */
+    readonly reportType: string;
+    /**
+     * The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
      */
     readonly resultLocations: outputs.MeteringComputation.GetScheduleResultLocation[];
     /**
-     * The saved report ID which can also be used to generate a query.
+     * The identifier of the saved Cost Analysis report used by this schedule. Populated only for schedules created using a saved report.
      */
     readonly savedReportId: string;
     readonly scheduleId: string;
     /**
-     * Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+     * Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
      */
     readonly scheduleRecurrences: string;
     /**
@@ -104,6 +116,10 @@ export interface GetScheduleResult {
      * The date and time of the next job execution.
      */
     readonly timeNextRun: string;
+    /**
+     * The date and time after which no new scheduled runs are created. Defaults to one year after timeScheduled when omitted.
+     */
+    readonly timeScheduleEnded: string;
     /**
      * The date and time of the first time job execution.
      */

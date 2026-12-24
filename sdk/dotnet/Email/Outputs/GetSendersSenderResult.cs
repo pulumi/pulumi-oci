@@ -26,7 +26,7 @@ namespace Pulumi.Oci.Email.Outputs
         /// </summary>
         public readonly string EmailAddress;
         /// <summary>
-        /// The email domain used to assert responsibility for emails sent from this sender.
+        /// A filter to only return resources that match the given email domain resource exactly.
         /// </summary>
         public readonly string EmailDomainId;
         /// <summary>

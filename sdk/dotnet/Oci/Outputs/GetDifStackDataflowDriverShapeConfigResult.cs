@@ -14,11 +14,11 @@ namespace Pulumi.Oci.Oci.Outputs
     public sealed class GetDifStackDataflowDriverShapeConfigResult
     {
         /// <summary>
-        /// The amount of memory used for the driver or executors.
+        /// Memory in GBs for flexible node shapes.
         /// </summary>
         public readonly int MemoryInGbs;
         /// <summary>
-        /// The total number of OCPUs used for the driver or executors. See here for details.
+        /// Number of OCPUs for flexible node shapes.
         /// </summary>
         public readonly int Ocpus;
 

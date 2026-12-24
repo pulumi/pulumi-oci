@@ -53,6 +53,7 @@ class ClusterArgs:
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  inbound_cluster_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  load_balancer_config: pulumi.Input[Optional['ClusterLoadBalancerConfigArgs']] = None,
+                 logging_config: pulumi.Input[Optional['ClusterLoggingConfigArgs']] = None,
                  maintenance_details: pulumi.Input[Optional['ClusterMaintenanceDetailsArgs']] = None,
                  master_node_host_bare_metal_shape: pulumi.Input[Optional[_builtins.str]] = None,
                  master_node_host_shape: pulumi.Input[Optional[_builtins.str]] = None,
@@ -116,6 +117,7 @@ class ClusterArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] inbound_cluster_ids: List of inbound clusters that will be queried using cross cluster search
         :param pulumi.Input['ClusterLoadBalancerConfigArgs'] load_balancer_config: (Updatable) This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
+        :param pulumi.Input['ClusterLoggingConfigArgs'] logging_config: (Updatable) Specifies logging configuration for the given cluster or pipeline
         :param pulumi.Input['ClusterMaintenanceDetailsArgs'] maintenance_details: (Updatable) Details for creation of maintenance details
         :param pulumi.Input[_builtins.str] master_node_host_bare_metal_shape: The bare metal shape for the cluster's master nodes.
         :param pulumi.Input[_builtins.str] master_node_host_shape: (Updatable) The node shape for the cluster's master nodes.
@@ -193,6 +195,8 @@ class ClusterArgs:
             pulumi.set(__self__, "inbound_cluster_ids", inbound_cluster_ids)
         if load_balancer_config is not None:
             pulumi.set(__self__, "load_balancer_config", load_balancer_config)
+        if logging_config is not None:
+            pulumi.set(__self__, "logging_config", logging_config)
         if maintenance_details is not None:
             pulumi.set(__self__, "maintenance_details", maintenance_details)
         if master_node_host_bare_metal_shape is not None:
@@ -635,6 +639,18 @@ class ClusterArgs:
         pulumi.set(self, "load_balancer_config", value)
 
     @_builtins.property
+    @pulumi.getter(name="loggingConfig")
+    def logging_config(self) -> pulumi.Input[Optional['ClusterLoggingConfigArgs']]:
+        """
+        (Updatable) Specifies logging configuration for the given cluster or pipeline
+        """
+        return pulumi.get(self, "logging_config")
+
+    @logging_config.setter
+    def logging_config(self, value: pulumi.Input[Optional['ClusterLoggingConfigArgs']]):
+        pulumi.set(self, "logging_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="maintenanceDetails")
     def maintenance_details(self) -> pulumi.Input[Optional['ClusterMaintenanceDetailsArgs']]:
         """
@@ -1000,6 +1016,7 @@ class _ClusterState:
                  inbound_cluster_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
                  load_balancer_config: pulumi.Input[Optional['ClusterLoadBalancerConfigArgs']] = None,
+                 logging_config: pulumi.Input[Optional['ClusterLoggingConfigArgs']] = None,
                  maintenance_details: pulumi.Input[Optional['ClusterMaintenanceDetailsArgs']] = None,
                  master_node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  master_node_host_bare_metal_shape: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1076,6 +1093,7 @@ class _ClusterState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] inbound_cluster_ids: List of inbound clusters that will be queried using cross cluster search
         :param pulumi.Input[_builtins.str] lifecycle_details: Additional information about the current lifecycle state of the cluster.
         :param pulumi.Input['ClusterLoadBalancerConfigArgs'] load_balancer_config: (Updatable) This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
+        :param pulumi.Input['ClusterLoggingConfigArgs'] logging_config: (Updatable) Specifies logging configuration for the given cluster or pipeline
         :param pulumi.Input['ClusterMaintenanceDetailsArgs'] maintenance_details: (Updatable) Details for creation of maintenance details
         :param pulumi.Input[_builtins.int] master_node_count: (Updatable) The number of master nodes to configure for the cluster.
         :param pulumi.Input[_builtins.str] master_node_host_bare_metal_shape: The bare metal shape for the cluster's master nodes.
@@ -1176,6 +1194,8 @@ class _ClusterState:
             pulumi.set(__self__, "lifecycle_details", lifecycle_details)
         if load_balancer_config is not None:
             pulumi.set(__self__, "load_balancer_config", load_balancer_config)
+        if logging_config is not None:
+            pulumi.set(__self__, "logging_config", logging_config)
         if maintenance_details is not None:
             pulumi.set(__self__, "maintenance_details", maintenance_details)
         if master_node_count is not None:
@@ -1552,6 +1572,18 @@ class _ClusterState:
     @load_balancer_config.setter
     def load_balancer_config(self, value: pulumi.Input[Optional['ClusterLoadBalancerConfigArgs']]):
         pulumi.set(self, "load_balancer_config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="loggingConfig")
+    def logging_config(self) -> pulumi.Input[Optional['ClusterLoggingConfigArgs']]:
+        """
+        (Updatable) Specifies logging configuration for the given cluster or pipeline
+        """
+        return pulumi.get(self, "logging_config")
+
+    @logging_config.setter
+    def logging_config(self, value: pulumi.Input[Optional['ClusterLoggingConfigArgs']]):
+        pulumi.set(self, "logging_config", value)
 
     @_builtins.property
     @pulumi.getter(name="maintenanceDetails")
@@ -2183,6 +2215,7 @@ class Cluster(pulumi.CustomResource):
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  inbound_cluster_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  load_balancer_config: pulumi.Input[Optional[Union['ClusterLoadBalancerConfigArgs', 'ClusterLoadBalancerConfigArgsDict', 'outputs.ClusterLoadBalancerConfig']]] = None,
+                 logging_config: pulumi.Input[Optional[Union['ClusterLoggingConfigArgs', 'ClusterLoggingConfigArgsDict', 'outputs.ClusterLoggingConfig']]] = None,
                  maintenance_details: pulumi.Input[Optional[Union['ClusterMaintenanceDetailsArgs', 'ClusterMaintenanceDetailsArgsDict', 'outputs.ClusterMaintenanceDetails']]] = None,
                  master_node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  master_node_host_bare_metal_shape: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2272,6 +2305,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] inbound_cluster_ids: List of inbound clusters that will be queried using cross cluster search
         :param pulumi.Input[Union['ClusterLoadBalancerConfigArgs', 'ClusterLoadBalancerConfigArgsDict', 'outputs.ClusterLoadBalancerConfig']] load_balancer_config: (Updatable) This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
+        :param pulumi.Input[Union['ClusterLoggingConfigArgs', 'ClusterLoggingConfigArgsDict', 'outputs.ClusterLoggingConfig']] logging_config: (Updatable) Specifies logging configuration for the given cluster or pipeline
         :param pulumi.Input[Union['ClusterMaintenanceDetailsArgs', 'ClusterMaintenanceDetailsArgsDict', 'outputs.ClusterMaintenanceDetails']] maintenance_details: (Updatable) Details for creation of maintenance details
         :param pulumi.Input[_builtins.int] master_node_count: (Updatable) The number of master nodes to configure for the cluster.
         :param pulumi.Input[_builtins.str] master_node_host_bare_metal_shape: The bare metal shape for the cluster's master nodes.
@@ -2383,6 +2417,7 @@ class Cluster(pulumi.CustomResource):
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  inbound_cluster_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  load_balancer_config: pulumi.Input[Optional[Union['ClusterLoadBalancerConfigArgs', 'ClusterLoadBalancerConfigArgsDict', 'outputs.ClusterLoadBalancerConfig']]] = None,
+                 logging_config: pulumi.Input[Optional[Union['ClusterLoggingConfigArgs', 'ClusterLoggingConfigArgsDict', 'outputs.ClusterLoggingConfig']]] = None,
                  maintenance_details: pulumi.Input[Optional[Union['ClusterMaintenanceDetailsArgs', 'ClusterMaintenanceDetailsArgsDict', 'outputs.ClusterMaintenanceDetails']]] = None,
                  master_node_count: pulumi.Input[Optional[_builtins.int]] = None,
                  master_node_host_bare_metal_shape: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2466,6 +2501,7 @@ class Cluster(pulumi.CustomResource):
             __props__.__dict__["freeform_tags"] = freeform_tags
             __props__.__dict__["inbound_cluster_ids"] = inbound_cluster_ids
             __props__.__dict__["load_balancer_config"] = load_balancer_config
+            __props__.__dict__["logging_config"] = logging_config
             __props__.__dict__["maintenance_details"] = maintenance_details
             if master_node_count is None and not opts.urn:
                 raise TypeError("Missing required property 'master_node_count'")
@@ -2578,6 +2614,7 @@ class Cluster(pulumi.CustomResource):
             inbound_cluster_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
             load_balancer_config: pulumi.Input[Optional[Union['ClusterLoadBalancerConfigArgs', 'ClusterLoadBalancerConfigArgsDict', 'outputs.ClusterLoadBalancerConfig']]] = None,
+            logging_config: pulumi.Input[Optional[Union['ClusterLoggingConfigArgs', 'ClusterLoggingConfigArgsDict', 'outputs.ClusterLoggingConfig']]] = None,
             maintenance_details: pulumi.Input[Optional[Union['ClusterMaintenanceDetailsArgs', 'ClusterMaintenanceDetailsArgsDict', 'outputs.ClusterMaintenanceDetails']]] = None,
             master_node_count: pulumi.Input[Optional[_builtins.int]] = None,
             master_node_host_bare_metal_shape: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2658,6 +2695,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] inbound_cluster_ids: List of inbound clusters that will be queried using cross cluster search
         :param pulumi.Input[_builtins.str] lifecycle_details: Additional information about the current lifecycle state of the cluster.
         :param pulumi.Input[Union['ClusterLoadBalancerConfigArgs', 'ClusterLoadBalancerConfigArgsDict', 'outputs.ClusterLoadBalancerConfig']] load_balancer_config: (Updatable) This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
+        :param pulumi.Input[Union['ClusterLoggingConfigArgs', 'ClusterLoggingConfigArgsDict', 'outputs.ClusterLoggingConfig']] logging_config: (Updatable) Specifies logging configuration for the given cluster or pipeline
         :param pulumi.Input[Union['ClusterMaintenanceDetailsArgs', 'ClusterMaintenanceDetailsArgsDict', 'outputs.ClusterMaintenanceDetails']] maintenance_details: (Updatable) Details for creation of maintenance details
         :param pulumi.Input[_builtins.int] master_node_count: (Updatable) The number of master nodes to configure for the cluster.
         :param pulumi.Input[_builtins.str] master_node_host_bare_metal_shape: The bare metal shape for the cluster's master nodes.
@@ -2739,6 +2777,7 @@ class Cluster(pulumi.CustomResource):
         __props__.__dict__["inbound_cluster_ids"] = inbound_cluster_ids
         __props__.__dict__["lifecycle_details"] = lifecycle_details
         __props__.__dict__["load_balancer_config"] = load_balancer_config
+        __props__.__dict__["logging_config"] = logging_config
         __props__.__dict__["maintenance_details"] = maintenance_details
         __props__.__dict__["master_node_count"] = master_node_count
         __props__.__dict__["master_node_host_bare_metal_shape"] = master_node_host_bare_metal_shape
@@ -2817,6 +2856,7 @@ class Cluster(pulumi.CustomResource):
             inbound_cluster_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
             load_balancer_config: pulumi.Input[Optional[Union['ClusterLoadBalancerConfigArgs', 'ClusterLoadBalancerConfigArgsDict', 'outputs.ClusterLoadBalancerConfig']]] = None,
+            logging_config: pulumi.Input[Optional[Union['ClusterLoggingConfigArgs', 'ClusterLoggingConfigArgsDict', 'outputs.ClusterLoggingConfig']]] = None,
             maintenance_details: pulumi.Input[Optional[Union['ClusterMaintenanceDetailsArgs', 'ClusterMaintenanceDetailsArgsDict', 'outputs.ClusterMaintenanceDetails']]] = None,
             master_node_count: pulumi.Input[Optional[_builtins.int]] = None,
             master_node_host_bare_metal_shape: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2891,6 +2931,7 @@ class Cluster(pulumi.CustomResource):
         __props__["inboundClusterIds"] = inbound_cluster_ids
         __props__["lifecycleDetails"] = lifecycle_details
         __props__["loadBalancerConfig"] = load_balancer_config
+        __props__["loggingConfig"] = logging_config
         __props__["maintenanceDetails"] = maintenance_details
         __props__["masterNodeCount"] = master_node_count
         __props__["masterNodeHostBareMetalShape"] = master_node_host_bare_metal_shape
@@ -3126,6 +3167,14 @@ class Cluster(pulumi.CustomResource):
         (Updatable) This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
         """
         return pulumi.get(self, "load_balancer_config")
+
+    @_builtins.property
+    @pulumi.getter(name="loggingConfig")
+    def logging_config(self) -> pulumi.Output['outputs.ClusterLoggingConfig']:
+        """
+        (Updatable) Specifies logging configuration for the given cluster or pipeline
+        """
+        return pulumi.get(self, "logging_config")
 
     @_builtins.property
     @pulumi.getter(name="maintenanceDetails")

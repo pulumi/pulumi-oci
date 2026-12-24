@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetDifStacksStackCollectionItemDataflowConnectionConnectionDetail {
     /**
-     * @return List of Service Dependency Details for connection creation.
+     * @return Cache users to attach to this Cluster.
      * 
      */
     private List<GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailDifDependency> difDependencies;
@@ -25,7 +25,7 @@ public final class GetDifStacksStackCollectionItemDataflowConnectionConnectionDe
 
     private GetDifStacksStackCollectionItemDataflowConnectionConnectionDetail() {}
     /**
-     * @return List of Service Dependency Details for connection creation.
+     * @return Cache users to attach to this Cluster.
      * 
      */
     public List<GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailDifDependency> difDependencies() {

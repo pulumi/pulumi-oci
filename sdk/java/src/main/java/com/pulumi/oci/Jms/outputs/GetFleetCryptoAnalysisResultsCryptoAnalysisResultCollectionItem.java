@@ -102,7 +102,7 @@ public final class GetFleetCryptoAnalysisResultsCryptoAnalysisResultCollectionIt
      */
     private Integer totalEventCount;
     /**
-     * @return The OCID of the work request to start the analysis.
+     * @return Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
      * 
      */
     private String workRequestId;
@@ -235,7 +235,7 @@ public final class GetFleetCryptoAnalysisResultsCryptoAnalysisResultCollectionIt
         return this.totalEventCount;
     }
     /**
-     * @return The OCID of the work request to start the analysis.
+     * @return Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
      * 
      */
     public String workRequestId() {

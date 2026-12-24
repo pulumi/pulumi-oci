@@ -31,7 +31,7 @@ public final class GetFleetAdvancedFeatureConfigurationLcmPostInstallationAction
      */
     private String globalLoggingLevel;
     /**
-     * @return test
+     * @return Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
      * 
      */
     private List<GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSetting> minimumKeySizeSettings;
@@ -71,7 +71,7 @@ public final class GetFleetAdvancedFeatureConfigurationLcmPostInstallationAction
         return this.globalLoggingLevel;
     }
     /**
-     * @return test
+     * @return Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
      * 
      */
     public List<GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSetting> minimumKeySizeSettings() {

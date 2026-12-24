@@ -7,12 +7,18 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.oci.outputs.GetDifStackAdb;
 import com.pulumi.oci.oci.outputs.GetDifStackAidataplatform;
+import com.pulumi.oci.oci.outputs.GetDifStackCache;
 import com.pulumi.oci.oci.outputs.GetDifStackDataflow;
+import com.pulumi.oci.oci.outputs.GetDifStackDataintegration;
+import com.pulumi.oci.oci.outputs.GetDifStackEnterpriseai;
 import com.pulumi.oci.oci.outputs.GetDifStackGenai;
 import com.pulumi.oci.oci.outputs.GetDifStackGgc;
+import com.pulumi.oci.oci.outputs.GetDifStackManagedkafka;
 import com.pulumi.oci.oci.outputs.GetDifStackObjectstorage;
 import com.pulumi.oci.oci.outputs.GetDifStackOke;
 import com.pulumi.oci.oci.outputs.GetDifStackOmk;
+import com.pulumi.oci.oci.outputs.GetDifStackOpensearch;
+import com.pulumi.oci.oci.outputs.GetDifStackPostgresql;
 import com.pulumi.oci.oci.outputs.GetDifStackServiceDetail;
 import java.lang.Integer;
 import java.lang.String;
@@ -33,6 +39,12 @@ public final class GetDifStackResult {
      * 
      */
     private List<GetDifStackAidataplatform> aidataplatforms;
+    private String archiveBucketInstanceId;
+    /**
+     * @return Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+     * 
+     */
+    private List<GetDifStackCache> caches;
     /**
      * @return The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment.
      * 
@@ -44,16 +56,26 @@ public final class GetDifStackResult {
      */
     private List<GetDifStackDataflow> dataflows;
     /**
+     * @return DataIntegration Details if DataIntegration is included in services.
+     * 
+     */
+    private List<GetDifStackDataintegration> dataintegrations;
+    /**
      * @return Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{&#34;Operations.CostCenter&#34;: &#34;42&#34;}`
      * 
      */
     private Map<String,String> definedTags;
     private Integer deployArtifactsTrigger;
     /**
-     * @return name of the service
+     * @return Display name of the database node. It must be unique within the DB System.
      * 
      */
     private String displayName;
+    /**
+     * @return Enterprise AI application details if enterpriseai is included in services.
+     * 
+     */
+    private List<GetDifStackEnterpriseai> enterpriseais;
     /**
      * @return Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{&#34;Department&#34;: &#34;Finance&#34;}`
      * 
@@ -80,6 +102,11 @@ public final class GetDifStackResult {
      */
     private String lifecycleDetails;
     /**
+     * @return Managed Kafka cluster details if managedkafka is included in the services.
+     * 
+     */
+    private List<GetDifStackManagedkafka> managedkafkas;
+    /**
      * @return email id to which the stack notifications would be sent.
      * 
      */
@@ -99,6 +126,17 @@ public final class GetDifStackResult {
      * 
      */
     private List<GetDifStackOmk> omks;
+    /**
+     * @return OpenSearch cluster details if opensearch is included in services.
+     * 
+     */
+    private List<GetDifStackOpensearch> opensearches;
+    /**
+     * @return PostgreSql DB System details if postgresql is included in the services.
+     * 
+     */
+    private List<GetDifStackPostgresql> postgresqls;
+    private Integer retryTrigger;
     /**
      * @return Details of the service onboarded for the data intelligence stack.
      * 
@@ -121,7 +159,7 @@ public final class GetDifStackResult {
      */
     private String state;
     /**
-     * @return The OCID of the subnet of the GGCS deployment&#39;s private endpoint.
+     * @return OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
      * 
      */
     private String subnetId;
@@ -159,6 +197,16 @@ public final class GetDifStackResult {
     public List<GetDifStackAidataplatform> aidataplatforms() {
         return this.aidataplatforms;
     }
+    public String archiveBucketInstanceId() {
+        return this.archiveBucketInstanceId;
+    }
+    /**
+     * @return Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+     * 
+     */
+    public List<GetDifStackCache> caches() {
+        return this.caches;
+    }
     /**
      * @return The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment.
      * 
@@ -174,6 +222,13 @@ public final class GetDifStackResult {
         return this.dataflows;
     }
     /**
+     * @return DataIntegration Details if DataIntegration is included in services.
+     * 
+     */
+    public List<GetDifStackDataintegration> dataintegrations() {
+        return this.dataintegrations;
+    }
+    /**
      * @return Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{&#34;Operations.CostCenter&#34;: &#34;42&#34;}`
      * 
      */
@@ -184,11 +239,18 @@ public final class GetDifStackResult {
         return this.deployArtifactsTrigger;
     }
     /**
-     * @return name of the service
+     * @return Display name of the database node. It must be unique within the DB System.
      * 
      */
     public String displayName() {
         return this.displayName;
+    }
+    /**
+     * @return Enterprise AI application details if enterpriseai is included in services.
+     * 
+     */
+    public List<GetDifStackEnterpriseai> enterpriseais() {
+        return this.enterpriseais;
     }
     /**
      * @return Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{&#34;Department&#34;: &#34;Finance&#34;}`
@@ -226,6 +288,13 @@ public final class GetDifStackResult {
         return this.lifecycleDetails;
     }
     /**
+     * @return Managed Kafka cluster details if managedkafka is included in the services.
+     * 
+     */
+    public List<GetDifStackManagedkafka> managedkafkas() {
+        return this.managedkafkas;
+    }
+    /**
      * @return email id to which the stack notifications would be sent.
      * 
      */
@@ -252,6 +321,23 @@ public final class GetDifStackResult {
      */
     public List<GetDifStackOmk> omks() {
         return this.omks;
+    }
+    /**
+     * @return OpenSearch cluster details if opensearch is included in services.
+     * 
+     */
+    public List<GetDifStackOpensearch> opensearches() {
+        return this.opensearches;
+    }
+    /**
+     * @return PostgreSql DB System details if postgresql is included in the services.
+     * 
+     */
+    public List<GetDifStackPostgresql> postgresqls() {
+        return this.postgresqls;
+    }
+    public Integer retryTrigger() {
+        return this.retryTrigger;
     }
     /**
      * @return Details of the service onboarded for the data intelligence stack.
@@ -285,7 +371,7 @@ public final class GetDifStackResult {
         return this.state;
     }
     /**
-     * @return The OCID of the subnet of the GGCS deployment&#39;s private endpoint.
+     * @return OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
      * 
      */
     public String subnetId() {
@@ -325,20 +411,28 @@ public final class GetDifStackResult {
         private List<GetDifStackAdb> adbs;
         private Integer addServiceTrigger;
         private List<GetDifStackAidataplatform> aidataplatforms;
+        private String archiveBucketInstanceId;
+        private List<GetDifStackCache> caches;
         private String compartmentId;
         private List<GetDifStackDataflow> dataflows;
+        private List<GetDifStackDataintegration> dataintegrations;
         private Map<String,String> definedTags;
         private Integer deployArtifactsTrigger;
         private String displayName;
+        private List<GetDifStackEnterpriseai> enterpriseais;
         private Map<String,String> freeformTags;
         private List<GetDifStackGenai> genais;
         private List<GetDifStackGgc> ggcs;
         private String id;
         private String lifecycleDetails;
+        private List<GetDifStackManagedkafka> managedkafkas;
         private String notificationEmail;
         private List<GetDifStackObjectstorage> objectstorages;
         private List<GetDifStackOke> okes;
         private List<GetDifStackOmk> omks;
+        private List<GetDifStackOpensearch> opensearches;
+        private List<GetDifStackPostgresql> postgresqls;
+        private Integer retryTrigger;
         private List<GetDifStackServiceDetail> serviceDetails;
         private List<String> services;
         private String stackId;
@@ -354,20 +448,28 @@ public final class GetDifStackResult {
     	      this.adbs = defaults.adbs;
     	      this.addServiceTrigger = defaults.addServiceTrigger;
     	      this.aidataplatforms = defaults.aidataplatforms;
+    	      this.archiveBucketInstanceId = defaults.archiveBucketInstanceId;
+    	      this.caches = defaults.caches;
     	      this.compartmentId = defaults.compartmentId;
     	      this.dataflows = defaults.dataflows;
+    	      this.dataintegrations = defaults.dataintegrations;
     	      this.definedTags = defaults.definedTags;
     	      this.deployArtifactsTrigger = defaults.deployArtifactsTrigger;
     	      this.displayName = defaults.displayName;
+    	      this.enterpriseais = defaults.enterpriseais;
     	      this.freeformTags = defaults.freeformTags;
     	      this.genais = defaults.genais;
     	      this.ggcs = defaults.ggcs;
     	      this.id = defaults.id;
     	      this.lifecycleDetails = defaults.lifecycleDetails;
+    	      this.managedkafkas = defaults.managedkafkas;
     	      this.notificationEmail = defaults.notificationEmail;
     	      this.objectstorages = defaults.objectstorages;
     	      this.okes = defaults.okes;
     	      this.omks = defaults.omks;
+    	      this.opensearches = defaults.opensearches;
+    	      this.postgresqls = defaults.postgresqls;
+    	      this.retryTrigger = defaults.retryTrigger;
     	      this.serviceDetails = defaults.serviceDetails;
     	      this.services = defaults.services;
     	      this.stackId = defaults.stackId;
@@ -410,6 +512,25 @@ public final class GetDifStackResult {
             return aidataplatforms(List.of(aidataplatforms));
         }
         @CustomType.Setter
+        public Builder archiveBucketInstanceId(String archiveBucketInstanceId) {
+            if (archiveBucketInstanceId == null) {
+              throw new MissingRequiredPropertyException("GetDifStackResult", "archiveBucketInstanceId");
+            }
+            this.archiveBucketInstanceId = archiveBucketInstanceId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder caches(List<GetDifStackCache> caches) {
+            if (caches == null) {
+              throw new MissingRequiredPropertyException("GetDifStackResult", "caches");
+            }
+            this.caches = caches;
+            return this;
+        }
+        public Builder caches(GetDifStackCache... caches) {
+            return caches(List.of(caches));
+        }
+        @CustomType.Setter
         public Builder compartmentId(String compartmentId) {
             if (compartmentId == null) {
               throw new MissingRequiredPropertyException("GetDifStackResult", "compartmentId");
@@ -427,6 +548,17 @@ public final class GetDifStackResult {
         }
         public Builder dataflows(GetDifStackDataflow... dataflows) {
             return dataflows(List.of(dataflows));
+        }
+        @CustomType.Setter
+        public Builder dataintegrations(List<GetDifStackDataintegration> dataintegrations) {
+            if (dataintegrations == null) {
+              throw new MissingRequiredPropertyException("GetDifStackResult", "dataintegrations");
+            }
+            this.dataintegrations = dataintegrations;
+            return this;
+        }
+        public Builder dataintegrations(GetDifStackDataintegration... dataintegrations) {
+            return dataintegrations(List.of(dataintegrations));
         }
         @CustomType.Setter
         public Builder definedTags(Map<String,String> definedTags) {
@@ -451,6 +583,17 @@ public final class GetDifStackResult {
             }
             this.displayName = displayName;
             return this;
+        }
+        @CustomType.Setter
+        public Builder enterpriseais(List<GetDifStackEnterpriseai> enterpriseais) {
+            if (enterpriseais == null) {
+              throw new MissingRequiredPropertyException("GetDifStackResult", "enterpriseais");
+            }
+            this.enterpriseais = enterpriseais;
+            return this;
+        }
+        public Builder enterpriseais(GetDifStackEnterpriseai... enterpriseais) {
+            return enterpriseais(List.of(enterpriseais));
         }
         @CustomType.Setter
         public Builder freeformTags(Map<String,String> freeformTags) {
@@ -499,6 +642,17 @@ public final class GetDifStackResult {
             return this;
         }
         @CustomType.Setter
+        public Builder managedkafkas(List<GetDifStackManagedkafka> managedkafkas) {
+            if (managedkafkas == null) {
+              throw new MissingRequiredPropertyException("GetDifStackResult", "managedkafkas");
+            }
+            this.managedkafkas = managedkafkas;
+            return this;
+        }
+        public Builder managedkafkas(GetDifStackManagedkafka... managedkafkas) {
+            return managedkafkas(List.of(managedkafkas));
+        }
+        @CustomType.Setter
         public Builder notificationEmail(String notificationEmail) {
             if (notificationEmail == null) {
               throw new MissingRequiredPropertyException("GetDifStackResult", "notificationEmail");
@@ -538,6 +692,36 @@ public final class GetDifStackResult {
         }
         public Builder omks(GetDifStackOmk... omks) {
             return omks(List.of(omks));
+        }
+        @CustomType.Setter
+        public Builder opensearches(List<GetDifStackOpensearch> opensearches) {
+            if (opensearches == null) {
+              throw new MissingRequiredPropertyException("GetDifStackResult", "opensearches");
+            }
+            this.opensearches = opensearches;
+            return this;
+        }
+        public Builder opensearches(GetDifStackOpensearch... opensearches) {
+            return opensearches(List.of(opensearches));
+        }
+        @CustomType.Setter
+        public Builder postgresqls(List<GetDifStackPostgresql> postgresqls) {
+            if (postgresqls == null) {
+              throw new MissingRequiredPropertyException("GetDifStackResult", "postgresqls");
+            }
+            this.postgresqls = postgresqls;
+            return this;
+        }
+        public Builder postgresqls(GetDifStackPostgresql... postgresqls) {
+            return postgresqls(List.of(postgresqls));
+        }
+        @CustomType.Setter
+        public Builder retryTrigger(Integer retryTrigger) {
+            if (retryTrigger == null) {
+              throw new MissingRequiredPropertyException("GetDifStackResult", "retryTrigger");
+            }
+            this.retryTrigger = retryTrigger;
+            return this;
         }
         @CustomType.Setter
         public Builder serviceDetails(List<GetDifStackServiceDetail> serviceDetails) {
@@ -625,20 +809,28 @@ public final class GetDifStackResult {
             _resultValue.adbs = adbs;
             _resultValue.addServiceTrigger = addServiceTrigger;
             _resultValue.aidataplatforms = aidataplatforms;
+            _resultValue.archiveBucketInstanceId = archiveBucketInstanceId;
+            _resultValue.caches = caches;
             _resultValue.compartmentId = compartmentId;
             _resultValue.dataflows = dataflows;
+            _resultValue.dataintegrations = dataintegrations;
             _resultValue.definedTags = definedTags;
             _resultValue.deployArtifactsTrigger = deployArtifactsTrigger;
             _resultValue.displayName = displayName;
+            _resultValue.enterpriseais = enterpriseais;
             _resultValue.freeformTags = freeformTags;
             _resultValue.genais = genais;
             _resultValue.ggcs = ggcs;
             _resultValue.id = id;
             _resultValue.lifecycleDetails = lifecycleDetails;
+            _resultValue.managedkafkas = managedkafkas;
             _resultValue.notificationEmail = notificationEmail;
             _resultValue.objectstorages = objectstorages;
             _resultValue.okes = okes;
             _resultValue.omks = omks;
+            _resultValue.opensearches = opensearches;
+            _resultValue.postgresqls = postgresqls;
+            _resultValue.retryTrigger = retryTrigger;
             _resultValue.serviceDetails = serviceDetails;
             _resultValue.services = services;
             _resultValue.stackId = stackId;

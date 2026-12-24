@@ -54,6 +54,15 @@ import * as utilities from "../utilities";
  *         },
  *         privateEndpointId: testPrivateEndpoint.id,
  *     },
+ *     notebookSessionIngressConfigDetails: {
+ *         portMappings: [{
+ *             port: notebookSessionNotebookSessionIngressConfigDetailsPortMappingsPort,
+ *             route: notebookSessionNotebookSessionIngressConfigDetailsPortMappingsRoute,
+ *         }],
+ *         sshUsers: [{
+ *             pubKey: notebookSessionNotebookSessionIngressConfigDetailsSshUsersPubKey,
+ *         }],
+ *     },
  *     notebookSessionRuntimeConfigDetails: {
  *         customEnvironmentVariables: notebookSessionNotebookSessionRuntimeConfigDetailsCustomEnvironmentVariables,
  *         notebookSessionGitConfigDetails: {
@@ -155,6 +164,10 @@ export class NotebookSession extends pulumi.CustomResource {
      */
     declare public readonly notebookSessionConfigurationDetails: pulumi.Output<outputs.DataScience.NotebookSessionNotebookSessionConfigurationDetails>;
     /**
+     * (Updatable) Notebook Session Ingress configuration details.
+     */
+    declare public readonly notebookSessionIngressConfigDetails: pulumi.Output<outputs.DataScience.NotebookSessionNotebookSessionIngressConfigDetails>;
+    /**
      * (Updatable) Notebook Session runtime configuration details.
      */
     declare public readonly notebookSessionRuntimeConfigDetails: pulumi.Output<outputs.DataScience.NotebookSessionNotebookSessionRuntimeConfigDetails>;
@@ -203,6 +216,7 @@ export class NotebookSession extends pulumi.CustomResource {
             resourceInputs["lifecycleDetails"] = state?.lifecycleDetails;
             resourceInputs["notebookSessionConfigDetails"] = state?.notebookSessionConfigDetails;
             resourceInputs["notebookSessionConfigurationDetails"] = state?.notebookSessionConfigurationDetails;
+            resourceInputs["notebookSessionIngressConfigDetails"] = state?.notebookSessionIngressConfigDetails;
             resourceInputs["notebookSessionRuntimeConfigDetails"] = state?.notebookSessionRuntimeConfigDetails;
             resourceInputs["notebookSessionStorageMountConfigurationDetailsLists"] = state?.notebookSessionStorageMountConfigurationDetailsLists;
             resourceInputs["notebookSessionUrl"] = state?.notebookSessionUrl;
@@ -223,6 +237,7 @@ export class NotebookSession extends pulumi.CustomResource {
             resourceInputs["freeformTags"] = args?.freeformTags;
             resourceInputs["notebookSessionConfigDetails"] = args?.notebookSessionConfigDetails;
             resourceInputs["notebookSessionConfigurationDetails"] = args?.notebookSessionConfigurationDetails;
+            resourceInputs["notebookSessionIngressConfigDetails"] = args?.notebookSessionIngressConfigDetails;
             resourceInputs["notebookSessionRuntimeConfigDetails"] = args?.notebookSessionRuntimeConfigDetails;
             resourceInputs["notebookSessionStorageMountConfigurationDetailsLists"] = args?.notebookSessionStorageMountConfigurationDetailsLists;
             resourceInputs["projectId"] = args?.projectId;
@@ -273,6 +288,10 @@ export interface NotebookSessionState {
      * (Updatable) Details for the notebook session configuration.
      */
     notebookSessionConfigurationDetails?: pulumi.Input<inputs.DataScience.NotebookSessionNotebookSessionConfigurationDetails | undefined>;
+    /**
+     * (Updatable) Notebook Session Ingress configuration details.
+     */
+    notebookSessionIngressConfigDetails?: pulumi.Input<inputs.DataScience.NotebookSessionNotebookSessionIngressConfigDetails | undefined>;
     /**
      * (Updatable) Notebook Session runtime configuration details.
      */
@@ -330,6 +349,10 @@ export interface NotebookSessionArgs {
      * (Updatable) Details for the notebook session configuration.
      */
     notebookSessionConfigurationDetails?: pulumi.Input<inputs.DataScience.NotebookSessionNotebookSessionConfigurationDetails | undefined>;
+    /**
+     * (Updatable) Notebook Session Ingress configuration details.
+     */
+    notebookSessionIngressConfigDetails?: pulumi.Input<inputs.DataScience.NotebookSessionNotebookSessionIngressConfigDetails | undefined>;
     /**
      * (Updatable) Notebook Session runtime configuration details.
      */

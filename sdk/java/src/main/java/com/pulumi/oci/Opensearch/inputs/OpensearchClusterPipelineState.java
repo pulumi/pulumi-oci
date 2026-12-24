@@ -5,6 +5,7 @@ package com.pulumi.oci.Opensearch.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import com.pulumi.oci.Opensearch.inputs.OpensearchClusterPipelineLoggingConfigArgs;
 import com.pulumi.oci.Opensearch.inputs.OpensearchClusterPipelineReverseConnectionEndpointArgs;
 import java.lang.Boolean;
 import java.lang.Integer;
@@ -93,6 +94,21 @@ public final class OpensearchClusterPipelineState extends com.pulumi.resources.R
      */
     public Optional<Output<Map<String,String>>> freeformTags() {
         return Optional.ofNullable(this.freeformTags);
+    }
+
+    /**
+     * (Updatable) Specifies logging configuration for the given cluster or pipeline
+     * 
+     */
+    @Import(name="loggingConfig")
+    private @Nullable Output<OpensearchClusterPipelineLoggingConfigArgs> loggingConfig;
+
+    /**
+     * @return (Updatable) Specifies logging configuration for the given cluster or pipeline
+     * 
+     */
+    public Optional<Output<OpensearchClusterPipelineLoggingConfigArgs>> loggingConfig() {
+        return Optional.ofNullable(this.loggingConfig);
     }
 
     /**
@@ -394,6 +410,7 @@ public final class OpensearchClusterPipelineState extends com.pulumi.resources.R
         this.definedTags = $.definedTags;
         this.displayName = $.displayName;
         this.freeformTags = $.freeformTags;
+        this.loggingConfig = $.loggingConfig;
         this.memoryGb = $.memoryGb;
         this.nodeCount = $.nodeCount;
         this.nodeShape = $.nodeShape;
@@ -536,6 +553,27 @@ public final class OpensearchClusterPipelineState extends com.pulumi.resources.R
          */
         public Builder freeformTags(Map<String,String> freeformTags) {
             return freeformTags(Output.of(freeformTags));
+        }
+
+        /**
+         * @param loggingConfig (Updatable) Specifies logging configuration for the given cluster or pipeline
+         * 
+         * @return builder
+         * 
+         */
+        public Builder loggingConfig(@Nullable Output<OpensearchClusterPipelineLoggingConfigArgs> loggingConfig) {
+            $.loggingConfig = loggingConfig;
+            return this;
+        }
+
+        /**
+         * @param loggingConfig (Updatable) Specifies logging configuration for the given cluster or pipeline
+         * 
+         * @return builder
+         * 
+         */
+        public Builder loggingConfig(OpensearchClusterPipelineLoggingConfigArgs loggingConfig) {
+            return loggingConfig(Output.of(loggingConfig));
         }
 
         /**

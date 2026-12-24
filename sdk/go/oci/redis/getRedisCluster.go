@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/redis"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/redis"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -72,6 +72,8 @@ type LookupRedisClusterResult struct {
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// The private IP address of the API endpoint for sharded cluster discovery.
 	DiscoveryEndpointIpAddress string `pulumi:"discoveryEndpointIpAddress"`
+	// The private IPv6 address of the API endpoint for sharded cluster discovery.
+	DiscoveryEndpointIpv6address string `pulumi:"discoveryEndpointIpv6address"`
 	// The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
 	DiscoveryFqdn string `pulumi:"discoveryFqdn"`
 	// A user-friendly name of a cluster node.
@@ -98,11 +100,15 @@ type LookupRedisClusterResult struct {
 	PrimaryClusterId string `pulumi:"primaryClusterId"`
 	// The private IP address of the API endpoint for the cluster's primary node.
 	PrimaryEndpointIpAddress string `pulumi:"primaryEndpointIpAddress"`
+	// The private IPv6 address of the API endpoint for the cluster's primary node.
+	PrimaryEndpointIpv6address string `pulumi:"primaryEndpointIpv6address"`
 	// The fully qualified domain name (FQDN) of the API endpoint for the cluster's primary node.
 	PrimaryFqdn    string `pulumi:"primaryFqdn"`
 	RedisClusterId string `pulumi:"redisClusterId"`
 	// The private IP address of the API endpoint for the cluster's replica nodes.
 	ReplicasEndpointIpAddress string `pulumi:"replicasEndpointIpAddress"`
+	// The private IPv6 address of the API endpoint for the cluster's replica nodes.
+	ReplicasEndpointIpv6address string `pulumi:"replicasEndpointIpv6address"`
 	// The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica nodes.
 	ReplicasFqdn string `pulumi:"replicasFqdn"`
 	// Security attributes for redis cluster resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Oracle-ZPR": {"MaxEgressCount": {"value": "42", "mode": "enforce"}}}`
@@ -190,6 +196,11 @@ func (o LookupRedisClusterResultOutput) DiscoveryEndpointIpAddress() pulumi.Stri
 	return o.ApplyT(func(v LookupRedisClusterResult) string { return v.DiscoveryEndpointIpAddress }).(pulumi.StringOutput)
 }
 
+// The private IPv6 address of the API endpoint for sharded cluster discovery.
+func (o LookupRedisClusterResultOutput) DiscoveryEndpointIpv6address() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupRedisClusterResult) string { return v.DiscoveryEndpointIpv6address }).(pulumi.StringOutput)
+}
+
 // The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
 func (o LookupRedisClusterResultOutput) DiscoveryFqdn() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRedisClusterResult) string { return v.DiscoveryFqdn }).(pulumi.StringOutput)
@@ -257,6 +268,11 @@ func (o LookupRedisClusterResultOutput) PrimaryEndpointIpAddress() pulumi.String
 	return o.ApplyT(func(v LookupRedisClusterResult) string { return v.PrimaryEndpointIpAddress }).(pulumi.StringOutput)
 }
 
+// The private IPv6 address of the API endpoint for the cluster's primary node.
+func (o LookupRedisClusterResultOutput) PrimaryEndpointIpv6address() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupRedisClusterResult) string { return v.PrimaryEndpointIpv6address }).(pulumi.StringOutput)
+}
+
 // The fully qualified domain name (FQDN) of the API endpoint for the cluster's primary node.
 func (o LookupRedisClusterResultOutput) PrimaryFqdn() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRedisClusterResult) string { return v.PrimaryFqdn }).(pulumi.StringOutput)
@@ -269,6 +285,11 @@ func (o LookupRedisClusterResultOutput) RedisClusterId() pulumi.StringOutput {
 // The private IP address of the API endpoint for the cluster's replica nodes.
 func (o LookupRedisClusterResultOutput) ReplicasEndpointIpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRedisClusterResult) string { return v.ReplicasEndpointIpAddress }).(pulumi.StringOutput)
+}
+
+// The private IPv6 address of the API endpoint for the cluster's replica nodes.
+func (o LookupRedisClusterResultOutput) ReplicasEndpointIpv6address() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupRedisClusterResult) string { return v.ReplicasEndpointIpv6address }).(pulumi.StringOutput)
 }
 
 // The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica nodes.

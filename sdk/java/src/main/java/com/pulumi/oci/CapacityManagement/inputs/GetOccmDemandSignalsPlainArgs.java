@@ -70,14 +70,14 @@ public final class GetOccmDemandSignalsPlainArgs extends com.pulumi.resources.In
     }
 
     /**
-     * A query parameter to filter the list of demand signals based on its state.
+     * Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
      * 
      */
     @Import(name="lifecycleDetails")
     private @Nullable String lifecycleDetails;
 
     /**
-     * @return A query parameter to filter the list of demand signals based on its state.
+     * @return Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
      * 
      */
     public Optional<String> lifecycleDetails() {
@@ -155,7 +155,7 @@ public final class GetOccmDemandSignalsPlainArgs extends com.pulumi.resources.In
         }
 
         /**
-         * @param lifecycleDetails A query parameter to filter the list of demand signals based on its state.
+         * @param lifecycleDetails Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
          * 
          * @return builder
          * 

@@ -31,6 +31,12 @@ namespace Pulumi.Oci.Jms.Inputs
         public Input<Inputs.TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestArgs>? DeployedApplicationMigrationTaskRequest { get; set; }
 
         /// <summary>
+        /// (Updatable) Details of the request to start data export.
+        /// </summary>
+        [Input("exportDataTaskRequest")]
+        public Input<Inputs.TaskScheduleTaskDetailsExportDataTaskRequestArgs>? ExportDataTaskRequest { get; set; }
+
+        /// <summary>
         /// (Updatable) Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
         /// </summary>
         [Input("javaMigrationTaskRequest")]

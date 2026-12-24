@@ -26,6 +26,9 @@ namespace Pulumi.Oci.Jms
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var config = new Config();
+        ///     // The JMS work-request OCID returned when starting the crypto analysis.
+        ///     var cryptoAnalysisWorkRequestId = config.Get("cryptoAnalysisWorkRequestId");
         ///     var testFleetCryptoAnalysisResults = Oci.Jms.GetFleetCryptoAnalysisResults.Invoke(new()
         ///     {
         ///         FleetId = testFleet.Id,
@@ -38,6 +41,7 @@ namespace Pulumi.Oci.Jms
         ///         NonCompliantFindingCountGreaterThan = fleetCryptoAnalysisResultNonCompliantFindingCountGreaterThan,
         ///         TimeEnd = fleetCryptoAnalysisResultTimeEnd,
         ///         TimeStart = fleetCryptoAnalysisResultTimeStart,
+        ///         WorkRequestId = cryptoAnalysisWorkRequestId,
         ///     });
         /// 
         /// });
@@ -61,6 +65,9 @@ namespace Pulumi.Oci.Jms
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var config = new Config();
+        ///     // The JMS work-request OCID returned when starting the crypto analysis.
+        ///     var cryptoAnalysisWorkRequestId = config.Get("cryptoAnalysisWorkRequestId");
         ///     var testFleetCryptoAnalysisResults = Oci.Jms.GetFleetCryptoAnalysisResults.Invoke(new()
         ///     {
         ///         FleetId = testFleet.Id,
@@ -73,6 +80,7 @@ namespace Pulumi.Oci.Jms
         ///         NonCompliantFindingCountGreaterThan = fleetCryptoAnalysisResultNonCompliantFindingCountGreaterThan,
         ///         TimeEnd = fleetCryptoAnalysisResultTimeEnd,
         ///         TimeStart = fleetCryptoAnalysisResultTimeStart,
+        ///         WorkRequestId = cryptoAnalysisWorkRequestId,
         ///     });
         /// 
         /// });
@@ -96,6 +104,9 @@ namespace Pulumi.Oci.Jms
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var config = new Config();
+        ///     // The JMS work-request OCID returned when starting the crypto analysis.
+        ///     var cryptoAnalysisWorkRequestId = config.Get("cryptoAnalysisWorkRequestId");
         ///     var testFleetCryptoAnalysisResults = Oci.Jms.GetFleetCryptoAnalysisResults.Invoke(new()
         ///     {
         ///         FleetId = testFleet.Id,
@@ -108,6 +119,7 @@ namespace Pulumi.Oci.Jms
         ///         NonCompliantFindingCountGreaterThan = fleetCryptoAnalysisResultNonCompliantFindingCountGreaterThan,
         ///         TimeEnd = fleetCryptoAnalysisResultTimeEnd,
         ///         TimeStart = fleetCryptoAnalysisResultTimeStart,
+        ///         WorkRequestId = cryptoAnalysisWorkRequestId,
         ///     });
         /// 
         /// });
@@ -188,6 +200,12 @@ namespace Pulumi.Oci.Jms
         [Input("timeStart")]
         public string? TimeStart { get; set; }
 
+        /// <summary>
+        /// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
+        /// </summary>
+        [Input("workRequestId")]
+        public string? WorkRequestId { get; set; }
+
         public GetFleetCryptoAnalysisResultsArgs()
         {
         }
@@ -264,6 +282,12 @@ namespace Pulumi.Oci.Jms
         [Input("timeStart")]
         public Input<string>? TimeStart { get; set; }
 
+        /// <summary>
+        /// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
+        /// </summary>
+        [Input("workRequestId")]
+        public Input<string>? WorkRequestId { get; set; }
+
         public GetFleetCryptoAnalysisResultsInvokeArgs()
         {
         }
@@ -311,6 +335,10 @@ namespace Pulumi.Oci.Jms
         public readonly int? NonCompliantFindingCountGreaterThan;
         public readonly string? TimeEnd;
         public readonly string? TimeStart;
+        /// <summary>
+        /// The OCID of the work request to start the analysis.
+        /// </summary>
+        public readonly string? WorkRequestId;
 
         [OutputConstructor]
         private GetFleetCryptoAnalysisResultsResult(
@@ -338,7 +366,9 @@ namespace Pulumi.Oci.Jms
 
             string? timeEnd,
 
-            string? timeStart)
+            string? timeStart,
+
+            string? workRequestId)
         {
             AggregationMode = aggregationMode;
             CryptoAnalysisResultCollections = cryptoAnalysisResultCollections;
@@ -353,6 +383,7 @@ namespace Pulumi.Oci.Jms
             NonCompliantFindingCountGreaterThan = nonCompliantFindingCountGreaterThan;
             TimeEnd = timeEnd;
             TimeStart = timeStart;
+            WorkRequestId = workRequestId;
         }
     }
 }

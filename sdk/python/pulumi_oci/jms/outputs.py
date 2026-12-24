@@ -33,6 +33,8 @@ __all__ = [
     'FleetAgentConfigurationMacOsConfiguration',
     'FleetAgentConfigurationWindowsConfiguration',
     'FleetInventoryLog',
+    'FleetLabelRuleSet',
+    'FleetLabelRuleSetRule',
     'FleetOperationLog',
     'JavaDownloadsJavaDownloadReportCreatedBy',
     'JavaDownloadsJavaDownloadTokenCreatedBy',
@@ -46,6 +48,8 @@ __all__ = [
     'TaskScheduleTaskDetailsCryptoTaskRequestTarget',
     'TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequest',
     'TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTarget',
+    'TaskScheduleTaskDetailsExportDataTaskRequest',
+    'TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters',
     'TaskScheduleTaskDetailsJavaMigrationTaskRequest',
     'TaskScheduleTaskDetailsJavaMigrationTaskRequestTarget',
     'TaskScheduleTaskDetailsJfrTaskRequest',
@@ -106,6 +110,13 @@ __all__ = [
     'GetFleetJavaMigrationAnalysisResultsFilterResult',
     'GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionResult',
     'GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionItemResult',
+    'GetFleetLabelRuleSetResult',
+    'GetFleetLabelRuleSetRuleResult',
+    'GetFleetLabelsFilterResult',
+    'GetFleetLabelsLabelCollectionResult',
+    'GetFleetLabelsLabelCollectionItemResult',
+    'GetFleetLabelsLabelCollectionItemRuleSetResult',
+    'GetFleetLabelsLabelCollectionItemRuleSetRuleResult',
     'GetFleetLibraryApplicationsFilterResult',
     'GetFleetLibraryApplicationsLibraryApplicationUsageCollectionResult',
     'GetFleetLibraryApplicationsLibraryApplicationUsageCollectionItemResult',
@@ -203,6 +214,8 @@ __all__ = [
     'GetTaskScheduleTaskDetailCryptoTaskRequestTargetResult',
     'GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestResult',
     'GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestTargetResult',
+    'GetTaskScheduleTaskDetailExportDataTaskRequestResult',
+    'GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterResult',
     'GetTaskScheduleTaskDetailJavaMigrationTaskRequestResult',
     'GetTaskScheduleTaskDetailJavaMigrationTaskRequestTargetResult',
     'GetTaskScheduleTaskDetailJfrTaskRequestResult',
@@ -223,6 +236,8 @@ __all__ = [
     'GetTaskSchedulesTaskScheduleCollectionItemTaskDetailCryptoTaskRequestTargetResult',
     'GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestResult',
     'GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestTargetResult',
+    'GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestResult',
+    'GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterResult',
     'GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequestResult',
     'GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequestTargetResult',
     'GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJfrTaskRequestResult',
@@ -540,7 +555,7 @@ class FleetAdvancedFeatureConfigurationLcmPostInstallationActions(dict):
         :param Sequence[_builtins.str] disabled_tls_versions: (Updatable) The following post JRE installation actions are supported by the field:
                * Disable TLS 1.0 , TLS 1.1
         :param _builtins.str global_logging_level: (Updatable) Sets the logging level in logging.properties file.
-        :param 'FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsArgs' minimum_key_size_settings: (Updatable) test
+        :param 'FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsArgs' minimum_key_size_settings: (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
         :param 'FleetAdvancedFeatureConfigurationLcmPostInstallationActionsProxiesArgs' proxies: (Updatable) List of proxy properties to be configured in net.properties file.
         :param _builtins.bool should_replace_certificates_operating_system: (Updatable) Restores JDK root certificates with the certificates that are available in the operating system. The following action is supported by the field:
                * Replace JDK root certificates with a list provided by the operating system.
@@ -587,7 +602,7 @@ class FleetAdvancedFeatureConfigurationLcmPostInstallationActions(dict):
     @pulumi.getter(name="minimumKeySizeSettings")
     def minimum_key_size_settings(self) -> Optional['outputs.FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettings']:
         """
-        (Updatable) test
+        (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
         """
         return pulumi.get(self, "minimum_key_size_settings")
 
@@ -622,10 +637,10 @@ class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeS
                * Changing minimum key length for DSA
         :param Sequence['FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsJarArgs'] jars: (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
                * Changing minimum key length for RSA signed jars
-               * Changing minimum key length for EC
                * Changing minimum key length for DSA
         :param Sequence['FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsTlArgs'] tls: (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
                * Changing minimum key length for Diffie-Hellman
+               * Changing minimum key length for EC
         """
         if certpaths is not None:
             pulumi.set(__self__, "certpaths", certpaths)
@@ -651,7 +666,6 @@ class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeS
         """
         (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
         * Changing minimum key length for RSA signed jars
-        * Changing minimum key length for EC
         * Changing minimum key length for DSA
         """
         return pulumi.get(self, "jars")
@@ -662,6 +676,7 @@ class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeS
         """
         (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
         * Changing minimum key length for Diffie-Hellman
+        * Changing minimum key length for EC
         """
         return pulumi.get(self, "tls")
 
@@ -1193,6 +1208,74 @@ class FleetInventoryLog(dict):
 
 
 @pulumi.output_type
+class FleetLabelRuleSet(dict):
+    def __init__(__self__, *,
+                 rules: Sequence['outputs.FleetLabelRuleSetRule']):
+        """
+        :param Sequence['FleetLabelRuleSetRuleArgs'] rules: (Updatable) The rules that must be satisfied within the rule set.
+        """
+        pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Sequence['outputs.FleetLabelRuleSetRule']:
+        """
+        (Updatable) The rules that must be satisfied within the rule set.
+        """
+        return pulumi.get(self, "rules")
+
+
+@pulumi.output_type
+class FleetLabelRuleSetRule(dict):
+    def __init__(__self__, *,
+                 attribute: _builtins.str,
+                 operator: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str attribute: (Updatable) The application attribute used by the rule.
+        :param _builtins.str operator: (Updatable) The operator used by the rule. `GLOB` supports the following wildcards:
+               * `*` matches one or more characters.
+               * `?` matches exactly one character.
+        :param _builtins.str value: (Updatable) The value compared by the rule.
+               
+               ** IMPORTANT **
+               Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        """
+        pulumi.set(__self__, "attribute", attribute)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def attribute(self) -> _builtins.str:
+        """
+        (Updatable) The application attribute used by the rule.
+        """
+        return pulumi.get(self, "attribute")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        (Updatable) The operator used by the rule. `GLOB` supports the following wildcards:
+        * `*` matches one or more characters.
+        * `?` matches exactly one character.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        (Updatable) The value compared by the rule.
+
+        ** IMPORTANT **
+        Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
 class FleetOperationLog(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -1559,6 +1642,8 @@ class TaskScheduleTaskDetails(dict):
             suggest = "crypto_task_request"
         elif key == "deployedApplicationMigrationTaskRequest":
             suggest = "deployed_application_migration_task_request"
+        elif key == "exportDataTaskRequest":
+            suggest = "export_data_task_request"
         elif key == "javaMigrationTaskRequest":
             suggest = "java_migration_task_request"
         elif key == "jfrTaskRequest":
@@ -1588,6 +1673,7 @@ class TaskScheduleTaskDetails(dict):
                  add_installation_site_task_request: Optional['outputs.TaskScheduleTaskDetailsAddInstallationSiteTaskRequest'] = None,
                  crypto_task_request: Optional['outputs.TaskScheduleTaskDetailsCryptoTaskRequest'] = None,
                  deployed_application_migration_task_request: Optional['outputs.TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequest'] = None,
+                 export_data_task_request: Optional['outputs.TaskScheduleTaskDetailsExportDataTaskRequest'] = None,
                  java_migration_task_request: Optional['outputs.TaskScheduleTaskDetailsJavaMigrationTaskRequest'] = None,
                  jfr_task_request: Optional['outputs.TaskScheduleTaskDetailsJfrTaskRequest'] = None,
                  performance_tuning_task_request: Optional['outputs.TaskScheduleTaskDetailsPerformanceTuningTaskRequest'] = None,
@@ -1602,6 +1688,7 @@ class TaskScheduleTaskDetails(dict):
         :param 'TaskScheduleTaskDetailsAddInstallationSiteTaskRequestArgs' add_installation_site_task_request: (Updatable) The list of Java installation sites to add.
         :param 'TaskScheduleTaskDetailsCryptoTaskRequestArgs' crypto_task_request: (Updatable) Details of the request to start a JFR crypto event analysis. When the targets aren't specified, then all managed instances currently in the fleet are selected.
         :param 'TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestArgs' deployed_application_migration_task_request: (Updatable) Details of the request to start a Java migration analyses. The analyses requires the managed instance OCID, deployed application key, source JDK version, and target JDK version of each selected application.
+        :param 'TaskScheduleTaskDetailsExportDataTaskRequestArgs' export_data_task_request: (Updatable) Details of the request to start data export.
         :param 'TaskScheduleTaskDetailsJavaMigrationTaskRequestArgs' java_migration_task_request: (Updatable) Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
         :param 'TaskScheduleTaskDetailsJfrTaskRequestArgs' jfr_task_request: (Updatable) Details of the request to start JFR recordings. When the targets aren't specified, then all managed instances currently in the Fleet are selected.
         :param 'TaskScheduleTaskDetailsPerformanceTuningTaskRequestArgs' performance_tuning_task_request: (Updatable) Details of the request to start a JFR performance tuning analysis.
@@ -1616,6 +1703,8 @@ class TaskScheduleTaskDetails(dict):
             pulumi.set(__self__, "crypto_task_request", crypto_task_request)
         if deployed_application_migration_task_request is not None:
             pulumi.set(__self__, "deployed_application_migration_task_request", deployed_application_migration_task_request)
+        if export_data_task_request is not None:
+            pulumi.set(__self__, "export_data_task_request", export_data_task_request)
         if java_migration_task_request is not None:
             pulumi.set(__self__, "java_migration_task_request", java_migration_task_request)
         if jfr_task_request is not None:
@@ -1663,6 +1752,14 @@ class TaskScheduleTaskDetails(dict):
         (Updatable) Details of the request to start a Java migration analyses. The analyses requires the managed instance OCID, deployed application key, source JDK version, and target JDK version of each selected application.
         """
         return pulumi.get(self, "deployed_application_migration_task_request")
+
+    @_builtins.property
+    @pulumi.getter(name="exportDataTaskRequest")
+    def export_data_task_request(self) -> Optional['outputs.TaskScheduleTaskDetailsExportDataTaskRequest']:
+        """
+        (Updatable) Details of the request to start data export.
+        """
+        return pulumi.get(self, "export_data_task_request")
 
     @_builtins.property
     @pulumi.getter(name="javaMigrationTaskRequest")
@@ -2146,6 +2243,344 @@ class TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTarget(dict)
         (Updatable) The JDK version against which the migration analyses was performed to identify effort required to move from source JDK.
         """
         return pulumi.get(self, "target_jdk_version")
+
+
+@pulumi.output_type
+class TaskScheduleTaskDetailsExportDataTaskRequest(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "displayName":
+            suggest = "display_name"
+        elif key == "exportDataFilters":
+            suggest = "export_data_filters"
+        elif key == "exportDuration":
+            suggest = "export_duration"
+        elif key == "exportResources":
+            suggest = "export_resources"
+        elif key == "isCrossRegionAcknowledged":
+            suggest = "is_cross_region_acknowledged"
+        elif key == "targetBucketName":
+            suggest = "target_bucket_name"
+        elif key == "targetBucketNamespace":
+            suggest = "target_bucket_namespace"
+        elif key == "targetBucketRegion":
+            suggest = "target_bucket_region"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TaskScheduleTaskDetailsExportDataTaskRequest. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TaskScheduleTaskDetailsExportDataTaskRequest.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TaskScheduleTaskDetailsExportDataTaskRequest.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 display_name: Optional[_builtins.str] = None,
+                 export_data_filters: Optional['outputs.TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters'] = None,
+                 export_duration: Optional[_builtins.str] = None,
+                 export_resources: Optional[_builtins.str] = None,
+                 is_cross_region_acknowledged: Optional[_builtins.bool] = None,
+                 target_bucket_name: Optional[_builtins.str] = None,
+                 target_bucket_namespace: Optional[_builtins.str] = None,
+                 target_bucket_region: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str display_name: (Updatable) The name of the scheduled data export.
+        :param 'TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs' export_data_filters: (Updatable) Filters applied when exporting data
+        :param _builtins.str export_duration: (Updatable) The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+        :param _builtins.str export_resources: (Updatable) Resource to export data associated from the fleets.
+        :param _builtins.bool is_cross_region_acknowledged: (Updatable) Acknowledgement for cross region target bucket configuration.
+        :param _builtins.str target_bucket_name: (Updatable) The name of the bucket where data will be exported.
+        :param _builtins.str target_bucket_namespace: (Updatable) The namespace of the bucket where data will be exported.
+        :param _builtins.str target_bucket_region: (Updatable) The id of the region of the target bucket.
+        """
+        if display_name is not None:
+            pulumi.set(__self__, "display_name", display_name)
+        if export_data_filters is not None:
+            pulumi.set(__self__, "export_data_filters", export_data_filters)
+        if export_duration is not None:
+            pulumi.set(__self__, "export_duration", export_duration)
+        if export_resources is not None:
+            pulumi.set(__self__, "export_resources", export_resources)
+        if is_cross_region_acknowledged is not None:
+            pulumi.set(__self__, "is_cross_region_acknowledged", is_cross_region_acknowledged)
+        if target_bucket_name is not None:
+            pulumi.set(__self__, "target_bucket_name", target_bucket_name)
+        if target_bucket_namespace is not None:
+            pulumi.set(__self__, "target_bucket_namespace", target_bucket_namespace)
+        if target_bucket_region is not None:
+            pulumi.set(__self__, "target_bucket_region", target_bucket_region)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) The name of the scheduled data export.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="exportDataFilters")
+    def export_data_filters(self) -> Optional['outputs.TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters']:
+        """
+        (Updatable) Filters applied when exporting data
+        """
+        return pulumi.get(self, "export_data_filters")
+
+    @_builtins.property
+    @pulumi.getter(name="exportDuration")
+    def export_duration(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+        """
+        return pulumi.get(self, "export_duration")
+
+    @_builtins.property
+    @pulumi.getter(name="exportResources")
+    def export_resources(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Resource to export data associated from the fleets.
+        """
+        return pulumi.get(self, "export_resources")
+
+    @_builtins.property
+    @pulumi.getter(name="isCrossRegionAcknowledged")
+    def is_cross_region_acknowledged(self) -> Optional[_builtins.bool]:
+        """
+        (Updatable) Acknowledgement for cross region target bucket configuration.
+        """
+        return pulumi.get(self, "is_cross_region_acknowledged")
+
+    @_builtins.property
+    @pulumi.getter(name="targetBucketName")
+    def target_bucket_name(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) The name of the bucket where data will be exported.
+        """
+        return pulumi.get(self, "target_bucket_name")
+
+    @_builtins.property
+    @pulumi.getter(name="targetBucketNamespace")
+    def target_bucket_namespace(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) The namespace of the bucket where data will be exported.
+        """
+        return pulumi.get(self, "target_bucket_namespace")
+
+    @_builtins.property
+    @pulumi.getter(name="targetBucketRegion")
+    def target_bucket_region(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) The id of the region of the target bucket.
+        """
+        return pulumi.get(self, "target_bucket_region")
+
+
+@pulumi.output_type
+class TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "applicationLabels":
+            suggest = "application_labels"
+        elif key == "applicationNameContains":
+            suggest = "application_name_contains"
+        elif key == "applicationNameEqualTos":
+            suggest = "application_name_equal_tos"
+        elif key == "cvssScoreGreaterThan":
+            suggest = "cvss_score_greater_than"
+        elif key == "cvssScoreLessThan":
+            suggest = "cvss_score_less_than"
+        elif key == "javaMajorVersions":
+            suggest = "java_major_versions"
+        elif key == "javaVendors":
+            suggest = "java_vendors"
+        elif key == "javaVersions":
+            suggest = "java_versions"
+        elif key == "libraryNameContains":
+            suggest = "library_name_contains"
+        elif key == "libraryNameEqualTos":
+            suggest = "library_name_equal_tos"
+        elif key == "securityStatuses":
+            suggest = "security_statuses"
+        elif key == "vulnerabilityKeyContains":
+            suggest = "vulnerability_key_contains"
+        elif key == "vulnerabilityKeyEqualTos":
+            suggest = "vulnerability_key_equal_tos"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 application_labels: Optional[Sequence[_builtins.str]] = None,
+                 application_name_contains: Optional[Sequence[_builtins.str]] = None,
+                 application_name_equal_tos: Optional[Sequence[_builtins.str]] = None,
+                 cvss_score_greater_than: Optional[_builtins.float] = None,
+                 cvss_score_less_than: Optional[_builtins.float] = None,
+                 java_major_versions: Optional[Sequence[_builtins.str]] = None,
+                 java_vendors: Optional[Sequence[_builtins.str]] = None,
+                 java_versions: Optional[Sequence[_builtins.str]] = None,
+                 library_name_contains: Optional[Sequence[_builtins.str]] = None,
+                 library_name_equal_tos: Optional[Sequence[_builtins.str]] = None,
+                 security_statuses: Optional[Sequence[_builtins.str]] = None,
+                 vulnerability_key_contains: Optional[Sequence[_builtins.str]] = None,
+                 vulnerability_key_equal_tos: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] application_labels: (Updatable) List of application labels to filter by exact match
+        :param Sequence[_builtins.str] application_name_contains: (Updatable) List of application names to filter by partial match
+        :param Sequence[_builtins.str] application_name_equal_tos: (Updatable) List of application names to filter by exact match
+        :param _builtins.float cvss_score_greater_than: (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        :param _builtins.float cvss_score_less_than: (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        :param Sequence[_builtins.str] java_major_versions: (Updatable) List of Java major versions to filter by
+        :param Sequence[_builtins.str] java_vendors: (Updatable) List of Java vendors to filter by
+        :param Sequence[_builtins.str] java_versions: (Updatable) List of Java versions to filter by
+        :param Sequence[_builtins.str] library_name_contains: (Updatable) List of library names to filter by partial match
+        :param Sequence[_builtins.str] library_name_equal_tos: (Updatable) List of library names to filter by exact match
+        :param Sequence[_builtins.str] security_statuses: (Updatable) The security statuses of the Java Runtime
+        :param Sequence[_builtins.str] vulnerability_key_contains: (Updatable) List of vulnerability keys to filter by partial match
+        :param Sequence[_builtins.str] vulnerability_key_equal_tos: (Updatable) List of vulnerability keys to filter by exact match
+        """
+        if application_labels is not None:
+            pulumi.set(__self__, "application_labels", application_labels)
+        if application_name_contains is not None:
+            pulumi.set(__self__, "application_name_contains", application_name_contains)
+        if application_name_equal_tos is not None:
+            pulumi.set(__self__, "application_name_equal_tos", application_name_equal_tos)
+        if cvss_score_greater_than is not None:
+            pulumi.set(__self__, "cvss_score_greater_than", cvss_score_greater_than)
+        if cvss_score_less_than is not None:
+            pulumi.set(__self__, "cvss_score_less_than", cvss_score_less_than)
+        if java_major_versions is not None:
+            pulumi.set(__self__, "java_major_versions", java_major_versions)
+        if java_vendors is not None:
+            pulumi.set(__self__, "java_vendors", java_vendors)
+        if java_versions is not None:
+            pulumi.set(__self__, "java_versions", java_versions)
+        if library_name_contains is not None:
+            pulumi.set(__self__, "library_name_contains", library_name_contains)
+        if library_name_equal_tos is not None:
+            pulumi.set(__self__, "library_name_equal_tos", library_name_equal_tos)
+        if security_statuses is not None:
+            pulumi.set(__self__, "security_statuses", security_statuses)
+        if vulnerability_key_contains is not None:
+            pulumi.set(__self__, "vulnerability_key_contains", vulnerability_key_contains)
+        if vulnerability_key_equal_tos is not None:
+            pulumi.set(__self__, "vulnerability_key_equal_tos", vulnerability_key_equal_tos)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationLabels")
+    def application_labels(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) List of application labels to filter by exact match
+        """
+        return pulumi.get(self, "application_labels")
+
+    @_builtins.property
+    @pulumi.getter(name="applicationNameContains")
+    def application_name_contains(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) List of application names to filter by partial match
+        """
+        return pulumi.get(self, "application_name_contains")
+
+    @_builtins.property
+    @pulumi.getter(name="applicationNameEqualTos")
+    def application_name_equal_tos(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) List of application names to filter by exact match
+        """
+        return pulumi.get(self, "application_name_equal_tos")
+
+    @_builtins.property
+    @pulumi.getter(name="cvssScoreGreaterThan")
+    def cvss_score_greater_than(self) -> Optional[_builtins.float]:
+        """
+        (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        """
+        return pulumi.get(self, "cvss_score_greater_than")
+
+    @_builtins.property
+    @pulumi.getter(name="cvssScoreLessThan")
+    def cvss_score_less_than(self) -> Optional[_builtins.float]:
+        """
+        (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        """
+        return pulumi.get(self, "cvss_score_less_than")
+
+    @_builtins.property
+    @pulumi.getter(name="javaMajorVersions")
+    def java_major_versions(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) List of Java major versions to filter by
+        """
+        return pulumi.get(self, "java_major_versions")
+
+    @_builtins.property
+    @pulumi.getter(name="javaVendors")
+    def java_vendors(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) List of Java vendors to filter by
+        """
+        return pulumi.get(self, "java_vendors")
+
+    @_builtins.property
+    @pulumi.getter(name="javaVersions")
+    def java_versions(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) List of Java versions to filter by
+        """
+        return pulumi.get(self, "java_versions")
+
+    @_builtins.property
+    @pulumi.getter(name="libraryNameContains")
+    def library_name_contains(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) List of library names to filter by partial match
+        """
+        return pulumi.get(self, "library_name_contains")
+
+    @_builtins.property
+    @pulumi.getter(name="libraryNameEqualTos")
+    def library_name_equal_tos(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) List of library names to filter by exact match
+        """
+        return pulumi.get(self, "library_name_equal_tos")
+
+    @_builtins.property
+    @pulumi.getter(name="securityStatuses")
+    def security_statuses(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) The security statuses of the Java Runtime
+        """
+        return pulumi.get(self, "security_statuses")
+
+    @_builtins.property
+    @pulumi.getter(name="vulnerabilityKeyContains")
+    def vulnerability_key_contains(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) List of vulnerability keys to filter by partial match
+        """
+        return pulumi.get(self, "vulnerability_key_contains")
+
+    @_builtins.property
+    @pulumi.getter(name="vulnerabilityKeyEqualTos")
+    def vulnerability_key_equal_tos(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) List of vulnerability keys to filter by exact match
+        """
+        return pulumi.get(self, "vulnerability_key_equal_tos")
 
 
 @pulumi.output_type
@@ -2862,7 +3297,7 @@ class GetAgentInstallersAgentInstallerCollectionItemResult(dict):
         :param _builtins.str approximate_file_size_in_bytes: Approximate compressed file size in bytes.
         :param _builtins.str java_version: Java version.
         :param _builtins.str os_family: The OS family for the agent installer.
-        :param _builtins.str package_type: The package type (typically the file extension) of the agent software included in the installer.
+        :param _builtins.str package_type: Deprecated. The package type (typically the file extension) of the agent software included in the installer.
         :param _builtins.str platform_architecture: The platform architecture for the agent installer.
         :param _builtins.str sha256: SHA256 checksum of the agent installer.
         """
@@ -2937,7 +3372,7 @@ class GetAgentInstallersAgentInstallerCollectionItemResult(dict):
     @pulumi.getter(name="packageType")
     def package_type(self) -> _builtins.str:
         """
-        The package type (typically the file extension) of the agent software included in the installer.
+        Deprecated. The package type (typically the file extension) of the agent software included in the installer.
         """
         return pulumi.get(self, "package_type")
 
@@ -3236,7 +3671,7 @@ class GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionResult(dict):
         :param Sequence[_builtins.str] disabled_tls_versions: The following post JRE installation actions are supported by the field:
                * Disable TLS 1.0 , TLS 1.1
         :param _builtins.str global_logging_level: Sets the logging level in logging.properties file.
-        :param Sequence['GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingArgs'] minimum_key_size_settings: test
+        :param Sequence['GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingArgs'] minimum_key_size_settings: Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
         :param Sequence['GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionProxyArgs'] proxies: List of proxy properties to be configured in net.properties file.
         :param _builtins.bool should_replace_certificates_operating_system: Restores JDK root certificates with the certificates that are available in the operating system. The following action is supported by the field:
                * Replace JDK root certificates with a list provided by the operating system.
@@ -3277,7 +3712,7 @@ class GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionResult(dict):
     @pulumi.getter(name="minimumKeySizeSettings")
     def minimum_key_size_settings(self) -> Sequence['outputs.GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingResult']:
         """
-        test
+        Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
         """
         return pulumi.get(self, "minimum_key_size_settings")
 
@@ -3312,10 +3747,10 @@ class GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySiz
                * Changing minimum key length for DSA
         :param Sequence['GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingJarArgs'] jars: Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
                * Changing minimum key length for RSA signed jars
-               * Changing minimum key length for EC
                * Changing minimum key length for DSA
         :param Sequence['GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingTlArgs'] tls: Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
                * Changing minimum key length for Diffie-Hellman
+               * Changing minimum key length for EC
         """
         pulumi.set(__self__, "certpaths", certpaths)
         pulumi.set(__self__, "jars", jars)
@@ -3338,7 +3773,6 @@ class GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySiz
         """
         Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
         * Changing minimum key length for RSA signed jars
-        * Changing minimum key length for EC
         * Changing minimum key length for DSA
         """
         return pulumi.get(self, "jars")
@@ -3349,6 +3783,7 @@ class GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySiz
         """
         Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
         * Changing minimum key length for Diffie-Hellman
+        * Changing minimum key length for EC
         """
         return pulumi.get(self, "tls")
 
@@ -4017,7 +4452,7 @@ class GetFleetCryptoAnalysisResultsCryptoAnalysisResultCollectionItemResult(dict
         :param _builtins.str time_last_event: Time of the last event in the analysis.
         :param _builtins.str time_started: The time the JFR recording has started.
         :param _builtins.int total_event_count: Total number of events in the analysis.
-        :param _builtins.str work_request_id: The OCID of the work request to start the analysis.
+        :param _builtins.str work_request_id: Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
         """
         pulumi.set(__self__, "aggregation_mode", aggregation_mode)
         pulumi.set(__self__, "bucket", bucket)
@@ -4187,7 +4622,7 @@ class GetFleetCryptoAnalysisResultsCryptoAnalysisResultCollectionItemResult(dict
     @pulumi.getter(name="workRequestId")
     def work_request_id(self) -> _builtins.str:
         """
-        The OCID of the work request to start the analysis.
+        Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
         """
         return pulumi.get(self, "work_request_id")
 
@@ -4713,26 +5148,55 @@ class GetFleetErrorsFleetErrorCollectionItemErrorResult(dict):
 @pulumi.output_type
 class GetFleetExportSettingExportDataFilterResult(dict):
     def __init__(__self__, *,
+                 application_labels: Sequence[_builtins.str],
                  application_name_contains: Sequence[_builtins.str],
                  application_name_equal_tos: Sequence[_builtins.str],
+                 cvss_score_greater_than: _builtins.float,
+                 cvss_score_less_than: _builtins.float,
                  java_major_versions: Sequence[_builtins.str],
                  java_vendors: Sequence[_builtins.str],
                  java_versions: Sequence[_builtins.str],
-                 security_statuses: Sequence[_builtins.str]):
+                 library_name_contains: Sequence[_builtins.str],
+                 library_name_equal_tos: Sequence[_builtins.str],
+                 security_statuses: Sequence[_builtins.str],
+                 vulnerability_key_contains: Sequence[_builtins.str],
+                 vulnerability_key_equal_tos: Sequence[_builtins.str]):
         """
+        :param Sequence[_builtins.str] application_labels: List of application labels to filter by exact match
         :param Sequence[_builtins.str] application_name_contains: List of application names to filter by partial match
         :param Sequence[_builtins.str] application_name_equal_tos: List of application names to filter by exact match
+        :param _builtins.float cvss_score_greater_than: Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        :param _builtins.float cvss_score_less_than: Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
         :param Sequence[_builtins.str] java_major_versions: List of Java major versions to filter by
         :param Sequence[_builtins.str] java_vendors: List of Java vendors to filter by
         :param Sequence[_builtins.str] java_versions: List of Java versions to filter by
+        :param Sequence[_builtins.str] library_name_contains: List of library names to filter by partial match
+        :param Sequence[_builtins.str] library_name_equal_tos: List of library names to filter by exact match
         :param Sequence[_builtins.str] security_statuses: The security statuses of the Java Runtime
+        :param Sequence[_builtins.str] vulnerability_key_contains: List of vulnerability keys to filter by partial match
+        :param Sequence[_builtins.str] vulnerability_key_equal_tos: List of vulnerability keys to filter by exact match
         """
+        pulumi.set(__self__, "application_labels", application_labels)
         pulumi.set(__self__, "application_name_contains", application_name_contains)
         pulumi.set(__self__, "application_name_equal_tos", application_name_equal_tos)
+        pulumi.set(__self__, "cvss_score_greater_than", cvss_score_greater_than)
+        pulumi.set(__self__, "cvss_score_less_than", cvss_score_less_than)
         pulumi.set(__self__, "java_major_versions", java_major_versions)
         pulumi.set(__self__, "java_vendors", java_vendors)
         pulumi.set(__self__, "java_versions", java_versions)
+        pulumi.set(__self__, "library_name_contains", library_name_contains)
+        pulumi.set(__self__, "library_name_equal_tos", library_name_equal_tos)
         pulumi.set(__self__, "security_statuses", security_statuses)
+        pulumi.set(__self__, "vulnerability_key_contains", vulnerability_key_contains)
+        pulumi.set(__self__, "vulnerability_key_equal_tos", vulnerability_key_equal_tos)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationLabels")
+    def application_labels(self) -> Sequence[_builtins.str]:
+        """
+        List of application labels to filter by exact match
+        """
+        return pulumi.get(self, "application_labels")
 
     @_builtins.property
     @pulumi.getter(name="applicationNameContains")
@@ -4749,6 +5213,22 @@ class GetFleetExportSettingExportDataFilterResult(dict):
         List of application names to filter by exact match
         """
         return pulumi.get(self, "application_name_equal_tos")
+
+    @_builtins.property
+    @pulumi.getter(name="cvssScoreGreaterThan")
+    def cvss_score_greater_than(self) -> _builtins.float:
+        """
+        Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        """
+        return pulumi.get(self, "cvss_score_greater_than")
+
+    @_builtins.property
+    @pulumi.getter(name="cvssScoreLessThan")
+    def cvss_score_less_than(self) -> _builtins.float:
+        """
+        Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        """
+        return pulumi.get(self, "cvss_score_less_than")
 
     @_builtins.property
     @pulumi.getter(name="javaMajorVersions")
@@ -4775,12 +5255,44 @@ class GetFleetExportSettingExportDataFilterResult(dict):
         return pulumi.get(self, "java_versions")
 
     @_builtins.property
+    @pulumi.getter(name="libraryNameContains")
+    def library_name_contains(self) -> Sequence[_builtins.str]:
+        """
+        List of library names to filter by partial match
+        """
+        return pulumi.get(self, "library_name_contains")
+
+    @_builtins.property
+    @pulumi.getter(name="libraryNameEqualTos")
+    def library_name_equal_tos(self) -> Sequence[_builtins.str]:
+        """
+        List of library names to filter by exact match
+        """
+        return pulumi.get(self, "library_name_equal_tos")
+
+    @_builtins.property
     @pulumi.getter(name="securityStatuses")
     def security_statuses(self) -> Sequence[_builtins.str]:
         """
         The security statuses of the Java Runtime
         """
         return pulumi.get(self, "security_statuses")
+
+    @_builtins.property
+    @pulumi.getter(name="vulnerabilityKeyContains")
+    def vulnerability_key_contains(self) -> Sequence[_builtins.str]:
+        """
+        List of vulnerability keys to filter by partial match
+        """
+        return pulumi.get(self, "vulnerability_key_contains")
+
+    @_builtins.property
+    @pulumi.getter(name="vulnerabilityKeyEqualTos")
+    def vulnerability_key_equal_tos(self) -> Sequence[_builtins.str]:
+        """
+        List of vulnerability keys to filter by exact match
+        """
+        return pulumi.get(self, "vulnerability_key_equal_tos")
 
 
 @pulumi.output_type
@@ -4888,7 +5400,7 @@ class GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionI
         :param _builtins.str source_jdk_version: The source JDK version of the application that's currently running.
         :param _builtins.str target_jdk_version: The target JDK version of the application to be migrated.
         :param _builtins.str time_created: The time the result is compiled.
-        :param _builtins.str work_request_id: The OCID of the work request of this analysis.
+        :param _builtins.str work_request_id: Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
         """
         pulumi.set(__self__, "application_execution_type", application_execution_type)
         pulumi.set(__self__, "application_key", application_key)
@@ -5040,9 +5552,280 @@ class GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionI
     @pulumi.getter(name="workRequestId")
     def work_request_id(self) -> _builtins.str:
         """
-        The OCID of the work request of this analysis.
+        Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
         """
         return pulumi.get(self, "work_request_id")
+
+
+@pulumi.output_type
+class GetFleetLabelRuleSetResult(dict):
+    def __init__(__self__, *,
+                 rules: Sequence['outputs.GetFleetLabelRuleSetRuleResult']):
+        """
+        :param Sequence['GetFleetLabelRuleSetRuleArgs'] rules: The rules that must be satisfied within the rule set.
+        """
+        pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Sequence['outputs.GetFleetLabelRuleSetRuleResult']:
+        """
+        The rules that must be satisfied within the rule set.
+        """
+        return pulumi.get(self, "rules")
+
+
+@pulumi.output_type
+class GetFleetLabelRuleSetRuleResult(dict):
+    def __init__(__self__, *,
+                 attribute: _builtins.str,
+                 operator: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str attribute: The application attribute used by the rule.
+        :param _builtins.str operator: The operator used by the rule. `GLOB` supports the following wildcards:
+               * `*` matches one or more characters.
+               * `?` matches exactly one character.
+        :param _builtins.str value: The value compared by the rule.
+        """
+        pulumi.set(__self__, "attribute", attribute)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def attribute(self) -> _builtins.str:
+        """
+        The application attribute used by the rule.
+        """
+        return pulumi.get(self, "attribute")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        The operator used by the rule. `GLOB` supports the following wildcards:
+        * `*` matches one or more characters.
+        * `?` matches exactly one character.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        The value compared by the rule.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetFleetLabelsFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 regex: Optional[_builtins.bool] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "regex")
+
+
+@pulumi.output_type
+class GetFleetLabelsLabelCollectionResult(dict):
+    def __init__(__self__, *,
+                 items: Sequence['outputs.GetFleetLabelsLabelCollectionItemResult']):
+        pulumi.set(__self__, "items", items)
+
+    @_builtins.property
+    @pulumi.getter
+    def items(self) -> Sequence['outputs.GetFleetLabelsLabelCollectionItemResult']:
+        return pulumi.get(self, "items")
+
+
+@pulumi.output_type
+class GetFleetLabelsLabelCollectionItemResult(dict):
+    def __init__(__self__, *,
+                 assigned_application_count: _builtins.int,
+                 assigned_deployed_application_count: _builtins.int,
+                 display_name: _builtins.str,
+                 fleet_id: _builtins.str,
+                 label_key: _builtins.str,
+                 time_created: _builtins.str,
+                 time_last_modified: _builtins.str,
+                 description: Optional[_builtins.str] = None,
+                 rule_sets: Optional[Sequence['outputs.GetFleetLabelsLabelCollectionItemRuleSetResult']] = None):
+        """
+        :param _builtins.int assigned_application_count: The count of applications assigned to the label.
+        :param _builtins.int assigned_deployed_application_count: The count of deployed applications assigned to the label.
+        :param _builtins.str display_name: The display name of the label.
+        :param _builtins.str fleet_id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Fleet.
+        :param _builtins.str label_key: The UUID unique identifier of the label.
+        :param _builtins.str time_created: The creation date and time of the label (formatted according to RFC3339).
+        :param _builtins.str time_last_modified: The date and time the label was last modified (formatted according to RFC3339).
+        :param _builtins.str description: The description of the label. Must not be blank when provided.
+        :param Sequence['GetFleetLabelsLabelCollectionItemRuleSetArgs'] rule_sets: The label matching rule sets. If null, this label is manually assigned.
+        """
+        pulumi.set(__self__, "assigned_application_count", assigned_application_count)
+        pulumi.set(__self__, "assigned_deployed_application_count", assigned_deployed_application_count)
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "fleet_id", fleet_id)
+        pulumi.set(__self__, "label_key", label_key)
+        pulumi.set(__self__, "time_created", time_created)
+        pulumi.set(__self__, "time_last_modified", time_last_modified)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if rule_sets is not None:
+            pulumi.set(__self__, "rule_sets", rule_sets)
+
+    @_builtins.property
+    @pulumi.getter(name="assignedApplicationCount")
+    def assigned_application_count(self) -> _builtins.int:
+        """
+        The count of applications assigned to the label.
+        """
+        return pulumi.get(self, "assigned_application_count")
+
+    @_builtins.property
+    @pulumi.getter(name="assignedDeployedApplicationCount")
+    def assigned_deployed_application_count(self) -> _builtins.int:
+        """
+        The count of deployed applications assigned to the label.
+        """
+        return pulumi.get(self, "assigned_deployed_application_count")
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> _builtins.str:
+        """
+        The display name of the label.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="fleetId")
+    def fleet_id(self) -> _builtins.str:
+        """
+        The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Fleet.
+        """
+        return pulumi.get(self, "fleet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="labelKey")
+    def label_key(self) -> _builtins.str:
+        """
+        The UUID unique identifier of the label.
+        """
+        return pulumi.get(self, "label_key")
+
+    @_builtins.property
+    @pulumi.getter(name="timeCreated")
+    def time_created(self) -> _builtins.str:
+        """
+        The creation date and time of the label (formatted according to RFC3339).
+        """
+        return pulumi.get(self, "time_created")
+
+    @_builtins.property
+    @pulumi.getter(name="timeLastModified")
+    def time_last_modified(self) -> _builtins.str:
+        """
+        The date and time the label was last modified (formatted according to RFC3339).
+        """
+        return pulumi.get(self, "time_last_modified")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        The description of the label. Must not be blank when provided.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleSets")
+    def rule_sets(self) -> Optional[Sequence['outputs.GetFleetLabelsLabelCollectionItemRuleSetResult']]:
+        """
+        The label matching rule sets. If null, this label is manually assigned.
+        """
+        return pulumi.get(self, "rule_sets")
+
+
+@pulumi.output_type
+class GetFleetLabelsLabelCollectionItemRuleSetResult(dict):
+    def __init__(__self__, *,
+                 rules: Sequence['outputs.GetFleetLabelsLabelCollectionItemRuleSetRuleResult']):
+        """
+        :param Sequence['GetFleetLabelsLabelCollectionItemRuleSetRuleArgs'] rules: The rules that must be satisfied within the rule set.
+        """
+        pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Sequence['outputs.GetFleetLabelsLabelCollectionItemRuleSetRuleResult']:
+        """
+        The rules that must be satisfied within the rule set.
+        """
+        return pulumi.get(self, "rules")
+
+
+@pulumi.output_type
+class GetFleetLabelsLabelCollectionItemRuleSetRuleResult(dict):
+    def __init__(__self__, *,
+                 attribute: _builtins.str,
+                 operator: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str attribute: The application attribute used by the rule.
+        :param _builtins.str operator: The operator used by the rule. `GLOB` supports the following wildcards:
+               * `*` matches one or more characters.
+               * `?` matches exactly one character.
+        :param _builtins.str value: The value compared by the rule.
+        """
+        pulumi.set(__self__, "attribute", attribute)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def attribute(self) -> _builtins.str:
+        """
+        The application attribute used by the rule.
+        """
+        return pulumi.get(self, "attribute")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        The operator used by the rule. `GLOB` supports the following wildcards:
+        * `*` matches one or more characters.
+        * `?` matches exactly one character.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        The value compared by the rule.
+        """
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type
@@ -5386,7 +6169,7 @@ class GetFleetPerformanceTuningAnalysisResultsPerformanceTuningAnalysisResultCol
         :param _builtins.str time_finished: The time the JFR recording has finished.
         :param _builtins.str time_started: The time the JFR recording has started.
         :param _builtins.int warning_count: Total number of warnings reported by the analysis.
-        :param _builtins.str work_request_id: The OCID of the work request to start the analysis.
+        :param _builtins.str work_request_id: Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
         """
         pulumi.set(__self__, "application_id", application_id)
         pulumi.set(__self__, "application_installation_id", application_installation_id)
@@ -5538,7 +6321,7 @@ class GetFleetPerformanceTuningAnalysisResultsPerformanceTuningAnalysisResultCol
     @pulumi.getter(name="workRequestId")
     def work_request_id(self) -> _builtins.str:
         """
-        The OCID of the work request to start the analysis.
+        Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
         """
         return pulumi.get(self, "work_request_id")
 
@@ -5894,13 +6677,13 @@ class GetFleetsFleetCollectionItemResult(dict):
                  system_tags: Mapping[str, _builtins.str],
                  time_created: _builtins.str):
         """
-        :param _builtins.int approximate_application_count: The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param _builtins.int approximate_installation_count: The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param _builtins.int approximate_java_server_count: The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param _builtins.int approximate_jre_count: The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param _builtins.int approximate_library_count: The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param _builtins.int approximate_library_vulnerability_count: The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param _builtins.int approximate_managed_instance_count: The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param _builtins.int approximate_application_count: The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param _builtins.int approximate_installation_count: The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param _builtins.int approximate_java_server_count: The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param _builtins.int approximate_jre_count: The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param _builtins.int approximate_library_count: The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param _builtins.int approximate_library_vulnerability_count: The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param _builtins.int approximate_managed_instance_count: The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         :param _builtins.str compartment_id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment in which to list resources.
         :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`. (See [Understanding Free-form Tags](https://docs.cloud.oracle.com/iaas/Content/Tagging/Tasks/managingtagsandtagnamespaces.htm)).
         :param _builtins.str description: The Fleet's description.
@@ -5909,7 +6692,7 @@ class GetFleetsFleetCollectionItemResult(dict):
         :param _builtins.str id: The ID.
         :param Sequence['GetFleetsFleetCollectionItemInventoryLogArgs'] inventory_logs: Custom Log for inventory or operation log.
         :param _builtins.bool is_advanced_features_enabled: Whether or not advanced features are enabled in this Fleet. Deprecated, use `/fleets/{fleetId}/advanceFeatureConfiguration` API instead.
-        :param _builtins.bool is_export_setting_enabled: Whether or not export setting is enabled in this Fleet.
+        :param _builtins.bool is_export_setting_enabled: Deprecated Whether or not export setting is enabled in this Fleet.
         :param Sequence['GetFleetsFleetCollectionItemOperationLogArgs'] operation_logs: Custom Log for inventory or operation log.
         :param _builtins.str state: The state of the lifecycle.
         :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). System tags can be viewed by users, but can only be created by the system.  Example: `{"orcl-cloud.free-tier-retained": "true"}`
@@ -5940,7 +6723,7 @@ class GetFleetsFleetCollectionItemResult(dict):
     @pulumi.getter(name="approximateApplicationCount")
     def approximate_application_count(self) -> _builtins.int:
         """
-        The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_application_count")
 
@@ -5948,7 +6731,7 @@ class GetFleetsFleetCollectionItemResult(dict):
     @pulumi.getter(name="approximateInstallationCount")
     def approximate_installation_count(self) -> _builtins.int:
         """
-        The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_installation_count")
 
@@ -5956,7 +6739,7 @@ class GetFleetsFleetCollectionItemResult(dict):
     @pulumi.getter(name="approximateJavaServerCount")
     def approximate_java_server_count(self) -> _builtins.int:
         """
-        The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_java_server_count")
 
@@ -5964,7 +6747,7 @@ class GetFleetsFleetCollectionItemResult(dict):
     @pulumi.getter(name="approximateJreCount")
     def approximate_jre_count(self) -> _builtins.int:
         """
-        The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_jre_count")
 
@@ -5972,7 +6755,7 @@ class GetFleetsFleetCollectionItemResult(dict):
     @pulumi.getter(name="approximateLibraryCount")
     def approximate_library_count(self) -> _builtins.int:
         """
-        The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_library_count")
 
@@ -5980,7 +6763,7 @@ class GetFleetsFleetCollectionItemResult(dict):
     @pulumi.getter(name="approximateLibraryVulnerabilityCount")
     def approximate_library_vulnerability_count(self) -> _builtins.int:
         """
-        The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_library_vulnerability_count")
 
@@ -5988,7 +6771,7 @@ class GetFleetsFleetCollectionItemResult(dict):
     @pulumi.getter(name="approximateManagedInstanceCount")
     def approximate_managed_instance_count(self) -> _builtins.int:
         """
-        The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_managed_instance_count")
 
@@ -6060,7 +6843,7 @@ class GetFleetsFleetCollectionItemResult(dict):
     @pulumi.getter(name="isExportSettingEnabled")
     def is_export_setting_enabled(self) -> _builtins.bool:
         """
-        Whether or not export setting is enabled in this Fleet.
+        Deprecated Whether or not export setting is enabled in this Fleet.
         """
         return pulumi.get(self, "is_export_setting_enabled")
 
@@ -6479,7 +7262,7 @@ class GetInstallationSitesInstallationSiteCollectionItemResult(dict):
                  state: _builtins.str,
                  time_last_seen: _builtins.str):
         """
-        :param _builtins.int approximate_application_count: The approximate count of applications running on this installation
+        :param _builtins.int approximate_application_count: The approximate count of applications running on this installation in the last 24 hours.
         :param Sequence['GetInstallationSitesInstallationSiteCollectionItemBlocklistArgs'] blocklists: The list of operations that are blocklisted.
         :param _builtins.str installation_key: The unique identifier for the installation of Java Runtime at a specific path on a specific operating system.
         :param Sequence['GetInstallationSitesInstallationSiteCollectionItemJreArgs'] jres: The essential properties to identify a Java Runtime.
@@ -6505,7 +7288,7 @@ class GetInstallationSitesInstallationSiteCollectionItemResult(dict):
     @pulumi.getter(name="approximateApplicationCount")
     def approximate_application_count(self) -> _builtins.int:
         """
-        The approximate count of applications running on this installation
+        The approximate count of applications running on this installation in the last 24 hours.
         """
         return pulumi.get(self, "approximate_application_count")
 
@@ -10451,6 +11234,7 @@ class GetTaskScheduleTaskDetailResult(dict):
                  add_installation_site_task_requests: Sequence['outputs.GetTaskScheduleTaskDetailAddInstallationSiteTaskRequestResult'],
                  crypto_task_requests: Sequence['outputs.GetTaskScheduleTaskDetailCryptoTaskRequestResult'],
                  deployed_application_migration_task_requests: Sequence['outputs.GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestResult'],
+                 export_data_task_requests: Sequence['outputs.GetTaskScheduleTaskDetailExportDataTaskRequestResult'],
                  java_migration_task_requests: Sequence['outputs.GetTaskScheduleTaskDetailJavaMigrationTaskRequestResult'],
                  jfr_task_requests: Sequence['outputs.GetTaskScheduleTaskDetailJfrTaskRequestResult'],
                  performance_tuning_task_requests: Sequence['outputs.GetTaskScheduleTaskDetailPerformanceTuningTaskRequestResult'],
@@ -10462,6 +11246,7 @@ class GetTaskScheduleTaskDetailResult(dict):
         :param Sequence['GetTaskScheduleTaskDetailAddInstallationSiteTaskRequestArgs'] add_installation_site_task_requests: The list of Java installation sites to add.
         :param Sequence['GetTaskScheduleTaskDetailCryptoTaskRequestArgs'] crypto_task_requests: Details of the request to start a JFR crypto event analysis. When the targets aren't specified, then all managed instances currently in the fleet are selected.
         :param Sequence['GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestArgs'] deployed_application_migration_task_requests: Details of the request to start a Java migration analyses. The analyses requires the managed instance OCID, deployed application key, source JDK version, and target JDK version of each selected application.
+        :param Sequence['GetTaskScheduleTaskDetailExportDataTaskRequestArgs'] export_data_task_requests: Details of the request to start data export.
         :param Sequence['GetTaskScheduleTaskDetailJavaMigrationTaskRequestArgs'] java_migration_task_requests: Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
         :param Sequence['GetTaskScheduleTaskDetailJfrTaskRequestArgs'] jfr_task_requests: Details of the request to start JFR recordings. When the targets aren't specified, then all managed instances currently in the Fleet are selected.
         :param Sequence['GetTaskScheduleTaskDetailPerformanceTuningTaskRequestArgs'] performance_tuning_task_requests: Details of the request to start a JFR performance tuning analysis.
@@ -10473,6 +11258,7 @@ class GetTaskScheduleTaskDetailResult(dict):
         pulumi.set(__self__, "add_installation_site_task_requests", add_installation_site_task_requests)
         pulumi.set(__self__, "crypto_task_requests", crypto_task_requests)
         pulumi.set(__self__, "deployed_application_migration_task_requests", deployed_application_migration_task_requests)
+        pulumi.set(__self__, "export_data_task_requests", export_data_task_requests)
         pulumi.set(__self__, "java_migration_task_requests", java_migration_task_requests)
         pulumi.set(__self__, "jfr_task_requests", jfr_task_requests)
         pulumi.set(__self__, "performance_tuning_task_requests", performance_tuning_task_requests)
@@ -10504,6 +11290,14 @@ class GetTaskScheduleTaskDetailResult(dict):
         Details of the request to start a Java migration analyses. The analyses requires the managed instance OCID, deployed application key, source JDK version, and target JDK version of each selected application.
         """
         return pulumi.get(self, "deployed_application_migration_task_requests")
+
+    @_builtins.property
+    @pulumi.getter(name="exportDataTaskRequests")
+    def export_data_task_requests(self) -> Sequence['outputs.GetTaskScheduleTaskDetailExportDataTaskRequestResult']:
+        """
+        Details of the request to start data export.
+        """
+        return pulumi.get(self, "export_data_task_requests")
 
     @_builtins.property
     @pulumi.getter(name="javaMigrationTaskRequests")
@@ -10855,6 +11649,251 @@ class GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestTargetResu
         The JDK version against which the migration analysis was performed to identify effort required to move from source JDK.
         """
         return pulumi.get(self, "target_jdk_version")
+
+
+@pulumi.output_type
+class GetTaskScheduleTaskDetailExportDataTaskRequestResult(dict):
+    def __init__(__self__, *,
+                 display_name: _builtins.str,
+                 export_data_filters: Sequence['outputs.GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterResult'],
+                 export_duration: _builtins.str,
+                 export_resources: _builtins.str,
+                 is_cross_region_acknowledged: _builtins.bool,
+                 target_bucket_name: _builtins.str,
+                 target_bucket_namespace: _builtins.str,
+                 target_bucket_region: _builtins.str):
+        """
+        :param _builtins.str display_name: The name of the scheduled data export.
+        :param Sequence['GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArgs'] export_data_filters: Filters applied when exporting data
+        :param _builtins.str export_duration: The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+        :param _builtins.str export_resources: Resource to export data associated from the fleets.
+        :param _builtins.bool is_cross_region_acknowledged: Acknowledgement for cross region target bucket configuration.
+        :param _builtins.str target_bucket_name: The name of the bucket where data will be exported.
+        :param _builtins.str target_bucket_namespace: The namespace of the bucket where data will be exported.
+        :param _builtins.str target_bucket_region: The id of the region of the target bucket.
+        """
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "export_data_filters", export_data_filters)
+        pulumi.set(__self__, "export_duration", export_duration)
+        pulumi.set(__self__, "export_resources", export_resources)
+        pulumi.set(__self__, "is_cross_region_acknowledged", is_cross_region_acknowledged)
+        pulumi.set(__self__, "target_bucket_name", target_bucket_name)
+        pulumi.set(__self__, "target_bucket_namespace", target_bucket_namespace)
+        pulumi.set(__self__, "target_bucket_region", target_bucket_region)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> _builtins.str:
+        """
+        The name of the scheduled data export.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="exportDataFilters")
+    def export_data_filters(self) -> Sequence['outputs.GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterResult']:
+        """
+        Filters applied when exporting data
+        """
+        return pulumi.get(self, "export_data_filters")
+
+    @_builtins.property
+    @pulumi.getter(name="exportDuration")
+    def export_duration(self) -> _builtins.str:
+        """
+        The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+        """
+        return pulumi.get(self, "export_duration")
+
+    @_builtins.property
+    @pulumi.getter(name="exportResources")
+    def export_resources(self) -> _builtins.str:
+        """
+        Resource to export data associated from the fleets.
+        """
+        return pulumi.get(self, "export_resources")
+
+    @_builtins.property
+    @pulumi.getter(name="isCrossRegionAcknowledged")
+    def is_cross_region_acknowledged(self) -> _builtins.bool:
+        """
+        Acknowledgement for cross region target bucket configuration.
+        """
+        return pulumi.get(self, "is_cross_region_acknowledged")
+
+    @_builtins.property
+    @pulumi.getter(name="targetBucketName")
+    def target_bucket_name(self) -> _builtins.str:
+        """
+        The name of the bucket where data will be exported.
+        """
+        return pulumi.get(self, "target_bucket_name")
+
+    @_builtins.property
+    @pulumi.getter(name="targetBucketNamespace")
+    def target_bucket_namespace(self) -> _builtins.str:
+        """
+        The namespace of the bucket where data will be exported.
+        """
+        return pulumi.get(self, "target_bucket_namespace")
+
+    @_builtins.property
+    @pulumi.getter(name="targetBucketRegion")
+    def target_bucket_region(self) -> _builtins.str:
+        """
+        The id of the region of the target bucket.
+        """
+        return pulumi.get(self, "target_bucket_region")
+
+
+@pulumi.output_type
+class GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterResult(dict):
+    def __init__(__self__, *,
+                 application_labels: Sequence[_builtins.str],
+                 application_name_contains: Sequence[_builtins.str],
+                 application_name_equal_tos: Sequence[_builtins.str],
+                 cvss_score_greater_than: _builtins.float,
+                 cvss_score_less_than: _builtins.float,
+                 java_major_versions: Sequence[_builtins.str],
+                 java_vendors: Sequence[_builtins.str],
+                 java_versions: Sequence[_builtins.str],
+                 library_name_contains: Sequence[_builtins.str],
+                 library_name_equal_tos: Sequence[_builtins.str],
+                 security_statuses: Sequence[_builtins.str],
+                 vulnerability_key_contains: Sequence[_builtins.str],
+                 vulnerability_key_equal_tos: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] application_labels: List of application labels to filter by exact match
+        :param Sequence[_builtins.str] application_name_contains: List of application names to filter by partial match
+        :param Sequence[_builtins.str] application_name_equal_tos: List of application names to filter by exact match
+        :param _builtins.float cvss_score_greater_than: Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        :param _builtins.float cvss_score_less_than: Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        :param Sequence[_builtins.str] java_major_versions: List of Java major versions to filter by
+        :param Sequence[_builtins.str] java_vendors: List of Java vendors to filter by
+        :param Sequence[_builtins.str] java_versions: List of Java versions to filter by
+        :param Sequence[_builtins.str] library_name_contains: List of library names to filter by partial match
+        :param Sequence[_builtins.str] library_name_equal_tos: List of library names to filter by exact match
+        :param Sequence[_builtins.str] security_statuses: The security statuses of the Java Runtime
+        :param Sequence[_builtins.str] vulnerability_key_contains: List of vulnerability keys to filter by partial match
+        :param Sequence[_builtins.str] vulnerability_key_equal_tos: List of vulnerability keys to filter by exact match
+        """
+        pulumi.set(__self__, "application_labels", application_labels)
+        pulumi.set(__self__, "application_name_contains", application_name_contains)
+        pulumi.set(__self__, "application_name_equal_tos", application_name_equal_tos)
+        pulumi.set(__self__, "cvss_score_greater_than", cvss_score_greater_than)
+        pulumi.set(__self__, "cvss_score_less_than", cvss_score_less_than)
+        pulumi.set(__self__, "java_major_versions", java_major_versions)
+        pulumi.set(__self__, "java_vendors", java_vendors)
+        pulumi.set(__self__, "java_versions", java_versions)
+        pulumi.set(__self__, "library_name_contains", library_name_contains)
+        pulumi.set(__self__, "library_name_equal_tos", library_name_equal_tos)
+        pulumi.set(__self__, "security_statuses", security_statuses)
+        pulumi.set(__self__, "vulnerability_key_contains", vulnerability_key_contains)
+        pulumi.set(__self__, "vulnerability_key_equal_tos", vulnerability_key_equal_tos)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationLabels")
+    def application_labels(self) -> Sequence[_builtins.str]:
+        """
+        List of application labels to filter by exact match
+        """
+        return pulumi.get(self, "application_labels")
+
+    @_builtins.property
+    @pulumi.getter(name="applicationNameContains")
+    def application_name_contains(self) -> Sequence[_builtins.str]:
+        """
+        List of application names to filter by partial match
+        """
+        return pulumi.get(self, "application_name_contains")
+
+    @_builtins.property
+    @pulumi.getter(name="applicationNameEqualTos")
+    def application_name_equal_tos(self) -> Sequence[_builtins.str]:
+        """
+        List of application names to filter by exact match
+        """
+        return pulumi.get(self, "application_name_equal_tos")
+
+    @_builtins.property
+    @pulumi.getter(name="cvssScoreGreaterThan")
+    def cvss_score_greater_than(self) -> _builtins.float:
+        """
+        Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        """
+        return pulumi.get(self, "cvss_score_greater_than")
+
+    @_builtins.property
+    @pulumi.getter(name="cvssScoreLessThan")
+    def cvss_score_less_than(self) -> _builtins.float:
+        """
+        Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        """
+        return pulumi.get(self, "cvss_score_less_than")
+
+    @_builtins.property
+    @pulumi.getter(name="javaMajorVersions")
+    def java_major_versions(self) -> Sequence[_builtins.str]:
+        """
+        List of Java major versions to filter by
+        """
+        return pulumi.get(self, "java_major_versions")
+
+    @_builtins.property
+    @pulumi.getter(name="javaVendors")
+    def java_vendors(self) -> Sequence[_builtins.str]:
+        """
+        List of Java vendors to filter by
+        """
+        return pulumi.get(self, "java_vendors")
+
+    @_builtins.property
+    @pulumi.getter(name="javaVersions")
+    def java_versions(self) -> Sequence[_builtins.str]:
+        """
+        List of Java versions to filter by
+        """
+        return pulumi.get(self, "java_versions")
+
+    @_builtins.property
+    @pulumi.getter(name="libraryNameContains")
+    def library_name_contains(self) -> Sequence[_builtins.str]:
+        """
+        List of library names to filter by partial match
+        """
+        return pulumi.get(self, "library_name_contains")
+
+    @_builtins.property
+    @pulumi.getter(name="libraryNameEqualTos")
+    def library_name_equal_tos(self) -> Sequence[_builtins.str]:
+        """
+        List of library names to filter by exact match
+        """
+        return pulumi.get(self, "library_name_equal_tos")
+
+    @_builtins.property
+    @pulumi.getter(name="securityStatuses")
+    def security_statuses(self) -> Sequence[_builtins.str]:
+        """
+        The security statuses of the Java Runtime
+        """
+        return pulumi.get(self, "security_statuses")
+
+    @_builtins.property
+    @pulumi.getter(name="vulnerabilityKeyContains")
+    def vulnerability_key_contains(self) -> Sequence[_builtins.str]:
+        """
+        List of vulnerability keys to filter by partial match
+        """
+        return pulumi.get(self, "vulnerability_key_contains")
+
+    @_builtins.property
+    @pulumi.getter(name="vulnerabilityKeyEqualTos")
+    def vulnerability_key_equal_tos(self) -> Sequence[_builtins.str]:
+        """
+        List of vulnerability keys to filter by exact match
+        """
+        return pulumi.get(self, "vulnerability_key_equal_tos")
 
 
 @pulumi.output_type
@@ -11480,6 +12519,7 @@ class GetTaskSchedulesTaskScheduleCollectionItemTaskDetailResult(dict):
                  add_installation_site_task_requests: Sequence['outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailAddInstallationSiteTaskRequestResult'],
                  crypto_task_requests: Sequence['outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailCryptoTaskRequestResult'],
                  deployed_application_migration_task_requests: Sequence['outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestResult'],
+                 export_data_task_requests: Sequence['outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestResult'],
                  java_migration_task_requests: Sequence['outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequestResult'],
                  jfr_task_requests: Sequence['outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJfrTaskRequestResult'],
                  performance_tuning_task_requests: Sequence['outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailPerformanceTuningTaskRequestResult'],
@@ -11491,6 +12531,7 @@ class GetTaskSchedulesTaskScheduleCollectionItemTaskDetailResult(dict):
         :param Sequence['GetTaskSchedulesTaskScheduleCollectionItemTaskDetailAddInstallationSiteTaskRequestArgs'] add_installation_site_task_requests: The list of Java installation sites to add.
         :param Sequence['GetTaskSchedulesTaskScheduleCollectionItemTaskDetailCryptoTaskRequestArgs'] crypto_task_requests: Details of the request to start a JFR crypto event analysis. When the targets aren't specified, then all managed instances currently in the fleet are selected.
         :param Sequence['GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestArgs'] deployed_application_migration_task_requests: Details of the request to start a Java migration analyses. The analyses requires the managed instance OCID, deployed application key, source JDK version, and target JDK version of each selected application.
+        :param Sequence['GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArgs'] export_data_task_requests: Details of the request to start data export.
         :param Sequence['GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequestArgs'] java_migration_task_requests: Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
         :param Sequence['GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJfrTaskRequestArgs'] jfr_task_requests: Details of the request to start JFR recordings. When the targets aren't specified, then all managed instances currently in the Fleet are selected.
         :param Sequence['GetTaskSchedulesTaskScheduleCollectionItemTaskDetailPerformanceTuningTaskRequestArgs'] performance_tuning_task_requests: Details of the request to start a JFR performance tuning analysis.
@@ -11502,6 +12543,7 @@ class GetTaskSchedulesTaskScheduleCollectionItemTaskDetailResult(dict):
         pulumi.set(__self__, "add_installation_site_task_requests", add_installation_site_task_requests)
         pulumi.set(__self__, "crypto_task_requests", crypto_task_requests)
         pulumi.set(__self__, "deployed_application_migration_task_requests", deployed_application_migration_task_requests)
+        pulumi.set(__self__, "export_data_task_requests", export_data_task_requests)
         pulumi.set(__self__, "java_migration_task_requests", java_migration_task_requests)
         pulumi.set(__self__, "jfr_task_requests", jfr_task_requests)
         pulumi.set(__self__, "performance_tuning_task_requests", performance_tuning_task_requests)
@@ -11533,6 +12575,14 @@ class GetTaskSchedulesTaskScheduleCollectionItemTaskDetailResult(dict):
         Details of the request to start a Java migration analyses. The analyses requires the managed instance OCID, deployed application key, source JDK version, and target JDK version of each selected application.
         """
         return pulumi.get(self, "deployed_application_migration_task_requests")
+
+    @_builtins.property
+    @pulumi.getter(name="exportDataTaskRequests")
+    def export_data_task_requests(self) -> Sequence['outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestResult']:
+        """
+        Details of the request to start data export.
+        """
+        return pulumi.get(self, "export_data_task_requests")
 
     @_builtins.property
     @pulumi.getter(name="javaMigrationTaskRequests")
@@ -11884,6 +12934,251 @@ class GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMig
         The JDK version against which the migration analysis was performed to identify effort required to move from source JDK.
         """
         return pulumi.get(self, "target_jdk_version")
+
+
+@pulumi.output_type
+class GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestResult(dict):
+    def __init__(__self__, *,
+                 display_name: _builtins.str,
+                 export_data_filters: Sequence['outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterResult'],
+                 export_duration: _builtins.str,
+                 export_resources: _builtins.str,
+                 is_cross_region_acknowledged: _builtins.bool,
+                 target_bucket_name: _builtins.str,
+                 target_bucket_namespace: _builtins.str,
+                 target_bucket_region: _builtins.str):
+        """
+        :param _builtins.str display_name: The name of the scheduled data export.
+        :param Sequence['GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArgs'] export_data_filters: Filters applied when exporting data
+        :param _builtins.str export_duration: The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+        :param _builtins.str export_resources: Resource to export data associated from the fleets.
+        :param _builtins.bool is_cross_region_acknowledged: Acknowledgement for cross region target bucket configuration.
+        :param _builtins.str target_bucket_name: The name of the bucket where data will be exported.
+        :param _builtins.str target_bucket_namespace: The namespace of the bucket where data will be exported.
+        :param _builtins.str target_bucket_region: The id of the region of the target bucket.
+        """
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "export_data_filters", export_data_filters)
+        pulumi.set(__self__, "export_duration", export_duration)
+        pulumi.set(__self__, "export_resources", export_resources)
+        pulumi.set(__self__, "is_cross_region_acknowledged", is_cross_region_acknowledged)
+        pulumi.set(__self__, "target_bucket_name", target_bucket_name)
+        pulumi.set(__self__, "target_bucket_namespace", target_bucket_namespace)
+        pulumi.set(__self__, "target_bucket_region", target_bucket_region)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> _builtins.str:
+        """
+        The name of the scheduled data export.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="exportDataFilters")
+    def export_data_filters(self) -> Sequence['outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterResult']:
+        """
+        Filters applied when exporting data
+        """
+        return pulumi.get(self, "export_data_filters")
+
+    @_builtins.property
+    @pulumi.getter(name="exportDuration")
+    def export_duration(self) -> _builtins.str:
+        """
+        The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+        """
+        return pulumi.get(self, "export_duration")
+
+    @_builtins.property
+    @pulumi.getter(name="exportResources")
+    def export_resources(self) -> _builtins.str:
+        """
+        Resource to export data associated from the fleets.
+        """
+        return pulumi.get(self, "export_resources")
+
+    @_builtins.property
+    @pulumi.getter(name="isCrossRegionAcknowledged")
+    def is_cross_region_acknowledged(self) -> _builtins.bool:
+        """
+        Acknowledgement for cross region target bucket configuration.
+        """
+        return pulumi.get(self, "is_cross_region_acknowledged")
+
+    @_builtins.property
+    @pulumi.getter(name="targetBucketName")
+    def target_bucket_name(self) -> _builtins.str:
+        """
+        The name of the bucket where data will be exported.
+        """
+        return pulumi.get(self, "target_bucket_name")
+
+    @_builtins.property
+    @pulumi.getter(name="targetBucketNamespace")
+    def target_bucket_namespace(self) -> _builtins.str:
+        """
+        The namespace of the bucket where data will be exported.
+        """
+        return pulumi.get(self, "target_bucket_namespace")
+
+    @_builtins.property
+    @pulumi.getter(name="targetBucketRegion")
+    def target_bucket_region(self) -> _builtins.str:
+        """
+        The id of the region of the target bucket.
+        """
+        return pulumi.get(self, "target_bucket_region")
+
+
+@pulumi.output_type
+class GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterResult(dict):
+    def __init__(__self__, *,
+                 application_labels: Sequence[_builtins.str],
+                 application_name_contains: Sequence[_builtins.str],
+                 application_name_equal_tos: Sequence[_builtins.str],
+                 cvss_score_greater_than: _builtins.float,
+                 cvss_score_less_than: _builtins.float,
+                 java_major_versions: Sequence[_builtins.str],
+                 java_vendors: Sequence[_builtins.str],
+                 java_versions: Sequence[_builtins.str],
+                 library_name_contains: Sequence[_builtins.str],
+                 library_name_equal_tos: Sequence[_builtins.str],
+                 security_statuses: Sequence[_builtins.str],
+                 vulnerability_key_contains: Sequence[_builtins.str],
+                 vulnerability_key_equal_tos: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] application_labels: List of application labels to filter by exact match
+        :param Sequence[_builtins.str] application_name_contains: List of application names to filter by partial match
+        :param Sequence[_builtins.str] application_name_equal_tos: List of application names to filter by exact match
+        :param _builtins.float cvss_score_greater_than: Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        :param _builtins.float cvss_score_less_than: Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        :param Sequence[_builtins.str] java_major_versions: List of Java major versions to filter by
+        :param Sequence[_builtins.str] java_vendors: List of Java vendors to filter by
+        :param Sequence[_builtins.str] java_versions: List of Java versions to filter by
+        :param Sequence[_builtins.str] library_name_contains: List of library names to filter by partial match
+        :param Sequence[_builtins.str] library_name_equal_tos: List of library names to filter by exact match
+        :param Sequence[_builtins.str] security_statuses: The security statuses of the Java Runtime
+        :param Sequence[_builtins.str] vulnerability_key_contains: List of vulnerability keys to filter by partial match
+        :param Sequence[_builtins.str] vulnerability_key_equal_tos: List of vulnerability keys to filter by exact match
+        """
+        pulumi.set(__self__, "application_labels", application_labels)
+        pulumi.set(__self__, "application_name_contains", application_name_contains)
+        pulumi.set(__self__, "application_name_equal_tos", application_name_equal_tos)
+        pulumi.set(__self__, "cvss_score_greater_than", cvss_score_greater_than)
+        pulumi.set(__self__, "cvss_score_less_than", cvss_score_less_than)
+        pulumi.set(__self__, "java_major_versions", java_major_versions)
+        pulumi.set(__self__, "java_vendors", java_vendors)
+        pulumi.set(__self__, "java_versions", java_versions)
+        pulumi.set(__self__, "library_name_contains", library_name_contains)
+        pulumi.set(__self__, "library_name_equal_tos", library_name_equal_tos)
+        pulumi.set(__self__, "security_statuses", security_statuses)
+        pulumi.set(__self__, "vulnerability_key_contains", vulnerability_key_contains)
+        pulumi.set(__self__, "vulnerability_key_equal_tos", vulnerability_key_equal_tos)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationLabels")
+    def application_labels(self) -> Sequence[_builtins.str]:
+        """
+        List of application labels to filter by exact match
+        """
+        return pulumi.get(self, "application_labels")
+
+    @_builtins.property
+    @pulumi.getter(name="applicationNameContains")
+    def application_name_contains(self) -> Sequence[_builtins.str]:
+        """
+        List of application names to filter by partial match
+        """
+        return pulumi.get(self, "application_name_contains")
+
+    @_builtins.property
+    @pulumi.getter(name="applicationNameEqualTos")
+    def application_name_equal_tos(self) -> Sequence[_builtins.str]:
+        """
+        List of application names to filter by exact match
+        """
+        return pulumi.get(self, "application_name_equal_tos")
+
+    @_builtins.property
+    @pulumi.getter(name="cvssScoreGreaterThan")
+    def cvss_score_greater_than(self) -> _builtins.float:
+        """
+        Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        """
+        return pulumi.get(self, "cvss_score_greater_than")
+
+    @_builtins.property
+    @pulumi.getter(name="cvssScoreLessThan")
+    def cvss_score_less_than(self) -> _builtins.float:
+        """
+        Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        """
+        return pulumi.get(self, "cvss_score_less_than")
+
+    @_builtins.property
+    @pulumi.getter(name="javaMajorVersions")
+    def java_major_versions(self) -> Sequence[_builtins.str]:
+        """
+        List of Java major versions to filter by
+        """
+        return pulumi.get(self, "java_major_versions")
+
+    @_builtins.property
+    @pulumi.getter(name="javaVendors")
+    def java_vendors(self) -> Sequence[_builtins.str]:
+        """
+        List of Java vendors to filter by
+        """
+        return pulumi.get(self, "java_vendors")
+
+    @_builtins.property
+    @pulumi.getter(name="javaVersions")
+    def java_versions(self) -> Sequence[_builtins.str]:
+        """
+        List of Java versions to filter by
+        """
+        return pulumi.get(self, "java_versions")
+
+    @_builtins.property
+    @pulumi.getter(name="libraryNameContains")
+    def library_name_contains(self) -> Sequence[_builtins.str]:
+        """
+        List of library names to filter by partial match
+        """
+        return pulumi.get(self, "library_name_contains")
+
+    @_builtins.property
+    @pulumi.getter(name="libraryNameEqualTos")
+    def library_name_equal_tos(self) -> Sequence[_builtins.str]:
+        """
+        List of library names to filter by exact match
+        """
+        return pulumi.get(self, "library_name_equal_tos")
+
+    @_builtins.property
+    @pulumi.getter(name="securityStatuses")
+    def security_statuses(self) -> Sequence[_builtins.str]:
+        """
+        The security statuses of the Java Runtime
+        """
+        return pulumi.get(self, "security_statuses")
+
+    @_builtins.property
+    @pulumi.getter(name="vulnerabilityKeyContains")
+    def vulnerability_key_contains(self) -> Sequence[_builtins.str]:
+        """
+        List of vulnerability keys to filter by partial match
+        """
+        return pulumi.get(self, "vulnerability_key_contains")
+
+    @_builtins.property
+    @pulumi.getter(name="vulnerabilityKeyEqualTos")
+    def vulnerability_key_equal_tos(self) -> Sequence[_builtins.str]:
+        """
+        List of vulnerability keys to filter by exact match
+        """
+        return pulumi.get(self, "vulnerability_key_equal_tos")
 
 
 @pulumi.output_type

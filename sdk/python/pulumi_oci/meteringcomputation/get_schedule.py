@@ -27,7 +27,7 @@ class GetScheduleResult:
     """
     A collection of values returned by getSchedule.
     """
-    def __init__(__self__, compartment_id=None, defined_tags=None, description=None, freeform_tags=None, id=None, name=None, output_file_format=None, query_properties=None, result_locations=None, saved_report_id=None, schedule_id=None, schedule_recurrences=None, state=None, system_tags=None, time_created=None, time_next_run=None, time_scheduled=None):
+    def __init__(__self__, compartment_id=None, defined_tags=None, description=None, freeform_tags=None, id=None, invoice_id=None, name=None, output_file_format=None, output_options=None, query_properties=None, report_type=None, result_locations=None, saved_report_id=None, schedule_id=None, schedule_recurrences=None, state=None, system_tags=None, time_created=None, time_next_run=None, time_schedule_ended=None, time_scheduled=None):
         if compartment_id and not isinstance(compartment_id, str):
             raise TypeError("Expected argument 'compartment_id' to be a str")
         pulumi.set(__self__, "compartment_id", compartment_id)
@@ -43,15 +43,24 @@ class GetScheduleResult:
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if invoice_id and not isinstance(invoice_id, str):
+            raise TypeError("Expected argument 'invoice_id' to be a str")
+        pulumi.set(__self__, "invoice_id", invoice_id)
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
         if output_file_format and not isinstance(output_file_format, str):
             raise TypeError("Expected argument 'output_file_format' to be a str")
         pulumi.set(__self__, "output_file_format", output_file_format)
+        if output_options and not isinstance(output_options, list):
+            raise TypeError("Expected argument 'output_options' to be a list")
+        pulumi.set(__self__, "output_options", output_options)
         if query_properties and not isinstance(query_properties, list):
             raise TypeError("Expected argument 'query_properties' to be a list")
         pulumi.set(__self__, "query_properties", query_properties)
+        if report_type and not isinstance(report_type, str):
+            raise TypeError("Expected argument 'report_type' to be a str")
+        pulumi.set(__self__, "report_type", report_type)
         if result_locations and not isinstance(result_locations, list):
             raise TypeError("Expected argument 'result_locations' to be a list")
         pulumi.set(__self__, "result_locations", result_locations)
@@ -76,6 +85,9 @@ class GetScheduleResult:
         if time_next_run and not isinstance(time_next_run, str):
             raise TypeError("Expected argument 'time_next_run' to be a str")
         pulumi.set(__self__, "time_next_run", time_next_run)
+        if time_schedule_ended and not isinstance(time_schedule_ended, str):
+            raise TypeError("Expected argument 'time_schedule_ended' to be a str")
+        pulumi.set(__self__, "time_schedule_ended", time_schedule_ended)
         if time_scheduled and not isinstance(time_scheduled, str):
             raise TypeError("Expected argument 'time_scheduled' to be a str")
         pulumi.set(__self__, "time_scheduled", time_scheduled)
@@ -116,9 +128,17 @@ class GetScheduleResult:
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The OCID representing a unique shedule.
+        The OCID representing a unique schedule.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="invoiceId")
+    def invoice_id(self) -> _builtins.str:
+        """
+        The OCID of the billing invoice associated with this schedule. Populated only for INVOICE_RECONCILIATION schedules with ONETIME recurrence.
+        """
+        return pulumi.get(self, "invoice_id")
 
     @_builtins.property
     @pulumi.getter
@@ -137,6 +157,14 @@ class GetScheduleResult:
         return pulumi.get(self, "output_file_format")
 
     @_builtins.property
+    @pulumi.getter(name="outputOptions")
+    def output_options(self) -> Sequence['outputs.GetScheduleOutputOptionResult']:
+        """
+        Optional output settings, scoped to the selected output file format.
+        """
+        return pulumi.get(self, "output_options")
+
+    @_builtins.property
     @pulumi.getter(name="queryProperties")
     def query_properties(self) -> Sequence['outputs.GetScheduleQueryPropertyResult']:
         """
@@ -145,10 +173,18 @@ class GetScheduleResult:
         return pulumi.get(self, "query_properties")
 
     @_builtins.property
+    @pulumi.getter(name="reportType")
+    def report_type(self) -> _builtins.str:
+        """
+        The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+        """
+        return pulumi.get(self, "report_type")
+
+    @_builtins.property
     @pulumi.getter(name="resultLocations")
     def result_locations(self) -> Sequence['outputs.GetScheduleResultLocationResult']:
         """
-        The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+        The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
         """
         return pulumi.get(self, "result_locations")
 
@@ -156,7 +192,7 @@ class GetScheduleResult:
     @pulumi.getter(name="savedReportId")
     def saved_report_id(self) -> _builtins.str:
         """
-        The saved report ID which can also be used to generate a query.
+        The identifier of the saved Cost Analysis report used by this schedule. Populated only for schedules created using a saved report.
         """
         return pulumi.get(self, "saved_report_id")
 
@@ -169,7 +205,7 @@ class GetScheduleResult:
     @pulumi.getter(name="scheduleRecurrences")
     def schedule_recurrences(self) -> _builtins.str:
         """
-        Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+        Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
         """
         return pulumi.get(self, "schedule_recurrences")
 
@@ -206,6 +242,14 @@ class GetScheduleResult:
         return pulumi.get(self, "time_next_run")
 
     @_builtins.property
+    @pulumi.getter(name="timeScheduleEnded")
+    def time_schedule_ended(self) -> _builtins.str:
+        """
+        The date and time after which no new scheduled runs are created. Defaults to one year after timeScheduled when omitted.
+        """
+        return pulumi.get(self, "time_schedule_ended")
+
+    @_builtins.property
     @pulumi.getter(name="timeScheduled")
     def time_scheduled(self) -> _builtins.str:
         """
@@ -225,9 +269,12 @@ class AwaitableGetScheduleResult(GetScheduleResult):
             description=self.description,
             freeform_tags=self.freeform_tags,
             id=self.id,
+            invoice_id=self.invoice_id,
             name=self.name,
             output_file_format=self.output_file_format,
+            output_options=self.output_options,
             query_properties=self.query_properties,
+            report_type=self.report_type,
             result_locations=self.result_locations,
             saved_report_id=self.saved_report_id,
             schedule_id=self.schedule_id,
@@ -236,6 +283,7 @@ class AwaitableGetScheduleResult(GetScheduleResult):
             system_tags=self.system_tags,
             time_created=self.time_created,
             time_next_run=self.time_next_run,
+            time_schedule_ended=self.time_schedule_ended,
             time_scheduled=self.time_scheduled)
 
 
@@ -269,9 +317,12 @@ def get_schedule(schedule_id: Optional[_builtins.str] = None,
         description=pulumi.get(__ret__, 'description'),
         freeform_tags=pulumi.get(__ret__, 'freeform_tags'),
         id=pulumi.get(__ret__, 'id'),
+        invoice_id=pulumi.get(__ret__, 'invoice_id'),
         name=pulumi.get(__ret__, 'name'),
         output_file_format=pulumi.get(__ret__, 'output_file_format'),
+        output_options=pulumi.get(__ret__, 'output_options'),
         query_properties=pulumi.get(__ret__, 'query_properties'),
+        report_type=pulumi.get(__ret__, 'report_type'),
         result_locations=pulumi.get(__ret__, 'result_locations'),
         saved_report_id=pulumi.get(__ret__, 'saved_report_id'),
         schedule_id=pulumi.get(__ret__, 'schedule_id'),
@@ -280,6 +331,7 @@ def get_schedule(schedule_id: Optional[_builtins.str] = None,
         system_tags=pulumi.get(__ret__, 'system_tags'),
         time_created=pulumi.get(__ret__, 'time_created'),
         time_next_run=pulumi.get(__ret__, 'time_next_run'),
+        time_schedule_ended=pulumi.get(__ret__, 'time_schedule_ended'),
         time_scheduled=pulumi.get(__ret__, 'time_scheduled'))
 def get_schedule_output(schedule_id: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetScheduleResult]:
@@ -310,9 +362,12 @@ def get_schedule_output(schedule_id: pulumi.Input[Optional[_builtins.str]] = Non
         description=pulumi.get(__response__, 'description'),
         freeform_tags=pulumi.get(__response__, 'freeform_tags'),
         id=pulumi.get(__response__, 'id'),
+        invoice_id=pulumi.get(__response__, 'invoice_id'),
         name=pulumi.get(__response__, 'name'),
         output_file_format=pulumi.get(__response__, 'output_file_format'),
+        output_options=pulumi.get(__response__, 'output_options'),
         query_properties=pulumi.get(__response__, 'query_properties'),
+        report_type=pulumi.get(__response__, 'report_type'),
         result_locations=pulumi.get(__response__, 'result_locations'),
         saved_report_id=pulumi.get(__response__, 'saved_report_id'),
         schedule_id=pulumi.get(__response__, 'schedule_id'),
@@ -321,4 +376,5 @@ def get_schedule_output(schedule_id: pulumi.Input[Optional[_builtins.str]] = Non
         system_tags=pulumi.get(__response__, 'system_tags'),
         time_created=pulumi.get(__response__, 'time_created'),
         time_next_run=pulumi.get(__response__, 'time_next_run'),
+        time_schedule_ended=pulumi.get(__response__, 'time_schedule_ended'),
         time_scheduled=pulumi.get(__response__, 'time_scheduled')))

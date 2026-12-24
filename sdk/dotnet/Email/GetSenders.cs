@@ -32,6 +32,7 @@ namespace Pulumi.Oci.Email
         ///         Domain = senderDomain,
         ///         EmailAddress = senderEmailAddress,
         ///         EmailIpPoolId = testEmailIpPool.Id,
+        ///         EmailDomainId = testEmailDomain.Id,
         ///         State = senderState,
         ///     });
         /// 
@@ -62,6 +63,7 @@ namespace Pulumi.Oci.Email
         ///         Domain = senderDomain,
         ///         EmailAddress = senderEmailAddress,
         ///         EmailIpPoolId = testEmailIpPool.Id,
+        ///         EmailDomainId = testEmailDomain.Id,
         ///         State = senderState,
         ///     });
         /// 
@@ -92,6 +94,7 @@ namespace Pulumi.Oci.Email
         ///         Domain = senderDomain,
         ///         EmailAddress = senderEmailAddress,
         ///         EmailIpPoolId = testEmailIpPool.Id,
+        ///         EmailDomainId = testEmailDomain.Id,
         ///         State = senderState,
         ///     });
         /// 
@@ -122,6 +125,12 @@ namespace Pulumi.Oci.Email
         /// </summary>
         [Input("emailAddress")]
         public string? EmailAddress { get; set; }
+
+        /// <summary>
+        /// A filter to only return resources that match the given email domain resource exactly.
+        /// </summary>
+        [Input("emailDomainId")]
+        public string? EmailDomainId { get; set; }
 
         /// <summary>
         /// A filter to only return resources that match the given IpPool resource exactly.
@@ -170,6 +179,12 @@ namespace Pulumi.Oci.Email
         public Input<string>? EmailAddress { get; set; }
 
         /// <summary>
+        /// A filter to only return resources that match the given email domain resource exactly.
+        /// </summary>
+        [Input("emailDomainId")]
+        public Input<string>? EmailDomainId { get; set; }
+
+        /// <summary>
         /// A filter to only return resources that match the given IpPool resource exactly.
         /// </summary>
         [Input("emailIpPoolId")]
@@ -209,6 +224,10 @@ namespace Pulumi.Oci.Email
         /// </summary>
         public readonly string? EmailAddress;
         /// <summary>
+        /// The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+        /// </summary>
+        public readonly string? EmailDomainId;
+        /// <summary>
         /// The IpPool [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) used to submit an email by Email Delivery when sent from this sender.
         /// </summary>
         public readonly string? EmailIpPoolId;
@@ -234,6 +253,8 @@ namespace Pulumi.Oci.Email
 
             string? emailAddress,
 
+            string? emailDomainId,
+
             string? emailIpPoolId,
 
             ImmutableArray<Outputs.GetSendersFilterResult> filters,
@@ -247,6 +268,7 @@ namespace Pulumi.Oci.Email
             CompartmentId = compartmentId;
             Domain = domain;
             EmailAddress = emailAddress;
+            EmailDomainId = emailDomainId;
             EmailIpPoolId = emailIpPoolId;
             Filters = filters;
             Id = id;

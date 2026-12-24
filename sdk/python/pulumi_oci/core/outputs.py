@@ -378,6 +378,7 @@ __all__ = [
     'GetComputeCapacityTopologyComputeBareMetalHostsFilterResult',
     'GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionResult',
     'GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemResult',
+    'GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailResult',
     'GetComputeCapacityTopologyComputeHpcIslandsFilterResult',
     'GetComputeCapacityTopologyComputeNetworkBlocksComputeNetworkBlockCollectionResult',
     'GetComputeCapacityTopologyComputeNetworkBlocksComputeNetworkBlockCollectionItemResult',
@@ -26338,6 +26339,7 @@ class GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionResul
 class GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemResult(dict):
     def __init__(__self__, *,
                  compute_capacity_topology_id: _builtins.str,
+                 fabric_details: Sequence['outputs.GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailResult'],
                  id: _builtins.str,
                  state: _builtins.str,
                  time_created: _builtins.str,
@@ -26345,6 +26347,7 @@ class GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemR
                  total_compute_bare_metal_host_count: _builtins.str):
         """
         :param _builtins.str compute_capacity_topology_id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compute capacity topology.
+        :param Sequence['GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailArgs'] fabric_details: RDMA fabric configuration for a compute HPC island. Terraform returns an empty list when the API omits fabric details. For partially populated fabric details, Terraform uses an empty string for unknown `fabric_type`, `false` for unknown `is_ipv6enabled`, and `0` for unknown `planes`. If all three attributes are unknown, Terraform returns `null` for each. An explicit `false` or `0` in the API response produces the same Terraform value.
         :param _builtins.str id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compute HPC island.
         :param _builtins.str state: The current state of the compute HPC island.
         :param _builtins.str time_created: The date and time that the compute HPC island was created, in the format defined by [RFC3339](https://tools.ietf.org/html/rfc3339).  Example: `2016-08-25T21:10:29.600Z`
@@ -26352,6 +26355,7 @@ class GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemR
         :param _builtins.str total_compute_bare_metal_host_count: The total number of compute bare metal hosts located in this compute HPC island.
         """
         pulumi.set(__self__, "compute_capacity_topology_id", compute_capacity_topology_id)
+        pulumi.set(__self__, "fabric_details", fabric_details)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "state", state)
         pulumi.set(__self__, "time_created", time_created)
@@ -26365,6 +26369,14 @@ class GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemR
         The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compute capacity topology.
         """
         return pulumi.get(self, "compute_capacity_topology_id")
+
+    @_builtins.property
+    @pulumi.getter(name="fabricDetails")
+    def fabric_details(self) -> Sequence['outputs.GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailResult']:
+        """
+        RDMA fabric configuration for a compute HPC island. Terraform returns an empty list when the API omits fabric details. For partially populated fabric details, Terraform uses an empty string for unknown `fabric_type`, `false` for unknown `is_ipv6enabled`, and `0` for unknown `planes`. If all three attributes are unknown, Terraform returns `null` for each. An explicit `false` or `0` in the API response produces the same Terraform value.
+        """
+        return pulumi.get(self, "fabric_details")
 
     @_builtins.property
     @pulumi.getter
@@ -26405,6 +26417,46 @@ class GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemR
         The total number of compute bare metal hosts located in this compute HPC island.
         """
         return pulumi.get(self, "total_compute_bare_metal_host_count")
+
+
+@pulumi.output_type
+class GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailResult(dict):
+    def __init__(__self__, *,
+                 fabric_type: _builtins.str,
+                 is_ipv6enabled: _builtins.bool,
+                 planes: _builtins.int):
+        """
+        :param _builtins.str fabric_type: The RDMA fabric type. Example: `GFAB`.
+        :param _builtins.bool is_ipv6enabled: Whether the RDMA fabric uses IPv6. VNIC addressing is configured separately.
+        :param _builtins.int planes: The number of RDMA fabric planes. A zero returned by the API indicates a fabric without multiple planes.
+        """
+        pulumi.set(__self__, "fabric_type", fabric_type)
+        pulumi.set(__self__, "is_ipv6enabled", is_ipv6enabled)
+        pulumi.set(__self__, "planes", planes)
+
+    @_builtins.property
+    @pulumi.getter(name="fabricType")
+    def fabric_type(self) -> _builtins.str:
+        """
+        The RDMA fabric type. Example: `GFAB`.
+        """
+        return pulumi.get(self, "fabric_type")
+
+    @_builtins.property
+    @pulumi.getter(name="isIpv6enabled")
+    def is_ipv6enabled(self) -> _builtins.bool:
+        """
+        Whether the RDMA fabric uses IPv6. VNIC addressing is configured separately.
+        """
+        return pulumi.get(self, "is_ipv6enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def planes(self) -> _builtins.int:
+        """
+        The number of RDMA fabric planes. A zero returned by the API indicates a fabric without multiple planes.
+        """
+        return pulumi.get(self, "planes")
 
 
 @pulumi.output_type

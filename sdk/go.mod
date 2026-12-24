@@ -1,4 +1,4 @@
-module github.com/pulumi/pulumi-oci/sdk/v5
+module github.com/pulumi/pulumi-oci/sdk/v6
 
 go 1.26.6
 

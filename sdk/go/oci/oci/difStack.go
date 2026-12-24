@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -23,7 +23,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/oci"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/oci"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -35,9 +35,194 @@ import (
 //				DisplayName:    pulumi.Any(stackDisplayName),
 //				Services:       pulumi.Any(stackServices),
 //				StackTemplates: pulumi.Any(stackStackTemplates),
+//				Caches: oci.DifStackCacheArray{
+//					&oci.DifStackCacheArgs{
+//						Clusters: oci.DifStackCacheClusterArray{
+//							&oci.DifStackCacheClusterArgs{
+//								ClusterMode:     pulumi.Any(stackCacheClustersClusterMode),
+//								InstanceId:      pulumi.Any(testInstance.Id),
+//								NodeCount:       pulumi.Any(stackCacheClustersNodeCount),
+//								NodeMemoryInGbs: pulumi.Any(stackCacheClustersNodeMemoryInGbs),
+//								SoftwareVersion: pulumi.Any(stackCacheClustersSoftwareVersion),
+//								SubnetId:        pulumi.Any(testSubnet.Id),
+//								ConfigSetDetails: oci.DifStackCacheClusterConfigSetDetailArray{
+//									&oci.DifStackCacheClusterConfigSetDetailArgs{
+//										ConfigKey:   pulumi.Any(stackCacheClustersConfigSetDetailConfigKey),
+//										ConfigValue: pulumi.Any(stackCacheClustersConfigSetDetailConfigValue),
+//									},
+//								},
+//								ConfigSetId: pulumi.Any(stackCacheConfigSetId),
+//								DifDependencies: oci.DifStackCacheClusterDifDependencyArray{
+//									&oci.DifStackCacheClusterDifDependencyArgs{
+//										ServiceInstanceId: pulumi.Any(testInstance.Id),
+//										ServiceType:       pulumi.Any(stackCacheClustersDifDependenciesServiceType),
+//									},
+//								},
+//								NsgIds:     pulumi.Any(stackCacheClustersNsgIds),
+//								ShardCount: pulumi.Any(stackCacheClustersShardCount),
+//							},
+//						},
+//						Users: oci.DifStackCacheUserArray{
+//							&oci.DifStackCacheUserArgs{
+//								AclString: pulumi.Any(stackCacheUsersAclString),
+//								AuthenticationMode: &oci.DifStackCacheUserAuthenticationModeArgs{
+//									Type:     pulumi.Any(stackCacheUsersAuthenticationModeType),
+//									SecretId: pulumi.Any(testSecret.Id),
+//								},
+//								InstanceId: pulumi.Any(testInstance.Id),
+//								Status:     pulumi.Any(stackCacheUsersStatus),
+//							},
+//						},
+//					},
+//				},
+//				Dataintegrations: oci.DifStackDataintegrationArray{
+//					&oci.DifStackDataintegrationArgs{
+//						InstanceId:              pulumi.Any(testInstance.Id),
+//						IsPrivateNetworkEnabled: pulumi.Any(stackDataintegrationIsPrivateNetworkEnabled),
+//						SubnetId:                pulumi.Any(testSubnet.Id),
+//					},
+//				},
+//				Enterpriseais: oci.DifStackEnterpriseaiArray{
+//					&oci.DifStackEnterpriseaiArgs{
+//						InstanceId: pulumi.Any(testInstance.Id),
+//						Application: &oci.DifStackEnterpriseaiApplicationArgs{
+//							InboundAuthConfig: &oci.DifStackEnterpriseaiApplicationInboundAuthConfigArgs{
+//								DomainUrl: pulumi.Any(stackEnterpriseaiApplicationInboundAuthConfigDomainUrl),
+//								Scope:     pulumi.Any(stackEnterpriseaiApplicationInboundAuthConfigScope),
+//								Audience:  pulumi.Any(stackEnterpriseaiApplicationInboundAuthConfigAudience),
+//							},
+//							InboundNetworkingConfig: &oci.DifStackEnterpriseaiApplicationInboundNetworkingConfigArgs{
+//								EndpointMode:      pulumi.Any(stackEnterpriseaiApplicationInboundNetworkingConfigEndpointMode),
+//								PrivateEndpointId: pulumi.Any(testPrivateEndpoint.Id),
+//							},
+//							OutboundNetworkingConfig: &oci.DifStackEnterpriseaiApplicationOutboundNetworkingConfigArgs{
+//								NetworkMode:    pulumi.Any(stackEnterpriseaiApplicationOutboundNetworkingConfigNetworkMode),
+//								CustomSubnetId: pulumi.Any(testSubnet.Id),
+//								NsgIds:         pulumi.Any(stackEnterpriseaiApplicationOutboundNetworkingConfigNsgIds),
+//							},
+//							EnvironmentVariables: oci.DifStackEnterpriseaiApplicationEnvironmentVariableArray{
+//								&oci.DifStackEnterpriseaiApplicationEnvironmentVariableArgs{
+//									Name:  pulumi.Any(stackEnterpriseaiApplicationEnvironmentVariablesName),
+//									Type:  pulumi.Any(stackEnterpriseaiApplicationEnvironmentVariablesType),
+//									Value: pulumi.Any(stackEnterpriseaiApplicationEnvironmentVariablesValue),
+//								},
+//							},
+//							ScalingConfig: &oci.DifStackEnterpriseaiApplicationScalingConfigArgs{
+//								MaxReplica:                 pulumi.Any(stackEnterpriseaiApplicationScalingConfigMaxReplica),
+//								MinReplica:                 pulumi.Any(stackEnterpriseaiApplicationScalingConfigMinReplica),
+//								ScalingType:                pulumi.Any(stackEnterpriseaiApplicationScalingConfigScalingType),
+//								TargetConcurrencyThreshold: pulumi.Any(stackEnterpriseaiApplicationScalingConfigTargetConcurrencyThreshold),
+//								TargetCpuThreshold:         pulumi.Any(stackEnterpriseaiApplicationScalingConfigTargetCpuThreshold),
+//								TargetMemoryThreshold:      pulumi.Any(stackEnterpriseaiApplicationScalingConfigTargetMemoryThreshold),
+//								TargetRpsThreshold:         pulumi.Any(stackEnterpriseaiApplicationScalingConfigTargetRpsThreshold),
+//							},
+//							StorageConfigs: oci.DifStackEnterpriseaiApplicationStorageConfigArray{
+//								&oci.DifStackEnterpriseaiApplicationStorageConfigArgs{
+//									EnvironmentVariableKey: pulumi.Any(stackEnterpriseaiApplicationStorageConfigsEnvironmentVariableKey),
+//									StorageId:              pulumi.Any(enterpriseaiStorageId),
+//								},
+//							},
+//						},
+//						PrivateEndpoint: &oci.DifStackEnterpriseaiPrivateEndpointArgs{
+//							DnsPrefix:       pulumi.Any(stackEnterpriseaiPrivateEndpointDnsPrefix),
+//							SubnetId:        pulumi.Any(testSubnet.Id),
+//							IsAllowOnDemand: pulumi.Any(stackEnterpriseaiPrivateEndpointIsAllowOnDemand),
+//							NsgIds:          pulumi.Any(stackEnterpriseaiPrivateEndpointNsgIds),
+//							ResourceType:    pulumi.Any(stackEnterpriseaiPrivateEndpointResourceType),
+//						},
+//						Project: &oci.DifStackEnterpriseaiProjectArgs{
+//							ConversationConfig: &oci.DifStackEnterpriseaiProjectConversationConfigArgs{
+//								ConversationsRetentionInHours: pulumi.Any(stackEnterpriseaiProjectConversationConfigConversationsRetentionInHours),
+//								ResponsesRetentionInHours:     pulumi.Any(stackEnterpriseaiProjectConversationConfigResponsesRetentionInHours),
+//							},
+//							LongTermMemoryConfig: &oci.DifStackEnterpriseaiProjectLongTermMemoryConfigArgs{
+//								EmbeddingModelId:  pulumi.Any(testModel.Id),
+//								ExtractionModelId: pulumi.Any(testModel.Id),
+//							},
+//							ShortTermMemoryOptimizationConfig: &oci.DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfigArgs{
+//								CondenserConfigModelId: pulumi.Any(testModel.Id),
+//							},
+//						},
+//						VectorStore: &oci.DifStackEnterpriseaiVectorStoreArgs{
+//							DataSourceType:         pulumi.Any(stackEnterpriseaiVectorStoreDataSourceType),
+//							EnrichmentConnectionId: pulumi.Any(testConnection.Id),
+//							QueryingConnectionId:   pulumi.Any(testConnection.Id),
+//							RefreshSchedule:        pulumi.Any(stackEnterpriseaiVectorStoreRefreshSchedule),
+//							Schemas:                pulumi.Any(stackEnterpriseaiVectorStoreSchemas),
+//						},
+//					},
+//				},
+//				Managedkafkas: oci.DifStackManagedkafkaArray{
+//					&oci.DifStackManagedkafkaArgs{
+//						AccessSubnets: pulumi.Any(stackManagedkafkaAccessSubnets),
+//						BrokerShape: &oci.DifStackManagedkafkaBrokerShapeArgs{
+//							NodeCount:        pulumi.Any(stackManagedkafkaBrokerShapeNodeCount),
+//							OcpuCount:        pulumi.Any(stackManagedkafkaBrokerShapeOcpuCount),
+//							NodeShape:        pulumi.Any(stackManagedkafkaBrokerShapeNodeShape),
+//							StorageSizeInGbs: pulumi.Any(stackManagedkafkaBrokerShapeStorageSizeInGbs),
+//						},
+//						CoordinationType:  pulumi.Any(stackManagedkafkaCoordinationType),
+//						InstanceId:        pulumi.Any(testInstance.Id),
+//						KafkaVersion:      pulumi.Any(stackManagedkafkaKafkaVersion),
+//						SuperUserSecretId: pulumi.Any(testSecret.Id),
+//					},
+//				},
+//				Opensearches: oci.DifStackOpensearchArray{
+//					&oci.DifStackOpensearchArgs{
+//						DashboardNode: &oci.DifStackOpensearchDashboardNodeArgs{
+//							OpendashboardNodeCount:         pulumi.Any(stackOpensearchDashboardNodeOpendashboardNodeCount),
+//							OpendashboardNodeHostMemoryGb:  pulumi.Any(stackOpensearchDashboardNodeOpendashboardNodeHostMemoryGb),
+//							OpendashboardNodeHostOcpuCount: pulumi.Any(stackOpensearchDashboardNodeOpendashboardNodeHostOcpuCount),
+//						},
+//						DataNode: &oci.DifStackOpensearchDataNodeArgs{
+//							DataNodeCount:         pulumi.Any(stackOpensearchDataNodeDataNodeCount),
+//							DataNodeHostMemoryGb:  pulumi.Any(stackOpensearchDataNodeDataNodeHostMemoryGb),
+//							DataNodeHostOcpuCount: pulumi.Any(stackOpensearchDataNodeDataNodeHostOcpuCount),
+//							DataNodeStorageGb:     pulumi.Any(stackOpensearchDataNodeDataNodeStorageGb),
+//						},
+//						InstanceId: pulumi.Any(testInstance.Id),
+//						MasterNode: &oci.DifStackOpensearchMasterNodeArgs{
+//							MasterNodeCount:         pulumi.Any(stackOpensearchMasterNodeMasterNodeCount),
+//							MasterNodeHostMemoryGb:  pulumi.Any(stackOpensearchMasterNodeMasterNodeHostMemoryGb),
+//							MasterNodeHostOcpuCount: pulumi.Any(stackOpensearchMasterNodeMasterNodeHostOcpuCount),
+//						},
+//						MasterSecretId: pulumi.Any(testSecret.Id),
+//						SubnetId:       pulumi.Any(testSubnet.Id),
+//						Version:        pulumi.Any(stackOpensearchVersion),
+//					},
+//				},
+//				Postgresqls: oci.DifStackPostgresqlArray{
+//					&oci.DifStackPostgresqlArgs{
+//						Credentials: &oci.DifStackPostgresqlCredentialsArgs{
+//							SecretId:      pulumi.Any(testSecret.Id),
+//							Username:      pulumi.Any(stackPostgresqlCredentialsUsername),
+//							SecretVersion: pulumi.Any(stackPostgresqlCredentialsSecretVersion),
+//						},
+//						DbVersion:  pulumi.Any(stackPostgresqlDbVersion),
+//						InstanceId: pulumi.Any(testInstance.Id),
+//						Iops:       pulumi.Any(stackPostgresqlIops),
+//						NetworkDetails: &oci.DifStackPostgresqlNetworkDetailsArgs{
+//							SubnetId:                   pulumi.Any(testSubnet.Id),
+//							IsReaderEndpointEnabled:    pulumi.Any(stackPostgresqlNetworkDetailsIsReaderEndpointEnabled),
+//							NsgIds:                     pulumi.Any(stackPostgresqlNetworkDetailsNsgIds),
+//							PrimaryDbEndpointPrivateIp: pulumi.Any(stackPostgresqlNetworkDetailsPrimaryDbEndpointPrivateIp),
+//						},
+//						Shape:                   pulumi.Any(stackPostgresqlShape),
+//						ConfigId:                pulumi.Any(testConfig.Id),
+//						InstanceMemorySizeInGbs: pulumi.Any(stackPostgresqlInstanceMemorySizeInGbs),
+//						InstanceOcpuCount:       pulumi.Any(stackPostgresqlInstanceOcpuCount),
+//						NodeCount:               pulumi.Any(stackPostgresqlNodeCount),
+//						NodeDetails: oci.DifStackPostgresqlNodeDetailArray{
+//							&oci.DifStackPostgresqlNodeDetailArgs{
+//								DisplayName: pulumi.Any(stackPostgresqlNodeDetailsDisplayName),
+//								PrivateIp:   pulumi.Any(stackPostgresqlNodeDetailsPrivateIp),
+//							},
+//						},
+//					},
+//				},
 //				Adbs: oci.DifStackAdbArray{
 //					&oci.DifStackAdbArgs{
-//						AdminPasswordId:           pulumi.Any(testAdminPassword.Id),
+//						AdminPasswordId:           pulumi.Any(stackAdminPasswordId),
 //						DataStorageSizeInTbs:      pulumi.Any(stackAdbDataStorageSizeInTbs),
 //						DbVersion:                 pulumi.Any(stackAdbDbVersion),
 //						DbWorkload:                pulumi.Any(stackAdbDbWorkload),
@@ -126,8 +311,8 @@ import (
 //						SubnetId:         pulumi.Any(testSubnet.Id),
 //						Connections: oci.DifStackGgcConnectionArray{
 //							&oci.DifStackGgcConnectionArgs{
-//								ConnectionName: pulumi.Any(testConnection.Name),
-//								ConnectionId:   pulumi.Any(testConnection.Id),
+//								ConnectionName: pulumi.Any(testConnectionOciGoldenGateConnection.Name),
+//								ConnectionId:   pulumi.Any(testConnectionOciGoldenGateConnection.Id),
 //								DifDependencies: oci.DifStackGgcConnectionDifDependencyArray{
 //									&oci.DifStackGgcConnectionDifDependencyArgs{
 //										ServiceInstanceId: pulumi.Any(stackDependencyInstanceId),
@@ -249,10 +434,18 @@ type DifStack struct {
 	AddServiceTrigger pulumi.IntPtrOutput `pulumi:"addServiceTrigger"`
 	// AI Data Platform Details if aidataplatform is included in services.
 	Aidataplatforms DifStackAidataplatformArrayOutput `pulumi:"aidataplatforms"`
+	// DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+	//
+	// Artifact fields are submitted when `deployArtifactsTrigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+	ArchiveBucketInstanceId pulumi.StringPtrOutput `pulumi:"archiveBucketInstanceId"`
+	// Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+	Caches DifStackCacheArrayOutput `pulumi:"caches"`
 	// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment to create the Stack in.
 	CompartmentId pulumi.StringOutput `pulumi:"compartmentId"`
 	// (Updatable) DATAFLOW details if dataflow is included in the services.
 	Dataflows DifStackDataflowArrayOutput `pulumi:"dataflows"`
+	// DataIntegration Details if DataIntegration is included in services.
+	Dataintegrations DifStackDataintegrationArrayOutput `pulumi:"dataintegrations"`
 	// (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
 	DefinedTags pulumi.StringMapOutput `pulumi:"definedTags"`
 	// (Updatable) An optional property when incremented triggers Deploy Artifacts. Could be set to any integer value.
@@ -265,10 +458,12 @@ type DifStack struct {
 	// - Change compartment (update compartment_id)
 	// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
 	//   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-	// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+	// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
 	DeployArtifactsTrigger pulumi.IntPtrOutput `pulumi:"deployArtifactsTrigger"`
 	// A user-friendly name. Should be unique per compartment. Avoid entering confidential information.
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
+	// (Updatable) Enterprise AI details if enterpriseai is included in services.
+	Enterpriseais DifStackEnterpriseaiArrayOutput `pulumi:"enterpriseais"`
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapOutput `pulumi:"freeformTags"`
 	// (Updatable) GenAi Details if genai is included in services.
@@ -277,6 +472,8 @@ type DifStack struct {
 	Ggcs DifStackGgcArrayOutput `pulumi:"ggcs"`
 	// A message that describes the current state of the Stack in more detail. For example, can be used to provide actionable information for a resource in the Failed state.
 	LifecycleDetails pulumi.StringOutput `pulumi:"lifecycleDetails"`
+	// (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+	Managedkafkas DifStackManagedkafkaArrayOutput `pulumi:"managedkafkas"`
 	// email id to which the stack notifications would be sent.
 	NotificationEmail pulumi.StringPtrOutput `pulumi:"notificationEmail"`
 	// (Updatable) Object Storage Details if object storage is included in services.
@@ -285,6 +482,22 @@ type DifStack struct {
 	Okes DifStackOkeArrayOutput `pulumi:"okes"`
 	// OMK Details if omk is included in services.
 	Omks DifStackOmkArrayOutput `pulumi:"omks"`
+	// (Updatable) OpenSearch details if opensearch is included in services.
+	Opensearches DifStackOpensearchArrayOutput `pulumi:"opensearches"`
+	// (Updatable) PostgreSql DB System details if postgresql is included in the services.
+	Postgresqls DifStackPostgresqlArrayOutput `pulumi:"postgresqls"`
+	// (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+	//
+	// ** IMPORTANT **
+	// - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+	// - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+	// - Add service (increase add_service_trigger)
+	// - Deploy artifacts (increase deploy_artifacts_trigger)
+	// - Change compartment (update compartment_id)
+	// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+	//   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+	// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+	RetryTrigger pulumi.IntPtrOutput `pulumi:"retryTrigger"`
 	// Details of the service onboarded for the data intelligence stack.
 	ServiceDetails DifStackServiceDetailArrayOutput `pulumi:"serviceDetails"`
 	// (Updatable) List of services to be onboarded for the stack.
@@ -351,10 +564,18 @@ type difStackState struct {
 	AddServiceTrigger *int `pulumi:"addServiceTrigger"`
 	// AI Data Platform Details if aidataplatform is included in services.
 	Aidataplatforms []DifStackAidataplatform `pulumi:"aidataplatforms"`
+	// DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+	//
+	// Artifact fields are submitted when `deployArtifactsTrigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+	ArchiveBucketInstanceId *string `pulumi:"archiveBucketInstanceId"`
+	// Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+	Caches []DifStackCache `pulumi:"caches"`
 	// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment to create the Stack in.
 	CompartmentId *string `pulumi:"compartmentId"`
 	// (Updatable) DATAFLOW details if dataflow is included in the services.
 	Dataflows []DifStackDataflow `pulumi:"dataflows"`
+	// DataIntegration Details if DataIntegration is included in services.
+	Dataintegrations []DifStackDataintegration `pulumi:"dataintegrations"`
 	// (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// (Updatable) An optional property when incremented triggers Deploy Artifacts. Could be set to any integer value.
@@ -367,10 +588,12 @@ type difStackState struct {
 	// - Change compartment (update compartment_id)
 	// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
 	//   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-	// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+	// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
 	DeployArtifactsTrigger *int `pulumi:"deployArtifactsTrigger"`
 	// A user-friendly name. Should be unique per compartment. Avoid entering confidential information.
 	DisplayName *string `pulumi:"displayName"`
+	// (Updatable) Enterprise AI details if enterpriseai is included in services.
+	Enterpriseais []DifStackEnterpriseai `pulumi:"enterpriseais"`
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// (Updatable) GenAi Details if genai is included in services.
@@ -379,6 +602,8 @@ type difStackState struct {
 	Ggcs []DifStackGgc `pulumi:"ggcs"`
 	// A message that describes the current state of the Stack in more detail. For example, can be used to provide actionable information for a resource in the Failed state.
 	LifecycleDetails *string `pulumi:"lifecycleDetails"`
+	// (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+	Managedkafkas []DifStackManagedkafka `pulumi:"managedkafkas"`
 	// email id to which the stack notifications would be sent.
 	NotificationEmail *string `pulumi:"notificationEmail"`
 	// (Updatable) Object Storage Details if object storage is included in services.
@@ -387,6 +612,22 @@ type difStackState struct {
 	Okes []DifStackOke `pulumi:"okes"`
 	// OMK Details if omk is included in services.
 	Omks []DifStackOmk `pulumi:"omks"`
+	// (Updatable) OpenSearch details if opensearch is included in services.
+	Opensearches []DifStackOpensearch `pulumi:"opensearches"`
+	// (Updatable) PostgreSql DB System details if postgresql is included in the services.
+	Postgresqls []DifStackPostgresql `pulumi:"postgresqls"`
+	// (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+	//
+	// ** IMPORTANT **
+	// - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+	// - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+	// - Add service (increase add_service_trigger)
+	// - Deploy artifacts (increase deploy_artifacts_trigger)
+	// - Change compartment (update compartment_id)
+	// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+	//   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+	// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+	RetryTrigger *int `pulumi:"retryTrigger"`
 	// Details of the service onboarded for the data intelligence stack.
 	ServiceDetails []DifStackServiceDetail `pulumi:"serviceDetails"`
 	// (Updatable) List of services to be onboarded for the stack.
@@ -412,10 +653,18 @@ type DifStackState struct {
 	AddServiceTrigger pulumi.IntPtrInput
 	// AI Data Platform Details if aidataplatform is included in services.
 	Aidataplatforms DifStackAidataplatformArrayInput
+	// DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+	//
+	// Artifact fields are submitted when `deployArtifactsTrigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+	ArchiveBucketInstanceId pulumi.StringPtrInput
+	// Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+	Caches DifStackCacheArrayInput
 	// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment to create the Stack in.
 	CompartmentId pulumi.StringPtrInput
 	// (Updatable) DATAFLOW details if dataflow is included in the services.
 	Dataflows DifStackDataflowArrayInput
+	// DataIntegration Details if DataIntegration is included in services.
+	Dataintegrations DifStackDataintegrationArrayInput
 	// (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
 	DefinedTags pulumi.StringMapInput
 	// (Updatable) An optional property when incremented triggers Deploy Artifacts. Could be set to any integer value.
@@ -428,10 +677,12 @@ type DifStackState struct {
 	// - Change compartment (update compartment_id)
 	// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
 	//   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-	// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+	// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
 	DeployArtifactsTrigger pulumi.IntPtrInput
 	// A user-friendly name. Should be unique per compartment. Avoid entering confidential information.
 	DisplayName pulumi.StringPtrInput
+	// (Updatable) Enterprise AI details if enterpriseai is included in services.
+	Enterpriseais DifStackEnterpriseaiArrayInput
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapInput
 	// (Updatable) GenAi Details if genai is included in services.
@@ -440,6 +691,8 @@ type DifStackState struct {
 	Ggcs DifStackGgcArrayInput
 	// A message that describes the current state of the Stack in more detail. For example, can be used to provide actionable information for a resource in the Failed state.
 	LifecycleDetails pulumi.StringPtrInput
+	// (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+	Managedkafkas DifStackManagedkafkaArrayInput
 	// email id to which the stack notifications would be sent.
 	NotificationEmail pulumi.StringPtrInput
 	// (Updatable) Object Storage Details if object storage is included in services.
@@ -448,6 +701,22 @@ type DifStackState struct {
 	Okes DifStackOkeArrayInput
 	// OMK Details if omk is included in services.
 	Omks DifStackOmkArrayInput
+	// (Updatable) OpenSearch details if opensearch is included in services.
+	Opensearches DifStackOpensearchArrayInput
+	// (Updatable) PostgreSql DB System details if postgresql is included in the services.
+	Postgresqls DifStackPostgresqlArrayInput
+	// (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+	//
+	// ** IMPORTANT **
+	// - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+	// - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+	// - Add service (increase add_service_trigger)
+	// - Deploy artifacts (increase deploy_artifacts_trigger)
+	// - Change compartment (update compartment_id)
+	// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+	//   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+	// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+	RetryTrigger pulumi.IntPtrInput
 	// Details of the service onboarded for the data intelligence stack.
 	ServiceDetails DifStackServiceDetailArrayInput
 	// (Updatable) List of services to be onboarded for the stack.
@@ -483,10 +752,18 @@ type difStackArgs struct {
 	AddServiceTrigger *int `pulumi:"addServiceTrigger"`
 	// AI Data Platform Details if aidataplatform is included in services.
 	Aidataplatforms []DifStackAidataplatform `pulumi:"aidataplatforms"`
+	// DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+	//
+	// Artifact fields are submitted when `deployArtifactsTrigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+	ArchiveBucketInstanceId *string `pulumi:"archiveBucketInstanceId"`
+	// Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+	Caches []DifStackCache `pulumi:"caches"`
 	// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment to create the Stack in.
 	CompartmentId string `pulumi:"compartmentId"`
 	// (Updatable) DATAFLOW details if dataflow is included in the services.
 	Dataflows []DifStackDataflow `pulumi:"dataflows"`
+	// DataIntegration Details if DataIntegration is included in services.
+	Dataintegrations []DifStackDataintegration `pulumi:"dataintegrations"`
 	// (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// (Updatable) An optional property when incremented triggers Deploy Artifacts. Could be set to any integer value.
@@ -499,16 +776,20 @@ type difStackArgs struct {
 	// - Change compartment (update compartment_id)
 	// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
 	//   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-	// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+	// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
 	DeployArtifactsTrigger *int `pulumi:"deployArtifactsTrigger"`
 	// A user-friendly name. Should be unique per compartment. Avoid entering confidential information.
 	DisplayName string `pulumi:"displayName"`
+	// (Updatable) Enterprise AI details if enterpriseai is included in services.
+	Enterpriseais []DifStackEnterpriseai `pulumi:"enterpriseais"`
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// (Updatable) GenAi Details if genai is included in services.
 	Genais []DifStackGenai `pulumi:"genais"`
 	// (Updatable) GGCS details if ggcs is included in the services.
 	Ggcs []DifStackGgc `pulumi:"ggcs"`
+	// (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+	Managedkafkas []DifStackManagedkafka `pulumi:"managedkafkas"`
 	// email id to which the stack notifications would be sent.
 	NotificationEmail *string `pulumi:"notificationEmail"`
 	// (Updatable) Object Storage Details if object storage is included in services.
@@ -517,6 +798,22 @@ type difStackArgs struct {
 	Okes []DifStackOke `pulumi:"okes"`
 	// OMK Details if omk is included in services.
 	Omks []DifStackOmk `pulumi:"omks"`
+	// (Updatable) OpenSearch details if opensearch is included in services.
+	Opensearches []DifStackOpensearch `pulumi:"opensearches"`
+	// (Updatable) PostgreSql DB System details if postgresql is included in the services.
+	Postgresqls []DifStackPostgresql `pulumi:"postgresqls"`
+	// (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+	//
+	// ** IMPORTANT **
+	// - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+	// - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+	// - Add service (increase add_service_trigger)
+	// - Deploy artifacts (increase deploy_artifacts_trigger)
+	// - Change compartment (update compartment_id)
+	// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+	//   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+	// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+	RetryTrigger *int `pulumi:"retryTrigger"`
 	// (Updatable) List of services to be onboarded for the stack.
 	Services []string `pulumi:"services"`
 	// (Updatable) List of templates to be onboarded for the stack.
@@ -533,10 +830,18 @@ type DifStackArgs struct {
 	AddServiceTrigger pulumi.IntPtrInput
 	// AI Data Platform Details if aidataplatform is included in services.
 	Aidataplatforms DifStackAidataplatformArrayInput
+	// DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+	//
+	// Artifact fields are submitted when `deployArtifactsTrigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+	ArchiveBucketInstanceId pulumi.StringPtrInput
+	// Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+	Caches DifStackCacheArrayInput
 	// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment to create the Stack in.
 	CompartmentId pulumi.StringInput
 	// (Updatable) DATAFLOW details if dataflow is included in the services.
 	Dataflows DifStackDataflowArrayInput
+	// DataIntegration Details if DataIntegration is included in services.
+	Dataintegrations DifStackDataintegrationArrayInput
 	// (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
 	DefinedTags pulumi.StringMapInput
 	// (Updatable) An optional property when incremented triggers Deploy Artifacts. Could be set to any integer value.
@@ -549,16 +854,20 @@ type DifStackArgs struct {
 	// - Change compartment (update compartment_id)
 	// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
 	//   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-	// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+	// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
 	DeployArtifactsTrigger pulumi.IntPtrInput
 	// A user-friendly name. Should be unique per compartment. Avoid entering confidential information.
 	DisplayName pulumi.StringInput
+	// (Updatable) Enterprise AI details if enterpriseai is included in services.
+	Enterpriseais DifStackEnterpriseaiArrayInput
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapInput
 	// (Updatable) GenAi Details if genai is included in services.
 	Genais DifStackGenaiArrayInput
 	// (Updatable) GGCS details if ggcs is included in the services.
 	Ggcs DifStackGgcArrayInput
+	// (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+	Managedkafkas DifStackManagedkafkaArrayInput
 	// email id to which the stack notifications would be sent.
 	NotificationEmail pulumi.StringPtrInput
 	// (Updatable) Object Storage Details if object storage is included in services.
@@ -567,6 +876,22 @@ type DifStackArgs struct {
 	Okes DifStackOkeArrayInput
 	// OMK Details if omk is included in services.
 	Omks DifStackOmkArrayInput
+	// (Updatable) OpenSearch details if opensearch is included in services.
+	Opensearches DifStackOpensearchArrayInput
+	// (Updatable) PostgreSql DB System details if postgresql is included in the services.
+	Postgresqls DifStackPostgresqlArrayInput
+	// (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+	//
+	// ** IMPORTANT **
+	// - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+	// - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+	// - Add service (increase add_service_trigger)
+	// - Deploy artifacts (increase deploy_artifacts_trigger)
+	// - Change compartment (update compartment_id)
+	// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+	//   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+	// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+	RetryTrigger pulumi.IntPtrInput
 	// (Updatable) List of services to be onboarded for the stack.
 	Services pulumi.StringArrayInput
 	// (Updatable) List of templates to be onboarded for the stack.
@@ -677,6 +1002,18 @@ func (o DifStackOutput) Aidataplatforms() DifStackAidataplatformArrayOutput {
 	return o.ApplyT(func(v *DifStack) DifStackAidataplatformArrayOutput { return v.Aidataplatforms }).(DifStackAidataplatformArrayOutput)
 }
 
+// DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+//
+// Artifact fields are submitted when `deployArtifactsTrigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+func (o DifStackOutput) ArchiveBucketInstanceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DifStack) pulumi.StringPtrOutput { return v.ArchiveBucketInstanceId }).(pulumi.StringPtrOutput)
+}
+
+// Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+func (o DifStackOutput) Caches() DifStackCacheArrayOutput {
+	return o.ApplyT(func(v *DifStack) DifStackCacheArrayOutput { return v.Caches }).(DifStackCacheArrayOutput)
+}
+
 // (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment to create the Stack in.
 func (o DifStackOutput) CompartmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DifStack) pulumi.StringOutput { return v.CompartmentId }).(pulumi.StringOutput)
@@ -685,6 +1022,11 @@ func (o DifStackOutput) CompartmentId() pulumi.StringOutput {
 // (Updatable) DATAFLOW details if dataflow is included in the services.
 func (o DifStackOutput) Dataflows() DifStackDataflowArrayOutput {
 	return o.ApplyT(func(v *DifStack) DifStackDataflowArrayOutput { return v.Dataflows }).(DifStackDataflowArrayOutput)
+}
+
+// DataIntegration Details if DataIntegration is included in services.
+func (o DifStackOutput) Dataintegrations() DifStackDataintegrationArrayOutput {
+	return o.ApplyT(func(v *DifStack) DifStackDataintegrationArrayOutput { return v.Dataintegrations }).(DifStackDataintegrationArrayOutput)
 }
 
 // (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
@@ -702,7 +1044,7 @@ func (o DifStackOutput) DefinedTags() pulumi.StringMapOutput {
 //   - Change compartment (update compartment_id)
 //   - Standard update (all other updatable fields such as tags, service block parameters, etc.)
 //     Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-//   - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+//   - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
 func (o DifStackOutput) DeployArtifactsTrigger() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DifStack) pulumi.IntPtrOutput { return v.DeployArtifactsTrigger }).(pulumi.IntPtrOutput)
 }
@@ -710,6 +1052,11 @@ func (o DifStackOutput) DeployArtifactsTrigger() pulumi.IntPtrOutput {
 // A user-friendly name. Should be unique per compartment. Avoid entering confidential information.
 func (o DifStackOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v *DifStack) pulumi.StringOutput { return v.DisplayName }).(pulumi.StringOutput)
+}
+
+// (Updatable) Enterprise AI details if enterpriseai is included in services.
+func (o DifStackOutput) Enterpriseais() DifStackEnterpriseaiArrayOutput {
+	return o.ApplyT(func(v *DifStack) DifStackEnterpriseaiArrayOutput { return v.Enterpriseais }).(DifStackEnterpriseaiArrayOutput)
 }
 
 // (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
@@ -732,6 +1079,11 @@ func (o DifStackOutput) LifecycleDetails() pulumi.StringOutput {
 	return o.ApplyT(func(v *DifStack) pulumi.StringOutput { return v.LifecycleDetails }).(pulumi.StringOutput)
 }
 
+// (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+func (o DifStackOutput) Managedkafkas() DifStackManagedkafkaArrayOutput {
+	return o.ApplyT(func(v *DifStack) DifStackManagedkafkaArrayOutput { return v.Managedkafkas }).(DifStackManagedkafkaArrayOutput)
+}
+
 // email id to which the stack notifications would be sent.
 func (o DifStackOutput) NotificationEmail() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DifStack) pulumi.StringPtrOutput { return v.NotificationEmail }).(pulumi.StringPtrOutput)
@@ -750,6 +1102,31 @@ func (o DifStackOutput) Okes() DifStackOkeArrayOutput {
 // OMK Details if omk is included in services.
 func (o DifStackOutput) Omks() DifStackOmkArrayOutput {
 	return o.ApplyT(func(v *DifStack) DifStackOmkArrayOutput { return v.Omks }).(DifStackOmkArrayOutput)
+}
+
+// (Updatable) OpenSearch details if opensearch is included in services.
+func (o DifStackOutput) Opensearches() DifStackOpensearchArrayOutput {
+	return o.ApplyT(func(v *DifStack) DifStackOpensearchArrayOutput { return v.Opensearches }).(DifStackOpensearchArrayOutput)
+}
+
+// (Updatable) PostgreSql DB System details if postgresql is included in the services.
+func (o DifStackOutput) Postgresqls() DifStackPostgresqlArrayOutput {
+	return o.ApplyT(func(v *DifStack) DifStackPostgresqlArrayOutput { return v.Postgresqls }).(DifStackPostgresqlArrayOutput)
+}
+
+// (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+//
+// ** IMPORTANT **
+//   - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+//   - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+//   - Add service (increase add_service_trigger)
+//   - Deploy artifacts (increase deploy_artifacts_trigger)
+//   - Change compartment (update compartment_id)
+//   - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+//     Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+//   - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+func (o DifStackOutput) RetryTrigger() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DifStack) pulumi.IntPtrOutput { return v.RetryTrigger }).(pulumi.IntPtrOutput)
 }
 
 // Details of the service onboarded for the data intelligence stack.

@@ -65,14 +65,14 @@ public final class SenderState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The email domain used to assert responsibility for emails sent from this sender.
+     * (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
      * 
      */
     @Import(name="emailDomainId")
     private @Nullable Output<String> emailDomainId;
 
     /**
-     * @return The email domain used to assert responsibility for emails sent from this sender.
+     * @return (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
      * 
      */
     public Optional<Output<String>> emailDomainId() {
@@ -288,7 +288,7 @@ public final class SenderState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param emailDomainId The email domain used to assert responsibility for emails sent from this sender.
+         * @param emailDomainId (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class SenderState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param emailDomainId The email domain used to assert responsibility for emails sent from this sender.
+         * @param emailDomainId (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
          * 
          * @return builder
          * 

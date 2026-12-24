@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -172,8 +172,14 @@ func (o NetworkFirewallNatConfigurationPtrOutput) NatIpAddressLists() pulumi.Str
 type NetworkFirewallPolicyDecryptionRuleCondition struct {
 	// (Updatable) An array of IP address list names to be evaluated against the traffic destination address.
 	DestinationAddresses []string `pulumi:"destinationAddresses"`
+	// (Updatable) An array of predefined URL category names to be evaluated against the request URL.
+	PredefinedUrlCategories []string `pulumi:"predefinedUrlCategories"`
+	// (Updatable) An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+	Services []string `pulumi:"services"`
 	// (Updatable) An array of IP address list names to be evaluated against the traffic source address.
 	SourceAddresses []string `pulumi:"sourceAddresses"`
+	// (Updatable) An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+	Urls []string `pulumi:"urls"`
 }
 
 // NetworkFirewallPolicyDecryptionRuleConditionInput is an input type that accepts NetworkFirewallPolicyDecryptionRuleConditionArgs and NetworkFirewallPolicyDecryptionRuleConditionOutput values.
@@ -190,8 +196,14 @@ type NetworkFirewallPolicyDecryptionRuleConditionInput interface {
 type NetworkFirewallPolicyDecryptionRuleConditionArgs struct {
 	// (Updatable) An array of IP address list names to be evaluated against the traffic destination address.
 	DestinationAddresses pulumi.StringArrayInput `pulumi:"destinationAddresses"`
+	// (Updatable) An array of predefined URL category names to be evaluated against the request URL.
+	PredefinedUrlCategories pulumi.StringArrayInput `pulumi:"predefinedUrlCategories"`
+	// (Updatable) An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+	Services pulumi.StringArrayInput `pulumi:"services"`
 	// (Updatable) An array of IP address list names to be evaluated against the traffic source address.
 	SourceAddresses pulumi.StringArrayInput `pulumi:"sourceAddresses"`
+	// (Updatable) An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+	Urls pulumi.StringArrayInput `pulumi:"urls"`
 }
 
 func (NetworkFirewallPolicyDecryptionRuleConditionArgs) ElementType() reflect.Type {
@@ -276,9 +288,24 @@ func (o NetworkFirewallPolicyDecryptionRuleConditionOutput) DestinationAddresses
 	return o.ApplyT(func(v NetworkFirewallPolicyDecryptionRuleCondition) []string { return v.DestinationAddresses }).(pulumi.StringArrayOutput)
 }
 
+// (Updatable) An array of predefined URL category names to be evaluated against the request URL.
+func (o NetworkFirewallPolicyDecryptionRuleConditionOutput) PredefinedUrlCategories() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NetworkFirewallPolicyDecryptionRuleCondition) []string { return v.PredefinedUrlCategories }).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+func (o NetworkFirewallPolicyDecryptionRuleConditionOutput) Services() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NetworkFirewallPolicyDecryptionRuleCondition) []string { return v.Services }).(pulumi.StringArrayOutput)
+}
+
 // (Updatable) An array of IP address list names to be evaluated against the traffic source address.
 func (o NetworkFirewallPolicyDecryptionRuleConditionOutput) SourceAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v NetworkFirewallPolicyDecryptionRuleCondition) []string { return v.SourceAddresses }).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+func (o NetworkFirewallPolicyDecryptionRuleConditionOutput) Urls() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NetworkFirewallPolicyDecryptionRuleCondition) []string { return v.Urls }).(pulumi.StringArrayOutput)
 }
 
 type NetworkFirewallPolicyDecryptionRuleConditionPtrOutput struct{ *pulumi.OutputState }
@@ -315,6 +342,26 @@ func (o NetworkFirewallPolicyDecryptionRuleConditionPtrOutput) DestinationAddres
 	}).(pulumi.StringArrayOutput)
 }
 
+// (Updatable) An array of predefined URL category names to be evaluated against the request URL.
+func (o NetworkFirewallPolicyDecryptionRuleConditionPtrOutput) PredefinedUrlCategories() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *NetworkFirewallPolicyDecryptionRuleCondition) []string {
+		if v == nil {
+			return nil
+		}
+		return v.PredefinedUrlCategories
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+func (o NetworkFirewallPolicyDecryptionRuleConditionPtrOutput) Services() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *NetworkFirewallPolicyDecryptionRuleCondition) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Services
+	}).(pulumi.StringArrayOutput)
+}
+
 // (Updatable) An array of IP address list names to be evaluated against the traffic source address.
 func (o NetworkFirewallPolicyDecryptionRuleConditionPtrOutput) SourceAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *NetworkFirewallPolicyDecryptionRuleCondition) []string {
@@ -325,6 +372,16 @@ func (o NetworkFirewallPolicyDecryptionRuleConditionPtrOutput) SourceAddresses()
 	}).(pulumi.StringArrayOutput)
 }
 
+// (Updatable) An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+func (o NetworkFirewallPolicyDecryptionRuleConditionPtrOutput) Urls() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *NetworkFirewallPolicyDecryptionRuleCondition) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Urls
+	}).(pulumi.StringArrayOutput)
+}
+
 type NetworkFirewallPolicyDecryptionRulePosition struct {
 	// (Updatable) Identifier for rule after which this rule lies.
 	AfterRule *string `pulumi:"afterRule"`
@@ -332,6 +389,8 @@ type NetworkFirewallPolicyDecryptionRulePosition struct {
 	//
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	//
+	// To clear `condition.predefined_url_category`, `condition.url`, or `condition.services`, set the corresponding list to `[]`. The provider sends a JSON null for an empty criterion, as required by the API. Omitting one of these optional computed criteria preserves its existing value in Terraform state.
 	BeforeRule *string `pulumi:"beforeRule"`
 }
 
@@ -353,6 +412,8 @@ type NetworkFirewallPolicyDecryptionRulePositionArgs struct {
 	//
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	//
+	// To clear `condition.predefined_url_category`, `condition.url`, or `condition.services`, set the corresponding list to `[]`. The provider sends a JSON null for an empty criterion, as required by the API. Omitting one of these optional computed criteria preserves its existing value in Terraform state.
 	BeforeRule pulumi.StringPtrInput `pulumi:"beforeRule"`
 }
 
@@ -442,6 +503,8 @@ func (o NetworkFirewallPolicyDecryptionRulePositionOutput) AfterRule() pulumi.St
 //
 // ** IMPORTANT **
 // Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+//
+// To clear `condition.predefined_url_category`, `condition.url`, or `condition.services`, set the corresponding list to `[]`. The provider sends a JSON null for an empty criterion, as required by the API. Omitting one of these optional computed criteria preserves its existing value in Terraform state.
 func (o NetworkFirewallPolicyDecryptionRulePositionOutput) BeforeRule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkFirewallPolicyDecryptionRulePosition) *string { return v.BeforeRule }).(pulumi.StringPtrOutput)
 }
@@ -484,6 +547,8 @@ func (o NetworkFirewallPolicyDecryptionRulePositionPtrOutput) AfterRule() pulumi
 //
 // ** IMPORTANT **
 // Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+//
+// To clear `condition.predefined_url_category`, `condition.url`, or `condition.services`, set the corresponding list to `[]`. The provider sends a JSON null for an empty criterion, as required by the API. Omitting one of these optional computed criteria preserves its existing value in Terraform state.
 func (o NetworkFirewallPolicyDecryptionRulePositionPtrOutput) BeforeRule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NetworkFirewallPolicyDecryptionRulePosition) *string {
 		if v == nil {
@@ -824,6 +889,121 @@ func (o NetworkFirewallPolicyNatRulePositionPtrOutput) BeforeRule() pulumi.Strin
 	}).(pulumi.StringPtrOutput)
 }
 
+type NetworkFirewallPolicyProfileUrlFilteringAction struct {
+	// (Updatable) Action to take for matching traffic.
+	Action string `pulumi:"action"`
+	// (Updatable) Name of the URL list or predefined URL category to match. When `type` is URL_LIST, this references a URL list in the same Network Firewall Policy. When `type` is PRE_DEFINED_CATEGORY, this references a category returned by `ListUrlLists` with `urlListType` set to `PREDEFINED`.
+	Name string `pulumi:"name"`
+	// (Updatable) Type of URL category referenced by the action.
+	Type string `pulumi:"type"`
+}
+
+// NetworkFirewallPolicyProfileUrlFilteringActionInput is an input type that accepts NetworkFirewallPolicyProfileUrlFilteringActionArgs and NetworkFirewallPolicyProfileUrlFilteringActionOutput values.
+// You can construct a concrete instance of `NetworkFirewallPolicyProfileUrlFilteringActionInput` via:
+//
+//	NetworkFirewallPolicyProfileUrlFilteringActionArgs{...}
+type NetworkFirewallPolicyProfileUrlFilteringActionInput interface {
+	pulumi.Input
+
+	ToNetworkFirewallPolicyProfileUrlFilteringActionOutput() NetworkFirewallPolicyProfileUrlFilteringActionOutput
+	ToNetworkFirewallPolicyProfileUrlFilteringActionOutputWithContext(context.Context) NetworkFirewallPolicyProfileUrlFilteringActionOutput
+}
+
+type NetworkFirewallPolicyProfileUrlFilteringActionArgs struct {
+	// (Updatable) Action to take for matching traffic.
+	Action pulumi.StringInput `pulumi:"action"`
+	// (Updatable) Name of the URL list or predefined URL category to match. When `type` is URL_LIST, this references a URL list in the same Network Firewall Policy. When `type` is PRE_DEFINED_CATEGORY, this references a category returned by `ListUrlLists` with `urlListType` set to `PREDEFINED`.
+	Name pulumi.StringInput `pulumi:"name"`
+	// (Updatable) Type of URL category referenced by the action.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (NetworkFirewallPolicyProfileUrlFilteringActionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NetworkFirewallPolicyProfileUrlFilteringAction)(nil)).Elem()
+}
+
+func (i NetworkFirewallPolicyProfileUrlFilteringActionArgs) ToNetworkFirewallPolicyProfileUrlFilteringActionOutput() NetworkFirewallPolicyProfileUrlFilteringActionOutput {
+	return i.ToNetworkFirewallPolicyProfileUrlFilteringActionOutputWithContext(context.Background())
+}
+
+func (i NetworkFirewallPolicyProfileUrlFilteringActionArgs) ToNetworkFirewallPolicyProfileUrlFilteringActionOutputWithContext(ctx context.Context) NetworkFirewallPolicyProfileUrlFilteringActionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NetworkFirewallPolicyProfileUrlFilteringActionOutput)
+}
+
+// NetworkFirewallPolicyProfileUrlFilteringActionArrayInput is an input type that accepts NetworkFirewallPolicyProfileUrlFilteringActionArray and NetworkFirewallPolicyProfileUrlFilteringActionArrayOutput values.
+// You can construct a concrete instance of `NetworkFirewallPolicyProfileUrlFilteringActionArrayInput` via:
+//
+//	NetworkFirewallPolicyProfileUrlFilteringActionArray{ NetworkFirewallPolicyProfileUrlFilteringActionArgs{...} }
+type NetworkFirewallPolicyProfileUrlFilteringActionArrayInput interface {
+	pulumi.Input
+
+	ToNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput() NetworkFirewallPolicyProfileUrlFilteringActionArrayOutput
+	ToNetworkFirewallPolicyProfileUrlFilteringActionArrayOutputWithContext(context.Context) NetworkFirewallPolicyProfileUrlFilteringActionArrayOutput
+}
+
+type NetworkFirewallPolicyProfileUrlFilteringActionArray []NetworkFirewallPolicyProfileUrlFilteringActionInput
+
+func (NetworkFirewallPolicyProfileUrlFilteringActionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NetworkFirewallPolicyProfileUrlFilteringAction)(nil)).Elem()
+}
+
+func (i NetworkFirewallPolicyProfileUrlFilteringActionArray) ToNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput() NetworkFirewallPolicyProfileUrlFilteringActionArrayOutput {
+	return i.ToNetworkFirewallPolicyProfileUrlFilteringActionArrayOutputWithContext(context.Background())
+}
+
+func (i NetworkFirewallPolicyProfileUrlFilteringActionArray) ToNetworkFirewallPolicyProfileUrlFilteringActionArrayOutputWithContext(ctx context.Context) NetworkFirewallPolicyProfileUrlFilteringActionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NetworkFirewallPolicyProfileUrlFilteringActionArrayOutput)
+}
+
+type NetworkFirewallPolicyProfileUrlFilteringActionOutput struct{ *pulumi.OutputState }
+
+func (NetworkFirewallPolicyProfileUrlFilteringActionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NetworkFirewallPolicyProfileUrlFilteringAction)(nil)).Elem()
+}
+
+func (o NetworkFirewallPolicyProfileUrlFilteringActionOutput) ToNetworkFirewallPolicyProfileUrlFilteringActionOutput() NetworkFirewallPolicyProfileUrlFilteringActionOutput {
+	return o
+}
+
+func (o NetworkFirewallPolicyProfileUrlFilteringActionOutput) ToNetworkFirewallPolicyProfileUrlFilteringActionOutputWithContext(ctx context.Context) NetworkFirewallPolicyProfileUrlFilteringActionOutput {
+	return o
+}
+
+// (Updatable) Action to take for matching traffic.
+func (o NetworkFirewallPolicyProfileUrlFilteringActionOutput) Action() pulumi.StringOutput {
+	return o.ApplyT(func(v NetworkFirewallPolicyProfileUrlFilteringAction) string { return v.Action }).(pulumi.StringOutput)
+}
+
+// (Updatable) Name of the URL list or predefined URL category to match. When `type` is URL_LIST, this references a URL list in the same Network Firewall Policy. When `type` is PRE_DEFINED_CATEGORY, this references a category returned by `ListUrlLists` with `urlListType` set to `PREDEFINED`.
+func (o NetworkFirewallPolicyProfileUrlFilteringActionOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v NetworkFirewallPolicyProfileUrlFilteringAction) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// (Updatable) Type of URL category referenced by the action.
+func (o NetworkFirewallPolicyProfileUrlFilteringActionOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v NetworkFirewallPolicyProfileUrlFilteringAction) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type NetworkFirewallPolicyProfileUrlFilteringActionArrayOutput struct{ *pulumi.OutputState }
+
+func (NetworkFirewallPolicyProfileUrlFilteringActionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NetworkFirewallPolicyProfileUrlFilteringAction)(nil)).Elem()
+}
+
+func (o NetworkFirewallPolicyProfileUrlFilteringActionArrayOutput) ToNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput() NetworkFirewallPolicyProfileUrlFilteringActionArrayOutput {
+	return o
+}
+
+func (o NetworkFirewallPolicyProfileUrlFilteringActionArrayOutput) ToNetworkFirewallPolicyProfileUrlFilteringActionArrayOutputWithContext(ctx context.Context) NetworkFirewallPolicyProfileUrlFilteringActionArrayOutput {
+	return o
+}
+
+func (o NetworkFirewallPolicyProfileUrlFilteringActionArrayOutput) Index(i pulumi.IntInput) NetworkFirewallPolicyProfileUrlFilteringActionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NetworkFirewallPolicyProfileUrlFilteringAction {
+		return vs[0].([]NetworkFirewallPolicyProfileUrlFilteringAction)[vs[1].(int)]
+	}).(NetworkFirewallPolicyProfileUrlFilteringActionOutput)
+}
+
 type NetworkFirewallPolicySecurityRuleCondition struct {
 	// (Updatable) An array of application group names to be evaluated against the traffic protocol and protocol-specific parameters.
 	Applications []string `pulumi:"applications"`
@@ -1037,6 +1217,143 @@ func (o NetworkFirewallPolicySecurityRuleConditionPtrOutput) Urls() pulumi.Strin
 	}).(pulumi.StringArrayOutput)
 }
 
+type NetworkFirewallPolicySecurityRuleInspectionProfiles struct {
+	// (Updatable) Name of a URL filtering profile in the same Network Firewall Policy.
+	UrlFilteringProfileName string `pulumi:"urlFilteringProfileName"`
+}
+
+// NetworkFirewallPolicySecurityRuleInspectionProfilesInput is an input type that accepts NetworkFirewallPolicySecurityRuleInspectionProfilesArgs and NetworkFirewallPolicySecurityRuleInspectionProfilesOutput values.
+// You can construct a concrete instance of `NetworkFirewallPolicySecurityRuleInspectionProfilesInput` via:
+//
+//	NetworkFirewallPolicySecurityRuleInspectionProfilesArgs{...}
+type NetworkFirewallPolicySecurityRuleInspectionProfilesInput interface {
+	pulumi.Input
+
+	ToNetworkFirewallPolicySecurityRuleInspectionProfilesOutput() NetworkFirewallPolicySecurityRuleInspectionProfilesOutput
+	ToNetworkFirewallPolicySecurityRuleInspectionProfilesOutputWithContext(context.Context) NetworkFirewallPolicySecurityRuleInspectionProfilesOutput
+}
+
+type NetworkFirewallPolicySecurityRuleInspectionProfilesArgs struct {
+	// (Updatable) Name of a URL filtering profile in the same Network Firewall Policy.
+	UrlFilteringProfileName pulumi.StringInput `pulumi:"urlFilteringProfileName"`
+}
+
+func (NetworkFirewallPolicySecurityRuleInspectionProfilesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NetworkFirewallPolicySecurityRuleInspectionProfiles)(nil)).Elem()
+}
+
+func (i NetworkFirewallPolicySecurityRuleInspectionProfilesArgs) ToNetworkFirewallPolicySecurityRuleInspectionProfilesOutput() NetworkFirewallPolicySecurityRuleInspectionProfilesOutput {
+	return i.ToNetworkFirewallPolicySecurityRuleInspectionProfilesOutputWithContext(context.Background())
+}
+
+func (i NetworkFirewallPolicySecurityRuleInspectionProfilesArgs) ToNetworkFirewallPolicySecurityRuleInspectionProfilesOutputWithContext(ctx context.Context) NetworkFirewallPolicySecurityRuleInspectionProfilesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NetworkFirewallPolicySecurityRuleInspectionProfilesOutput)
+}
+
+func (i NetworkFirewallPolicySecurityRuleInspectionProfilesArgs) ToNetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput() NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput {
+	return i.ToNetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutputWithContext(context.Background())
+}
+
+func (i NetworkFirewallPolicySecurityRuleInspectionProfilesArgs) ToNetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutputWithContext(ctx context.Context) NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NetworkFirewallPolicySecurityRuleInspectionProfilesOutput).ToNetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutputWithContext(ctx)
+}
+
+// NetworkFirewallPolicySecurityRuleInspectionProfilesPtrInput is an input type that accepts NetworkFirewallPolicySecurityRuleInspectionProfilesArgs, NetworkFirewallPolicySecurityRuleInspectionProfilesPtr and NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput values.
+// You can construct a concrete instance of `NetworkFirewallPolicySecurityRuleInspectionProfilesPtrInput` via:
+//
+//	        NetworkFirewallPolicySecurityRuleInspectionProfilesArgs{...}
+//
+//	or:
+//
+//	        nil
+type NetworkFirewallPolicySecurityRuleInspectionProfilesPtrInput interface {
+	pulumi.Input
+
+	ToNetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput() NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput
+	ToNetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutputWithContext(context.Context) NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput
+}
+
+type networkFirewallPolicySecurityRuleInspectionProfilesPtrType NetworkFirewallPolicySecurityRuleInspectionProfilesArgs
+
+func NetworkFirewallPolicySecurityRuleInspectionProfilesPtr(v *NetworkFirewallPolicySecurityRuleInspectionProfilesArgs) NetworkFirewallPolicySecurityRuleInspectionProfilesPtrInput {
+	return (*networkFirewallPolicySecurityRuleInspectionProfilesPtrType)(v)
+}
+
+func (*networkFirewallPolicySecurityRuleInspectionProfilesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NetworkFirewallPolicySecurityRuleInspectionProfiles)(nil)).Elem()
+}
+
+func (i *networkFirewallPolicySecurityRuleInspectionProfilesPtrType) ToNetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput() NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput {
+	return i.ToNetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutputWithContext(context.Background())
+}
+
+func (i *networkFirewallPolicySecurityRuleInspectionProfilesPtrType) ToNetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutputWithContext(ctx context.Context) NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput)
+}
+
+type NetworkFirewallPolicySecurityRuleInspectionProfilesOutput struct{ *pulumi.OutputState }
+
+func (NetworkFirewallPolicySecurityRuleInspectionProfilesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NetworkFirewallPolicySecurityRuleInspectionProfiles)(nil)).Elem()
+}
+
+func (o NetworkFirewallPolicySecurityRuleInspectionProfilesOutput) ToNetworkFirewallPolicySecurityRuleInspectionProfilesOutput() NetworkFirewallPolicySecurityRuleInspectionProfilesOutput {
+	return o
+}
+
+func (o NetworkFirewallPolicySecurityRuleInspectionProfilesOutput) ToNetworkFirewallPolicySecurityRuleInspectionProfilesOutputWithContext(ctx context.Context) NetworkFirewallPolicySecurityRuleInspectionProfilesOutput {
+	return o
+}
+
+func (o NetworkFirewallPolicySecurityRuleInspectionProfilesOutput) ToNetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput() NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput {
+	return o.ToNetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutputWithContext(context.Background())
+}
+
+func (o NetworkFirewallPolicySecurityRuleInspectionProfilesOutput) ToNetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutputWithContext(ctx context.Context) NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NetworkFirewallPolicySecurityRuleInspectionProfiles) *NetworkFirewallPolicySecurityRuleInspectionProfiles {
+		return &v
+	}).(NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput)
+}
+
+// (Updatable) Name of a URL filtering profile in the same Network Firewall Policy.
+func (o NetworkFirewallPolicySecurityRuleInspectionProfilesOutput) UrlFilteringProfileName() pulumi.StringOutput {
+	return o.ApplyT(func(v NetworkFirewallPolicySecurityRuleInspectionProfiles) string { return v.UrlFilteringProfileName }).(pulumi.StringOutput)
+}
+
+type NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput struct{ *pulumi.OutputState }
+
+func (NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NetworkFirewallPolicySecurityRuleInspectionProfiles)(nil)).Elem()
+}
+
+func (o NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput) ToNetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput() NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput {
+	return o
+}
+
+func (o NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput) ToNetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutputWithContext(ctx context.Context) NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput {
+	return o
+}
+
+func (o NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput) Elem() NetworkFirewallPolicySecurityRuleInspectionProfilesOutput {
+	return o.ApplyT(func(v *NetworkFirewallPolicySecurityRuleInspectionProfiles) NetworkFirewallPolicySecurityRuleInspectionProfiles {
+		if v != nil {
+			return *v
+		}
+		var ret NetworkFirewallPolicySecurityRuleInspectionProfiles
+		return ret
+	}).(NetworkFirewallPolicySecurityRuleInspectionProfilesOutput)
+}
+
+// (Updatable) Name of a URL filtering profile in the same Network Firewall Policy.
+func (o NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput) UrlFilteringProfileName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NetworkFirewallPolicySecurityRuleInspectionProfiles) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.UrlFilteringProfileName
+	}).(pulumi.StringPtrOutput)
+}
+
 type NetworkFirewallPolicySecurityRulePosition struct {
 	// (Updatable) Identifier for rule after which this rule lies.
 	AfterRule *string `pulumi:"afterRule"`
@@ -1044,6 +1361,8 @@ type NetworkFirewallPolicySecurityRulePosition struct {
 	//
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	//
+	// Set `inspectionProfiles = []` to remove the attached URL filtering profile. At most one profile can be attached. Omitting this computed optional attribute preserves the existing attachment.
 	BeforeRule *string `pulumi:"beforeRule"`
 }
 
@@ -1065,6 +1384,8 @@ type NetworkFirewallPolicySecurityRulePositionArgs struct {
 	//
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	//
+	// Set `inspectionProfiles = []` to remove the attached URL filtering profile. At most one profile can be attached. Omitting this computed optional attribute preserves the existing attachment.
 	BeforeRule pulumi.StringPtrInput `pulumi:"beforeRule"`
 }
 
@@ -1128,6 +1449,8 @@ func (o NetworkFirewallPolicySecurityRulePositionOutput) AfterRule() pulumi.Stri
 //
 // ** IMPORTANT **
 // Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+//
+// Set `inspectionProfiles = []` to remove the attached URL filtering profile. At most one profile can be attached. Omitting this computed optional attribute preserves the existing attachment.
 func (o NetworkFirewallPolicySecurityRulePositionOutput) BeforeRule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkFirewallPolicySecurityRulePosition) *string { return v.BeforeRule }).(pulumi.StringPtrOutput)
 }
@@ -3886,8 +4209,14 @@ func (o GetNetworkFirewallPolicyDecryptionProfilesFilterArrayOutput) Index(i pul
 type GetNetworkFirewallPolicyDecryptionRuleCondition struct {
 	// An array of address list names to be evaluated against the traffic destination address.
 	DestinationAddresses []string `pulumi:"destinationAddresses"`
+	// An array of predefined URL category names to be evaluated against the request URL.
+	PredefinedUrlCategories []string `pulumi:"predefinedUrlCategories"`
+	// An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+	Services []string `pulumi:"services"`
 	// An array of address list names to be evaluated against the traffic source address.
 	SourceAddresses []string `pulumi:"sourceAddresses"`
+	// An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+	Urls []string `pulumi:"urls"`
 }
 
 // GetNetworkFirewallPolicyDecryptionRuleConditionInput is an input type that accepts GetNetworkFirewallPolicyDecryptionRuleConditionArgs and GetNetworkFirewallPolicyDecryptionRuleConditionOutput values.
@@ -3904,8 +4233,14 @@ type GetNetworkFirewallPolicyDecryptionRuleConditionInput interface {
 type GetNetworkFirewallPolicyDecryptionRuleConditionArgs struct {
 	// An array of address list names to be evaluated against the traffic destination address.
 	DestinationAddresses pulumi.StringArrayInput `pulumi:"destinationAddresses"`
+	// An array of predefined URL category names to be evaluated against the request URL.
+	PredefinedUrlCategories pulumi.StringArrayInput `pulumi:"predefinedUrlCategories"`
+	// An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+	Services pulumi.StringArrayInput `pulumi:"services"`
 	// An array of address list names to be evaluated against the traffic source address.
 	SourceAddresses pulumi.StringArrayInput `pulumi:"sourceAddresses"`
+	// An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+	Urls pulumi.StringArrayInput `pulumi:"urls"`
 }
 
 func (GetNetworkFirewallPolicyDecryptionRuleConditionArgs) ElementType() reflect.Type {
@@ -3964,9 +4299,24 @@ func (o GetNetworkFirewallPolicyDecryptionRuleConditionOutput) DestinationAddres
 	return o.ApplyT(func(v GetNetworkFirewallPolicyDecryptionRuleCondition) []string { return v.DestinationAddresses }).(pulumi.StringArrayOutput)
 }
 
+// An array of predefined URL category names to be evaluated against the request URL.
+func (o GetNetworkFirewallPolicyDecryptionRuleConditionOutput) PredefinedUrlCategories() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyDecryptionRuleCondition) []string { return v.PredefinedUrlCategories }).(pulumi.StringArrayOutput)
+}
+
+// An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+func (o GetNetworkFirewallPolicyDecryptionRuleConditionOutput) Services() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyDecryptionRuleCondition) []string { return v.Services }).(pulumi.StringArrayOutput)
+}
+
 // An array of address list names to be evaluated against the traffic source address.
 func (o GetNetworkFirewallPolicyDecryptionRuleConditionOutput) SourceAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkFirewallPolicyDecryptionRuleCondition) []string { return v.SourceAddresses }).(pulumi.StringArrayOutput)
+}
+
+// An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+func (o GetNetworkFirewallPolicyDecryptionRuleConditionOutput) Urls() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyDecryptionRuleCondition) []string { return v.Urls }).(pulumi.StringArrayOutput)
 }
 
 type GetNetworkFirewallPolicyDecryptionRuleConditionArrayOutput struct{ *pulumi.OutputState }
@@ -4406,8 +4756,14 @@ func (o GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionIt
 type GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemCondition struct {
 	// An array of address list names to be evaluated against the traffic destination address.
 	DestinationAddresses []string `pulumi:"destinationAddresses"`
+	// An array of predefined URL category names to be evaluated against the request URL.
+	PredefinedUrlCategories []string `pulumi:"predefinedUrlCategories"`
+	// An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+	Services []string `pulumi:"services"`
 	// An array of address list names to be evaluated against the traffic source address.
 	SourceAddresses []string `pulumi:"sourceAddresses"`
+	// An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+	Urls []string `pulumi:"urls"`
 }
 
 // GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemConditionInput is an input type that accepts GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemConditionArgs and GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemConditionOutput values.
@@ -4424,8 +4780,14 @@ type GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemC
 type GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemConditionArgs struct {
 	// An array of address list names to be evaluated against the traffic destination address.
 	DestinationAddresses pulumi.StringArrayInput `pulumi:"destinationAddresses"`
+	// An array of predefined URL category names to be evaluated against the request URL.
+	PredefinedUrlCategories pulumi.StringArrayInput `pulumi:"predefinedUrlCategories"`
+	// An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+	Services pulumi.StringArrayInput `pulumi:"services"`
 	// An array of address list names to be evaluated against the traffic source address.
 	SourceAddresses pulumi.StringArrayInput `pulumi:"sourceAddresses"`
+	// An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+	Urls pulumi.StringArrayInput `pulumi:"urls"`
 }
 
 func (GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemConditionArgs) ElementType() reflect.Type {
@@ -4461,10 +4823,31 @@ func (o GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionIt
 	}).(pulumi.StringArrayOutput)
 }
 
+// An array of predefined URL category names to be evaluated against the request URL.
+func (o GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemConditionOutput) PredefinedUrlCategories() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemCondition) []string {
+		return v.PredefinedUrlCategories
+	}).(pulumi.StringArrayOutput)
+}
+
+// An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+func (o GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemConditionOutput) Services() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemCondition) []string {
+		return v.Services
+	}).(pulumi.StringArrayOutput)
+}
+
 // An array of address list names to be evaluated against the traffic source address.
 func (o GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemConditionOutput) SourceAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemCondition) []string {
 		return v.SourceAddresses
+	}).(pulumi.StringArrayOutput)
+}
+
+// An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+func (o GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemConditionOutput) Urls() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemCondition) []string {
+		return v.Urls
 	}).(pulumi.StringArrayOutput)
 }
 
@@ -5654,6 +6037,447 @@ func (o GetNetworkFirewallPolicyNatRulesNatRuleCollectionItemPositionOutput) Bef
 	return o.ApplyT(func(v GetNetworkFirewallPolicyNatRulesNatRuleCollectionItemPosition) string { return v.BeforeRule }).(pulumi.StringOutput)
 }
 
+type GetNetworkFirewallPolicyProfileUrlFilteringAction struct {
+	// Action to take for matching traffic.
+	Action string `pulumi:"action"`
+	// Unique name identifier for URL filtering profiles in the scope of a Network Firewall Policy.
+	Name string `pulumi:"name"`
+	// Type of URL category referenced by the action.
+	Type string `pulumi:"type"`
+}
+
+// GetNetworkFirewallPolicyProfileUrlFilteringActionInput is an input type that accepts GetNetworkFirewallPolicyProfileUrlFilteringActionArgs and GetNetworkFirewallPolicyProfileUrlFilteringActionOutput values.
+// You can construct a concrete instance of `GetNetworkFirewallPolicyProfileUrlFilteringActionInput` via:
+//
+//	GetNetworkFirewallPolicyProfileUrlFilteringActionArgs{...}
+type GetNetworkFirewallPolicyProfileUrlFilteringActionInput interface {
+	pulumi.Input
+
+	ToGetNetworkFirewallPolicyProfileUrlFilteringActionOutput() GetNetworkFirewallPolicyProfileUrlFilteringActionOutput
+	ToGetNetworkFirewallPolicyProfileUrlFilteringActionOutputWithContext(context.Context) GetNetworkFirewallPolicyProfileUrlFilteringActionOutput
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringActionArgs struct {
+	// Action to take for matching traffic.
+	Action pulumi.StringInput `pulumi:"action"`
+	// Unique name identifier for URL filtering profiles in the scope of a Network Firewall Policy.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Type of URL category referenced by the action.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringActionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringAction)(nil)).Elem()
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringActionArgs) ToGetNetworkFirewallPolicyProfileUrlFilteringActionOutput() GetNetworkFirewallPolicyProfileUrlFilteringActionOutput {
+	return i.ToGetNetworkFirewallPolicyProfileUrlFilteringActionOutputWithContext(context.Background())
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringActionArgs) ToGetNetworkFirewallPolicyProfileUrlFilteringActionOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringActionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNetworkFirewallPolicyProfileUrlFilteringActionOutput)
+}
+
+// GetNetworkFirewallPolicyProfileUrlFilteringActionArrayInput is an input type that accepts GetNetworkFirewallPolicyProfileUrlFilteringActionArray and GetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput values.
+// You can construct a concrete instance of `GetNetworkFirewallPolicyProfileUrlFilteringActionArrayInput` via:
+//
+//	GetNetworkFirewallPolicyProfileUrlFilteringActionArray{ GetNetworkFirewallPolicyProfileUrlFilteringActionArgs{...} }
+type GetNetworkFirewallPolicyProfileUrlFilteringActionArrayInput interface {
+	pulumi.Input
+
+	ToGetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput() GetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput
+	ToGetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutputWithContext(context.Context) GetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringActionArray []GetNetworkFirewallPolicyProfileUrlFilteringActionInput
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringActionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNetworkFirewallPolicyProfileUrlFilteringAction)(nil)).Elem()
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringActionArray) ToGetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput() GetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput {
+	return i.ToGetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutputWithContext(context.Background())
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringActionArray) ToGetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput)
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringActionOutput struct{ *pulumi.OutputState }
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringActionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringAction)(nil)).Elem()
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringActionOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringActionOutput() GetNetworkFirewallPolicyProfileUrlFilteringActionOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringActionOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringActionOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringActionOutput {
+	return o
+}
+
+// Action to take for matching traffic.
+func (o GetNetworkFirewallPolicyProfileUrlFilteringActionOutput) Action() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyProfileUrlFilteringAction) string { return v.Action }).(pulumi.StringOutput)
+}
+
+// Unique name identifier for URL filtering profiles in the scope of a Network Firewall Policy.
+func (o GetNetworkFirewallPolicyProfileUrlFilteringActionOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyProfileUrlFilteringAction) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Type of URL category referenced by the action.
+func (o GetNetworkFirewallPolicyProfileUrlFilteringActionOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyProfileUrlFilteringAction) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNetworkFirewallPolicyProfileUrlFilteringAction)(nil)).Elem()
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput() GetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput) Index(i pulumi.IntInput) GetNetworkFirewallPolicyProfileUrlFilteringActionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNetworkFirewallPolicyProfileUrlFilteringAction {
+		return vs[0].([]GetNetworkFirewallPolicyProfileUrlFilteringAction)[vs[1].(int)]
+	}).(GetNetworkFirewallPolicyProfileUrlFilteringActionOutput)
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringsFilter struct {
+	// Unique name identifier for the URL filtering profile within the Network Firewall Policy.
+	Name   string   `pulumi:"name"`
+	Regex  *bool    `pulumi:"regex"`
+	Values []string `pulumi:"values"`
+}
+
+// GetNetworkFirewallPolicyProfileUrlFilteringsFilterInput is an input type that accepts GetNetworkFirewallPolicyProfileUrlFilteringsFilterArgs and GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput values.
+// You can construct a concrete instance of `GetNetworkFirewallPolicyProfileUrlFilteringsFilterInput` via:
+//
+//	GetNetworkFirewallPolicyProfileUrlFilteringsFilterArgs{...}
+type GetNetworkFirewallPolicyProfileUrlFilteringsFilterInput interface {
+	pulumi.Input
+
+	ToGetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput() GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput
+	ToGetNetworkFirewallPolicyProfileUrlFilteringsFilterOutputWithContext(context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringsFilterArgs struct {
+	// Unique name identifier for the URL filtering profile within the Network Firewall Policy.
+	Name   pulumi.StringInput      `pulumi:"name"`
+	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringsFilter)(nil)).Elem()
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringsFilterArgs) ToGetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput() GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput {
+	return i.ToGetNetworkFirewallPolicyProfileUrlFilteringsFilterOutputWithContext(context.Background())
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringsFilterArgs) ToGetNetworkFirewallPolicyProfileUrlFilteringsFilterOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput)
+}
+
+// GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayInput is an input type that accepts GetNetworkFirewallPolicyProfileUrlFilteringsFilterArray and GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput values.
+// You can construct a concrete instance of `GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayInput` via:
+//
+//	GetNetworkFirewallPolicyProfileUrlFilteringsFilterArray{ GetNetworkFirewallPolicyProfileUrlFilteringsFilterArgs{...} }
+type GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput() GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput
+	ToGetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutputWithContext(context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringsFilterArray []GetNetworkFirewallPolicyProfileUrlFilteringsFilterInput
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNetworkFirewallPolicyProfileUrlFilteringsFilter)(nil)).Elem()
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringsFilterArray) ToGetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput() GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput {
+	return i.ToGetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringsFilterArray) ToGetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput)
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringsFilter)(nil)).Elem()
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput() GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringsFilterOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput {
+	return o
+}
+
+// Unique name identifier for the URL filtering profile within the Network Firewall Policy.
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyProfileUrlFilteringsFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput) Regex() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyProfileUrlFilteringsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyProfileUrlFilteringsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNetworkFirewallPolicyProfileUrlFilteringsFilter)(nil)).Elem()
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput() GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput) Index(i pulumi.IntInput) GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNetworkFirewallPolicyProfileUrlFilteringsFilter {
+		return vs[0].([]GetNetworkFirewallPolicyProfileUrlFilteringsFilter)[vs[1].(int)]
+	}).(GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput)
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollection struct {
+	Items []GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItem `pulumi:"items"`
+}
+
+// GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionInput is an input type that accepts GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArgs and GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput values.
+// You can construct a concrete instance of `GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionInput` via:
+//
+//	GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArgs{...}
+type GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionInput interface {
+	pulumi.Input
+
+	ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput() GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput
+	ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutputWithContext(context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArgs struct {
+	Items GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayInput `pulumi:"items"`
+}
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollection)(nil)).Elem()
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArgs) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput() GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput {
+	return i.ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutputWithContext(context.Background())
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArgs) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput)
+}
+
+// GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayInput is an input type that accepts GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArray and GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput values.
+// You can construct a concrete instance of `GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayInput` via:
+//
+//	GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArray{ GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArgs{...} }
+type GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayInput interface {
+	pulumi.Input
+
+	ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput() GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput
+	ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutputWithContext(context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArray []GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionInput
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollection)(nil)).Elem()
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArray) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput() GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput {
+	return i.ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutputWithContext(context.Background())
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArray) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput)
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput struct{ *pulumi.OutputState }
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollection)(nil)).Elem()
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput() GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput) Items() GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollection) []GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItem {
+		return v.Items
+	}).(GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput)
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollection)(nil)).Elem()
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput() GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput) Index(i pulumi.IntInput) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollection {
+		return vs[0].([]GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollection)[vs[1].(int)]
+	}).(GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput)
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItem struct {
+	// The description of the URL filtering profile. This field can be used to add additional information.
+	Description string `pulumi:"description"`
+	// Unique name identifier for the URL filtering profile within the Network Firewall Policy.
+	Name string `pulumi:"name"`
+	// OCID of the Network Firewall Policy this URL filtering profile belongs to.
+	ParentResourceId string `pulumi:"parentResourceId"`
+}
+
+// GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemInput is an input type that accepts GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArgs and GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput values.
+// You can construct a concrete instance of `GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemInput` via:
+//
+//	GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArgs{...}
+type GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemInput interface {
+	pulumi.Input
+
+	ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput() GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput
+	ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutputWithContext(context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArgs struct {
+	// The description of the URL filtering profile. This field can be used to add additional information.
+	Description pulumi.StringInput `pulumi:"description"`
+	// Unique name identifier for the URL filtering profile within the Network Firewall Policy.
+	Name pulumi.StringInput `pulumi:"name"`
+	// OCID of the Network Firewall Policy this URL filtering profile belongs to.
+	ParentResourceId pulumi.StringInput `pulumi:"parentResourceId"`
+}
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItem)(nil)).Elem()
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArgs) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput() GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput {
+	return i.ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutputWithContext(context.Background())
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArgs) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput)
+}
+
+// GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayInput is an input type that accepts GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArray and GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput values.
+// You can construct a concrete instance of `GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayInput` via:
+//
+//	GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArray{ GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArgs{...} }
+type GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayInput interface {
+	pulumi.Input
+
+	ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput() GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput
+	ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutputWithContext(context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArray []GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemInput
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItem)(nil)).Elem()
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArray) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput() GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput {
+	return i.ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArray) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput)
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput struct{ *pulumi.OutputState }
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItem)(nil)).Elem()
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput() GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput {
+	return o
+}
+
+// The description of the URL filtering profile. This field can be used to add additional information.
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItem) string {
+		return v.Description
+	}).(pulumi.StringOutput)
+}
+
+// Unique name identifier for the URL filtering profile within the Network Firewall Policy.
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItem) string {
+		return v.Name
+	}).(pulumi.StringOutput)
+}
+
+// OCID of the Network Firewall Policy this URL filtering profile belongs to.
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput) ParentResourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItem) string {
+		return v.ParentResourceId
+	}).(pulumi.StringOutput)
+}
+
+type GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItem)(nil)).Elem()
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput() GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput) ToGetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutputWithContext(ctx context.Context) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput) Index(i pulumi.IntInput) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItem {
+		return vs[0].([]GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItem)[vs[1].(int)]
+	}).(GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput)
+}
+
 type GetNetworkFirewallPolicySecurityRuleCondition struct {
 	// An array of application list names to be evaluated against the traffic protocol and protocol-specific parameters.
 	Applications []string `pulumi:"applications"`
@@ -5785,6 +6609,103 @@ func (o GetNetworkFirewallPolicySecurityRuleConditionArrayOutput) Index(i pulumi
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNetworkFirewallPolicySecurityRuleCondition {
 		return vs[0].([]GetNetworkFirewallPolicySecurityRuleCondition)[vs[1].(int)]
 	}).(GetNetworkFirewallPolicySecurityRuleConditionOutput)
+}
+
+type GetNetworkFirewallPolicySecurityRuleInspectionProfile struct {
+	// Name of a URL filtering profile in the same Network Firewall Policy.
+	UrlFilteringProfileName string `pulumi:"urlFilteringProfileName"`
+}
+
+// GetNetworkFirewallPolicySecurityRuleInspectionProfileInput is an input type that accepts GetNetworkFirewallPolicySecurityRuleInspectionProfileArgs and GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput values.
+// You can construct a concrete instance of `GetNetworkFirewallPolicySecurityRuleInspectionProfileInput` via:
+//
+//	GetNetworkFirewallPolicySecurityRuleInspectionProfileArgs{...}
+type GetNetworkFirewallPolicySecurityRuleInspectionProfileInput interface {
+	pulumi.Input
+
+	ToGetNetworkFirewallPolicySecurityRuleInspectionProfileOutput() GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput
+	ToGetNetworkFirewallPolicySecurityRuleInspectionProfileOutputWithContext(context.Context) GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput
+}
+
+type GetNetworkFirewallPolicySecurityRuleInspectionProfileArgs struct {
+	// Name of a URL filtering profile in the same Network Firewall Policy.
+	UrlFilteringProfileName pulumi.StringInput `pulumi:"urlFilteringProfileName"`
+}
+
+func (GetNetworkFirewallPolicySecurityRuleInspectionProfileArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNetworkFirewallPolicySecurityRuleInspectionProfile)(nil)).Elem()
+}
+
+func (i GetNetworkFirewallPolicySecurityRuleInspectionProfileArgs) ToGetNetworkFirewallPolicySecurityRuleInspectionProfileOutput() GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput {
+	return i.ToGetNetworkFirewallPolicySecurityRuleInspectionProfileOutputWithContext(context.Background())
+}
+
+func (i GetNetworkFirewallPolicySecurityRuleInspectionProfileArgs) ToGetNetworkFirewallPolicySecurityRuleInspectionProfileOutputWithContext(ctx context.Context) GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput)
+}
+
+// GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayInput is an input type that accepts GetNetworkFirewallPolicySecurityRuleInspectionProfileArray and GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput values.
+// You can construct a concrete instance of `GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayInput` via:
+//
+//	GetNetworkFirewallPolicySecurityRuleInspectionProfileArray{ GetNetworkFirewallPolicySecurityRuleInspectionProfileArgs{...} }
+type GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayInput interface {
+	pulumi.Input
+
+	ToGetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput() GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput
+	ToGetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutputWithContext(context.Context) GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput
+}
+
+type GetNetworkFirewallPolicySecurityRuleInspectionProfileArray []GetNetworkFirewallPolicySecurityRuleInspectionProfileInput
+
+func (GetNetworkFirewallPolicySecurityRuleInspectionProfileArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNetworkFirewallPolicySecurityRuleInspectionProfile)(nil)).Elem()
+}
+
+func (i GetNetworkFirewallPolicySecurityRuleInspectionProfileArray) ToGetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput() GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput {
+	return i.ToGetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutputWithContext(context.Background())
+}
+
+func (i GetNetworkFirewallPolicySecurityRuleInspectionProfileArray) ToGetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutputWithContext(ctx context.Context) GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput)
+}
+
+type GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput struct{ *pulumi.OutputState }
+
+func (GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNetworkFirewallPolicySecurityRuleInspectionProfile)(nil)).Elem()
+}
+
+func (o GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput) ToGetNetworkFirewallPolicySecurityRuleInspectionProfileOutput() GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput) ToGetNetworkFirewallPolicySecurityRuleInspectionProfileOutputWithContext(ctx context.Context) GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput {
+	return o
+}
+
+// Name of a URL filtering profile in the same Network Firewall Policy.
+func (o GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput) UrlFilteringProfileName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicySecurityRuleInspectionProfile) string { return v.UrlFilteringProfileName }).(pulumi.StringOutput)
+}
+
+type GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNetworkFirewallPolicySecurityRuleInspectionProfile)(nil)).Elem()
+}
+
+func (o GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput) ToGetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput() GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput) ToGetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutputWithContext(ctx context.Context) GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput) Index(i pulumi.IntInput) GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNetworkFirewallPolicySecurityRuleInspectionProfile {
+		return vs[0].([]GetNetworkFirewallPolicySecurityRuleInspectionProfile)[vs[1].(int)]
+	}).(GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput)
 }
 
 type GetNetworkFirewallPolicySecurityRulePosition struct {
@@ -6113,6 +7034,8 @@ type GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItem stru
 	// * INTRUSION_DETECTION - Intrusion Detection.
 	// * INTRUSION_PREVENTION - Intrusion Detection and Prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
 	Inspection *string `pulumi:"inspection"`
+	// Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+	InspectionProfiles GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfiles `pulumi:"inspectionProfiles"`
 	// Name for the Security rule, must be unique within the policy.
 	Name string `pulumi:"name"`
 	// Unique Network Firewall Policy identifier
@@ -6150,6 +7073,8 @@ type GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemArgs 
 	// * INTRUSION_DETECTION - Intrusion Detection.
 	// * INTRUSION_PREVENTION - Intrusion Detection and Prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
 	Inspection pulumi.StringPtrInput `pulumi:"inspection"`
+	// Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+	InspectionProfiles GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesInput `pulumi:"inspectionProfiles"`
 	// Name for the Security rule, must be unique within the policy.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Unique Network Firewall Policy identifier
@@ -6242,6 +7167,13 @@ func (o GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemOu
 	return o.ApplyT(func(v GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItem) *string {
 		return v.Inspection
 	}).(pulumi.StringPtrOutput)
+}
+
+// Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+func (o GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemOutput) InspectionProfiles() GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItem) GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfiles {
+		return v.InspectionProfiles
+	}).(GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput)
 }
 
 // Name for the Security rule, must be unique within the policy.
@@ -6392,6 +7324,60 @@ func (o GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemCo
 	return o.ApplyT(func(v GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemCondition) []string {
 		return v.Urls
 	}).(pulumi.StringArrayOutput)
+}
+
+type GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfiles struct {
+	// Name of a URL filtering profile in the same Network Firewall Policy.
+	UrlFilteringProfileName string `pulumi:"urlFilteringProfileName"`
+}
+
+// GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesInput is an input type that accepts GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesArgs and GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput values.
+// You can construct a concrete instance of `GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesInput` via:
+//
+//	GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesArgs{...}
+type GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesInput interface {
+	pulumi.Input
+
+	ToGetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput() GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput
+	ToGetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutputWithContext(context.Context) GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput
+}
+
+type GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesArgs struct {
+	// Name of a URL filtering profile in the same Network Firewall Policy.
+	UrlFilteringProfileName pulumi.StringInput `pulumi:"urlFilteringProfileName"`
+}
+
+func (GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfiles)(nil)).Elem()
+}
+
+func (i GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesArgs) ToGetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput() GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput {
+	return i.ToGetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutputWithContext(context.Background())
+}
+
+func (i GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesArgs) ToGetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutputWithContext(ctx context.Context) GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput)
+}
+
+type GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput struct{ *pulumi.OutputState }
+
+func (GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfiles)(nil)).Elem()
+}
+
+func (o GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput) ToGetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput() GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput {
+	return o
+}
+
+func (o GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput) ToGetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutputWithContext(ctx context.Context) GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput {
+	return o
+}
+
+// Name of a URL filtering profile in the same Network Firewall Policy.
+func (o GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput) UrlFilteringProfileName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfiles) string {
+		return v.UrlFilteringProfileName
+	}).(pulumi.StringOutput)
 }
 
 type GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemPosition struct {
@@ -8658,6 +9644,9 @@ type GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItem struct {
 	ParentResourceId string `pulumi:"parentResourceId"`
 	// Total count of URLs in the URL List
 	TotalUrls int `pulumi:"totalUrls"`
+	// The type of pattern.
+	// * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+	Type string `pulumi:"type"`
 	// List of urls.
 	Urls []GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItemUrl `pulumi:"urls"`
 }
@@ -8684,6 +9673,9 @@ type GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItemArgs struct {
 	ParentResourceId pulumi.StringInput `pulumi:"parentResourceId"`
 	// Total count of URLs in the URL List
 	TotalUrls pulumi.IntInput `pulumi:"totalUrls"`
+	// The type of pattern.
+	// * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+	Type pulumi.StringInput `pulumi:"type"`
 	// List of urls.
 	Urls GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItemUrlArrayInput `pulumi:"urls"`
 }
@@ -8764,6 +9756,12 @@ func (o GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItemOutput) Pare
 // Total count of URLs in the URL List
 func (o GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItemOutput) TotalUrls() pulumi.IntOutput {
 	return o.ApplyT(func(v GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItem) int { return v.TotalUrls }).(pulumi.IntOutput)
+}
+
+// The type of pattern.
+// * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+func (o GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItemOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItem) string { return v.Type }).(pulumi.StringOutput)
 }
 
 // List of urls.
@@ -9488,8 +10486,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkFirewallPolicyNatRuleConditionPtrInput)(nil)).Elem(), NetworkFirewallPolicyNatRuleConditionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkFirewallPolicyNatRulePositionInput)(nil)).Elem(), NetworkFirewallPolicyNatRulePositionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkFirewallPolicyNatRulePositionPtrInput)(nil)).Elem(), NetworkFirewallPolicyNatRulePositionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NetworkFirewallPolicyProfileUrlFilteringActionInput)(nil)).Elem(), NetworkFirewallPolicyProfileUrlFilteringActionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NetworkFirewallPolicyProfileUrlFilteringActionArrayInput)(nil)).Elem(), NetworkFirewallPolicyProfileUrlFilteringActionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkFirewallPolicySecurityRuleConditionInput)(nil)).Elem(), NetworkFirewallPolicySecurityRuleConditionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkFirewallPolicySecurityRuleConditionPtrInput)(nil)).Elem(), NetworkFirewallPolicySecurityRuleConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NetworkFirewallPolicySecurityRuleInspectionProfilesInput)(nil)).Elem(), NetworkFirewallPolicySecurityRuleInspectionProfilesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NetworkFirewallPolicySecurityRuleInspectionProfilesPtrInput)(nil)).Elem(), NetworkFirewallPolicySecurityRuleInspectionProfilesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkFirewallPolicySecurityRulePositionInput)(nil)).Elem(), NetworkFirewallPolicySecurityRulePositionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkFirewallPolicySecurityRulePositionArrayInput)(nil)).Elem(), NetworkFirewallPolicySecurityRulePositionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkFirewallPolicyServicePortRangeInput)(nil)).Elem(), NetworkFirewallPolicyServicePortRangeArgs{})
@@ -9562,8 +10564,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicyNatRulesNatRuleCollectionItemArrayInput)(nil)).Elem(), GetNetworkFirewallPolicyNatRulesNatRuleCollectionItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicyNatRulesNatRuleCollectionItemConditionInput)(nil)).Elem(), GetNetworkFirewallPolicyNatRulesNatRuleCollectionItemConditionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicyNatRulesNatRuleCollectionItemPositionInput)(nil)).Elem(), GetNetworkFirewallPolicyNatRulesNatRuleCollectionItemPositionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringActionInput)(nil)).Elem(), GetNetworkFirewallPolicyProfileUrlFilteringActionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringActionArrayInput)(nil)).Elem(), GetNetworkFirewallPolicyProfileUrlFilteringActionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringsFilterInput)(nil)).Elem(), GetNetworkFirewallPolicyProfileUrlFilteringsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayInput)(nil)).Elem(), GetNetworkFirewallPolicyProfileUrlFilteringsFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionInput)(nil)).Elem(), GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayInput)(nil)).Elem(), GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemInput)(nil)).Elem(), GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayInput)(nil)).Elem(), GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicySecurityRuleConditionInput)(nil)).Elem(), GetNetworkFirewallPolicySecurityRuleConditionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicySecurityRuleConditionArrayInput)(nil)).Elem(), GetNetworkFirewallPolicySecurityRuleConditionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicySecurityRuleInspectionProfileInput)(nil)).Elem(), GetNetworkFirewallPolicySecurityRuleInspectionProfileArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayInput)(nil)).Elem(), GetNetworkFirewallPolicySecurityRuleInspectionProfileArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicySecurityRulePositionInput)(nil)).Elem(), GetNetworkFirewallPolicySecurityRulePositionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicySecurityRulePositionArrayInput)(nil)).Elem(), GetNetworkFirewallPolicySecurityRulePositionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicySecurityRulesFilterInput)(nil)).Elem(), GetNetworkFirewallPolicySecurityRulesFilterArgs{})
@@ -9573,6 +10585,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInput)(nil)).Elem(), GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemArrayInput)(nil)).Elem(), GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemConditionInput)(nil)).Elem(), GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesInput)(nil)).Elem(), GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemPositionInput)(nil)).Elem(), GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemPositionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemPositionArrayInput)(nil)).Elem(), GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemPositionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNetworkFirewallPolicyServiceListsFilterInput)(nil)).Elem(), GetNetworkFirewallPolicyServiceListsFilterArgs{})
@@ -9634,8 +10647,12 @@ func init() {
 	pulumi.RegisterOutputType(NetworkFirewallPolicyNatRuleConditionPtrOutput{})
 	pulumi.RegisterOutputType(NetworkFirewallPolicyNatRulePositionOutput{})
 	pulumi.RegisterOutputType(NetworkFirewallPolicyNatRulePositionPtrOutput{})
+	pulumi.RegisterOutputType(NetworkFirewallPolicyProfileUrlFilteringActionOutput{})
+	pulumi.RegisterOutputType(NetworkFirewallPolicyProfileUrlFilteringActionArrayOutput{})
 	pulumi.RegisterOutputType(NetworkFirewallPolicySecurityRuleConditionOutput{})
 	pulumi.RegisterOutputType(NetworkFirewallPolicySecurityRuleConditionPtrOutput{})
+	pulumi.RegisterOutputType(NetworkFirewallPolicySecurityRuleInspectionProfilesOutput{})
+	pulumi.RegisterOutputType(NetworkFirewallPolicySecurityRuleInspectionProfilesPtrOutput{})
 	pulumi.RegisterOutputType(NetworkFirewallPolicySecurityRulePositionOutput{})
 	pulumi.RegisterOutputType(NetworkFirewallPolicySecurityRulePositionArrayOutput{})
 	pulumi.RegisterOutputType(NetworkFirewallPolicyServicePortRangeOutput{})
@@ -9708,8 +10725,18 @@ func init() {
 	pulumi.RegisterOutputType(GetNetworkFirewallPolicyNatRulesNatRuleCollectionItemArrayOutput{})
 	pulumi.RegisterOutputType(GetNetworkFirewallPolicyNatRulesNatRuleCollectionItemConditionOutput{})
 	pulumi.RegisterOutputType(GetNetworkFirewallPolicyNatRulesNatRuleCollectionItemPositionOutput{})
+	pulumi.RegisterOutputType(GetNetworkFirewallPolicyProfileUrlFilteringActionOutput{})
+	pulumi.RegisterOutputType(GetNetworkFirewallPolicyProfileUrlFilteringActionArrayOutput{})
+	pulumi.RegisterOutputType(GetNetworkFirewallPolicyProfileUrlFilteringsFilterOutput{})
+	pulumi.RegisterOutputType(GetNetworkFirewallPolicyProfileUrlFilteringsFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionOutput{})
+	pulumi.RegisterOutputType(GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionArrayOutput{})
+	pulumi.RegisterOutputType(GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemOutput{})
+	pulumi.RegisterOutputType(GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemArrayOutput{})
 	pulumi.RegisterOutputType(GetNetworkFirewallPolicySecurityRuleConditionOutput{})
 	pulumi.RegisterOutputType(GetNetworkFirewallPolicySecurityRuleConditionArrayOutput{})
+	pulumi.RegisterOutputType(GetNetworkFirewallPolicySecurityRuleInspectionProfileOutput{})
+	pulumi.RegisterOutputType(GetNetworkFirewallPolicySecurityRuleInspectionProfileArrayOutput{})
 	pulumi.RegisterOutputType(GetNetworkFirewallPolicySecurityRulePositionOutput{})
 	pulumi.RegisterOutputType(GetNetworkFirewallPolicySecurityRulePositionArrayOutput{})
 	pulumi.RegisterOutputType(GetNetworkFirewallPolicySecurityRulesFilterOutput{})
@@ -9719,6 +10746,7 @@ func init() {
 	pulumi.RegisterOutputType(GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemOutput{})
 	pulumi.RegisterOutputType(GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemArrayOutput{})
 	pulumi.RegisterOutputType(GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemConditionOutput{})
+	pulumi.RegisterOutputType(GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesOutput{})
 	pulumi.RegisterOutputType(GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemPositionOutput{})
 	pulumi.RegisterOutputType(GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemPositionArrayOutput{})
 	pulumi.RegisterOutputType(GetNetworkFirewallPolicyServiceListsFilterOutput{})

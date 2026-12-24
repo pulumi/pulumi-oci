@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/capacitymanagement"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/capacitymanagement"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -60,6 +60,8 @@ type LookupOccmDemandSignalArgs struct {
 type LookupOccmDemandSignalResult struct {
 	// The OCID of the tenancy from which the request to create the demand signal was made.
 	CompartmentId string `pulumi:"compartmentId"`
+	// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+	CreationSource string `pulumi:"creationSource"`
 	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// Meaningful text about the demand signal.
@@ -73,6 +75,8 @@ type LookupOccmDemandSignalResult struct {
 	// The different states associated with a demand signal.
 	LifecycleDetails   string `pulumi:"lifecycleDetails"`
 	OccmDemandSignalId string `pulumi:"occmDemandSignalId"`
+	// Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+	SerialNumber string `pulumi:"serialNumber"`
 	// The current lifecycle state of the resource.
 	State string `pulumi:"state"`
 	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
@@ -118,6 +122,11 @@ func (o LookupOccmDemandSignalResultOutput) CompartmentId() pulumi.StringOutput 
 	return o.ApplyT(func(v LookupOccmDemandSignalResult) string { return v.CompartmentId }).(pulumi.StringOutput)
 }
 
+// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+func (o LookupOccmDemandSignalResultOutput) CreationSource() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupOccmDemandSignalResult) string { return v.CreationSource }).(pulumi.StringOutput)
+}
+
 // Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
 func (o LookupOccmDemandSignalResultOutput) DefinedTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupOccmDemandSignalResult) map[string]string { return v.DefinedTags }).(pulumi.StringMapOutput)
@@ -150,6 +159,11 @@ func (o LookupOccmDemandSignalResultOutput) LifecycleDetails() pulumi.StringOutp
 
 func (o LookupOccmDemandSignalResultOutput) OccmDemandSignalId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupOccmDemandSignalResult) string { return v.OccmDemandSignalId }).(pulumi.StringOutput)
+}
+
+// Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+func (o LookupOccmDemandSignalResultOutput) SerialNumber() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupOccmDemandSignalResult) string { return v.SerialNumber }).(pulumi.StringOutput)
 }
 
 // The current lifecycle state of the resource.

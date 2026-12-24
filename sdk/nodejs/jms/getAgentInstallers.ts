@@ -80,7 +80,7 @@ export interface GetAgentInstallersResult {
      */
     readonly osFamily?: string;
     /**
-     * The target operating system architecture for the installer.
+     * The target operating system architecture for the installer. Deprecated, X86 enum value.
      */
     readonly platformArchitecture?: string;
 }

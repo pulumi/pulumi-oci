@@ -21,7 +21,7 @@ public final class GetDifStacksResult {
      */
     private @Nullable String compartmentId;
     /**
-     * @return name of the service
+     * @return Display name of the database node. It must be unique within the DB System.
      * 
      */
     private @Nullable String displayName;
@@ -51,7 +51,7 @@ public final class GetDifStacksResult {
         return Optional.ofNullable(this.compartmentId);
     }
     /**
-     * @return name of the service
+     * @return Display name of the database node. It must be unique within the DB System.
      * 
      */
     public Optional<String> displayName() {

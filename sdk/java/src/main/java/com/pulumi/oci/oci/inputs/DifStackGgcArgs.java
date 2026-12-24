@@ -45,6 +45,21 @@ public final class DifStackGgcArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The type of GGCS Deployment.
+     * 
+     */
+    @Import(name="deploymentType")
+    private @Nullable Output<String> deploymentType;
+
+    /**
+     * @return The type of GGCS Deployment.
+     * 
+     */
+    public Optional<Output<String>> deploymentType() {
+        return Optional.ofNullable(this.deploymentType);
+    }
+
+    /**
      * Id for the GGCS instance to provision.
      * 
      */
@@ -165,14 +180,14 @@ public final class DifStackGgcArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Ggcs user details to be created or updated.
+     * Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
      * 
      */
     @Import(name="users")
     private @Nullable Output<List<DifStackGgcUserArgs>> users;
 
     /**
-     * @return Ggcs user details to be created or updated.
+     * @return Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
      * 
      */
     public Optional<Output<List<DifStackGgcUserArgs>>> users() {
@@ -184,6 +199,7 @@ public final class DifStackGgcArgs extends com.pulumi.resources.ResourceArgs {
     private DifStackGgcArgs(DifStackGgcArgs $) {
         this.artifactObjectStoragePath = $.artifactObjectStoragePath;
         this.connections = $.connections;
+        this.deploymentType = $.deploymentType;
         this.instanceId = $.instanceId;
         this.ocpu = $.ocpu;
         this.oggVersion = $.oggVersion;
@@ -251,6 +267,27 @@ public final class DifStackGgcArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder connections(DifStackGgcConnectionArgs... connections) {
             return connections(List.of(connections));
+        }
+
+        /**
+         * @param deploymentType The type of GGCS Deployment.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder deploymentType(@Nullable Output<String> deploymentType) {
+            $.deploymentType = deploymentType;
+            return this;
+        }
+
+        /**
+         * @param deploymentType The type of GGCS Deployment.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder deploymentType(String deploymentType) {
+            return deploymentType(Output.of(deploymentType));
         }
 
         /**
@@ -442,7 +479,7 @@ public final class DifStackGgcArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param users Ggcs user details to be created or updated.
+         * @param users Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
          * 
          * @return builder
          * 
@@ -453,7 +490,7 @@ public final class DifStackGgcArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param users Ggcs user details to be created or updated.
+         * @param users Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
          * 
          * @return builder
          * 
@@ -463,7 +500,7 @@ public final class DifStackGgcArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param users Ggcs user details to be created or updated.
+         * @param users Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
          * 
          * @return builder
          * 

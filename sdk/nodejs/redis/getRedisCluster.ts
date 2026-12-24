@@ -72,6 +72,10 @@ export interface GetRedisClusterResult {
      */
     readonly discoveryEndpointIpAddress: string;
     /**
+     * The private IPv6 address of the API endpoint for sharded cluster discovery.
+     */
+    readonly discoveryEndpointIpv6address: string;
+    /**
      * The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
      */
     readonly discoveryFqdn: string;
@@ -124,6 +128,10 @@ export interface GetRedisClusterResult {
      */
     readonly primaryEndpointIpAddress: string;
     /**
+     * The private IPv6 address of the API endpoint for the cluster's primary node.
+     */
+    readonly primaryEndpointIpv6address: string;
+    /**
      * The fully qualified domain name (FQDN) of the API endpoint for the cluster's primary node.
      */
     readonly primaryFqdn: string;
@@ -132,6 +140,10 @@ export interface GetRedisClusterResult {
      * The private IP address of the API endpoint for the cluster's replica nodes.
      */
     readonly replicasEndpointIpAddress: string;
+    /**
+     * The private IPv6 address of the API endpoint for the cluster's replica nodes.
+     */
+    readonly replicasEndpointIpv6address: string;
     /**
      * The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica nodes.
      */

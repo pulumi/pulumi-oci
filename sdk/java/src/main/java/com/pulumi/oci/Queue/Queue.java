@@ -10,6 +10,7 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.oci.Queue.QueueArgs;
 import com.pulumi.oci.Queue.inputs.QueueState;
 import com.pulumi.oci.Queue.outputs.QueueCapability;
+import com.pulumi.oci.Queue.outputs.QueueFifoConfig;
 import com.pulumi.oci.Utilities;
 import java.lang.Integer;
 import java.lang.String;
@@ -65,6 +66,7 @@ import javax.annotation.Nullable;
  *             .purgeType(purgeType)
  *             .definedTags(Map.of("foo-namespace.bar-key", "value"))
  *             .freeformTags(Map.of("bar-key", "value"))
+ *             .queueType("STANDARD")
  *             .retentionInSeconds(queueRetentionInSeconds)
  *             .timeoutInSeconds(queueTimeoutInSeconds)
  *             .visibilityInSeconds(queueVisibilityInSeconds)
@@ -74,6 +76,49 @@ import javax.annotation.Nullable;
  * }
  * }
  * </pre>
+ * 
+ * To create a FIFO queue, use `queueType = &#34;FIFO&#34;` and omit the `CONSUMER_GROUPS` capability:
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.oci.Queue.Queue;
+ * import com.pulumi.oci.Queue.QueueArgs;
+ * import com.pulumi.oci.Queue.inputs.QueueFifoConfigArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var fifoQueue = new Queue("fifoQueue", QueueArgs.builder()
+ *             .compartmentId(compartmentId)
+ *             .displayName("fifo-queue")
+ *             .queueType("FIFO")
+ *             .fifoConfig(QueueFifoConfigArgs.builder()
+ *                 .deduplicationWindowSeconds(300)
+ *                 .isContentBasedDedupEnabled("TRUE")
+ *                 .maxInflightPerChannel(1)
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * Omitting `fifoConfig` when creating a FIFO queue uses the service defaults: a 300-second deduplication window, content-based deduplication disabled (`&#34;FALSE&#34;`), and one in-flight message per channel. Changing `queueType` or a configured FIFO setting replaces the queue. Omitting these optional fields on an existing queue preserves its current policy.
  * 
  * ## Import
  * 
@@ -87,14 +132,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="oci:Queue/queue:Queue")
 public class Queue extends com.pulumi.resources.CustomResource {
     /**
-     * (Updatable) The capability to add on the queue
+     * (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
      * 
      */
     @Export(name="capabilities", refs={List.class,QueueCapability.class}, tree="[0,1]")
     private Output<List<QueueCapability>> capabilities;
 
     /**
-     * @return (Updatable) The capability to add on the queue
+     * @return (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
      * 
      */
     public Output<List<QueueCapability>> capabilities() {
@@ -185,6 +230,20 @@ public class Queue extends com.pulumi.resources.CustomResource {
         return this.displayName;
     }
     /**
+     * FIFO-specific configuration for `queueType = &#34;FIFO&#34;`. Immutable after creation; changing a configured value replaces the queue.
+     * 
+     */
+    @Export(name="fifoConfig", refs={QueueFifoConfig.class}, tree="[0]")
+    private Output<QueueFifoConfig> fifoConfig;
+
+    /**
+     * @return FIFO-specific configuration for `queueType = &#34;FIFO&#34;`. Immutable after creation; changing a configured value replaces the queue.
+     * 
+     */
+    public Output<QueueFifoConfig> fifoConfig() {
+        return this.fifoConfig;
+    }
+    /**
      * (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{&#34;bar-key&#34;: &#34;value&#34;}`
      * 
      */
@@ -259,6 +318,20 @@ public class Queue extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<String>> purgeType() {
         return Codegen.optional(this.purgeType);
+    }
+    /**
+     * `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+     * 
+     */
+    @Export(name="queueType", refs={String.class}, tree="[0]")
+    private Output<String> queueType;
+
+    /**
+     * @return `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+     * 
+     */
+    public Output<String> queueType() {
+        return this.queueType;
     }
     /**
      * The retention period of messages in the queue, in seconds.

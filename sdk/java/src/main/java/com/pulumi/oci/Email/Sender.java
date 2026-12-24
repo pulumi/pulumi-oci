@@ -54,6 +54,7 @@ import javax.annotation.Nullable;
  *             .emailAddress(senderEmailAddress)
  *             .definedTags(Map.of("Operations.CostCenter", "42"))
  *             .emailIpPoolId(testEmailIpPool.get("id"))
+ *             .emailDomainId(testEmailDomain.get("id"))
  *             .freeformTags(Map.of("Department", "Finance"))
  *             .build());
  * 
@@ -116,14 +117,14 @@ public class Sender extends com.pulumi.resources.CustomResource {
         return this.emailAddress;
     }
     /**
-     * The email domain used to assert responsibility for emails sent from this sender.
+     * (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
      * 
      */
     @Export(name="emailDomainId", refs={String.class}, tree="[0]")
     private Output<String> emailDomainId;
 
     /**
-     * @return The email domain used to assert responsibility for emails sent from this sender.
+     * @return (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
      * 
      */
     public Output<String> emailDomainId() {

@@ -42,6 +42,10 @@ namespace Pulumi.Oci.Redis.Outputs
         /// </summary>
         public readonly string DiscoveryEndpointIpAddress;
         /// <summary>
+        /// The private IPv6 address of the API endpoint for sharded cluster discovery.
+        /// </summary>
+        public readonly string DiscoveryEndpointIpv6address;
+        /// <summary>
         /// The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
         /// </summary>
         public readonly string DiscoveryFqdn;
@@ -94,6 +98,10 @@ namespace Pulumi.Oci.Redis.Outputs
         /// </summary>
         public readonly string PrimaryEndpointIpAddress;
         /// <summary>
+        /// The private IPv6 address of the API endpoint for the cluster's primary node.
+        /// </summary>
+        public readonly string PrimaryEndpointIpv6address;
+        /// <summary>
         /// The fully qualified domain name (FQDN) of the API endpoint for the cluster's primary node.
         /// </summary>
         public readonly string PrimaryFqdn;
@@ -101,6 +109,10 @@ namespace Pulumi.Oci.Redis.Outputs
         /// The private IP address of the API endpoint for the cluster's replica nodes.
         /// </summary>
         public readonly string ReplicasEndpointIpAddress;
+        /// <summary>
+        /// The private IPv6 address of the API endpoint for the cluster's replica nodes.
+        /// </summary>
+        public readonly string ReplicasEndpointIpv6address;
         /// <summary>
         /// The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica nodes.
         /// </summary>
@@ -154,6 +166,8 @@ namespace Pulumi.Oci.Redis.Outputs
 
             string discoveryEndpointIpAddress,
 
+            string discoveryEndpointIpv6address,
+
             string discoveryFqdn,
 
             string displayName,
@@ -180,9 +194,13 @@ namespace Pulumi.Oci.Redis.Outputs
 
             string primaryEndpointIpAddress,
 
+            string primaryEndpointIpv6address,
+
             string primaryFqdn,
 
             string replicasEndpointIpAddress,
+
+            string replicasEndpointIpv6address,
 
             string replicasFqdn,
 
@@ -209,6 +227,7 @@ namespace Pulumi.Oci.Redis.Outputs
             CompartmentId = compartmentId;
             DefinedTags = definedTags;
             DiscoveryEndpointIpAddress = discoveryEndpointIpAddress;
+            DiscoveryEndpointIpv6address = discoveryEndpointIpv6address;
             DiscoveryFqdn = discoveryFqdn;
             DisplayName = displayName;
             FreeformTags = freeformTags;
@@ -222,8 +241,10 @@ namespace Pulumi.Oci.Redis.Outputs
             OciCacheConfigSetId = ociCacheConfigSetId;
             PrimaryClusterId = primaryClusterId;
             PrimaryEndpointIpAddress = primaryEndpointIpAddress;
+            PrimaryEndpointIpv6address = primaryEndpointIpv6address;
             PrimaryFqdn = primaryFqdn;
             ReplicasEndpointIpAddress = replicasEndpointIpAddress;
+            ReplicasEndpointIpv6address = replicasEndpointIpv6address;
             ReplicasFqdn = replicasFqdn;
             SecurityAttributes = securityAttributes;
             ShardCount = shardCount;

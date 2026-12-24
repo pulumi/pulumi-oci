@@ -27,7 +27,7 @@ class GetNetworkFirewallPolicyUrlListResult:
     """
     A collection of values returned by getNetworkFirewallPolicyUrlList.
     """
-    def __init__(__self__, description=None, id=None, name=None, network_firewall_policy_id=None, parent_resource_id=None, total_urls=None, urls=None):
+    def __init__(__self__, description=None, id=None, name=None, network_firewall_policy_id=None, parent_resource_id=None, total_urls=None, type=None, urls=None):
         if description and not isinstance(description, str):
             raise TypeError("Expected argument 'description' to be a str")
         pulumi.set(__self__, "description", description)
@@ -46,6 +46,9 @@ class GetNetworkFirewallPolicyUrlListResult:
         if total_urls and not isinstance(total_urls, int):
             raise TypeError("Expected argument 'total_urls' to be a int")
         pulumi.set(__self__, "total_urls", total_urls)
+        if type and not isinstance(type, str):
+            raise TypeError("Expected argument 'type' to be a str")
+        pulumi.set(__self__, "type", type)
         if urls and not isinstance(urls, list):
             raise TypeError("Expected argument 'urls' to be a list")
         pulumi.set(__self__, "urls", urls)
@@ -94,6 +97,15 @@ class GetNetworkFirewallPolicyUrlListResult:
 
     @_builtins.property
     @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The type of pattern.
+        * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
     def urls(self) -> Sequence['outputs.GetNetworkFirewallPolicyUrlListUrlResult']:
         """
         List of urls.
@@ -113,6 +125,7 @@ class AwaitableGetNetworkFirewallPolicyUrlListResult(GetNetworkFirewallPolicyUrl
             network_firewall_policy_id=self.network_firewall_policy_id,
             parent_resource_id=self.parent_resource_id,
             total_urls=self.total_urls,
+            type=self.type,
             urls=self.urls)
 
 
@@ -151,6 +164,7 @@ def get_network_firewall_policy_url_list(name: Optional[_builtins.str] = None,
         network_firewall_policy_id=pulumi.get(__ret__, 'network_firewall_policy_id'),
         parent_resource_id=pulumi.get(__ret__, 'parent_resource_id'),
         total_urls=pulumi.get(__ret__, 'total_urls'),
+        type=pulumi.get(__ret__, 'type'),
         urls=pulumi.get(__ret__, 'urls'))
 def get_network_firewall_policy_url_list_output(name: pulumi.Input[Optional[_builtins.str]] = None,
                                                 network_firewall_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -186,4 +200,5 @@ def get_network_firewall_policy_url_list_output(name: pulumi.Input[Optional[_bui
         network_firewall_policy_id=pulumi.get(__response__, 'network_firewall_policy_id'),
         parent_resource_id=pulumi.get(__response__, 'parent_resource_id'),
         total_urls=pulumi.get(__response__, 'total_urls'),
+        type=pulumi.get(__response__, 'type'),
         urls=pulumi.get(__response__, 'urls')))

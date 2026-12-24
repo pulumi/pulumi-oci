@@ -44,7 +44,7 @@ export interface GetQueueArgs {
  */
 export interface GetQueueResult {
     /**
-     * The list of capabilities enabled on the queue
+     * The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
      */
     readonly capabilities: outputs.Queue.GetQueueCapability[];
     /**
@@ -72,6 +72,10 @@ export interface GetQueueResult {
      */
     readonly displayName: string;
     /**
+     * FIFO-specific configuration selected at creation and immutable after creation. This field is only applicable when `queueType` is `FIFO`.
+     */
+    readonly fifoConfigs: outputs.Queue.GetQueueFifoConfig[];
+    /**
      * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
      */
     readonly freeformTags: {[key: string]: string};
@@ -90,6 +94,10 @@ export interface GetQueueResult {
     readonly purgeTrigger: number;
     readonly purgeType: string;
     readonly queueId: string;
+    /**
+     * The queue type. Queue type is immutable after creation.
+     */
+    readonly queueType: string;
     /**
      * The retention period of the messages in the queue, in seconds.
      */

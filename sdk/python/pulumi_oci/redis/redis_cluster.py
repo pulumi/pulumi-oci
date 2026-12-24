@@ -293,6 +293,7 @@ class _RedisClusterState:
                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  discovery_endpoint_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 discovery_endpoint_ipv6address: pulumi.Input[Optional[_builtins.str]] = None,
                  discovery_fqdn: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -305,8 +306,10 @@ class _RedisClusterState:
                  oci_cache_config_set_id: pulumi.Input[Optional[_builtins.str]] = None,
                  primary_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  primary_endpoint_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 primary_endpoint_ipv6address: pulumi.Input[Optional[_builtins.str]] = None,
                  primary_fqdn: pulumi.Input[Optional[_builtins.str]] = None,
                  replicas_endpoint_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                 replicas_endpoint_ipv6address: pulumi.Input[Optional[_builtins.str]] = None,
                  replicas_fqdn: pulumi.Input[Optional[_builtins.str]] = None,
                  security_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  shard_count: pulumi.Input[Optional[_builtins.int]] = None,
@@ -326,6 +329,7 @@ class _RedisClusterState:
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm#Oracle) of the compartment that contains the cluster.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] discovery_endpoint_ip_address: The private IP address of the API endpoint for sharded cluster discovery.
+        :param pulumi.Input[_builtins.str] discovery_endpoint_ipv6address: The private IPv6 address of the API endpoint for sharded cluster discovery.
         :param pulumi.Input[_builtins.str] discovery_fqdn: The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) A user-friendly name. Does not have to be unique, and it's changeable. Avoid entering confidential information.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
@@ -338,8 +342,10 @@ class _RedisClusterState:
         :param pulumi.Input[_builtins.str] oci_cache_config_set_id: (Updatable) The ID of the corresponding Oracle Cloud Infrastructure Cache Config Set for the cluster.
         :param pulumi.Input[_builtins.str] primary_cluster_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm#Oracle) of the primary cluster from which data will be replicated. Setting it on a standalone cluster converts that cluster to a secondary cluster; removing it from a secondary cluster converts that cluster to standalone. Changing directly from one primary cluster to another is not supported: remove it and apply before setting a different primary cluster.
         :param pulumi.Input[_builtins.str] primary_endpoint_ip_address: The private IP address of the API endpoint for the cluster's primary node.
+        :param pulumi.Input[_builtins.str] primary_endpoint_ipv6address: The private IPv6 address of the API endpoint for the cluster's primary node.
         :param pulumi.Input[_builtins.str] primary_fqdn: The fully qualified domain name (FQDN) of the API endpoint for the cluster's primary node.
         :param pulumi.Input[_builtins.str] replicas_endpoint_ip_address: The private IP address of the API endpoint for the cluster's replica nodes.
+        :param pulumi.Input[_builtins.str] replicas_endpoint_ipv6address: The private IPv6 address of the API endpoint for the cluster's replica nodes.
         :param pulumi.Input[_builtins.str] replicas_fqdn: The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica nodes.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] security_attributes: (Updatable) Security attributes for redis cluster resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Oracle-ZPR": {"MaxEgressCount": {"value": "42", "mode": "enforce"}}}`
         :param pulumi.Input[_builtins.int] shard_count: (Updatable) The number of shards in sharded cluster. Only applicable when clusterMode is SHARDED.
@@ -367,6 +373,8 @@ class _RedisClusterState:
             pulumi.set(__self__, "defined_tags", defined_tags)
         if discovery_endpoint_ip_address is not None:
             pulumi.set(__self__, "discovery_endpoint_ip_address", discovery_endpoint_ip_address)
+        if discovery_endpoint_ipv6address is not None:
+            pulumi.set(__self__, "discovery_endpoint_ipv6address", discovery_endpoint_ipv6address)
         if discovery_fqdn is not None:
             pulumi.set(__self__, "discovery_fqdn", discovery_fqdn)
         if display_name is not None:
@@ -391,10 +399,14 @@ class _RedisClusterState:
             pulumi.set(__self__, "primary_cluster_id", primary_cluster_id)
         if primary_endpoint_ip_address is not None:
             pulumi.set(__self__, "primary_endpoint_ip_address", primary_endpoint_ip_address)
+        if primary_endpoint_ipv6address is not None:
+            pulumi.set(__self__, "primary_endpoint_ipv6address", primary_endpoint_ipv6address)
         if primary_fqdn is not None:
             pulumi.set(__self__, "primary_fqdn", primary_fqdn)
         if replicas_endpoint_ip_address is not None:
             pulumi.set(__self__, "replicas_endpoint_ip_address", replicas_endpoint_ip_address)
+        if replicas_endpoint_ipv6address is not None:
+            pulumi.set(__self__, "replicas_endpoint_ipv6address", replicas_endpoint_ipv6address)
         if replicas_fqdn is not None:
             pulumi.set(__self__, "replicas_fqdn", replicas_fqdn)
         if security_attributes is not None:
@@ -497,6 +509,18 @@ class _RedisClusterState:
     @discovery_endpoint_ip_address.setter
     def discovery_endpoint_ip_address(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "discovery_endpoint_ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter(name="discoveryEndpointIpv6address")
+    def discovery_endpoint_ipv6address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The private IPv6 address of the API endpoint for sharded cluster discovery.
+        """
+        return pulumi.get(self, "discovery_endpoint_ipv6address")
+
+    @discovery_endpoint_ipv6address.setter
+    def discovery_endpoint_ipv6address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "discovery_endpoint_ipv6address", value)
 
     @_builtins.property
     @pulumi.getter(name="discoveryFqdn")
@@ -643,6 +667,18 @@ class _RedisClusterState:
         pulumi.set(self, "primary_endpoint_ip_address", value)
 
     @_builtins.property
+    @pulumi.getter(name="primaryEndpointIpv6address")
+    def primary_endpoint_ipv6address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The private IPv6 address of the API endpoint for the cluster's primary node.
+        """
+        return pulumi.get(self, "primary_endpoint_ipv6address")
+
+    @primary_endpoint_ipv6address.setter
+    def primary_endpoint_ipv6address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "primary_endpoint_ipv6address", value)
+
+    @_builtins.property
     @pulumi.getter(name="primaryFqdn")
     def primary_fqdn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -665,6 +701,18 @@ class _RedisClusterState:
     @replicas_endpoint_ip_address.setter
     def replicas_endpoint_ip_address(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "replicas_endpoint_ip_address", value)
+
+    @_builtins.property
+    @pulumi.getter(name="replicasEndpointIpv6address")
+    def replicas_endpoint_ipv6address(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The private IPv6 address of the API endpoint for the cluster's replica nodes.
+        """
+        return pulumi.get(self, "replicas_endpoint_ipv6address")
+
+    @replicas_endpoint_ipv6address.setter
+    def replicas_endpoint_ipv6address(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "replicas_endpoint_ipv6address", value)
 
     @_builtins.property
     @pulumi.getter(name="replicasFqdn")
@@ -962,12 +1010,15 @@ class RedisCluster(pulumi.CustomResource):
             __props__.__dict__["cluster_replication_topologies"] = None
             __props__.__dict__["cluster_role"] = None
             __props__.__dict__["discovery_endpoint_ip_address"] = None
+            __props__.__dict__["discovery_endpoint_ipv6address"] = None
             __props__.__dict__["discovery_fqdn"] = None
             __props__.__dict__["lifecycle_details"] = None
             __props__.__dict__["node_collections"] = None
             __props__.__dict__["primary_endpoint_ip_address"] = None
+            __props__.__dict__["primary_endpoint_ipv6address"] = None
             __props__.__dict__["primary_fqdn"] = None
             __props__.__dict__["replicas_endpoint_ip_address"] = None
+            __props__.__dict__["replicas_endpoint_ipv6address"] = None
             __props__.__dict__["replicas_fqdn"] = None
             __props__.__dict__["state"] = None
             __props__.__dict__["system_tags"] = None
@@ -990,6 +1041,7 @@ class RedisCluster(pulumi.CustomResource):
             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             discovery_endpoint_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+            discovery_endpoint_ipv6address: pulumi.Input[Optional[_builtins.str]] = None,
             discovery_fqdn: pulumi.Input[Optional[_builtins.str]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1002,8 +1054,10 @@ class RedisCluster(pulumi.CustomResource):
             oci_cache_config_set_id: pulumi.Input[Optional[_builtins.str]] = None,
             primary_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             primary_endpoint_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+            primary_endpoint_ipv6address: pulumi.Input[Optional[_builtins.str]] = None,
             primary_fqdn: pulumi.Input[Optional[_builtins.str]] = None,
             replicas_endpoint_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+            replicas_endpoint_ipv6address: pulumi.Input[Optional[_builtins.str]] = None,
             replicas_fqdn: pulumi.Input[Optional[_builtins.str]] = None,
             security_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             shard_count: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1027,6 +1081,7 @@ class RedisCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm#Oracle) of the compartment that contains the cluster.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] discovery_endpoint_ip_address: The private IP address of the API endpoint for sharded cluster discovery.
+        :param pulumi.Input[_builtins.str] discovery_endpoint_ipv6address: The private IPv6 address of the API endpoint for sharded cluster discovery.
         :param pulumi.Input[_builtins.str] discovery_fqdn: The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) A user-friendly name. Does not have to be unique, and it's changeable. Avoid entering confidential information.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
@@ -1039,8 +1094,10 @@ class RedisCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] oci_cache_config_set_id: (Updatable) The ID of the corresponding Oracle Cloud Infrastructure Cache Config Set for the cluster.
         :param pulumi.Input[_builtins.str] primary_cluster_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm#Oracle) of the primary cluster from which data will be replicated. Setting it on a standalone cluster converts that cluster to a secondary cluster; removing it from a secondary cluster converts that cluster to standalone. Changing directly from one primary cluster to another is not supported: remove it and apply before setting a different primary cluster.
         :param pulumi.Input[_builtins.str] primary_endpoint_ip_address: The private IP address of the API endpoint for the cluster's primary node.
+        :param pulumi.Input[_builtins.str] primary_endpoint_ipv6address: The private IPv6 address of the API endpoint for the cluster's primary node.
         :param pulumi.Input[_builtins.str] primary_fqdn: The fully qualified domain name (FQDN) of the API endpoint for the cluster's primary node.
         :param pulumi.Input[_builtins.str] replicas_endpoint_ip_address: The private IP address of the API endpoint for the cluster's replica nodes.
+        :param pulumi.Input[_builtins.str] replicas_endpoint_ipv6address: The private IPv6 address of the API endpoint for the cluster's replica nodes.
         :param pulumi.Input[_builtins.str] replicas_fqdn: The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica nodes.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] security_attributes: (Updatable) Security attributes for redis cluster resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Oracle-ZPR": {"MaxEgressCount": {"value": "42", "mode": "enforce"}}}`
         :param pulumi.Input[_builtins.int] shard_count: (Updatable) The number of shards in sharded cluster. Only applicable when clusterMode is SHARDED.
@@ -1065,6 +1122,7 @@ class RedisCluster(pulumi.CustomResource):
         __props__.__dict__["compartment_id"] = compartment_id
         __props__.__dict__["defined_tags"] = defined_tags
         __props__.__dict__["discovery_endpoint_ip_address"] = discovery_endpoint_ip_address
+        __props__.__dict__["discovery_endpoint_ipv6address"] = discovery_endpoint_ipv6address
         __props__.__dict__["discovery_fqdn"] = discovery_fqdn
         __props__.__dict__["display_name"] = display_name
         __props__.__dict__["freeform_tags"] = freeform_tags
@@ -1077,8 +1135,10 @@ class RedisCluster(pulumi.CustomResource):
         __props__.__dict__["oci_cache_config_set_id"] = oci_cache_config_set_id
         __props__.__dict__["primary_cluster_id"] = primary_cluster_id
         __props__.__dict__["primary_endpoint_ip_address"] = primary_endpoint_ip_address
+        __props__.__dict__["primary_endpoint_ipv6address"] = primary_endpoint_ipv6address
         __props__.__dict__["primary_fqdn"] = primary_fqdn
         __props__.__dict__["replicas_endpoint_ip_address"] = replicas_endpoint_ip_address
+        __props__.__dict__["replicas_endpoint_ipv6address"] = replicas_endpoint_ipv6address
         __props__.__dict__["replicas_fqdn"] = replicas_fqdn
         __props__.__dict__["security_attributes"] = security_attributes
         __props__.__dict__["shard_count"] = shard_count
@@ -1100,6 +1160,7 @@ class RedisCluster(pulumi.CustomResource):
             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             discovery_endpoint_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+            discovery_endpoint_ipv6address: pulumi.Input[Optional[_builtins.str]] = None,
             discovery_fqdn: pulumi.Input[Optional[_builtins.str]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -1112,8 +1173,10 @@ class RedisCluster(pulumi.CustomResource):
             oci_cache_config_set_id: pulumi.Input[Optional[_builtins.str]] = None,
             primary_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             primary_endpoint_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+            primary_endpoint_ipv6address: pulumi.Input[Optional[_builtins.str]] = None,
             primary_fqdn: pulumi.Input[Optional[_builtins.str]] = None,
             replicas_endpoint_ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+            replicas_endpoint_ipv6address: pulumi.Input[Optional[_builtins.str]] = None,
             replicas_fqdn: pulumi.Input[Optional[_builtins.str]] = None,
             security_attributes: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             shard_count: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1131,6 +1194,7 @@ class RedisCluster(pulumi.CustomResource):
         __props__["compartmentId"] = compartment_id
         __props__["definedTags"] = defined_tags
         __props__["discoveryEndpointIpAddress"] = discovery_endpoint_ip_address
+        __props__["discoveryEndpointIpv6address"] = discovery_endpoint_ipv6address
         __props__["discoveryFqdn"] = discovery_fqdn
         __props__["displayName"] = display_name
         __props__["freeformTags"] = freeform_tags
@@ -1143,8 +1207,10 @@ class RedisCluster(pulumi.CustomResource):
         __props__["ociCacheConfigSetId"] = oci_cache_config_set_id
         __props__["primaryClusterId"] = primary_cluster_id
         __props__["primaryEndpointIpAddress"] = primary_endpoint_ip_address
+        __props__["primaryEndpointIpv6address"] = primary_endpoint_ipv6address
         __props__["primaryFqdn"] = primary_fqdn
         __props__["replicasEndpointIpAddress"] = replicas_endpoint_ip_address
+        __props__["replicasEndpointIpv6address"] = replicas_endpoint_ipv6address
         __props__["replicasFqdn"] = replicas_fqdn
         __props__["securityAttributes"] = security_attributes
         __props__["shardCount"] = shard_count
@@ -1211,6 +1277,14 @@ class RedisCluster(pulumi.CustomResource):
         The private IP address of the API endpoint for sharded cluster discovery.
         """
         return pulumi.get(self, "discovery_endpoint_ip_address")
+
+    @_builtins.property
+    @pulumi.getter(name="discoveryEndpointIpv6address")
+    def discovery_endpoint_ipv6address(self) -> pulumi.Output[_builtins.str]:
+        """
+        The private IPv6 address of the API endpoint for sharded cluster discovery.
+        """
+        return pulumi.get(self, "discovery_endpoint_ipv6address")
 
     @_builtins.property
     @pulumi.getter(name="discoveryFqdn")
@@ -1309,6 +1383,14 @@ class RedisCluster(pulumi.CustomResource):
         return pulumi.get(self, "primary_endpoint_ip_address")
 
     @_builtins.property
+    @pulumi.getter(name="primaryEndpointIpv6address")
+    def primary_endpoint_ipv6address(self) -> pulumi.Output[_builtins.str]:
+        """
+        The private IPv6 address of the API endpoint for the cluster's primary node.
+        """
+        return pulumi.get(self, "primary_endpoint_ipv6address")
+
+    @_builtins.property
     @pulumi.getter(name="primaryFqdn")
     def primary_fqdn(self) -> pulumi.Output[_builtins.str]:
         """
@@ -1323,6 +1405,14 @@ class RedisCluster(pulumi.CustomResource):
         The private IP address of the API endpoint for the cluster's replica nodes.
         """
         return pulumi.get(self, "replicas_endpoint_ip_address")
+
+    @_builtins.property
+    @pulumi.getter(name="replicasEndpointIpv6address")
+    def replicas_endpoint_ipv6address(self) -> pulumi.Output[_builtins.str]:
+        """
+        The private IPv6 address of the API endpoint for the cluster's replica nodes.
+        """
+        return pulumi.get(self, "replicas_endpoint_ipv6address")
 
     @_builtins.property
     @pulumi.getter(name="replicasFqdn")

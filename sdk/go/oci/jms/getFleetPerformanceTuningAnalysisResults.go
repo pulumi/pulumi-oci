@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,13 +22,20 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/jms"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/jms"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			// The JMS work-request OCID returned when starting the performance tuning analysis.
+//			performanceTuningAnalysisWorkRequestId := nil
+//			if param := cfg.GetObject("performanceTuningAnalysisWorkRequestId"); param != nil {
+//				performanceTuningAnalysisWorkRequestId = param
+//			}
 //			_, err := jms.GetFleetPerformanceTuningAnalysisResults(ctx, &jms.GetFleetPerformanceTuningAnalysisResultsArgs{
 //				FleetId:           testFleet.Id,
 //				ApplicationId:     pulumi.StringRef(fleetPerformanceTuningAnalysisResultApplicationId),
@@ -37,6 +44,7 @@ import (
 //				ManagedInstanceId: pulumi.StringRef(fleetPerformanceTuningAnalysisResultManagedInstanceId),
 //				TimeEnd:           pulumi.StringRef(fleetPerformanceTuningAnalysisResultTimeEnd),
 //				TimeStart:         pulumi.StringRef(fleetPerformanceTuningAnalysisResultTimeStart),
+//				WorkRequestId:     pulumi.StringRef(performanceTuningAnalysisWorkRequestId),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -73,6 +81,8 @@ type GetFleetPerformanceTuningAnalysisResultsArgs struct {
 	TimeEnd *string `pulumi:"timeEnd"`
 	// The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
 	TimeStart *string `pulumi:"timeStart"`
+	// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
+	WorkRequestId *string `pulumi:"workRequestId"`
 }
 
 // A collection of values returned by getFleetPerformanceTuningAnalysisResults.
@@ -94,6 +104,8 @@ type GetFleetPerformanceTuningAnalysisResultsResult struct {
 	PerformanceTuningAnalysisResultCollections []GetFleetPerformanceTuningAnalysisResultsPerformanceTuningAnalysisResultCollection `pulumi:"performanceTuningAnalysisResultCollections"`
 	TimeEnd                                    *string                                                                             `pulumi:"timeEnd"`
 	TimeStart                                  *string                                                                             `pulumi:"timeStart"`
+	// The OCID of the work request to start the analysis.
+	WorkRequestId *string `pulumi:"workRequestId"`
 }
 
 func GetFleetPerformanceTuningAnalysisResultsOutput(ctx *pulumi.Context, args GetFleetPerformanceTuningAnalysisResultsOutputArgs, opts ...pulumi.InvokeOption) GetFleetPerformanceTuningAnalysisResultsResultOutput {
@@ -118,6 +130,8 @@ type GetFleetPerformanceTuningAnalysisResultsOutputArgs struct {
 	TimeEnd pulumi.StringPtrInput `pulumi:"timeEnd"`
 	// The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
 	TimeStart pulumi.StringPtrInput `pulumi:"timeStart"`
+	// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
+	WorkRequestId pulumi.StringPtrInput `pulumi:"workRequestId"`
 }
 
 func (GetFleetPerformanceTuningAnalysisResultsOutputArgs) ElementType() reflect.Type {
@@ -188,6 +202,11 @@ func (o GetFleetPerformanceTuningAnalysisResultsResultOutput) TimeEnd() pulumi.S
 
 func (o GetFleetPerformanceTuningAnalysisResultsResultOutput) TimeStart() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFleetPerformanceTuningAnalysisResultsResult) *string { return v.TimeStart }).(pulumi.StringPtrOutput)
+}
+
+// The OCID of the work request to start the analysis.
+func (o GetFleetPerformanceTuningAnalysisResultsResultOutput) WorkRequestId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetFleetPerformanceTuningAnalysisResultsResult) *string { return v.WorkRequestId }).(pulumi.StringPtrOutput)
 }
 
 func init() {

@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -906,7 +906,7 @@ type FleetAdvancedFeatureConfigurationLcmPostInstallationActions struct {
 	DisabledTlsVersions []string `pulumi:"disabledTlsVersions"`
 	// (Updatable) Sets the logging level in logging.properties file.
 	GlobalLoggingLevel *string `pulumi:"globalLoggingLevel"`
-	// (Updatable) test
+	// (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
 	MinimumKeySizeSettings *FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettings `pulumi:"minimumKeySizeSettings"`
 	// (Updatable) List of proxy properties to be configured in net.properties file.
 	Proxies *FleetAdvancedFeatureConfigurationLcmPostInstallationActionsProxies `pulumi:"proxies"`
@@ -934,7 +934,7 @@ type FleetAdvancedFeatureConfigurationLcmPostInstallationActionsArgs struct {
 	DisabledTlsVersions pulumi.StringArrayInput `pulumi:"disabledTlsVersions"`
 	// (Updatable) Sets the logging level in logging.properties file.
 	GlobalLoggingLevel pulumi.StringPtrInput `pulumi:"globalLoggingLevel"`
-	// (Updatable) test
+	// (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
 	MinimumKeySizeSettings FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsPtrInput `pulumi:"minimumKeySizeSettings"`
 	// (Updatable) List of proxy properties to be configured in net.properties file.
 	Proxies FleetAdvancedFeatureConfigurationLcmPostInstallationActionsProxiesPtrInput `pulumi:"proxies"`
@@ -1040,7 +1040,7 @@ func (o FleetAdvancedFeatureConfigurationLcmPostInstallationActionsOutput) Globa
 	}).(pulumi.StringPtrOutput)
 }
 
-// (Updatable) test
+// (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
 func (o FleetAdvancedFeatureConfigurationLcmPostInstallationActionsOutput) MinimumKeySizeSettings() FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsPtrOutput {
 	return o.ApplyT(func(v FleetAdvancedFeatureConfigurationLcmPostInstallationActions) *FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettings {
 		return v.MinimumKeySizeSettings
@@ -1117,7 +1117,7 @@ func (o FleetAdvancedFeatureConfigurationLcmPostInstallationActionsPtrOutput) Gl
 	}).(pulumi.StringPtrOutput)
 }
 
-// (Updatable) test
+// (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
 func (o FleetAdvancedFeatureConfigurationLcmPostInstallationActionsPtrOutput) MinimumKeySizeSettings() FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsPtrOutput {
 	return o.ApplyT(func(v *FleetAdvancedFeatureConfigurationLcmPostInstallationActions) *FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettings {
 		if v == nil {
@@ -1156,11 +1156,11 @@ type FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSe
 	Certpaths []FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsCertpath `pulumi:"certpaths"`
 	// (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
 	// * Changing minimum key length for RSA signed jars
-	// * Changing minimum key length for EC
 	// * Changing minimum key length for DSA
 	Jars []FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsJar `pulumi:"jars"`
 	// (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
 	// * Changing minimum key length for Diffie-Hellman
+	// * Changing minimum key length for EC
 	Tls []FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsTl `pulumi:"tls"`
 }
 
@@ -1183,11 +1183,11 @@ type FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSe
 	Certpaths FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsCertpathArrayInput `pulumi:"certpaths"`
 	// (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
 	// * Changing minimum key length for RSA signed jars
-	// * Changing minimum key length for EC
 	// * Changing minimum key length for DSA
 	Jars FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsJarArrayInput `pulumi:"jars"`
 	// (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
 	// * Changing minimum key length for Diffie-Hellman
+	// * Changing minimum key length for EC
 	Tls FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsTlArrayInput `pulumi:"tls"`
 }
 
@@ -1280,7 +1280,6 @@ func (o FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySiz
 
 // (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
 // * Changing minimum key length for RSA signed jars
-// * Changing minimum key length for EC
 // * Changing minimum key length for DSA
 func (o FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsOutput) Jars() FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsJarArrayOutput {
 	return o.ApplyT(func(v FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettings) []FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsJar {
@@ -1290,6 +1289,7 @@ func (o FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySiz
 
 // (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
 // * Changing minimum key length for Diffie-Hellman
+// * Changing minimum key length for EC
 func (o FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsOutput) Tls() FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsTlArrayOutput {
 	return o.ApplyT(func(v FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettings) []FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsTl {
 		return v.Tls
@@ -1335,7 +1335,6 @@ func (o FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySiz
 
 // (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
 // * Changing minimum key length for RSA signed jars
-// * Changing minimum key length for EC
 // * Changing minimum key length for DSA
 func (o FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsPtrOutput) Jars() FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsJarArrayOutput {
 	return o.ApplyT(func(v *FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettings) []FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsJar {
@@ -1348,6 +1347,7 @@ func (o FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySiz
 
 // (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
 // * Changing minimum key length for Diffie-Hellman
+// * Changing minimum key length for EC
 func (o FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsPtrOutput) Tls() FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsTlArrayOutput {
 	return o.ApplyT(func(v *FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettings) []FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsTl {
 		if v == nil {
@@ -2765,6 +2765,233 @@ func (o FleetInventoryLogPtrOutput) LogId() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type FleetLabelRuleSet struct {
+	// (Updatable) The rules that must be satisfied within the rule set.
+	Rules []FleetLabelRuleSetRule `pulumi:"rules"`
+}
+
+// FleetLabelRuleSetInput is an input type that accepts FleetLabelRuleSetArgs and FleetLabelRuleSetOutput values.
+// You can construct a concrete instance of `FleetLabelRuleSetInput` via:
+//
+//	FleetLabelRuleSetArgs{...}
+type FleetLabelRuleSetInput interface {
+	pulumi.Input
+
+	ToFleetLabelRuleSetOutput() FleetLabelRuleSetOutput
+	ToFleetLabelRuleSetOutputWithContext(context.Context) FleetLabelRuleSetOutput
+}
+
+type FleetLabelRuleSetArgs struct {
+	// (Updatable) The rules that must be satisfied within the rule set.
+	Rules FleetLabelRuleSetRuleArrayInput `pulumi:"rules"`
+}
+
+func (FleetLabelRuleSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FleetLabelRuleSet)(nil)).Elem()
+}
+
+func (i FleetLabelRuleSetArgs) ToFleetLabelRuleSetOutput() FleetLabelRuleSetOutput {
+	return i.ToFleetLabelRuleSetOutputWithContext(context.Background())
+}
+
+func (i FleetLabelRuleSetArgs) ToFleetLabelRuleSetOutputWithContext(ctx context.Context) FleetLabelRuleSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FleetLabelRuleSetOutput)
+}
+
+// FleetLabelRuleSetArrayInput is an input type that accepts FleetLabelRuleSetArray and FleetLabelRuleSetArrayOutput values.
+// You can construct a concrete instance of `FleetLabelRuleSetArrayInput` via:
+//
+//	FleetLabelRuleSetArray{ FleetLabelRuleSetArgs{...} }
+type FleetLabelRuleSetArrayInput interface {
+	pulumi.Input
+
+	ToFleetLabelRuleSetArrayOutput() FleetLabelRuleSetArrayOutput
+	ToFleetLabelRuleSetArrayOutputWithContext(context.Context) FleetLabelRuleSetArrayOutput
+}
+
+type FleetLabelRuleSetArray []FleetLabelRuleSetInput
+
+func (FleetLabelRuleSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FleetLabelRuleSet)(nil)).Elem()
+}
+
+func (i FleetLabelRuleSetArray) ToFleetLabelRuleSetArrayOutput() FleetLabelRuleSetArrayOutput {
+	return i.ToFleetLabelRuleSetArrayOutputWithContext(context.Background())
+}
+
+func (i FleetLabelRuleSetArray) ToFleetLabelRuleSetArrayOutputWithContext(ctx context.Context) FleetLabelRuleSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FleetLabelRuleSetArrayOutput)
+}
+
+type FleetLabelRuleSetOutput struct{ *pulumi.OutputState }
+
+func (FleetLabelRuleSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FleetLabelRuleSet)(nil)).Elem()
+}
+
+func (o FleetLabelRuleSetOutput) ToFleetLabelRuleSetOutput() FleetLabelRuleSetOutput {
+	return o
+}
+
+func (o FleetLabelRuleSetOutput) ToFleetLabelRuleSetOutputWithContext(ctx context.Context) FleetLabelRuleSetOutput {
+	return o
+}
+
+// (Updatable) The rules that must be satisfied within the rule set.
+func (o FleetLabelRuleSetOutput) Rules() FleetLabelRuleSetRuleArrayOutput {
+	return o.ApplyT(func(v FleetLabelRuleSet) []FleetLabelRuleSetRule { return v.Rules }).(FleetLabelRuleSetRuleArrayOutput)
+}
+
+type FleetLabelRuleSetArrayOutput struct{ *pulumi.OutputState }
+
+func (FleetLabelRuleSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FleetLabelRuleSet)(nil)).Elem()
+}
+
+func (o FleetLabelRuleSetArrayOutput) ToFleetLabelRuleSetArrayOutput() FleetLabelRuleSetArrayOutput {
+	return o
+}
+
+func (o FleetLabelRuleSetArrayOutput) ToFleetLabelRuleSetArrayOutputWithContext(ctx context.Context) FleetLabelRuleSetArrayOutput {
+	return o
+}
+
+func (o FleetLabelRuleSetArrayOutput) Index(i pulumi.IntInput) FleetLabelRuleSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) FleetLabelRuleSet {
+		return vs[0].([]FleetLabelRuleSet)[vs[1].(int)]
+	}).(FleetLabelRuleSetOutput)
+}
+
+type FleetLabelRuleSetRule struct {
+	// (Updatable) The application attribute used by the rule.
+	Attribute string `pulumi:"attribute"`
+	// (Updatable) The operator used by the rule. `GLOB` supports the following wildcards:
+	// * `*` matches one or more characters.
+	// * `?` matches exactly one character.
+	Operator string `pulumi:"operator"`
+	// (Updatable) The value compared by the rule.
+	//
+	// ** IMPORTANT **
+	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	Value string `pulumi:"value"`
+}
+
+// FleetLabelRuleSetRuleInput is an input type that accepts FleetLabelRuleSetRuleArgs and FleetLabelRuleSetRuleOutput values.
+// You can construct a concrete instance of `FleetLabelRuleSetRuleInput` via:
+//
+//	FleetLabelRuleSetRuleArgs{...}
+type FleetLabelRuleSetRuleInput interface {
+	pulumi.Input
+
+	ToFleetLabelRuleSetRuleOutput() FleetLabelRuleSetRuleOutput
+	ToFleetLabelRuleSetRuleOutputWithContext(context.Context) FleetLabelRuleSetRuleOutput
+}
+
+type FleetLabelRuleSetRuleArgs struct {
+	// (Updatable) The application attribute used by the rule.
+	Attribute pulumi.StringInput `pulumi:"attribute"`
+	// (Updatable) The operator used by the rule. `GLOB` supports the following wildcards:
+	// * `*` matches one or more characters.
+	// * `?` matches exactly one character.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// (Updatable) The value compared by the rule.
+	//
+	// ** IMPORTANT **
+	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (FleetLabelRuleSetRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FleetLabelRuleSetRule)(nil)).Elem()
+}
+
+func (i FleetLabelRuleSetRuleArgs) ToFleetLabelRuleSetRuleOutput() FleetLabelRuleSetRuleOutput {
+	return i.ToFleetLabelRuleSetRuleOutputWithContext(context.Background())
+}
+
+func (i FleetLabelRuleSetRuleArgs) ToFleetLabelRuleSetRuleOutputWithContext(ctx context.Context) FleetLabelRuleSetRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FleetLabelRuleSetRuleOutput)
+}
+
+// FleetLabelRuleSetRuleArrayInput is an input type that accepts FleetLabelRuleSetRuleArray and FleetLabelRuleSetRuleArrayOutput values.
+// You can construct a concrete instance of `FleetLabelRuleSetRuleArrayInput` via:
+//
+//	FleetLabelRuleSetRuleArray{ FleetLabelRuleSetRuleArgs{...} }
+type FleetLabelRuleSetRuleArrayInput interface {
+	pulumi.Input
+
+	ToFleetLabelRuleSetRuleArrayOutput() FleetLabelRuleSetRuleArrayOutput
+	ToFleetLabelRuleSetRuleArrayOutputWithContext(context.Context) FleetLabelRuleSetRuleArrayOutput
+}
+
+type FleetLabelRuleSetRuleArray []FleetLabelRuleSetRuleInput
+
+func (FleetLabelRuleSetRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FleetLabelRuleSetRule)(nil)).Elem()
+}
+
+func (i FleetLabelRuleSetRuleArray) ToFleetLabelRuleSetRuleArrayOutput() FleetLabelRuleSetRuleArrayOutput {
+	return i.ToFleetLabelRuleSetRuleArrayOutputWithContext(context.Background())
+}
+
+func (i FleetLabelRuleSetRuleArray) ToFleetLabelRuleSetRuleArrayOutputWithContext(ctx context.Context) FleetLabelRuleSetRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FleetLabelRuleSetRuleArrayOutput)
+}
+
+type FleetLabelRuleSetRuleOutput struct{ *pulumi.OutputState }
+
+func (FleetLabelRuleSetRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FleetLabelRuleSetRule)(nil)).Elem()
+}
+
+func (o FleetLabelRuleSetRuleOutput) ToFleetLabelRuleSetRuleOutput() FleetLabelRuleSetRuleOutput {
+	return o
+}
+
+func (o FleetLabelRuleSetRuleOutput) ToFleetLabelRuleSetRuleOutputWithContext(ctx context.Context) FleetLabelRuleSetRuleOutput {
+	return o
+}
+
+// (Updatable) The application attribute used by the rule.
+func (o FleetLabelRuleSetRuleOutput) Attribute() pulumi.StringOutput {
+	return o.ApplyT(func(v FleetLabelRuleSetRule) string { return v.Attribute }).(pulumi.StringOutput)
+}
+
+// (Updatable) The operator used by the rule. `GLOB` supports the following wildcards:
+// * `*` matches one or more characters.
+// * `?` matches exactly one character.
+func (o FleetLabelRuleSetRuleOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v FleetLabelRuleSetRule) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// (Updatable) The value compared by the rule.
+//
+// ** IMPORTANT **
+// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+func (o FleetLabelRuleSetRuleOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v FleetLabelRuleSetRule) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type FleetLabelRuleSetRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (FleetLabelRuleSetRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FleetLabelRuleSetRule)(nil)).Elem()
+}
+
+func (o FleetLabelRuleSetRuleArrayOutput) ToFleetLabelRuleSetRuleArrayOutput() FleetLabelRuleSetRuleArrayOutput {
+	return o
+}
+
+func (o FleetLabelRuleSetRuleArrayOutput) ToFleetLabelRuleSetRuleArrayOutputWithContext(ctx context.Context) FleetLabelRuleSetRuleArrayOutput {
+	return o
+}
+
+func (o FleetLabelRuleSetRuleArrayOutput) Index(i pulumi.IntInput) FleetLabelRuleSetRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) FleetLabelRuleSetRule {
+		return vs[0].([]FleetLabelRuleSetRule)[vs[1].(int)]
+	}).(FleetLabelRuleSetRuleOutput)
+}
+
 type FleetOperationLog struct {
 	// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the log group.
 	LogGroupId string `pulumi:"logGroupId"`
@@ -3515,6 +3742,8 @@ type TaskScheduleTaskDetails struct {
 	CryptoTaskRequest *TaskScheduleTaskDetailsCryptoTaskRequest `pulumi:"cryptoTaskRequest"`
 	// (Updatable) Details of the request to start a Java migration analyses. The analyses requires the managed instance OCID, deployed application key, source JDK version, and target JDK version of each selected application.
 	DeployedApplicationMigrationTaskRequest *TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequest `pulumi:"deployedApplicationMigrationTaskRequest"`
+	// (Updatable) Details of the request to start data export.
+	ExportDataTaskRequest *TaskScheduleTaskDetailsExportDataTaskRequest `pulumi:"exportDataTaskRequest"`
 	// (Updatable) Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
 	JavaMigrationTaskRequest *TaskScheduleTaskDetailsJavaMigrationTaskRequest `pulumi:"javaMigrationTaskRequest"`
 	// (Updatable) Details of the request to start JFR recordings. When the targets aren't specified, then all managed instances currently in the Fleet are selected.
@@ -3552,6 +3781,8 @@ type TaskScheduleTaskDetailsArgs struct {
 	CryptoTaskRequest TaskScheduleTaskDetailsCryptoTaskRequestPtrInput `pulumi:"cryptoTaskRequest"`
 	// (Updatable) Details of the request to start a Java migration analyses. The analyses requires the managed instance OCID, deployed application key, source JDK version, and target JDK version of each selected application.
 	DeployedApplicationMigrationTaskRequest TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestPtrInput `pulumi:"deployedApplicationMigrationTaskRequest"`
+	// (Updatable) Details of the request to start data export.
+	ExportDataTaskRequest TaskScheduleTaskDetailsExportDataTaskRequestPtrInput `pulumi:"exportDataTaskRequest"`
 	// (Updatable) Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
 	JavaMigrationTaskRequest TaskScheduleTaskDetailsJavaMigrationTaskRequestPtrInput `pulumi:"javaMigrationTaskRequest"`
 	// (Updatable) Details of the request to start JFR recordings. When the targets aren't specified, then all managed instances currently in the Fleet are selected.
@@ -3667,6 +3898,13 @@ func (o TaskScheduleTaskDetailsOutput) DeployedApplicationMigrationTaskRequest()
 	}).(TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestPtrOutput)
 }
 
+// (Updatable) Details of the request to start data export.
+func (o TaskScheduleTaskDetailsOutput) ExportDataTaskRequest() TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetails) *TaskScheduleTaskDetailsExportDataTaskRequest {
+		return v.ExportDataTaskRequest
+	}).(TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput)
+}
+
 // (Updatable) Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
 func (o TaskScheduleTaskDetailsOutput) JavaMigrationTaskRequest() TaskScheduleTaskDetailsJavaMigrationTaskRequestPtrOutput {
 	return o.ApplyT(func(v TaskScheduleTaskDetails) *TaskScheduleTaskDetailsJavaMigrationTaskRequest {
@@ -3767,6 +4005,16 @@ func (o TaskScheduleTaskDetailsPtrOutput) DeployedApplicationMigrationTaskReques
 		}
 		return v.DeployedApplicationMigrationTaskRequest
 	}).(TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestPtrOutput)
+}
+
+// (Updatable) Details of the request to start data export.
+func (o TaskScheduleTaskDetailsPtrOutput) ExportDataTaskRequest() TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetails) *TaskScheduleTaskDetailsExportDataTaskRequest {
+		if v == nil {
+			return nil
+		}
+		return v.ExportDataTaskRequest
+	}).(TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput)
 }
 
 // (Updatable) Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
@@ -4757,6 +5005,665 @@ func (o TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTargetArra
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTarget {
 		return vs[0].([]TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTarget)[vs[1].(int)]
 	}).(TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTargetOutput)
+}
+
+type TaskScheduleTaskDetailsExportDataTaskRequest struct {
+	// (Updatable) The name of the scheduled data export.
+	DisplayName *string `pulumi:"displayName"`
+	// (Updatable) Filters applied when exporting data
+	ExportDataFilters *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters `pulumi:"exportDataFilters"`
+	// (Updatable) The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+	ExportDuration *string `pulumi:"exportDuration"`
+	// (Updatable) Resource to export data associated from the fleets.
+	ExportResources *string `pulumi:"exportResources"`
+	// (Updatable) Acknowledgement for cross region target bucket configuration.
+	IsCrossRegionAcknowledged *bool `pulumi:"isCrossRegionAcknowledged"`
+	// (Updatable) The name of the bucket where data will be exported.
+	TargetBucketName *string `pulumi:"targetBucketName"`
+	// (Updatable) The namespace of the bucket where data will be exported.
+	TargetBucketNamespace *string `pulumi:"targetBucketNamespace"`
+	// (Updatable) The id of the region of the target bucket.
+	TargetBucketRegion *string `pulumi:"targetBucketRegion"`
+}
+
+// TaskScheduleTaskDetailsExportDataTaskRequestInput is an input type that accepts TaskScheduleTaskDetailsExportDataTaskRequestArgs and TaskScheduleTaskDetailsExportDataTaskRequestOutput values.
+// You can construct a concrete instance of `TaskScheduleTaskDetailsExportDataTaskRequestInput` via:
+//
+//	TaskScheduleTaskDetailsExportDataTaskRequestArgs{...}
+type TaskScheduleTaskDetailsExportDataTaskRequestInput interface {
+	pulumi.Input
+
+	ToTaskScheduleTaskDetailsExportDataTaskRequestOutput() TaskScheduleTaskDetailsExportDataTaskRequestOutput
+	ToTaskScheduleTaskDetailsExportDataTaskRequestOutputWithContext(context.Context) TaskScheduleTaskDetailsExportDataTaskRequestOutput
+}
+
+type TaskScheduleTaskDetailsExportDataTaskRequestArgs struct {
+	// (Updatable) The name of the scheduled data export.
+	DisplayName pulumi.StringPtrInput `pulumi:"displayName"`
+	// (Updatable) Filters applied when exporting data
+	ExportDataFilters TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrInput `pulumi:"exportDataFilters"`
+	// (Updatable) The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+	ExportDuration pulumi.StringPtrInput `pulumi:"exportDuration"`
+	// (Updatable) Resource to export data associated from the fleets.
+	ExportResources pulumi.StringPtrInput `pulumi:"exportResources"`
+	// (Updatable) Acknowledgement for cross region target bucket configuration.
+	IsCrossRegionAcknowledged pulumi.BoolPtrInput `pulumi:"isCrossRegionAcknowledged"`
+	// (Updatable) The name of the bucket where data will be exported.
+	TargetBucketName pulumi.StringPtrInput `pulumi:"targetBucketName"`
+	// (Updatable) The namespace of the bucket where data will be exported.
+	TargetBucketNamespace pulumi.StringPtrInput `pulumi:"targetBucketNamespace"`
+	// (Updatable) The id of the region of the target bucket.
+	TargetBucketRegion pulumi.StringPtrInput `pulumi:"targetBucketRegion"`
+}
+
+func (TaskScheduleTaskDetailsExportDataTaskRequestArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TaskScheduleTaskDetailsExportDataTaskRequest)(nil)).Elem()
+}
+
+func (i TaskScheduleTaskDetailsExportDataTaskRequestArgs) ToTaskScheduleTaskDetailsExportDataTaskRequestOutput() TaskScheduleTaskDetailsExportDataTaskRequestOutput {
+	return i.ToTaskScheduleTaskDetailsExportDataTaskRequestOutputWithContext(context.Background())
+}
+
+func (i TaskScheduleTaskDetailsExportDataTaskRequestArgs) ToTaskScheduleTaskDetailsExportDataTaskRequestOutputWithContext(ctx context.Context) TaskScheduleTaskDetailsExportDataTaskRequestOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TaskScheduleTaskDetailsExportDataTaskRequestOutput)
+}
+
+func (i TaskScheduleTaskDetailsExportDataTaskRequestArgs) ToTaskScheduleTaskDetailsExportDataTaskRequestPtrOutput() TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput {
+	return i.ToTaskScheduleTaskDetailsExportDataTaskRequestPtrOutputWithContext(context.Background())
+}
+
+func (i TaskScheduleTaskDetailsExportDataTaskRequestArgs) ToTaskScheduleTaskDetailsExportDataTaskRequestPtrOutputWithContext(ctx context.Context) TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TaskScheduleTaskDetailsExportDataTaskRequestOutput).ToTaskScheduleTaskDetailsExportDataTaskRequestPtrOutputWithContext(ctx)
+}
+
+// TaskScheduleTaskDetailsExportDataTaskRequestPtrInput is an input type that accepts TaskScheduleTaskDetailsExportDataTaskRequestArgs, TaskScheduleTaskDetailsExportDataTaskRequestPtr and TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput values.
+// You can construct a concrete instance of `TaskScheduleTaskDetailsExportDataTaskRequestPtrInput` via:
+//
+//	        TaskScheduleTaskDetailsExportDataTaskRequestArgs{...}
+//
+//	or:
+//
+//	        nil
+type TaskScheduleTaskDetailsExportDataTaskRequestPtrInput interface {
+	pulumi.Input
+
+	ToTaskScheduleTaskDetailsExportDataTaskRequestPtrOutput() TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput
+	ToTaskScheduleTaskDetailsExportDataTaskRequestPtrOutputWithContext(context.Context) TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput
+}
+
+type taskScheduleTaskDetailsExportDataTaskRequestPtrType TaskScheduleTaskDetailsExportDataTaskRequestArgs
+
+func TaskScheduleTaskDetailsExportDataTaskRequestPtr(v *TaskScheduleTaskDetailsExportDataTaskRequestArgs) TaskScheduleTaskDetailsExportDataTaskRequestPtrInput {
+	return (*taskScheduleTaskDetailsExportDataTaskRequestPtrType)(v)
+}
+
+func (*taskScheduleTaskDetailsExportDataTaskRequestPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TaskScheduleTaskDetailsExportDataTaskRequest)(nil)).Elem()
+}
+
+func (i *taskScheduleTaskDetailsExportDataTaskRequestPtrType) ToTaskScheduleTaskDetailsExportDataTaskRequestPtrOutput() TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput {
+	return i.ToTaskScheduleTaskDetailsExportDataTaskRequestPtrOutputWithContext(context.Background())
+}
+
+func (i *taskScheduleTaskDetailsExportDataTaskRequestPtrType) ToTaskScheduleTaskDetailsExportDataTaskRequestPtrOutputWithContext(ctx context.Context) TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput)
+}
+
+type TaskScheduleTaskDetailsExportDataTaskRequestOutput struct{ *pulumi.OutputState }
+
+func (TaskScheduleTaskDetailsExportDataTaskRequestOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TaskScheduleTaskDetailsExportDataTaskRequest)(nil)).Elem()
+}
+
+func (o TaskScheduleTaskDetailsExportDataTaskRequestOutput) ToTaskScheduleTaskDetailsExportDataTaskRequestOutput() TaskScheduleTaskDetailsExportDataTaskRequestOutput {
+	return o
+}
+
+func (o TaskScheduleTaskDetailsExportDataTaskRequestOutput) ToTaskScheduleTaskDetailsExportDataTaskRequestOutputWithContext(ctx context.Context) TaskScheduleTaskDetailsExportDataTaskRequestOutput {
+	return o
+}
+
+func (o TaskScheduleTaskDetailsExportDataTaskRequestOutput) ToTaskScheduleTaskDetailsExportDataTaskRequestPtrOutput() TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput {
+	return o.ToTaskScheduleTaskDetailsExportDataTaskRequestPtrOutputWithContext(context.Background())
+}
+
+func (o TaskScheduleTaskDetailsExportDataTaskRequestOutput) ToTaskScheduleTaskDetailsExportDataTaskRequestPtrOutputWithContext(ctx context.Context) TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TaskScheduleTaskDetailsExportDataTaskRequest) *TaskScheduleTaskDetailsExportDataTaskRequest {
+		return &v
+	}).(TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput)
+}
+
+// (Updatable) The name of the scheduled data export.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestOutput) DisplayName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequest) *string { return v.DisplayName }).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) Filters applied when exporting data
+func (o TaskScheduleTaskDetailsExportDataTaskRequestOutput) ExportDataFilters() TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequest) *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters {
+		return v.ExportDataFilters
+	}).(TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput)
+}
+
+// (Updatable) The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestOutput) ExportDuration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequest) *string { return v.ExportDuration }).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) Resource to export data associated from the fleets.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestOutput) ExportResources() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequest) *string { return v.ExportResources }).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) Acknowledgement for cross region target bucket configuration.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestOutput) IsCrossRegionAcknowledged() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequest) *bool { return v.IsCrossRegionAcknowledged }).(pulumi.BoolPtrOutput)
+}
+
+// (Updatable) The name of the bucket where data will be exported.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestOutput) TargetBucketName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequest) *string { return v.TargetBucketName }).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) The namespace of the bucket where data will be exported.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestOutput) TargetBucketNamespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequest) *string { return v.TargetBucketNamespace }).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) The id of the region of the target bucket.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestOutput) TargetBucketRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequest) *string { return v.TargetBucketRegion }).(pulumi.StringPtrOutput)
+}
+
+type TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput struct{ *pulumi.OutputState }
+
+func (TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TaskScheduleTaskDetailsExportDataTaskRequest)(nil)).Elem()
+}
+
+func (o TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput) ToTaskScheduleTaskDetailsExportDataTaskRequestPtrOutput() TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput {
+	return o
+}
+
+func (o TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput) ToTaskScheduleTaskDetailsExportDataTaskRequestPtrOutputWithContext(ctx context.Context) TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput {
+	return o
+}
+
+func (o TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput) Elem() TaskScheduleTaskDetailsExportDataTaskRequestOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequest) TaskScheduleTaskDetailsExportDataTaskRequest {
+		if v != nil {
+			return *v
+		}
+		var ret TaskScheduleTaskDetailsExportDataTaskRequest
+		return ret
+	}).(TaskScheduleTaskDetailsExportDataTaskRequestOutput)
+}
+
+// (Updatable) The name of the scheduled data export.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput) DisplayName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequest) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DisplayName
+	}).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) Filters applied when exporting data
+func (o TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput) ExportDataFilters() TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequest) *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters {
+		if v == nil {
+			return nil
+		}
+		return v.ExportDataFilters
+	}).(TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput)
+}
+
+// (Updatable) The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput) ExportDuration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequest) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExportDuration
+	}).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) Resource to export data associated from the fleets.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput) ExportResources() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequest) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExportResources
+	}).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) Acknowledgement for cross region target bucket configuration.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput) IsCrossRegionAcknowledged() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequest) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsCrossRegionAcknowledged
+	}).(pulumi.BoolPtrOutput)
+}
+
+// (Updatable) The name of the bucket where data will be exported.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput) TargetBucketName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequest) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TargetBucketName
+	}).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) The namespace of the bucket where data will be exported.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput) TargetBucketNamespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequest) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TargetBucketNamespace
+	}).(pulumi.StringPtrOutput)
+}
+
+// (Updatable) The id of the region of the target bucket.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput) TargetBucketRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequest) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TargetBucketRegion
+	}).(pulumi.StringPtrOutput)
+}
+
+type TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters struct {
+	// (Updatable) List of application labels to filter by exact match
+	ApplicationLabels []string `pulumi:"applicationLabels"`
+	// (Updatable) List of application names to filter by partial match
+	ApplicationNameContains []string `pulumi:"applicationNameContains"`
+	// (Updatable) List of application names to filter by exact match
+	ApplicationNameEqualTos []string `pulumi:"applicationNameEqualTos"`
+	// (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreGreaterThan *float64 `pulumi:"cvssScoreGreaterThan"`
+	// (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreLessThan *float64 `pulumi:"cvssScoreLessThan"`
+	// (Updatable) List of Java major versions to filter by
+	JavaMajorVersions []string `pulumi:"javaMajorVersions"`
+	// (Updatable) List of Java vendors to filter by
+	JavaVendors []string `pulumi:"javaVendors"`
+	// (Updatable) List of Java versions to filter by
+	JavaVersions []string `pulumi:"javaVersions"`
+	// (Updatable) List of library names to filter by partial match
+	LibraryNameContains []string `pulumi:"libraryNameContains"`
+	// (Updatable) List of library names to filter by exact match
+	LibraryNameEqualTos []string `pulumi:"libraryNameEqualTos"`
+	// (Updatable) The security statuses of the Java Runtime
+	SecurityStatuses []string `pulumi:"securityStatuses"`
+	// (Updatable) List of vulnerability keys to filter by partial match
+	VulnerabilityKeyContains []string `pulumi:"vulnerabilityKeyContains"`
+	// (Updatable) List of vulnerability keys to filter by exact match
+	VulnerabilityKeyEqualTos []string `pulumi:"vulnerabilityKeyEqualTos"`
+}
+
+// TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersInput is an input type that accepts TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs and TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput values.
+// You can construct a concrete instance of `TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersInput` via:
+//
+//	TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs{...}
+type TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersInput interface {
+	pulumi.Input
+
+	ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput() TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput
+	ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutputWithContext(context.Context) TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput
+}
+
+type TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs struct {
+	// (Updatable) List of application labels to filter by exact match
+	ApplicationLabels pulumi.StringArrayInput `pulumi:"applicationLabels"`
+	// (Updatable) List of application names to filter by partial match
+	ApplicationNameContains pulumi.StringArrayInput `pulumi:"applicationNameContains"`
+	// (Updatable) List of application names to filter by exact match
+	ApplicationNameEqualTos pulumi.StringArrayInput `pulumi:"applicationNameEqualTos"`
+	// (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreGreaterThan pulumi.Float64PtrInput `pulumi:"cvssScoreGreaterThan"`
+	// (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreLessThan pulumi.Float64PtrInput `pulumi:"cvssScoreLessThan"`
+	// (Updatable) List of Java major versions to filter by
+	JavaMajorVersions pulumi.StringArrayInput `pulumi:"javaMajorVersions"`
+	// (Updatable) List of Java vendors to filter by
+	JavaVendors pulumi.StringArrayInput `pulumi:"javaVendors"`
+	// (Updatable) List of Java versions to filter by
+	JavaVersions pulumi.StringArrayInput `pulumi:"javaVersions"`
+	// (Updatable) List of library names to filter by partial match
+	LibraryNameContains pulumi.StringArrayInput `pulumi:"libraryNameContains"`
+	// (Updatable) List of library names to filter by exact match
+	LibraryNameEqualTos pulumi.StringArrayInput `pulumi:"libraryNameEqualTos"`
+	// (Updatable) The security statuses of the Java Runtime
+	SecurityStatuses pulumi.StringArrayInput `pulumi:"securityStatuses"`
+	// (Updatable) List of vulnerability keys to filter by partial match
+	VulnerabilityKeyContains pulumi.StringArrayInput `pulumi:"vulnerabilityKeyContains"`
+	// (Updatable) List of vulnerability keys to filter by exact match
+	VulnerabilityKeyEqualTos pulumi.StringArrayInput `pulumi:"vulnerabilityKeyEqualTos"`
+}
+
+func (TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters)(nil)).Elem()
+}
+
+func (i TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs) ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput() TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput {
+	return i.ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutputWithContext(context.Background())
+}
+
+func (i TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs) ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutputWithContext(ctx context.Context) TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput)
+}
+
+func (i TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs) ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput() TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput {
+	return i.ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutputWithContext(context.Background())
+}
+
+func (i TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs) ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutputWithContext(ctx context.Context) TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput).ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutputWithContext(ctx)
+}
+
+// TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrInput is an input type that accepts TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs, TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtr and TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput values.
+// You can construct a concrete instance of `TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrInput` via:
+//
+//	        TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs{...}
+//
+//	or:
+//
+//	        nil
+type TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrInput interface {
+	pulumi.Input
+
+	ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput() TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput
+	ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutputWithContext(context.Context) TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput
+}
+
+type taskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrType TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs
+
+func TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtr(v *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs) TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrInput {
+	return (*taskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrType)(v)
+}
+
+func (*taskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters)(nil)).Elem()
+}
+
+func (i *taskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrType) ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput() TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput {
+	return i.ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutputWithContext(context.Background())
+}
+
+func (i *taskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrType) ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutputWithContext(ctx context.Context) TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput)
+}
+
+type TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput struct{ *pulumi.OutputState }
+
+func (TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters)(nil)).Elem()
+}
+
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput() TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput {
+	return o
+}
+
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutputWithContext(ctx context.Context) TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput {
+	return o
+}
+
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput() TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput {
+	return o.ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutputWithContext(context.Background())
+}
+
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutputWithContext(ctx context.Context) TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters {
+		return &v
+	}).(TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput)
+}
+
+// (Updatable) List of application labels to filter by exact match
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) ApplicationLabels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		return v.ApplicationLabels
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of application names to filter by partial match
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) ApplicationNameContains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		return v.ApplicationNameContains
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of application names to filter by exact match
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) ApplicationNameEqualTos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		return v.ApplicationNameEqualTos
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) CvssScoreGreaterThan() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) *float64 {
+		return v.CvssScoreGreaterThan
+	}).(pulumi.Float64PtrOutput)
+}
+
+// (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) CvssScoreLessThan() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) *float64 {
+		return v.CvssScoreLessThan
+	}).(pulumi.Float64PtrOutput)
+}
+
+// (Updatable) List of Java major versions to filter by
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) JavaMajorVersions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		return v.JavaMajorVersions
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of Java vendors to filter by
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) JavaVendors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string { return v.JavaVendors }).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of Java versions to filter by
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) JavaVersions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string { return v.JavaVersions }).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of library names to filter by partial match
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) LibraryNameContains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		return v.LibraryNameContains
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of library names to filter by exact match
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) LibraryNameEqualTos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		return v.LibraryNameEqualTos
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) The security statuses of the Java Runtime
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) SecurityStatuses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		return v.SecurityStatuses
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of vulnerability keys to filter by partial match
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) VulnerabilityKeyContains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		return v.VulnerabilityKeyContains
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of vulnerability keys to filter by exact match
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput) VulnerabilityKeyEqualTos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		return v.VulnerabilityKeyEqualTos
+	}).(pulumi.StringArrayOutput)
+}
+
+type TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput struct{ *pulumi.OutputState }
+
+func (TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters)(nil)).Elem()
+}
+
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput() TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput {
+	return o
+}
+
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) ToTaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutputWithContext(ctx context.Context) TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput {
+	return o
+}
+
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) Elem() TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters {
+		if v != nil {
+			return *v
+		}
+		var ret TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters
+		return ret
+	}).(TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput)
+}
+
+// (Updatable) List of application labels to filter by exact match
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) ApplicationLabels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ApplicationLabels
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of application names to filter by partial match
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) ApplicationNameContains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ApplicationNameContains
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of application names to filter by exact match
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) ApplicationNameEqualTos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ApplicationNameEqualTos
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) CvssScoreGreaterThan() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.CvssScoreGreaterThan
+	}).(pulumi.Float64PtrOutput)
+}
+
+// (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) CvssScoreLessThan() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.CvssScoreLessThan
+	}).(pulumi.Float64PtrOutput)
+}
+
+// (Updatable) List of Java major versions to filter by
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) JavaMajorVersions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		if v == nil {
+			return nil
+		}
+		return v.JavaMajorVersions
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of Java vendors to filter by
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) JavaVendors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		if v == nil {
+			return nil
+		}
+		return v.JavaVendors
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of Java versions to filter by
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) JavaVersions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		if v == nil {
+			return nil
+		}
+		return v.JavaVersions
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of library names to filter by partial match
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) LibraryNameContains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		if v == nil {
+			return nil
+		}
+		return v.LibraryNameContains
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of library names to filter by exact match
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) LibraryNameEqualTos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		if v == nil {
+			return nil
+		}
+		return v.LibraryNameEqualTos
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) The security statuses of the Java Runtime
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) SecurityStatuses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		if v == nil {
+			return nil
+		}
+		return v.SecurityStatuses
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of vulnerability keys to filter by partial match
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) VulnerabilityKeyContains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		if v == nil {
+			return nil
+		}
+		return v.VulnerabilityKeyContains
+	}).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) List of vulnerability keys to filter by exact match
+func (o TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput) VulnerabilityKeyEqualTos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters) []string {
+		if v == nil {
+			return nil
+		}
+		return v.VulnerabilityKeyEqualTos
+	}).(pulumi.StringArrayOutput)
 }
 
 type TaskScheduleTaskDetailsJavaMigrationTaskRequest struct {
@@ -6419,7 +7326,7 @@ type GetAgentInstallersAgentInstallerCollectionItem struct {
 	JavaVersion string `pulumi:"javaVersion"`
 	// The OS family for the agent installer.
 	OsFamily string `pulumi:"osFamily"`
-	// The package type (typically the file extension) of the agent software included in the installer.
+	// Deprecated. The package type (typically the file extension) of the agent software included in the installer.
 	PackageType string `pulumi:"packageType"`
 	// The platform architecture for the agent installer.
 	PlatformArchitecture string `pulumi:"platformArchitecture"`
@@ -6453,7 +7360,7 @@ type GetAgentInstallersAgentInstallerCollectionItemArgs struct {
 	JavaVersion pulumi.StringInput `pulumi:"javaVersion"`
 	// The OS family for the agent installer.
 	OsFamily pulumi.StringInput `pulumi:"osFamily"`
-	// The package type (typically the file extension) of the agent software included in the installer.
+	// Deprecated. The package type (typically the file extension) of the agent software included in the installer.
 	PackageType pulumi.StringInput `pulumi:"packageType"`
 	// The platform architecture for the agent installer.
 	PlatformArchitecture pulumi.StringInput `pulumi:"platformArchitecture"`
@@ -6547,7 +7454,7 @@ func (o GetAgentInstallersAgentInstallerCollectionItemOutput) OsFamily() pulumi.
 	return o.ApplyT(func(v GetAgentInstallersAgentInstallerCollectionItem) string { return v.OsFamily }).(pulumi.StringOutput)
 }
 
-// The package type (typically the file extension) of the agent software included in the installer.
+// Deprecated. The package type (typically the file extension) of the agent software included in the installer.
 func (o GetAgentInstallersAgentInstallerCollectionItemOutput) PackageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAgentInstallersAgentInstallerCollectionItem) string { return v.PackageType }).(pulumi.StringOutput)
 }
@@ -7642,7 +8549,7 @@ type GetFleetAdvancedFeatureConfigurationLcmPostInstallationAction struct {
 	DisabledTlsVersions []string `pulumi:"disabledTlsVersions"`
 	// Sets the logging level in logging.properties file.
 	GlobalLoggingLevel string `pulumi:"globalLoggingLevel"`
-	// test
+	// Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
 	MinimumKeySizeSettings []GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSetting `pulumi:"minimumKeySizeSettings"`
 	// List of proxy properties to be configured in net.properties file.
 	Proxies []GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionProxy `pulumi:"proxies"`
@@ -7670,7 +8577,7 @@ type GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionArgs struct {
 	DisabledTlsVersions pulumi.StringArrayInput `pulumi:"disabledTlsVersions"`
 	// Sets the logging level in logging.properties file.
 	GlobalLoggingLevel pulumi.StringInput `pulumi:"globalLoggingLevel"`
-	// test
+	// Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
 	MinimumKeySizeSettings GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingArrayInput `pulumi:"minimumKeySizeSettings"`
 	// List of proxy properties to be configured in net.properties file.
 	Proxies GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionProxyArrayInput `pulumi:"proxies"`
@@ -7750,7 +8657,7 @@ func (o GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionOutput) Glo
 	}).(pulumi.StringOutput)
 }
 
-// test
+// Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
 func (o GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionOutput) MinimumKeySizeSettings() GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingArrayOutput {
 	return o.ApplyT(func(v GetFleetAdvancedFeatureConfigurationLcmPostInstallationAction) []GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSetting {
 		return v.MinimumKeySizeSettings
@@ -7800,11 +8707,11 @@ type GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySize
 	Certpaths []GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingCertpath `pulumi:"certpaths"`
 	// Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
 	// * Changing minimum key length for RSA signed jars
-	// * Changing minimum key length for EC
 	// * Changing minimum key length for DSA
 	Jars []GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingJar `pulumi:"jars"`
 	// Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
 	// * Changing minimum key length for Diffie-Hellman
+	// * Changing minimum key length for EC
 	Tls []GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingTl `pulumi:"tls"`
 }
 
@@ -7827,11 +8734,11 @@ type GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySize
 	Certpaths GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingCertpathArrayInput `pulumi:"certpaths"`
 	// Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
 	// * Changing minimum key length for RSA signed jars
-	// * Changing minimum key length for EC
 	// * Changing minimum key length for DSA
 	Jars GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingJarArrayInput `pulumi:"jars"`
 	// Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
 	// * Changing minimum key length for Diffie-Hellman
+	// * Changing minimum key length for EC
 	Tls GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingTlArrayInput `pulumi:"tls"`
 }
 
@@ -7898,7 +8805,6 @@ func (o GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeyS
 
 // Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
 // * Changing minimum key length for RSA signed jars
-// * Changing minimum key length for EC
 // * Changing minimum key length for DSA
 func (o GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingOutput) Jars() GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingJarArrayOutput {
 	return o.ApplyT(func(v GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSetting) []GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingJar {
@@ -7908,6 +8814,7 @@ func (o GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeyS
 
 // Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
 // * Changing minimum key length for Diffie-Hellman
+// * Changing minimum key length for EC
 func (o GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingOutput) Tls() GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingTlArrayOutput {
 	return o.ApplyT(func(v GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSetting) []GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingTl {
 		return v.Tls
@@ -9750,7 +10657,7 @@ type GetFleetCryptoAnalysisResultsCryptoAnalysisResultCollectionItem struct {
 	TimeStarted string `pulumi:"timeStarted"`
 	// Total number of events in the analysis.
 	TotalEventCount int `pulumi:"totalEventCount"`
-	// The OCID of the work request to start the analysis.
+	// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
 	WorkRequestId string `pulumi:"workRequestId"`
 }
 
@@ -9802,7 +10709,7 @@ type GetFleetCryptoAnalysisResultsCryptoAnalysisResultCollectionItemArgs struct 
 	TimeStarted pulumi.StringInput `pulumi:"timeStarted"`
 	// Total number of events in the analysis.
 	TotalEventCount pulumi.IntInput `pulumi:"totalEventCount"`
-	// The OCID of the work request to start the analysis.
+	// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
 	WorkRequestId pulumi.StringInput `pulumi:"workRequestId"`
 }
 
@@ -9959,7 +10866,7 @@ func (o GetFleetCryptoAnalysisResultsCryptoAnalysisResultCollectionItemOutput) T
 	return o.ApplyT(func(v GetFleetCryptoAnalysisResultsCryptoAnalysisResultCollectionItem) int { return v.TotalEventCount }).(pulumi.IntOutput)
 }
 
-// The OCID of the work request to start the analysis.
+// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
 func (o GetFleetCryptoAnalysisResultsCryptoAnalysisResultCollectionItemOutput) WorkRequestId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFleetCryptoAnalysisResultsCryptoAnalysisResultCollectionItem) string { return v.WorkRequestId }).(pulumi.StringOutput)
 }
@@ -11665,18 +12572,32 @@ func (o GetFleetErrorsFleetErrorCollectionItemErrorArrayOutput) Index(i pulumi.I
 }
 
 type GetFleetExportSettingExportDataFilter struct {
+	// List of application labels to filter by exact match
+	ApplicationLabels []string `pulumi:"applicationLabels"`
 	// List of application names to filter by partial match
 	ApplicationNameContains []string `pulumi:"applicationNameContains"`
 	// List of application names to filter by exact match
 	ApplicationNameEqualTos []string `pulumi:"applicationNameEqualTos"`
+	// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreGreaterThan float64 `pulumi:"cvssScoreGreaterThan"`
+	// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreLessThan float64 `pulumi:"cvssScoreLessThan"`
 	// List of Java major versions to filter by
 	JavaMajorVersions []string `pulumi:"javaMajorVersions"`
 	// List of Java vendors to filter by
 	JavaVendors []string `pulumi:"javaVendors"`
 	// List of Java versions to filter by
 	JavaVersions []string `pulumi:"javaVersions"`
+	// List of library names to filter by partial match
+	LibraryNameContains []string `pulumi:"libraryNameContains"`
+	// List of library names to filter by exact match
+	LibraryNameEqualTos []string `pulumi:"libraryNameEqualTos"`
 	// The security statuses of the Java Runtime
 	SecurityStatuses []string `pulumi:"securityStatuses"`
+	// List of vulnerability keys to filter by partial match
+	VulnerabilityKeyContains []string `pulumi:"vulnerabilityKeyContains"`
+	// List of vulnerability keys to filter by exact match
+	VulnerabilityKeyEqualTos []string `pulumi:"vulnerabilityKeyEqualTos"`
 }
 
 // GetFleetExportSettingExportDataFilterInput is an input type that accepts GetFleetExportSettingExportDataFilterArgs and GetFleetExportSettingExportDataFilterOutput values.
@@ -11691,18 +12612,32 @@ type GetFleetExportSettingExportDataFilterInput interface {
 }
 
 type GetFleetExportSettingExportDataFilterArgs struct {
+	// List of application labels to filter by exact match
+	ApplicationLabels pulumi.StringArrayInput `pulumi:"applicationLabels"`
 	// List of application names to filter by partial match
 	ApplicationNameContains pulumi.StringArrayInput `pulumi:"applicationNameContains"`
 	// List of application names to filter by exact match
 	ApplicationNameEqualTos pulumi.StringArrayInput `pulumi:"applicationNameEqualTos"`
+	// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreGreaterThan pulumi.Float64Input `pulumi:"cvssScoreGreaterThan"`
+	// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreLessThan pulumi.Float64Input `pulumi:"cvssScoreLessThan"`
 	// List of Java major versions to filter by
 	JavaMajorVersions pulumi.StringArrayInput `pulumi:"javaMajorVersions"`
 	// List of Java vendors to filter by
 	JavaVendors pulumi.StringArrayInput `pulumi:"javaVendors"`
 	// List of Java versions to filter by
 	JavaVersions pulumi.StringArrayInput `pulumi:"javaVersions"`
+	// List of library names to filter by partial match
+	LibraryNameContains pulumi.StringArrayInput `pulumi:"libraryNameContains"`
+	// List of library names to filter by exact match
+	LibraryNameEqualTos pulumi.StringArrayInput `pulumi:"libraryNameEqualTos"`
 	// The security statuses of the Java Runtime
 	SecurityStatuses pulumi.StringArrayInput `pulumi:"securityStatuses"`
+	// List of vulnerability keys to filter by partial match
+	VulnerabilityKeyContains pulumi.StringArrayInput `pulumi:"vulnerabilityKeyContains"`
+	// List of vulnerability keys to filter by exact match
+	VulnerabilityKeyEqualTos pulumi.StringArrayInput `pulumi:"vulnerabilityKeyEqualTos"`
 }
 
 func (GetFleetExportSettingExportDataFilterArgs) ElementType() reflect.Type {
@@ -11756,6 +12691,11 @@ func (o GetFleetExportSettingExportDataFilterOutput) ToGetFleetExportSettingExpo
 	return o
 }
 
+// List of application labels to filter by exact match
+func (o GetFleetExportSettingExportDataFilterOutput) ApplicationLabels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetFleetExportSettingExportDataFilter) []string { return v.ApplicationLabels }).(pulumi.StringArrayOutput)
+}
+
 // List of application names to filter by partial match
 func (o GetFleetExportSettingExportDataFilterOutput) ApplicationNameContains() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFleetExportSettingExportDataFilter) []string { return v.ApplicationNameContains }).(pulumi.StringArrayOutput)
@@ -11764,6 +12704,16 @@ func (o GetFleetExportSettingExportDataFilterOutput) ApplicationNameContains() p
 // List of application names to filter by exact match
 func (o GetFleetExportSettingExportDataFilterOutput) ApplicationNameEqualTos() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFleetExportSettingExportDataFilter) []string { return v.ApplicationNameEqualTos }).(pulumi.StringArrayOutput)
+}
+
+// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+func (o GetFleetExportSettingExportDataFilterOutput) CvssScoreGreaterThan() pulumi.Float64Output {
+	return o.ApplyT(func(v GetFleetExportSettingExportDataFilter) float64 { return v.CvssScoreGreaterThan }).(pulumi.Float64Output)
+}
+
+// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+func (o GetFleetExportSettingExportDataFilterOutput) CvssScoreLessThan() pulumi.Float64Output {
+	return o.ApplyT(func(v GetFleetExportSettingExportDataFilter) float64 { return v.CvssScoreLessThan }).(pulumi.Float64Output)
 }
 
 // List of Java major versions to filter by
@@ -11781,9 +12731,29 @@ func (o GetFleetExportSettingExportDataFilterOutput) JavaVersions() pulumi.Strin
 	return o.ApplyT(func(v GetFleetExportSettingExportDataFilter) []string { return v.JavaVersions }).(pulumi.StringArrayOutput)
 }
 
+// List of library names to filter by partial match
+func (o GetFleetExportSettingExportDataFilterOutput) LibraryNameContains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetFleetExportSettingExportDataFilter) []string { return v.LibraryNameContains }).(pulumi.StringArrayOutput)
+}
+
+// List of library names to filter by exact match
+func (o GetFleetExportSettingExportDataFilterOutput) LibraryNameEqualTos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetFleetExportSettingExportDataFilter) []string { return v.LibraryNameEqualTos }).(pulumi.StringArrayOutput)
+}
+
 // The security statuses of the Java Runtime
 func (o GetFleetExportSettingExportDataFilterOutput) SecurityStatuses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetFleetExportSettingExportDataFilter) []string { return v.SecurityStatuses }).(pulumi.StringArrayOutput)
+}
+
+// List of vulnerability keys to filter by partial match
+func (o GetFleetExportSettingExportDataFilterOutput) VulnerabilityKeyContains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetFleetExportSettingExportDataFilter) []string { return v.VulnerabilityKeyContains }).(pulumi.StringArrayOutput)
+}
+
+// List of vulnerability keys to filter by exact match
+func (o GetFleetExportSettingExportDataFilterOutput) VulnerabilityKeyEqualTos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetFleetExportSettingExportDataFilter) []string { return v.VulnerabilityKeyEqualTos }).(pulumi.StringArrayOutput)
 }
 
 type GetFleetExportSettingExportDataFilterArrayOutput struct{ *pulumi.OutputState }
@@ -12147,7 +13117,7 @@ type GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionIt
 	TargetJdkVersion string `pulumi:"targetJdkVersion"`
 	// The time the result is compiled.
 	TimeCreated string `pulumi:"timeCreated"`
-	// The OCID of the work request of this analysis.
+	// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
 	WorkRequestId string `pulumi:"workRequestId"`
 }
 
@@ -12195,7 +13165,7 @@ type GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionIt
 	TargetJdkVersion pulumi.StringInput `pulumi:"targetJdkVersion"`
 	// The time the result is compiled.
 	TimeCreated pulumi.StringInput `pulumi:"timeCreated"`
-	// The OCID of the work request of this analysis.
+	// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
 	WorkRequestId pulumi.StringInput `pulumi:"workRequestId"`
 }
 
@@ -12362,7 +13332,7 @@ func (o GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectio
 	}).(pulumi.StringOutput)
 }
 
-// The OCID of the work request of this analysis.
+// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
 func (o GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionItemOutput) WorkRequestId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionItem) string {
 		return v.WorkRequestId
@@ -12387,6 +13357,815 @@ func (o GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectio
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionItem {
 		return vs[0].([]GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionItem)[vs[1].(int)]
 	}).(GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionItemOutput)
+}
+
+type GetFleetLabelRuleSet struct {
+	// The rules that must be satisfied within the rule set.
+	Rules []GetFleetLabelRuleSetRule `pulumi:"rules"`
+}
+
+// GetFleetLabelRuleSetInput is an input type that accepts GetFleetLabelRuleSetArgs and GetFleetLabelRuleSetOutput values.
+// You can construct a concrete instance of `GetFleetLabelRuleSetInput` via:
+//
+//	GetFleetLabelRuleSetArgs{...}
+type GetFleetLabelRuleSetInput interface {
+	pulumi.Input
+
+	ToGetFleetLabelRuleSetOutput() GetFleetLabelRuleSetOutput
+	ToGetFleetLabelRuleSetOutputWithContext(context.Context) GetFleetLabelRuleSetOutput
+}
+
+type GetFleetLabelRuleSetArgs struct {
+	// The rules that must be satisfied within the rule set.
+	Rules GetFleetLabelRuleSetRuleArrayInput `pulumi:"rules"`
+}
+
+func (GetFleetLabelRuleSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetLabelRuleSet)(nil)).Elem()
+}
+
+func (i GetFleetLabelRuleSetArgs) ToGetFleetLabelRuleSetOutput() GetFleetLabelRuleSetOutput {
+	return i.ToGetFleetLabelRuleSetOutputWithContext(context.Background())
+}
+
+func (i GetFleetLabelRuleSetArgs) ToGetFleetLabelRuleSetOutputWithContext(ctx context.Context) GetFleetLabelRuleSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetLabelRuleSetOutput)
+}
+
+// GetFleetLabelRuleSetArrayInput is an input type that accepts GetFleetLabelRuleSetArray and GetFleetLabelRuleSetArrayOutput values.
+// You can construct a concrete instance of `GetFleetLabelRuleSetArrayInput` via:
+//
+//	GetFleetLabelRuleSetArray{ GetFleetLabelRuleSetArgs{...} }
+type GetFleetLabelRuleSetArrayInput interface {
+	pulumi.Input
+
+	ToGetFleetLabelRuleSetArrayOutput() GetFleetLabelRuleSetArrayOutput
+	ToGetFleetLabelRuleSetArrayOutputWithContext(context.Context) GetFleetLabelRuleSetArrayOutput
+}
+
+type GetFleetLabelRuleSetArray []GetFleetLabelRuleSetInput
+
+func (GetFleetLabelRuleSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetLabelRuleSet)(nil)).Elem()
+}
+
+func (i GetFleetLabelRuleSetArray) ToGetFleetLabelRuleSetArrayOutput() GetFleetLabelRuleSetArrayOutput {
+	return i.ToGetFleetLabelRuleSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetFleetLabelRuleSetArray) ToGetFleetLabelRuleSetArrayOutputWithContext(ctx context.Context) GetFleetLabelRuleSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetLabelRuleSetArrayOutput)
+}
+
+type GetFleetLabelRuleSetOutput struct{ *pulumi.OutputState }
+
+func (GetFleetLabelRuleSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetLabelRuleSet)(nil)).Elem()
+}
+
+func (o GetFleetLabelRuleSetOutput) ToGetFleetLabelRuleSetOutput() GetFleetLabelRuleSetOutput {
+	return o
+}
+
+func (o GetFleetLabelRuleSetOutput) ToGetFleetLabelRuleSetOutputWithContext(ctx context.Context) GetFleetLabelRuleSetOutput {
+	return o
+}
+
+// The rules that must be satisfied within the rule set.
+func (o GetFleetLabelRuleSetOutput) Rules() GetFleetLabelRuleSetRuleArrayOutput {
+	return o.ApplyT(func(v GetFleetLabelRuleSet) []GetFleetLabelRuleSetRule { return v.Rules }).(GetFleetLabelRuleSetRuleArrayOutput)
+}
+
+type GetFleetLabelRuleSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetFleetLabelRuleSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetLabelRuleSet)(nil)).Elem()
+}
+
+func (o GetFleetLabelRuleSetArrayOutput) ToGetFleetLabelRuleSetArrayOutput() GetFleetLabelRuleSetArrayOutput {
+	return o
+}
+
+func (o GetFleetLabelRuleSetArrayOutput) ToGetFleetLabelRuleSetArrayOutputWithContext(ctx context.Context) GetFleetLabelRuleSetArrayOutput {
+	return o
+}
+
+func (o GetFleetLabelRuleSetArrayOutput) Index(i pulumi.IntInput) GetFleetLabelRuleSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetFleetLabelRuleSet {
+		return vs[0].([]GetFleetLabelRuleSet)[vs[1].(int)]
+	}).(GetFleetLabelRuleSetOutput)
+}
+
+type GetFleetLabelRuleSetRule struct {
+	// The application attribute used by the rule.
+	Attribute string `pulumi:"attribute"`
+	// The operator used by the rule. `GLOB` supports the following wildcards:
+	// * `*` matches one or more characters.
+	// * `?` matches exactly one character.
+	Operator string `pulumi:"operator"`
+	// The value compared by the rule.
+	Value string `pulumi:"value"`
+}
+
+// GetFleetLabelRuleSetRuleInput is an input type that accepts GetFleetLabelRuleSetRuleArgs and GetFleetLabelRuleSetRuleOutput values.
+// You can construct a concrete instance of `GetFleetLabelRuleSetRuleInput` via:
+//
+//	GetFleetLabelRuleSetRuleArgs{...}
+type GetFleetLabelRuleSetRuleInput interface {
+	pulumi.Input
+
+	ToGetFleetLabelRuleSetRuleOutput() GetFleetLabelRuleSetRuleOutput
+	ToGetFleetLabelRuleSetRuleOutputWithContext(context.Context) GetFleetLabelRuleSetRuleOutput
+}
+
+type GetFleetLabelRuleSetRuleArgs struct {
+	// The application attribute used by the rule.
+	Attribute pulumi.StringInput `pulumi:"attribute"`
+	// The operator used by the rule. `GLOB` supports the following wildcards:
+	// * `*` matches one or more characters.
+	// * `?` matches exactly one character.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// The value compared by the rule.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetFleetLabelRuleSetRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetLabelRuleSetRule)(nil)).Elem()
+}
+
+func (i GetFleetLabelRuleSetRuleArgs) ToGetFleetLabelRuleSetRuleOutput() GetFleetLabelRuleSetRuleOutput {
+	return i.ToGetFleetLabelRuleSetRuleOutputWithContext(context.Background())
+}
+
+func (i GetFleetLabelRuleSetRuleArgs) ToGetFleetLabelRuleSetRuleOutputWithContext(ctx context.Context) GetFleetLabelRuleSetRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetLabelRuleSetRuleOutput)
+}
+
+// GetFleetLabelRuleSetRuleArrayInput is an input type that accepts GetFleetLabelRuleSetRuleArray and GetFleetLabelRuleSetRuleArrayOutput values.
+// You can construct a concrete instance of `GetFleetLabelRuleSetRuleArrayInput` via:
+//
+//	GetFleetLabelRuleSetRuleArray{ GetFleetLabelRuleSetRuleArgs{...} }
+type GetFleetLabelRuleSetRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetFleetLabelRuleSetRuleArrayOutput() GetFleetLabelRuleSetRuleArrayOutput
+	ToGetFleetLabelRuleSetRuleArrayOutputWithContext(context.Context) GetFleetLabelRuleSetRuleArrayOutput
+}
+
+type GetFleetLabelRuleSetRuleArray []GetFleetLabelRuleSetRuleInput
+
+func (GetFleetLabelRuleSetRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetLabelRuleSetRule)(nil)).Elem()
+}
+
+func (i GetFleetLabelRuleSetRuleArray) ToGetFleetLabelRuleSetRuleArrayOutput() GetFleetLabelRuleSetRuleArrayOutput {
+	return i.ToGetFleetLabelRuleSetRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetFleetLabelRuleSetRuleArray) ToGetFleetLabelRuleSetRuleArrayOutputWithContext(ctx context.Context) GetFleetLabelRuleSetRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetLabelRuleSetRuleArrayOutput)
+}
+
+type GetFleetLabelRuleSetRuleOutput struct{ *pulumi.OutputState }
+
+func (GetFleetLabelRuleSetRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetLabelRuleSetRule)(nil)).Elem()
+}
+
+func (o GetFleetLabelRuleSetRuleOutput) ToGetFleetLabelRuleSetRuleOutput() GetFleetLabelRuleSetRuleOutput {
+	return o
+}
+
+func (o GetFleetLabelRuleSetRuleOutput) ToGetFleetLabelRuleSetRuleOutputWithContext(ctx context.Context) GetFleetLabelRuleSetRuleOutput {
+	return o
+}
+
+// The application attribute used by the rule.
+func (o GetFleetLabelRuleSetRuleOutput) Attribute() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetLabelRuleSetRule) string { return v.Attribute }).(pulumi.StringOutput)
+}
+
+// The operator used by the rule. `GLOB` supports the following wildcards:
+// * `*` matches one or more characters.
+// * `?` matches exactly one character.
+func (o GetFleetLabelRuleSetRuleOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetLabelRuleSetRule) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// The value compared by the rule.
+func (o GetFleetLabelRuleSetRuleOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetLabelRuleSetRule) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetFleetLabelRuleSetRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetFleetLabelRuleSetRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetLabelRuleSetRule)(nil)).Elem()
+}
+
+func (o GetFleetLabelRuleSetRuleArrayOutput) ToGetFleetLabelRuleSetRuleArrayOutput() GetFleetLabelRuleSetRuleArrayOutput {
+	return o
+}
+
+func (o GetFleetLabelRuleSetRuleArrayOutput) ToGetFleetLabelRuleSetRuleArrayOutputWithContext(ctx context.Context) GetFleetLabelRuleSetRuleArrayOutput {
+	return o
+}
+
+func (o GetFleetLabelRuleSetRuleArrayOutput) Index(i pulumi.IntInput) GetFleetLabelRuleSetRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetFleetLabelRuleSetRule {
+		return vs[0].([]GetFleetLabelRuleSetRule)[vs[1].(int)]
+	}).(GetFleetLabelRuleSetRuleOutput)
+}
+
+type GetFleetLabelsFilter struct {
+	Name   string   `pulumi:"name"`
+	Regex  *bool    `pulumi:"regex"`
+	Values []string `pulumi:"values"`
+}
+
+// GetFleetLabelsFilterInput is an input type that accepts GetFleetLabelsFilterArgs and GetFleetLabelsFilterOutput values.
+// You can construct a concrete instance of `GetFleetLabelsFilterInput` via:
+//
+//	GetFleetLabelsFilterArgs{...}
+type GetFleetLabelsFilterInput interface {
+	pulumi.Input
+
+	ToGetFleetLabelsFilterOutput() GetFleetLabelsFilterOutput
+	ToGetFleetLabelsFilterOutputWithContext(context.Context) GetFleetLabelsFilterOutput
+}
+
+type GetFleetLabelsFilterArgs struct {
+	Name   pulumi.StringInput      `pulumi:"name"`
+	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetFleetLabelsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetLabelsFilter)(nil)).Elem()
+}
+
+func (i GetFleetLabelsFilterArgs) ToGetFleetLabelsFilterOutput() GetFleetLabelsFilterOutput {
+	return i.ToGetFleetLabelsFilterOutputWithContext(context.Background())
+}
+
+func (i GetFleetLabelsFilterArgs) ToGetFleetLabelsFilterOutputWithContext(ctx context.Context) GetFleetLabelsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetLabelsFilterOutput)
+}
+
+// GetFleetLabelsFilterArrayInput is an input type that accepts GetFleetLabelsFilterArray and GetFleetLabelsFilterArrayOutput values.
+// You can construct a concrete instance of `GetFleetLabelsFilterArrayInput` via:
+//
+//	GetFleetLabelsFilterArray{ GetFleetLabelsFilterArgs{...} }
+type GetFleetLabelsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetFleetLabelsFilterArrayOutput() GetFleetLabelsFilterArrayOutput
+	ToGetFleetLabelsFilterArrayOutputWithContext(context.Context) GetFleetLabelsFilterArrayOutput
+}
+
+type GetFleetLabelsFilterArray []GetFleetLabelsFilterInput
+
+func (GetFleetLabelsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetLabelsFilter)(nil)).Elem()
+}
+
+func (i GetFleetLabelsFilterArray) ToGetFleetLabelsFilterArrayOutput() GetFleetLabelsFilterArrayOutput {
+	return i.ToGetFleetLabelsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetFleetLabelsFilterArray) ToGetFleetLabelsFilterArrayOutputWithContext(ctx context.Context) GetFleetLabelsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetLabelsFilterArrayOutput)
+}
+
+type GetFleetLabelsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetFleetLabelsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetLabelsFilter)(nil)).Elem()
+}
+
+func (o GetFleetLabelsFilterOutput) ToGetFleetLabelsFilterOutput() GetFleetLabelsFilterOutput {
+	return o
+}
+
+func (o GetFleetLabelsFilterOutput) ToGetFleetLabelsFilterOutputWithContext(ctx context.Context) GetFleetLabelsFilterOutput {
+	return o
+}
+
+func (o GetFleetLabelsFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetLabelsFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetFleetLabelsFilterOutput) Regex() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetFleetLabelsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
+}
+
+func (o GetFleetLabelsFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetFleetLabelsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetFleetLabelsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetFleetLabelsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetLabelsFilter)(nil)).Elem()
+}
+
+func (o GetFleetLabelsFilterArrayOutput) ToGetFleetLabelsFilterArrayOutput() GetFleetLabelsFilterArrayOutput {
+	return o
+}
+
+func (o GetFleetLabelsFilterArrayOutput) ToGetFleetLabelsFilterArrayOutputWithContext(ctx context.Context) GetFleetLabelsFilterArrayOutput {
+	return o
+}
+
+func (o GetFleetLabelsFilterArrayOutput) Index(i pulumi.IntInput) GetFleetLabelsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetFleetLabelsFilter {
+		return vs[0].([]GetFleetLabelsFilter)[vs[1].(int)]
+	}).(GetFleetLabelsFilterOutput)
+}
+
+type GetFleetLabelsLabelCollection struct {
+	Items []GetFleetLabelsLabelCollectionItem `pulumi:"items"`
+}
+
+// GetFleetLabelsLabelCollectionInput is an input type that accepts GetFleetLabelsLabelCollectionArgs and GetFleetLabelsLabelCollectionOutput values.
+// You can construct a concrete instance of `GetFleetLabelsLabelCollectionInput` via:
+//
+//	GetFleetLabelsLabelCollectionArgs{...}
+type GetFleetLabelsLabelCollectionInput interface {
+	pulumi.Input
+
+	ToGetFleetLabelsLabelCollectionOutput() GetFleetLabelsLabelCollectionOutput
+	ToGetFleetLabelsLabelCollectionOutputWithContext(context.Context) GetFleetLabelsLabelCollectionOutput
+}
+
+type GetFleetLabelsLabelCollectionArgs struct {
+	Items GetFleetLabelsLabelCollectionItemArrayInput `pulumi:"items"`
+}
+
+func (GetFleetLabelsLabelCollectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetLabelsLabelCollection)(nil)).Elem()
+}
+
+func (i GetFleetLabelsLabelCollectionArgs) ToGetFleetLabelsLabelCollectionOutput() GetFleetLabelsLabelCollectionOutput {
+	return i.ToGetFleetLabelsLabelCollectionOutputWithContext(context.Background())
+}
+
+func (i GetFleetLabelsLabelCollectionArgs) ToGetFleetLabelsLabelCollectionOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetLabelsLabelCollectionOutput)
+}
+
+// GetFleetLabelsLabelCollectionArrayInput is an input type that accepts GetFleetLabelsLabelCollectionArray and GetFleetLabelsLabelCollectionArrayOutput values.
+// You can construct a concrete instance of `GetFleetLabelsLabelCollectionArrayInput` via:
+//
+//	GetFleetLabelsLabelCollectionArray{ GetFleetLabelsLabelCollectionArgs{...} }
+type GetFleetLabelsLabelCollectionArrayInput interface {
+	pulumi.Input
+
+	ToGetFleetLabelsLabelCollectionArrayOutput() GetFleetLabelsLabelCollectionArrayOutput
+	ToGetFleetLabelsLabelCollectionArrayOutputWithContext(context.Context) GetFleetLabelsLabelCollectionArrayOutput
+}
+
+type GetFleetLabelsLabelCollectionArray []GetFleetLabelsLabelCollectionInput
+
+func (GetFleetLabelsLabelCollectionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetLabelsLabelCollection)(nil)).Elem()
+}
+
+func (i GetFleetLabelsLabelCollectionArray) ToGetFleetLabelsLabelCollectionArrayOutput() GetFleetLabelsLabelCollectionArrayOutput {
+	return i.ToGetFleetLabelsLabelCollectionArrayOutputWithContext(context.Background())
+}
+
+func (i GetFleetLabelsLabelCollectionArray) ToGetFleetLabelsLabelCollectionArrayOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetLabelsLabelCollectionArrayOutput)
+}
+
+type GetFleetLabelsLabelCollectionOutput struct{ *pulumi.OutputState }
+
+func (GetFleetLabelsLabelCollectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetLabelsLabelCollection)(nil)).Elem()
+}
+
+func (o GetFleetLabelsLabelCollectionOutput) ToGetFleetLabelsLabelCollectionOutput() GetFleetLabelsLabelCollectionOutput {
+	return o
+}
+
+func (o GetFleetLabelsLabelCollectionOutput) ToGetFleetLabelsLabelCollectionOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionOutput {
+	return o
+}
+
+func (o GetFleetLabelsLabelCollectionOutput) Items() GetFleetLabelsLabelCollectionItemArrayOutput {
+	return o.ApplyT(func(v GetFleetLabelsLabelCollection) []GetFleetLabelsLabelCollectionItem { return v.Items }).(GetFleetLabelsLabelCollectionItemArrayOutput)
+}
+
+type GetFleetLabelsLabelCollectionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetFleetLabelsLabelCollectionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetLabelsLabelCollection)(nil)).Elem()
+}
+
+func (o GetFleetLabelsLabelCollectionArrayOutput) ToGetFleetLabelsLabelCollectionArrayOutput() GetFleetLabelsLabelCollectionArrayOutput {
+	return o
+}
+
+func (o GetFleetLabelsLabelCollectionArrayOutput) ToGetFleetLabelsLabelCollectionArrayOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionArrayOutput {
+	return o
+}
+
+func (o GetFleetLabelsLabelCollectionArrayOutput) Index(i pulumi.IntInput) GetFleetLabelsLabelCollectionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetFleetLabelsLabelCollection {
+		return vs[0].([]GetFleetLabelsLabelCollection)[vs[1].(int)]
+	}).(GetFleetLabelsLabelCollectionOutput)
+}
+
+type GetFleetLabelsLabelCollectionItem struct {
+	// The count of applications assigned to the label.
+	AssignedApplicationCount int `pulumi:"assignedApplicationCount"`
+	// The count of deployed applications assigned to the label.
+	AssignedDeployedApplicationCount int `pulumi:"assignedDeployedApplicationCount"`
+	// The description of the label. Must not be blank when provided.
+	Description *string `pulumi:"description"`
+	// The display name of the label.
+	DisplayName string `pulumi:"displayName"`
+	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Fleet.
+	FleetId string `pulumi:"fleetId"`
+	// The UUID unique identifier of the label.
+	LabelKey string `pulumi:"labelKey"`
+	// The label matching rule sets. If null, this label is manually assigned.
+	RuleSets []GetFleetLabelsLabelCollectionItemRuleSet `pulumi:"ruleSets"`
+	// The creation date and time of the label (formatted according to RFC3339).
+	TimeCreated string `pulumi:"timeCreated"`
+	// The date and time the label was last modified (formatted according to RFC3339).
+	TimeLastModified string `pulumi:"timeLastModified"`
+}
+
+// GetFleetLabelsLabelCollectionItemInput is an input type that accepts GetFleetLabelsLabelCollectionItemArgs and GetFleetLabelsLabelCollectionItemOutput values.
+// You can construct a concrete instance of `GetFleetLabelsLabelCollectionItemInput` via:
+//
+//	GetFleetLabelsLabelCollectionItemArgs{...}
+type GetFleetLabelsLabelCollectionItemInput interface {
+	pulumi.Input
+
+	ToGetFleetLabelsLabelCollectionItemOutput() GetFleetLabelsLabelCollectionItemOutput
+	ToGetFleetLabelsLabelCollectionItemOutputWithContext(context.Context) GetFleetLabelsLabelCollectionItemOutput
+}
+
+type GetFleetLabelsLabelCollectionItemArgs struct {
+	// The count of applications assigned to the label.
+	AssignedApplicationCount pulumi.IntInput `pulumi:"assignedApplicationCount"`
+	// The count of deployed applications assigned to the label.
+	AssignedDeployedApplicationCount pulumi.IntInput `pulumi:"assignedDeployedApplicationCount"`
+	// The description of the label. Must not be blank when provided.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// The display name of the label.
+	DisplayName pulumi.StringInput `pulumi:"displayName"`
+	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Fleet.
+	FleetId pulumi.StringInput `pulumi:"fleetId"`
+	// The UUID unique identifier of the label.
+	LabelKey pulumi.StringInput `pulumi:"labelKey"`
+	// The label matching rule sets. If null, this label is manually assigned.
+	RuleSets GetFleetLabelsLabelCollectionItemRuleSetArrayInput `pulumi:"ruleSets"`
+	// The creation date and time of the label (formatted according to RFC3339).
+	TimeCreated pulumi.StringInput `pulumi:"timeCreated"`
+	// The date and time the label was last modified (formatted according to RFC3339).
+	TimeLastModified pulumi.StringInput `pulumi:"timeLastModified"`
+}
+
+func (GetFleetLabelsLabelCollectionItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetLabelsLabelCollectionItem)(nil)).Elem()
+}
+
+func (i GetFleetLabelsLabelCollectionItemArgs) ToGetFleetLabelsLabelCollectionItemOutput() GetFleetLabelsLabelCollectionItemOutput {
+	return i.ToGetFleetLabelsLabelCollectionItemOutputWithContext(context.Background())
+}
+
+func (i GetFleetLabelsLabelCollectionItemArgs) ToGetFleetLabelsLabelCollectionItemOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetLabelsLabelCollectionItemOutput)
+}
+
+// GetFleetLabelsLabelCollectionItemArrayInput is an input type that accepts GetFleetLabelsLabelCollectionItemArray and GetFleetLabelsLabelCollectionItemArrayOutput values.
+// You can construct a concrete instance of `GetFleetLabelsLabelCollectionItemArrayInput` via:
+//
+//	GetFleetLabelsLabelCollectionItemArray{ GetFleetLabelsLabelCollectionItemArgs{...} }
+type GetFleetLabelsLabelCollectionItemArrayInput interface {
+	pulumi.Input
+
+	ToGetFleetLabelsLabelCollectionItemArrayOutput() GetFleetLabelsLabelCollectionItemArrayOutput
+	ToGetFleetLabelsLabelCollectionItemArrayOutputWithContext(context.Context) GetFleetLabelsLabelCollectionItemArrayOutput
+}
+
+type GetFleetLabelsLabelCollectionItemArray []GetFleetLabelsLabelCollectionItemInput
+
+func (GetFleetLabelsLabelCollectionItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetLabelsLabelCollectionItem)(nil)).Elem()
+}
+
+func (i GetFleetLabelsLabelCollectionItemArray) ToGetFleetLabelsLabelCollectionItemArrayOutput() GetFleetLabelsLabelCollectionItemArrayOutput {
+	return i.ToGetFleetLabelsLabelCollectionItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetFleetLabelsLabelCollectionItemArray) ToGetFleetLabelsLabelCollectionItemArrayOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetLabelsLabelCollectionItemArrayOutput)
+}
+
+type GetFleetLabelsLabelCollectionItemOutput struct{ *pulumi.OutputState }
+
+func (GetFleetLabelsLabelCollectionItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetLabelsLabelCollectionItem)(nil)).Elem()
+}
+
+func (o GetFleetLabelsLabelCollectionItemOutput) ToGetFleetLabelsLabelCollectionItemOutput() GetFleetLabelsLabelCollectionItemOutput {
+	return o
+}
+
+func (o GetFleetLabelsLabelCollectionItemOutput) ToGetFleetLabelsLabelCollectionItemOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionItemOutput {
+	return o
+}
+
+// The count of applications assigned to the label.
+func (o GetFleetLabelsLabelCollectionItemOutput) AssignedApplicationCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetFleetLabelsLabelCollectionItem) int { return v.AssignedApplicationCount }).(pulumi.IntOutput)
+}
+
+// The count of deployed applications assigned to the label.
+func (o GetFleetLabelsLabelCollectionItemOutput) AssignedDeployedApplicationCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetFleetLabelsLabelCollectionItem) int { return v.AssignedDeployedApplicationCount }).(pulumi.IntOutput)
+}
+
+// The description of the label. Must not be blank when provided.
+func (o GetFleetLabelsLabelCollectionItemOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetFleetLabelsLabelCollectionItem) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// The display name of the label.
+func (o GetFleetLabelsLabelCollectionItemOutput) DisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetLabelsLabelCollectionItem) string { return v.DisplayName }).(pulumi.StringOutput)
+}
+
+// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Fleet.
+func (o GetFleetLabelsLabelCollectionItemOutput) FleetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetLabelsLabelCollectionItem) string { return v.FleetId }).(pulumi.StringOutput)
+}
+
+// The UUID unique identifier of the label.
+func (o GetFleetLabelsLabelCollectionItemOutput) LabelKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetLabelsLabelCollectionItem) string { return v.LabelKey }).(pulumi.StringOutput)
+}
+
+// The label matching rule sets. If null, this label is manually assigned.
+func (o GetFleetLabelsLabelCollectionItemOutput) RuleSets() GetFleetLabelsLabelCollectionItemRuleSetArrayOutput {
+	return o.ApplyT(func(v GetFleetLabelsLabelCollectionItem) []GetFleetLabelsLabelCollectionItemRuleSet {
+		return v.RuleSets
+	}).(GetFleetLabelsLabelCollectionItemRuleSetArrayOutput)
+}
+
+// The creation date and time of the label (formatted according to RFC3339).
+func (o GetFleetLabelsLabelCollectionItemOutput) TimeCreated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetLabelsLabelCollectionItem) string { return v.TimeCreated }).(pulumi.StringOutput)
+}
+
+// The date and time the label was last modified (formatted according to RFC3339).
+func (o GetFleetLabelsLabelCollectionItemOutput) TimeLastModified() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetLabelsLabelCollectionItem) string { return v.TimeLastModified }).(pulumi.StringOutput)
+}
+
+type GetFleetLabelsLabelCollectionItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetFleetLabelsLabelCollectionItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetLabelsLabelCollectionItem)(nil)).Elem()
+}
+
+func (o GetFleetLabelsLabelCollectionItemArrayOutput) ToGetFleetLabelsLabelCollectionItemArrayOutput() GetFleetLabelsLabelCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetFleetLabelsLabelCollectionItemArrayOutput) ToGetFleetLabelsLabelCollectionItemArrayOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetFleetLabelsLabelCollectionItemArrayOutput) Index(i pulumi.IntInput) GetFleetLabelsLabelCollectionItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetFleetLabelsLabelCollectionItem {
+		return vs[0].([]GetFleetLabelsLabelCollectionItem)[vs[1].(int)]
+	}).(GetFleetLabelsLabelCollectionItemOutput)
+}
+
+type GetFleetLabelsLabelCollectionItemRuleSet struct {
+	// The rules that must be satisfied within the rule set.
+	Rules []GetFleetLabelsLabelCollectionItemRuleSetRule `pulumi:"rules"`
+}
+
+// GetFleetLabelsLabelCollectionItemRuleSetInput is an input type that accepts GetFleetLabelsLabelCollectionItemRuleSetArgs and GetFleetLabelsLabelCollectionItemRuleSetOutput values.
+// You can construct a concrete instance of `GetFleetLabelsLabelCollectionItemRuleSetInput` via:
+//
+//	GetFleetLabelsLabelCollectionItemRuleSetArgs{...}
+type GetFleetLabelsLabelCollectionItemRuleSetInput interface {
+	pulumi.Input
+
+	ToGetFleetLabelsLabelCollectionItemRuleSetOutput() GetFleetLabelsLabelCollectionItemRuleSetOutput
+	ToGetFleetLabelsLabelCollectionItemRuleSetOutputWithContext(context.Context) GetFleetLabelsLabelCollectionItemRuleSetOutput
+}
+
+type GetFleetLabelsLabelCollectionItemRuleSetArgs struct {
+	// The rules that must be satisfied within the rule set.
+	Rules GetFleetLabelsLabelCollectionItemRuleSetRuleArrayInput `pulumi:"rules"`
+}
+
+func (GetFleetLabelsLabelCollectionItemRuleSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetLabelsLabelCollectionItemRuleSet)(nil)).Elem()
+}
+
+func (i GetFleetLabelsLabelCollectionItemRuleSetArgs) ToGetFleetLabelsLabelCollectionItemRuleSetOutput() GetFleetLabelsLabelCollectionItemRuleSetOutput {
+	return i.ToGetFleetLabelsLabelCollectionItemRuleSetOutputWithContext(context.Background())
+}
+
+func (i GetFleetLabelsLabelCollectionItemRuleSetArgs) ToGetFleetLabelsLabelCollectionItemRuleSetOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionItemRuleSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetLabelsLabelCollectionItemRuleSetOutput)
+}
+
+// GetFleetLabelsLabelCollectionItemRuleSetArrayInput is an input type that accepts GetFleetLabelsLabelCollectionItemRuleSetArray and GetFleetLabelsLabelCollectionItemRuleSetArrayOutput values.
+// You can construct a concrete instance of `GetFleetLabelsLabelCollectionItemRuleSetArrayInput` via:
+//
+//	GetFleetLabelsLabelCollectionItemRuleSetArray{ GetFleetLabelsLabelCollectionItemRuleSetArgs{...} }
+type GetFleetLabelsLabelCollectionItemRuleSetArrayInput interface {
+	pulumi.Input
+
+	ToGetFleetLabelsLabelCollectionItemRuleSetArrayOutput() GetFleetLabelsLabelCollectionItemRuleSetArrayOutput
+	ToGetFleetLabelsLabelCollectionItemRuleSetArrayOutputWithContext(context.Context) GetFleetLabelsLabelCollectionItemRuleSetArrayOutput
+}
+
+type GetFleetLabelsLabelCollectionItemRuleSetArray []GetFleetLabelsLabelCollectionItemRuleSetInput
+
+func (GetFleetLabelsLabelCollectionItemRuleSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetLabelsLabelCollectionItemRuleSet)(nil)).Elem()
+}
+
+func (i GetFleetLabelsLabelCollectionItemRuleSetArray) ToGetFleetLabelsLabelCollectionItemRuleSetArrayOutput() GetFleetLabelsLabelCollectionItemRuleSetArrayOutput {
+	return i.ToGetFleetLabelsLabelCollectionItemRuleSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetFleetLabelsLabelCollectionItemRuleSetArray) ToGetFleetLabelsLabelCollectionItemRuleSetArrayOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionItemRuleSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetLabelsLabelCollectionItemRuleSetArrayOutput)
+}
+
+type GetFleetLabelsLabelCollectionItemRuleSetOutput struct{ *pulumi.OutputState }
+
+func (GetFleetLabelsLabelCollectionItemRuleSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetLabelsLabelCollectionItemRuleSet)(nil)).Elem()
+}
+
+func (o GetFleetLabelsLabelCollectionItemRuleSetOutput) ToGetFleetLabelsLabelCollectionItemRuleSetOutput() GetFleetLabelsLabelCollectionItemRuleSetOutput {
+	return o
+}
+
+func (o GetFleetLabelsLabelCollectionItemRuleSetOutput) ToGetFleetLabelsLabelCollectionItemRuleSetOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionItemRuleSetOutput {
+	return o
+}
+
+// The rules that must be satisfied within the rule set.
+func (o GetFleetLabelsLabelCollectionItemRuleSetOutput) Rules() GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput {
+	return o.ApplyT(func(v GetFleetLabelsLabelCollectionItemRuleSet) []GetFleetLabelsLabelCollectionItemRuleSetRule {
+		return v.Rules
+	}).(GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput)
+}
+
+type GetFleetLabelsLabelCollectionItemRuleSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetFleetLabelsLabelCollectionItemRuleSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetLabelsLabelCollectionItemRuleSet)(nil)).Elem()
+}
+
+func (o GetFleetLabelsLabelCollectionItemRuleSetArrayOutput) ToGetFleetLabelsLabelCollectionItemRuleSetArrayOutput() GetFleetLabelsLabelCollectionItemRuleSetArrayOutput {
+	return o
+}
+
+func (o GetFleetLabelsLabelCollectionItemRuleSetArrayOutput) ToGetFleetLabelsLabelCollectionItemRuleSetArrayOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionItemRuleSetArrayOutput {
+	return o
+}
+
+func (o GetFleetLabelsLabelCollectionItemRuleSetArrayOutput) Index(i pulumi.IntInput) GetFleetLabelsLabelCollectionItemRuleSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetFleetLabelsLabelCollectionItemRuleSet {
+		return vs[0].([]GetFleetLabelsLabelCollectionItemRuleSet)[vs[1].(int)]
+	}).(GetFleetLabelsLabelCollectionItemRuleSetOutput)
+}
+
+type GetFleetLabelsLabelCollectionItemRuleSetRule struct {
+	// The application attribute used by the rule.
+	Attribute string `pulumi:"attribute"`
+	// The operator used by the rule. `GLOB` supports the following wildcards:
+	// * `*` matches one or more characters.
+	// * `?` matches exactly one character.
+	Operator string `pulumi:"operator"`
+	// The value compared by the rule.
+	Value string `pulumi:"value"`
+}
+
+// GetFleetLabelsLabelCollectionItemRuleSetRuleInput is an input type that accepts GetFleetLabelsLabelCollectionItemRuleSetRuleArgs and GetFleetLabelsLabelCollectionItemRuleSetRuleOutput values.
+// You can construct a concrete instance of `GetFleetLabelsLabelCollectionItemRuleSetRuleInput` via:
+//
+//	GetFleetLabelsLabelCollectionItemRuleSetRuleArgs{...}
+type GetFleetLabelsLabelCollectionItemRuleSetRuleInput interface {
+	pulumi.Input
+
+	ToGetFleetLabelsLabelCollectionItemRuleSetRuleOutput() GetFleetLabelsLabelCollectionItemRuleSetRuleOutput
+	ToGetFleetLabelsLabelCollectionItemRuleSetRuleOutputWithContext(context.Context) GetFleetLabelsLabelCollectionItemRuleSetRuleOutput
+}
+
+type GetFleetLabelsLabelCollectionItemRuleSetRuleArgs struct {
+	// The application attribute used by the rule.
+	Attribute pulumi.StringInput `pulumi:"attribute"`
+	// The operator used by the rule. `GLOB` supports the following wildcards:
+	// * `*` matches one or more characters.
+	// * `?` matches exactly one character.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// The value compared by the rule.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetFleetLabelsLabelCollectionItemRuleSetRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetLabelsLabelCollectionItemRuleSetRule)(nil)).Elem()
+}
+
+func (i GetFleetLabelsLabelCollectionItemRuleSetRuleArgs) ToGetFleetLabelsLabelCollectionItemRuleSetRuleOutput() GetFleetLabelsLabelCollectionItemRuleSetRuleOutput {
+	return i.ToGetFleetLabelsLabelCollectionItemRuleSetRuleOutputWithContext(context.Background())
+}
+
+func (i GetFleetLabelsLabelCollectionItemRuleSetRuleArgs) ToGetFleetLabelsLabelCollectionItemRuleSetRuleOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionItemRuleSetRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetLabelsLabelCollectionItemRuleSetRuleOutput)
+}
+
+// GetFleetLabelsLabelCollectionItemRuleSetRuleArrayInput is an input type that accepts GetFleetLabelsLabelCollectionItemRuleSetRuleArray and GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput values.
+// You can construct a concrete instance of `GetFleetLabelsLabelCollectionItemRuleSetRuleArrayInput` via:
+//
+//	GetFleetLabelsLabelCollectionItemRuleSetRuleArray{ GetFleetLabelsLabelCollectionItemRuleSetRuleArgs{...} }
+type GetFleetLabelsLabelCollectionItemRuleSetRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput() GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput
+	ToGetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutputWithContext(context.Context) GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput
+}
+
+type GetFleetLabelsLabelCollectionItemRuleSetRuleArray []GetFleetLabelsLabelCollectionItemRuleSetRuleInput
+
+func (GetFleetLabelsLabelCollectionItemRuleSetRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetLabelsLabelCollectionItemRuleSetRule)(nil)).Elem()
+}
+
+func (i GetFleetLabelsLabelCollectionItemRuleSetRuleArray) ToGetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput() GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput {
+	return i.ToGetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetFleetLabelsLabelCollectionItemRuleSetRuleArray) ToGetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput)
+}
+
+type GetFleetLabelsLabelCollectionItemRuleSetRuleOutput struct{ *pulumi.OutputState }
+
+func (GetFleetLabelsLabelCollectionItemRuleSetRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetFleetLabelsLabelCollectionItemRuleSetRule)(nil)).Elem()
+}
+
+func (o GetFleetLabelsLabelCollectionItemRuleSetRuleOutput) ToGetFleetLabelsLabelCollectionItemRuleSetRuleOutput() GetFleetLabelsLabelCollectionItemRuleSetRuleOutput {
+	return o
+}
+
+func (o GetFleetLabelsLabelCollectionItemRuleSetRuleOutput) ToGetFleetLabelsLabelCollectionItemRuleSetRuleOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionItemRuleSetRuleOutput {
+	return o
+}
+
+// The application attribute used by the rule.
+func (o GetFleetLabelsLabelCollectionItemRuleSetRuleOutput) Attribute() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetLabelsLabelCollectionItemRuleSetRule) string { return v.Attribute }).(pulumi.StringOutput)
+}
+
+// The operator used by the rule. `GLOB` supports the following wildcards:
+// * `*` matches one or more characters.
+// * `?` matches exactly one character.
+func (o GetFleetLabelsLabelCollectionItemRuleSetRuleOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetLabelsLabelCollectionItemRuleSetRule) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// The value compared by the rule.
+func (o GetFleetLabelsLabelCollectionItemRuleSetRuleOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFleetLabelsLabelCollectionItemRuleSetRule) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetFleetLabelsLabelCollectionItemRuleSetRule)(nil)).Elem()
+}
+
+func (o GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput) ToGetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput() GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput {
+	return o
+}
+
+func (o GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput) ToGetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutputWithContext(ctx context.Context) GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput {
+	return o
+}
+
+func (o GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput) Index(i pulumi.IntInput) GetFleetLabelsLabelCollectionItemRuleSetRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetFleetLabelsLabelCollectionItemRuleSetRule {
+		return vs[0].([]GetFleetLabelsLabelCollectionItemRuleSetRule)[vs[1].(int)]
+	}).(GetFleetLabelsLabelCollectionItemRuleSetRuleOutput)
 }
 
 type GetFleetLibraryApplicationsFilter struct {
@@ -13448,7 +15227,7 @@ type GetFleetPerformanceTuningAnalysisResultsPerformanceTuningAnalysisResultColl
 	TimeStarted string `pulumi:"timeStarted"`
 	// Total number of warnings reported by the analysis.
 	WarningCount int `pulumi:"warningCount"`
-	// The OCID of the work request to start the analysis.
+	// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
 	WorkRequestId string `pulumi:"workRequestId"`
 }
 
@@ -13496,7 +15275,7 @@ type GetFleetPerformanceTuningAnalysisResultsPerformanceTuningAnalysisResultColl
 	TimeStarted pulumi.StringInput `pulumi:"timeStarted"`
 	// Total number of warnings reported by the analysis.
 	WarningCount pulumi.IntInput `pulumi:"warningCount"`
-	// The OCID of the work request to start the analysis.
+	// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
 	WorkRequestId pulumi.StringInput `pulumi:"workRequestId"`
 }
 
@@ -13663,7 +15442,7 @@ func (o GetFleetPerformanceTuningAnalysisResultsPerformanceTuningAnalysisResultC
 	}).(pulumi.IntOutput)
 }
 
-// The OCID of the work request to start the analysis.
+// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
 func (o GetFleetPerformanceTuningAnalysisResultsPerformanceTuningAnalysisResultCollectionItemOutput) WorkRequestId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFleetPerformanceTuningAnalysisResultsPerformanceTuningAnalysisResultCollectionItem) string {
 		return v.WorkRequestId
@@ -14902,19 +16681,19 @@ func (o GetFleetsFleetCollectionArrayOutput) Index(i pulumi.IntInput) GetFleetsF
 }
 
 type GetFleetsFleetCollectionItem struct {
-	// The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateApplicationCount int `pulumi:"approximateApplicationCount"`
-	// The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateInstallationCount int `pulumi:"approximateInstallationCount"`
-	// The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateJavaServerCount int `pulumi:"approximateJavaServerCount"`
-	// The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateJreCount int `pulumi:"approximateJreCount"`
-	// The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateLibraryCount int `pulumi:"approximateLibraryCount"`
-	// The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateLibraryVulnerabilityCount int `pulumi:"approximateLibraryVulnerabilityCount"`
-	// The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateManagedInstanceCount int `pulumi:"approximateManagedInstanceCount"`
 	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment in which to list resources.
 	CompartmentId string `pulumi:"compartmentId"`
@@ -14932,7 +16711,7 @@ type GetFleetsFleetCollectionItem struct {
 	InventoryLogs []GetFleetsFleetCollectionItemInventoryLog `pulumi:"inventoryLogs"`
 	// Whether or not advanced features are enabled in this Fleet. Deprecated, use `/fleets/{fleetId}/advanceFeatureConfiguration` API instead.
 	IsAdvancedFeaturesEnabled bool `pulumi:"isAdvancedFeaturesEnabled"`
-	// Whether or not export setting is enabled in this Fleet.
+	// Deprecated Whether or not export setting is enabled in this Fleet.
 	IsExportSettingEnabled bool `pulumi:"isExportSettingEnabled"`
 	// Custom Log for inventory or operation log.
 	OperationLogs []GetFleetsFleetCollectionItemOperationLog `pulumi:"operationLogs"`
@@ -14956,19 +16735,19 @@ type GetFleetsFleetCollectionItemInput interface {
 }
 
 type GetFleetsFleetCollectionItemArgs struct {
-	// The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateApplicationCount pulumi.IntInput `pulumi:"approximateApplicationCount"`
-	// The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateInstallationCount pulumi.IntInput `pulumi:"approximateInstallationCount"`
-	// The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateJavaServerCount pulumi.IntInput `pulumi:"approximateJavaServerCount"`
-	// The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateJreCount pulumi.IntInput `pulumi:"approximateJreCount"`
-	// The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateLibraryCount pulumi.IntInput `pulumi:"approximateLibraryCount"`
-	// The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateLibraryVulnerabilityCount pulumi.IntInput `pulumi:"approximateLibraryVulnerabilityCount"`
-	// The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateManagedInstanceCount pulumi.IntInput `pulumi:"approximateManagedInstanceCount"`
 	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment in which to list resources.
 	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
@@ -14986,7 +16765,7 @@ type GetFleetsFleetCollectionItemArgs struct {
 	InventoryLogs GetFleetsFleetCollectionItemInventoryLogArrayInput `pulumi:"inventoryLogs"`
 	// Whether or not advanced features are enabled in this Fleet. Deprecated, use `/fleets/{fleetId}/advanceFeatureConfiguration` API instead.
 	IsAdvancedFeaturesEnabled pulumi.BoolInput `pulumi:"isAdvancedFeaturesEnabled"`
-	// Whether or not export setting is enabled in this Fleet.
+	// Deprecated Whether or not export setting is enabled in this Fleet.
 	IsExportSettingEnabled pulumi.BoolInput `pulumi:"isExportSettingEnabled"`
 	// Custom Log for inventory or operation log.
 	OperationLogs GetFleetsFleetCollectionItemOperationLogArrayInput `pulumi:"operationLogs"`
@@ -15049,37 +16828,37 @@ func (o GetFleetsFleetCollectionItemOutput) ToGetFleetsFleetCollectionItemOutput
 	return o
 }
 
-// The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+// The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 func (o GetFleetsFleetCollectionItemOutput) ApproximateApplicationCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFleetsFleetCollectionItem) int { return v.ApproximateApplicationCount }).(pulumi.IntOutput)
 }
 
-// The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+// The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 func (o GetFleetsFleetCollectionItemOutput) ApproximateInstallationCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFleetsFleetCollectionItem) int { return v.ApproximateInstallationCount }).(pulumi.IntOutput)
 }
 
-// The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+// The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 func (o GetFleetsFleetCollectionItemOutput) ApproximateJavaServerCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFleetsFleetCollectionItem) int { return v.ApproximateJavaServerCount }).(pulumi.IntOutput)
 }
 
-// The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+// The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 func (o GetFleetsFleetCollectionItemOutput) ApproximateJreCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFleetsFleetCollectionItem) int { return v.ApproximateJreCount }).(pulumi.IntOutput)
 }
 
-// The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+// The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 func (o GetFleetsFleetCollectionItemOutput) ApproximateLibraryCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFleetsFleetCollectionItem) int { return v.ApproximateLibraryCount }).(pulumi.IntOutput)
 }
 
-// The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+// The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 func (o GetFleetsFleetCollectionItemOutput) ApproximateLibraryVulnerabilityCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFleetsFleetCollectionItem) int { return v.ApproximateLibraryVulnerabilityCount }).(pulumi.IntOutput)
 }
 
-// The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+// The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 func (o GetFleetsFleetCollectionItemOutput) ApproximateManagedInstanceCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFleetsFleetCollectionItem) int { return v.ApproximateManagedInstanceCount }).(pulumi.IntOutput)
 }
@@ -15126,7 +16905,7 @@ func (o GetFleetsFleetCollectionItemOutput) IsAdvancedFeaturesEnabled() pulumi.B
 	return o.ApplyT(func(v GetFleetsFleetCollectionItem) bool { return v.IsAdvancedFeaturesEnabled }).(pulumi.BoolOutput)
 }
 
-// Whether or not export setting is enabled in this Fleet.
+// Deprecated Whether or not export setting is enabled in this Fleet.
 func (o GetFleetsFleetCollectionItemOutput) IsExportSettingEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetFleetsFleetCollectionItem) bool { return v.IsExportSettingEnabled }).(pulumi.BoolOutput)
 }
@@ -16135,7 +17914,7 @@ func (o GetInstallationSitesInstallationSiteCollectionArrayOutput) Index(i pulum
 }
 
 type GetInstallationSitesInstallationSiteCollectionItem struct {
-	// The approximate count of applications running on this installation
+	// The approximate count of applications running on this installation in the last 24 hours.
 	ApproximateApplicationCount int `pulumi:"approximateApplicationCount"`
 	// The list of operations that are blocklisted.
 	Blocklists []GetInstallationSitesInstallationSiteCollectionItemBlocklist `pulumi:"blocklists"`
@@ -16169,7 +17948,7 @@ type GetInstallationSitesInstallationSiteCollectionItemInput interface {
 }
 
 type GetInstallationSitesInstallationSiteCollectionItemArgs struct {
-	// The approximate count of applications running on this installation
+	// The approximate count of applications running on this installation in the last 24 hours.
 	ApproximateApplicationCount pulumi.IntInput `pulumi:"approximateApplicationCount"`
 	// The list of operations that are blocklisted.
 	Blocklists GetInstallationSitesInstallationSiteCollectionItemBlocklistArrayInput `pulumi:"blocklists"`
@@ -16242,7 +18021,7 @@ func (o GetInstallationSitesInstallationSiteCollectionItemOutput) ToGetInstallat
 	return o
 }
 
-// The approximate count of applications running on this installation
+// The approximate count of applications running on this installation in the last 24 hours.
 func (o GetInstallationSitesInstallationSiteCollectionItemOutput) ApproximateApplicationCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstallationSitesInstallationSiteCollectionItem) int { return v.ApproximateApplicationCount }).(pulumi.IntOutput)
 }
@@ -24560,6 +26339,8 @@ type GetTaskScheduleTaskDetail struct {
 	CryptoTaskRequests []GetTaskScheduleTaskDetailCryptoTaskRequest `pulumi:"cryptoTaskRequests"`
 	// Details of the request to start a Java migration analyses. The analyses requires the managed instance OCID, deployed application key, source JDK version, and target JDK version of each selected application.
 	DeployedApplicationMigrationTaskRequests []GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequest `pulumi:"deployedApplicationMigrationTaskRequests"`
+	// Details of the request to start data export.
+	ExportDataTaskRequests []GetTaskScheduleTaskDetailExportDataTaskRequest `pulumi:"exportDataTaskRequests"`
 	// Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
 	JavaMigrationTaskRequests []GetTaskScheduleTaskDetailJavaMigrationTaskRequest `pulumi:"javaMigrationTaskRequests"`
 	// Details of the request to start JFR recordings. When the targets aren't specified, then all managed instances currently in the Fleet are selected.
@@ -24594,6 +26375,8 @@ type GetTaskScheduleTaskDetailArgs struct {
 	CryptoTaskRequests GetTaskScheduleTaskDetailCryptoTaskRequestArrayInput `pulumi:"cryptoTaskRequests"`
 	// Details of the request to start a Java migration analyses. The analyses requires the managed instance OCID, deployed application key, source JDK version, and target JDK version of each selected application.
 	DeployedApplicationMigrationTaskRequests GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestArrayInput `pulumi:"deployedApplicationMigrationTaskRequests"`
+	// Details of the request to start data export.
+	ExportDataTaskRequests GetTaskScheduleTaskDetailExportDataTaskRequestArrayInput `pulumi:"exportDataTaskRequests"`
 	// Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
 	JavaMigrationTaskRequests GetTaskScheduleTaskDetailJavaMigrationTaskRequestArrayInput `pulumi:"javaMigrationTaskRequests"`
 	// Details of the request to start JFR recordings. When the targets aren't specified, then all managed instances currently in the Fleet are selected.
@@ -24680,6 +26463,13 @@ func (o GetTaskScheduleTaskDetailOutput) DeployedApplicationMigrationTaskRequest
 	return o.ApplyT(func(v GetTaskScheduleTaskDetail) []GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequest {
 		return v.DeployedApplicationMigrationTaskRequests
 	}).(GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestArrayOutput)
+}
+
+// Details of the request to start data export.
+func (o GetTaskScheduleTaskDetailOutput) ExportDataTaskRequests() GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetail) []GetTaskScheduleTaskDetailExportDataTaskRequest {
+		return v.ExportDataTaskRequests
+	}).(GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput)
 }
 
 // Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
@@ -25512,6 +27302,395 @@ func (o GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestTargetAr
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestTarget {
 		return vs[0].([]GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestTarget)[vs[1].(int)]
 	}).(GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestTargetOutput)
+}
+
+type GetTaskScheduleTaskDetailExportDataTaskRequest struct {
+	// The name of the scheduled data export.
+	DisplayName string `pulumi:"displayName"`
+	// Filters applied when exporting data
+	ExportDataFilters []GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter `pulumi:"exportDataFilters"`
+	// The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+	ExportDuration string `pulumi:"exportDuration"`
+	// Resource to export data associated from the fleets.
+	ExportResources string `pulumi:"exportResources"`
+	// Acknowledgement for cross region target bucket configuration.
+	IsCrossRegionAcknowledged bool `pulumi:"isCrossRegionAcknowledged"`
+	// The name of the bucket where data will be exported.
+	TargetBucketName string `pulumi:"targetBucketName"`
+	// The namespace of the bucket where data will be exported.
+	TargetBucketNamespace string `pulumi:"targetBucketNamespace"`
+	// The id of the region of the target bucket.
+	TargetBucketRegion string `pulumi:"targetBucketRegion"`
+}
+
+// GetTaskScheduleTaskDetailExportDataTaskRequestInput is an input type that accepts GetTaskScheduleTaskDetailExportDataTaskRequestArgs and GetTaskScheduleTaskDetailExportDataTaskRequestOutput values.
+// You can construct a concrete instance of `GetTaskScheduleTaskDetailExportDataTaskRequestInput` via:
+//
+//	GetTaskScheduleTaskDetailExportDataTaskRequestArgs{...}
+type GetTaskScheduleTaskDetailExportDataTaskRequestInput interface {
+	pulumi.Input
+
+	ToGetTaskScheduleTaskDetailExportDataTaskRequestOutput() GetTaskScheduleTaskDetailExportDataTaskRequestOutput
+	ToGetTaskScheduleTaskDetailExportDataTaskRequestOutputWithContext(context.Context) GetTaskScheduleTaskDetailExportDataTaskRequestOutput
+}
+
+type GetTaskScheduleTaskDetailExportDataTaskRequestArgs struct {
+	// The name of the scheduled data export.
+	DisplayName pulumi.StringInput `pulumi:"displayName"`
+	// Filters applied when exporting data
+	ExportDataFilters GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayInput `pulumi:"exportDataFilters"`
+	// The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+	ExportDuration pulumi.StringInput `pulumi:"exportDuration"`
+	// Resource to export data associated from the fleets.
+	ExportResources pulumi.StringInput `pulumi:"exportResources"`
+	// Acknowledgement for cross region target bucket configuration.
+	IsCrossRegionAcknowledged pulumi.BoolInput `pulumi:"isCrossRegionAcknowledged"`
+	// The name of the bucket where data will be exported.
+	TargetBucketName pulumi.StringInput `pulumi:"targetBucketName"`
+	// The namespace of the bucket where data will be exported.
+	TargetBucketNamespace pulumi.StringInput `pulumi:"targetBucketNamespace"`
+	// The id of the region of the target bucket.
+	TargetBucketRegion pulumi.StringInput `pulumi:"targetBucketRegion"`
+}
+
+func (GetTaskScheduleTaskDetailExportDataTaskRequestArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTaskScheduleTaskDetailExportDataTaskRequest)(nil)).Elem()
+}
+
+func (i GetTaskScheduleTaskDetailExportDataTaskRequestArgs) ToGetTaskScheduleTaskDetailExportDataTaskRequestOutput() GetTaskScheduleTaskDetailExportDataTaskRequestOutput {
+	return i.ToGetTaskScheduleTaskDetailExportDataTaskRequestOutputWithContext(context.Background())
+}
+
+func (i GetTaskScheduleTaskDetailExportDataTaskRequestArgs) ToGetTaskScheduleTaskDetailExportDataTaskRequestOutputWithContext(ctx context.Context) GetTaskScheduleTaskDetailExportDataTaskRequestOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTaskScheduleTaskDetailExportDataTaskRequestOutput)
+}
+
+// GetTaskScheduleTaskDetailExportDataTaskRequestArrayInput is an input type that accepts GetTaskScheduleTaskDetailExportDataTaskRequestArray and GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput values.
+// You can construct a concrete instance of `GetTaskScheduleTaskDetailExportDataTaskRequestArrayInput` via:
+//
+//	GetTaskScheduleTaskDetailExportDataTaskRequestArray{ GetTaskScheduleTaskDetailExportDataTaskRequestArgs{...} }
+type GetTaskScheduleTaskDetailExportDataTaskRequestArrayInput interface {
+	pulumi.Input
+
+	ToGetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput() GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput
+	ToGetTaskScheduleTaskDetailExportDataTaskRequestArrayOutputWithContext(context.Context) GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput
+}
+
+type GetTaskScheduleTaskDetailExportDataTaskRequestArray []GetTaskScheduleTaskDetailExportDataTaskRequestInput
+
+func (GetTaskScheduleTaskDetailExportDataTaskRequestArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTaskScheduleTaskDetailExportDataTaskRequest)(nil)).Elem()
+}
+
+func (i GetTaskScheduleTaskDetailExportDataTaskRequestArray) ToGetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput() GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput {
+	return i.ToGetTaskScheduleTaskDetailExportDataTaskRequestArrayOutputWithContext(context.Background())
+}
+
+func (i GetTaskScheduleTaskDetailExportDataTaskRequestArray) ToGetTaskScheduleTaskDetailExportDataTaskRequestArrayOutputWithContext(ctx context.Context) GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput)
+}
+
+type GetTaskScheduleTaskDetailExportDataTaskRequestOutput struct{ *pulumi.OutputState }
+
+func (GetTaskScheduleTaskDetailExportDataTaskRequestOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTaskScheduleTaskDetailExportDataTaskRequest)(nil)).Elem()
+}
+
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestOutput) ToGetTaskScheduleTaskDetailExportDataTaskRequestOutput() GetTaskScheduleTaskDetailExportDataTaskRequestOutput {
+	return o
+}
+
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestOutput) ToGetTaskScheduleTaskDetailExportDataTaskRequestOutputWithContext(ctx context.Context) GetTaskScheduleTaskDetailExportDataTaskRequestOutput {
+	return o
+}
+
+// The name of the scheduled data export.
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestOutput) DisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequest) string { return v.DisplayName }).(pulumi.StringOutput)
+}
+
+// Filters applied when exporting data
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestOutput) ExportDataFilters() GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequest) []GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter {
+		return v.ExportDataFilters
+	}).(GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput)
+}
+
+// The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestOutput) ExportDuration() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequest) string { return v.ExportDuration }).(pulumi.StringOutput)
+}
+
+// Resource to export data associated from the fleets.
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestOutput) ExportResources() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequest) string { return v.ExportResources }).(pulumi.StringOutput)
+}
+
+// Acknowledgement for cross region target bucket configuration.
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestOutput) IsCrossRegionAcknowledged() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequest) bool { return v.IsCrossRegionAcknowledged }).(pulumi.BoolOutput)
+}
+
+// The name of the bucket where data will be exported.
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestOutput) TargetBucketName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequest) string { return v.TargetBucketName }).(pulumi.StringOutput)
+}
+
+// The namespace of the bucket where data will be exported.
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestOutput) TargetBucketNamespace() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequest) string { return v.TargetBucketNamespace }).(pulumi.StringOutput)
+}
+
+// The id of the region of the target bucket.
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestOutput) TargetBucketRegion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequest) string { return v.TargetBucketRegion }).(pulumi.StringOutput)
+}
+
+type GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput struct{ *pulumi.OutputState }
+
+func (GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTaskScheduleTaskDetailExportDataTaskRequest)(nil)).Elem()
+}
+
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput) ToGetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput() GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput {
+	return o
+}
+
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput) ToGetTaskScheduleTaskDetailExportDataTaskRequestArrayOutputWithContext(ctx context.Context) GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput {
+	return o
+}
+
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput) Index(i pulumi.IntInput) GetTaskScheduleTaskDetailExportDataTaskRequestOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetTaskScheduleTaskDetailExportDataTaskRequest {
+		return vs[0].([]GetTaskScheduleTaskDetailExportDataTaskRequest)[vs[1].(int)]
+	}).(GetTaskScheduleTaskDetailExportDataTaskRequestOutput)
+}
+
+type GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter struct {
+	// List of application labels to filter by exact match
+	ApplicationLabels []string `pulumi:"applicationLabels"`
+	// List of application names to filter by partial match
+	ApplicationNameContains []string `pulumi:"applicationNameContains"`
+	// List of application names to filter by exact match
+	ApplicationNameEqualTos []string `pulumi:"applicationNameEqualTos"`
+	// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreGreaterThan float64 `pulumi:"cvssScoreGreaterThan"`
+	// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreLessThan float64 `pulumi:"cvssScoreLessThan"`
+	// List of Java major versions to filter by
+	JavaMajorVersions []string `pulumi:"javaMajorVersions"`
+	// List of Java vendors to filter by
+	JavaVendors []string `pulumi:"javaVendors"`
+	// List of Java versions to filter by
+	JavaVersions []string `pulumi:"javaVersions"`
+	// List of library names to filter by partial match
+	LibraryNameContains []string `pulumi:"libraryNameContains"`
+	// List of library names to filter by exact match
+	LibraryNameEqualTos []string `pulumi:"libraryNameEqualTos"`
+	// The security statuses of the Java Runtime
+	SecurityStatuses []string `pulumi:"securityStatuses"`
+	// List of vulnerability keys to filter by partial match
+	VulnerabilityKeyContains []string `pulumi:"vulnerabilityKeyContains"`
+	// List of vulnerability keys to filter by exact match
+	VulnerabilityKeyEqualTos []string `pulumi:"vulnerabilityKeyEqualTos"`
+}
+
+// GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterInput is an input type that accepts GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArgs and GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput values.
+// You can construct a concrete instance of `GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterInput` via:
+//
+//	GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArgs{...}
+type GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterInput interface {
+	pulumi.Input
+
+	ToGetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput() GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput
+	ToGetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutputWithContext(context.Context) GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput
+}
+
+type GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArgs struct {
+	// List of application labels to filter by exact match
+	ApplicationLabels pulumi.StringArrayInput `pulumi:"applicationLabels"`
+	// List of application names to filter by partial match
+	ApplicationNameContains pulumi.StringArrayInput `pulumi:"applicationNameContains"`
+	// List of application names to filter by exact match
+	ApplicationNameEqualTos pulumi.StringArrayInput `pulumi:"applicationNameEqualTos"`
+	// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreGreaterThan pulumi.Float64Input `pulumi:"cvssScoreGreaterThan"`
+	// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreLessThan pulumi.Float64Input `pulumi:"cvssScoreLessThan"`
+	// List of Java major versions to filter by
+	JavaMajorVersions pulumi.StringArrayInput `pulumi:"javaMajorVersions"`
+	// List of Java vendors to filter by
+	JavaVendors pulumi.StringArrayInput `pulumi:"javaVendors"`
+	// List of Java versions to filter by
+	JavaVersions pulumi.StringArrayInput `pulumi:"javaVersions"`
+	// List of library names to filter by partial match
+	LibraryNameContains pulumi.StringArrayInput `pulumi:"libraryNameContains"`
+	// List of library names to filter by exact match
+	LibraryNameEqualTos pulumi.StringArrayInput `pulumi:"libraryNameEqualTos"`
+	// The security statuses of the Java Runtime
+	SecurityStatuses pulumi.StringArrayInput `pulumi:"securityStatuses"`
+	// List of vulnerability keys to filter by partial match
+	VulnerabilityKeyContains pulumi.StringArrayInput `pulumi:"vulnerabilityKeyContains"`
+	// List of vulnerability keys to filter by exact match
+	VulnerabilityKeyEqualTos pulumi.StringArrayInput `pulumi:"vulnerabilityKeyEqualTos"`
+}
+
+func (GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter)(nil)).Elem()
+}
+
+func (i GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArgs) ToGetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput() GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput {
+	return i.ToGetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutputWithContext(context.Background())
+}
+
+func (i GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArgs) ToGetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutputWithContext(ctx context.Context) GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput)
+}
+
+// GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayInput is an input type that accepts GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArray and GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput values.
+// You can construct a concrete instance of `GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayInput` via:
+//
+//	GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArray{ GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArgs{...} }
+type GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput() GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput
+	ToGetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutputWithContext(context.Context) GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput
+}
+
+type GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArray []GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterInput
+
+func (GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter)(nil)).Elem()
+}
+
+func (i GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArray) ToGetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput() GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput {
+	return i.ToGetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArray) ToGetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutputWithContext(ctx context.Context) GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput)
+}
+
+type GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput struct{ *pulumi.OutputState }
+
+func (GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter)(nil)).Elem()
+}
+
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) ToGetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput() GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput {
+	return o
+}
+
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) ToGetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutputWithContext(ctx context.Context) GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput {
+	return o
+}
+
+// List of application labels to filter by exact match
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) ApplicationLabels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.ApplicationLabels
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of application names to filter by partial match
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) ApplicationNameContains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.ApplicationNameContains
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of application names to filter by exact match
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) ApplicationNameEqualTos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.ApplicationNameEqualTos
+	}).(pulumi.StringArrayOutput)
+}
+
+// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) CvssScoreGreaterThan() pulumi.Float64Output {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter) float64 {
+		return v.CvssScoreGreaterThan
+	}).(pulumi.Float64Output)
+}
+
+// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) CvssScoreLessThan() pulumi.Float64Output {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter) float64 {
+		return v.CvssScoreLessThan
+	}).(pulumi.Float64Output)
+}
+
+// List of Java major versions to filter by
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) JavaMajorVersions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.JavaMajorVersions
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of Java vendors to filter by
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) JavaVendors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter) []string { return v.JavaVendors }).(pulumi.StringArrayOutput)
+}
+
+// List of Java versions to filter by
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) JavaVersions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter) []string { return v.JavaVersions }).(pulumi.StringArrayOutput)
+}
+
+// List of library names to filter by partial match
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) LibraryNameContains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.LibraryNameContains
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of library names to filter by exact match
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) LibraryNameEqualTos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.LibraryNameEqualTos
+	}).(pulumi.StringArrayOutput)
+}
+
+// The security statuses of the Java Runtime
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) SecurityStatuses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.SecurityStatuses
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of vulnerability keys to filter by partial match
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) VulnerabilityKeyContains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.VulnerabilityKeyContains
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of vulnerability keys to filter by exact match
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput) VulnerabilityKeyEqualTos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.VulnerabilityKeyEqualTos
+	}).(pulumi.StringArrayOutput)
+}
+
+type GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter)(nil)).Elem()
+}
+
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput) ToGetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput() GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput {
+	return o
+}
+
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput) ToGetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutputWithContext(ctx context.Context) GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput {
+	return o
+}
+
+func (o GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput) Index(i pulumi.IntInput) GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter {
+		return vs[0].([]GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilter)[vs[1].(int)]
+	}).(GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput)
 }
 
 type GetTaskScheduleTaskDetailJavaMigrationTaskRequest struct {
@@ -27121,6 +29300,8 @@ type GetTaskSchedulesTaskScheduleCollectionItemTaskDetail struct {
 	CryptoTaskRequests []GetTaskSchedulesTaskScheduleCollectionItemTaskDetailCryptoTaskRequest `pulumi:"cryptoTaskRequests"`
 	// Details of the request to start a Java migration analyses. The analyses requires the managed instance OCID, deployed application key, source JDK version, and target JDK version of each selected application.
 	DeployedApplicationMigrationTaskRequests []GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequest `pulumi:"deployedApplicationMigrationTaskRequests"`
+	// Details of the request to start data export.
+	ExportDataTaskRequests []GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest `pulumi:"exportDataTaskRequests"`
 	// Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
 	JavaMigrationTaskRequests []GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequest `pulumi:"javaMigrationTaskRequests"`
 	// Details of the request to start JFR recordings. When the targets aren't specified, then all managed instances currently in the Fleet are selected.
@@ -27155,6 +29336,8 @@ type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailArgs struct {
 	CryptoTaskRequests GetTaskSchedulesTaskScheduleCollectionItemTaskDetailCryptoTaskRequestArrayInput `pulumi:"cryptoTaskRequests"`
 	// Details of the request to start a Java migration analyses. The analyses requires the managed instance OCID, deployed application key, source JDK version, and target JDK version of each selected application.
 	DeployedApplicationMigrationTaskRequests GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestArrayInput `pulumi:"deployedApplicationMigrationTaskRequests"`
+	// Details of the request to start data export.
+	ExportDataTaskRequests GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayInput `pulumi:"exportDataTaskRequests"`
 	// Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
 	JavaMigrationTaskRequests GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequestArrayInput `pulumi:"javaMigrationTaskRequests"`
 	// Details of the request to start JFR recordings. When the targets aren't specified, then all managed instances currently in the Fleet are selected.
@@ -27241,6 +29424,13 @@ func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailOutput) DeployedAppl
 	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetail) []GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequest {
 		return v.DeployedApplicationMigrationTaskRequests
 	}).(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestArrayOutput)
+}
+
+// Details of the request to start data export.
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailOutput) ExportDataTaskRequests() GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetail) []GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest {
+		return v.ExportDataTaskRequests
+	}).(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput)
 }
 
 // Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
@@ -28089,6 +30279,413 @@ func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationM
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestTarget {
 		return vs[0].([]GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestTarget)[vs[1].(int)]
 	}).(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestTargetOutput)
+}
+
+type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest struct {
+	// The name of the scheduled data export.
+	DisplayName string `pulumi:"displayName"`
+	// Filters applied when exporting data
+	ExportDataFilters []GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter `pulumi:"exportDataFilters"`
+	// The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+	ExportDuration string `pulumi:"exportDuration"`
+	// Resource to export data associated from the fleets.
+	ExportResources string `pulumi:"exportResources"`
+	// Acknowledgement for cross region target bucket configuration.
+	IsCrossRegionAcknowledged bool `pulumi:"isCrossRegionAcknowledged"`
+	// The name of the bucket where data will be exported.
+	TargetBucketName string `pulumi:"targetBucketName"`
+	// The namespace of the bucket where data will be exported.
+	TargetBucketNamespace string `pulumi:"targetBucketNamespace"`
+	// The id of the region of the target bucket.
+	TargetBucketRegion string `pulumi:"targetBucketRegion"`
+}
+
+// GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestInput is an input type that accepts GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArgs and GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput values.
+// You can construct a concrete instance of `GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestInput` via:
+//
+//	GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArgs{...}
+type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestInput interface {
+	pulumi.Input
+
+	ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput() GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput
+	ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutputWithContext(context.Context) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput
+}
+
+type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArgs struct {
+	// The name of the scheduled data export.
+	DisplayName pulumi.StringInput `pulumi:"displayName"`
+	// Filters applied when exporting data
+	ExportDataFilters GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayInput `pulumi:"exportDataFilters"`
+	// The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+	ExportDuration pulumi.StringInput `pulumi:"exportDuration"`
+	// Resource to export data associated from the fleets.
+	ExportResources pulumi.StringInput `pulumi:"exportResources"`
+	// Acknowledgement for cross region target bucket configuration.
+	IsCrossRegionAcknowledged pulumi.BoolInput `pulumi:"isCrossRegionAcknowledged"`
+	// The name of the bucket where data will be exported.
+	TargetBucketName pulumi.StringInput `pulumi:"targetBucketName"`
+	// The namespace of the bucket where data will be exported.
+	TargetBucketNamespace pulumi.StringInput `pulumi:"targetBucketNamespace"`
+	// The id of the region of the target bucket.
+	TargetBucketRegion pulumi.StringInput `pulumi:"targetBucketRegion"`
+}
+
+func (GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest)(nil)).Elem()
+}
+
+func (i GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArgs) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput() GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput {
+	return i.ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutputWithContext(context.Background())
+}
+
+func (i GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArgs) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutputWithContext(ctx context.Context) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput)
+}
+
+// GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayInput is an input type that accepts GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArray and GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput values.
+// You can construct a concrete instance of `GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayInput` via:
+//
+//	GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArray{ GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArgs{...} }
+type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayInput interface {
+	pulumi.Input
+
+	ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput() GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput
+	ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutputWithContext(context.Context) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput
+}
+
+type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArray []GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestInput
+
+func (GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest)(nil)).Elem()
+}
+
+func (i GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArray) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput() GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput {
+	return i.ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutputWithContext(context.Background())
+}
+
+func (i GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArray) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutputWithContext(ctx context.Context) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput)
+}
+
+type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput struct{ *pulumi.OutputState }
+
+func (GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest)(nil)).Elem()
+}
+
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput() GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput {
+	return o
+}
+
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutputWithContext(ctx context.Context) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput {
+	return o
+}
+
+// The name of the scheduled data export.
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput) DisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest) string {
+		return v.DisplayName
+	}).(pulumi.StringOutput)
+}
+
+// Filters applied when exporting data
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput) ExportDataFilters() GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest) []GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter {
+		return v.ExportDataFilters
+	}).(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput)
+}
+
+// The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput) ExportDuration() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest) string {
+		return v.ExportDuration
+	}).(pulumi.StringOutput)
+}
+
+// Resource to export data associated from the fleets.
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput) ExportResources() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest) string {
+		return v.ExportResources
+	}).(pulumi.StringOutput)
+}
+
+// Acknowledgement for cross region target bucket configuration.
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput) IsCrossRegionAcknowledged() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest) bool {
+		return v.IsCrossRegionAcknowledged
+	}).(pulumi.BoolOutput)
+}
+
+// The name of the bucket where data will be exported.
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput) TargetBucketName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest) string {
+		return v.TargetBucketName
+	}).(pulumi.StringOutput)
+}
+
+// The namespace of the bucket where data will be exported.
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput) TargetBucketNamespace() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest) string {
+		return v.TargetBucketNamespace
+	}).(pulumi.StringOutput)
+}
+
+// The id of the region of the target bucket.
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput) TargetBucketRegion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest) string {
+		return v.TargetBucketRegion
+	}).(pulumi.StringOutput)
+}
+
+type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput struct{ *pulumi.OutputState }
+
+func (GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest)(nil)).Elem()
+}
+
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput() GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput {
+	return o
+}
+
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutputWithContext(ctx context.Context) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput {
+	return o
+}
+
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput) Index(i pulumi.IntInput) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest {
+		return vs[0].([]GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest)[vs[1].(int)]
+	}).(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput)
+}
+
+type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter struct {
+	// List of application labels to filter by exact match
+	ApplicationLabels []string `pulumi:"applicationLabels"`
+	// List of application names to filter by partial match
+	ApplicationNameContains []string `pulumi:"applicationNameContains"`
+	// List of application names to filter by exact match
+	ApplicationNameEqualTos []string `pulumi:"applicationNameEqualTos"`
+	// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreGreaterThan float64 `pulumi:"cvssScoreGreaterThan"`
+	// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreLessThan float64 `pulumi:"cvssScoreLessThan"`
+	// List of Java major versions to filter by
+	JavaMajorVersions []string `pulumi:"javaMajorVersions"`
+	// List of Java vendors to filter by
+	JavaVendors []string `pulumi:"javaVendors"`
+	// List of Java versions to filter by
+	JavaVersions []string `pulumi:"javaVersions"`
+	// List of library names to filter by partial match
+	LibraryNameContains []string `pulumi:"libraryNameContains"`
+	// List of library names to filter by exact match
+	LibraryNameEqualTos []string `pulumi:"libraryNameEqualTos"`
+	// The security statuses of the Java Runtime
+	SecurityStatuses []string `pulumi:"securityStatuses"`
+	// List of vulnerability keys to filter by partial match
+	VulnerabilityKeyContains []string `pulumi:"vulnerabilityKeyContains"`
+	// List of vulnerability keys to filter by exact match
+	VulnerabilityKeyEqualTos []string `pulumi:"vulnerabilityKeyEqualTos"`
+}
+
+// GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterInput is an input type that accepts GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArgs and GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput values.
+// You can construct a concrete instance of `GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterInput` via:
+//
+//	GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArgs{...}
+type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterInput interface {
+	pulumi.Input
+
+	ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput() GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput
+	ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutputWithContext(context.Context) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput
+}
+
+type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArgs struct {
+	// List of application labels to filter by exact match
+	ApplicationLabels pulumi.StringArrayInput `pulumi:"applicationLabels"`
+	// List of application names to filter by partial match
+	ApplicationNameContains pulumi.StringArrayInput `pulumi:"applicationNameContains"`
+	// List of application names to filter by exact match
+	ApplicationNameEqualTos pulumi.StringArrayInput `pulumi:"applicationNameEqualTos"`
+	// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreGreaterThan pulumi.Float64Input `pulumi:"cvssScoreGreaterThan"`
+	// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+	CvssScoreLessThan pulumi.Float64Input `pulumi:"cvssScoreLessThan"`
+	// List of Java major versions to filter by
+	JavaMajorVersions pulumi.StringArrayInput `pulumi:"javaMajorVersions"`
+	// List of Java vendors to filter by
+	JavaVendors pulumi.StringArrayInput `pulumi:"javaVendors"`
+	// List of Java versions to filter by
+	JavaVersions pulumi.StringArrayInput `pulumi:"javaVersions"`
+	// List of library names to filter by partial match
+	LibraryNameContains pulumi.StringArrayInput `pulumi:"libraryNameContains"`
+	// List of library names to filter by exact match
+	LibraryNameEqualTos pulumi.StringArrayInput `pulumi:"libraryNameEqualTos"`
+	// The security statuses of the Java Runtime
+	SecurityStatuses pulumi.StringArrayInput `pulumi:"securityStatuses"`
+	// List of vulnerability keys to filter by partial match
+	VulnerabilityKeyContains pulumi.StringArrayInput `pulumi:"vulnerabilityKeyContains"`
+	// List of vulnerability keys to filter by exact match
+	VulnerabilityKeyEqualTos pulumi.StringArrayInput `pulumi:"vulnerabilityKeyEqualTos"`
+}
+
+func (GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter)(nil)).Elem()
+}
+
+func (i GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArgs) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput() GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput {
+	return i.ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutputWithContext(context.Background())
+}
+
+func (i GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArgs) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutputWithContext(ctx context.Context) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput)
+}
+
+// GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayInput is an input type that accepts GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArray and GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput values.
+// You can construct a concrete instance of `GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayInput` via:
+//
+//	GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArray{ GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArgs{...} }
+type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput() GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput
+	ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutputWithContext(context.Context) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput
+}
+
+type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArray []GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterInput
+
+func (GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter)(nil)).Elem()
+}
+
+func (i GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArray) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput() GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput {
+	return i.ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArray) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutputWithContext(ctx context.Context) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput)
+}
+
+type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput struct{ *pulumi.OutputState }
+
+func (GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter)(nil)).Elem()
+}
+
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput() GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput {
+	return o
+}
+
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutputWithContext(ctx context.Context) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput {
+	return o
+}
+
+// List of application labels to filter by exact match
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) ApplicationLabels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.ApplicationLabels
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of application names to filter by partial match
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) ApplicationNameContains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.ApplicationNameContains
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of application names to filter by exact match
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) ApplicationNameEqualTos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.ApplicationNameEqualTos
+	}).(pulumi.StringArrayOutput)
+}
+
+// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) CvssScoreGreaterThan() pulumi.Float64Output {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter) float64 {
+		return v.CvssScoreGreaterThan
+	}).(pulumi.Float64Output)
+}
+
+// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) CvssScoreLessThan() pulumi.Float64Output {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter) float64 {
+		return v.CvssScoreLessThan
+	}).(pulumi.Float64Output)
+}
+
+// List of Java major versions to filter by
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) JavaMajorVersions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.JavaMajorVersions
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of Java vendors to filter by
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) JavaVendors() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.JavaVendors
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of Java versions to filter by
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) JavaVersions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.JavaVersions
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of library names to filter by partial match
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) LibraryNameContains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.LibraryNameContains
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of library names to filter by exact match
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) LibraryNameEqualTos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.LibraryNameEqualTos
+	}).(pulumi.StringArrayOutput)
+}
+
+// The security statuses of the Java Runtime
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) SecurityStatuses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.SecurityStatuses
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of vulnerability keys to filter by partial match
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) VulnerabilityKeyContains() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.VulnerabilityKeyContains
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of vulnerability keys to filter by exact match
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput) VulnerabilityKeyEqualTos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter) []string {
+		return v.VulnerabilityKeyEqualTos
+	}).(pulumi.StringArrayOutput)
+}
+
+type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter)(nil)).Elem()
+}
+
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput() GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput {
+	return o
+}
+
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput) ToGetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutputWithContext(ctx context.Context) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput {
+	return o
+}
+
+func (o GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput) Index(i pulumi.IntInput) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter {
+		return vs[0].([]GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilter)[vs[1].(int)]
+	}).(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput)
 }
 
 type GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequest struct {
@@ -30667,6 +33264,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetAgentConfigurationWindowsConfigurationPtrInput)(nil)).Elem(), FleetAgentConfigurationWindowsConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetInventoryLogInput)(nil)).Elem(), FleetInventoryLogArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetInventoryLogPtrInput)(nil)).Elem(), FleetInventoryLogArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FleetLabelRuleSetInput)(nil)).Elem(), FleetLabelRuleSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FleetLabelRuleSetArrayInput)(nil)).Elem(), FleetLabelRuleSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FleetLabelRuleSetRuleInput)(nil)).Elem(), FleetLabelRuleSetRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FleetLabelRuleSetRuleArrayInput)(nil)).Elem(), FleetLabelRuleSetRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetOperationLogInput)(nil)).Elem(), FleetOperationLogArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetOperationLogPtrInput)(nil)).Elem(), FleetOperationLogArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*JavaDownloadsJavaDownloadReportCreatedByInput)(nil)).Elem(), JavaDownloadsJavaDownloadReportCreatedByArgs{})
@@ -30693,6 +33294,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestPtrInput)(nil)).Elem(), TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTargetInput)(nil)).Elem(), TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTargetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTargetArrayInput)(nil)).Elem(), TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTargetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TaskScheduleTaskDetailsExportDataTaskRequestInput)(nil)).Elem(), TaskScheduleTaskDetailsExportDataTaskRequestArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TaskScheduleTaskDetailsExportDataTaskRequestPtrInput)(nil)).Elem(), TaskScheduleTaskDetailsExportDataTaskRequestArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersInput)(nil)).Elem(), TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrInput)(nil)).Elem(), TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TaskScheduleTaskDetailsJavaMigrationTaskRequestInput)(nil)).Elem(), TaskScheduleTaskDetailsJavaMigrationTaskRequestArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TaskScheduleTaskDetailsJavaMigrationTaskRequestPtrInput)(nil)).Elem(), TaskScheduleTaskDetailsJavaMigrationTaskRequestArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TaskScheduleTaskDetailsJavaMigrationTaskRequestTargetInput)(nil)).Elem(), TaskScheduleTaskDetailsJavaMigrationTaskRequestTargetArgs{})
@@ -30813,6 +33418,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionArrayInput)(nil)).Elem(), GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionItemInput)(nil)).Elem(), GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionItemArrayInput)(nil)).Elem(), GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLabelRuleSetInput)(nil)).Elem(), GetFleetLabelRuleSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLabelRuleSetArrayInput)(nil)).Elem(), GetFleetLabelRuleSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLabelRuleSetRuleInput)(nil)).Elem(), GetFleetLabelRuleSetRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLabelRuleSetRuleArrayInput)(nil)).Elem(), GetFleetLabelRuleSetRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLabelsFilterInput)(nil)).Elem(), GetFleetLabelsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLabelsFilterArrayInput)(nil)).Elem(), GetFleetLabelsFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLabelsLabelCollectionInput)(nil)).Elem(), GetFleetLabelsLabelCollectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLabelsLabelCollectionArrayInput)(nil)).Elem(), GetFleetLabelsLabelCollectionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLabelsLabelCollectionItemInput)(nil)).Elem(), GetFleetLabelsLabelCollectionItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLabelsLabelCollectionItemArrayInput)(nil)).Elem(), GetFleetLabelsLabelCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLabelsLabelCollectionItemRuleSetInput)(nil)).Elem(), GetFleetLabelsLabelCollectionItemRuleSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLabelsLabelCollectionItemRuleSetArrayInput)(nil)).Elem(), GetFleetLabelsLabelCollectionItemRuleSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLabelsLabelCollectionItemRuleSetRuleInput)(nil)).Elem(), GetFleetLabelsLabelCollectionItemRuleSetRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLabelsLabelCollectionItemRuleSetRuleArrayInput)(nil)).Elem(), GetFleetLabelsLabelCollectionItemRuleSetRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLibraryApplicationsFilterInput)(nil)).Elem(), GetFleetLibraryApplicationsFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLibraryApplicationsFilterArrayInput)(nil)).Elem(), GetFleetLibraryApplicationsFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFleetLibraryApplicationsLibraryApplicationUsageCollectionInput)(nil)).Elem(), GetFleetLibraryApplicationsLibraryApplicationUsageCollectionArgs{})
@@ -31007,6 +33626,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestArrayInput)(nil)).Elem(), GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestTargetInput)(nil)).Elem(), GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestTargetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestTargetArrayInput)(nil)).Elem(), GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestTargetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskScheduleTaskDetailExportDataTaskRequestInput)(nil)).Elem(), GetTaskScheduleTaskDetailExportDataTaskRequestArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskScheduleTaskDetailExportDataTaskRequestArrayInput)(nil)).Elem(), GetTaskScheduleTaskDetailExportDataTaskRequestArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterInput)(nil)).Elem(), GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayInput)(nil)).Elem(), GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskScheduleTaskDetailJavaMigrationTaskRequestInput)(nil)).Elem(), GetTaskScheduleTaskDetailJavaMigrationTaskRequestArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskScheduleTaskDetailJavaMigrationTaskRequestArrayInput)(nil)).Elem(), GetTaskScheduleTaskDetailJavaMigrationTaskRequestArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskScheduleTaskDetailJavaMigrationTaskRequestTargetInput)(nil)).Elem(), GetTaskScheduleTaskDetailJavaMigrationTaskRequestTargetArgs{})
@@ -31047,6 +33670,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestArrayInput)(nil)).Elem(), GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestTargetInput)(nil)).Elem(), GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestTargetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestTargetArrayInput)(nil)).Elem(), GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestTargetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestInput)(nil)).Elem(), GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayInput)(nil)).Elem(), GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterInput)(nil)).Elem(), GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayInput)(nil)).Elem(), GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequestInput)(nil)).Elem(), GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequestArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequestArrayInput)(nil)).Elem(), GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequestArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequestTargetInput)(nil)).Elem(), GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequestTargetArgs{})
@@ -31121,6 +33748,10 @@ func init() {
 	pulumi.RegisterOutputType(FleetAgentConfigurationWindowsConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(FleetInventoryLogOutput{})
 	pulumi.RegisterOutputType(FleetInventoryLogPtrOutput{})
+	pulumi.RegisterOutputType(FleetLabelRuleSetOutput{})
+	pulumi.RegisterOutputType(FleetLabelRuleSetArrayOutput{})
+	pulumi.RegisterOutputType(FleetLabelRuleSetRuleOutput{})
+	pulumi.RegisterOutputType(FleetLabelRuleSetRuleArrayOutput{})
 	pulumi.RegisterOutputType(FleetOperationLogOutput{})
 	pulumi.RegisterOutputType(FleetOperationLogPtrOutput{})
 	pulumi.RegisterOutputType(JavaDownloadsJavaDownloadReportCreatedByOutput{})
@@ -31147,6 +33778,10 @@ func init() {
 	pulumi.RegisterOutputType(TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestPtrOutput{})
 	pulumi.RegisterOutputType(TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTargetOutput{})
 	pulumi.RegisterOutputType(TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTargetArrayOutput{})
+	pulumi.RegisterOutputType(TaskScheduleTaskDetailsExportDataTaskRequestOutput{})
+	pulumi.RegisterOutputType(TaskScheduleTaskDetailsExportDataTaskRequestPtrOutput{})
+	pulumi.RegisterOutputType(TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersOutput{})
+	pulumi.RegisterOutputType(TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersPtrOutput{})
 	pulumi.RegisterOutputType(TaskScheduleTaskDetailsJavaMigrationTaskRequestOutput{})
 	pulumi.RegisterOutputType(TaskScheduleTaskDetailsJavaMigrationTaskRequestPtrOutput{})
 	pulumi.RegisterOutputType(TaskScheduleTaskDetailsJavaMigrationTaskRequestTargetOutput{})
@@ -31267,6 +33902,20 @@ func init() {
 	pulumi.RegisterOutputType(GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionArrayOutput{})
 	pulumi.RegisterOutputType(GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionItemOutput{})
 	pulumi.RegisterOutputType(GetFleetJavaMigrationAnalysisResultsJavaMigrationAnalysisResultCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetFleetLabelRuleSetOutput{})
+	pulumi.RegisterOutputType(GetFleetLabelRuleSetArrayOutput{})
+	pulumi.RegisterOutputType(GetFleetLabelRuleSetRuleOutput{})
+	pulumi.RegisterOutputType(GetFleetLabelRuleSetRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetFleetLabelsFilterOutput{})
+	pulumi.RegisterOutputType(GetFleetLabelsFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetFleetLabelsLabelCollectionOutput{})
+	pulumi.RegisterOutputType(GetFleetLabelsLabelCollectionArrayOutput{})
+	pulumi.RegisterOutputType(GetFleetLabelsLabelCollectionItemOutput{})
+	pulumi.RegisterOutputType(GetFleetLabelsLabelCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetFleetLabelsLabelCollectionItemRuleSetOutput{})
+	pulumi.RegisterOutputType(GetFleetLabelsLabelCollectionItemRuleSetArrayOutput{})
+	pulumi.RegisterOutputType(GetFleetLabelsLabelCollectionItemRuleSetRuleOutput{})
+	pulumi.RegisterOutputType(GetFleetLabelsLabelCollectionItemRuleSetRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetFleetLibraryApplicationsFilterOutput{})
 	pulumi.RegisterOutputType(GetFleetLibraryApplicationsFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetFleetLibraryApplicationsLibraryApplicationUsageCollectionOutput{})
@@ -31461,6 +34110,10 @@ func init() {
 	pulumi.RegisterOutputType(GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestArrayOutput{})
 	pulumi.RegisterOutputType(GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestTargetOutput{})
 	pulumi.RegisterOutputType(GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestTargetArrayOutput{})
+	pulumi.RegisterOutputType(GetTaskScheduleTaskDetailExportDataTaskRequestOutput{})
+	pulumi.RegisterOutputType(GetTaskScheduleTaskDetailExportDataTaskRequestArrayOutput{})
+	pulumi.RegisterOutputType(GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterOutput{})
+	pulumi.RegisterOutputType(GetTaskScheduleTaskDetailExportDataTaskRequestExportDataFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetTaskScheduleTaskDetailJavaMigrationTaskRequestOutput{})
 	pulumi.RegisterOutputType(GetTaskScheduleTaskDetailJavaMigrationTaskRequestArrayOutput{})
 	pulumi.RegisterOutputType(GetTaskScheduleTaskDetailJavaMigrationTaskRequestTargetOutput{})
@@ -31501,6 +34154,10 @@ func init() {
 	pulumi.RegisterOutputType(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestArrayOutput{})
 	pulumi.RegisterOutputType(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestTargetOutput{})
 	pulumi.RegisterOutputType(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequestTargetArrayOutput{})
+	pulumi.RegisterOutputType(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestOutput{})
+	pulumi.RegisterOutputType(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestArrayOutput{})
+	pulumi.RegisterOutputType(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterOutput{})
+	pulumi.RegisterOutputType(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequestExportDataFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequestOutput{})
 	pulumi.RegisterOutputType(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequestArrayOutput{})
 	pulumi.RegisterOutputType(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequestTargetOutput{})

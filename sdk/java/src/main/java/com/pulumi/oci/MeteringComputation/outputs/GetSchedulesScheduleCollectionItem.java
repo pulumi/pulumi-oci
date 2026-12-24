@@ -5,6 +5,7 @@ package com.pulumi.oci.MeteringComputation.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.MeteringComputation.outputs.GetSchedulesScheduleCollectionItemOutputOption;
 import com.pulumi.oci.MeteringComputation.outputs.GetSchedulesScheduleCollectionItemQueryProperty;
 import com.pulumi.oci.MeteringComputation.outputs.GetSchedulesScheduleCollectionItemResultLocation;
 import java.lang.String;
@@ -35,10 +36,15 @@ public final class GetSchedulesScheduleCollectionItem {
      */
     private Map<String,String> freeformTags;
     /**
-     * @return The OCID representing a unique shedule.
+     * @return The OCID representing a unique schedule.
      * 
      */
     private String id;
+    /**
+     * @return The billing invoice OCID. Not returned by this list data source; use `oci.MeteringComputation.Schedule` to retrieve it.
+     * 
+     */
+    private String invoiceId;
     /**
      * @return The query parameter for filtering by name.
      * 
@@ -50,22 +56,32 @@ public final class GetSchedulesScheduleCollectionItem {
      */
     private String outputFileFormat;
     /**
+     * @return Optional output settings, scoped to the selected output file format.
+     * 
+     */
+    private List<GetSchedulesScheduleCollectionItemOutputOption> outputOptions;
+    /**
      * @return The query properties.
      * 
      */
     private List<GetSchedulesScheduleCollectionItemQueryProperty> queryProperties;
     /**
-     * @return The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+     * @return The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+     * 
+     */
+    private String reportType;
+    /**
+     * @return The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
      * 
      */
     private List<GetSchedulesScheduleCollectionItemResultLocation> resultLocations;
     /**
-     * @return The saved report ID which can also be used to generate a query.
+     * @return The identifier of the saved Cost Analysis report used by this schedule. Populated only for schedules created using a saved report.
      * 
      */
     private String savedReportId;
     /**
-     * @return Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+     * @return Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
      * 
      */
     private String scheduleRecurrences;
@@ -89,6 +105,11 @@ public final class GetSchedulesScheduleCollectionItem {
      * 
      */
     private String timeNextRun;
+    /**
+     * @return The date and time after which no new scheduled runs are created. Defaults to one year after timeScheduled when omitted.
+     * 
+     */
+    private String timeScheduleEnded;
     /**
      * @return The date and time of the first time job execution.
      * 
@@ -125,11 +146,18 @@ public final class GetSchedulesScheduleCollectionItem {
         return this.freeformTags;
     }
     /**
-     * @return The OCID representing a unique shedule.
+     * @return The OCID representing a unique schedule.
      * 
      */
     public String id() {
         return this.id;
+    }
+    /**
+     * @return The billing invoice OCID. Not returned by this list data source; use `oci.MeteringComputation.Schedule` to retrieve it.
+     * 
+     */
+    public String invoiceId() {
+        return this.invoiceId;
     }
     /**
      * @return The query parameter for filtering by name.
@@ -146,6 +174,13 @@ public final class GetSchedulesScheduleCollectionItem {
         return this.outputFileFormat;
     }
     /**
+     * @return Optional output settings, scoped to the selected output file format.
+     * 
+     */
+    public List<GetSchedulesScheduleCollectionItemOutputOption> outputOptions() {
+        return this.outputOptions;
+    }
+    /**
      * @return The query properties.
      * 
      */
@@ -153,21 +188,28 @@ public final class GetSchedulesScheduleCollectionItem {
         return this.queryProperties;
     }
     /**
-     * @return The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+     * @return The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+     * 
+     */
+    public String reportType() {
+        return this.reportType;
+    }
+    /**
+     * @return The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
      * 
      */
     public List<GetSchedulesScheduleCollectionItemResultLocation> resultLocations() {
         return this.resultLocations;
     }
     /**
-     * @return The saved report ID which can also be used to generate a query.
+     * @return The identifier of the saved Cost Analysis report used by this schedule. Populated only for schedules created using a saved report.
      * 
      */
     public String savedReportId() {
         return this.savedReportId;
     }
     /**
-     * @return Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+     * @return Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
      * 
      */
     public String scheduleRecurrences() {
@@ -202,6 +244,13 @@ public final class GetSchedulesScheduleCollectionItem {
         return this.timeNextRun;
     }
     /**
+     * @return The date and time after which no new scheduled runs are created. Defaults to one year after timeScheduled when omitted.
+     * 
+     */
+    public String timeScheduleEnded() {
+        return this.timeScheduleEnded;
+    }
+    /**
      * @return The date and time of the first time job execution.
      * 
      */
@@ -223,9 +272,12 @@ public final class GetSchedulesScheduleCollectionItem {
         private String description;
         private Map<String,String> freeformTags;
         private String id;
+        private String invoiceId;
         private String name;
         private String outputFileFormat;
+        private List<GetSchedulesScheduleCollectionItemOutputOption> outputOptions;
         private List<GetSchedulesScheduleCollectionItemQueryProperty> queryProperties;
+        private String reportType;
         private List<GetSchedulesScheduleCollectionItemResultLocation> resultLocations;
         private String savedReportId;
         private String scheduleRecurrences;
@@ -233,6 +285,7 @@ public final class GetSchedulesScheduleCollectionItem {
         private Map<String,String> systemTags;
         private String timeCreated;
         private String timeNextRun;
+        private String timeScheduleEnded;
         private String timeScheduled;
         public Builder() {}
         public Builder(GetSchedulesScheduleCollectionItem defaults) {
@@ -242,9 +295,12 @@ public final class GetSchedulesScheduleCollectionItem {
     	      this.description = defaults.description;
     	      this.freeformTags = defaults.freeformTags;
     	      this.id = defaults.id;
+    	      this.invoiceId = defaults.invoiceId;
     	      this.name = defaults.name;
     	      this.outputFileFormat = defaults.outputFileFormat;
+    	      this.outputOptions = defaults.outputOptions;
     	      this.queryProperties = defaults.queryProperties;
+    	      this.reportType = defaults.reportType;
     	      this.resultLocations = defaults.resultLocations;
     	      this.savedReportId = defaults.savedReportId;
     	      this.scheduleRecurrences = defaults.scheduleRecurrences;
@@ -252,6 +308,7 @@ public final class GetSchedulesScheduleCollectionItem {
     	      this.systemTags = defaults.systemTags;
     	      this.timeCreated = defaults.timeCreated;
     	      this.timeNextRun = defaults.timeNextRun;
+    	      this.timeScheduleEnded = defaults.timeScheduleEnded;
     	      this.timeScheduled = defaults.timeScheduled;
         }
 
@@ -296,6 +353,14 @@ public final class GetSchedulesScheduleCollectionItem {
             return this;
         }
         @CustomType.Setter
+        public Builder invoiceId(String invoiceId) {
+            if (invoiceId == null) {
+              throw new MissingRequiredPropertyException("GetSchedulesScheduleCollectionItem", "invoiceId");
+            }
+            this.invoiceId = invoiceId;
+            return this;
+        }
+        @CustomType.Setter
         public Builder name(String name) {
             if (name == null) {
               throw new MissingRequiredPropertyException("GetSchedulesScheduleCollectionItem", "name");
@@ -312,6 +377,17 @@ public final class GetSchedulesScheduleCollectionItem {
             return this;
         }
         @CustomType.Setter
+        public Builder outputOptions(List<GetSchedulesScheduleCollectionItemOutputOption> outputOptions) {
+            if (outputOptions == null) {
+              throw new MissingRequiredPropertyException("GetSchedulesScheduleCollectionItem", "outputOptions");
+            }
+            this.outputOptions = outputOptions;
+            return this;
+        }
+        public Builder outputOptions(GetSchedulesScheduleCollectionItemOutputOption... outputOptions) {
+            return outputOptions(List.of(outputOptions));
+        }
+        @CustomType.Setter
         public Builder queryProperties(List<GetSchedulesScheduleCollectionItemQueryProperty> queryProperties) {
             if (queryProperties == null) {
               throw new MissingRequiredPropertyException("GetSchedulesScheduleCollectionItem", "queryProperties");
@@ -321,6 +397,14 @@ public final class GetSchedulesScheduleCollectionItem {
         }
         public Builder queryProperties(GetSchedulesScheduleCollectionItemQueryProperty... queryProperties) {
             return queryProperties(List.of(queryProperties));
+        }
+        @CustomType.Setter
+        public Builder reportType(String reportType) {
+            if (reportType == null) {
+              throw new MissingRequiredPropertyException("GetSchedulesScheduleCollectionItem", "reportType");
+            }
+            this.reportType = reportType;
+            return this;
         }
         @CustomType.Setter
         public Builder resultLocations(List<GetSchedulesScheduleCollectionItemResultLocation> resultLocations) {
@@ -382,6 +466,14 @@ public final class GetSchedulesScheduleCollectionItem {
             return this;
         }
         @CustomType.Setter
+        public Builder timeScheduleEnded(String timeScheduleEnded) {
+            if (timeScheduleEnded == null) {
+              throw new MissingRequiredPropertyException("GetSchedulesScheduleCollectionItem", "timeScheduleEnded");
+            }
+            this.timeScheduleEnded = timeScheduleEnded;
+            return this;
+        }
+        @CustomType.Setter
         public Builder timeScheduled(String timeScheduled) {
             if (timeScheduled == null) {
               throw new MissingRequiredPropertyException("GetSchedulesScheduleCollectionItem", "timeScheduled");
@@ -396,9 +488,12 @@ public final class GetSchedulesScheduleCollectionItem {
             _resultValue.description = description;
             _resultValue.freeformTags = freeformTags;
             _resultValue.id = id;
+            _resultValue.invoiceId = invoiceId;
             _resultValue.name = name;
             _resultValue.outputFileFormat = outputFileFormat;
+            _resultValue.outputOptions = outputOptions;
             _resultValue.queryProperties = queryProperties;
+            _resultValue.reportType = reportType;
             _resultValue.resultLocations = resultLocations;
             _resultValue.savedReportId = savedReportId;
             _resultValue.scheduleRecurrences = scheduleRecurrences;
@@ -406,6 +501,7 @@ public final class GetSchedulesScheduleCollectionItem {
             _resultValue.systemTags = systemTags;
             _resultValue.timeCreated = timeCreated;
             _resultValue.timeNextRun = timeNextRun;
+            _resultValue.timeScheduleEnded = timeScheduleEnded;
             _resultValue.timeScheduled = timeScheduled;
             return _resultValue;
         }

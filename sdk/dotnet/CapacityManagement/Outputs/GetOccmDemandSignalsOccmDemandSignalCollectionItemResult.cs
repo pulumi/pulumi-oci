@@ -18,6 +18,10 @@ namespace Pulumi.Oci.CapacityManagement.Outputs
         /// </summary>
         public readonly string CompartmentId;
         /// <summary>
+        /// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+        /// </summary>
+        public readonly string CreationSource;
+        /// <summary>
         /// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         /// </summary>
         public readonly ImmutableDictionary<string, string> DefinedTags;
@@ -38,9 +42,13 @@ namespace Pulumi.Oci.CapacityManagement.Outputs
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A query parameter to filter the list of demand signals based on its state.
+        /// Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
         /// </summary>
         public readonly string LifecycleDetails;
+        /// <summary>
+        /// Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+        /// </summary>
+        public readonly string SerialNumber;
         /// <summary>
         /// The current lifecycle state of the resource.
         /// </summary>
@@ -62,6 +70,8 @@ namespace Pulumi.Oci.CapacityManagement.Outputs
         private GetOccmDemandSignalsOccmDemandSignalCollectionItemResult(
             string compartmentId,
 
+            string creationSource,
+
             ImmutableDictionary<string, string> definedTags,
 
             string description,
@@ -74,6 +84,8 @@ namespace Pulumi.Oci.CapacityManagement.Outputs
 
             string lifecycleDetails,
 
+            string serialNumber,
+
             string state,
 
             ImmutableDictionary<string, string> systemTags,
@@ -83,12 +95,14 @@ namespace Pulumi.Oci.CapacityManagement.Outputs
             string timeUpdated)
         {
             CompartmentId = compartmentId;
+            CreationSource = creationSource;
             DefinedTags = definedTags;
             Description = description;
             DisplayName = displayName;
             FreeformTags = freeformTags;
             Id = id;
             LifecycleDetails = lifecycleDetails;
+            SerialNumber = serialNumber;
             State = state;
             SystemTags = systemTags;
             TimeCreated = timeCreated;

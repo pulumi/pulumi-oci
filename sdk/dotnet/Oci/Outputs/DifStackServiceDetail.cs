@@ -26,7 +26,7 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly string? DisplayName;
         /// <summary>
-        /// ID for the service instance.
+        /// Logical identifier of the PostgreSql DB System within the stack.
         /// </summary>
         public readonly string? InstanceId;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly string? ServiceId;
         /// <summary>
-        /// name of the cloud service
+        /// Supported service name.
         /// </summary>
         public readonly string? ServiceType;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly string? ServiceUrl;
         /// <summary>
-        /// state of the service
+        /// Oracle Cloud Infrastructure Cache user status.
         /// </summary>
         public readonly string? Status;
 

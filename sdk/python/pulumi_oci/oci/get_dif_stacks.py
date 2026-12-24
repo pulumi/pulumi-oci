@@ -60,7 +60,7 @@ class GetDifStacksResult:
     @pulumi.getter(name="displayName")
     def display_name(self) -> Optional[_builtins.str]:
         """
-        name of the service
+        Display name of the database node. It must be unique within the DB System.
         """
         return pulumi.get(self, "display_name")
 

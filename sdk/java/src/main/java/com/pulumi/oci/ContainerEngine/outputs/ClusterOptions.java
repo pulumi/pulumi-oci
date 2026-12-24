@@ -60,7 +60,7 @@ public final class ClusterOptions {
      */
     private @Nullable ClusterOptionsServiceLbConfig serviceLbConfig;
     /**
-     * @return The OCIDs of the subnets used for Kubernetes services load balancers.
+     * @return The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
      * 
      */
     private @Nullable List<String> serviceLbSubnetIds;
@@ -123,7 +123,7 @@ public final class ClusterOptions {
         return Optional.ofNullable(this.serviceLbConfig);
     }
     /**
-     * @return The OCIDs of the subnets used for Kubernetes services load balancers.
+     * @return The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
      * 
      */
     public List<String> serviceLbSubnetIds() {

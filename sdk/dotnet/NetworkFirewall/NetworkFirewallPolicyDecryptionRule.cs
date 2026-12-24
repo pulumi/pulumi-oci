@@ -41,7 +41,10 @@ namespace Pulumi.Oci.NetworkFirewall
     ///         Condition = new Oci.NetworkFirewall.Inputs.NetworkFirewallPolicyDecryptionRuleConditionArgs
     ///         {
     ///             DestinationAddresses = networkFirewallPolicyDecryptionRuleConditionDestinationAddress,
+    ///             PredefinedUrlCategories = networkFirewallPolicyDecryptionRuleConditionPredefinedUrlCategory,
+    ///             Services = networkFirewallPolicyDecryptionRuleConditionServices,
     ///             SourceAddresses = networkFirewallPolicyDecryptionRuleConditionSourceAddress,
+    ///             Urls = networkFirewallPolicyDecryptionRuleConditionUrl,
     ///         },
     ///         NetworkFirewallPolicyId = testNetworkFirewallPolicy.Id,
     ///         Description = networkFirewallPolicyDecryptionRuleDescription,

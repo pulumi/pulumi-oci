@@ -20,6 +20,11 @@ export type FleetAgentConfiguration = import("./fleetAgentConfiguration").FleetA
 export const FleetAgentConfiguration: typeof import("./fleetAgentConfiguration").FleetAgentConfiguration = null as any;
 utilities.lazyLoad(exports, ["FleetAgentConfiguration"], () => require("./fleetAgentConfiguration"));
 
+export { FleetLabelArgs, FleetLabelState } from "./fleetLabel";
+export type FleetLabel = import("./fleetLabel").FleetLabel;
+export const FleetLabel: typeof import("./fleetLabel").FleetLabel = null as any;
+utilities.lazyLoad(exports, ["FleetLabel"], () => require("./fleetLabel"));
+
 export { GetAgentInstallersArgs, GetAgentInstallersResult, GetAgentInstallersOutputArgs } from "./getAgentInstallers";
 export const getAgentInstallers: typeof import("./getAgentInstallers").getAgentInstallers = null as any;
 export const getAgentInstallersOutput: typeof import("./getAgentInstallers").getAgentInstallersOutput = null as any;
@@ -109,6 +114,16 @@ export { GetFleetJavaMigrationAnalysisResultsArgs, GetFleetJavaMigrationAnalysis
 export const getFleetJavaMigrationAnalysisResults: typeof import("./getFleetJavaMigrationAnalysisResults").getFleetJavaMigrationAnalysisResults = null as any;
 export const getFleetJavaMigrationAnalysisResultsOutput: typeof import("./getFleetJavaMigrationAnalysisResults").getFleetJavaMigrationAnalysisResultsOutput = null as any;
 utilities.lazyLoad(exports, ["getFleetJavaMigrationAnalysisResults","getFleetJavaMigrationAnalysisResultsOutput"], () => require("./getFleetJavaMigrationAnalysisResults"));
+
+export { GetFleetLabelArgs, GetFleetLabelResult, GetFleetLabelOutputArgs } from "./getFleetLabel";
+export const getFleetLabel: typeof import("./getFleetLabel").getFleetLabel = null as any;
+export const getFleetLabelOutput: typeof import("./getFleetLabel").getFleetLabelOutput = null as any;
+utilities.lazyLoad(exports, ["getFleetLabel","getFleetLabelOutput"], () => require("./getFleetLabel"));
+
+export { GetFleetLabelsArgs, GetFleetLabelsResult, GetFleetLabelsOutputArgs } from "./getFleetLabels";
+export const getFleetLabels: typeof import("./getFleetLabels").getFleetLabels = null as any;
+export const getFleetLabelsOutput: typeof import("./getFleetLabels").getFleetLabelsOutput = null as any;
+utilities.lazyLoad(exports, ["getFleetLabels","getFleetLabelsOutput"], () => require("./getFleetLabels"));
 
 export { GetFleetLibraryApplicationsArgs, GetFleetLibraryApplicationsResult, GetFleetLibraryApplicationsOutputArgs } from "./getFleetLibraryApplications";
 export const getFleetLibraryApplications: typeof import("./getFleetLibraryApplications").getFleetLibraryApplications = null as any;
@@ -351,6 +366,8 @@ const _module = {
                 return new FleetAdvancedFeatureConfiguration(name, <any>undefined, { urn })
             case "oci:Jms/fleetAgentConfiguration:FleetAgentConfiguration":
                 return new FleetAgentConfiguration(name, <any>undefined, { urn })
+            case "oci:Jms/fleetLabel:FleetLabel":
+                return new FleetLabel(name, <any>undefined, { urn })
             case "oci:Jms/javaDownloadsJavaDownloadReport:JavaDownloadsJavaDownloadReport":
                 return new JavaDownloadsJavaDownloadReport(name, <any>undefined, { urn })
             case "oci:Jms/javaDownloadsJavaDownloadToken:JavaDownloadsJavaDownloadToken":
@@ -373,6 +390,7 @@ const _module = {
 pulumi.runtime.registerResourceModule("oci", "Jms/fleet", _module)
 pulumi.runtime.registerResourceModule("oci", "Jms/fleetAdvancedFeatureConfiguration", _module)
 pulumi.runtime.registerResourceModule("oci", "Jms/fleetAgentConfiguration", _module)
+pulumi.runtime.registerResourceModule("oci", "Jms/fleetLabel", _module)
 pulumi.runtime.registerResourceModule("oci", "Jms/javaDownloadsJavaDownloadReport", _module)
 pulumi.runtime.registerResourceModule("oci", "Jms/javaDownloadsJavaDownloadToken", _module)
 pulumi.runtime.registerResourceModule("oci", "Jms/javaDownloadsJavaLicenseAcceptanceRecord", _module)

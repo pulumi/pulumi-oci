@@ -6,9 +6,9 @@ import * as utilities from "../utilities";
 
 /**
  * This resource provides the Child Tenancy resource in Oracle Cloud Infrastructure Tenantmanagercontrolplane service.
- * Api doc link for the resource: https://docs.oracle.com/iaas/api/#/en/organizations/latest/ChildTenancy
+ * API reference: [CreateChildTenancy](https://docs.oracle.com/en-us/iaas/api/#/en/organizations/20230401/methods/CreateChildTenancy).
  *
- * Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/tenantmanagercontrolplane
+ * See the runnable child tenancy example for prerequisites and setup.
  *
  * Creates a child tenancy asynchronously.
  *
@@ -18,14 +18,11 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as oci from "@pulumi/oci";
  *
- * const testChildTenancy = new oci.tenantmanagercontrolplane.ChildTenancy("test_child_tenancy", {
- *     adminEmail: childTenancyAdminEmail,
- *     compartmentId: compartmentId,
- *     homeRegion: childTenancyHomeRegion,
- *     tenancyName: testTenancy.name,
- *     features: childTenancyFeatures,
- *     governanceStatus: childTenancyGovernanceStatus,
- *     policyName: testPolicy.name,
+ * const example = new oci.tenantmanagercontrolplane.ChildTenancy("example", {
+ *     adminEmail: childAdminEmail,
+ *     compartmentId: parentTenancyOcid,
+ *     homeRegion: childHomeRegion,
+ *     tenancyName: childTenancyName,
  * });
  * ```
  *
@@ -103,8 +100,8 @@ export class ChildTenancy extends pulumi.CustomResource {
     /**
      * The tenancy name to use for the child tenancy.
      *
-     * ** IMPORTANT **
-     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * **IMPORTANT**
+     * Changing a creation argument can cause Terraform to create another child tenancy. Terraform destroy removes the resource from state. To delete the child tenancy in OCI, follow [Delete a Created Child Tenancy of an Organization](https://docs.oracle.com/en-us/iaas/Content/General/Tasks/deleting_tenancy.htm).
      */
     declare public readonly tenancyName: pulumi.Output<string>;
 
@@ -186,8 +183,8 @@ export interface ChildTenancyState {
     /**
      * The tenancy name to use for the child tenancy.
      *
-     * ** IMPORTANT **
-     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * **IMPORTANT**
+     * Changing a creation argument can cause Terraform to create another child tenancy. Terraform destroy removes the resource from state. To delete the child tenancy in OCI, follow [Delete a Created Child Tenancy of an Organization](https://docs.oracle.com/en-us/iaas/Content/General/Tasks/deleting_tenancy.htm).
      */
     tenancyName?: pulumi.Input<string | undefined>;
 }
@@ -223,8 +220,8 @@ export interface ChildTenancyArgs {
     /**
      * The tenancy name to use for the child tenancy.
      *
-     * ** IMPORTANT **
-     * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * **IMPORTANT**
+     * Changing a creation argument can cause Terraform to create another child tenancy. Terraform destroy removes the resource from state. To delete the child tenancy in OCI, follow [Delete a Created Child Tenancy of an Organization](https://docs.oracle.com/en-us/iaas/Content/General/Tasks/deleting_tenancy.htm).
      */
     tenancyName: pulumi.Input<string>;
 }

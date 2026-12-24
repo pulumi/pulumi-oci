@@ -13,16 +13,16 @@ namespace Pulumi.Oci.Oci.Inputs
     public sealed class DifStackOmkGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// OCID of cluster assigned to OMK cluster-namespace.
+        /// OCID of cluster assigned to OMK cluster-namespace. Required when NewOmkDetails is not provided.
         /// </summary>
-        [Input("clusterId", required: true)]
-        public Input<string> ClusterId { get; set; } = null!;
+        [Input("clusterId")]
+        public Input<string>? ClusterId { get; set; }
 
         /// <summary>
-        /// OCID of existing OMK cluster-namespace.
+        /// OCID of existing OMK cluster-namespace. Required when NewOmkDetails is not provided.
         /// </summary>
-        [Input("clusterNamespaceId", required: true)]
-        public Input<string> ClusterNamespaceId { get; set; } = null!;
+        [Input("clusterNamespaceId")]
+        public Input<string>? ClusterNamespaceId { get; set; }
 
         [Input("componentValueOverrides")]
         private InputList<Inputs.DifStackOmkComponentValueOverrideGetArgs>? _componentValueOverrides;
@@ -49,10 +49,16 @@ namespace Pulumi.Oci.Oci.Inputs
         public Input<string>? ManifestObjectStoragePath { get; set; }
 
         /// <summary>
-        /// Kubernetes namespace-name of OMK cluster-namespace.
+        /// Kubernetes namespace-name of OMK cluster-namespace. Required when NewOmkDetails is not provided.
         /// </summary>
-        [Input("namespaceName", required: true)]
-        public Input<string> NamespaceName { get; set; } = null!;
+        [Input("namespaceName")]
+        public Input<string>? NamespaceName { get; set; }
+
+        /// <summary>
+        /// (Updatable) Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+        /// </summary>
+        [Input("newOmkDetails")]
+        public Input<Inputs.DifStackOmkNewOmkDetailsGetArgs>? NewOmkDetails { get; set; }
 
         [Input("secrets")]
         private InputList<Inputs.DifStackOmkSecretGetArgs>? _secrets;

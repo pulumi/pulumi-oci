@@ -26,6 +26,10 @@ namespace Pulumi.Oci.Jms.Outputs
         /// </summary>
         public readonly Outputs.TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequest? DeployedApplicationMigrationTaskRequest;
         /// <summary>
+        /// (Updatable) Details of the request to start data export.
+        /// </summary>
+        public readonly Outputs.TaskScheduleTaskDetailsExportDataTaskRequest? ExportDataTaskRequest;
+        /// <summary>
         /// (Updatable) Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
         /// </summary>
         public readonly Outputs.TaskScheduleTaskDetailsJavaMigrationTaskRequest? JavaMigrationTaskRequest;
@@ -65,6 +69,8 @@ namespace Pulumi.Oci.Jms.Outputs
 
             Outputs.TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequest? deployedApplicationMigrationTaskRequest,
 
+            Outputs.TaskScheduleTaskDetailsExportDataTaskRequest? exportDataTaskRequest,
+
             Outputs.TaskScheduleTaskDetailsJavaMigrationTaskRequest? javaMigrationTaskRequest,
 
             Outputs.TaskScheduleTaskDetailsJfrTaskRequest? jfrTaskRequest,
@@ -82,6 +88,7 @@ namespace Pulumi.Oci.Jms.Outputs
             AddInstallationSiteTaskRequest = addInstallationSiteTaskRequest;
             CryptoTaskRequest = cryptoTaskRequest;
             DeployedApplicationMigrationTaskRequest = deployedApplicationMigrationTaskRequest;
+            ExportDataTaskRequest = exportDataTaskRequest;
             JavaMigrationTaskRequest = javaMigrationTaskRequest;
             JfrTaskRequest = jfrTaskRequest;
             PerformanceTuningTaskRequest = performanceTuningTaskRequest;

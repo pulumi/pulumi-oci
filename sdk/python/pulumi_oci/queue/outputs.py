@@ -17,13 +17,16 @@ from . import outputs
 
 __all__ = [
     'QueueCapability',
+    'QueueFifoConfig',
     'GetConsumerGroupsConsumerGroupCollectionResult',
     'GetConsumerGroupsConsumerGroupCollectionItemResult',
     'GetConsumerGroupsFilterResult',
     'GetQueueCapabilityResult',
+    'GetQueueFifoConfigResult',
     'GetQueuesFilterResult',
     'GetQueuesQueueCollectionResult',
     'GetQueuesQueueCollectionItemResult',
+    'GetQueuesQueueCollectionItemFifoConfigResult',
 ]
 
 @pulumi.output_type
@@ -114,6 +117,70 @@ class QueueCapability(dict):
         (Updatable) The type of the capability. Could be CONSUMER_GROUPS and/or LARGE_MESSAGES
         """
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class QueueFifoConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "deduplicationWindowSeconds":
+            suggest = "deduplication_window_seconds"
+        elif key == "isContentBasedDedupEnabled":
+            suggest = "is_content_based_dedup_enabled"
+        elif key == "maxInflightPerChannel":
+            suggest = "max_inflight_per_channel"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in QueueFifoConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        QueueFifoConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        QueueFifoConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 deduplication_window_seconds: Optional[_builtins.int] = None,
+                 is_content_based_dedup_enabled: Optional[_builtins.str] = None,
+                 max_inflight_per_channel: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int deduplication_window_seconds: The deduplication window in seconds, from `60` through `86400`. The service default on creation is `300`. Immutable after creation.
+        :param _builtins.str is_content_based_dedup_enabled: `"TRUE"` or `"FALSE"`. When `"TRUE"`, deduplication is derived from the message payload when a deduplication ID is not provided. The service default on creation is `"FALSE"`. Immutable after creation.
+        :param _builtins.int max_inflight_per_channel: The maximum number of in-flight messages per channel for a single-message receive. The only supported value is `1`. Immutable after creation. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+        """
+        if deduplication_window_seconds is not None:
+            pulumi.set(__self__, "deduplication_window_seconds", deduplication_window_seconds)
+        if is_content_based_dedup_enabled is not None:
+            pulumi.set(__self__, "is_content_based_dedup_enabled", is_content_based_dedup_enabled)
+        if max_inflight_per_channel is not None:
+            pulumi.set(__self__, "max_inflight_per_channel", max_inflight_per_channel)
+
+    @_builtins.property
+    @pulumi.getter(name="deduplicationWindowSeconds")
+    def deduplication_window_seconds(self) -> Optional[_builtins.int]:
+        """
+        The deduplication window in seconds, from `60` through `86400`. The service default on creation is `300`. Immutable after creation.
+        """
+        return pulumi.get(self, "deduplication_window_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="isContentBasedDedupEnabled")
+    def is_content_based_dedup_enabled(self) -> Optional[_builtins.str]:
+        """
+        `"TRUE"` or `"FALSE"`. When `"TRUE"`, deduplication is derived from the message payload when a deduplication ID is not provided. The service default on creation is `"FALSE"`. Immutable after creation.
+        """
+        return pulumi.get(self, "is_content_based_dedup_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="maxInflightPerChannel")
+    def max_inflight_per_channel(self) -> Optional[_builtins.int]:
+        """
+        The maximum number of in-flight messages per channel for a single-message receive. The only supported value is `1`. Immutable after creation. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+        """
+        return pulumi.get(self, "max_inflight_per_channel")
 
 
 @pulumi.output_type
@@ -364,6 +431,46 @@ class GetQueueCapabilityResult(dict):
 
 
 @pulumi.output_type
+class GetQueueFifoConfigResult(dict):
+    def __init__(__self__, *,
+                 deduplication_window_seconds: _builtins.int,
+                 is_content_based_dedup_enabled: _builtins.str,
+                 max_inflight_per_channel: _builtins.int):
+        """
+        :param _builtins.int deduplication_window_seconds: The deduplication window for FIFO queues, in seconds. This setting is immutable after creation.
+        :param _builtins.str is_content_based_dedup_enabled: If TRUE, deduplication is derived from the message payload when a deduplication id is not provided. This setting is immutable after creation.
+        :param _builtins.int max_inflight_per_channel: The maximum number of in-flight messages per channel for a single-message receive. The only supported value is 1. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+        """
+        pulumi.set(__self__, "deduplication_window_seconds", deduplication_window_seconds)
+        pulumi.set(__self__, "is_content_based_dedup_enabled", is_content_based_dedup_enabled)
+        pulumi.set(__self__, "max_inflight_per_channel", max_inflight_per_channel)
+
+    @_builtins.property
+    @pulumi.getter(name="deduplicationWindowSeconds")
+    def deduplication_window_seconds(self) -> _builtins.int:
+        """
+        The deduplication window for FIFO queues, in seconds. This setting is immutable after creation.
+        """
+        return pulumi.get(self, "deduplication_window_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="isContentBasedDedupEnabled")
+    def is_content_based_dedup_enabled(self) -> _builtins.str:
+        """
+        If TRUE, deduplication is derived from the message payload when a deduplication id is not provided. This setting is immutable after creation.
+        """
+        return pulumi.get(self, "is_content_based_dedup_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="maxInflightPerChannel")
+    def max_inflight_per_channel(self) -> _builtins.int:
+        """
+        The maximum number of in-flight messages per channel for a single-message receive. The only supported value is 1. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+        """
+        return pulumi.get(self, "max_inflight_per_channel")
+
+
+@pulumi.output_type
 class GetQueuesFilterResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
@@ -412,12 +519,14 @@ class GetQueuesQueueCollectionItemResult(dict):
                  dead_letter_queue_delivery_count: _builtins.int,
                  defined_tags: Mapping[str, _builtins.str],
                  display_name: _builtins.str,
+                 fifo_configs: Sequence['outputs.GetQueuesQueueCollectionItemFifoConfigResult'],
                  freeform_tags: Mapping[str, _builtins.str],
                  id: _builtins.str,
                  lifecycle_details: _builtins.str,
                  messages_endpoint: _builtins.str,
                  purge_trigger: _builtins.int,
                  purge_type: _builtins.str,
+                 queue_type: _builtins.str,
                  retention_in_seconds: _builtins.int,
                  state: _builtins.str,
                  system_tags: Mapping[str, _builtins.str],
@@ -426,17 +535,19 @@ class GetQueuesQueueCollectionItemResult(dict):
                  timeout_in_seconds: _builtins.int,
                  visibility_in_seconds: _builtins.int):
         """
-        :param Sequence[_builtins.str] capabilities: The list of capabilities enabled on the queue
+        :param Sequence[_builtins.str] capabilities: The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
         :param _builtins.int channel_consumption_limit: The percentage of allocated queue resources that can be consumed by a single channel. For example, if a queue has a storage limit of 2Gb, and a single channel consumption limit is 0.1 (10%), that means data size of a single channel  can't exceed 200Mb. Consumption limit of 100% (default) means that a single channel can consume up-to all allocated queue's resources.
         :param _builtins.str compartment_id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment in which to list resources.
         :param _builtins.str custom_encryption_key_id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the custom encryption key to be used to encrypt messages content.
         :param _builtins.int dead_letter_queue_delivery_count: The number of times a message can be delivered to a consumer before being moved to the dead letter queue. A value of 0 indicates that the DLQ is not used.
         :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param _builtins.str display_name: A filter to return only resources that match the entire display name given.
+        :param Sequence['GetQueuesQueueCollectionItemFifoConfigArgs'] fifo_configs: FIFO-specific configuration selected at creation and immutable after creation. This field is only applicable when `queueType` is `FIFO`.
         :param Mapping[str, _builtins.str] freeform_tags: Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
         :param _builtins.str id: The unique queue identifier.
         :param _builtins.str lifecycle_details: Any additional details about the current state of the queue.
         :param _builtins.str messages_endpoint: The endpoint to use to consume or publish messages in the queue.
+        :param _builtins.str queue_type: The queue type. Queue type is immutable after creation.
         :param _builtins.int retention_in_seconds: The retention period of the messages in the queue, in seconds.
         :param _builtins.str state: A filter to return only resources their lifecycleState matches the given lifecycleState.
         :param Mapping[str, _builtins.str] system_tags: Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
@@ -452,12 +563,14 @@ class GetQueuesQueueCollectionItemResult(dict):
         pulumi.set(__self__, "dead_letter_queue_delivery_count", dead_letter_queue_delivery_count)
         pulumi.set(__self__, "defined_tags", defined_tags)
         pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "fifo_configs", fifo_configs)
         pulumi.set(__self__, "freeform_tags", freeform_tags)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "lifecycle_details", lifecycle_details)
         pulumi.set(__self__, "messages_endpoint", messages_endpoint)
         pulumi.set(__self__, "purge_trigger", purge_trigger)
         pulumi.set(__self__, "purge_type", purge_type)
+        pulumi.set(__self__, "queue_type", queue_type)
         pulumi.set(__self__, "retention_in_seconds", retention_in_seconds)
         pulumi.set(__self__, "state", state)
         pulumi.set(__self__, "system_tags", system_tags)
@@ -470,7 +583,7 @@ class GetQueuesQueueCollectionItemResult(dict):
     @pulumi.getter
     def capabilities(self) -> Sequence[_builtins.str]:
         """
-        The list of capabilities enabled on the queue
+        The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
         """
         return pulumi.get(self, "capabilities")
 
@@ -523,6 +636,14 @@ class GetQueuesQueueCollectionItemResult(dict):
         return pulumi.get(self, "display_name")
 
     @_builtins.property
+    @pulumi.getter(name="fifoConfigs")
+    def fifo_configs(self) -> Sequence['outputs.GetQueuesQueueCollectionItemFifoConfigResult']:
+        """
+        FIFO-specific configuration selected at creation and immutable after creation. This field is only applicable when `queueType` is `FIFO`.
+        """
+        return pulumi.get(self, "fifo_configs")
+
+    @_builtins.property
     @pulumi.getter(name="freeformTags")
     def freeform_tags(self) -> Mapping[str, _builtins.str]:
         """
@@ -563,6 +684,14 @@ class GetQueuesQueueCollectionItemResult(dict):
     @pulumi.getter(name="purgeType")
     def purge_type(self) -> _builtins.str:
         return pulumi.get(self, "purge_type")
+
+    @_builtins.property
+    @pulumi.getter(name="queueType")
+    def queue_type(self) -> _builtins.str:
+        """
+        The queue type. Queue type is immutable after creation.
+        """
+        return pulumi.get(self, "queue_type")
 
     @_builtins.property
     @pulumi.getter(name="retentionInSeconds")
@@ -619,5 +748,45 @@ class GetQueuesQueueCollectionItemResult(dict):
         The default visibility timeout of the messages consumed from the queue, in seconds.
         """
         return pulumi.get(self, "visibility_in_seconds")
+
+
+@pulumi.output_type
+class GetQueuesQueueCollectionItemFifoConfigResult(dict):
+    def __init__(__self__, *,
+                 deduplication_window_seconds: _builtins.int,
+                 is_content_based_dedup_enabled: _builtins.str,
+                 max_inflight_per_channel: _builtins.int):
+        """
+        :param _builtins.int deduplication_window_seconds: The deduplication window for FIFO queues, in seconds. This setting is immutable after creation.
+        :param _builtins.str is_content_based_dedup_enabled: If TRUE, deduplication is derived from the message payload when a deduplication id is not provided. This setting is immutable after creation.
+        :param _builtins.int max_inflight_per_channel: The maximum number of in-flight messages per channel for a single-message receive. The only supported value is 1. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+        """
+        pulumi.set(__self__, "deduplication_window_seconds", deduplication_window_seconds)
+        pulumi.set(__self__, "is_content_based_dedup_enabled", is_content_based_dedup_enabled)
+        pulumi.set(__self__, "max_inflight_per_channel", max_inflight_per_channel)
+
+    @_builtins.property
+    @pulumi.getter(name="deduplicationWindowSeconds")
+    def deduplication_window_seconds(self) -> _builtins.int:
+        """
+        The deduplication window for FIFO queues, in seconds. This setting is immutable after creation.
+        """
+        return pulumi.get(self, "deduplication_window_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="isContentBasedDedupEnabled")
+    def is_content_based_dedup_enabled(self) -> _builtins.str:
+        """
+        If TRUE, deduplication is derived from the message payload when a deduplication id is not provided. This setting is immutable after creation.
+        """
+        return pulumi.get(self, "is_content_based_dedup_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="maxInflightPerChannel")
+    def max_inflight_per_channel(self) -> _builtins.int:
+        """
+        The maximum number of in-flight messages per channel for a single-message receive. The only supported value is 1. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+        """
+        return pulumi.get(self, "max_inflight_per_channel")
 
 

@@ -109,7 +109,7 @@ public final class GetClusterResult {
     private List<GetClusterOption> options;
     private @Nullable Boolean shouldIncludeOidcConfigFile;
     /**
-     * @return The state of the cluster masters.
+     * @return The state of the cluster masters. For more information, see [Monitoring Clusters](https://docs.cloud.oracle.com/iaas/Content/ContEng/Tasks/contengmonitoringclusters.htm)
      * 
      */
     private String state;
@@ -256,7 +256,7 @@ public final class GetClusterResult {
         return Optional.ofNullable(this.shouldIncludeOidcConfigFile);
     }
     /**
-     * @return The state of the cluster masters.
+     * @return The state of the cluster masters. For more information, see [Monitoring Clusters](https://docs.cloud.oracle.com/iaas/Content/ContEng/Tasks/contengmonitoringclusters.htm)
      * 
      */
     public String state() {

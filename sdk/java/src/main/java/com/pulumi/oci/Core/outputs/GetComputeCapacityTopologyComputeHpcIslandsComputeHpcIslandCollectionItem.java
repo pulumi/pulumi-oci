@@ -5,7 +5,9 @@ package com.pulumi.oci.Core.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.Core.outputs.GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -15,6 +17,11 @@ public final class GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCo
      * 
      */
     private String computeCapacityTopologyId;
+    /**
+     * @return RDMA fabric configuration for a compute HPC island. Terraform returns an empty list when the API omits fabric details. For partially populated fabric details, Terraform uses an empty string for unknown `fabricType`, `false` for unknown `isIpv6enabled`, and `0` for unknown `planes`. If all three attributes are unknown, Terraform returns `null` for each. An explicit `false` or `0` in the API response produces the same Terraform value.
+     * 
+     */
+    private List<GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail> fabricDetails;
     /**
      * @return The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compute HPC island.
      * 
@@ -48,6 +55,13 @@ public final class GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCo
      */
     public String computeCapacityTopologyId() {
         return this.computeCapacityTopologyId;
+    }
+    /**
+     * @return RDMA fabric configuration for a compute HPC island. Terraform returns an empty list when the API omits fabric details. For partially populated fabric details, Terraform uses an empty string for unknown `fabricType`, `false` for unknown `isIpv6enabled`, and `0` for unknown `planes`. If all three attributes are unknown, Terraform returns `null` for each. An explicit `false` or `0` in the API response produces the same Terraform value.
+     * 
+     */
+    public List<GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail> fabricDetails() {
+        return this.fabricDetails;
     }
     /**
      * @return The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compute HPC island.
@@ -95,6 +109,7 @@ public final class GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCo
     @CustomType.Builder
     public static final class Builder {
         private String computeCapacityTopologyId;
+        private List<GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail> fabricDetails;
         private String id;
         private String state;
         private String timeCreated;
@@ -104,6 +119,7 @@ public final class GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCo
         public Builder(GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItem defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.computeCapacityTopologyId = defaults.computeCapacityTopologyId;
+    	      this.fabricDetails = defaults.fabricDetails;
     	      this.id = defaults.id;
     	      this.state = defaults.state;
     	      this.timeCreated = defaults.timeCreated;
@@ -118,6 +134,17 @@ public final class GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCo
             }
             this.computeCapacityTopologyId = computeCapacityTopologyId;
             return this;
+        }
+        @CustomType.Setter
+        public Builder fabricDetails(List<GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail> fabricDetails) {
+            if (fabricDetails == null) {
+              throw new MissingRequiredPropertyException("GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItem", "fabricDetails");
+            }
+            this.fabricDetails = fabricDetails;
+            return this;
+        }
+        public Builder fabricDetails(GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetail... fabricDetails) {
+            return fabricDetails(List.of(fabricDetails));
         }
         @CustomType.Setter
         public Builder id(String id) {
@@ -162,6 +189,7 @@ public final class GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCo
         public GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItem build() {
             final var _resultValue = new GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItem();
             _resultValue.computeCapacityTopologyId = computeCapacityTopologyId;
+            _resultValue.fabricDetails = fabricDetails;
             _resultValue.id = id;
             _resultValue.state = state;
             _resultValue.timeCreated = timeCreated;

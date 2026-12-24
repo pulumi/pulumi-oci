@@ -11,6 +11,10 @@ import java.util.Objects;
 @CustomType
 public final class GetDifStackGgcUser {
     private String action;
+    /**
+     * @return OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+     * 
+     */
     private String secretId;
     private String userName;
     private String userType;
@@ -19,6 +23,10 @@ public final class GetDifStackGgcUser {
     public String action() {
         return this.action;
     }
+    /**
+     * @return OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+     * 
+     */
     public String secretId() {
         return this.secretId;
     }

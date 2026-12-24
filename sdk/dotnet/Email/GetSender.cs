@@ -136,7 +136,7 @@ namespace Pulumi.Oci.Email
         /// </summary>
         public readonly string EmailAddress;
         /// <summary>
-        /// The email domain used to assert responsibility for emails sent from this sender.
+        /// The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
         /// </summary>
         public readonly string EmailDomainId;
         /// <summary>

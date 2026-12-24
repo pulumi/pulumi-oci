@@ -56,7 +56,7 @@ export interface GetSenderResult {
      */
     readonly emailAddress: string;
     /**
-     * The email domain used to assert responsibility for emails sent from this sender.
+     * The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
      */
     readonly emailDomainId: string;
     /**

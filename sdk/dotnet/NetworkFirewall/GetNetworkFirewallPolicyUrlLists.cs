@@ -15,6 +15,14 @@ namespace Pulumi.Oci.NetworkFirewall
         /// This data source provides the list of Network Firewall Policy Url Lists in Oracle Cloud Infrastructure Network Firewall service.
         /// 
         /// Returns a list of URL lists for the Network Firewall Policy.
+        /// Omitting urlListType is identical to CUSTOM: existing response fields, custom-list counts, filtering and pagination behavior are unchanged.
+        /// Set urlListType to PREDEFINED to return active predefined URL categories instead of customer-managed lists.
+        /// Predefined entries are read-only catalog entries, not policy-owned URL lists, and do not consume URL list quotas.
+        /// For PREDEFINED, displayName matches a category name exactly (2 to 128 characters), and sortBy supports only displayName.
+        /// Category names are dynamic and are not represented by a fixed public API enum.
+        /// PREDEFINED page tokens must be used with the same list type, filters and sort order that produced them.
+        /// This discovery mode does not change rule or profile references: predefined category names continue to use PRE_DEFINED_CATEGORY in profile actions.
+        /// Create, get-by-name, update, delete and bulk URL List operations continue to operate on custom URL lists only.
         /// 
         /// ## Example Usage
         /// 
@@ -30,6 +38,7 @@ namespace Pulumi.Oci.NetworkFirewall
         ///     {
         ///         NetworkFirewallPolicyId = testNetworkFirewallPolicy.Id,
         ///         DisplayName = networkFirewallPolicyUrlListDisplayName,
+        ///         UrlListType = networkFirewallPolicyUrlListUrlListType,
         ///     });
         /// 
         /// });
@@ -42,6 +51,14 @@ namespace Pulumi.Oci.NetworkFirewall
         /// This data source provides the list of Network Firewall Policy Url Lists in Oracle Cloud Infrastructure Network Firewall service.
         /// 
         /// Returns a list of URL lists for the Network Firewall Policy.
+        /// Omitting urlListType is identical to CUSTOM: existing response fields, custom-list counts, filtering and pagination behavior are unchanged.
+        /// Set urlListType to PREDEFINED to return active predefined URL categories instead of customer-managed lists.
+        /// Predefined entries are read-only catalog entries, not policy-owned URL lists, and do not consume URL list quotas.
+        /// For PREDEFINED, displayName matches a category name exactly (2 to 128 characters), and sortBy supports only displayName.
+        /// Category names are dynamic and are not represented by a fixed public API enum.
+        /// PREDEFINED page tokens must be used with the same list type, filters and sort order that produced them.
+        /// This discovery mode does not change rule or profile references: predefined category names continue to use PRE_DEFINED_CATEGORY in profile actions.
+        /// Create, get-by-name, update, delete and bulk URL List operations continue to operate on custom URL lists only.
         /// 
         /// ## Example Usage
         /// 
@@ -57,6 +74,7 @@ namespace Pulumi.Oci.NetworkFirewall
         ///     {
         ///         NetworkFirewallPolicyId = testNetworkFirewallPolicy.Id,
         ///         DisplayName = networkFirewallPolicyUrlListDisplayName,
+        ///         UrlListType = networkFirewallPolicyUrlListUrlListType,
         ///     });
         /// 
         /// });
@@ -69,6 +87,14 @@ namespace Pulumi.Oci.NetworkFirewall
         /// This data source provides the list of Network Firewall Policy Url Lists in Oracle Cloud Infrastructure Network Firewall service.
         /// 
         /// Returns a list of URL lists for the Network Firewall Policy.
+        /// Omitting urlListType is identical to CUSTOM: existing response fields, custom-list counts, filtering and pagination behavior are unchanged.
+        /// Set urlListType to PREDEFINED to return active predefined URL categories instead of customer-managed lists.
+        /// Predefined entries are read-only catalog entries, not policy-owned URL lists, and do not consume URL list quotas.
+        /// For PREDEFINED, displayName matches a category name exactly (2 to 128 characters), and sortBy supports only displayName.
+        /// Category names are dynamic and are not represented by a fixed public API enum.
+        /// PREDEFINED page tokens must be used with the same list type, filters and sort order that produced them.
+        /// This discovery mode does not change rule or profile references: predefined category names continue to use PRE_DEFINED_CATEGORY in profile actions.
+        /// Create, get-by-name, update, delete and bulk URL List operations continue to operate on custom URL lists only.
         /// 
         /// ## Example Usage
         /// 
@@ -84,6 +110,7 @@ namespace Pulumi.Oci.NetworkFirewall
         ///     {
         ///         NetworkFirewallPolicyId = testNetworkFirewallPolicy.Id,
         ///         DisplayName = networkFirewallPolicyUrlListDisplayName,
+        ///         UrlListType = networkFirewallPolicyUrlListUrlListType,
         ///     });
         /// 
         /// });
@@ -116,6 +143,12 @@ namespace Pulumi.Oci.NetworkFirewall
         [Input("networkFirewallPolicyId", required: true)]
         public string NetworkFirewallPolicyId { get; set; } = null!;
 
+        /// <summary>
+        /// The type of entries to return. CUSTOM returns customer-managed URL lists in the policy. PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy. Omitting this parameter retains the existing custom URL list behavior.
+        /// </summary>
+        [Input("urlListType")]
+        public string? UrlListType { get; set; }
+
         public GetNetworkFirewallPolicyUrlListsArgs()
         {
         }
@@ -144,6 +177,12 @@ namespace Pulumi.Oci.NetworkFirewall
         [Input("networkFirewallPolicyId", required: true)]
         public Input<string> NetworkFirewallPolicyId { get; set; } = null!;
 
+        /// <summary>
+        /// The type of entries to return. CUSTOM returns customer-managed URL lists in the policy. PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy. Omitting this parameter retains the existing custom URL list behavior.
+        /// </summary>
+        [Input("urlListType")]
+        public Input<string>? UrlListType { get; set; }
+
         public GetNetworkFirewallPolicyUrlListsInvokeArgs()
         {
         }
@@ -165,6 +204,7 @@ namespace Pulumi.Oci.NetworkFirewall
         /// The list of url_list_summary_collection.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionResult> UrlListSummaryCollections;
+        public readonly string? UrlListType;
 
         [OutputConstructor]
         private GetNetworkFirewallPolicyUrlListsResult(
@@ -176,13 +216,16 @@ namespace Pulumi.Oci.NetworkFirewall
 
             string networkFirewallPolicyId,
 
-            ImmutableArray<Outputs.GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionResult> urlListSummaryCollections)
+            ImmutableArray<Outputs.GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionResult> urlListSummaryCollections,
+
+            string? urlListType)
         {
             DisplayName = displayName;
             Filters = filters;
             Id = id;
             NetworkFirewallPolicyId = networkFirewallPolicyId;
             UrlListSummaryCollections = urlListSummaryCollections;
+            UrlListType = urlListType;
         }
     }
 }

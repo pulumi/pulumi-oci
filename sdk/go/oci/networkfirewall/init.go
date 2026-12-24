@@ -7,7 +7,7 @@ import (
 	"fmt"
 
 	"github.com/blang/semver"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -39,6 +39,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &NetworkFirewallPolicyMappedSecret{}
 	case "oci:NetworkFirewall/networkFirewallPolicyNatRule:NetworkFirewallPolicyNatRule":
 		r = &NetworkFirewallPolicyNatRule{}
+	case "oci:NetworkFirewall/networkFirewallPolicyProfileUrlFiltering:NetworkFirewallPolicyProfileUrlFiltering":
+		r = &NetworkFirewallPolicyProfileUrlFiltering{}
 	case "oci:NetworkFirewall/networkFirewallPolicySecurityRule:NetworkFirewallPolicySecurityRule":
 		r = &NetworkFirewallPolicySecurityRule{}
 	case "oci:NetworkFirewall/networkFirewallPolicyService:NetworkFirewallPolicyService":
@@ -105,6 +107,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"oci",
 		"NetworkFirewall/networkFirewallPolicyNatRule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"oci",
+		"NetworkFirewall/networkFirewallPolicyProfileUrlFiltering",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

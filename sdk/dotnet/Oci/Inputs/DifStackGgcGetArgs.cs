@@ -28,6 +28,12 @@ namespace Pulumi.Oci.Oci.Inputs
         }
 
         /// <summary>
+        /// The type of GGCS Deployment.
+        /// </summary>
+        [Input("deploymentType")]
+        public Input<string>? DeploymentType { get; set; }
+
+        /// <summary>
         /// Id for the GGCS instance to provision.
         /// </summary>
         [Input("instanceId", required: true)]
@@ -101,7 +107,7 @@ namespace Pulumi.Oci.Oci.Inputs
         private InputList<Inputs.DifStackGgcUserGetArgs>? _users;
 
         /// <summary>
-        /// Ggcs user details to be created or updated.
+        /// Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
         /// </summary>
         public InputList<Inputs.DifStackGgcUserGetArgs> Users
         {

@@ -36,6 +36,12 @@ public final class GetNetworkFirewallPolicyUrlListResult {
      */
     private Integer totalUrls;
     /**
+     * @return The type of pattern.
+     * * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+     * 
+     */
+    private String type;
+    /**
      * @return List of urls.
      * 
      */
@@ -77,6 +83,14 @@ public final class GetNetworkFirewallPolicyUrlListResult {
         return this.totalUrls;
     }
     /**
+     * @return The type of pattern.
+     * * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+     * 
+     */
+    public String type() {
+        return this.type;
+    }
+    /**
      * @return List of urls.
      * 
      */
@@ -99,6 +113,7 @@ public final class GetNetworkFirewallPolicyUrlListResult {
         private String networkFirewallPolicyId;
         private String parentResourceId;
         private Integer totalUrls;
+        private String type;
         private List<GetNetworkFirewallPolicyUrlListUrl> urls;
         public Builder() {}
         public Builder(GetNetworkFirewallPolicyUrlListResult defaults) {
@@ -109,6 +124,7 @@ public final class GetNetworkFirewallPolicyUrlListResult {
     	      this.networkFirewallPolicyId = defaults.networkFirewallPolicyId;
     	      this.parentResourceId = defaults.parentResourceId;
     	      this.totalUrls = defaults.totalUrls;
+    	      this.type = defaults.type;
     	      this.urls = defaults.urls;
         }
 
@@ -161,6 +177,14 @@ public final class GetNetworkFirewallPolicyUrlListResult {
             return this;
         }
         @CustomType.Setter
+        public Builder type(String type) {
+            if (type == null) {
+              throw new MissingRequiredPropertyException("GetNetworkFirewallPolicyUrlListResult", "type");
+            }
+            this.type = type;
+            return this;
+        }
+        @CustomType.Setter
         public Builder urls(List<GetNetworkFirewallPolicyUrlListUrl> urls) {
             if (urls == null) {
               throw new MissingRequiredPropertyException("GetNetworkFirewallPolicyUrlListResult", "urls");
@@ -179,6 +203,7 @@ public final class GetNetworkFirewallPolicyUrlListResult {
             _resultValue.networkFirewallPolicyId = networkFirewallPolicyId;
             _resultValue.parentResourceId = parentResourceId;
             _resultValue.totalUrls = totalUrls;
+            _resultValue.type = type;
             _resultValue.urls = urls;
             return _resultValue;
         }

@@ -18,11 +18,17 @@ namespace Pulumi.Oci.Oci.Inputs
         [Input("amount")]
         public Input<double>? Amount { get; set; }
 
+        [Input("billingDetails", required: true)]
+        private InputList<Inputs.SelfSubscriptionSubscriptionDetailsBillingDetailGetArgs>? _billingDetails;
+
         /// <summary>
         /// Billing details associated with the subscription plan and its usage dimensions.
         /// </summary>
-        [Input("billingDetails", required: true)]
-        public Input<Inputs.SelfSubscriptionSubscriptionDetailsBillingDetailsGetArgs> BillingDetails { get; set; } = null!;
+        public InputList<Inputs.SelfSubscriptionSubscriptionDetailsBillingDetailGetArgs> BillingDetails
+        {
+            get => _billingDetails ?? (_billingDetails = new InputList<Inputs.SelfSubscriptionSubscriptionDetailsBillingDetailGetArgs>());
+            set => _billingDetails = value;
+        }
 
         /// <summary>
         /// The currency supported, in the format specified by ISO-4217

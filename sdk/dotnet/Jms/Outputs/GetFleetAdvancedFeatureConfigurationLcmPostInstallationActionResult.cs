@@ -27,7 +27,7 @@ namespace Pulumi.Oci.Jms.Outputs
         /// </summary>
         public readonly string GlobalLoggingLevel;
         /// <summary>
-        /// test
+        /// Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `Tls` and `Certpath`; it is not supported in `Jar`.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFleetAdvancedFeatureConfigurationLcmPostInstallationActionMinimumKeySizeSettingResult> MinimumKeySizeSettings;
         /// <summary>

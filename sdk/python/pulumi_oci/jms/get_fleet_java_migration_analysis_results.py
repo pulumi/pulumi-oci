@@ -28,7 +28,7 @@ class GetFleetJavaMigrationAnalysisResultsResult:
     """
     A collection of values returned by getFleetJavaMigrationAnalysisResults.
     """
-    def __init__(__self__, application_name=None, filters=None, fleet_id=None, host_name=None, id=None, java_migration_analysis_result_collections=None, managed_instance_id=None, time_end=None, time_start=None):
+    def __init__(__self__, application_name=None, filters=None, fleet_id=None, host_name=None, id=None, java_migration_analysis_result_collections=None, managed_instance_id=None, time_end=None, time_start=None, work_request_id=None):
         if application_name and not isinstance(application_name, str):
             raise TypeError("Expected argument 'application_name' to be a str")
         pulumi.set(__self__, "application_name", application_name)
@@ -56,6 +56,9 @@ class GetFleetJavaMigrationAnalysisResultsResult:
         if time_start and not isinstance(time_start, str):
             raise TypeError("Expected argument 'time_start' to be a str")
         pulumi.set(__self__, "time_start", time_start)
+        if work_request_id and not isinstance(work_request_id, str):
+            raise TypeError("Expected argument 'work_request_id' to be a str")
+        pulumi.set(__self__, "work_request_id", work_request_id)
 
     @_builtins.property
     @pulumi.getter(name="applicationName")
@@ -120,6 +123,14 @@ class GetFleetJavaMigrationAnalysisResultsResult:
     def time_start(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "time_start")
 
+    @_builtins.property
+    @pulumi.getter(name="workRequestId")
+    def work_request_id(self) -> Optional[_builtins.str]:
+        """
+        The OCID of the work request of this analysis.
+        """
+        return pulumi.get(self, "work_request_id")
+
 
 class AwaitableGetFleetJavaMigrationAnalysisResultsResult(GetFleetJavaMigrationAnalysisResultsResult):
     # pylint: disable=using-constant-test
@@ -135,7 +146,8 @@ class AwaitableGetFleetJavaMigrationAnalysisResultsResult(GetFleetJavaMigrationA
             java_migration_analysis_result_collections=self.java_migration_analysis_result_collections,
             managed_instance_id=self.managed_instance_id,
             time_end=self.time_end,
-            time_start=self.time_start)
+            time_start=self.time_start,
+            work_request_id=self.work_request_id)
 
 
 def get_fleet_java_migration_analysis_results(application_name: Optional[_builtins.str] = None,
@@ -145,6 +157,7 @@ def get_fleet_java_migration_analysis_results(application_name: Optional[_builti
                                               managed_instance_id: Optional[_builtins.str] = None,
                                               time_end: Optional[_builtins.str] = None,
                                               time_start: Optional[_builtins.str] = None,
+                                              work_request_id: Optional[_builtins.str] = None,
                                               opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetFleetJavaMigrationAnalysisResultsResult:
     """
     This data source provides the list of Fleet Java Migration Analysis Results in Oracle Cloud Infrastructure Jms service.
@@ -157,12 +170,18 @@ def get_fleet_java_migration_analysis_results(application_name: Optional[_builti
     import pulumi
     import pulumi_oci as oci
 
+    config = pulumi.Config()
+    # The JMS work-request OCID returned when starting the Java migration analysis.
+    java_migration_analysis_work_request_id = config.get_object("javaMigrationAnalysisWorkRequestId")
+    if java_migration_analysis_work_request_id is None:
+        java_migration_analysis_work_request_id = None
     test_fleet_java_migration_analysis_results = oci.jms.get_fleet_java_migration_analysis_results(fleet_id=test_fleet["id"],
         application_name=fleet_java_migration_analysis_result_application_name,
         host_name=fleet_java_migration_analysis_result_host_name,
         managed_instance_id=fleet_java_migration_analysis_result_managed_instance_id,
         time_end=fleet_java_migration_analysis_result_time_end,
-        time_start=fleet_java_migration_analysis_result_time_start)
+        time_start=fleet_java_migration_analysis_result_time_start,
+        work_request_id=java_migration_analysis_work_request_id)
     ```
 
 
@@ -172,6 +191,7 @@ def get_fleet_java_migration_analysis_results(application_name: Optional[_builti
     :param _builtins.str managed_instance_id: The Fleet-unique identifier of the related managed instance.
     :param _builtins.str time_end: The end of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
     :param _builtins.str time_start: The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
+    :param _builtins.str work_request_id: Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
     """
     __args__ = dict()
     __args__['applicationName'] = application_name
@@ -181,6 +201,7 @@ def get_fleet_java_migration_analysis_results(application_name: Optional[_builti
     __args__['managedInstanceId'] = managed_instance_id
     __args__['timeEnd'] = time_end
     __args__['timeStart'] = time_start
+    __args__['workRequestId'] = work_request_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('oci:Jms/getFleetJavaMigrationAnalysisResults:getFleetJavaMigrationAnalysisResults', __args__, opts=opts, typ=GetFleetJavaMigrationAnalysisResultsResult).value
 
@@ -193,7 +214,8 @@ def get_fleet_java_migration_analysis_results(application_name: Optional[_builti
         java_migration_analysis_result_collections=pulumi.get(__ret__, 'java_migration_analysis_result_collections'),
         managed_instance_id=pulumi.get(__ret__, 'managed_instance_id'),
         time_end=pulumi.get(__ret__, 'time_end'),
-        time_start=pulumi.get(__ret__, 'time_start'))
+        time_start=pulumi.get(__ret__, 'time_start'),
+        work_request_id=pulumi.get(__ret__, 'work_request_id'))
 def get_fleet_java_migration_analysis_results_output(application_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFleetJavaMigrationAnalysisResultsFilterArgs', 'GetFleetJavaMigrationAnalysisResultsFilterArgsDict', 'outputs.GetFleetJavaMigrationAnalysisResultsFilterResult']]]]] = None,
                                                      fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -201,6 +223,7 @@ def get_fleet_java_migration_analysis_results_output(application_name: pulumi.In
                                                      managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                      time_end: pulumi.Input[Optional[_builtins.str]] = None,
                                                      time_start: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     work_request_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetJavaMigrationAnalysisResultsResult]:
     """
     This data source provides the list of Fleet Java Migration Analysis Results in Oracle Cloud Infrastructure Jms service.
@@ -213,12 +236,18 @@ def get_fleet_java_migration_analysis_results_output(application_name: pulumi.In
     import pulumi
     import pulumi_oci as oci
 
+    config = pulumi.Config()
+    # The JMS work-request OCID returned when starting the Java migration analysis.
+    java_migration_analysis_work_request_id = config.get_object("javaMigrationAnalysisWorkRequestId")
+    if java_migration_analysis_work_request_id is None:
+        java_migration_analysis_work_request_id = None
     test_fleet_java_migration_analysis_results = oci.jms.get_fleet_java_migration_analysis_results(fleet_id=test_fleet["id"],
         application_name=fleet_java_migration_analysis_result_application_name,
         host_name=fleet_java_migration_analysis_result_host_name,
         managed_instance_id=fleet_java_migration_analysis_result_managed_instance_id,
         time_end=fleet_java_migration_analysis_result_time_end,
-        time_start=fleet_java_migration_analysis_result_time_start)
+        time_start=fleet_java_migration_analysis_result_time_start,
+        work_request_id=java_migration_analysis_work_request_id)
     ```
 
 
@@ -228,6 +257,7 @@ def get_fleet_java_migration_analysis_results_output(application_name: pulumi.In
     :param _builtins.str managed_instance_id: The Fleet-unique identifier of the related managed instance.
     :param _builtins.str time_end: The end of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
     :param _builtins.str time_start: The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
+    :param _builtins.str work_request_id: Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
     """
     __args__ = dict()
     __args__['applicationName'] = application_name
@@ -237,6 +267,7 @@ def get_fleet_java_migration_analysis_results_output(application_name: pulumi.In
     __args__['managedInstanceId'] = managed_instance_id
     __args__['timeEnd'] = time_end
     __args__['timeStart'] = time_start
+    __args__['workRequestId'] = work_request_id
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('oci:Jms/getFleetJavaMigrationAnalysisResults:getFleetJavaMigrationAnalysisResults', __args__, opts=opts, typ=GetFleetJavaMigrationAnalysisResultsResult)
     return __ret__.apply(lambda __response__: GetFleetJavaMigrationAnalysisResultsResult(
@@ -248,4 +279,5 @@ def get_fleet_java_migration_analysis_results_output(application_name: pulumi.In
         java_migration_analysis_result_collections=pulumi.get(__response__, 'java_migration_analysis_result_collections'),
         managed_instance_id=pulumi.get(__response__, 'managed_instance_id'),
         time_end=pulumi.get(__response__, 'time_end'),
-        time_start=pulumi.get(__response__, 'time_start')))
+        time_start=pulumi.get(__response__, 'time_start'),
+        work_request_id=pulumi.get(__response__, 'work_request_id')))

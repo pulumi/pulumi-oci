@@ -35,6 +35,21 @@ public final class OccCustomerGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
+     * (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+     * 
+     */
+    @Import(name="config")
+    private @Nullable Output<Map<String,String>> config;
+
+    /**
+     * @return (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+     * 
+     */
+    public Optional<Output<Map<String,String>>> config() {
+        return Optional.ofNullable(this.config);
+    }
+
+    /**
      * A list containing all the customers that belong to this customer group.
      * 
      */
@@ -149,6 +164,7 @@ public final class OccCustomerGroupArgs extends com.pulumi.resources.ResourceArg
 
     private OccCustomerGroupArgs(OccCustomerGroupArgs $) {
         this.compartmentId = $.compartmentId;
+        this.config = $.config;
         this.customersLists = $.customersLists;
         this.definedTags = $.definedTags;
         this.description = $.description;
@@ -195,6 +211,27 @@ public final class OccCustomerGroupArgs extends com.pulumi.resources.ResourceArg
          */
         public Builder compartmentId(String compartmentId) {
             return compartmentId(Output.of(compartmentId));
+        }
+
+        /**
+         * @param config (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder config(@Nullable Output<Map<String,String>> config) {
+            $.config = config;
+            return this;
+        }
+
+        /**
+         * @param config (Updatable) Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder config(Map<String,String> config) {
+            return config(Output.of(config));
         }
 
         /**

@@ -21,7 +21,9 @@ __all__ = [
     'NetworkFirewallPolicyDecryptionRulePosition',
     'NetworkFirewallPolicyNatRuleCondition',
     'NetworkFirewallPolicyNatRulePosition',
+    'NetworkFirewallPolicyProfileUrlFilteringAction',
     'NetworkFirewallPolicySecurityRuleCondition',
+    'NetworkFirewallPolicySecurityRuleInspectionProfiles',
     'NetworkFirewallPolicySecurityRulePosition',
     'NetworkFirewallPolicyServicePortRange',
     'NetworkFirewallPolicyTunnelInspectionRuleCondition',
@@ -60,12 +62,18 @@ __all__ = [
     'GetNetworkFirewallPolicyNatRulesNatRuleCollectionItemResult',
     'GetNetworkFirewallPolicyNatRulesNatRuleCollectionItemConditionResult',
     'GetNetworkFirewallPolicyNatRulesNatRuleCollectionItemPositionResult',
+    'GetNetworkFirewallPolicyProfileUrlFilteringActionResult',
+    'GetNetworkFirewallPolicyProfileUrlFilteringsFilterResult',
+    'GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionResult',
+    'GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemResult',
     'GetNetworkFirewallPolicySecurityRuleConditionResult',
+    'GetNetworkFirewallPolicySecurityRuleInspectionProfileResult',
     'GetNetworkFirewallPolicySecurityRulePositionResult',
     'GetNetworkFirewallPolicySecurityRulesFilterResult',
     'GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionResult',
     'GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemResult',
     'GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemConditionResult',
+    'GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesResult',
     'GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemPositionResult',
     'GetNetworkFirewallPolicyServiceListsFilterResult',
     'GetNetworkFirewallPolicyServiceListsServiceListSummaryCollectionResult',
@@ -151,6 +159,8 @@ class NetworkFirewallPolicyDecryptionRuleCondition(dict):
         suggest = None
         if key == "destinationAddresses":
             suggest = "destination_addresses"
+        elif key == "predefinedUrlCategories":
+            suggest = "predefined_url_categories"
         elif key == "sourceAddresses":
             suggest = "source_addresses"
 
@@ -167,15 +177,27 @@ class NetworkFirewallPolicyDecryptionRuleCondition(dict):
 
     def __init__(__self__, *,
                  destination_addresses: Optional[Sequence[_builtins.str]] = None,
-                 source_addresses: Optional[Sequence[_builtins.str]] = None):
+                 predefined_url_categories: Optional[Sequence[_builtins.str]] = None,
+                 services: Optional[Sequence[_builtins.str]] = None,
+                 source_addresses: Optional[Sequence[_builtins.str]] = None,
+                 urls: Optional[Sequence[_builtins.str]] = None):
         """
         :param Sequence[_builtins.str] destination_addresses: (Updatable) An array of IP address list names to be evaluated against the traffic destination address.
+        :param Sequence[_builtins.str] predefined_url_categories: (Updatable) An array of predefined URL category names to be evaluated against the request URL.
+        :param Sequence[_builtins.str] services: (Updatable) An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
         :param Sequence[_builtins.str] source_addresses: (Updatable) An array of IP address list names to be evaluated against the traffic source address.
+        :param Sequence[_builtins.str] urls: (Updatable) An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
         """
         if destination_addresses is not None:
             pulumi.set(__self__, "destination_addresses", destination_addresses)
+        if predefined_url_categories is not None:
+            pulumi.set(__self__, "predefined_url_categories", predefined_url_categories)
+        if services is not None:
+            pulumi.set(__self__, "services", services)
         if source_addresses is not None:
             pulumi.set(__self__, "source_addresses", source_addresses)
+        if urls is not None:
+            pulumi.set(__self__, "urls", urls)
 
     @_builtins.property
     @pulumi.getter(name="destinationAddresses")
@@ -186,12 +208,36 @@ class NetworkFirewallPolicyDecryptionRuleCondition(dict):
         return pulumi.get(self, "destination_addresses")
 
     @_builtins.property
+    @pulumi.getter(name="predefinedUrlCategories")
+    def predefined_url_categories(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) An array of predefined URL category names to be evaluated against the request URL.
+        """
+        return pulumi.get(self, "predefined_url_categories")
+
+    @_builtins.property
+    @pulumi.getter
+    def services(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+        """
+        return pulumi.get(self, "services")
+
+    @_builtins.property
     @pulumi.getter(name="sourceAddresses")
     def source_addresses(self) -> Optional[Sequence[_builtins.str]]:
         """
         (Updatable) An array of IP address list names to be evaluated against the traffic source address.
         """
         return pulumi.get(self, "source_addresses")
+
+    @_builtins.property
+    @pulumi.getter
+    def urls(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+        """
+        return pulumi.get(self, "urls")
 
 
 @pulumi.output_type
@@ -224,6 +270,8 @@ class NetworkFirewallPolicyDecryptionRulePosition(dict):
                
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+               
+               To clear `condition.predefined_url_category`, `condition.url`, or `condition.services`, set the corresponding list to `[]`. The provider sends a JSON null for an empty criterion, as required by the API. Omitting one of these optional computed criteria preserves its existing value in Terraform state.
         """
         if after_rule is not None:
             pulumi.set(__self__, "after_rule", after_rule)
@@ -246,6 +294,8 @@ class NetworkFirewallPolicyDecryptionRulePosition(dict):
 
         ** IMPORTANT **
         Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+
+        To clear `condition.predefined_url_category`, `condition.url`, or `condition.services`, set the corresponding list to `[]`. The provider sends a JSON null for an empty criterion, as required by the API. Omitting one of these optional computed criteria preserves its existing value in Terraform state.
         """
         return pulumi.get(self, "before_rule")
 
@@ -363,6 +413,46 @@ class NetworkFirewallPolicyNatRulePosition(dict):
 
 
 @pulumi.output_type
+class NetworkFirewallPolicyProfileUrlFilteringAction(dict):
+    def __init__(__self__, *,
+                 action: _builtins.str,
+                 name: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str action: (Updatable) Action to take for matching traffic.
+        :param _builtins.str name: (Updatable) Name of the URL list or predefined URL category to match. When `type` is URL_LIST, this references a URL list in the same Network Firewall Policy. When `type` is PRE_DEFINED_CATEGORY, this references a category returned by `ListUrlLists` with `urlListType` set to `PREDEFINED`.
+        :param _builtins.str type: (Updatable) Type of URL category referenced by the action.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> _builtins.str:
+        """
+        (Updatable) Action to take for matching traffic.
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (Updatable) Name of the URL list or predefined URL category to match. When `type` is URL_LIST, this references a URL list in the same Network Firewall Policy. When `type` is PRE_DEFINED_CATEGORY, this references a category returned by `ListUrlLists` with `urlListType` set to `PREDEFINED`.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        (Updatable) Type of URL category referenced by the action.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
 class NetworkFirewallPolicySecurityRuleCondition(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -449,6 +539,41 @@ class NetworkFirewallPolicySecurityRuleCondition(dict):
 
 
 @pulumi.output_type
+class NetworkFirewallPolicySecurityRuleInspectionProfiles(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "urlFilteringProfileName":
+            suggest = "url_filtering_profile_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NetworkFirewallPolicySecurityRuleInspectionProfiles. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NetworkFirewallPolicySecurityRuleInspectionProfiles.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NetworkFirewallPolicySecurityRuleInspectionProfiles.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 url_filtering_profile_name: _builtins.str):
+        """
+        :param _builtins.str url_filtering_profile_name: (Updatable) Name of a URL filtering profile in the same Network Firewall Policy.
+        """
+        pulumi.set(__self__, "url_filtering_profile_name", url_filtering_profile_name)
+
+    @_builtins.property
+    @pulumi.getter(name="urlFilteringProfileName")
+    def url_filtering_profile_name(self) -> _builtins.str:
+        """
+        (Updatable) Name of a URL filtering profile in the same Network Firewall Policy.
+        """
+        return pulumi.get(self, "url_filtering_profile_name")
+
+
+@pulumi.output_type
 class NetworkFirewallPolicySecurityRulePosition(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -478,6 +603,8 @@ class NetworkFirewallPolicySecurityRulePosition(dict):
                
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+               
+               Set `inspection_profiles = []` to remove the attached URL filtering profile. At most one profile can be attached. Omitting this computed optional attribute preserves the existing attachment.
         """
         if after_rule is not None:
             pulumi.set(__self__, "after_rule", after_rule)
@@ -500,6 +627,8 @@ class NetworkFirewallPolicySecurityRulePosition(dict):
 
         ** IMPORTANT **
         Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+
+        Set `inspection_profiles = []` to remove the attached URL filtering profile. At most one profile can be attached. Omitting this computed optional attribute preserves the existing attachment.
         """
         return pulumi.get(self, "before_rule")
 
@@ -1523,13 +1652,22 @@ class GetNetworkFirewallPolicyDecryptionProfilesFilterResult(dict):
 class GetNetworkFirewallPolicyDecryptionRuleConditionResult(dict):
     def __init__(__self__, *,
                  destination_addresses: Sequence[_builtins.str],
-                 source_addresses: Sequence[_builtins.str]):
+                 predefined_url_categories: Sequence[_builtins.str],
+                 services: Sequence[_builtins.str],
+                 source_addresses: Sequence[_builtins.str],
+                 urls: Sequence[_builtins.str]):
         """
         :param Sequence[_builtins.str] destination_addresses: An array of address list names to be evaluated against the traffic destination address.
+        :param Sequence[_builtins.str] predefined_url_categories: An array of predefined URL category names to be evaluated against the request URL.
+        :param Sequence[_builtins.str] services: An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
         :param Sequence[_builtins.str] source_addresses: An array of address list names to be evaluated against the traffic source address.
+        :param Sequence[_builtins.str] urls: An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
         """
         pulumi.set(__self__, "destination_addresses", destination_addresses)
+        pulumi.set(__self__, "predefined_url_categories", predefined_url_categories)
+        pulumi.set(__self__, "services", services)
         pulumi.set(__self__, "source_addresses", source_addresses)
+        pulumi.set(__self__, "urls", urls)
 
     @_builtins.property
     @pulumi.getter(name="destinationAddresses")
@@ -1540,12 +1678,36 @@ class GetNetworkFirewallPolicyDecryptionRuleConditionResult(dict):
         return pulumi.get(self, "destination_addresses")
 
     @_builtins.property
+    @pulumi.getter(name="predefinedUrlCategories")
+    def predefined_url_categories(self) -> Sequence[_builtins.str]:
+        """
+        An array of predefined URL category names to be evaluated against the request URL.
+        """
+        return pulumi.get(self, "predefined_url_categories")
+
+    @_builtins.property
+    @pulumi.getter
+    def services(self) -> Sequence[_builtins.str]:
+        """
+        An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+        """
+        return pulumi.get(self, "services")
+
+    @_builtins.property
     @pulumi.getter(name="sourceAddresses")
     def source_addresses(self) -> Sequence[_builtins.str]:
         """
         An array of address list names to be evaluated against the traffic source address.
         """
         return pulumi.get(self, "source_addresses")
+
+    @_builtins.property
+    @pulumi.getter
+    def urls(self) -> Sequence[_builtins.str]:
+        """
+        An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+        """
+        return pulumi.get(self, "urls")
 
 
 @pulumi.output_type
@@ -1725,16 +1887,49 @@ class GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItem
 @pulumi.output_type
 class GetNetworkFirewallPolicyDecryptionRulesDecryptionRuleSummaryCollectionItemConditionResult(dict):
     def __init__(__self__, *,
+                 predefined_url_categories: Sequence[_builtins.str],
+                 services: Sequence[_builtins.str],
+                 urls: Sequence[_builtins.str],
                  destination_addresses: Optional[Sequence[_builtins.str]] = None,
                  source_addresses: Optional[Sequence[_builtins.str]] = None):
         """
+        :param Sequence[_builtins.str] predefined_url_categories: An array of predefined URL category names to be evaluated against the request URL.
+        :param Sequence[_builtins.str] services: An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+        :param Sequence[_builtins.str] urls: An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
         :param Sequence[_builtins.str] destination_addresses: An array of address list names to be evaluated against the traffic destination address.
         :param Sequence[_builtins.str] source_addresses: An array of address list names to be evaluated against the traffic source address.
         """
+        pulumi.set(__self__, "predefined_url_categories", predefined_url_categories)
+        pulumi.set(__self__, "services", services)
+        pulumi.set(__self__, "urls", urls)
         if destination_addresses is not None:
             pulumi.set(__self__, "destination_addresses", destination_addresses)
         if source_addresses is not None:
             pulumi.set(__self__, "source_addresses", source_addresses)
+
+    @_builtins.property
+    @pulumi.getter(name="predefinedUrlCategories")
+    def predefined_url_categories(self) -> Sequence[_builtins.str]:
+        """
+        An array of predefined URL category names to be evaluated against the request URL.
+        """
+        return pulumi.get(self, "predefined_url_categories")
+
+    @_builtins.property
+    @pulumi.getter
+    def services(self) -> Sequence[_builtins.str]:
+        """
+        An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+        """
+        return pulumi.get(self, "services")
+
+    @_builtins.property
+    @pulumi.getter
+    def urls(self) -> Sequence[_builtins.str]:
+        """
+        An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+        """
+        return pulumi.get(self, "urls")
 
     @_builtins.property
     @pulumi.getter(name="destinationAddresses")
@@ -2225,6 +2420,131 @@ class GetNetworkFirewallPolicyNatRulesNatRuleCollectionItemPositionResult(dict):
 
 
 @pulumi.output_type
+class GetNetworkFirewallPolicyProfileUrlFilteringActionResult(dict):
+    def __init__(__self__, *,
+                 action: _builtins.str,
+                 name: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str action: Action to take for matching traffic.
+        :param _builtins.str name: Unique name identifier for URL filtering profiles in the scope of a Network Firewall Policy.
+        :param _builtins.str type: Type of URL category referenced by the action.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> _builtins.str:
+        """
+        Action to take for matching traffic.
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Unique name identifier for URL filtering profiles in the scope of a Network Firewall Policy.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of URL category referenced by the action.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetNetworkFirewallPolicyProfileUrlFilteringsFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 regex: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str name: Unique name identifier for the URL filtering profile within the Network Firewall Policy.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Unique name identifier for the URL filtering profile within the Network Firewall Policy.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "regex")
+
+
+@pulumi.output_type
+class GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionResult(dict):
+    def __init__(__self__, *,
+                 items: Sequence['outputs.GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemResult']):
+        pulumi.set(__self__, "items", items)
+
+    @_builtins.property
+    @pulumi.getter
+    def items(self) -> Sequence['outputs.GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemResult']:
+        return pulumi.get(self, "items")
+
+
+@pulumi.output_type
+class GetNetworkFirewallPolicyProfileUrlFilteringsUrlFilteringProfileSummaryCollectionItemResult(dict):
+    def __init__(__self__, *,
+                 description: _builtins.str,
+                 name: _builtins.str,
+                 parent_resource_id: _builtins.str):
+        """
+        :param _builtins.str description: The description of the URL filtering profile. This field can be used to add additional information.
+        :param _builtins.str name: Unique name identifier for the URL filtering profile within the Network Firewall Policy.
+        :param _builtins.str parent_resource_id: OCID of the Network Firewall Policy this URL filtering profile belongs to.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "parent_resource_id", parent_resource_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        The description of the URL filtering profile. This field can be used to add additional information.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Unique name identifier for the URL filtering profile within the Network Firewall Policy.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="parentResourceId")
+    def parent_resource_id(self) -> _builtins.str:
+        """
+        OCID of the Network Firewall Policy this URL filtering profile belongs to.
+        """
+        return pulumi.get(self, "parent_resource_id")
+
+
+@pulumi.output_type
 class GetNetworkFirewallPolicySecurityRuleConditionResult(dict):
     def __init__(__self__, *,
                  applications: Sequence[_builtins.str],
@@ -2284,6 +2604,24 @@ class GetNetworkFirewallPolicySecurityRuleConditionResult(dict):
         An array of URL pattern list names to be evaluated against the HTTP(S) request target.
         """
         return pulumi.get(self, "urls")
+
+
+@pulumi.output_type
+class GetNetworkFirewallPolicySecurityRuleInspectionProfileResult(dict):
+    def __init__(__self__, *,
+                 url_filtering_profile_name: _builtins.str):
+        """
+        :param _builtins.str url_filtering_profile_name: Name of a URL filtering profile in the same Network Firewall Policy.
+        """
+        pulumi.set(__self__, "url_filtering_profile_name", url_filtering_profile_name)
+
+    @_builtins.property
+    @pulumi.getter(name="urlFilteringProfileName")
+    def url_filtering_profile_name(self) -> _builtins.str:
+        """
+        Name of a URL filtering profile in the same Network Firewall Policy.
+        """
+        return pulumi.get(self, "url_filtering_profile_name")
 
 
 @pulumi.output_type
@@ -2365,6 +2703,7 @@ class GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemResu
     def __init__(__self__, *,
                  action: _builtins.str,
                  condition: 'outputs.GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemConditionResult',
+                 inspection_profiles: 'outputs.GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesResult',
                  name: _builtins.str,
                  network_firewall_policy_id: _builtins.str,
                  parent_resource_id: _builtins.str,
@@ -2379,6 +2718,7 @@ class GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemResu
                * REJECT - Rejects the traffic, sending a TCP reset to client and/or server as applicable.
                * INSPECT - Inspects traffic for vulnerability as specified in `inspection`, which may result in rejection.
         :param 'GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemConditionArgs' condition: Criteria to evaluate against network traffic. A match occurs when at least one item in the array associated with each specified property corresponds with the relevant aspect of the traffic.
+        :param 'GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesArgs' inspection_profiles: Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
         :param _builtins.str name: Name for the Security rule, must be unique within the policy.
         :param _builtins.str network_firewall_policy_id: Unique Network Firewall Policy identifier
         :param _builtins.str parent_resource_id: OCID of the Network Firewall Policy this security rule belongs to.
@@ -2390,6 +2730,7 @@ class GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemResu
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "condition", condition)
+        pulumi.set(__self__, "inspection_profiles", inspection_profiles)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "network_firewall_policy_id", network_firewall_policy_id)
         pulumi.set(__self__, "parent_resource_id", parent_resource_id)
@@ -2420,6 +2761,14 @@ class GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemResu
         Criteria to evaluate against network traffic. A match occurs when at least one item in the array associated with each specified property corresponds with the relevant aspect of the traffic.
         """
         return pulumi.get(self, "condition")
+
+    @_builtins.property
+    @pulumi.getter(name="inspectionProfiles")
+    def inspection_profiles(self) -> 'outputs.GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesResult':
+        """
+        Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+        """
+        return pulumi.get(self, "inspection_profiles")
 
     @_builtins.property
     @pulumi.getter
@@ -2542,6 +2891,24 @@ class GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemCond
         An array of URL pattern list names to be evaluated against the HTTP(S) request target.
         """
         return pulumi.get(self, "urls")
+
+
+@pulumi.output_type
+class GetNetworkFirewallPolicySecurityRulesSecurityRuleSummaryCollectionItemInspectionProfilesResult(dict):
+    def __init__(__self__, *,
+                 url_filtering_profile_name: _builtins.str):
+        """
+        :param _builtins.str url_filtering_profile_name: Name of a URL filtering profile in the same Network Firewall Policy.
+        """
+        pulumi.set(__self__, "url_filtering_profile_name", url_filtering_profile_name)
+
+    @_builtins.property
+    @pulumi.getter(name="urlFilteringProfileName")
+    def url_filtering_profile_name(self) -> _builtins.str:
+        """
+        Name of a URL filtering profile in the same Network Firewall Policy.
+        """
+        return pulumi.get(self, "url_filtering_profile_name")
 
 
 @pulumi.output_type
@@ -3273,6 +3640,7 @@ class GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItemResult(dict):
                  network_firewall_policy_id: _builtins.str,
                  parent_resource_id: _builtins.str,
                  total_urls: _builtins.int,
+                 type: _builtins.str,
                  urls: Sequence['outputs.GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItemUrlResult'],
                  description: Optional[_builtins.str] = None):
         """
@@ -3280,6 +3648,8 @@ class GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItemResult(dict):
         :param _builtins.str network_firewall_policy_id: Unique Network Firewall Policy identifier
         :param _builtins.str parent_resource_id: OCID of the Network Firewall Policy this URL List belongs to.
         :param _builtins.int total_urls: Total count of URLs in the URL List
+        :param _builtins.str type: The type of pattern.
+               * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
         :param Sequence['GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItemUrlArgs'] urls: List of urls.
         :param _builtins.str description: The description of the Url list. This field can be used to add additional info.
         """
@@ -3287,6 +3657,7 @@ class GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItemResult(dict):
         pulumi.set(__self__, "network_firewall_policy_id", network_firewall_policy_id)
         pulumi.set(__self__, "parent_resource_id", parent_resource_id)
         pulumi.set(__self__, "total_urls", total_urls)
+        pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "urls", urls)
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -3322,6 +3693,15 @@ class GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItemResult(dict):
         Total count of URLs in the URL List
         """
         return pulumi.get(self, "total_urls")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The type of pattern.
+        * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+        """
+        return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter

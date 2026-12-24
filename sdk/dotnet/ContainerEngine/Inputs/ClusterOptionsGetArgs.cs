@@ -70,7 +70,7 @@ namespace Pulumi.Oci.ContainerEngine.Inputs
         private InputList<string>? _serviceLbSubnetIds;
 
         /// <summary>
-        /// The OCIDs of the subnets used for Kubernetes services load balancers.
+        /// The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
         /// </summary>
         public InputList<string> ServiceLbSubnetIds
         {

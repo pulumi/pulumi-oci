@@ -162,6 +162,10 @@ namespace Pulumi.Oci.NetworkFirewall
         /// </summary>
         public readonly string Inspection;
         /// <summary>
+        /// Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `Action` is ALLOW, or when the rule `Action` is INSPECT and `Inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetNetworkFirewallPolicySecurityRuleInspectionProfileResult> InspectionProfiles;
+        /// <summary>
         /// Name for the Security rule, must be unique within the policy.
         /// </summary>
         public readonly string Name;
@@ -188,6 +192,8 @@ namespace Pulumi.Oci.NetworkFirewall
 
             string inspection,
 
+            ImmutableArray<Outputs.GetNetworkFirewallPolicySecurityRuleInspectionProfileResult> inspectionProfiles,
+
             string name,
 
             string networkFirewallPolicyId,
@@ -203,6 +209,7 @@ namespace Pulumi.Oci.NetworkFirewall
             Description = description;
             Id = id;
             Inspection = inspection;
+            InspectionProfiles = inspectionProfiles;
             Name = name;
             NetworkFirewallPolicyId = networkFirewallPolicyId;
             ParentResourceId = parentResourceId;

@@ -18,6 +18,10 @@ namespace Pulumi.Oci.CapacityManagement.Outputs
         /// </summary>
         public readonly string CompartmentId;
         /// <summary>
+        /// Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `Jsonencode` when setting values.
+        /// </summary>
+        public readonly ImmutableDictionary<string, string> Config;
+        /// <summary>
         /// A list containing all the customers that belong to this customer group
         /// </summary>
         public readonly ImmutableArray<Outputs.GetOccCustomerGroupsOccCustomerGroupCollectionItemCustomersListResult> CustomersLists;
@@ -70,6 +74,8 @@ namespace Pulumi.Oci.CapacityManagement.Outputs
         private GetOccCustomerGroupsOccCustomerGroupCollectionItemResult(
             string compartmentId,
 
+            ImmutableDictionary<string, string> config,
+
             ImmutableArray<Outputs.GetOccCustomerGroupsOccCustomerGroupCollectionItemCustomersListResult> customersLists,
 
             ImmutableDictionary<string, string> definedTags,
@@ -95,6 +101,7 @@ namespace Pulumi.Oci.CapacityManagement.Outputs
             string timeUpdated)
         {
             CompartmentId = compartmentId;
+            Config = config;
             CustomersLists = customersLists;
             DefinedTags = definedTags;
             Description = description;

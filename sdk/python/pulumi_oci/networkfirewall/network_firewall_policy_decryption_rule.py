@@ -408,7 +408,10 @@ class NetworkFirewallPolicyDecryptionRule(pulumi.CustomResource):
             action=network_firewall_policy_decryption_rule_action,
             condition={
                 "destination_addresses": network_firewall_policy_decryption_rule_condition_destination_address,
+                "predefined_url_categories": network_firewall_policy_decryption_rule_condition_predefined_url_category,
+                "services": network_firewall_policy_decryption_rule_condition_services,
                 "source_addresses": network_firewall_policy_decryption_rule_condition_source_address,
+                "urls": network_firewall_policy_decryption_rule_condition_url,
             },
             network_firewall_policy_id=test_network_firewall_policy["id"],
             description=network_firewall_policy_decryption_rule_description,
@@ -472,7 +475,10 @@ class NetworkFirewallPolicyDecryptionRule(pulumi.CustomResource):
             action=network_firewall_policy_decryption_rule_action,
             condition={
                 "destination_addresses": network_firewall_policy_decryption_rule_condition_destination_address,
+                "predefined_url_categories": network_firewall_policy_decryption_rule_condition_predefined_url_category,
+                "services": network_firewall_policy_decryption_rule_condition_services,
                 "source_addresses": network_firewall_policy_decryption_rule_condition_source_address,
+                "urls": network_firewall_policy_decryption_rule_condition_url,
             },
             network_firewall_policy_id=test_network_firewall_policy["id"],
             description=network_firewall_policy_decryption_rule_description,

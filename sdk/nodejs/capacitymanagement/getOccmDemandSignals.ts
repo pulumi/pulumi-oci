@@ -54,7 +54,7 @@ export interface GetOccmDemandSignalsArgs {
      */
     id?: string;
     /**
-     * A query parameter to filter the list of demand signals based on its state.
+     * Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
      */
     lifecycleDetails?: string;
 }
@@ -133,7 +133,7 @@ export interface GetOccmDemandSignalsOutputArgs {
      */
     id?: pulumi.Input<string | undefined>;
     /**
-     * A query parameter to filter the list of demand signals based on its state.
+     * Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
      */
     lifecycleDetails?: pulumi.Input<string | undefined>;
 }

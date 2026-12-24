@@ -36,6 +36,8 @@ public final class NetworkFirewallPolicySecurityRulePositionArgs extends com.pul
      * ** IMPORTANT **
      * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
      * 
+     * Set `inspectionProfiles = []` to remove the attached URL filtering profile. At most one profile can be attached. Omitting this computed optional attribute preserves the existing attachment.
+     * 
      */
     @Import(name="beforeRule")
     private @Nullable Output<String> beforeRule;
@@ -45,6 +47,8 @@ public final class NetworkFirewallPolicySecurityRulePositionArgs extends com.pul
      * 
      * ** IMPORTANT **
      * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+     * 
+     * Set `inspectionProfiles = []` to remove the attached URL filtering profile. At most one profile can be attached. Omitting this computed optional attribute preserves the existing attachment.
      * 
      */
     public Optional<Output<String>> beforeRule() {
@@ -103,6 +107,8 @@ public final class NetworkFirewallPolicySecurityRulePositionArgs extends com.pul
          * ** IMPORTANT **
          * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
          * 
+         * Set `inspectionProfiles = []` to remove the attached URL filtering profile. At most one profile can be attached. Omitting this computed optional attribute preserves the existing attachment.
+         * 
          * @return builder
          * 
          */
@@ -116,6 +122,8 @@ public final class NetworkFirewallPolicySecurityRulePositionArgs extends com.pul
          * 
          * ** IMPORTANT **
          * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+         * 
+         * Set `inspectionProfiles = []` to remove the attached URL filtering profile. At most one profile can be attached. Omitting this computed optional attribute preserves the existing attachment.
          * 
          * @return builder
          * 

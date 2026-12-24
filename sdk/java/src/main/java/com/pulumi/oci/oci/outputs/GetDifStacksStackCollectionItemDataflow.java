@@ -43,7 +43,7 @@ public final class GetDifStacksStackCollectionItemDataflow {
      */
     private List<GetDifStacksStackCollectionItemDataflowExecutorShapeConfig> executorShapeConfigs;
     /**
-     * @return ID for the service instance.
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     private String instanceId;
@@ -58,7 +58,7 @@ public final class GetDifStacksStackCollectionItemDataflow {
      */
     private Integer numExecutors;
     /**
-     * @return OCID of model
+     * @return The OCID of Private Endpoint when endpointMode=Private.
      * 
      */
     private String privateEndpointId;
@@ -116,7 +116,7 @@ public final class GetDifStacksStackCollectionItemDataflow {
         return this.executorShapeConfigs;
     }
     /**
-     * @return ID for the service instance.
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     public String instanceId() {
@@ -137,7 +137,7 @@ public final class GetDifStacksStackCollectionItemDataflow {
         return this.numExecutors;
     }
     /**
-     * @return OCID of model
+     * @return The OCID of Private Endpoint when endpointMode=Private.
      * 
      */
     public String privateEndpointId() {

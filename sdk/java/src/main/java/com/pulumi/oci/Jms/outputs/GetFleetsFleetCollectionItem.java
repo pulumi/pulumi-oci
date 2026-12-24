@@ -17,37 +17,37 @@ import java.util.Objects;
 @CustomType
 public final class GetFleetsFleetCollectionItem {
     /**
-     * @return The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     private Integer approximateApplicationCount;
     /**
-     * @return The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     private Integer approximateInstallationCount;
     /**
-     * @return The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     private Integer approximateJavaServerCount;
     /**
-     * @return The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     private Integer approximateJreCount;
     /**
-     * @return The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     private Integer approximateLibraryCount;
     /**
-     * @return The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     private Integer approximateLibraryVulnerabilityCount;
     /**
-     * @return The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     private Integer approximateManagedInstanceCount;
@@ -92,7 +92,7 @@ public final class GetFleetsFleetCollectionItem {
      */
     private Boolean isAdvancedFeaturesEnabled;
     /**
-     * @return Whether or not export setting is enabled in this Fleet.
+     * @return Deprecated Whether or not export setting is enabled in this Fleet.
      * 
      */
     private Boolean isExportSettingEnabled;
@@ -119,49 +119,49 @@ public final class GetFleetsFleetCollectionItem {
 
     private GetFleetsFleetCollectionItem() {}
     /**
-     * @return The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Integer approximateApplicationCount() {
         return this.approximateApplicationCount;
     }
     /**
-     * @return The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Integer approximateInstallationCount() {
         return this.approximateInstallationCount;
     }
     /**
-     * @return The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Integer approximateJavaServerCount() {
         return this.approximateJavaServerCount;
     }
     /**
-     * @return The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Integer approximateJreCount() {
         return this.approximateJreCount;
     }
     /**
-     * @return The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Integer approximateLibraryCount() {
         return this.approximateLibraryCount;
     }
     /**
-     * @return The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Integer approximateLibraryVulnerabilityCount() {
         return this.approximateLibraryVulnerabilityCount;
     }
     /**
-     * @return The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Integer approximateManagedInstanceCount() {
@@ -224,7 +224,7 @@ public final class GetFleetsFleetCollectionItem {
         return this.isAdvancedFeaturesEnabled;
     }
     /**
-     * @return Whether or not export setting is enabled in this Fleet.
+     * @return Deprecated Whether or not export setting is enabled in this Fleet.
      * 
      */
     public Boolean isExportSettingEnabled() {

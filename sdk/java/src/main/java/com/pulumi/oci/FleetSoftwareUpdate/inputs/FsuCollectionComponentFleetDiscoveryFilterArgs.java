@@ -19,6 +19,21 @@ public final class FsuCollectionComponentFleetDiscoveryFilterArgs extends com.pu
     public static final FsuCollectionComponentFleetDiscoveryFilterArgs Empty = new FsuCollectionComponentFleetDiscoveryFilterArgs();
 
     /**
+     * Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when &#39;exadataReleases&#39; contains CUSTOM. Specify values in the format EXA_OL_&lt;OracleLinux majorVersion&gt;_&lt;Exadata major release version&gt;_&lt;Exadata patch release version&gt;, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+     * 
+     */
+    @Import(name="customExadataReleases")
+    private @Nullable Output<List<String>> customExadataReleases;
+
+    /**
+     * @return Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when &#39;exadataReleases&#39; contains CUSTOM. Specify values in the format EXA_OL_&lt;OracleLinux majorVersion&gt;_&lt;Exadata major release version&gt;_&lt;Exadata patch release version&gt;, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+     * 
+     */
+    public Optional<Output<List<String>>> customExadataReleases() {
+        return Optional.ofNullable(this.customExadataReleases);
+    }
+
+    /**
      * Type of resource to match in the discovery.
      * 
      */
@@ -141,6 +156,7 @@ public final class FsuCollectionComponentFleetDiscoveryFilterArgs extends com.pu
     private FsuCollectionComponentFleetDiscoveryFilterArgs() {}
 
     private FsuCollectionComponentFleetDiscoveryFilterArgs(FsuCollectionComponentFleetDiscoveryFilterArgs $) {
+        this.customExadataReleases = $.customExadataReleases;
         this.entityType = $.entityType;
         this.exadataReleases = $.exadataReleases;
         this.identifiers = $.identifiers;
@@ -167,6 +183,37 @@ public final class FsuCollectionComponentFleetDiscoveryFilterArgs extends com.pu
 
         public Builder(FsuCollectionComponentFleetDiscoveryFilterArgs defaults) {
             $ = new FsuCollectionComponentFleetDiscoveryFilterArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param customExadataReleases Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when &#39;exadataReleases&#39; contains CUSTOM. Specify values in the format EXA_OL_&lt;OracleLinux majorVersion&gt;_&lt;Exadata major release version&gt;_&lt;Exadata patch release version&gt;, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder customExadataReleases(@Nullable Output<List<String>> customExadataReleases) {
+            $.customExadataReleases = customExadataReleases;
+            return this;
+        }
+
+        /**
+         * @param customExadataReleases Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when &#39;exadataReleases&#39; contains CUSTOM. Specify values in the format EXA_OL_&lt;OracleLinux majorVersion&gt;_&lt;Exadata major release version&gt;_&lt;Exadata patch release version&gt;, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder customExadataReleases(List<String> customExadataReleases) {
+            return customExadataReleases(Output.of(customExadataReleases));
+        }
+
+        /**
+         * @param customExadataReleases Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when &#39;exadataReleases&#39; contains CUSTOM. Specify values in the format EXA_OL_&lt;OracleLinux majorVersion&gt;_&lt;Exadata major release version&gt;_&lt;Exadata patch release version&gt;, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder customExadataReleases(String... customExadataReleases) {
+            return customExadataReleases(List.of(customExadataReleases));
         }
 
         /**

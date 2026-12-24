@@ -211,7 +211,7 @@ def get_fleet_export_setting(fleet_id: Optional[_builtins.str] = None,
     """
     This data source provides details about a specific Fleet Export Setting resource in Oracle Cloud Infrastructure Jms service.
 
-    Returns export setting for the specified fleet.
+    Returns export setting for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
 
     ## Example Usage
 
@@ -250,7 +250,7 @@ def get_fleet_export_setting_output(fleet_id: pulumi.Input[Optional[_builtins.st
     """
     This data source provides details about a specific Fleet Export Setting resource in Oracle Cloud Infrastructure Jms service.
 
-    Returns export setting for the specified fleet.
+    Returns export setting for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
 
     ## Example Usage
 

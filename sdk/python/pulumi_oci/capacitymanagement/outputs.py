@@ -22,41 +22,6 @@ __all__ = [
     'OccCapacityRequestDetailAssociatedOccHandoverResourceBlockList',
     'OccCapacityRequestPatchOperation',
     'OccCustomerGroupCustomersList',
-    'GetInternalNamespaceOccOverviewsFilterResult',
-    'GetInternalNamespaceOccOverviewsOccOverviewCollectionResult',
-    'GetInternalNamespaceOccOverviewsOccOverviewCollectionItemResult',
-    'GetInternalOccAvailabilityCatalogsFilterResult',
-    'GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionResult',
-    'GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemResult',
-    'GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailResult',
-    'GetInternalOccHandoverResourceBlockDetailsFilterResult',
-    'GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionResult',
-    'GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemResult',
-    'GetInternalOccHandoverResourceBlocksFilterResult',
-    'GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionResult',
-    'GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemResult',
-    'GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestResult',
-    'GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailResult',
-    'GetInternalOccmDemandSignalCatalogResourcesFilterResult',
-    'GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionResult',
-    'GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResult',
-    'GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyResult',
-    'GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintResult',
-    'GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemResult',
-    'GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemResult',
-    'GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionResult',
-    'GetInternalOccmDemandSignalCatalogsFilterResult',
-    'GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionResult',
-    'GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemResult',
-    'GetInternalOccmDemandSignalDeliveriesFilterResult',
-    'GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionResult',
-    'GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemResult',
-    'GetInternalOccmDemandSignalItemsFilterResult',
-    'GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionResult',
-    'GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemResult',
-    'GetInternalOccmDemandSignalsFilterResult',
-    'GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionResult',
-    'GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemResult',
     'GetNamespaceOccOverviewsFilterResult',
     'GetNamespaceOccOverviewsOccOverviewCollectionResult',
     'GetNamespaceOccOverviewsOccOverviewCollectionItemResult',
@@ -92,6 +57,10 @@ __all__ = [
     'GetOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemResult',
     'GetOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestResult',
     'GetOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailResult',
+    'GetOccmCapacityMoveRequestsFilterResult',
+    'GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionResult',
+    'GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemResult',
+    'GetOccmCustomerGroupConfigItemResult',
     'GetOccmDemandSignalCatalogResourcesFilterResult',
     'GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionResult',
     'GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResult',
@@ -103,9 +72,27 @@ __all__ = [
     'GetOccmDemandSignalDeliveriesFilterResult',
     'GetOccmDemandSignalDeliveriesOccmDemandSignalDeliveryCollectionResult',
     'GetOccmDemandSignalDeliveriesOccmDemandSignalDeliveryCollectionItemResult',
+    'GetOccmDemandSignalDeliveryFulfillmentsFilterResult',
+    'GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionResult',
+    'GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemResult',
+    'GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterResult',
+    'GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionResult',
+    'GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemResult',
+    'GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextResult',
+    'GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationResult',
+    'GetOccmDemandSignalDeliveryResourcesFilterResult',
+    'GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionResult',
+    'GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResult',
+    'GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyResult',
+    'GetOccmDemandSignalItemFulfillmentsFilterResult',
+    'GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionResult',
+    'GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemResult',
     'GetOccmDemandSignalItemsFilterResult',
     'GetOccmDemandSignalItemsOccmDemandSignalItemCollectionResult',
     'GetOccmDemandSignalItemsOccmDemandSignalItemCollectionItemResult',
+    'GetOccmDemandSignalNotificationConfsFilterResult',
+    'GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionResult',
+    'GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemResult',
     'GetOccmDemandSignalsFilterResult',
     'GetOccmDemandSignalsOccmDemandSignalCollectionResult',
     'GetOccmDemandSignalsOccmDemandSignalCollectionItemResult',
@@ -732,1988 +719,6 @@ class OccCustomerGroupCustomersList(dict):
         To determine whether the customer is enabled/disabled.
         """
         return pulumi.get(self, "status")
-
-
-@pulumi.output_type
-class GetInternalNamespaceOccOverviewsFilterResult(dict):
-    def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "values")
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "regex")
-
-
-@pulumi.output_type
-class GetInternalNamespaceOccOverviewsOccOverviewCollectionResult(dict):
-    def __init__(__self__, *,
-                 items: Sequence['outputs.GetInternalNamespaceOccOverviewsOccOverviewCollectionItemResult']):
-        """
-        :param Sequence['GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArgs'] items: An array of overview summary.
-        """
-        pulumi.set(__self__, "items", items)
-
-    @_builtins.property
-    @pulumi.getter
-    def items(self) -> Sequence['outputs.GetInternalNamespaceOccOverviewsOccOverviewCollectionItemResult']:
-        """
-        An array of overview summary.
-        """
-        return pulumi.get(self, "items")
-
-
-@pulumi.output_type
-class GetInternalNamespaceOccOverviewsOccOverviewCollectionItemResult(dict):
-    def __init__(__self__, *,
-                 capacity_requests_blob: _builtins.str,
-                 compartment_id: _builtins.str,
-                 period_value: _builtins.str,
-                 resource_name: _builtins.str,
-                 total_available: _builtins.str,
-                 total_cancelled: _builtins.str,
-                 total_demanded: _builtins.str,
-                 total_rejected: _builtins.str,
-                 total_supplied: _builtins.str,
-                 total_unfulfilled: _builtins.str,
-                 unit: _builtins.str,
-                 workload_type_breakdown_blob: _builtins.str):
-        """
-        :param _builtins.str capacity_requests_blob: A raw json blob containing all the capacity requests corresponding to the resource name
-        :param _builtins.str compartment_id: The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        :param _builtins.str period_value: The name of the month along with year for which this summary corresponds to.
-        :param _builtins.str resource_name: The name of the resource for which we have aggregated the value.
-        :param _builtins.str total_available: The quantity of the resource which is available at the end of the period of aggregationDetails model in consideration.
-        :param _builtins.str total_cancelled: The quantity of the resource which is cancelled by the customer. Once the capacity request was submitted, the customer can still cancel it. This field sums up those values.
-        :param _builtins.str total_demanded: The quantity of the resource which is demanded by customers via capacity requests against the resource name at the end of the time period in consideration for overview.
-        :param _builtins.str total_rejected: The quantity of the resource which is rejected by Oracle.
-        :param _builtins.str total_supplied: The quantity of the resource which is supplied by Oracle to the customer against the resource name at the end of the time period in consideration.
-        :param _builtins.str total_unfulfilled: The quantity of the resource which Oracle was unable to supply. For a given capacity request, Oracle sometimes cannot supply the entire value demanded by the customer. In such cases a partial value is provided, thereby leaving behind a portion of unfulfilled values. This field sums that up.
-        :param _builtins.str unit: The unit e.g SERVER in which the above values like totalAvailable, totalSupplied etc is measured.
-        :param _builtins.str workload_type_breakdown_blob: A raw json blob containing breakdown of totalAvailable, totalDemanded, totalSupplied, totalRejected, totalCancelled and totalUnfulfilled by workload types
-        """
-        pulumi.set(__self__, "capacity_requests_blob", capacity_requests_blob)
-        pulumi.set(__self__, "compartment_id", compartment_id)
-        pulumi.set(__self__, "period_value", period_value)
-        pulumi.set(__self__, "resource_name", resource_name)
-        pulumi.set(__self__, "total_available", total_available)
-        pulumi.set(__self__, "total_cancelled", total_cancelled)
-        pulumi.set(__self__, "total_demanded", total_demanded)
-        pulumi.set(__self__, "total_rejected", total_rejected)
-        pulumi.set(__self__, "total_supplied", total_supplied)
-        pulumi.set(__self__, "total_unfulfilled", total_unfulfilled)
-        pulumi.set(__self__, "unit", unit)
-        pulumi.set(__self__, "workload_type_breakdown_blob", workload_type_breakdown_blob)
-
-    @_builtins.property
-    @pulumi.getter(name="capacityRequestsBlob")
-    def capacity_requests_blob(self) -> _builtins.str:
-        """
-        A raw json blob containing all the capacity requests corresponding to the resource name
-        """
-        return pulumi.get(self, "capacity_requests_blob")
-
-    @_builtins.property
-    @pulumi.getter(name="compartmentId")
-    def compartment_id(self) -> _builtins.str:
-        """
-        The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        """
-        return pulumi.get(self, "compartment_id")
-
-    @_builtins.property
-    @pulumi.getter(name="periodValue")
-    def period_value(self) -> _builtins.str:
-        """
-        The name of the month along with year for which this summary corresponds to.
-        """
-        return pulumi.get(self, "period_value")
-
-    @_builtins.property
-    @pulumi.getter(name="resourceName")
-    def resource_name(self) -> _builtins.str:
-        """
-        The name of the resource for which we have aggregated the value.
-        """
-        return pulumi.get(self, "resource_name")
-
-    @_builtins.property
-    @pulumi.getter(name="totalAvailable")
-    def total_available(self) -> _builtins.str:
-        """
-        The quantity of the resource which is available at the end of the period of aggregationDetails model in consideration.
-        """
-        return pulumi.get(self, "total_available")
-
-    @_builtins.property
-    @pulumi.getter(name="totalCancelled")
-    def total_cancelled(self) -> _builtins.str:
-        """
-        The quantity of the resource which is cancelled by the customer. Once the capacity request was submitted, the customer can still cancel it. This field sums up those values.
-        """
-        return pulumi.get(self, "total_cancelled")
-
-    @_builtins.property
-    @pulumi.getter(name="totalDemanded")
-    def total_demanded(self) -> _builtins.str:
-        """
-        The quantity of the resource which is demanded by customers via capacity requests against the resource name at the end of the time period in consideration for overview.
-        """
-        return pulumi.get(self, "total_demanded")
-
-    @_builtins.property
-    @pulumi.getter(name="totalRejected")
-    def total_rejected(self) -> _builtins.str:
-        """
-        The quantity of the resource which is rejected by Oracle.
-        """
-        return pulumi.get(self, "total_rejected")
-
-    @_builtins.property
-    @pulumi.getter(name="totalSupplied")
-    def total_supplied(self) -> _builtins.str:
-        """
-        The quantity of the resource which is supplied by Oracle to the customer against the resource name at the end of the time period in consideration.
-        """
-        return pulumi.get(self, "total_supplied")
-
-    @_builtins.property
-    @pulumi.getter(name="totalUnfulfilled")
-    def total_unfulfilled(self) -> _builtins.str:
-        """
-        The quantity of the resource which Oracle was unable to supply. For a given capacity request, Oracle sometimes cannot supply the entire value demanded by the customer. In such cases a partial value is provided, thereby leaving behind a portion of unfulfilled values. This field sums that up.
-        """
-        return pulumi.get(self, "total_unfulfilled")
-
-    @_builtins.property
-    @pulumi.getter
-    def unit(self) -> _builtins.str:
-        """
-        The unit e.g SERVER in which the above values like totalAvailable, totalSupplied etc is measured.
-        """
-        return pulumi.get(self, "unit")
-
-    @_builtins.property
-    @pulumi.getter(name="workloadTypeBreakdownBlob")
-    def workload_type_breakdown_blob(self) -> _builtins.str:
-        """
-        A raw json blob containing breakdown of totalAvailable, totalDemanded, totalSupplied, totalRejected, totalCancelled and totalUnfulfilled by workload types
-        """
-        return pulumi.get(self, "workload_type_breakdown_blob")
-
-
-@pulumi.output_type
-class GetInternalOccAvailabilityCatalogsFilterResult(dict):
-    def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "values")
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "regex")
-
-
-@pulumi.output_type
-class GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionResult(dict):
-    def __init__(__self__, *,
-                 items: Sequence['outputs.GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemResult']):
-        """
-        :param Sequence['GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArgs'] items: An array of availability catalogs.
-        """
-        pulumi.set(__self__, "items", items)
-
-    @_builtins.property
-    @pulumi.getter
-    def items(self) -> Sequence['outputs.GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemResult']:
-        """
-        An array of availability catalogs.
-        """
-        return pulumi.get(self, "items")
-
-
-@pulumi.output_type
-class GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemResult(dict):
-    def __init__(__self__, *,
-                 catalog_state: _builtins.str,
-                 compartment_id: _builtins.str,
-                 defined_tags: Mapping[str, _builtins.str],
-                 description: _builtins.str,
-                 display_name: _builtins.str,
-                 freeform_tags: Mapping[str, _builtins.str],
-                 id: _builtins.str,
-                 lifecycle_details: _builtins.str,
-                 metadata_details: Sequence['outputs.GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailResult'],
-                 namespace: _builtins.str,
-                 occ_customer_group_id: _builtins.str,
-                 state: _builtins.str,
-                 system_tags: Mapping[str, _builtins.str],
-                 time_created: _builtins.str,
-                 time_updated: _builtins.str):
-        """
-        :param _builtins.str catalog_state: Filter the list of availability catalogs based on the catalog state.
-        :param _builtins.str compartment_id: The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-        :param _builtins.str description: Text information about the availability catalog.
-        :param _builtins.str display_name: A filter to return only the resources that match the entire display name. The match is not case sensitive.
-        :param Mapping[str, _builtins.str] freeform_tags: Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        :param _builtins.str id: The OCID of the availability catalog to filter the list of availability catalogs.
-        :param _builtins.str lifecycle_details: A message describing the current state in more detail. For example, can be used to provide actionable information for a resource in a Failed State.
-        :param Sequence['GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArgs'] metadata_details: Used for representing the metadata of the catalog. This denotes the version and format of the CSV file for parsing.
-        :param _builtins.str namespace: The namespace by which we would filter the list.
-        :param _builtins.str occ_customer_group_id: The customer group ocid by which we would filter the list.
-        :param _builtins.str state: The current lifecycle state of the customer group.
-        :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-        :param _builtins.str time_created: The time when the availability catalog was created.
-        :param _builtins.str time_updated: The time when the availability catalog was last updated.
-        """
-        pulumi.set(__self__, "catalog_state", catalog_state)
-        pulumi.set(__self__, "compartment_id", compartment_id)
-        pulumi.set(__self__, "defined_tags", defined_tags)
-        pulumi.set(__self__, "description", description)
-        pulumi.set(__self__, "display_name", display_name)
-        pulumi.set(__self__, "freeform_tags", freeform_tags)
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "lifecycle_details", lifecycle_details)
-        pulumi.set(__self__, "metadata_details", metadata_details)
-        pulumi.set(__self__, "namespace", namespace)
-        pulumi.set(__self__, "occ_customer_group_id", occ_customer_group_id)
-        pulumi.set(__self__, "state", state)
-        pulumi.set(__self__, "system_tags", system_tags)
-        pulumi.set(__self__, "time_created", time_created)
-        pulumi.set(__self__, "time_updated", time_updated)
-
-    @_builtins.property
-    @pulumi.getter(name="catalogState")
-    def catalog_state(self) -> _builtins.str:
-        """
-        Filter the list of availability catalogs based on the catalog state.
-        """
-        return pulumi.get(self, "catalog_state")
-
-    @_builtins.property
-    @pulumi.getter(name="compartmentId")
-    def compartment_id(self) -> _builtins.str:
-        """
-        The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        """
-        return pulumi.get(self, "compartment_id")
-
-    @_builtins.property
-    @pulumi.getter(name="definedTags")
-    def defined_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-        """
-        return pulumi.get(self, "defined_tags")
-
-    @_builtins.property
-    @pulumi.getter
-    def description(self) -> _builtins.str:
-        """
-        Text information about the availability catalog.
-        """
-        return pulumi.get(self, "description")
-
-    @_builtins.property
-    @pulumi.getter(name="displayName")
-    def display_name(self) -> _builtins.str:
-        """
-        A filter to return only the resources that match the entire display name. The match is not case sensitive.
-        """
-        return pulumi.get(self, "display_name")
-
-    @_builtins.property
-    @pulumi.getter(name="freeformTags")
-    def freeform_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        """
-        return pulumi.get(self, "freeform_tags")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        The OCID of the availability catalog to filter the list of availability catalogs.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter(name="lifecycleDetails")
-    def lifecycle_details(self) -> _builtins.str:
-        """
-        A message describing the current state in more detail. For example, can be used to provide actionable information for a resource in a Failed State.
-        """
-        return pulumi.get(self, "lifecycle_details")
-
-    @_builtins.property
-    @pulumi.getter(name="metadataDetails")
-    def metadata_details(self) -> Sequence['outputs.GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailResult']:
-        """
-        Used for representing the metadata of the catalog. This denotes the version and format of the CSV file for parsing.
-        """
-        return pulumi.get(self, "metadata_details")
-
-    @_builtins.property
-    @pulumi.getter
-    def namespace(self) -> _builtins.str:
-        """
-        The namespace by which we would filter the list.
-        """
-        return pulumi.get(self, "namespace")
-
-    @_builtins.property
-    @pulumi.getter(name="occCustomerGroupId")
-    def occ_customer_group_id(self) -> _builtins.str:
-        """
-        The customer group ocid by which we would filter the list.
-        """
-        return pulumi.get(self, "occ_customer_group_id")
-
-    @_builtins.property
-    @pulumi.getter
-    def state(self) -> _builtins.str:
-        """
-        The current lifecycle state of the customer group.
-        """
-        return pulumi.get(self, "state")
-
-    @_builtins.property
-    @pulumi.getter(name="systemTags")
-    def system_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-        """
-        return pulumi.get(self, "system_tags")
-
-    @_builtins.property
-    @pulumi.getter(name="timeCreated")
-    def time_created(self) -> _builtins.str:
-        """
-        The time when the availability catalog was created.
-        """
-        return pulumi.get(self, "time_created")
-
-    @_builtins.property
-    @pulumi.getter(name="timeUpdated")
-    def time_updated(self) -> _builtins.str:
-        """
-        The time when the availability catalog was last updated.
-        """
-        return pulumi.get(self, "time_updated")
-
-
-@pulumi.output_type
-class GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailResult(dict):
-    def __init__(__self__, *,
-                 format_version: _builtins.str):
-        """
-        :param _builtins.str format_version: The version for the format of the catalog file being uploaded.
-        """
-        pulumi.set(__self__, "format_version", format_version)
-
-    @_builtins.property
-    @pulumi.getter(name="formatVersion")
-    def format_version(self) -> _builtins.str:
-        """
-        The version for the format of the catalog file being uploaded.
-        """
-        return pulumi.get(self, "format_version")
-
-
-@pulumi.output_type
-class GetInternalOccHandoverResourceBlockDetailsFilterResult(dict):
-    def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "values")
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "regex")
-
-
-@pulumi.output_type
-class GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionResult(dict):
-    def __init__(__self__, *,
-                 items: Sequence['outputs.GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemResult']):
-        """
-        :param Sequence['GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArgs'] items: An array of details about an occ handover resource block.
-        """
-        pulumi.set(__self__, "items", items)
-
-    @_builtins.property
-    @pulumi.getter
-    def items(self) -> Sequence['outputs.GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemResult']:
-        """
-        An array of details about an occ handover resource block.
-        """
-        return pulumi.get(self, "items")
-
-
-@pulumi.output_type
-class GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemResult(dict):
-    def __init__(__self__, *,
-                 details: Mapping[str, _builtins.str],
-                 occ_resource_handover_block_id: _builtins.str):
-        """
-        :param Mapping[str, _builtins.str] details: A map that contains additional details for a given handover resource. For example for compute namespace this includes host ocid, host serial etc.
-        :param _builtins.str occ_resource_handover_block_id: The OCID of the occResourceHandoverBlock.
-        """
-        pulumi.set(__self__, "details", details)
-        pulumi.set(__self__, "occ_resource_handover_block_id", occ_resource_handover_block_id)
-
-    @_builtins.property
-    @pulumi.getter
-    def details(self) -> Mapping[str, _builtins.str]:
-        """
-        A map that contains additional details for a given handover resource. For example for compute namespace this includes host ocid, host serial etc.
-        """
-        return pulumi.get(self, "details")
-
-    @_builtins.property
-    @pulumi.getter(name="occResourceHandoverBlockId")
-    def occ_resource_handover_block_id(self) -> _builtins.str:
-        """
-        The OCID of the occResourceHandoverBlock.
-        """
-        return pulumi.get(self, "occ_resource_handover_block_id")
-
-
-@pulumi.output_type
-class GetInternalOccHandoverResourceBlocksFilterResult(dict):
-    def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "values")
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "regex")
-
-
-@pulumi.output_type
-class GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionResult(dict):
-    def __init__(__self__, *,
-                 items: Sequence['outputs.GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemResult']):
-        """
-        :param Sequence['GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArgs'] items: An array of occ handover resource blocks.
-        """
-        pulumi.set(__self__, "items", items)
-
-    @_builtins.property
-    @pulumi.getter
-    def items(self) -> Sequence['outputs.GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemResult']:
-        """
-        An array of occ handover resource blocks.
-        """
-        return pulumi.get(self, "items")
-
-
-@pulumi.output_type
-class GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemResult(dict):
-    def __init__(__self__, *,
-                 associated_capacity_requests: Sequence['outputs.GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestResult'],
-                 compartment_id: _builtins.str,
-                 handover_date: _builtins.str,
-                 handover_resource_name: _builtins.str,
-                 id: _builtins.str,
-                 namespace: _builtins.str,
-                 occ_customer_group_id: _builtins.str,
-                 placement_details: Sequence['outputs.GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailResult'],
-                 total_handover_quantity: _builtins.str):
-        """
-        :param Sequence['GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArgs'] associated_capacity_requests: A list containing details about the capacity requests against which the resources were provisioned by oracle.
-        :param _builtins.str compartment_id: The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        :param _builtins.str handover_date: The date on which the resource was handed over to the customer.
-        :param _builtins.str handover_resource_name: A filter to return only the list of resources that match the name provided in this filter.
-        :param _builtins.str id: The OCID of the resource block.
-        :param _builtins.str namespace: The namespace enum value that needs to be passed as a required query parameter.
-        :param _builtins.str occ_customer_group_id: The customer group ocid by which we would filter the list.
-        :param Sequence['GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArgs'] placement_details: Details like building, room and block where the resource was placed after provisioning in the datacenter.
-        :param _builtins.str total_handover_quantity: The total quantity of the resource that was made available to the customer by Oracle.
-        """
-        pulumi.set(__self__, "associated_capacity_requests", associated_capacity_requests)
-        pulumi.set(__self__, "compartment_id", compartment_id)
-        pulumi.set(__self__, "handover_date", handover_date)
-        pulumi.set(__self__, "handover_resource_name", handover_resource_name)
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "namespace", namespace)
-        pulumi.set(__self__, "occ_customer_group_id", occ_customer_group_id)
-        pulumi.set(__self__, "placement_details", placement_details)
-        pulumi.set(__self__, "total_handover_quantity", total_handover_quantity)
-
-    @_builtins.property
-    @pulumi.getter(name="associatedCapacityRequests")
-    def associated_capacity_requests(self) -> Sequence['outputs.GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestResult']:
-        """
-        A list containing details about the capacity requests against which the resources were provisioned by oracle.
-        """
-        return pulumi.get(self, "associated_capacity_requests")
-
-    @_builtins.property
-    @pulumi.getter(name="compartmentId")
-    def compartment_id(self) -> _builtins.str:
-        """
-        The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        """
-        return pulumi.get(self, "compartment_id")
-
-    @_builtins.property
-    @pulumi.getter(name="handoverDate")
-    def handover_date(self) -> _builtins.str:
-        """
-        The date on which the resource was handed over to the customer.
-        """
-        return pulumi.get(self, "handover_date")
-
-    @_builtins.property
-    @pulumi.getter(name="handoverResourceName")
-    def handover_resource_name(self) -> _builtins.str:
-        """
-        A filter to return only the list of resources that match the name provided in this filter.
-        """
-        return pulumi.get(self, "handover_resource_name")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        The OCID of the resource block.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def namespace(self) -> _builtins.str:
-        """
-        The namespace enum value that needs to be passed as a required query parameter.
-        """
-        return pulumi.get(self, "namespace")
-
-    @_builtins.property
-    @pulumi.getter(name="occCustomerGroupId")
-    def occ_customer_group_id(self) -> _builtins.str:
-        """
-        The customer group ocid by which we would filter the list.
-        """
-        return pulumi.get(self, "occ_customer_group_id")
-
-    @_builtins.property
-    @pulumi.getter(name="placementDetails")
-    def placement_details(self) -> Sequence['outputs.GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailResult']:
-        """
-        Details like building, room and block where the resource was placed after provisioning in the datacenter.
-        """
-        return pulumi.get(self, "placement_details")
-
-    @_builtins.property
-    @pulumi.getter(name="totalHandoverQuantity")
-    def total_handover_quantity(self) -> _builtins.str:
-        """
-        The total quantity of the resource that was made available to the customer by Oracle.
-        """
-        return pulumi.get(self, "total_handover_quantity")
-
-
-@pulumi.output_type
-class GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestResult(dict):
-    def __init__(__self__, *,
-                 handover_quantity: _builtins.str,
-                 occ_capacity_request_id: _builtins.str):
-        """
-        :param _builtins.str handover_quantity: The total quantity of the bare metal hardware that was made available corresponding to the capacity request ocid.
-        :param _builtins.str occ_capacity_request_id: The OCID of the capacity request against which the resources were provisioned.
-        """
-        pulumi.set(__self__, "handover_quantity", handover_quantity)
-        pulumi.set(__self__, "occ_capacity_request_id", occ_capacity_request_id)
-
-    @_builtins.property
-    @pulumi.getter(name="handoverQuantity")
-    def handover_quantity(self) -> _builtins.str:
-        """
-        The total quantity of the bare metal hardware that was made available corresponding to the capacity request ocid.
-        """
-        return pulumi.get(self, "handover_quantity")
-
-    @_builtins.property
-    @pulumi.getter(name="occCapacityRequestId")
-    def occ_capacity_request_id(self) -> _builtins.str:
-        """
-        The OCID of the capacity request against which the resources were provisioned.
-        """
-        return pulumi.get(self, "occ_capacity_request_id")
-
-
-@pulumi.output_type
-class GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailResult(dict):
-    def __init__(__self__, *,
-                 availability_domain: _builtins.str,
-                 block: _builtins.str,
-                 building: _builtins.str,
-                 region: _builtins.str,
-                 room: _builtins.str,
-                 workload_type: _builtins.str):
-        """
-        :param _builtins.str availability_domain: The availability domain (AD) for which the resources were provisioned.
-        :param _builtins.str block: The block in the datacenter room where the resource was placed.
-        :param _builtins.str building: The datacenter building where the resource was placed.
-        :param _builtins.str region: The name of the region for which the resources were provisioned.
-        :param _builtins.str room: The name of the room in the dataacenter building where the resource was placed.
-        :param _builtins.str workload_type: The type of workload to which these resources were provisioned.
-        """
-        pulumi.set(__self__, "availability_domain", availability_domain)
-        pulumi.set(__self__, "block", block)
-        pulumi.set(__self__, "building", building)
-        pulumi.set(__self__, "region", region)
-        pulumi.set(__self__, "room", room)
-        pulumi.set(__self__, "workload_type", workload_type)
-
-    @_builtins.property
-    @pulumi.getter(name="availabilityDomain")
-    def availability_domain(self) -> _builtins.str:
-        """
-        The availability domain (AD) for which the resources were provisioned.
-        """
-        return pulumi.get(self, "availability_domain")
-
-    @_builtins.property
-    @pulumi.getter
-    def block(self) -> _builtins.str:
-        """
-        The block in the datacenter room where the resource was placed.
-        """
-        return pulumi.get(self, "block")
-
-    @_builtins.property
-    @pulumi.getter
-    def building(self) -> _builtins.str:
-        """
-        The datacenter building where the resource was placed.
-        """
-        return pulumi.get(self, "building")
-
-    @_builtins.property
-    @pulumi.getter
-    def region(self) -> _builtins.str:
-        """
-        The name of the region for which the resources were provisioned.
-        """
-        return pulumi.get(self, "region")
-
-    @_builtins.property
-    @pulumi.getter
-    def room(self) -> _builtins.str:
-        """
-        The name of the room in the dataacenter building where the resource was placed.
-        """
-        return pulumi.get(self, "room")
-
-    @_builtins.property
-    @pulumi.getter(name="workloadType")
-    def workload_type(self) -> _builtins.str:
-        """
-        The type of workload to which these resources were provisioned.
-        """
-        return pulumi.get(self, "workload_type")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalCatalogResourcesFilterResult(dict):
-    def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
-        """
-        :param _builtins.str name: A query parameter to filter the list of demand signal catalog resource based on the resource name.
-        """
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        """
-        A query parameter to filter the list of demand signal catalog resource based on the resource name.
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "values")
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "regex")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionResult(dict):
-    def __init__(__self__, *,
-                 items: Sequence['outputs.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResult']):
-        """
-        :param Sequence['GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArgs'] items: An array of items containing detailed information about a resource's property dependecies.
-        """
-        pulumi.set(__self__, "items", items)
-
-    @_builtins.property
-    @pulumi.getter
-    def items(self) -> Sequence['outputs.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResult']:
-        """
-        An array of items containing detailed information about a resource's property dependecies.
-        """
-        return pulumi.get(self, "items")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResult(dict):
-    def __init__(__self__, *,
-                 availability_domain: _builtins.str,
-                 compartment_id: _builtins.str,
-                 defined_tags: Mapping[str, _builtins.str],
-                 freeform_tags: Mapping[str, _builtins.str],
-                 id: _builtins.str,
-                 name: _builtins.str,
-                 namespace: _builtins.str,
-                 occ_customer_group_id: _builtins.str,
-                 occm_demand_signal_catalog_id: _builtins.str,
-                 region: _builtins.str,
-                 resource_properties: Sequence['outputs.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyResult'],
-                 resource_property_constraints: Sequence['outputs.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintResult'],
-                 state: _builtins.str,
-                 system_tags: Mapping[str, _builtins.str],
-                 target_compartment_id: _builtins.str,
-                 time_created: _builtins.str,
-                 time_updated: _builtins.str):
-        """
-        :param _builtins.str availability_domain: The name of the availability domain for which you want to request the Oracle Cloud Infrastructure resource. This is an optional parameter.
-        :param _builtins.str compartment_id: The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-        :param Mapping[str, _builtins.str] freeform_tags: Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        :param _builtins.str id: The OCID of the demand signal catalog resource.
-        :param _builtins.str name: A query parameter to filter the list of demand signal catalog resource based on the resource name.
-        :param _builtins.str namespace: The name of the Oracle Cloud Infrastructure service in consideration for demand signal submission. For example: COMPUTE, NETWORK, GPU etc.
-        :param _builtins.str occ_customer_group_id: The customer group ocid by which we would filter the list.
-        :param _builtins.str occm_demand_signal_catalog_id: The ocid of demand signal catalog id.
-        :param _builtins.str region: The name of region for which you want to request the Oracle Cloud Infrastructure resource. This is an optional parameter.
-        :param Sequence['GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArgs'] resource_properties: A list containing detailed information about a resource's properties.
-        :param Sequence['GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArgs'] resource_property_constraints: A list containing detailed information about a resource's property constraints.
-        :param _builtins.str state: The current lifecycle state of the demand signal catalog resource.
-        :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-        :param _builtins.str target_compartment_id: The OCID of the customer tenancy for which this resource will be available for the customer to order against.
-        :param _builtins.str time_created: The time when the demand signal catalog resource was created.
-        :param _builtins.str time_updated: The time when the demand signal catalog resource was last updated.
-        """
-        pulumi.set(__self__, "availability_domain", availability_domain)
-        pulumi.set(__self__, "compartment_id", compartment_id)
-        pulumi.set(__self__, "defined_tags", defined_tags)
-        pulumi.set(__self__, "freeform_tags", freeform_tags)
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "namespace", namespace)
-        pulumi.set(__self__, "occ_customer_group_id", occ_customer_group_id)
-        pulumi.set(__self__, "occm_demand_signal_catalog_id", occm_demand_signal_catalog_id)
-        pulumi.set(__self__, "region", region)
-        pulumi.set(__self__, "resource_properties", resource_properties)
-        pulumi.set(__self__, "resource_property_constraints", resource_property_constraints)
-        pulumi.set(__self__, "state", state)
-        pulumi.set(__self__, "system_tags", system_tags)
-        pulumi.set(__self__, "target_compartment_id", target_compartment_id)
-        pulumi.set(__self__, "time_created", time_created)
-        pulumi.set(__self__, "time_updated", time_updated)
-
-    @_builtins.property
-    @pulumi.getter(name="availabilityDomain")
-    def availability_domain(self) -> _builtins.str:
-        """
-        The name of the availability domain for which you want to request the Oracle Cloud Infrastructure resource. This is an optional parameter.
-        """
-        return pulumi.get(self, "availability_domain")
-
-    @_builtins.property
-    @pulumi.getter(name="compartmentId")
-    def compartment_id(self) -> _builtins.str:
-        """
-        The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        """
-        return pulumi.get(self, "compartment_id")
-
-    @_builtins.property
-    @pulumi.getter(name="definedTags")
-    def defined_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-        """
-        return pulumi.get(self, "defined_tags")
-
-    @_builtins.property
-    @pulumi.getter(name="freeformTags")
-    def freeform_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        """
-        return pulumi.get(self, "freeform_tags")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        The OCID of the demand signal catalog resource.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        """
-        A query parameter to filter the list of demand signal catalog resource based on the resource name.
-        """
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def namespace(self) -> _builtins.str:
-        """
-        The name of the Oracle Cloud Infrastructure service in consideration for demand signal submission. For example: COMPUTE, NETWORK, GPU etc.
-        """
-        return pulumi.get(self, "namespace")
-
-    @_builtins.property
-    @pulumi.getter(name="occCustomerGroupId")
-    def occ_customer_group_id(self) -> _builtins.str:
-        """
-        The customer group ocid by which we would filter the list.
-        """
-        return pulumi.get(self, "occ_customer_group_id")
-
-    @_builtins.property
-    @pulumi.getter(name="occmDemandSignalCatalogId")
-    def occm_demand_signal_catalog_id(self) -> _builtins.str:
-        """
-        The ocid of demand signal catalog id.
-        """
-        return pulumi.get(self, "occm_demand_signal_catalog_id")
-
-    @_builtins.property
-    @pulumi.getter
-    def region(self) -> _builtins.str:
-        """
-        The name of region for which you want to request the Oracle Cloud Infrastructure resource. This is an optional parameter.
-        """
-        return pulumi.get(self, "region")
-
-    @_builtins.property
-    @pulumi.getter(name="resourceProperties")
-    def resource_properties(self) -> Sequence['outputs.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyResult']:
-        """
-        A list containing detailed information about a resource's properties.
-        """
-        return pulumi.get(self, "resource_properties")
-
-    @_builtins.property
-    @pulumi.getter(name="resourcePropertyConstraints")
-    def resource_property_constraints(self) -> Sequence['outputs.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintResult']:
-        """
-        A list containing detailed information about a resource's property constraints.
-        """
-        return pulumi.get(self, "resource_property_constraints")
-
-    @_builtins.property
-    @pulumi.getter
-    def state(self) -> _builtins.str:
-        """
-        The current lifecycle state of the demand signal catalog resource.
-        """
-        return pulumi.get(self, "state")
-
-    @_builtins.property
-    @pulumi.getter(name="systemTags")
-    def system_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-        """
-        return pulumi.get(self, "system_tags")
-
-    @_builtins.property
-    @pulumi.getter(name="targetCompartmentId")
-    def target_compartment_id(self) -> _builtins.str:
-        """
-        The OCID of the customer tenancy for which this resource will be available for the customer to order against.
-        """
-        return pulumi.get(self, "target_compartment_id")
-
-    @_builtins.property
-    @pulumi.getter(name="timeCreated")
-    def time_created(self) -> _builtins.str:
-        """
-        The time when the demand signal catalog resource was created.
-        """
-        return pulumi.get(self, "time_created")
-
-    @_builtins.property
-    @pulumi.getter(name="timeUpdated")
-    def time_updated(self) -> _builtins.str:
-        """
-        The time when the demand signal catalog resource was last updated.
-        """
-        return pulumi.get(self, "time_updated")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyResult(dict):
-    def __init__(__self__, *,
-                 items: Sequence['outputs.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemResult']):
-        """
-        :param Sequence['GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArgs'] items: An array of items containing detailed information about a resource's property dependecies.
-        """
-        pulumi.set(__self__, "items", items)
-
-    @_builtins.property
-    @pulumi.getter
-    def items(self) -> Sequence['outputs.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemResult']:
-        """
-        An array of items containing detailed information about a resource's property dependecies.
-        """
-        return pulumi.get(self, "items")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintResult(dict):
-    def __init__(__self__, *,
-                 items: Sequence['outputs.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemResult']):
-        """
-        :param Sequence['GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArgs'] items: An array of items containing detailed information about a resource's property dependecies.
-        """
-        pulumi.set(__self__, "items", items)
-
-    @_builtins.property
-    @pulumi.getter
-    def items(self) -> Sequence['outputs.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemResult']:
-        """
-        An array of items containing detailed information about a resource's property dependecies.
-        """
-        return pulumi.get(self, "items")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemResult(dict):
-    def __init__(__self__, *,
-                 constraint_name: _builtins.str,
-                 constraint_value: _builtins.str):
-        """
-        :param _builtins.str constraint_name: The name of demand signal resource's property constraint.
-        :param _builtins.str constraint_value: The value of demand signal resource's property constraint.
-        """
-        pulumi.set(__self__, "constraint_name", constraint_name)
-        pulumi.set(__self__, "constraint_value", constraint_value)
-
-    @_builtins.property
-    @pulumi.getter(name="constraintName")
-    def constraint_name(self) -> _builtins.str:
-        """
-        The name of demand signal resource's property constraint.
-        """
-        return pulumi.get(self, "constraint_name")
-
-    @_builtins.property
-    @pulumi.getter(name="constraintValue")
-    def constraint_value(self) -> _builtins.str:
-        """
-        The value of demand signal resource's property constraint.
-        """
-        return pulumi.get(self, "constraint_value")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemResult(dict):
-    def __init__(__self__, *,
-                 is_editable: _builtins.bool,
-                 property_max_value: _builtins.str,
-                 property_min_value: _builtins.str,
-                 property_name: _builtins.str,
-                 property_options: Sequence['outputs.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionResult'],
-                 property_unit: _builtins.str,
-                 property_value: _builtins.str):
-        """
-        :param _builtins.bool is_editable: This will indicate if demand signal resource's property is editable.
-        :param _builtins.str property_max_value: The maximum value of demand signal resource's property. This is an optional parameter.
-        :param _builtins.str property_min_value: The minimum value of demand signal resource's property. This is an optional parameter.
-        :param _builtins.str property_name: The name of demand signal resource's property.
-        :param Sequence['GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArgs'] property_options: Predefined options for demand signal resource's property. This is an optional parameter.
-        :param _builtins.str property_unit: Unit for demand signal resource's property.
-        :param _builtins.str property_value: Default value of demand signal resource's property.
-        """
-        pulumi.set(__self__, "is_editable", is_editable)
-        pulumi.set(__self__, "property_max_value", property_max_value)
-        pulumi.set(__self__, "property_min_value", property_min_value)
-        pulumi.set(__self__, "property_name", property_name)
-        pulumi.set(__self__, "property_options", property_options)
-        pulumi.set(__self__, "property_unit", property_unit)
-        pulumi.set(__self__, "property_value", property_value)
-
-    @_builtins.property
-    @pulumi.getter(name="isEditable")
-    def is_editable(self) -> _builtins.bool:
-        """
-        This will indicate if demand signal resource's property is editable.
-        """
-        return pulumi.get(self, "is_editable")
-
-    @_builtins.property
-    @pulumi.getter(name="propertyMaxValue")
-    def property_max_value(self) -> _builtins.str:
-        """
-        The maximum value of demand signal resource's property. This is an optional parameter.
-        """
-        return pulumi.get(self, "property_max_value")
-
-    @_builtins.property
-    @pulumi.getter(name="propertyMinValue")
-    def property_min_value(self) -> _builtins.str:
-        """
-        The minimum value of demand signal resource's property. This is an optional parameter.
-        """
-        return pulumi.get(self, "property_min_value")
-
-    @_builtins.property
-    @pulumi.getter(name="propertyName")
-    def property_name(self) -> _builtins.str:
-        """
-        The name of demand signal resource's property.
-        """
-        return pulumi.get(self, "property_name")
-
-    @_builtins.property
-    @pulumi.getter(name="propertyOptions")
-    def property_options(self) -> Sequence['outputs.GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionResult']:
-        """
-        Predefined options for demand signal resource's property. This is an optional parameter.
-        """
-        return pulumi.get(self, "property_options")
-
-    @_builtins.property
-    @pulumi.getter(name="propertyUnit")
-    def property_unit(self) -> _builtins.str:
-        """
-        Unit for demand signal resource's property.
-        """
-        return pulumi.get(self, "property_unit")
-
-    @_builtins.property
-    @pulumi.getter(name="propertyValue")
-    def property_value(self) -> _builtins.str:
-        """
-        Default value of demand signal resource's property.
-        """
-        return pulumi.get(self, "property_value")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionResult(dict):
-    def __init__(__self__, *,
-                 option_key: _builtins.str,
-                 option_value: _builtins.str):
-        """
-        :param _builtins.str option_key: key of a property option like memoryValue, ocpuValue.
-        :param _builtins.str option_value: value of a property option like 64, 2 fastconnect etc.
-        """
-        pulumi.set(__self__, "option_key", option_key)
-        pulumi.set(__self__, "option_value", option_value)
-
-    @_builtins.property
-    @pulumi.getter(name="optionKey")
-    def option_key(self) -> _builtins.str:
-        """
-        key of a property option like memoryValue, ocpuValue.
-        """
-        return pulumi.get(self, "option_key")
-
-    @_builtins.property
-    @pulumi.getter(name="optionValue")
-    def option_value(self) -> _builtins.str:
-        """
-        value of a property option like 64, 2 fastconnect etc.
-        """
-        return pulumi.get(self, "option_value")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalCatalogsFilterResult(dict):
-    def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "values")
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "regex")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionResult(dict):
-    def __init__(__self__, *,
-                 items: Sequence['outputs.GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemResult']):
-        pulumi.set(__self__, "items", items)
-
-    @_builtins.property
-    @pulumi.getter
-    def items(self) -> Sequence['outputs.GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemResult']:
-        return pulumi.get(self, "items")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemResult(dict):
-    def __init__(__self__, *,
-                 compartment_id: _builtins.str,
-                 defined_tags: Mapping[str, _builtins.str],
-                 description: _builtins.str,
-                 display_name: _builtins.str,
-                 freeform_tags: Mapping[str, _builtins.str],
-                 id: _builtins.str,
-                 occ_customer_group_id: _builtins.str,
-                 state: _builtins.str,
-                 system_tags: Mapping[str, _builtins.str],
-                 time_created: _builtins.str,
-                 time_updated: _builtins.str):
-        """
-        :param _builtins.str compartment_id: The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-        :param _builtins.str description: description of demand signal catalog.
-        :param _builtins.str display_name: A filter to return only the resources that match the entire display name. The match is not case sensitive.
-        :param Mapping[str, _builtins.str] freeform_tags: Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        :param _builtins.str id: The ocid of demand signal catalog.
-        :param _builtins.str occ_customer_group_id: The customer group ocid by which we would filter the list.
-        :param _builtins.str state: The current lifecycle state of the resource.
-        :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-        :param _builtins.str time_created: The time when the demand signal catalog was created.
-        :param _builtins.str time_updated: The time when the demand signal catalog was last updated.
-        """
-        pulumi.set(__self__, "compartment_id", compartment_id)
-        pulumi.set(__self__, "defined_tags", defined_tags)
-        pulumi.set(__self__, "description", description)
-        pulumi.set(__self__, "display_name", display_name)
-        pulumi.set(__self__, "freeform_tags", freeform_tags)
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "occ_customer_group_id", occ_customer_group_id)
-        pulumi.set(__self__, "state", state)
-        pulumi.set(__self__, "system_tags", system_tags)
-        pulumi.set(__self__, "time_created", time_created)
-        pulumi.set(__self__, "time_updated", time_updated)
-
-    @_builtins.property
-    @pulumi.getter(name="compartmentId")
-    def compartment_id(self) -> _builtins.str:
-        """
-        The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        """
-        return pulumi.get(self, "compartment_id")
-
-    @_builtins.property
-    @pulumi.getter(name="definedTags")
-    def defined_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-        """
-        return pulumi.get(self, "defined_tags")
-
-    @_builtins.property
-    @pulumi.getter
-    def description(self) -> _builtins.str:
-        """
-        description of demand signal catalog.
-        """
-        return pulumi.get(self, "description")
-
-    @_builtins.property
-    @pulumi.getter(name="displayName")
-    def display_name(self) -> _builtins.str:
-        """
-        A filter to return only the resources that match the entire display name. The match is not case sensitive.
-        """
-        return pulumi.get(self, "display_name")
-
-    @_builtins.property
-    @pulumi.getter(name="freeformTags")
-    def freeform_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        """
-        return pulumi.get(self, "freeform_tags")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        The ocid of demand signal catalog.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter(name="occCustomerGroupId")
-    def occ_customer_group_id(self) -> _builtins.str:
-        """
-        The customer group ocid by which we would filter the list.
-        """
-        return pulumi.get(self, "occ_customer_group_id")
-
-    @_builtins.property
-    @pulumi.getter
-    def state(self) -> _builtins.str:
-        """
-        The current lifecycle state of the resource.
-        """
-        return pulumi.get(self, "state")
-
-    @_builtins.property
-    @pulumi.getter(name="systemTags")
-    def system_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-        """
-        return pulumi.get(self, "system_tags")
-
-    @_builtins.property
-    @pulumi.getter(name="timeCreated")
-    def time_created(self) -> _builtins.str:
-        """
-        The time when the demand signal catalog was created.
-        """
-        return pulumi.get(self, "time_created")
-
-    @_builtins.property
-    @pulumi.getter(name="timeUpdated")
-    def time_updated(self) -> _builtins.str:
-        """
-        The time when the demand signal catalog was last updated.
-        """
-        return pulumi.get(self, "time_updated")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalDeliveriesFilterResult(dict):
-    def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "values")
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "regex")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionResult(dict):
-    def __init__(__self__, *,
-                 items: Sequence['outputs.GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemResult']):
-        pulumi.set(__self__, "items", items)
-
-    @_builtins.property
-    @pulumi.getter
-    def items(self) -> Sequence['outputs.GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemResult']:
-        return pulumi.get(self, "items")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemResult(dict):
-    def __init__(__self__, *,
-                 accepted_quantity: _builtins.str,
-                 compartment_id: _builtins.str,
-                 defined_tags: Mapping[str, _builtins.str],
-                 demand_signal_id: _builtins.str,
-                 demand_signal_item_id: _builtins.str,
-                 freeform_tags: Mapping[str, _builtins.str],
-                 id: _builtins.str,
-                 justification: _builtins.str,
-                 lifecycle_details: _builtins.str,
-                 notes: _builtins.str,
-                 occ_customer_group_id: _builtins.str,
-                 state: _builtins.str,
-                 system_tags: Mapping[str, _builtins.str],
-                 time_delivered: _builtins.str):
-        """
-        :param _builtins.str accepted_quantity: The quantity of the resource that Oracle Cloud Infrastructure will supply to the customer.
-        :param _builtins.str compartment_id: The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-        :param _builtins.str demand_signal_id: The OCID of the demand signal under which this delivery will be grouped.
-        :param _builtins.str demand_signal_item_id: The OCID of the demand signal item corresponding to which this delivery is made.
-        :param Mapping[str, _builtins.str] freeform_tags: Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        :param _builtins.str id: A query parameter to filter the list of demand signals based on it's OCID.
-        :param _builtins.str justification: This field could be used by Oracle Cloud Infrastructure to communicate the reason for accepting or declining the request.
-        :param _builtins.str lifecycle_details: The enum values corresponding to the various states associated with the delivery resource.
-        :param _builtins.str notes: This field acts as a notes section for operators.
-        :param _builtins.str occ_customer_group_id: The customer group ocid by which we would filter the list.
-        :param _builtins.str state: The current lifecycle state of the resource.
-        :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-        :param _builtins.str time_delivered: The date on which the Oracle Cloud Infrastructure delivered the resource to the customers. The default value for this will be the corresponding demand signal item resource's need by date.
-        """
-        pulumi.set(__self__, "accepted_quantity", accepted_quantity)
-        pulumi.set(__self__, "compartment_id", compartment_id)
-        pulumi.set(__self__, "defined_tags", defined_tags)
-        pulumi.set(__self__, "demand_signal_id", demand_signal_id)
-        pulumi.set(__self__, "demand_signal_item_id", demand_signal_item_id)
-        pulumi.set(__self__, "freeform_tags", freeform_tags)
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "justification", justification)
-        pulumi.set(__self__, "lifecycle_details", lifecycle_details)
-        pulumi.set(__self__, "notes", notes)
-        pulumi.set(__self__, "occ_customer_group_id", occ_customer_group_id)
-        pulumi.set(__self__, "state", state)
-        pulumi.set(__self__, "system_tags", system_tags)
-        pulumi.set(__self__, "time_delivered", time_delivered)
-
-    @_builtins.property
-    @pulumi.getter(name="acceptedQuantity")
-    def accepted_quantity(self) -> _builtins.str:
-        """
-        The quantity of the resource that Oracle Cloud Infrastructure will supply to the customer.
-        """
-        return pulumi.get(self, "accepted_quantity")
-
-    @_builtins.property
-    @pulumi.getter(name="compartmentId")
-    def compartment_id(self) -> _builtins.str:
-        """
-        The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        """
-        return pulumi.get(self, "compartment_id")
-
-    @_builtins.property
-    @pulumi.getter(name="definedTags")
-    def defined_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-        """
-        return pulumi.get(self, "defined_tags")
-
-    @_builtins.property
-    @pulumi.getter(name="demandSignalId")
-    def demand_signal_id(self) -> _builtins.str:
-        """
-        The OCID of the demand signal under which this delivery will be grouped.
-        """
-        return pulumi.get(self, "demand_signal_id")
-
-    @_builtins.property
-    @pulumi.getter(name="demandSignalItemId")
-    def demand_signal_item_id(self) -> _builtins.str:
-        """
-        The OCID of the demand signal item corresponding to which this delivery is made.
-        """
-        return pulumi.get(self, "demand_signal_item_id")
-
-    @_builtins.property
-    @pulumi.getter(name="freeformTags")
-    def freeform_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        """
-        return pulumi.get(self, "freeform_tags")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        A query parameter to filter the list of demand signals based on it's OCID.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def justification(self) -> _builtins.str:
-        """
-        This field could be used by Oracle Cloud Infrastructure to communicate the reason for accepting or declining the request.
-        """
-        return pulumi.get(self, "justification")
-
-    @_builtins.property
-    @pulumi.getter(name="lifecycleDetails")
-    def lifecycle_details(self) -> _builtins.str:
-        """
-        The enum values corresponding to the various states associated with the delivery resource.
-        """
-        return pulumi.get(self, "lifecycle_details")
-
-    @_builtins.property
-    @pulumi.getter
-    def notes(self) -> _builtins.str:
-        """
-        This field acts as a notes section for operators.
-        """
-        return pulumi.get(self, "notes")
-
-    @_builtins.property
-    @pulumi.getter(name="occCustomerGroupId")
-    def occ_customer_group_id(self) -> _builtins.str:
-        """
-        The customer group ocid by which we would filter the list.
-        """
-        return pulumi.get(self, "occ_customer_group_id")
-
-    @_builtins.property
-    @pulumi.getter
-    def state(self) -> _builtins.str:
-        """
-        The current lifecycle state of the resource.
-        """
-        return pulumi.get(self, "state")
-
-    @_builtins.property
-    @pulumi.getter(name="systemTags")
-    def system_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-        """
-        return pulumi.get(self, "system_tags")
-
-    @_builtins.property
-    @pulumi.getter(name="timeDelivered")
-    def time_delivered(self) -> _builtins.str:
-        """
-        The date on which the Oracle Cloud Infrastructure delivered the resource to the customers. The default value for this will be the corresponding demand signal item resource's need by date.
-        """
-        return pulumi.get(self, "time_delivered")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalItemsFilterResult(dict):
-    def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "values")
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "regex")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionResult(dict):
-    def __init__(__self__, *,
-                 items: Sequence['outputs.GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemResult']):
-        """
-        :param Sequence['GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArgs'] items: An array of items containing detailed information about different resource demanded as part of a demand signal.
-        """
-        pulumi.set(__self__, "items", items)
-
-    @_builtins.property
-    @pulumi.getter
-    def items(self) -> Sequence['outputs.GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemResult']:
-        """
-        An array of items containing detailed information about different resource demanded as part of a demand signal.
-        """
-        return pulumi.get(self, "items")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemResult(dict):
-    def __init__(__self__, *,
-                 availability_domain: _builtins.str,
-                 compartment_id: _builtins.str,
-                 defined_tags: Mapping[str, _builtins.str],
-                 demand_signal_catalog_resource_id: _builtins.str,
-                 demand_signal_id: _builtins.str,
-                 demand_signal_namespace: _builtins.str,
-                 freeform_tags: Mapping[str, _builtins.str],
-                 id: _builtins.str,
-                 notes: _builtins.str,
-                 occ_customer_group_id: _builtins.str,
-                 quantity: _builtins.str,
-                 region: _builtins.str,
-                 request_type: _builtins.str,
-                 resource_name: _builtins.str,
-                 resource_properties: Mapping[str, _builtins.str],
-                 state: _builtins.str,
-                 system_tags: Mapping[str, _builtins.str],
-                 target_compartment_id: _builtins.str,
-                 time_needed_before: _builtins.str):
-        """
-        :param _builtins.str availability_domain: The name of the availability domain for which you want to request the Oracle Cloud Infrastructure resource.
-        :param _builtins.str compartment_id: The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-        :param _builtins.str demand_signal_catalog_resource_id: The OCID of the corresponding demand signal catalog resource.
-        :param _builtins.str demand_signal_id: The OCID of the demand signal under which this item will be grouped.
-        :param _builtins.str demand_signal_namespace: A query parameter to filter the list of demand signal details based on the namespace.
-        :param Mapping[str, _builtins.str] freeform_tags: Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        :param _builtins.str id: The OCID of the demand signal resource request.
-        :param _builtins.str notes: This field will serve as notes section for you. You can use this section to convey a message to Oracle Cloud Infrastructure regarding your resource request.
-        :param _builtins.str occ_customer_group_id: The customer group ocid by which we would filter the list.
-        :param _builtins.str quantity: The quantity of the resource that you want to demand from Oracle Cloud Infrastructure or return to OCI.
-        :param _builtins.str region: The name of region for which you want to request the Oracle Cloud Infrastructure resource.
-        :param _builtins.str request_type: The type of request (DEMAND or RETURN) made against a particular demand signal item.
-        :param _builtins.str resource_name: A query parameter to filter the list of demand signal details based on the resource name.
-        :param Mapping[str, _builtins.str] resource_properties: A map of various properties associated with the Oracle Cloud Infrastructure resource.
-        :param _builtins.str state: The current lifecycle state of the demand signal item.
-        :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-        :param _builtins.str target_compartment_id: The ocid of the tenancy for which you want to request the Oracle Cloud Infrastructure resource for. This is an optional parameter.
-        :param _builtins.str time_needed_before: the date before which you would ideally like the Oracle Cloud Infrastructure resource to be delivered to you.
-        """
-        pulumi.set(__self__, "availability_domain", availability_domain)
-        pulumi.set(__self__, "compartment_id", compartment_id)
-        pulumi.set(__self__, "defined_tags", defined_tags)
-        pulumi.set(__self__, "demand_signal_catalog_resource_id", demand_signal_catalog_resource_id)
-        pulumi.set(__self__, "demand_signal_id", demand_signal_id)
-        pulumi.set(__self__, "demand_signal_namespace", demand_signal_namespace)
-        pulumi.set(__self__, "freeform_tags", freeform_tags)
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "notes", notes)
-        pulumi.set(__self__, "occ_customer_group_id", occ_customer_group_id)
-        pulumi.set(__self__, "quantity", quantity)
-        pulumi.set(__self__, "region", region)
-        pulumi.set(__self__, "request_type", request_type)
-        pulumi.set(__self__, "resource_name", resource_name)
-        pulumi.set(__self__, "resource_properties", resource_properties)
-        pulumi.set(__self__, "state", state)
-        pulumi.set(__self__, "system_tags", system_tags)
-        pulumi.set(__self__, "target_compartment_id", target_compartment_id)
-        pulumi.set(__self__, "time_needed_before", time_needed_before)
-
-    @_builtins.property
-    @pulumi.getter(name="availabilityDomain")
-    def availability_domain(self) -> _builtins.str:
-        """
-        The name of the availability domain for which you want to request the Oracle Cloud Infrastructure resource.
-        """
-        return pulumi.get(self, "availability_domain")
-
-    @_builtins.property
-    @pulumi.getter(name="compartmentId")
-    def compartment_id(self) -> _builtins.str:
-        """
-        The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        """
-        return pulumi.get(self, "compartment_id")
-
-    @_builtins.property
-    @pulumi.getter(name="definedTags")
-    def defined_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-        """
-        return pulumi.get(self, "defined_tags")
-
-    @_builtins.property
-    @pulumi.getter(name="demandSignalCatalogResourceId")
-    def demand_signal_catalog_resource_id(self) -> _builtins.str:
-        """
-        The OCID of the corresponding demand signal catalog resource.
-        """
-        return pulumi.get(self, "demand_signal_catalog_resource_id")
-
-    @_builtins.property
-    @pulumi.getter(name="demandSignalId")
-    def demand_signal_id(self) -> _builtins.str:
-        """
-        The OCID of the demand signal under which this item will be grouped.
-        """
-        return pulumi.get(self, "demand_signal_id")
-
-    @_builtins.property
-    @pulumi.getter(name="demandSignalNamespace")
-    def demand_signal_namespace(self) -> _builtins.str:
-        """
-        A query parameter to filter the list of demand signal details based on the namespace.
-        """
-        return pulumi.get(self, "demand_signal_namespace")
-
-    @_builtins.property
-    @pulumi.getter(name="freeformTags")
-    def freeform_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        """
-        return pulumi.get(self, "freeform_tags")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        The OCID of the demand signal resource request.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter
-    def notes(self) -> _builtins.str:
-        """
-        This field will serve as notes section for you. You can use this section to convey a message to Oracle Cloud Infrastructure regarding your resource request.
-        """
-        return pulumi.get(self, "notes")
-
-    @_builtins.property
-    @pulumi.getter(name="occCustomerGroupId")
-    def occ_customer_group_id(self) -> _builtins.str:
-        """
-        The customer group ocid by which we would filter the list.
-        """
-        return pulumi.get(self, "occ_customer_group_id")
-
-    @_builtins.property
-    @pulumi.getter
-    def quantity(self) -> _builtins.str:
-        """
-        The quantity of the resource that you want to demand from Oracle Cloud Infrastructure or return to OCI.
-        """
-        return pulumi.get(self, "quantity")
-
-    @_builtins.property
-    @pulumi.getter
-    def region(self) -> _builtins.str:
-        """
-        The name of region for which you want to request the Oracle Cloud Infrastructure resource.
-        """
-        return pulumi.get(self, "region")
-
-    @_builtins.property
-    @pulumi.getter(name="requestType")
-    def request_type(self) -> _builtins.str:
-        """
-        The type of request (DEMAND or RETURN) made against a particular demand signal item.
-        """
-        return pulumi.get(self, "request_type")
-
-    @_builtins.property
-    @pulumi.getter(name="resourceName")
-    def resource_name(self) -> _builtins.str:
-        """
-        A query parameter to filter the list of demand signal details based on the resource name.
-        """
-        return pulumi.get(self, "resource_name")
-
-    @_builtins.property
-    @pulumi.getter(name="resourceProperties")
-    def resource_properties(self) -> Mapping[str, _builtins.str]:
-        """
-        A map of various properties associated with the Oracle Cloud Infrastructure resource.
-        """
-        return pulumi.get(self, "resource_properties")
-
-    @_builtins.property
-    @pulumi.getter
-    def state(self) -> _builtins.str:
-        """
-        The current lifecycle state of the demand signal item.
-        """
-        return pulumi.get(self, "state")
-
-    @_builtins.property
-    @pulumi.getter(name="systemTags")
-    def system_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-        """
-        return pulumi.get(self, "system_tags")
-
-    @_builtins.property
-    @pulumi.getter(name="targetCompartmentId")
-    def target_compartment_id(self) -> _builtins.str:
-        """
-        The ocid of the tenancy for which you want to request the Oracle Cloud Infrastructure resource for. This is an optional parameter.
-        """
-        return pulumi.get(self, "target_compartment_id")
-
-    @_builtins.property
-    @pulumi.getter(name="timeNeededBefore")
-    def time_needed_before(self) -> _builtins.str:
-        """
-        the date before which you would ideally like the Oracle Cloud Infrastructure resource to be delivered to you.
-        """
-        return pulumi.get(self, "time_needed_before")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalsFilterResult(dict):
-    def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> _builtins.str:
-        return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
-        return pulumi.get(self, "values")
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
-        return pulumi.get(self, "regex")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionResult(dict):
-    def __init__(__self__, *,
-                 items: Sequence['outputs.GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemResult']):
-        pulumi.set(__self__, "items", items)
-
-    @_builtins.property
-    @pulumi.getter
-    def items(self) -> Sequence['outputs.GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemResult']:
-        return pulumi.get(self, "items")
-
-
-@pulumi.output_type
-class GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemResult(dict):
-    def __init__(__self__, *,
-                 compartment_id: _builtins.str,
-                 defined_tags: Mapping[str, _builtins.str],
-                 description: _builtins.str,
-                 display_name: _builtins.str,
-                 freeform_tags: Mapping[str, _builtins.str],
-                 id: _builtins.str,
-                 lifecycle_details: _builtins.str,
-                 occ_customer_group_id: _builtins.str,
-                 occm_demand_signal_id: _builtins.str,
-                 state: _builtins.str,
-                 system_tags: Mapping[str, _builtins.str],
-                 time_created: _builtins.str,
-                 time_updated: _builtins.str):
-        """
-        :param _builtins.str compartment_id: The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-        :param _builtins.str description: A short description about the demand signal.
-        :param _builtins.str display_name: A filter to return only the resources that match the entire display name. The match is not case sensitive.
-        :param Mapping[str, _builtins.str] freeform_tags: Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        :param _builtins.str id: A query parameter to filter the list of demand signals based on it's OCID.
-        :param _builtins.str lifecycle_details: A query parameter to filter the list of demand signals based on its state.
-        :param _builtins.str occ_customer_group_id: The customer group ocid by which we would filter the list.
-        :param _builtins.str state: The current lifecycle state of the demand signal.
-        :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-        :param _builtins.str time_created: The time when the demand signal was created.
-        :param _builtins.str time_updated: The time when the demand signal was last updated.
-        """
-        pulumi.set(__self__, "compartment_id", compartment_id)
-        pulumi.set(__self__, "defined_tags", defined_tags)
-        pulumi.set(__self__, "description", description)
-        pulumi.set(__self__, "display_name", display_name)
-        pulumi.set(__self__, "freeform_tags", freeform_tags)
-        pulumi.set(__self__, "id", id)
-        pulumi.set(__self__, "lifecycle_details", lifecycle_details)
-        pulumi.set(__self__, "occ_customer_group_id", occ_customer_group_id)
-        pulumi.set(__self__, "occm_demand_signal_id", occm_demand_signal_id)
-        pulumi.set(__self__, "state", state)
-        pulumi.set(__self__, "system_tags", system_tags)
-        pulumi.set(__self__, "time_created", time_created)
-        pulumi.set(__self__, "time_updated", time_updated)
-
-    @_builtins.property
-    @pulumi.getter(name="compartmentId")
-    def compartment_id(self) -> _builtins.str:
-        """
-        The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-        """
-        return pulumi.get(self, "compartment_id")
-
-    @_builtins.property
-    @pulumi.getter(name="definedTags")
-    def defined_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-        """
-        return pulumi.get(self, "defined_tags")
-
-    @_builtins.property
-    @pulumi.getter
-    def description(self) -> _builtins.str:
-        """
-        A short description about the demand signal.
-        """
-        return pulumi.get(self, "description")
-
-    @_builtins.property
-    @pulumi.getter(name="displayName")
-    def display_name(self) -> _builtins.str:
-        """
-        A filter to return only the resources that match the entire display name. The match is not case sensitive.
-        """
-        return pulumi.get(self, "display_name")
-
-    @_builtins.property
-    @pulumi.getter(name="freeformTags")
-    def freeform_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-        """
-        return pulumi.get(self, "freeform_tags")
-
-    @_builtins.property
-    @pulumi.getter
-    def id(self) -> _builtins.str:
-        """
-        A query parameter to filter the list of demand signals based on it's OCID.
-        """
-        return pulumi.get(self, "id")
-
-    @_builtins.property
-    @pulumi.getter(name="lifecycleDetails")
-    def lifecycle_details(self) -> _builtins.str:
-        """
-        A query parameter to filter the list of demand signals based on its state.
-        """
-        return pulumi.get(self, "lifecycle_details")
-
-    @_builtins.property
-    @pulumi.getter(name="occCustomerGroupId")
-    def occ_customer_group_id(self) -> _builtins.str:
-        """
-        The customer group ocid by which we would filter the list.
-        """
-        return pulumi.get(self, "occ_customer_group_id")
-
-    @_builtins.property
-    @pulumi.getter(name="occmDemandSignalId")
-    def occm_demand_signal_id(self) -> _builtins.str:
-        return pulumi.get(self, "occm_demand_signal_id")
-
-    @_builtins.property
-    @pulumi.getter
-    def state(self) -> _builtins.str:
-        """
-        The current lifecycle state of the demand signal.
-        """
-        return pulumi.get(self, "state")
-
-    @_builtins.property
-    @pulumi.getter(name="systemTags")
-    def system_tags(self) -> Mapping[str, _builtins.str]:
-        """
-        System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-        """
-        return pulumi.get(self, "system_tags")
-
-    @_builtins.property
-    @pulumi.getter(name="timeCreated")
-    def time_created(self) -> _builtins.str:
-        """
-        The time when the demand signal was created.
-        """
-        return pulumi.get(self, "time_created")
-
-    @_builtins.property
-    @pulumi.getter(name="timeUpdated")
-    def time_updated(self) -> _builtins.str:
-        """
-        The time when the demand signal was last updated.
-        """
-        return pulumi.get(self, "time_updated")
 
 
 @pulumi.output_type
@@ -4413,6 +2418,7 @@ class GetOccCustomerGroupsOccCustomerGroupCollectionResult(dict):
 class GetOccCustomerGroupsOccCustomerGroupCollectionItemResult(dict):
     def __init__(__self__, *,
                  compartment_id: _builtins.str,
+                 config: Mapping[str, _builtins.str],
                  customers_lists: Sequence['outputs.GetOccCustomerGroupsOccCustomerGroupCollectionItemCustomersListResult'],
                  defined_tags: Mapping[str, _builtins.str],
                  description: _builtins.str,
@@ -4427,6 +2433,7 @@ class GetOccCustomerGroupsOccCustomerGroupCollectionItemResult(dict):
                  time_updated: _builtins.str):
         """
         :param _builtins.str compartment_id: The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+        :param Mapping[str, _builtins.str] config: Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
         :param Sequence['GetOccCustomerGroupsOccCustomerGroupCollectionItemCustomersListArgs'] customers_lists: A list containing all the customers that belong to this customer group
         :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param _builtins.str description: The description about the customer group.
@@ -4441,6 +2448,7 @@ class GetOccCustomerGroupsOccCustomerGroupCollectionItemResult(dict):
         :param _builtins.str time_updated: The time when the customer group was last updated.
         """
         pulumi.set(__self__, "compartment_id", compartment_id)
+        pulumi.set(__self__, "config", config)
         pulumi.set(__self__, "customers_lists", customers_lists)
         pulumi.set(__self__, "defined_tags", defined_tags)
         pulumi.set(__self__, "description", description)
@@ -4461,6 +2469,14 @@ class GetOccCustomerGroupsOccCustomerGroupCollectionItemResult(dict):
         The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
         """
         return pulumi.get(self, "compartment_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> Mapping[str, _builtins.str]:
+        """
+        Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+        """
+        return pulumi.get(self, "config")
 
     @_builtins.property
     @pulumi.getter(name="customersLists")
@@ -4949,6 +2965,235 @@ class GetOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacemen
 
 
 @pulumi.output_type
+class GetOccmCapacityMoveRequestsFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 regex: Optional[_builtins.bool] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "regex")
+
+
+@pulumi.output_type
+class GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionResult(dict):
+    def __init__(__self__, *,
+                 items: Sequence['outputs.GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemResult']):
+        pulumi.set(__self__, "items", items)
+
+    @_builtins.property
+    @pulumi.getter
+    def items(self) -> Sequence['outputs.GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemResult']:
+        return pulumi.get(self, "items")
+
+
+@pulumi.output_type
+class GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemResult(dict):
+    def __init__(__self__, *,
+                 capacity_move_request_id: _builtins.str,
+                 compartment_id: _builtins.str,
+                 demand_signal_id: _builtins.str,
+                 demand_signal_item_id: _builtins.str,
+                 lifecycle_details: _builtins.str,
+                 outstanding_quantity: _builtins.str,
+                 request_reason: _builtins.str,
+                 requested_quantity: _builtins.str,
+                 state: _builtins.str,
+                 supplied_quantity: _builtins.str,
+                 system_tags: Mapping[str, _builtins.str],
+                 time_completed: _builtins.str,
+                 time_created: _builtins.str,
+                 time_updated: _builtins.str):
+        """
+        :param _builtins.str capacity_move_request_id: Filter by the saved capacity movement request identifier.
+        :param _builtins.str compartment_id: The OCID of the compartment or tenancy in which movement requests are to be listed. Required unless capacityMoveRequestId is supplied. For an ID-only lookup, authorization uses the request's saved owning compartment. When both filters are supplied, the request must belong to the specified compartment.
+        :param _builtins.str demand_signal_id: The exact demand signal OCID pinned to the instruction.
+        :param _builtins.str demand_signal_item_id: The existing demand signal item OCID targeted by this instruction.
+        :param _builtins.str lifecycle_details: Customer-safe details of the current lifecycle state. PARTIALLY_SUCCEEDED and FAILED include the authoritative shortfall or rejection reason. Partial success retains suppliedQuantity and outstandingQuantity, and confirmed resources remain available through the paginated delivery resource LIST. Uncertain outcomes do not establish a final shortfall or authorize release of protected quantity.
+        :param _builtins.str outstanding_quantity: The immutable requestedQuantity minus confirmed suppliedQuantity. Retained after a terminal shortfall.
+        :param _builtins.str request_reason: The reason for registration, distinguishing customer acceptance, acceptance expiry, SCE handover on behalf of the customer, and direct SCE handover.
+        :param _builtins.str requested_quantity: The immutable positive quantity originally admitted for this instruction.
+        :param _builtins.str state: Filter by the current capacity movement instruction lifecycle state. Values match OccmCapacityMoveRequestSummary.lifecycleState.
+        :param _builtins.str supplied_quantity: The cumulative quantity of distinct, fully validated resources supplied for this request.
+        :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        :param _builtins.str time_completed: The authoritative actual time all requested resources were confirmed supplied. Returned as null until full completion, including on final partial success or failure.
+        :param _builtins.str time_created: The time the request record was durably created in SDS.
+        :param _builtins.str time_updated: The time the customer-visible request projection last changed.
+        """
+        pulumi.set(__self__, "capacity_move_request_id", capacity_move_request_id)
+        pulumi.set(__self__, "compartment_id", compartment_id)
+        pulumi.set(__self__, "demand_signal_id", demand_signal_id)
+        pulumi.set(__self__, "demand_signal_item_id", demand_signal_item_id)
+        pulumi.set(__self__, "lifecycle_details", lifecycle_details)
+        pulumi.set(__self__, "outstanding_quantity", outstanding_quantity)
+        pulumi.set(__self__, "request_reason", request_reason)
+        pulumi.set(__self__, "requested_quantity", requested_quantity)
+        pulumi.set(__self__, "state", state)
+        pulumi.set(__self__, "supplied_quantity", supplied_quantity)
+        pulumi.set(__self__, "system_tags", system_tags)
+        pulumi.set(__self__, "time_completed", time_completed)
+        pulumi.set(__self__, "time_created", time_created)
+        pulumi.set(__self__, "time_updated", time_updated)
+
+    @_builtins.property
+    @pulumi.getter(name="capacityMoveRequestId")
+    def capacity_move_request_id(self) -> _builtins.str:
+        """
+        Filter by the saved capacity movement request identifier.
+        """
+        return pulumi.get(self, "capacity_move_request_id")
+
+    @_builtins.property
+    @pulumi.getter(name="compartmentId")
+    def compartment_id(self) -> _builtins.str:
+        """
+        The OCID of the compartment or tenancy in which movement requests are to be listed. Required unless capacityMoveRequestId is supplied. For an ID-only lookup, authorization uses the request's saved owning compartment. When both filters are supplied, the request must belong to the specified compartment.
+        """
+        return pulumi.get(self, "compartment_id")
+
+    @_builtins.property
+    @pulumi.getter(name="demandSignalId")
+    def demand_signal_id(self) -> _builtins.str:
+        """
+        The exact demand signal OCID pinned to the instruction.
+        """
+        return pulumi.get(self, "demand_signal_id")
+
+    @_builtins.property
+    @pulumi.getter(name="demandSignalItemId")
+    def demand_signal_item_id(self) -> _builtins.str:
+        """
+        The existing demand signal item OCID targeted by this instruction.
+        """
+        return pulumi.get(self, "demand_signal_item_id")
+
+    @_builtins.property
+    @pulumi.getter(name="lifecycleDetails")
+    def lifecycle_details(self) -> _builtins.str:
+        """
+        Customer-safe details of the current lifecycle state. PARTIALLY_SUCCEEDED and FAILED include the authoritative shortfall or rejection reason. Partial success retains suppliedQuantity and outstandingQuantity, and confirmed resources remain available through the paginated delivery resource LIST. Uncertain outcomes do not establish a final shortfall or authorize release of protected quantity.
+        """
+        return pulumi.get(self, "lifecycle_details")
+
+    @_builtins.property
+    @pulumi.getter(name="outstandingQuantity")
+    def outstanding_quantity(self) -> _builtins.str:
+        """
+        The immutable requestedQuantity minus confirmed suppliedQuantity. Retained after a terminal shortfall.
+        """
+        return pulumi.get(self, "outstanding_quantity")
+
+    @_builtins.property
+    @pulumi.getter(name="requestReason")
+    def request_reason(self) -> _builtins.str:
+        """
+        The reason for registration, distinguishing customer acceptance, acceptance expiry, SCE handover on behalf of the customer, and direct SCE handover.
+        """
+        return pulumi.get(self, "request_reason")
+
+    @_builtins.property
+    @pulumi.getter(name="requestedQuantity")
+    def requested_quantity(self) -> _builtins.str:
+        """
+        The immutable positive quantity originally admitted for this instruction.
+        """
+        return pulumi.get(self, "requested_quantity")
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> _builtins.str:
+        """
+        Filter by the current capacity movement instruction lifecycle state. Values match OccmCapacityMoveRequestSummary.lifecycleState.
+        """
+        return pulumi.get(self, "state")
+
+    @_builtins.property
+    @pulumi.getter(name="suppliedQuantity")
+    def supplied_quantity(self) -> _builtins.str:
+        """
+        The cumulative quantity of distinct, fully validated resources supplied for this request.
+        """
+        return pulumi.get(self, "supplied_quantity")
+
+    @_builtins.property
+    @pulumi.getter(name="systemTags")
+    def system_tags(self) -> Mapping[str, _builtins.str]:
+        """
+        System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        """
+        return pulumi.get(self, "system_tags")
+
+    @_builtins.property
+    @pulumi.getter(name="timeCompleted")
+    def time_completed(self) -> _builtins.str:
+        """
+        The authoritative actual time all requested resources were confirmed supplied. Returned as null until full completion, including on final partial success or failure.
+        """
+        return pulumi.get(self, "time_completed")
+
+    @_builtins.property
+    @pulumi.getter(name="timeCreated")
+    def time_created(self) -> _builtins.str:
+        """
+        The time the request record was durably created in SDS.
+        """
+        return pulumi.get(self, "time_created")
+
+    @_builtins.property
+    @pulumi.getter(name="timeUpdated")
+    def time_updated(self) -> _builtins.str:
+        """
+        The time the customer-visible request projection last changed.
+        """
+        return pulumi.get(self, "time_updated")
+
+
+@pulumi.output_type
+class GetOccmCustomerGroupConfigItemResult(dict):
+    def __init__(__self__, *,
+                 item: _builtins.str,
+                 item_properties: Mapping[str, _builtins.str]):
+        """
+        :param _builtins.str item: The top-level key in the stored customer group configuration, such as key1 or key2.
+        :param Mapping[str, _builtins.str] item_properties: The complete property object associated with this item in the stored configuration. Property names and nested JSON structures depend on the item. Each value is a string and may contain serialized JSON that clients parse separately. An empty map indicates that no item properties are configured.
+        """
+        pulumi.set(__self__, "item", item)
+        pulumi.set(__self__, "item_properties", item_properties)
+
+    @_builtins.property
+    @pulumi.getter
+    def item(self) -> _builtins.str:
+        """
+        The top-level key in the stored customer group configuration, such as key1 or key2.
+        """
+        return pulumi.get(self, "item")
+
+    @_builtins.property
+    @pulumi.getter(name="itemProperties")
+    def item_properties(self) -> Mapping[str, _builtins.str]:
+        """
+        The complete property object associated with this item in the stored configuration. Property names and nested JSON structures depend on the item. Each value is a string and may contain serialized JSON that clients parse separately. An empty map indicates that no item properties are configured.
+        """
+        return pulumi.get(self, "item_properties")
+
+
+@pulumi.output_type
 class GetOccmDemandSignalCatalogResourcesFilterResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
@@ -4986,7 +3231,7 @@ class GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollecti
     def __init__(__self__, *,
                  items: Sequence['outputs.GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResult']):
         """
-        :param Sequence['GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemArgs'] items: An array of items containing detailed information about a resource's property dependecies.
+        :param Sequence['GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemArgs'] items: An array of items containing detailed information about a resource's property dependencies.
         """
         pulumi.set(__self__, "items", items)
 
@@ -4994,7 +3239,7 @@ class GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollecti
     @pulumi.getter
     def items(self) -> Sequence['outputs.GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResult']:
         """
-        An array of items containing detailed information about a resource's property dependecies.
+        An array of items containing detailed information about a resource's property dependencies.
         """
         return pulumi.get(self, "items")
 
@@ -5176,7 +3421,7 @@ class GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollecti
     def __init__(__self__, *,
                  items: Sequence['outputs.GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemResult']):
         """
-        :param Sequence['GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArgs'] items: An array of items containing detailed information about a resource's property dependecies.
+        :param Sequence['GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArgs'] items: An array of items containing detailed information about a resource's property dependencies.
         """
         pulumi.set(__self__, "items", items)
 
@@ -5184,7 +3429,7 @@ class GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollecti
     @pulumi.getter
     def items(self) -> Sequence['outputs.GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemResult']:
         """
-        An array of items containing detailed information about a resource's property dependecies.
+        An array of items containing detailed information about a resource's property dependencies.
         """
         return pulumi.get(self, "items")
 
@@ -5194,7 +3439,7 @@ class GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollecti
     def __init__(__self__, *,
                  items: Sequence['outputs.GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemResult']):
         """
-        :param Sequence['GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArgs'] items: An array of items containing detailed information about a resource's property dependecies.
+        :param Sequence['GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArgs'] items: An array of items containing detailed information about a resource's property dependencies.
         """
         pulumi.set(__self__, "items", items)
 
@@ -5202,7 +3447,7 @@ class GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollecti
     @pulumi.getter
     def items(self) -> Sequence['outputs.GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemResult']:
         """
-        An array of items containing detailed information about a resource's property dependecies.
+        An array of items containing detailed information about a resource's property dependencies.
         """
         return pulumi.get(self, "items")
 
@@ -5534,6 +3779,828 @@ class GetOccmDemandSignalDeliveriesOccmDemandSignalDeliveryCollectionItemResult(
 
 
 @pulumi.output_type
+class GetOccmDemandSignalDeliveryFulfillmentsFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 regex: Optional[_builtins.bool] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "regex")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionResult(dict):
+    def __init__(__self__, *,
+                 items: Sequence['outputs.GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemResult']):
+        pulumi.set(__self__, "items", items)
+
+    @_builtins.property
+    @pulumi.getter
+    def items(self) -> Sequence['outputs.GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemResult']:
+        return pulumi.get(self, "items")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemResult(dict):
+    def __init__(__self__, *,
+                 compartment_id: _builtins.str,
+                 delayed_quantity: _builtins.str,
+                 demand_signal_delivery_id: _builtins.str,
+                 demand_signal_id: _builtins.str,
+                 demand_signal_item_id: _builtins.str,
+                 oci_committed_quantity: _builtins.str,
+                 overdue_quantity: _builtins.str,
+                 pending_supply_quantity: _builtins.str,
+                 remaining_quantity: _builtins.str,
+                 requestable_quantity: _builtins.str,
+                 status: _builtins.str,
+                 supplied_quantity: _builtins.str,
+                 system_tags: Mapping[str, _builtins.str]):
+        """
+        :param _builtins.str compartment_id: The owning compartment or tenancy OCID. Required unless occmDemandSignalDeliveryId is supplied. For an ID-only lookup, resolve and authorize the saved owning compartment internally using DELIVERY_INSPECT; the caller does not need DELIVERY_READ. Other filters do not replace this scope requirement. When both parameters are supplied, the resource must belong to this compartment.
+        :param _builtins.str delayed_quantity: Quantity actually made available in holding after the corresponding delivery's current Oracle Cloud Infrastructure committed date (timeDelivered). Use the latest persisted date, including revisions; rescheduling can change whether an existing arrival is delayed. Compare each distinct arrival quantity with its own delivery commitment before aggregating; availability exactly at the committed time is on time. An item sums this quantity across its deliveries. Capacity that has not arrived is not included. Later production supply does not remove an arrival from this calculation, so this value may overlap suppliedQuantity or exceed remainingQuantity. Return null when the arrival or current commitment facts needed for an exact total are unavailable.
+        :param _builtins.str demand_signal_delivery_id: The OCID of the exact demand signal delivery version selected by this summary.
+        :param _builtins.str demand_signal_id: The OCID of the demand signal owning the selected resource.
+        :param _builtins.str demand_signal_item_id: The OCID of the exact parent demand signal item version.
+        :param _builtins.str oci_committed_quantity: Oracle Cloud Infrastructure committed quantity for the selected scope. For an item, sum acceptedQuantity across its exact version's schedules whose stored business state is ACCEPTED or DELIVERED. Do not include internal SUBMITTED or IN_REVIEW schedules merely because their public state projects as ACCEPTED. For a delivery, its acceptedQuantity contributes only while its stored business state is ACCEPTED or DELIVERED; otherwise its committed contribution is zero. This is not the original demand quantity.
+        :param _builtins.str overdue_quantity: Oracle Cloud Infrastructure committed quantity whose current delivery commitment date (timeDelivered) has passed and which has not yet been made available in holding. Use the latest persisted date, including revisions; rescheduling into the future can reduce or clear this quantity. Calculate per delivery and sum for an item. Use cumulative distinct holding arrivals, not current holding balance: capacity already supplied to production must not become overdue again merely because it left holding. Unlike delayedQuantity, this measures capacity still awaiting holding availability. Return null when the required attribution, arrival history or current commitment date is unknown.
+        :param _builtins.str pending_supply_quantity: Outstanding unsupplied quantity covered by customer or automatic movement, including expired holding awaiting automatic movement even before an instruction is recorded. Count expired holding already covered by an outstanding instruction only once. Item totals include instructions awaiting CCMS acceptance; partially supplied instructions contribute only their outstanding quantity. Delivery totals require CCMS attribution. Return null when missing facts or unresolved attribution prevent an exact total; do not present a partial attributed total as complete. Attribution transfers existing protection and must not add or release the same quantity a second time.
+        :param _builtins.str remaining_quantity: ociCommittedQuantity minus suppliedQuantity for the selected scope. Return null when suppliedQuantity is unknown. Includes pending supply and capacity not currently requestable, so it need not equal pendingSupplyQuantity plus requestableQuantity. Never clamp an inconsistent negative result to zero.
+        :param _builtins.str requestable_quantity: Eligible holding quantity available for a new item-level movement request after accounting for saved protected claims and eligibility cutoffs without double counting. An item's value includes claims awaiting CCMS attribution and is not a sum of only the known delivery values. A delivery's value is informational and does not permit a schedule-level customer action. Return null when unresolved item claims or unavailable facts prevent the exact delivery quantity from being known. Eligibility is revalidated atomically when an item movement instruction is submitted.
+        :param _builtins.str status: Filter by the current fulfillment status. Unknown status matches only when this filter is omitted.
+        :param _builtins.str supplied_quantity: Quantity confirmed supplied to production for the selected scope. Count each confirmed supply once and only after the complete associated resource set has been stored and validated. Item totals cover the exact item version; delivery totals include only supply attributed to that schedule. Return null when confirmed supply is unavailable; a legacy DELIVERED label alone does not establish this quantity.
+        :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        """
+        pulumi.set(__self__, "compartment_id", compartment_id)
+        pulumi.set(__self__, "delayed_quantity", delayed_quantity)
+        pulumi.set(__self__, "demand_signal_delivery_id", demand_signal_delivery_id)
+        pulumi.set(__self__, "demand_signal_id", demand_signal_id)
+        pulumi.set(__self__, "demand_signal_item_id", demand_signal_item_id)
+        pulumi.set(__self__, "oci_committed_quantity", oci_committed_quantity)
+        pulumi.set(__self__, "overdue_quantity", overdue_quantity)
+        pulumi.set(__self__, "pending_supply_quantity", pending_supply_quantity)
+        pulumi.set(__self__, "remaining_quantity", remaining_quantity)
+        pulumi.set(__self__, "requestable_quantity", requestable_quantity)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "supplied_quantity", supplied_quantity)
+        pulumi.set(__self__, "system_tags", system_tags)
+
+    @_builtins.property
+    @pulumi.getter(name="compartmentId")
+    def compartment_id(self) -> _builtins.str:
+        """
+        The owning compartment or tenancy OCID. Required unless occmDemandSignalDeliveryId is supplied. For an ID-only lookup, resolve and authorize the saved owning compartment internally using DELIVERY_INSPECT; the caller does not need DELIVERY_READ. Other filters do not replace this scope requirement. When both parameters are supplied, the resource must belong to this compartment.
+        """
+        return pulumi.get(self, "compartment_id")
+
+    @_builtins.property
+    @pulumi.getter(name="delayedQuantity")
+    def delayed_quantity(self) -> _builtins.str:
+        """
+        Quantity actually made available in holding after the corresponding delivery's current Oracle Cloud Infrastructure committed date (timeDelivered). Use the latest persisted date, including revisions; rescheduling can change whether an existing arrival is delayed. Compare each distinct arrival quantity with its own delivery commitment before aggregating; availability exactly at the committed time is on time. An item sums this quantity across its deliveries. Capacity that has not arrived is not included. Later production supply does not remove an arrival from this calculation, so this value may overlap suppliedQuantity or exceed remainingQuantity. Return null when the arrival or current commitment facts needed for an exact total are unavailable.
+        """
+        return pulumi.get(self, "delayed_quantity")
+
+    @_builtins.property
+    @pulumi.getter(name="demandSignalDeliveryId")
+    def demand_signal_delivery_id(self) -> _builtins.str:
+        """
+        The OCID of the exact demand signal delivery version selected by this summary.
+        """
+        return pulumi.get(self, "demand_signal_delivery_id")
+
+    @_builtins.property
+    @pulumi.getter(name="demandSignalId")
+    def demand_signal_id(self) -> _builtins.str:
+        """
+        The OCID of the demand signal owning the selected resource.
+        """
+        return pulumi.get(self, "demand_signal_id")
+
+    @_builtins.property
+    @pulumi.getter(name="demandSignalItemId")
+    def demand_signal_item_id(self) -> _builtins.str:
+        """
+        The OCID of the exact parent demand signal item version.
+        """
+        return pulumi.get(self, "demand_signal_item_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ociCommittedQuantity")
+    def oci_committed_quantity(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure committed quantity for the selected scope. For an item, sum acceptedQuantity across its exact version's schedules whose stored business state is ACCEPTED or DELIVERED. Do not include internal SUBMITTED or IN_REVIEW schedules merely because their public state projects as ACCEPTED. For a delivery, its acceptedQuantity contributes only while its stored business state is ACCEPTED or DELIVERED; otherwise its committed contribution is zero. This is not the original demand quantity.
+        """
+        return pulumi.get(self, "oci_committed_quantity")
+
+    @_builtins.property
+    @pulumi.getter(name="overdueQuantity")
+    def overdue_quantity(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure committed quantity whose current delivery commitment date (timeDelivered) has passed and which has not yet been made available in holding. Use the latest persisted date, including revisions; rescheduling into the future can reduce or clear this quantity. Calculate per delivery and sum for an item. Use cumulative distinct holding arrivals, not current holding balance: capacity already supplied to production must not become overdue again merely because it left holding. Unlike delayedQuantity, this measures capacity still awaiting holding availability. Return null when the required attribution, arrival history or current commitment date is unknown.
+        """
+        return pulumi.get(self, "overdue_quantity")
+
+    @_builtins.property
+    @pulumi.getter(name="pendingSupplyQuantity")
+    def pending_supply_quantity(self) -> _builtins.str:
+        """
+        Outstanding unsupplied quantity covered by customer or automatic movement, including expired holding awaiting automatic movement even before an instruction is recorded. Count expired holding already covered by an outstanding instruction only once. Item totals include instructions awaiting CCMS acceptance; partially supplied instructions contribute only their outstanding quantity. Delivery totals require CCMS attribution. Return null when missing facts or unresolved attribution prevent an exact total; do not present a partial attributed total as complete. Attribution transfers existing protection and must not add or release the same quantity a second time.
+        """
+        return pulumi.get(self, "pending_supply_quantity")
+
+    @_builtins.property
+    @pulumi.getter(name="remainingQuantity")
+    def remaining_quantity(self) -> _builtins.str:
+        """
+        ociCommittedQuantity minus suppliedQuantity for the selected scope. Return null when suppliedQuantity is unknown. Includes pending supply and capacity not currently requestable, so it need not equal pendingSupplyQuantity plus requestableQuantity. Never clamp an inconsistent negative result to zero.
+        """
+        return pulumi.get(self, "remaining_quantity")
+
+    @_builtins.property
+    @pulumi.getter(name="requestableQuantity")
+    def requestable_quantity(self) -> _builtins.str:
+        """
+        Eligible holding quantity available for a new item-level movement request after accounting for saved protected claims and eligibility cutoffs without double counting. An item's value includes claims awaiting CCMS attribution and is not a sum of only the known delivery values. A delivery's value is informational and does not permit a schedule-level customer action. Return null when unresolved item claims or unavailable facts prevent the exact delivery quantity from being known. Eligibility is revalidated atomically when an item movement instruction is submitted.
+        """
+        return pulumi.get(self, "requestable_quantity")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        Filter by the current fulfillment status. Unknown status matches only when this filter is omitted.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="suppliedQuantity")
+    def supplied_quantity(self) -> _builtins.str:
+        """
+        Quantity confirmed supplied to production for the selected scope. Count each confirmed supply once and only after the complete associated resource set has been stored and validated. Item totals cover the exact item version; delivery totals include only supply attributed to that schedule. Return null when confirmed supply is unavailable; a legacy DELIVERED label alone does not establish this quantity.
+        """
+        return pulumi.get(self, "supplied_quantity")
+
+    @_builtins.property
+    @pulumi.getter(name="systemTags")
+    def system_tags(self) -> Mapping[str, _builtins.str]:
+        """
+        System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        """
+        return pulumi.get(self, "system_tags")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 regex: Optional[_builtins.bool] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "regex")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionResult(dict):
+    def __init__(__self__, *,
+                 items: Sequence['outputs.GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemResult']):
+        """
+        :param Sequence['GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArgs'] items: The matching records in this page.
+        """
+        pulumi.set(__self__, "items", items)
+
+    @_builtins.property
+    @pulumi.getter
+    def items(self) -> Sequence['outputs.GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemResult']:
+        """
+        The matching records in this page.
+        """
+        return pulumi.get(self, "items")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemResult(dict):
+    def __init__(__self__, *,
+                 compartment_id: _builtins.str,
+                 contexts: Sequence['outputs.GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextResult'],
+                 demand_signal_delivery_id: _builtins.str,
+                 demand_signal_id: _builtins.str,
+                 demand_signal_item_id: _builtins.str,
+                 expiry_interval_in_days: _builtins.str,
+                 holding_quantity: _builtins.str,
+                 source_locations: Sequence['outputs.GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationResult'],
+                 system_tags: Mapping[str, _builtins.str],
+                 time_available: _builtins.str,
+                 time_expires: _builtins.str,
+                 time_oci_committed: _builtins.str,
+                 time_updated: _builtins.str):
+        """
+        :param _builtins.str compartment_id: The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+        :param Sequence['GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArgs'] contexts: Read-only labels projected from the authorized, pinned demand and item. Named optional fields may be added.
+        :param _builtins.str demand_signal_delivery_id: The demand signal delivery OCID associated with the reported holding entry.
+        :param _builtins.str demand_signal_id: The exact demand signal OCID.
+        :param _builtins.str demand_signal_item_id: The exact demand signal item OCID.
+        :param _builtins.str expiry_interval_in_days: Complete elapsed UTC days between max(timeOciCommitted, timeAvailable) and the stored timeExpires. Discard partial days. Return null when an input is unknown or expiry precedes the later input. This field does not recalculate or change the stored expiry.
+        :param _builtins.str holding_quantity: Effective physical quantity in this entry, including capacity covered by pending movement requests. When a split creates an accepted child, deduct that child's whole portion from the original's latest reported balance while movement is pending. The accepted child has a separate holding entry. After its final update reports the original's reduced balance, stop deducting the completed child and exclude its entry. Never subtract the same portion twice or write inferred balances on read. Saving a movement request alone does not reduce holding. The fulfillment requestableQuantity determines how much more the customer can request; this entry's quantity is not an action limit.
+        :param Sequence['GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArgs'] source_locations: Authoritative reported capacity location. Return unknown location attributes as JSON null.
+        :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        :param _builtins.str time_available: PARTNER_ALLOCATION_CREATION_TIME, the authoritative date and time capacity first became physically available in this holding entry, in RFC 3339 format. Quantity reductions, newer snapshots and retries do not reset this time. Preserve actual arrival history for any later additions. This field is always present and non-null. Missing saved physical availability is an internal data error; the API returns 500 rather than substituting another timestamp. Do not infer it from SDS record creation, receipt time or partner snapshot version.
+        :param _builtins.str time_expires: The stored OCCM_PARTNER_ALLOCATION.TIME_EXPIRES, returned directly in UTC without recomputing a deadline. Expired entries remain visible while holdingQuantity is positive. Return null when the stored expiry is unknown.
+        :param _builtins.str time_oci_committed: The latest saved timeDelivered of the associated Kiev delivery, rendered in UTC. Return null when missing or invalid. A saved date-only value is interpreted at UTC midnight.
+        :param _builtins.str time_updated: The reported PARTNER_ALLOCATION_UPDATE_TIME, separate from database audit UPDATED_AT. Return null when unknown. Equivalent reads do not modify this value.
+        """
+        pulumi.set(__self__, "compartment_id", compartment_id)
+        pulumi.set(__self__, "contexts", contexts)
+        pulumi.set(__self__, "demand_signal_delivery_id", demand_signal_delivery_id)
+        pulumi.set(__self__, "demand_signal_id", demand_signal_id)
+        pulumi.set(__self__, "demand_signal_item_id", demand_signal_item_id)
+        pulumi.set(__self__, "expiry_interval_in_days", expiry_interval_in_days)
+        pulumi.set(__self__, "holding_quantity", holding_quantity)
+        pulumi.set(__self__, "source_locations", source_locations)
+        pulumi.set(__self__, "system_tags", system_tags)
+        pulumi.set(__self__, "time_available", time_available)
+        pulumi.set(__self__, "time_expires", time_expires)
+        pulumi.set(__self__, "time_oci_committed", time_oci_committed)
+        pulumi.set(__self__, "time_updated", time_updated)
+
+    @_builtins.property
+    @pulumi.getter(name="compartmentId")
+    def compartment_id(self) -> _builtins.str:
+        """
+        The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+        """
+        return pulumi.get(self, "compartment_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def contexts(self) -> Sequence['outputs.GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextResult']:
+        """
+        Read-only labels projected from the authorized, pinned demand and item. Named optional fields may be added.
+        """
+        return pulumi.get(self, "contexts")
+
+    @_builtins.property
+    @pulumi.getter(name="demandSignalDeliveryId")
+    def demand_signal_delivery_id(self) -> _builtins.str:
+        """
+        The demand signal delivery OCID associated with the reported holding entry.
+        """
+        return pulumi.get(self, "demand_signal_delivery_id")
+
+    @_builtins.property
+    @pulumi.getter(name="demandSignalId")
+    def demand_signal_id(self) -> _builtins.str:
+        """
+        The exact demand signal OCID.
+        """
+        return pulumi.get(self, "demand_signal_id")
+
+    @_builtins.property
+    @pulumi.getter(name="demandSignalItemId")
+    def demand_signal_item_id(self) -> _builtins.str:
+        """
+        The exact demand signal item OCID.
+        """
+        return pulumi.get(self, "demand_signal_item_id")
+
+    @_builtins.property
+    @pulumi.getter(name="expiryIntervalInDays")
+    def expiry_interval_in_days(self) -> _builtins.str:
+        """
+        Complete elapsed UTC days between max(timeOciCommitted, timeAvailable) and the stored timeExpires. Discard partial days. Return null when an input is unknown or expiry precedes the later input. This field does not recalculate or change the stored expiry.
+        """
+        return pulumi.get(self, "expiry_interval_in_days")
+
+    @_builtins.property
+    @pulumi.getter(name="holdingQuantity")
+    def holding_quantity(self) -> _builtins.str:
+        """
+        Effective physical quantity in this entry, including capacity covered by pending movement requests. When a split creates an accepted child, deduct that child's whole portion from the original's latest reported balance while movement is pending. The accepted child has a separate holding entry. After its final update reports the original's reduced balance, stop deducting the completed child and exclude its entry. Never subtract the same portion twice or write inferred balances on read. Saving a movement request alone does not reduce holding. The fulfillment requestableQuantity determines how much more the customer can request; this entry's quantity is not an action limit.
+        """
+        return pulumi.get(self, "holding_quantity")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceLocations")
+    def source_locations(self) -> Sequence['outputs.GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationResult']:
+        """
+        Authoritative reported capacity location. Return unknown location attributes as JSON null.
+        """
+        return pulumi.get(self, "source_locations")
+
+    @_builtins.property
+    @pulumi.getter(name="systemTags")
+    def system_tags(self) -> Mapping[str, _builtins.str]:
+        """
+        System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        """
+        return pulumi.get(self, "system_tags")
+
+    @_builtins.property
+    @pulumi.getter(name="timeAvailable")
+    def time_available(self) -> _builtins.str:
+        """
+        PARTNER_ALLOCATION_CREATION_TIME, the authoritative date and time capacity first became physically available in this holding entry, in RFC 3339 format. Quantity reductions, newer snapshots and retries do not reset this time. Preserve actual arrival history for any later additions. This field is always present and non-null. Missing saved physical availability is an internal data error; the API returns 500 rather than substituting another timestamp. Do not infer it from SDS record creation, receipt time or partner snapshot version.
+        """
+        return pulumi.get(self, "time_available")
+
+    @_builtins.property
+    @pulumi.getter(name="timeExpires")
+    def time_expires(self) -> _builtins.str:
+        """
+        The stored OCCM_PARTNER_ALLOCATION.TIME_EXPIRES, returned directly in UTC without recomputing a deadline. Expired entries remain visible while holdingQuantity is positive. Return null when the stored expiry is unknown.
+        """
+        return pulumi.get(self, "time_expires")
+
+    @_builtins.property
+    @pulumi.getter(name="timeOciCommitted")
+    def time_oci_committed(self) -> _builtins.str:
+        """
+        The latest saved timeDelivered of the associated Kiev delivery, rendered in UTC. Return null when missing or invalid. A saved date-only value is interpreted at UTC midnight.
+        """
+        return pulumi.get(self, "time_oci_committed")
+
+    @_builtins.property
+    @pulumi.getter(name="timeUpdated")
+    def time_updated(self) -> _builtins.str:
+        """
+        The reported PARTNER_ALLOCATION_UPDATE_TIME, separate from database audit UPDATED_AT. Return null when unknown. Equivalent reads do not modify this value.
+        """
+        return pulumi.get(self, "time_updated")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextResult(dict):
+    def __init__(__self__, *,
+                 demand_display_name: _builtins.str,
+                 demand_signal_namespace: _builtins.str,
+                 resource_name: _builtins.str):
+        """
+        :param _builtins.str demand_display_name: The display name of the demand signal.
+        :param _builtins.str demand_signal_namespace: The service namespace of the demand signal item.
+        :param _builtins.str resource_name: The name of the requested resource.
+        """
+        pulumi.set(__self__, "demand_display_name", demand_display_name)
+        pulumi.set(__self__, "demand_signal_namespace", demand_signal_namespace)
+        pulumi.set(__self__, "resource_name", resource_name)
+
+    @_builtins.property
+    @pulumi.getter(name="demandDisplayName")
+    def demand_display_name(self) -> _builtins.str:
+        """
+        The display name of the demand signal.
+        """
+        return pulumi.get(self, "demand_display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="demandSignalNamespace")
+    def demand_signal_namespace(self) -> _builtins.str:
+        """
+        The service namespace of the demand signal item.
+        """
+        return pulumi.get(self, "demand_signal_namespace")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceName")
+    def resource_name(self) -> _builtins.str:
+        """
+        The name of the requested resource.
+        """
+        return pulumi.get(self, "resource_name")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationResult(dict):
+    def __init__(__self__, *,
+                 availability_domain: _builtins.str,
+                 region: _builtins.str):
+        """
+        :param _builtins.str availability_domain: The logical availability domain visible to the caller.
+        :param _builtins.str region: The Oracle Cloud Infrastructure region.
+        """
+        pulumi.set(__self__, "availability_domain", availability_domain)
+        pulumi.set(__self__, "region", region)
+
+    @_builtins.property
+    @pulumi.getter(name="availabilityDomain")
+    def availability_domain(self) -> _builtins.str:
+        """
+        The logical availability domain visible to the caller.
+        """
+        return pulumi.get(self, "availability_domain")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        """
+        The Oracle Cloud Infrastructure region.
+        """
+        return pulumi.get(self, "region")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalDeliveryResourcesFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 regex: Optional[_builtins.bool] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "regex")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionResult(dict):
+    def __init__(__self__, *,
+                 items: Sequence['outputs.GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResult']):
+        """
+        :param Sequence['GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArgs'] items: The matching records in this page.
+        """
+        pulumi.set(__self__, "items", items)
+
+    @_builtins.property
+    @pulumi.getter
+    def items(self) -> Sequence['outputs.GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResult']:
+        """
+        The matching records in this page.
+        """
+        return pulumi.get(self, "items")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResult(dict):
+    def __init__(__self__, *,
+                 availability_domain: _builtins.str,
+                 capacity_move_request_id: _builtins.str,
+                 compartment_id: _builtins.str,
+                 demand_signal_delivery_id: _builtins.str,
+                 demand_signal_id: _builtins.str,
+                 demand_signal_item_id: _builtins.str,
+                 region: _builtins.str,
+                 resource_properties: Sequence['outputs.GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyResult'],
+                 system_tags: Mapping[str, _builtins.str],
+                 time_supplied: _builtins.str):
+        """
+        :param _builtins.str availability_domain: Filter by the exact customer-visible availability domain of the supplied resource.
+        :param _builtins.str capacity_move_request_id: Filter by the saved capacity movement request identifier.
+        :param _builtins.str compartment_id: The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+        :param _builtins.str demand_signal_delivery_id: The demand signal delivery OCID attributed by the confirmed supply.
+        :param _builtins.str demand_signal_id: The exact demand signal OCID fulfilled by this resource.
+        :param _builtins.str demand_signal_item_id: The exact demand signal item OCID fulfilled by this resource.
+        :param _builtins.str region: Filter by the exact region where the resource became available to the customer.
+        :param Sequence['GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArgs'] resource_properties: The capacity allocation identifier and quantity associated with the confirmed delivery.
+        :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        :param _builtins.str time_supplied: The authoritative date and time the resource became available for use by the customer, in RFC 3339 UTC format. Read DELIVERY_HANDOVER_TIME, which is actual resource availability. Never substitute notification or record receipt time. Missing saved supply time is an internal data error; the API returns 500 rather than substituting another timestamp.
+        """
+        pulumi.set(__self__, "availability_domain", availability_domain)
+        pulumi.set(__self__, "capacity_move_request_id", capacity_move_request_id)
+        pulumi.set(__self__, "compartment_id", compartment_id)
+        pulumi.set(__self__, "demand_signal_delivery_id", demand_signal_delivery_id)
+        pulumi.set(__self__, "demand_signal_id", demand_signal_id)
+        pulumi.set(__self__, "demand_signal_item_id", demand_signal_item_id)
+        pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "resource_properties", resource_properties)
+        pulumi.set(__self__, "system_tags", system_tags)
+        pulumi.set(__self__, "time_supplied", time_supplied)
+
+    @_builtins.property
+    @pulumi.getter(name="availabilityDomain")
+    def availability_domain(self) -> _builtins.str:
+        """
+        Filter by the exact customer-visible availability domain of the supplied resource.
+        """
+        return pulumi.get(self, "availability_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="capacityMoveRequestId")
+    def capacity_move_request_id(self) -> _builtins.str:
+        """
+        Filter by the saved capacity movement request identifier.
+        """
+        return pulumi.get(self, "capacity_move_request_id")
+
+    @_builtins.property
+    @pulumi.getter(name="compartmentId")
+    def compartment_id(self) -> _builtins.str:
+        """
+        The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+        """
+        return pulumi.get(self, "compartment_id")
+
+    @_builtins.property
+    @pulumi.getter(name="demandSignalDeliveryId")
+    def demand_signal_delivery_id(self) -> _builtins.str:
+        """
+        The demand signal delivery OCID attributed by the confirmed supply.
+        """
+        return pulumi.get(self, "demand_signal_delivery_id")
+
+    @_builtins.property
+    @pulumi.getter(name="demandSignalId")
+    def demand_signal_id(self) -> _builtins.str:
+        """
+        The exact demand signal OCID fulfilled by this resource.
+        """
+        return pulumi.get(self, "demand_signal_id")
+
+    @_builtins.property
+    @pulumi.getter(name="demandSignalItemId")
+    def demand_signal_item_id(self) -> _builtins.str:
+        """
+        The exact demand signal item OCID fulfilled by this resource.
+        """
+        return pulumi.get(self, "demand_signal_item_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        """
+        Filter by the exact region where the resource became available to the customer.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceProperties")
+    def resource_properties(self) -> Sequence['outputs.GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyResult']:
+        """
+        The capacity allocation identifier and quantity associated with the confirmed delivery.
+        """
+        return pulumi.get(self, "resource_properties")
+
+    @_builtins.property
+    @pulumi.getter(name="systemTags")
+    def system_tags(self) -> Mapping[str, _builtins.str]:
+        """
+        System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        """
+        return pulumi.get(self, "system_tags")
+
+    @_builtins.property
+    @pulumi.getter(name="timeSupplied")
+    def time_supplied(self) -> _builtins.str:
+        """
+        The authoritative date and time the resource became available for use by the customer, in RFC 3339 UTC format. Read DELIVERY_HANDOVER_TIME, which is actual resource availability. Never substitute notification or record receipt time. Missing saved supply time is an internal data error; the API returns 500 rather than substituting another timestamp.
+        """
+        return pulumi.get(self, "time_supplied")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyResult(dict):
+    def __init__(__self__, *,
+                 capacity_allocation_id: _builtins.str,
+                 quantity: _builtins.str):
+        """
+        :param _builtins.str capacity_allocation_id: The capacity allocation identifier reported in the partner execution details.
+        :param _builtins.str quantity: The delivered quantity reported as the partner execution report's top-level quantity.
+        """
+        pulumi.set(__self__, "capacity_allocation_id", capacity_allocation_id)
+        pulumi.set(__self__, "quantity", quantity)
+
+    @_builtins.property
+    @pulumi.getter(name="capacityAllocationId")
+    def capacity_allocation_id(self) -> _builtins.str:
+        """
+        The capacity allocation identifier reported in the partner execution details.
+        """
+        return pulumi.get(self, "capacity_allocation_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def quantity(self) -> _builtins.str:
+        """
+        The delivered quantity reported as the partner execution report's top-level quantity.
+        """
+        return pulumi.get(self, "quantity")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalItemFulfillmentsFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 regex: Optional[_builtins.bool] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "regex")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionResult(dict):
+    def __init__(__self__, *,
+                 items: Sequence['outputs.GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemResult']):
+        pulumi.set(__self__, "items", items)
+
+    @_builtins.property
+    @pulumi.getter
+    def items(self) -> Sequence['outputs.GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemResult']:
+        return pulumi.get(self, "items")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemResult(dict):
+    def __init__(__self__, *,
+                 compartment_id: _builtins.str,
+                 delayed_quantity: _builtins.str,
+                 demand_signal_id: _builtins.str,
+                 demand_signal_item_id: _builtins.str,
+                 oci_committed_quantity: _builtins.str,
+                 overdue_quantity: _builtins.str,
+                 pending_supply_quantity: _builtins.str,
+                 remaining_quantity: _builtins.str,
+                 requestable_quantity: _builtins.str,
+                 status: _builtins.str,
+                 supplied_quantity: _builtins.str,
+                 system_tags: Mapping[str, _builtins.str]):
+        """
+        :param _builtins.str compartment_id: The owning compartment or tenancy OCID. Required unless occmDemandSignalItemId is supplied. For an ID-only lookup, resolve and authorize the saved owning compartment internally using DELIVERY_INSPECT; the caller does not need DELIVERY_READ. Other filters do not replace this scope requirement. When both parameters are supplied, the resource must belong to this compartment.
+        :param _builtins.str delayed_quantity: Quantity actually made available in holding after the corresponding delivery's current Oracle Cloud Infrastructure committed date (timeDelivered). Use the latest persisted date, including revisions. Compare each distinct arrival quantity with its own delivery commitment before aggregating; availability exactly at the committed time is on time. An item sums this quantity across its deliveries. Capacity that has not arrived is not included. Later production supply does not remove an arrival from this calculation, so this value may overlap suppliedQuantity or exceed remainingQuantity. Return null when the arrival or current commitment facts needed for an exact total are unavailable.
+        :param _builtins.str demand_signal_id: The OCID of the demand signal owning the selected resource.
+        :param _builtins.str demand_signal_item_id: The OCID of the exact demand signal item version selected by this summary.
+        :param _builtins.str oci_committed_quantity: Oracle Cloud Infrastructure committed quantity for the selected scope. For an item, sum acceptedQuantity across its exact version's schedules whose stored business state is ACCEPTED or DELIVERED. Do not include internal SUBMITTED or IN_REVIEW schedules merely because their public state projects as ACCEPTED. For a delivery, its acceptedQuantity contributes only while its stored business state is ACCEPTED or DELIVERED; otherwise its committed contribution is zero. This is not the original demand quantity.
+        :param _builtins.str overdue_quantity: Oracle Cloud Infrastructure committed quantity whose current delivery commitment date (timeDelivered) has passed and which has not yet been made available in holding. Use the latest persisted date, including revisions; rescheduling into the future can reduce or clear this quantity. Calculate per delivery and sum for an item. Use cumulative distinct holding arrivals, not current holding balance: capacity already supplied to production must not become overdue again merely because it left holding. Unlike delayedQuantity, this measures capacity still awaiting holding availability. Return null when the required attribution, arrival history or current commitment date is unknown.
+        :param _builtins.str pending_supply_quantity: Outstanding unsupplied quantity covered by customer or automatic movement, including expired holding awaiting automatic movement even before an instruction is recorded. Count expired holding already covered by an outstanding instruction only once. Item totals include instructions awaiting CCMS acceptance; partially supplied instructions contribute only their outstanding quantity. Delivery totals require CCMS attribution. Return null when missing facts or unresolved attribution prevent an exact total; do not present a partial attributed total as complete. Attribution transfers existing protection and must not add or release the same quantity a second time.
+        :param _builtins.str remaining_quantity: ociCommittedQuantity minus suppliedQuantity for the selected scope. Return null when suppliedQuantity is unknown. Includes pending supply and capacity not currently requestable, so it need not equal pendingSupplyQuantity plus requestableQuantity. Never clamp an inconsistent negative result to zero.
+        :param _builtins.str requestable_quantity: Eligible holding quantity available for a new item-level movement request after accounting for saved protected claims and eligibility cutoffs without double counting. An item's value includes claims awaiting CCMS attribution and is not a sum of only the known delivery values. A delivery's value is informational and does not permit a schedule-level customer action. Return null when unresolved item claims or unavailable facts prevent the exact delivery quantity from being known. Eligibility is revalidated atomically when an item movement instruction is submitted.
+        :param _builtins.str status: Filter by the current fulfillment status. Unknown status matches only when this filter is omitted.
+        :param _builtins.str supplied_quantity: Quantity confirmed supplied to production for the selected scope. Count each confirmed supply once and only after the complete associated resource set has been stored and validated. Item totals cover the exact item version; delivery totals include only supply attributed to that schedule. Return null when confirmed supply is unavailable; a legacy DELIVERED label alone does not establish this quantity.
+        :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        """
+        pulumi.set(__self__, "compartment_id", compartment_id)
+        pulumi.set(__self__, "delayed_quantity", delayed_quantity)
+        pulumi.set(__self__, "demand_signal_id", demand_signal_id)
+        pulumi.set(__self__, "demand_signal_item_id", demand_signal_item_id)
+        pulumi.set(__self__, "oci_committed_quantity", oci_committed_quantity)
+        pulumi.set(__self__, "overdue_quantity", overdue_quantity)
+        pulumi.set(__self__, "pending_supply_quantity", pending_supply_quantity)
+        pulumi.set(__self__, "remaining_quantity", remaining_quantity)
+        pulumi.set(__self__, "requestable_quantity", requestable_quantity)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "supplied_quantity", supplied_quantity)
+        pulumi.set(__self__, "system_tags", system_tags)
+
+    @_builtins.property
+    @pulumi.getter(name="compartmentId")
+    def compartment_id(self) -> _builtins.str:
+        """
+        The owning compartment or tenancy OCID. Required unless occmDemandSignalItemId is supplied. For an ID-only lookup, resolve and authorize the saved owning compartment internally using DELIVERY_INSPECT; the caller does not need DELIVERY_READ. Other filters do not replace this scope requirement. When both parameters are supplied, the resource must belong to this compartment.
+        """
+        return pulumi.get(self, "compartment_id")
+
+    @_builtins.property
+    @pulumi.getter(name="delayedQuantity")
+    def delayed_quantity(self) -> _builtins.str:
+        """
+        Quantity actually made available in holding after the corresponding delivery's current Oracle Cloud Infrastructure committed date (timeDelivered). Use the latest persisted date, including revisions. Compare each distinct arrival quantity with its own delivery commitment before aggregating; availability exactly at the committed time is on time. An item sums this quantity across its deliveries. Capacity that has not arrived is not included. Later production supply does not remove an arrival from this calculation, so this value may overlap suppliedQuantity or exceed remainingQuantity. Return null when the arrival or current commitment facts needed for an exact total are unavailable.
+        """
+        return pulumi.get(self, "delayed_quantity")
+
+    @_builtins.property
+    @pulumi.getter(name="demandSignalId")
+    def demand_signal_id(self) -> _builtins.str:
+        """
+        The OCID of the demand signal owning the selected resource.
+        """
+        return pulumi.get(self, "demand_signal_id")
+
+    @_builtins.property
+    @pulumi.getter(name="demandSignalItemId")
+    def demand_signal_item_id(self) -> _builtins.str:
+        """
+        The OCID of the exact demand signal item version selected by this summary.
+        """
+        return pulumi.get(self, "demand_signal_item_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ociCommittedQuantity")
+    def oci_committed_quantity(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure committed quantity for the selected scope. For an item, sum acceptedQuantity across its exact version's schedules whose stored business state is ACCEPTED or DELIVERED. Do not include internal SUBMITTED or IN_REVIEW schedules merely because their public state projects as ACCEPTED. For a delivery, its acceptedQuantity contributes only while its stored business state is ACCEPTED or DELIVERED; otherwise its committed contribution is zero. This is not the original demand quantity.
+        """
+        return pulumi.get(self, "oci_committed_quantity")
+
+    @_builtins.property
+    @pulumi.getter(name="overdueQuantity")
+    def overdue_quantity(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure committed quantity whose current delivery commitment date (timeDelivered) has passed and which has not yet been made available in holding. Use the latest persisted date, including revisions; rescheduling into the future can reduce or clear this quantity. Calculate per delivery and sum for an item. Use cumulative distinct holding arrivals, not current holding balance: capacity already supplied to production must not become overdue again merely because it left holding. Unlike delayedQuantity, this measures capacity still awaiting holding availability. Return null when the required attribution, arrival history or current commitment date is unknown.
+        """
+        return pulumi.get(self, "overdue_quantity")
+
+    @_builtins.property
+    @pulumi.getter(name="pendingSupplyQuantity")
+    def pending_supply_quantity(self) -> _builtins.str:
+        """
+        Outstanding unsupplied quantity covered by customer or automatic movement, including expired holding awaiting automatic movement even before an instruction is recorded. Count expired holding already covered by an outstanding instruction only once. Item totals include instructions awaiting CCMS acceptance; partially supplied instructions contribute only their outstanding quantity. Delivery totals require CCMS attribution. Return null when missing facts or unresolved attribution prevent an exact total; do not present a partial attributed total as complete. Attribution transfers existing protection and must not add or release the same quantity a second time.
+        """
+        return pulumi.get(self, "pending_supply_quantity")
+
+    @_builtins.property
+    @pulumi.getter(name="remainingQuantity")
+    def remaining_quantity(self) -> _builtins.str:
+        """
+        ociCommittedQuantity minus suppliedQuantity for the selected scope. Return null when suppliedQuantity is unknown. Includes pending supply and capacity not currently requestable, so it need not equal pendingSupplyQuantity plus requestableQuantity. Never clamp an inconsistent negative result to zero.
+        """
+        return pulumi.get(self, "remaining_quantity")
+
+    @_builtins.property
+    @pulumi.getter(name="requestableQuantity")
+    def requestable_quantity(self) -> _builtins.str:
+        """
+        Eligible holding quantity available for a new item-level movement request after accounting for saved protected claims and eligibility cutoffs without double counting. An item's value includes claims awaiting CCMS attribution and is not a sum of only the known delivery values. A delivery's value is informational and does not permit a schedule-level customer action. Return null when unresolved item claims or unavailable facts prevent the exact delivery quantity from being known. Eligibility is revalidated atomically when an item movement instruction is submitted.
+        """
+        return pulumi.get(self, "requestable_quantity")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        Filter by the current fulfillment status. Unknown status matches only when this filter is omitted.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="suppliedQuantity")
+    def supplied_quantity(self) -> _builtins.str:
+        """
+        Quantity confirmed supplied to production for the selected scope. Count each confirmed supply once and only after the complete associated resource set has been stored and validated. Item totals cover the exact item version; delivery totals include only supply attributed to that schedule. Return null when confirmed supply is unavailable; a legacy DELIVERED label alone does not establish this quantity.
+        """
+        return pulumi.get(self, "supplied_quantity")
+
+    @_builtins.property
+    @pulumi.getter(name="systemTags")
+    def system_tags(self) -> Mapping[str, _builtins.str]:
+        """
+        System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        """
+        return pulumi.get(self, "system_tags")
+
+
+@pulumi.output_type
 class GetOccmDemandSignalItemsFilterResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
@@ -5778,6 +4845,206 @@ class GetOccmDemandSignalItemsOccmDemandSignalItemCollectionItemResult(dict):
 
 
 @pulumi.output_type
+class GetOccmDemandSignalNotificationConfsFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 regex: Optional[_builtins.bool] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "regex")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionResult(dict):
+    def __init__(__self__, *,
+                 items: Sequence['outputs.GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemResult']):
+        pulumi.set(__self__, "items", items)
+
+    @_builtins.property
+    @pulumi.getter
+    def items(self) -> Sequence['outputs.GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemResult']:
+        return pulumi.get(self, "items")
+
+
+@pulumi.output_type
+class GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemResult(dict):
+    def __init__(__self__, *,
+                 compartment_id: _builtins.str,
+                 defined_tags: Mapping[str, _builtins.str],
+                 freeform_tags: Mapping[str, _builtins.str],
+                 id: _builtins.str,
+                 notification_type: _builtins.str,
+                 region: _builtins.str,
+                 state: _builtins.str,
+                 system_tags: Mapping[str, _builtins.str],
+                 time_created: _builtins.str,
+                 time_updated: _builtins.str,
+                 topic_compartment_id: _builtins.str,
+                 topic_id: _builtins.str,
+                 validation_status: _builtins.str,
+                 warning: _builtins.str):
+        """
+        :param _builtins.str compartment_id: The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+        :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
+        :param Mapping[str, _builtins.str] freeform_tags: Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        :param _builtins.str id: OCID of demand signal notification configuration
+        :param _builtins.str notification_type: Filter notification configurations by the notification type.
+        :param _builtins.str region: Customer topic region
+        :param _builtins.str state: Filter notification configurations by lifecycle state. When omitted, return configurations in all lifecycle states.
+        :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        :param _builtins.str time_created: The time when the demand signal notification configuration was created.
+        :param _builtins.str time_updated: The time when the demand signal notification configuration was last updated.
+        :param _builtins.str topic_compartment_id: The OCID of the compartment containing the destination ONS topic. This is separate from the notification configuration's owning tenancy.
+        :param _builtins.str topic_id: Filter notification configurations by the notification topic OCID.
+        :param _builtins.str validation_status: Validation status of the demand signal notification configuration
+        :param _builtins.str warning: Latest error message getting from Oracle Cloud Infrastructure notification service
+        """
+        pulumi.set(__self__, "compartment_id", compartment_id)
+        pulumi.set(__self__, "defined_tags", defined_tags)
+        pulumi.set(__self__, "freeform_tags", freeform_tags)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "notification_type", notification_type)
+        pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "state", state)
+        pulumi.set(__self__, "system_tags", system_tags)
+        pulumi.set(__self__, "time_created", time_created)
+        pulumi.set(__self__, "time_updated", time_updated)
+        pulumi.set(__self__, "topic_compartment_id", topic_compartment_id)
+        pulumi.set(__self__, "topic_id", topic_id)
+        pulumi.set(__self__, "validation_status", validation_status)
+        pulumi.set(__self__, "warning", warning)
+
+    @_builtins.property
+    @pulumi.getter(name="compartmentId")
+    def compartment_id(self) -> _builtins.str:
+        """
+        The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+        """
+        return pulumi.get(self, "compartment_id")
+
+    @_builtins.property
+    @pulumi.getter(name="definedTags")
+    def defined_tags(self) -> Mapping[str, _builtins.str]:
+        """
+        Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
+        """
+        return pulumi.get(self, "defined_tags")
+
+    @_builtins.property
+    @pulumi.getter(name="freeformTags")
+    def freeform_tags(self) -> Mapping[str, _builtins.str]:
+        """
+        Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+        """
+        return pulumi.get(self, "freeform_tags")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        OCID of demand signal notification configuration
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="notificationType")
+    def notification_type(self) -> _builtins.str:
+        """
+        Filter notification configurations by the notification type.
+        """
+        return pulumi.get(self, "notification_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        """
+        Customer topic region
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> _builtins.str:
+        """
+        Filter notification configurations by lifecycle state. When omitted, return configurations in all lifecycle states.
+        """
+        return pulumi.get(self, "state")
+
+    @_builtins.property
+    @pulumi.getter(name="systemTags")
+    def system_tags(self) -> Mapping[str, _builtins.str]:
+        """
+        System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        """
+        return pulumi.get(self, "system_tags")
+
+    @_builtins.property
+    @pulumi.getter(name="timeCreated")
+    def time_created(self) -> _builtins.str:
+        """
+        The time when the demand signal notification configuration was created.
+        """
+        return pulumi.get(self, "time_created")
+
+    @_builtins.property
+    @pulumi.getter(name="timeUpdated")
+    def time_updated(self) -> _builtins.str:
+        """
+        The time when the demand signal notification configuration was last updated.
+        """
+        return pulumi.get(self, "time_updated")
+
+    @_builtins.property
+    @pulumi.getter(name="topicCompartmentId")
+    def topic_compartment_id(self) -> _builtins.str:
+        """
+        The OCID of the compartment containing the destination ONS topic. This is separate from the notification configuration's owning tenancy.
+        """
+        return pulumi.get(self, "topic_compartment_id")
+
+    @_builtins.property
+    @pulumi.getter(name="topicId")
+    def topic_id(self) -> _builtins.str:
+        """
+        Filter notification configurations by the notification topic OCID.
+        """
+        return pulumi.get(self, "topic_id")
+
+    @_builtins.property
+    @pulumi.getter(name="validationStatus")
+    def validation_status(self) -> _builtins.str:
+        """
+        Validation status of the demand signal notification configuration
+        """
+        return pulumi.get(self, "validation_status")
+
+    @_builtins.property
+    @pulumi.getter
+    def warning(self) -> _builtins.str:
+        """
+        Latest error message getting from Oracle Cloud Infrastructure notification service
+        """
+        return pulumi.get(self, "warning")
+
+
+@pulumi.output_type
 class GetOccmDemandSignalsFilterResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
@@ -5820,36 +5087,42 @@ class GetOccmDemandSignalsOccmDemandSignalCollectionResult(dict):
 class GetOccmDemandSignalsOccmDemandSignalCollectionItemResult(dict):
     def __init__(__self__, *,
                  compartment_id: _builtins.str,
+                 creation_source: _builtins.str,
                  defined_tags: Mapping[str, _builtins.str],
                  description: _builtins.str,
                  display_name: _builtins.str,
                  freeform_tags: Mapping[str, _builtins.str],
                  id: _builtins.str,
                  lifecycle_details: _builtins.str,
+                 serial_number: _builtins.str,
                  state: _builtins.str,
                  system_tags: Mapping[str, _builtins.str],
                  time_created: _builtins.str,
                  time_updated: _builtins.str):
         """
         :param _builtins.str compartment_id: The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+        :param _builtins.str creation_source: The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
         :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param _builtins.str description: Meaningful text about the demand signal.
         :param _builtins.str display_name: A filter to return only the resources that match the entire display name. The match is not case sensitive.
         :param Mapping[str, _builtins.str] freeform_tags: Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
         :param _builtins.str id: A query parameter to filter the list of demand signals based on it's OCID.
-        :param _builtins.str lifecycle_details: A query parameter to filter the list of demand signals based on its state.
+        :param _builtins.str lifecycle_details: Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
+        :param _builtins.str serial_number: Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
         :param _builtins.str state: The current lifecycle state of the resource.
         :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param _builtins.str time_created: The time when the demand signal was created.
         :param _builtins.str time_updated: The time when the demand signal was last updated.
         """
         pulumi.set(__self__, "compartment_id", compartment_id)
+        pulumi.set(__self__, "creation_source", creation_source)
         pulumi.set(__self__, "defined_tags", defined_tags)
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "display_name", display_name)
         pulumi.set(__self__, "freeform_tags", freeform_tags)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "lifecycle_details", lifecycle_details)
+        pulumi.set(__self__, "serial_number", serial_number)
         pulumi.set(__self__, "state", state)
         pulumi.set(__self__, "system_tags", system_tags)
         pulumi.set(__self__, "time_created", time_created)
@@ -5862,6 +5135,14 @@ class GetOccmDemandSignalsOccmDemandSignalCollectionItemResult(dict):
         The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
         """
         return pulumi.get(self, "compartment_id")
+
+    @_builtins.property
+    @pulumi.getter(name="creationSource")
+    def creation_source(self) -> _builtins.str:
+        """
+        The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+        """
+        return pulumi.get(self, "creation_source")
 
     @_builtins.property
     @pulumi.getter(name="definedTags")
@@ -5907,9 +5188,17 @@ class GetOccmDemandSignalsOccmDemandSignalCollectionItemResult(dict):
     @pulumi.getter(name="lifecycleDetails")
     def lifecycle_details(self) -> _builtins.str:
         """
-        A query parameter to filter the list of demand signals based on its state.
+        Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
         """
         return pulumi.get(self, "lifecycle_details")
+
+    @_builtins.property
+    @pulumi.getter(name="serialNumber")
+    def serial_number(self) -> _builtins.str:
+        """
+        Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+        """
+        return pulumi.get(self, "serial_number")
 
     @_builtins.property
     @pulumi.getter

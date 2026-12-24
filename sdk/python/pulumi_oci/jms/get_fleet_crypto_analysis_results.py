@@ -28,7 +28,7 @@ class GetFleetCryptoAnalysisResultsResult:
     """
     A collection of values returned by getFleetCryptoAnalysisResults.
     """
-    def __init__(__self__, aggregation_mode=None, crypto_analysis_result_collections=None, filters=None, finding_count=None, finding_count_greater_than=None, fleet_id=None, host_name=None, id=None, managed_instance_id=None, non_compliant_finding_count=None, non_compliant_finding_count_greater_than=None, time_end=None, time_start=None):
+    def __init__(__self__, aggregation_mode=None, crypto_analysis_result_collections=None, filters=None, finding_count=None, finding_count_greater_than=None, fleet_id=None, host_name=None, id=None, managed_instance_id=None, non_compliant_finding_count=None, non_compliant_finding_count_greater_than=None, time_end=None, time_start=None, work_request_id=None):
         if aggregation_mode and not isinstance(aggregation_mode, str):
             raise TypeError("Expected argument 'aggregation_mode' to be a str")
         pulumi.set(__self__, "aggregation_mode", aggregation_mode)
@@ -68,6 +68,9 @@ class GetFleetCryptoAnalysisResultsResult:
         if time_start and not isinstance(time_start, str):
             raise TypeError("Expected argument 'time_start' to be a str")
         pulumi.set(__self__, "time_start", time_start)
+        if work_request_id and not isinstance(work_request_id, str):
+            raise TypeError("Expected argument 'work_request_id' to be a str")
+        pulumi.set(__self__, "work_request_id", work_request_id)
 
     @_builtins.property
     @pulumi.getter(name="aggregationMode")
@@ -158,6 +161,14 @@ class GetFleetCryptoAnalysisResultsResult:
     def time_start(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "time_start")
 
+    @_builtins.property
+    @pulumi.getter(name="workRequestId")
+    def work_request_id(self) -> Optional[_builtins.str]:
+        """
+        The OCID of the work request to start the analysis.
+        """
+        return pulumi.get(self, "work_request_id")
+
 
 class AwaitableGetFleetCryptoAnalysisResultsResult(GetFleetCryptoAnalysisResultsResult):
     # pylint: disable=using-constant-test
@@ -177,7 +188,8 @@ class AwaitableGetFleetCryptoAnalysisResultsResult(GetFleetCryptoAnalysisResults
             non_compliant_finding_count=self.non_compliant_finding_count,
             non_compliant_finding_count_greater_than=self.non_compliant_finding_count_greater_than,
             time_end=self.time_end,
-            time_start=self.time_start)
+            time_start=self.time_start,
+            work_request_id=self.work_request_id)
 
 
 def get_fleet_crypto_analysis_results(aggregation_mode: Optional[_builtins.str] = None,
@@ -191,6 +203,7 @@ def get_fleet_crypto_analysis_results(aggregation_mode: Optional[_builtins.str] 
                                       non_compliant_finding_count_greater_than: Optional[_builtins.int] = None,
                                       time_end: Optional[_builtins.str] = None,
                                       time_start: Optional[_builtins.str] = None,
+                                      work_request_id: Optional[_builtins.str] = None,
                                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetFleetCryptoAnalysisResultsResult:
     """
     This data source provides the list of Fleet Crypto Analysis Results in Oracle Cloud Infrastructure Jms service.
@@ -203,6 +216,11 @@ def get_fleet_crypto_analysis_results(aggregation_mode: Optional[_builtins.str] 
     import pulumi
     import pulumi_oci as oci
 
+    config = pulumi.Config()
+    # The JMS work-request OCID returned when starting the crypto analysis.
+    crypto_analysis_work_request_id = config.get_object("cryptoAnalysisWorkRequestId")
+    if crypto_analysis_work_request_id is None:
+        crypto_analysis_work_request_id = None
     test_fleet_crypto_analysis_results = oci.jms.get_fleet_crypto_analysis_results(fleet_id=test_fleet["id"],
         aggregation_mode=fleet_crypto_analysis_result_aggregation_mode,
         finding_count=fleet_crypto_analysis_result_finding_count,
@@ -212,7 +230,8 @@ def get_fleet_crypto_analysis_results(aggregation_mode: Optional[_builtins.str] 
         non_compliant_finding_count=fleet_crypto_analysis_result_non_compliant_finding_count,
         non_compliant_finding_count_greater_than=fleet_crypto_analysis_result_non_compliant_finding_count_greater_than,
         time_end=fleet_crypto_analysis_result_time_end,
-        time_start=fleet_crypto_analysis_result_time_start)
+        time_start=fleet_crypto_analysis_result_time_start,
+        work_request_id=crypto_analysis_work_request_id)
     ```
 
 
@@ -226,6 +245,7 @@ def get_fleet_crypto_analysis_results(aggregation_mode: Optional[_builtins.str] 
     :param _builtins.int non_compliant_finding_count_greater_than: Non Compliant Finding Count of CryptoAnalysis Report.
     :param _builtins.str time_end: The end of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
     :param _builtins.str time_start: The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
+    :param _builtins.str work_request_id: Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
     """
     __args__ = dict()
     __args__['aggregationMode'] = aggregation_mode
@@ -239,6 +259,7 @@ def get_fleet_crypto_analysis_results(aggregation_mode: Optional[_builtins.str] 
     __args__['nonCompliantFindingCountGreaterThan'] = non_compliant_finding_count_greater_than
     __args__['timeEnd'] = time_end
     __args__['timeStart'] = time_start
+    __args__['workRequestId'] = work_request_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('oci:Jms/getFleetCryptoAnalysisResults:getFleetCryptoAnalysisResults', __args__, opts=opts, typ=GetFleetCryptoAnalysisResultsResult).value
 
@@ -255,7 +276,8 @@ def get_fleet_crypto_analysis_results(aggregation_mode: Optional[_builtins.str] 
         non_compliant_finding_count=pulumi.get(__ret__, 'non_compliant_finding_count'),
         non_compliant_finding_count_greater_than=pulumi.get(__ret__, 'non_compliant_finding_count_greater_than'),
         time_end=pulumi.get(__ret__, 'time_end'),
-        time_start=pulumi.get(__ret__, 'time_start'))
+        time_start=pulumi.get(__ret__, 'time_start'),
+        work_request_id=pulumi.get(__ret__, 'work_request_id'))
 def get_fleet_crypto_analysis_results_output(aggregation_mode: pulumi.Input[Optional[_builtins.str]] = None,
                                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFleetCryptoAnalysisResultsFilterArgs', 'GetFleetCryptoAnalysisResultsFilterArgsDict', 'outputs.GetFleetCryptoAnalysisResultsFilterResult']]]]] = None,
                                              finding_count: pulumi.Input[Optional[_builtins.int]] = None,
@@ -267,6 +289,7 @@ def get_fleet_crypto_analysis_results_output(aggregation_mode: pulumi.Input[Opti
                                              non_compliant_finding_count_greater_than: pulumi.Input[Optional[_builtins.int]] = None,
                                              time_end: pulumi.Input[Optional[_builtins.str]] = None,
                                              time_start: pulumi.Input[Optional[_builtins.str]] = None,
+                                             work_request_id: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetCryptoAnalysisResultsResult]:
     """
     This data source provides the list of Fleet Crypto Analysis Results in Oracle Cloud Infrastructure Jms service.
@@ -279,6 +302,11 @@ def get_fleet_crypto_analysis_results_output(aggregation_mode: pulumi.Input[Opti
     import pulumi
     import pulumi_oci as oci
 
+    config = pulumi.Config()
+    # The JMS work-request OCID returned when starting the crypto analysis.
+    crypto_analysis_work_request_id = config.get_object("cryptoAnalysisWorkRequestId")
+    if crypto_analysis_work_request_id is None:
+        crypto_analysis_work_request_id = None
     test_fleet_crypto_analysis_results = oci.jms.get_fleet_crypto_analysis_results(fleet_id=test_fleet["id"],
         aggregation_mode=fleet_crypto_analysis_result_aggregation_mode,
         finding_count=fleet_crypto_analysis_result_finding_count,
@@ -288,7 +316,8 @@ def get_fleet_crypto_analysis_results_output(aggregation_mode: pulumi.Input[Opti
         non_compliant_finding_count=fleet_crypto_analysis_result_non_compliant_finding_count,
         non_compliant_finding_count_greater_than=fleet_crypto_analysis_result_non_compliant_finding_count_greater_than,
         time_end=fleet_crypto_analysis_result_time_end,
-        time_start=fleet_crypto_analysis_result_time_start)
+        time_start=fleet_crypto_analysis_result_time_start,
+        work_request_id=crypto_analysis_work_request_id)
     ```
 
 
@@ -302,6 +331,7 @@ def get_fleet_crypto_analysis_results_output(aggregation_mode: pulumi.Input[Opti
     :param _builtins.int non_compliant_finding_count_greater_than: Non Compliant Finding Count of CryptoAnalysis Report.
     :param _builtins.str time_end: The end of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
     :param _builtins.str time_start: The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
+    :param _builtins.str work_request_id: Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
     """
     __args__ = dict()
     __args__['aggregationMode'] = aggregation_mode
@@ -315,6 +345,7 @@ def get_fleet_crypto_analysis_results_output(aggregation_mode: pulumi.Input[Opti
     __args__['nonCompliantFindingCountGreaterThan'] = non_compliant_finding_count_greater_than
     __args__['timeEnd'] = time_end
     __args__['timeStart'] = time_start
+    __args__['workRequestId'] = work_request_id
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('oci:Jms/getFleetCryptoAnalysisResults:getFleetCryptoAnalysisResults', __args__, opts=opts, typ=GetFleetCryptoAnalysisResultsResult)
     return __ret__.apply(lambda __response__: GetFleetCryptoAnalysisResultsResult(
@@ -330,4 +361,5 @@ def get_fleet_crypto_analysis_results_output(aggregation_mode: pulumi.Input[Opti
         non_compliant_finding_count=pulumi.get(__response__, 'non_compliant_finding_count'),
         non_compliant_finding_count_greater_than=pulumi.get(__response__, 'non_compliant_finding_count_greater_than'),
         time_end=pulumi.get(__response__, 'time_end'),
-        time_start=pulumi.get(__response__, 'time_start')))
+        time_start=pulumi.get(__response__, 'time_start'),
+        work_request_id=pulumi.get(__response__, 'work_request_id')))

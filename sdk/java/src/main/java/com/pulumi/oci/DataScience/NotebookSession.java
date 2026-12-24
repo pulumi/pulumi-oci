@@ -11,6 +11,7 @@ import com.pulumi.oci.DataScience.NotebookSessionArgs;
 import com.pulumi.oci.DataScience.inputs.NotebookSessionState;
 import com.pulumi.oci.DataScience.outputs.NotebookSessionNotebookSessionConfigDetails;
 import com.pulumi.oci.DataScience.outputs.NotebookSessionNotebookSessionConfigurationDetails;
+import com.pulumi.oci.DataScience.outputs.NotebookSessionNotebookSessionIngressConfigDetails;
 import com.pulumi.oci.DataScience.outputs.NotebookSessionNotebookSessionRuntimeConfigDetails;
 import com.pulumi.oci.DataScience.outputs.NotebookSessionNotebookSessionStorageMountConfigurationDetailsList;
 import com.pulumi.oci.Utilities;
@@ -42,6 +43,9 @@ import javax.annotation.Nullable;
  * import com.pulumi.oci.DataScience.inputs.NotebookSessionNotebookSessionConfigDetailsNotebookSessionShapeConfigDetailsArgs;
  * import com.pulumi.oci.DataScience.inputs.NotebookSessionNotebookSessionConfigurationDetailsArgs;
  * import com.pulumi.oci.DataScience.inputs.NotebookSessionNotebookSessionConfigurationDetailsNotebookSessionShapeConfigDetailsArgs;
+ * import com.pulumi.oci.DataScience.inputs.NotebookSessionNotebookSessionIngressConfigDetailsArgs;
+ * import com.pulumi.oci.DataScience.inputs.NotebookSessionNotebookSessionIngressConfigDetailsPortMappingArgs;
+ * import com.pulumi.oci.DataScience.inputs.NotebookSessionNotebookSessionIngressConfigDetailsSshUserArgs;
  * import com.pulumi.oci.DataScience.inputs.NotebookSessionNotebookSessionRuntimeConfigDetailsArgs;
  * import com.pulumi.oci.DataScience.inputs.NotebookSessionNotebookSessionRuntimeConfigDetailsNotebookSessionGitConfigDetailsArgs;
  * import com.pulumi.oci.DataScience.inputs.NotebookSessionNotebookSessionRuntimeConfigDetailsNotebookSessionGitConfigDetailsNotebookSessionGitRepoConfigCollectionArgs;
@@ -88,6 +92,15 @@ import javax.annotation.Nullable;
  *                     .ocpus(notebookSessionNotebookSessionConfigurationDetailsNotebookSessionShapeConfigDetailsOcpus)
  *                     .build())
  *                 .privateEndpointId(testPrivateEndpoint.get("id"))
+ *                 .build())
+ *             .notebookSessionIngressConfigDetails(NotebookSessionNotebookSessionIngressConfigDetailsArgs.builder()
+ *                 .portMappings(NotebookSessionNotebookSessionIngressConfigDetailsPortMappingArgs.builder()
+ *                     .port(notebookSessionNotebookSessionIngressConfigDetailsPortMappingsPort)
+ *                     .route(notebookSessionNotebookSessionIngressConfigDetailsPortMappingsRoute)
+ *                     .build())
+ *                 .sshUsers(NotebookSessionNotebookSessionIngressConfigDetailsSshUserArgs.builder()
+ *                     .pubKey(notebookSessionNotebookSessionIngressConfigDetailsSshUsersPubKey)
+ *                     .build())
  *                 .build())
  *             .notebookSessionRuntimeConfigDetails(NotebookSessionNotebookSessionRuntimeConfigDetailsArgs.builder()
  *                 .customEnvironmentVariables(notebookSessionNotebookSessionRuntimeConfigDetailsCustomEnvironmentVariables)
@@ -236,6 +249,20 @@ public class NotebookSession extends com.pulumi.resources.CustomResource {
      */
     public Output<NotebookSessionNotebookSessionConfigurationDetails> notebookSessionConfigurationDetails() {
         return this.notebookSessionConfigurationDetails;
+    }
+    /**
+     * (Updatable) Notebook Session Ingress configuration details.
+     * 
+     */
+    @Export(name="notebookSessionIngressConfigDetails", refs={NotebookSessionNotebookSessionIngressConfigDetails.class}, tree="[0]")
+    private Output<NotebookSessionNotebookSessionIngressConfigDetails> notebookSessionIngressConfigDetails;
+
+    /**
+     * @return (Updatable) Notebook Session Ingress configuration details.
+     * 
+     */
+    public Output<NotebookSessionNotebookSessionIngressConfigDetails> notebookSessionIngressConfigDetails() {
+        return this.notebookSessionIngressConfigDetails;
     }
     /**
      * (Updatable) Notebook Session runtime configuration details.

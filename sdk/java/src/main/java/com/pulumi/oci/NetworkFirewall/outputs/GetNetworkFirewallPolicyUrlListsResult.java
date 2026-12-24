@@ -28,6 +28,7 @@ public final class GetNetworkFirewallPolicyUrlListsResult {
      * 
      */
     private List<GetNetworkFirewallPolicyUrlListsUrlListSummaryCollection> urlListSummaryCollections;
+    private @Nullable String urlListType;
 
     private GetNetworkFirewallPolicyUrlListsResult() {}
     public Optional<String> displayName() {
@@ -53,6 +54,9 @@ public final class GetNetworkFirewallPolicyUrlListsResult {
     public List<GetNetworkFirewallPolicyUrlListsUrlListSummaryCollection> urlListSummaryCollections() {
         return this.urlListSummaryCollections;
     }
+    public Optional<String> urlListType() {
+        return Optional.ofNullable(this.urlListType);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -68,6 +72,7 @@ public final class GetNetworkFirewallPolicyUrlListsResult {
         private String id;
         private String networkFirewallPolicyId;
         private List<GetNetworkFirewallPolicyUrlListsUrlListSummaryCollection> urlListSummaryCollections;
+        private @Nullable String urlListType;
         public Builder() {}
         public Builder(GetNetworkFirewallPolicyUrlListsResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -76,6 +81,7 @@ public final class GetNetworkFirewallPolicyUrlListsResult {
     	      this.id = defaults.id;
     	      this.networkFirewallPolicyId = defaults.networkFirewallPolicyId;
     	      this.urlListSummaryCollections = defaults.urlListSummaryCollections;
+    	      this.urlListType = defaults.urlListType;
         }
 
         @CustomType.Setter
@@ -120,6 +126,12 @@ public final class GetNetworkFirewallPolicyUrlListsResult {
         public Builder urlListSummaryCollections(GetNetworkFirewallPolicyUrlListsUrlListSummaryCollection... urlListSummaryCollections) {
             return urlListSummaryCollections(List.of(urlListSummaryCollections));
         }
+        @CustomType.Setter
+        public Builder urlListType(@Nullable String urlListType) {
+
+            this.urlListType = urlListType;
+            return this;
+        }
         public GetNetworkFirewallPolicyUrlListsResult build() {
             final var _resultValue = new GetNetworkFirewallPolicyUrlListsResult();
             _resultValue.displayName = displayName;
@@ -127,6 +139,7 @@ public final class GetNetworkFirewallPolicyUrlListsResult {
             _resultValue.id = id;
             _resultValue.networkFirewallPolicyId = networkFirewallPolicyId;
             _resultValue.urlListSummaryCollections = urlListSummaryCollections;
+            _resultValue.urlListType = urlListType;
             return _resultValue;
         }
     }

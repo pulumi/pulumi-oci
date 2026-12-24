@@ -92,98 +92,98 @@ import javax.annotation.Nullable;
 @ResourceType(type="oci:Jms/fleet:Fleet")
 public class Fleet extends com.pulumi.resources.CustomResource {
     /**
-     * The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     @Export(name="approximateApplicationCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> approximateApplicationCount;
 
     /**
-     * @return The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Output<Integer> approximateApplicationCount() {
         return this.approximateApplicationCount;
     }
     /**
-     * The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     @Export(name="approximateInstallationCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> approximateInstallationCount;
 
     /**
-     * @return The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Output<Integer> approximateInstallationCount() {
         return this.approximateInstallationCount;
     }
     /**
-     * The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     @Export(name="approximateJavaServerCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> approximateJavaServerCount;
 
     /**
-     * @return The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Output<Integer> approximateJavaServerCount() {
         return this.approximateJavaServerCount;
     }
     /**
-     * The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     @Export(name="approximateJreCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> approximateJreCount;
 
     /**
-     * @return The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Output<Integer> approximateJreCount() {
         return this.approximateJreCount;
     }
     /**
-     * The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     @Export(name="approximateLibraryCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> approximateLibraryCount;
 
     /**
-     * @return The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Output<Integer> approximateLibraryCount() {
         return this.approximateLibraryCount;
     }
     /**
-     * The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     @Export(name="approximateLibraryVulnerabilityCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> approximateLibraryVulnerabilityCount;
 
     /**
-     * @return The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Output<Integer> approximateLibraryVulnerabilityCount() {
         return this.approximateLibraryVulnerabilityCount;
     }
     /**
-     * The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     @Export(name="approximateManagedInstanceCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> approximateManagedInstanceCount;
 
     /**
-     * @return The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
+     * @return The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn&#39;t taken into account when computing the resource ETag.
      * 
      */
     public Output<Integer> approximateManagedInstanceCount() {
@@ -288,14 +288,14 @@ public class Fleet extends com.pulumi.resources.CustomResource {
         return this.isAdvancedFeaturesEnabled;
     }
     /**
-     * Whether or not export setting is enabled in this Fleet.
+     * Deprecated Whether or not export setting is enabled in this Fleet.
      * 
      */
     @Export(name="isExportSettingEnabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> isExportSettingEnabled;
 
     /**
-     * @return Whether or not export setting is enabled in this Fleet.
+     * @return Deprecated Whether or not export setting is enabled in this Fleet.
      * 
      */
     public Output<Boolean> isExportSettingEnabled() {

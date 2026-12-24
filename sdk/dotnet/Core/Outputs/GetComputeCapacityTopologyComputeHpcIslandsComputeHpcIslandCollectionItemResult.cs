@@ -18,6 +18,10 @@ namespace Pulumi.Oci.Core.Outputs
         /// </summary>
         public readonly string ComputeCapacityTopologyId;
         /// <summary>
+        /// RDMA fabric configuration for a compute HPC island. Terraform returns an empty list when the API omits fabric details. For partially populated fabric details, Terraform uses an empty string for unknown `FabricType`, `False` for unknown `IsIpv6enabled`, and `0` for unknown `Planes`. If all three attributes are unknown, Terraform returns `Null` for each. An explicit `False` or `0` in the API response produces the same Terraform value.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailResult> FabricDetails;
+        /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compute HPC island.
         /// </summary>
         public readonly string Id;
@@ -42,6 +46,8 @@ namespace Pulumi.Oci.Core.Outputs
         private GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemResult(
             string computeCapacityTopologyId,
 
+            ImmutableArray<Outputs.GetComputeCapacityTopologyComputeHpcIslandsComputeHpcIslandCollectionItemFabricDetailResult> fabricDetails,
+
             string id,
 
             string state,
@@ -53,6 +59,7 @@ namespace Pulumi.Oci.Core.Outputs
             string totalComputeBareMetalHostCount)
         {
             ComputeCapacityTopologyId = computeCapacityTopologyId;
+            FabricDetails = fabricDetails;
             Id = id;
             State = state;
             TimeCreated = timeCreated;

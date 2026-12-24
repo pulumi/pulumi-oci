@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -4056,7 +4056,7 @@ type GetSendersSender struct {
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// The email address of the approved sender.
 	EmailAddress string `pulumi:"emailAddress"`
-	// The email domain used to assert responsibility for emails sent from this sender.
+	// A filter to only return resources that match the given email domain resource exactly.
 	EmailDomainId string `pulumi:"emailDomainId"`
 	// A filter to only return resources that match the given IpPool resource exactly.
 	EmailIpPoolId string `pulumi:"emailIpPoolId"`
@@ -4094,7 +4094,7 @@ type GetSendersSenderArgs struct {
 	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
 	// The email address of the approved sender.
 	EmailAddress pulumi.StringInput `pulumi:"emailAddress"`
-	// The email domain used to assert responsibility for emails sent from this sender.
+	// A filter to only return resources that match the given email domain resource exactly.
 	EmailDomainId pulumi.StringInput `pulumi:"emailDomainId"`
 	// A filter to only return resources that match the given IpPool resource exactly.
 	EmailIpPoolId pulumi.StringInput `pulumi:"emailIpPoolId"`
@@ -4180,7 +4180,7 @@ func (o GetSendersSenderOutput) EmailAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSendersSender) string { return v.EmailAddress }).(pulumi.StringOutput)
 }
 
-// The email domain used to assert responsibility for emails sent from this sender.
+// A filter to only return resources that match the given email domain resource exactly.
 func (o GetSendersSenderOutput) EmailDomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSendersSender) string { return v.EmailDomainId }).(pulumi.StringOutput)
 }

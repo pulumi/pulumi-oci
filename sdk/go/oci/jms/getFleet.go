@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/jms"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/jms"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -58,19 +58,19 @@ type LookupFleetArgs struct {
 
 // A collection of values returned by getFleet.
 type LookupFleetResult struct {
-	// The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateApplicationCount int `pulumi:"approximateApplicationCount"`
-	// The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateInstallationCount int `pulumi:"approximateInstallationCount"`
-	// The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateJavaServerCount int `pulumi:"approximateJavaServerCount"`
-	// The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateJreCount int `pulumi:"approximateJreCount"`
-	// The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateLibraryCount int `pulumi:"approximateLibraryCount"`
-	// The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateLibraryVulnerabilityCount int `pulumi:"approximateLibraryVulnerabilityCount"`
-	// The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+	// The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 	ApproximateManagedInstanceCount int `pulumi:"approximateManagedInstanceCount"`
 	// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment of the Fleet.
 	CompartmentId string `pulumi:"compartmentId"`
@@ -89,7 +89,7 @@ type LookupFleetResult struct {
 	InventoryLogs []GetFleetInventoryLog `pulumi:"inventoryLogs"`
 	// Whether or not advanced features are enabled in this Fleet. Deprecated, use `/fleets/{fleetId}/advanceFeatureConfiguration` API instead.
 	IsAdvancedFeaturesEnabled bool `pulumi:"isAdvancedFeaturesEnabled"`
-	// Whether or not export setting is enabled in this Fleet.
+	// Deprecated Whether or not export setting is enabled in this Fleet.
 	IsExportSettingEnabled bool `pulumi:"isExportSettingEnabled"`
 	// Custom Log for inventory or operation log.
 	OperationLogs []GetFleetOperationLog `pulumi:"operationLogs"`
@@ -131,37 +131,37 @@ func (o LookupFleetResultOutput) ToLookupFleetResultOutputWithContext(ctx contex
 	return o
 }
 
-// The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+// The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 func (o LookupFleetResultOutput) ApproximateApplicationCount() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupFleetResult) int { return v.ApproximateApplicationCount }).(pulumi.IntOutput)
 }
 
-// The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+// The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 func (o LookupFleetResultOutput) ApproximateInstallationCount() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupFleetResult) int { return v.ApproximateInstallationCount }).(pulumi.IntOutput)
 }
 
-// The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+// The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 func (o LookupFleetResultOutput) ApproximateJavaServerCount() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupFleetResult) int { return v.ApproximateJavaServerCount }).(pulumi.IntOutput)
 }
 
-// The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+// The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 func (o LookupFleetResultOutput) ApproximateJreCount() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupFleetResult) int { return v.ApproximateJreCount }).(pulumi.IntOutput)
 }
 
-// The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+// The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 func (o LookupFleetResultOutput) ApproximateLibraryCount() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupFleetResult) int { return v.ApproximateLibraryCount }).(pulumi.IntOutput)
 }
 
-// The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+// The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 func (o LookupFleetResultOutput) ApproximateLibraryVulnerabilityCount() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupFleetResult) int { return v.ApproximateLibraryVulnerabilityCount }).(pulumi.IntOutput)
 }
 
-// The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+// The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
 func (o LookupFleetResultOutput) ApproximateManagedInstanceCount() pulumi.IntOutput {
 	return o.ApplyT(func(v LookupFleetResult) int { return v.ApproximateManagedInstanceCount }).(pulumi.IntOutput)
 }
@@ -210,7 +210,7 @@ func (o LookupFleetResultOutput) IsAdvancedFeaturesEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupFleetResult) bool { return v.IsAdvancedFeaturesEnabled }).(pulumi.BoolOutput)
 }
 
-// Whether or not export setting is enabled in this Fleet.
+// Deprecated Whether or not export setting is enabled in this Fleet.
 func (o LookupFleetResultOutput) IsExportSettingEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v LookupFleetResult) bool { return v.IsExportSettingEnabled }).(pulumi.BoolOutput)
 }

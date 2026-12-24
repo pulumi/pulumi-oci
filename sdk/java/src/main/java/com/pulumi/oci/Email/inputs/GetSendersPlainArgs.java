@@ -63,6 +63,21 @@ public final class GetSendersPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
+     * A filter to only return resources that match the given email domain resource exactly.
+     * 
+     */
+    @Import(name="emailDomainId")
+    private @Nullable String emailDomainId;
+
+    /**
+     * @return A filter to only return resources that match the given email domain resource exactly.
+     * 
+     */
+    public Optional<String> emailDomainId() {
+        return Optional.ofNullable(this.emailDomainId);
+    }
+
+    /**
      * A filter to only return resources that match the given IpPool resource exactly.
      * 
      */
@@ -105,6 +120,7 @@ public final class GetSendersPlainArgs extends com.pulumi.resources.InvokeArgs {
         this.compartmentId = $.compartmentId;
         this.domain = $.domain;
         this.emailAddress = $.emailAddress;
+        this.emailDomainId = $.emailDomainId;
         this.emailIpPoolId = $.emailIpPoolId;
         this.filters = $.filters;
         this.state = $.state;
@@ -158,6 +174,17 @@ public final class GetSendersPlainArgs extends com.pulumi.resources.InvokeArgs {
          */
         public Builder emailAddress(@Nullable String emailAddress) {
             $.emailAddress = emailAddress;
+            return this;
+        }
+
+        /**
+         * @param emailDomainId A filter to only return resources that match the given email domain resource exactly.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder emailDomainId(@Nullable String emailDomainId) {
+            $.emailDomainId = emailDomainId;
             return this;
         }
 

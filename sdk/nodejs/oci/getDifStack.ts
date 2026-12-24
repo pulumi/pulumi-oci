@@ -52,6 +52,11 @@ export interface GetDifStackResult {
      * AI Data Platform Details if aidataplatform is included in services.
      */
     readonly aidataplatforms: outputs.oci.GetDifStackAidataplatform[];
+    readonly archiveBucketInstanceId: string;
+    /**
+     * Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+     */
+    readonly caches: outputs.oci.GetDifStackCache[];
     /**
      * The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment.
      */
@@ -61,14 +66,22 @@ export interface GetDifStackResult {
      */
     readonly dataflows: outputs.oci.GetDifStackDataflow[];
     /**
+     * DataIntegration Details if DataIntegration is included in services.
+     */
+    readonly dataintegrations: outputs.oci.GetDifStackDataintegration[];
+    /**
      * Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
      */
     readonly definedTags: {[key: string]: string};
     readonly deployArtifactsTrigger: number;
     /**
-     * name of the service
+     * Display name of the database node. It must be unique within the DB System.
      */
     readonly displayName: string;
+    /**
+     * Enterprise AI application details if enterpriseai is included in services.
+     */
+    readonly enterpriseais: outputs.oci.GetDifStackEnterpriseai[];
     /**
      * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
      */
@@ -90,6 +103,10 @@ export interface GetDifStackResult {
      */
     readonly lifecycleDetails: string;
     /**
+     * Managed Kafka cluster details if managedkafka is included in the services.
+     */
+    readonly managedkafkas: outputs.oci.GetDifStackManagedkafka[];
+    /**
      * email id to which the stack notifications would be sent.
      */
     readonly notificationEmail: string;
@@ -105,6 +122,15 @@ export interface GetDifStackResult {
      * OMK Details if omk is included in services.
      */
     readonly omks: outputs.oci.GetDifStackOmk[];
+    /**
+     * OpenSearch cluster details if opensearch is included in services.
+     */
+    readonly opensearches: outputs.oci.GetDifStackOpensearch[];
+    /**
+     * PostgreSql DB System details if postgresql is included in the services.
+     */
+    readonly postgresqls: outputs.oci.GetDifStackPostgresql[];
+    readonly retryTrigger: number;
     /**
      * Details of the service onboarded for the data intelligence stack.
      */
@@ -123,7 +149,7 @@ export interface GetDifStackResult {
      */
     readonly state: string;
     /**
-     * The OCID of the subnet of the GGCS deployment's private endpoint.
+     * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
      */
     readonly subnetId: string;
     /**

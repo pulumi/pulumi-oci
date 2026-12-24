@@ -94,7 +94,7 @@ class GetAgentInstallersResult:
     @pulumi.getter(name="platformArchitecture")
     def platform_architecture(self) -> Optional[_builtins.str]:
         """
-        The target operating system architecture for the installer.
+        The target operating system architecture for the installer. Deprecated, X86 enum value.
         """
         return pulumi.get(self, "platform_architecture")
 

@@ -19,6 +19,10 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.DifStackGgcConnection> Connections;
         /// <summary>
+        /// The type of GGCS Deployment.
+        /// </summary>
+        public readonly string? DeploymentType;
+        /// <summary>
         /// Id for the GGCS instance to provision.
         /// </summary>
         public readonly string InstanceId;
@@ -51,7 +55,7 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.DifStackGgcTarget> Targets;
         /// <summary>
-        /// Ggcs user details to be created or updated.
+        /// Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
         /// </summary>
         public readonly ImmutableArray<Outputs.DifStackGgcUser> Users;
 
@@ -60,6 +64,8 @@ namespace Pulumi.Oci.Oci.Outputs
             string? artifactObjectStoragePath,
 
             ImmutableArray<Outputs.DifStackGgcConnection> connections,
+
+            string? deploymentType,
 
             string instanceId,
 
@@ -81,6 +87,7 @@ namespace Pulumi.Oci.Oci.Outputs
         {
             ArtifactObjectStoragePath = artifactObjectStoragePath;
             Connections = connections;
+            DeploymentType = deploymentType;
             InstanceId = instanceId;
             Ocpu = ocpu;
             OggVersion = oggVersion;

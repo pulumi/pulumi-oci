@@ -13,10 +13,6 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class DifStackGgcSource {
-    /**
-     * @return Action to be done over the user. Allowed values are &#34;CREATE&#34; or &#34;UPDATE&#34;.
-     * 
-     */
     private String action;
     /**
      * @return Boolean value that determines source operations should start or not.
@@ -40,10 +36,6 @@ public final class DifStackGgcSource {
     private @Nullable String targetUri;
 
     private DifStackGgcSource() {}
-    /**
-     * @return Action to be done over the user. Allowed values are &#34;CREATE&#34; or &#34;UPDATE&#34;.
-     * 
-     */
     public String action() {
         return this.action;
     }

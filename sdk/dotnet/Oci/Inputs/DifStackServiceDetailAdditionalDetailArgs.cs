@@ -30,6 +30,18 @@ namespace Pulumi.Oci.Oci.Inputs
         [Input("clusterId")]
         public Input<string>? ClusterId { get; set; }
 
+        [Input("configSets")]
+        private InputList<Inputs.DifStackServiceDetailAdditionalDetailConfigSetArgs>? _configSets;
+
+        /// <summary>
+        /// Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+        /// </summary>
+        public InputList<Inputs.DifStackServiceDetailAdditionalDetailConfigSetArgs> ConfigSets
+        {
+            get => _configSets ?? (_configSets = new InputList<Inputs.DifStackServiceDetailAdditionalDetailConfigSetArgs>());
+            set => _configSets = value;
+        }
+
         [Input("endpointDetails")]
         private InputList<Inputs.DifStackServiceDetailAdditionalDetailEndpointDetailArgs>? _endpointDetails;
 
@@ -41,6 +53,36 @@ namespace Pulumi.Oci.Oci.Inputs
             get => _endpointDetails ?? (_endpointDetails = new InputList<Inputs.DifStackServiceDetailAdditionalDetailEndpointDetailArgs>());
             set => _endpointDetails = value;
         }
+
+        /// <summary>
+        /// OCID of Enterprise AI private endpoint.
+        /// </summary>
+        [Input("enterpriseAiPrivateEndpointId")]
+        public Input<string>? EnterpriseAiPrivateEndpointId { get; set; }
+
+        [Input("helmReleases")]
+        private InputList<Inputs.DifStackServiceDetailAdditionalDetailHelmReleaseArgs>? _helmReleases;
+
+        /// <summary>
+        /// Helm releases deployed to the OKE cluster.
+        /// </summary>
+        public InputList<Inputs.DifStackServiceDetailAdditionalDetailHelmReleaseArgs> HelmReleases
+        {
+            get => _helmReleases ?? (_helmReleases = new InputList<Inputs.DifStackServiceDetailAdditionalDetailHelmReleaseArgs>());
+            set => _helmReleases = value;
+        }
+
+        /// <summary>
+        /// OCID of Cluster Config for the Kafka Cluster
+        /// </summary>
+        [Input("kafkaClusterConfigId")]
+        public Input<string>? KafkaClusterConfigId { get; set; }
+
+        /// <summary>
+        /// Owner of the lifecycle management.
+        /// </summary>
+        [Input("managedBy")]
+        public Input<string>? ManagedBy { get; set; }
 
         /// <summary>
         /// OCID of model
@@ -60,6 +102,18 @@ namespace Pulumi.Oci.Oci.Inputs
         [Input("namespace")]
         public Input<string>? Namespace { get; set; }
 
+        [Input("nodePools")]
+        private InputList<Inputs.DifStackServiceDetailAdditionalDetailNodePoolArgs>? _nodePools;
+
+        /// <summary>
+        /// OKE node pools created for the cluster.
+        /// </summary>
+        public InputList<Inputs.DifStackServiceDetailAdditionalDetailNodePoolArgs> NodePools
+        {
+            get => _nodePools ?? (_nodePools = new InputList<Inputs.DifStackServiceDetailAdditionalDetailNodePoolArgs>());
+            set => _nodePools = value;
+        }
+
         /// <summary>
         /// region of cluster
         /// </summary>
@@ -67,10 +121,34 @@ namespace Pulumi.Oci.Oci.Inputs
         public Input<string>? OciRegion { get; set; }
 
         /// <summary>
-        /// OCID of model
+        /// The OCID of Private Endpoint when endpointMode=Private.
         /// </summary>
         [Input("privateEndpointId")]
         public Input<string>? PrivateEndpointId { get; set; }
+
+        /// <summary>
+        /// OCID of Enterprise AI project.
+        /// </summary>
+        [Input("projectId")]
+        public Input<string>? ProjectId { get; set; }
+
+        [Input("usersAttacheds")]
+        private InputList<Inputs.DifStackServiceDetailAdditionalDetailUsersAttachedArgs>? _usersAttacheds;
+
+        /// <summary>
+        /// Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+        /// </summary>
+        public InputList<Inputs.DifStackServiceDetailAdditionalDetailUsersAttachedArgs> UsersAttacheds
+        {
+            get => _usersAttacheds ?? (_usersAttacheds = new InputList<Inputs.DifStackServiceDetailAdditionalDetailUsersAttachedArgs>());
+            set => _usersAttacheds = value;
+        }
+
+        /// <summary>
+        /// Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+        /// </summary>
+        [Input("vectorStoreId")]
+        public Input<string>? VectorStoreId { get; set; }
 
         public DifStackServiceDetailAdditionalDetailArgs()
         {

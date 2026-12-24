@@ -78,7 +78,7 @@ namespace Pulumi.Oci.Jms.Outputs
         /// </summary>
         public readonly string TimeCreated;
         /// <summary>
-        /// The OCID of the work request of this analysis.
+        /// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
         /// </summary>
         public readonly string WorkRequestId;
 

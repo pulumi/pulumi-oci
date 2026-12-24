@@ -18,18 +18,39 @@ namespace Pulumi.Oci.NetworkFirewall.Outputs
         /// </summary>
         public readonly ImmutableArray<string> DestinationAddresses;
         /// <summary>
+        /// (Updatable) An array of predefined URL category names to be evaluated against the request URL.
+        /// </summary>
+        public readonly ImmutableArray<string> PredefinedUrlCategories;
+        /// <summary>
+        /// (Updatable) An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+        /// </summary>
+        public readonly ImmutableArray<string> Services;
+        /// <summary>
         /// (Updatable) An array of IP address list names to be evaluated against the traffic source address.
         /// </summary>
         public readonly ImmutableArray<string> SourceAddresses;
+        /// <summary>
+        /// (Updatable) An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+        /// </summary>
+        public readonly ImmutableArray<string> Urls;
 
         [OutputConstructor]
         private NetworkFirewallPolicyDecryptionRuleCondition(
             ImmutableArray<string> destinationAddresses,
 
-            ImmutableArray<string> sourceAddresses)
+            ImmutableArray<string> predefinedUrlCategories,
+
+            ImmutableArray<string> services,
+
+            ImmutableArray<string> sourceAddresses,
+
+            ImmutableArray<string> urls)
         {
             DestinationAddresses = destinationAddresses;
+            PredefinedUrlCategories = predefinedUrlCategories;
+            Services = services;
             SourceAddresses = sourceAddresses;
+            Urls = urls;
         }
     }
 }

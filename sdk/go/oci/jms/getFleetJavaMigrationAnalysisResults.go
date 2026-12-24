@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,13 +22,20 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/jms"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/jms"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			// The JMS work-request OCID returned when starting the Java migration analysis.
+//			javaMigrationAnalysisWorkRequestId := nil
+//			if param := cfg.GetObject("javaMigrationAnalysisWorkRequestId"); param != nil {
+//				javaMigrationAnalysisWorkRequestId = param
+//			}
 //			_, err := jms.GetFleetJavaMigrationAnalysisResults(ctx, &jms.GetFleetJavaMigrationAnalysisResultsArgs{
 //				FleetId:           testFleet.Id,
 //				ApplicationName:   pulumi.StringRef(fleetJavaMigrationAnalysisResultApplicationName),
@@ -36,6 +43,7 @@ import (
 //				ManagedInstanceId: pulumi.StringRef(fleetJavaMigrationAnalysisResultManagedInstanceId),
 //				TimeEnd:           pulumi.StringRef(fleetJavaMigrationAnalysisResultTimeEnd),
 //				TimeStart:         pulumi.StringRef(fleetJavaMigrationAnalysisResultTimeStart),
+//				WorkRequestId:     pulumi.StringRef(javaMigrationAnalysisWorkRequestId),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -70,6 +78,8 @@ type GetFleetJavaMigrationAnalysisResultsArgs struct {
 	TimeEnd *string `pulumi:"timeEnd"`
 	// The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
 	TimeStart *string `pulumi:"timeStart"`
+	// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
+	WorkRequestId *string `pulumi:"workRequestId"`
 }
 
 // A collection of values returned by getFleetJavaMigrationAnalysisResults.
@@ -89,6 +99,8 @@ type GetFleetJavaMigrationAnalysisResultsResult struct {
 	ManagedInstanceId *string `pulumi:"managedInstanceId"`
 	TimeEnd           *string `pulumi:"timeEnd"`
 	TimeStart         *string `pulumi:"timeStart"`
+	// The OCID of the work request of this analysis.
+	WorkRequestId *string `pulumi:"workRequestId"`
 }
 
 func GetFleetJavaMigrationAnalysisResultsOutput(ctx *pulumi.Context, args GetFleetJavaMigrationAnalysisResultsOutputArgs, opts ...pulumi.InvokeOption) GetFleetJavaMigrationAnalysisResultsResultOutput {
@@ -111,6 +123,8 @@ type GetFleetJavaMigrationAnalysisResultsOutputArgs struct {
 	TimeEnd pulumi.StringPtrInput `pulumi:"timeEnd"`
 	// The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
 	TimeStart pulumi.StringPtrInput `pulumi:"timeStart"`
+	// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
+	WorkRequestId pulumi.StringPtrInput `pulumi:"workRequestId"`
 }
 
 func (GetFleetJavaMigrationAnalysisResultsOutputArgs) ElementType() reflect.Type {
@@ -176,6 +190,11 @@ func (o GetFleetJavaMigrationAnalysisResultsResultOutput) TimeEnd() pulumi.Strin
 
 func (o GetFleetJavaMigrationAnalysisResultsResultOutput) TimeStart() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetFleetJavaMigrationAnalysisResultsResult) *string { return v.TimeStart }).(pulumi.StringPtrOutput)
+}
+
+// The OCID of the work request of this analysis.
+func (o GetFleetJavaMigrationAnalysisResultsResultOutput) WorkRequestId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetFleetJavaMigrationAnalysisResultsResult) *string { return v.WorkRequestId }).(pulumi.StringPtrOutput)
 }
 
 func init() {

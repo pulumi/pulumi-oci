@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -26,7 +26,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/containerengine"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/containerengine"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -113,6 +113,12 @@ import (
 //						},
 //						FreeformTags: pulumi.StringMap{
 //							"Department": pulumi.String("Finance"),
+//						},
+//						LoadBalancerSubnetSets: containerengine.ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArray{
+//							&containerengine.ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs{
+//								SubnetIds:  pulumi.Any(clusterOptionsServiceLbConfigLoadBalancerSubnetSetsSubnetIds),
+//								Visibility: pulumi.Any(clusterOptionsServiceLbConfigLoadBalancerSubnetSetsVisibility),
+//							},
 //						},
 //					},
 //					ServiceLbSubnetIds: pulumi.Any(clusterOptionsServiceLbSubnetIds),

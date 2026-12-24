@@ -49,6 +49,8 @@ __all__ = [
     'ClusterOptionsPersistentVolumeConfigArgsDict',
     'ClusterOptionsServiceLbConfigArgs',
     'ClusterOptionsServiceLbConfigArgsDict',
+    'ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs',
+    'ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgsDict',
     'ContainerInstanceContainerArgs',
     'ContainerInstanceContainerArgsDict',
     'ContainerInstanceContainerHealthCheckArgs',
@@ -820,7 +822,7 @@ class ClusterOptionsArgsDict(TypedDict):
     """
     service_lb_subnet_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The OCIDs of the subnets used for Kubernetes services load balancers.
+    The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
     """
 
 @pulumi.input_type
@@ -844,7 +846,7 @@ class ClusterOptionsArgs:
         :param pulumi.Input['ClusterOptionsOpenIdConnectTokenAuthenticationConfigArgs'] open_id_connect_token_authentication_config: (Updatable) The properties that configure OIDC token authentication in kube-apiserver. For more information, see [Configuring the API Server](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#using-flags).
         :param pulumi.Input['ClusterOptionsPersistentVolumeConfigArgs'] persistent_volume_config: (Updatable) Configuration to be applied to block volumes created by Kubernetes Persistent Volume Claims (PVC)
         :param pulumi.Input['ClusterOptionsServiceLbConfigArgs'] service_lb_config: (Updatable) Configuration to be applied to load balancers created by Kubernetes services
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_lb_subnet_ids: The OCIDs of the subnets used for Kubernetes services load balancers.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] service_lb_subnet_ids: The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
         """
         if add_ons is not None:
             pulumi.set(__self__, "add_ons", add_ons)
@@ -965,7 +967,7 @@ class ClusterOptionsArgs:
     @pulumi.getter(name="serviceLbSubnetIds")
     def service_lb_subnet_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The OCIDs of the subnets used for Kubernetes services load balancers.
+        The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
         """
         return pulumi.get(self, "service_lb_subnet_ids")
 
@@ -1469,17 +1471,23 @@ class ClusterOptionsServiceLbConfigArgsDict(TypedDict):
     """
     (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
     """
+    load_balancer_subnet_sets: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgsDict']]]]]
+    """
+    (Updatable) Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+    """
 
 @pulumi.input_type
 class ClusterOptionsServiceLbConfigArgs:
     def __init__(__self__, *,
                  backend_nsg_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 load_balancer_subnet_sets: pulumi.Input[Optional[Sequence[pulumi.Input['ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs']]]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] backend_nsg_ids: (Updatable) A list of the OCIDs of the network security groups (NSGs) associated to backends to LBs (pods/nodes/virtual pods, etc.). Rules necessary for LB to backend communication would be added when rule management mode is set to NSG via annotations. see [NetworkSecurityGroup](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/20160918/NetworkSecurityGroup/).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Operations.CostCenter": "42"}`
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
+        :param pulumi.Input[Sequence[pulumi.Input['ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs']]] load_balancer_subnet_sets: (Updatable) Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
         """
         if backend_nsg_ids is not None:
             pulumi.set(__self__, "backend_nsg_ids", backend_nsg_ids)
@@ -1487,6 +1495,8 @@ class ClusterOptionsServiceLbConfigArgs:
             pulumi.set(__self__, "defined_tags", defined_tags)
         if freeform_tags is not None:
             pulumi.set(__self__, "freeform_tags", freeform_tags)
+        if load_balancer_subnet_sets is not None:
+            pulumi.set(__self__, "load_balancer_subnet_sets", load_balancer_subnet_sets)
 
     @_builtins.property
     @pulumi.getter(name="backendNsgIds")
@@ -1523,6 +1533,65 @@ class ClusterOptionsServiceLbConfigArgs:
     @freeform_tags.setter
     def freeform_tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "freeform_tags", value)
+
+    @_builtins.property
+    @pulumi.getter(name="loadBalancerSubnetSets")
+    def load_balancer_subnet_sets(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs']]]]:
+        """
+        (Updatable) Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+        """
+        return pulumi.get(self, "load_balancer_subnet_sets")
+
+    @load_balancer_subnet_sets.setter
+    def load_balancer_subnet_sets(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs']]]]):
+        pulumi.set(self, "load_balancer_subnet_sets", value)
+
+
+class ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgsDict(TypedDict):
+    subnet_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    (Updatable) The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+    """
+    visibility: pulumi.Input[_builtins.str]
+    """
+    (Updatable) The frontend visibility for Services that use this subnet selection.
+    """
+
+@pulumi.input_type
+class ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs:
+    def __init__(__self__, *,
+                 subnet_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 visibility: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: (Updatable) The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+        :param pulumi.Input[_builtins.str] visibility: (Updatable) The frontend visibility for Services that use this subnet selection.
+        """
+        pulumi.set(__self__, "subnet_ids", subnet_ids)
+        pulumi.set(__self__, "visibility", visibility)
+
+    @_builtins.property
+    @pulumi.getter(name="subnetIds")
+    def subnet_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        (Updatable) The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+        """
+        return pulumi.get(self, "subnet_ids")
+
+    @subnet_ids.setter
+    def subnet_ids(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "subnet_ids", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def visibility(self) -> pulumi.Input[_builtins.str]:
+        """
+        (Updatable) The frontend visibility for Services that use this subnet selection.
+        """
+        return pulumi.get(self, "visibility")
+
+    @visibility.setter
+    def visibility(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "visibility", value)
 
 
 class ContainerInstanceContainerArgsDict(TypedDict):

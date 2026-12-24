@@ -12,14 +12,15 @@ namespace Pulumi.Oci.Oci.Inputs
 
     public sealed class DifStackGgcUserArgs : global::Pulumi.ResourceArgs
     {
-        /// <summary>
-        /// Action to be done over the user. Allowed values are "CREATE" or "UPDATE".
-        /// </summary>
         [Input("action", required: true)]
         public Input<string> Action { get; set; } = null!;
 
         [Input("secretId", required: true)]
         private Input<string>? _secretId;
+
+        /// <summary>
+        /// OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        /// </summary>
         public Input<string>? SecretId
         {
             get => _secretId;

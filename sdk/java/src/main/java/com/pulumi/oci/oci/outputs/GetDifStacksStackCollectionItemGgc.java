@@ -23,7 +23,12 @@ public final class GetDifStacksStackCollectionItemGgc {
      */
     private List<GetDifStacksStackCollectionItemGgcConnection> connections;
     /**
-     * @return ID for the service instance.
+     * @return The type of GGCS Deployment.
+     * 
+     */
+    private String deploymentType;
+    /**
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     private String instanceId;
@@ -49,11 +54,15 @@ public final class GetDifStacksStackCollectionItemGgc {
     private String publicSubnetId;
     private List<GetDifStacksStackCollectionItemGgcSource> sources;
     /**
-     * @return The OCID of the subnet of the GGCS deployment&#39;s private endpoint.
+     * @return OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
      * 
      */
     private String subnetId;
     private List<GetDifStacksStackCollectionItemGgcTarget> targets;
+    /**
+     * @return Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+     * 
+     */
     private List<GetDifStacksStackCollectionItemGgcUser> users;
 
     private GetDifStacksStackCollectionItemGgc() {}
@@ -68,7 +77,14 @@ public final class GetDifStacksStackCollectionItemGgc {
         return this.connections;
     }
     /**
-     * @return ID for the service instance.
+     * @return The type of GGCS Deployment.
+     * 
+     */
+    public String deploymentType() {
+        return this.deploymentType;
+    }
+    /**
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     public String instanceId() {
@@ -106,7 +122,7 @@ public final class GetDifStacksStackCollectionItemGgc {
         return this.sources;
     }
     /**
-     * @return The OCID of the subnet of the GGCS deployment&#39;s private endpoint.
+     * @return OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
      * 
      */
     public String subnetId() {
@@ -115,6 +131,10 @@ public final class GetDifStacksStackCollectionItemGgc {
     public List<GetDifStacksStackCollectionItemGgcTarget> targets() {
         return this.targets;
     }
+    /**
+     * @return Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+     * 
+     */
     public List<GetDifStacksStackCollectionItemGgcUser> users() {
         return this.users;
     }
@@ -130,6 +150,7 @@ public final class GetDifStacksStackCollectionItemGgc {
     public static final class Builder {
         private String artifactObjectStoragePath;
         private List<GetDifStacksStackCollectionItemGgcConnection> connections;
+        private String deploymentType;
         private String instanceId;
         private Integer ocpu;
         private String oggVersion;
@@ -144,6 +165,7 @@ public final class GetDifStacksStackCollectionItemGgc {
     	      Objects.requireNonNull(defaults);
     	      this.artifactObjectStoragePath = defaults.artifactObjectStoragePath;
     	      this.connections = defaults.connections;
+    	      this.deploymentType = defaults.deploymentType;
     	      this.instanceId = defaults.instanceId;
     	      this.ocpu = defaults.ocpu;
     	      this.oggVersion = defaults.oggVersion;
@@ -173,6 +195,14 @@ public final class GetDifStacksStackCollectionItemGgc {
         }
         public Builder connections(GetDifStacksStackCollectionItemGgcConnection... connections) {
             return connections(List.of(connections));
+        }
+        @CustomType.Setter
+        public Builder deploymentType(String deploymentType) {
+            if (deploymentType == null) {
+              throw new MissingRequiredPropertyException("GetDifStacksStackCollectionItemGgc", "deploymentType");
+            }
+            this.deploymentType = deploymentType;
+            return this;
         }
         @CustomType.Setter
         public Builder instanceId(String instanceId) {
@@ -259,6 +289,7 @@ public final class GetDifStacksStackCollectionItemGgc {
             final var _resultValue = new GetDifStacksStackCollectionItemGgc();
             _resultValue.artifactObjectStoragePath = artifactObjectStoragePath;
             _resultValue.connections = connections;
+            _resultValue.deploymentType = deploymentType;
             _resultValue.instanceId = instanceId;
             _resultValue.ocpu = ocpu;
             _resultValue.oggVersion = oggVersion;

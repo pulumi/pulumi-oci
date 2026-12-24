@@ -129,11 +129,13 @@ class OccmDemandSignalArgs:
 class _OccmDemandSignalState:
     def __init__(__self__, *,
                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 creation_source: pulumi.Input[Optional[_builtins.str]] = None,
                  defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
+                 serial_number: pulumi.Input[Optional[_builtins.str]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
                  system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  time_created: pulumi.Input[Optional[_builtins.str]] = None,
@@ -142,6 +144,7 @@ class _OccmDemandSignalState:
         Input properties used for looking up and filtering OccmDemandSignal resources.
 
         :param pulumi.Input[_builtins.str] compartment_id: The OCID of the tenancy where we would like to create a demand signal.
+        :param pulumi.Input[_builtins.str] creation_source: The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] description: (Updatable) A short description of the demand signal.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The user-friendly name of the demand signal. Does not have to be unique. Avoid entering anything confidential.
@@ -150,6 +153,7 @@ class _OccmDemandSignalState:
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         :param pulumi.Input[_builtins.str] lifecycle_details: The different states associated with a demand signal.
+        :param pulumi.Input[_builtins.str] serial_number: Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
         :param pulumi.Input[_builtins.str] state: The current lifecycle state of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param pulumi.Input[_builtins.str] time_created: The time when the demand signal was created.
@@ -157,6 +161,8 @@ class _OccmDemandSignalState:
         """
         if compartment_id is not None:
             pulumi.set(__self__, "compartment_id", compartment_id)
+        if creation_source is not None:
+            pulumi.set(__self__, "creation_source", creation_source)
         if defined_tags is not None:
             pulumi.set(__self__, "defined_tags", defined_tags)
         if description is not None:
@@ -167,6 +173,8 @@ class _OccmDemandSignalState:
             pulumi.set(__self__, "freeform_tags", freeform_tags)
         if lifecycle_details is not None:
             pulumi.set(__self__, "lifecycle_details", lifecycle_details)
+        if serial_number is not None:
+            pulumi.set(__self__, "serial_number", serial_number)
         if state is not None:
             pulumi.set(__self__, "state", state)
         if system_tags is not None:
@@ -187,6 +195,18 @@ class _OccmDemandSignalState:
     @compartment_id.setter
     def compartment_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "compartment_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="creationSource")
+    def creation_source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+        """
+        return pulumi.get(self, "creation_source")
+
+    @creation_source.setter
+    def creation_source(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "creation_source", value)
 
     @_builtins.property
     @pulumi.getter(name="definedTags")
@@ -250,6 +270,18 @@ class _OccmDemandSignalState:
     @lifecycle_details.setter
     def lifecycle_details(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "lifecycle_details", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serialNumber")
+    def serial_number(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+        """
+        return pulumi.get(self, "serial_number")
+
+    @serial_number.setter
+    def serial_number(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "serial_number", value)
 
     @_builtins.property
     @pulumi.getter
@@ -441,6 +473,8 @@ class OccmDemandSignal(pulumi.CustomResource):
             __props__.__dict__["display_name"] = display_name
             __props__.__dict__["freeform_tags"] = freeform_tags
             __props__.__dict__["lifecycle_details"] = lifecycle_details
+            __props__.__dict__["creation_source"] = None
+            __props__.__dict__["serial_number"] = None
             __props__.__dict__["state"] = None
             __props__.__dict__["system_tags"] = None
             __props__.__dict__["time_created"] = None
@@ -456,11 +490,13 @@ class OccmDemandSignal(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+            creation_source: pulumi.Input[Optional[_builtins.str]] = None,
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
+            serial_number: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
             system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             time_created: pulumi.Input[Optional[_builtins.str]] = None,
@@ -473,6 +509,7 @@ class OccmDemandSignal(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] compartment_id: The OCID of the tenancy where we would like to create a demand signal.
+        :param pulumi.Input[_builtins.str] creation_source: The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         :param pulumi.Input[_builtins.str] description: (Updatable) A short description of the demand signal.
         :param pulumi.Input[_builtins.str] display_name: (Updatable) The user-friendly name of the demand signal. Does not have to be unique. Avoid entering anything confidential.
@@ -481,6 +518,7 @@ class OccmDemandSignal(pulumi.CustomResource):
                ** IMPORTANT **
                Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
         :param pulumi.Input[_builtins.str] lifecycle_details: The different states associated with a demand signal.
+        :param pulumi.Input[_builtins.str] serial_number: Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
         :param pulumi.Input[_builtins.str] state: The current lifecycle state of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param pulumi.Input[_builtins.str] time_created: The time when the demand signal was created.
@@ -491,11 +529,13 @@ class OccmDemandSignal(pulumi.CustomResource):
         __props__ = _OccmDemandSignalState.__new__(_OccmDemandSignalState)
 
         __props__.__dict__["compartment_id"] = compartment_id
+        __props__.__dict__["creation_source"] = creation_source
         __props__.__dict__["defined_tags"] = defined_tags
         __props__.__dict__["description"] = description
         __props__.__dict__["display_name"] = display_name
         __props__.__dict__["freeform_tags"] = freeform_tags
         __props__.__dict__["lifecycle_details"] = lifecycle_details
+        __props__.__dict__["serial_number"] = serial_number
         __props__.__dict__["state"] = state
         __props__.__dict__["system_tags"] = system_tags
         __props__.__dict__["time_created"] = time_created
@@ -506,22 +546,26 @@ class OccmDemandSignal(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+            creation_source: pulumi.Input[Optional[_builtins.str]] = None,
             defined_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             freeform_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
+            serial_number: pulumi.Input[Optional[_builtins.str]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
             system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             time_created: pulumi.Input[Optional[_builtins.str]] = None,
             time_updated: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["compartmentId"] = compartment_id
+        __props__["creationSource"] = creation_source
         __props__["definedTags"] = defined_tags
         __props__["description"] = description
         __props__["displayName"] = display_name
         __props__["freeformTags"] = freeform_tags
         __props__["lifecycleDetails"] = lifecycle_details
+        __props__["serialNumber"] = serial_number
         __props__["state"] = state
         __props__["systemTags"] = system_tags
         __props__["timeCreated"] = time_created
@@ -535,6 +579,14 @@ class OccmDemandSignal(pulumi.CustomResource):
         The OCID of the tenancy where we would like to create a demand signal.
         """
         return pulumi.get(self, "compartment_id")
+
+    @_builtins.property
+    @pulumi.getter(name="creationSource")
+    def creation_source(self) -> pulumi.Output[_builtins.str]:
+        """
+        The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+        """
+        return pulumi.get(self, "creation_source")
 
     @_builtins.property
     @pulumi.getter(name="definedTags")
@@ -578,6 +630,14 @@ class OccmDemandSignal(pulumi.CustomResource):
         The different states associated with a demand signal.
         """
         return pulumi.get(self, "lifecycle_details")
+
+    @_builtins.property
+    @pulumi.getter(name="serialNumber")
+    def serial_number(self) -> pulumi.Output[_builtins.str]:
+        """
+        Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+        """
+        return pulumi.get(self, "serial_number")
 
     @_builtins.property
     @pulumi.getter

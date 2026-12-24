@@ -6,6 +6,7 @@ package com.pulumi.oci.NetworkFirewall.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.NetworkFirewall.outputs.GetNetworkFirewallPolicySecurityRuleCondition;
+import com.pulumi.oci.NetworkFirewall.outputs.GetNetworkFirewallPolicySecurityRuleInspectionProfile;
 import com.pulumi.oci.NetworkFirewall.outputs.GetNetworkFirewallPolicySecurityRulePosition;
 import java.lang.String;
 import java.util.List;
@@ -40,6 +41,11 @@ public final class GetNetworkFirewallPolicySecurityRuleResult {
      * 
      */
     private String inspection;
+    /**
+     * @return Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+     * 
+     */
+    private List<GetNetworkFirewallPolicySecurityRuleInspectionProfile> inspectionProfiles;
     /**
      * @return Name for the Security rule, must be unique within the policy.
      * 
@@ -97,6 +103,13 @@ public final class GetNetworkFirewallPolicySecurityRuleResult {
         return this.inspection;
     }
     /**
+     * @return Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+     * 
+     */
+    public List<GetNetworkFirewallPolicySecurityRuleInspectionProfile> inspectionProfiles() {
+        return this.inspectionProfiles;
+    }
+    /**
      * @return Name for the Security rule, must be unique within the policy.
      * 
      */
@@ -138,6 +151,7 @@ public final class GetNetworkFirewallPolicySecurityRuleResult {
         private String description;
         private String id;
         private String inspection;
+        private List<GetNetworkFirewallPolicySecurityRuleInspectionProfile> inspectionProfiles;
         private String name;
         private String networkFirewallPolicyId;
         private String parentResourceId;
@@ -151,6 +165,7 @@ public final class GetNetworkFirewallPolicySecurityRuleResult {
     	      this.description = defaults.description;
     	      this.id = defaults.id;
     	      this.inspection = defaults.inspection;
+    	      this.inspectionProfiles = defaults.inspectionProfiles;
     	      this.name = defaults.name;
     	      this.networkFirewallPolicyId = defaults.networkFirewallPolicyId;
     	      this.parentResourceId = defaults.parentResourceId;
@@ -202,6 +217,17 @@ public final class GetNetworkFirewallPolicySecurityRuleResult {
             return this;
         }
         @CustomType.Setter
+        public Builder inspectionProfiles(List<GetNetworkFirewallPolicySecurityRuleInspectionProfile> inspectionProfiles) {
+            if (inspectionProfiles == null) {
+              throw new MissingRequiredPropertyException("GetNetworkFirewallPolicySecurityRuleResult", "inspectionProfiles");
+            }
+            this.inspectionProfiles = inspectionProfiles;
+            return this;
+        }
+        public Builder inspectionProfiles(GetNetworkFirewallPolicySecurityRuleInspectionProfile... inspectionProfiles) {
+            return inspectionProfiles(List.of(inspectionProfiles));
+        }
+        @CustomType.Setter
         public Builder name(String name) {
             if (name == null) {
               throw new MissingRequiredPropertyException("GetNetworkFirewallPolicySecurityRuleResult", "name");
@@ -251,6 +277,7 @@ public final class GetNetworkFirewallPolicySecurityRuleResult {
             _resultValue.description = description;
             _resultValue.id = id;
             _resultValue.inspection = inspection;
+            _resultValue.inspectionProfiles = inspectionProfiles;
             _resultValue.name = name;
             _resultValue.networkFirewallPolicyId = networkFirewallPolicyId;
             _resultValue.parentResourceId = parentResourceId;

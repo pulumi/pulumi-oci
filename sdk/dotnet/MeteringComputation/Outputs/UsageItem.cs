@@ -54,6 +54,10 @@ namespace Pulumi.Oci.MeteringComputation.Outputs
         /// </summary>
         public readonly double? Discount;
         /// <summary>
+        /// The OCID of the billing invoice when the usage is associated with an invoice.
+        /// </summary>
+        public readonly string? InvoiceId;
+        /// <summary>
         /// The forecasted data.
         /// </summary>
         public readonly bool? IsForecast;
@@ -163,6 +167,8 @@ namespace Pulumi.Oci.MeteringComputation.Outputs
 
             double? discount,
 
+            string? invoiceId,
+
             bool? isForecast,
 
             double? listRate,
@@ -215,6 +221,7 @@ namespace Pulumi.Oci.MeteringComputation.Outputs
             ComputedQuantity = computedQuantity;
             Currency = currency;
             Discount = discount;
+            InvoiceId = invoiceId;
             IsForecast = isForecast;
             ListRate = listRate;
             Overage = overage;

@@ -8,6 +8,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.Jms.outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailAddInstallationSiteTaskRequest;
 import com.pulumi.oci.Jms.outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailCryptoTaskRequest;
 import com.pulumi.oci.Jms.outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequest;
+import com.pulumi.oci.Jms.outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest;
 import com.pulumi.oci.Jms.outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequest;
 import com.pulumi.oci.Jms.outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJfrTaskRequest;
 import com.pulumi.oci.Jms.outputs.GetTaskSchedulesTaskScheduleCollectionItemTaskDetailPerformanceTuningTaskRequest;
@@ -35,6 +36,11 @@ public final class GetTaskSchedulesTaskScheduleCollectionItemTaskDetail {
      * 
      */
     private List<GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequest> deployedApplicationMigrationTaskRequests;
+    /**
+     * @return Details of the request to start data export.
+     * 
+     */
+    private List<GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest> exportDataTaskRequests;
     /**
      * @return Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
      * 
@@ -92,6 +98,13 @@ public final class GetTaskSchedulesTaskScheduleCollectionItemTaskDetail {
      */
     public List<GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequest> deployedApplicationMigrationTaskRequests() {
         return this.deployedApplicationMigrationTaskRequests;
+    }
+    /**
+     * @return Details of the request to start data export.
+     * 
+     */
+    public List<GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest> exportDataTaskRequests() {
+        return this.exportDataTaskRequests;
     }
     /**
      * @return Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
@@ -155,6 +168,7 @@ public final class GetTaskSchedulesTaskScheduleCollectionItemTaskDetail {
         private List<GetTaskSchedulesTaskScheduleCollectionItemTaskDetailAddInstallationSiteTaskRequest> addInstallationSiteTaskRequests;
         private List<GetTaskSchedulesTaskScheduleCollectionItemTaskDetailCryptoTaskRequest> cryptoTaskRequests;
         private List<GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequest> deployedApplicationMigrationTaskRequests;
+        private List<GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest> exportDataTaskRequests;
         private List<GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequest> javaMigrationTaskRequests;
         private List<GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJfrTaskRequest> jfrTaskRequests;
         private List<GetTaskSchedulesTaskScheduleCollectionItemTaskDetailPerformanceTuningTaskRequest> performanceTuningTaskRequests;
@@ -168,6 +182,7 @@ public final class GetTaskSchedulesTaskScheduleCollectionItemTaskDetail {
     	      this.addInstallationSiteTaskRequests = defaults.addInstallationSiteTaskRequests;
     	      this.cryptoTaskRequests = defaults.cryptoTaskRequests;
     	      this.deployedApplicationMigrationTaskRequests = defaults.deployedApplicationMigrationTaskRequests;
+    	      this.exportDataTaskRequests = defaults.exportDataTaskRequests;
     	      this.javaMigrationTaskRequests = defaults.javaMigrationTaskRequests;
     	      this.jfrTaskRequests = defaults.jfrTaskRequests;
     	      this.performanceTuningTaskRequests = defaults.performanceTuningTaskRequests;
@@ -209,6 +224,17 @@ public final class GetTaskSchedulesTaskScheduleCollectionItemTaskDetail {
         }
         public Builder deployedApplicationMigrationTaskRequests(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailDeployedApplicationMigrationTaskRequest... deployedApplicationMigrationTaskRequests) {
             return deployedApplicationMigrationTaskRequests(List.of(deployedApplicationMigrationTaskRequests));
+        }
+        @CustomType.Setter
+        public Builder exportDataTaskRequests(List<GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest> exportDataTaskRequests) {
+            if (exportDataTaskRequests == null) {
+              throw new MissingRequiredPropertyException("GetTaskSchedulesTaskScheduleCollectionItemTaskDetail", "exportDataTaskRequests");
+            }
+            this.exportDataTaskRequests = exportDataTaskRequests;
+            return this;
+        }
+        public Builder exportDataTaskRequests(GetTaskSchedulesTaskScheduleCollectionItemTaskDetailExportDataTaskRequest... exportDataTaskRequests) {
+            return exportDataTaskRequests(List.of(exportDataTaskRequests));
         }
         @CustomType.Setter
         public Builder javaMigrationTaskRequests(List<GetTaskSchedulesTaskScheduleCollectionItemTaskDetailJavaMigrationTaskRequest> javaMigrationTaskRequests) {
@@ -289,6 +315,7 @@ public final class GetTaskSchedulesTaskScheduleCollectionItemTaskDetail {
             _resultValue.addInstallationSiteTaskRequests = addInstallationSiteTaskRequests;
             _resultValue.cryptoTaskRequests = cryptoTaskRequests;
             _resultValue.deployedApplicationMigrationTaskRequests = deployedApplicationMigrationTaskRequests;
+            _resultValue.exportDataTaskRequests = exportDataTaskRequests;
             _resultValue.javaMigrationTaskRequests = javaMigrationTaskRequests;
             _resultValue.jfrTaskRequests = jfrTaskRequests;
             _resultValue.performanceTuningTaskRequests = performanceTuningTaskRequests;

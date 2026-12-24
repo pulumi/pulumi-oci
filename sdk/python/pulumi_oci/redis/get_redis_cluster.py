@@ -27,7 +27,7 @@ class GetRedisClusterResult:
     """
     A collection of values returned by getRedisCluster.
     """
-    def __init__(__self__, backup_id=None, cluster_mode=None, cluster_replication_topologies=None, cluster_role=None, compartment_id=None, defined_tags=None, discovery_endpoint_ip_address=None, discovery_fqdn=None, display_name=None, freeform_tags=None, id=None, import_from_object_storage_details=None, lifecycle_details=None, node_collections=None, node_count=None, node_memory_in_gbs=None, nsg_ids=None, oci_cache_config_set_id=None, primary_cluster_id=None, primary_endpoint_ip_address=None, primary_fqdn=None, redis_cluster_id=None, replicas_endpoint_ip_address=None, replicas_fqdn=None, security_attributes=None, shard_count=None, software_version=None, state=None, subnet_id=None, system_tags=None, time_created=None, time_updated=None):
+    def __init__(__self__, backup_id=None, cluster_mode=None, cluster_replication_topologies=None, cluster_role=None, compartment_id=None, defined_tags=None, discovery_endpoint_ip_address=None, discovery_endpoint_ipv6address=None, discovery_fqdn=None, display_name=None, freeform_tags=None, id=None, import_from_object_storage_details=None, lifecycle_details=None, node_collections=None, node_count=None, node_memory_in_gbs=None, nsg_ids=None, oci_cache_config_set_id=None, primary_cluster_id=None, primary_endpoint_ip_address=None, primary_endpoint_ipv6address=None, primary_fqdn=None, redis_cluster_id=None, replicas_endpoint_ip_address=None, replicas_endpoint_ipv6address=None, replicas_fqdn=None, security_attributes=None, shard_count=None, software_version=None, state=None, subnet_id=None, system_tags=None, time_created=None, time_updated=None):
         if backup_id and not isinstance(backup_id, str):
             raise TypeError("Expected argument 'backup_id' to be a str")
         pulumi.set(__self__, "backup_id", backup_id)
@@ -49,6 +49,9 @@ class GetRedisClusterResult:
         if discovery_endpoint_ip_address and not isinstance(discovery_endpoint_ip_address, str):
             raise TypeError("Expected argument 'discovery_endpoint_ip_address' to be a str")
         pulumi.set(__self__, "discovery_endpoint_ip_address", discovery_endpoint_ip_address)
+        if discovery_endpoint_ipv6address and not isinstance(discovery_endpoint_ipv6address, str):
+            raise TypeError("Expected argument 'discovery_endpoint_ipv6address' to be a str")
+        pulumi.set(__self__, "discovery_endpoint_ipv6address", discovery_endpoint_ipv6address)
         if discovery_fqdn and not isinstance(discovery_fqdn, str):
             raise TypeError("Expected argument 'discovery_fqdn' to be a str")
         pulumi.set(__self__, "discovery_fqdn", discovery_fqdn)
@@ -88,6 +91,9 @@ class GetRedisClusterResult:
         if primary_endpoint_ip_address and not isinstance(primary_endpoint_ip_address, str):
             raise TypeError("Expected argument 'primary_endpoint_ip_address' to be a str")
         pulumi.set(__self__, "primary_endpoint_ip_address", primary_endpoint_ip_address)
+        if primary_endpoint_ipv6address and not isinstance(primary_endpoint_ipv6address, str):
+            raise TypeError("Expected argument 'primary_endpoint_ipv6address' to be a str")
+        pulumi.set(__self__, "primary_endpoint_ipv6address", primary_endpoint_ipv6address)
         if primary_fqdn and not isinstance(primary_fqdn, str):
             raise TypeError("Expected argument 'primary_fqdn' to be a str")
         pulumi.set(__self__, "primary_fqdn", primary_fqdn)
@@ -97,6 +103,9 @@ class GetRedisClusterResult:
         if replicas_endpoint_ip_address and not isinstance(replicas_endpoint_ip_address, str):
             raise TypeError("Expected argument 'replicas_endpoint_ip_address' to be a str")
         pulumi.set(__self__, "replicas_endpoint_ip_address", replicas_endpoint_ip_address)
+        if replicas_endpoint_ipv6address and not isinstance(replicas_endpoint_ipv6address, str):
+            raise TypeError("Expected argument 'replicas_endpoint_ipv6address' to be a str")
+        pulumi.set(__self__, "replicas_endpoint_ipv6address", replicas_endpoint_ipv6address)
         if replicas_fqdn and not isinstance(replicas_fqdn, str):
             raise TypeError("Expected argument 'replicas_fqdn' to be a str")
         pulumi.set(__self__, "replicas_fqdn", replicas_fqdn)
@@ -180,6 +189,14 @@ class GetRedisClusterResult:
         The private IP address of the API endpoint for sharded cluster discovery.
         """
         return pulumi.get(self, "discovery_endpoint_ip_address")
+
+    @_builtins.property
+    @pulumi.getter(name="discoveryEndpointIpv6address")
+    def discovery_endpoint_ipv6address(self) -> _builtins.str:
+        """
+        The private IPv6 address of the API endpoint for sharded cluster discovery.
+        """
+        return pulumi.get(self, "discovery_endpoint_ipv6address")
 
     @_builtins.property
     @pulumi.getter(name="discoveryFqdn")
@@ -286,6 +303,14 @@ class GetRedisClusterResult:
         return pulumi.get(self, "primary_endpoint_ip_address")
 
     @_builtins.property
+    @pulumi.getter(name="primaryEndpointIpv6address")
+    def primary_endpoint_ipv6address(self) -> _builtins.str:
+        """
+        The private IPv6 address of the API endpoint for the cluster's primary node.
+        """
+        return pulumi.get(self, "primary_endpoint_ipv6address")
+
+    @_builtins.property
     @pulumi.getter(name="primaryFqdn")
     def primary_fqdn(self) -> _builtins.str:
         """
@@ -305,6 +330,14 @@ class GetRedisClusterResult:
         The private IP address of the API endpoint for the cluster's replica nodes.
         """
         return pulumi.get(self, "replicas_endpoint_ip_address")
+
+    @_builtins.property
+    @pulumi.getter(name="replicasEndpointIpv6address")
+    def replicas_endpoint_ipv6address(self) -> _builtins.str:
+        """
+        The private IPv6 address of the API endpoint for the cluster's replica nodes.
+        """
+        return pulumi.get(self, "replicas_endpoint_ipv6address")
 
     @_builtins.property
     @pulumi.getter(name="replicasFqdn")
@@ -392,6 +425,7 @@ class AwaitableGetRedisClusterResult(GetRedisClusterResult):
             compartment_id=self.compartment_id,
             defined_tags=self.defined_tags,
             discovery_endpoint_ip_address=self.discovery_endpoint_ip_address,
+            discovery_endpoint_ipv6address=self.discovery_endpoint_ipv6address,
             discovery_fqdn=self.discovery_fqdn,
             display_name=self.display_name,
             freeform_tags=self.freeform_tags,
@@ -405,9 +439,11 @@ class AwaitableGetRedisClusterResult(GetRedisClusterResult):
             oci_cache_config_set_id=self.oci_cache_config_set_id,
             primary_cluster_id=self.primary_cluster_id,
             primary_endpoint_ip_address=self.primary_endpoint_ip_address,
+            primary_endpoint_ipv6address=self.primary_endpoint_ipv6address,
             primary_fqdn=self.primary_fqdn,
             redis_cluster_id=self.redis_cluster_id,
             replicas_endpoint_ip_address=self.replicas_endpoint_ip_address,
+            replicas_endpoint_ipv6address=self.replicas_endpoint_ipv6address,
             replicas_fqdn=self.replicas_fqdn,
             security_attributes=self.security_attributes,
             shard_count=self.shard_count,
@@ -451,6 +487,7 @@ def get_redis_cluster(redis_cluster_id: Optional[_builtins.str] = None,
         compartment_id=pulumi.get(__ret__, 'compartment_id'),
         defined_tags=pulumi.get(__ret__, 'defined_tags'),
         discovery_endpoint_ip_address=pulumi.get(__ret__, 'discovery_endpoint_ip_address'),
+        discovery_endpoint_ipv6address=pulumi.get(__ret__, 'discovery_endpoint_ipv6address'),
         discovery_fqdn=pulumi.get(__ret__, 'discovery_fqdn'),
         display_name=pulumi.get(__ret__, 'display_name'),
         freeform_tags=pulumi.get(__ret__, 'freeform_tags'),
@@ -464,9 +501,11 @@ def get_redis_cluster(redis_cluster_id: Optional[_builtins.str] = None,
         oci_cache_config_set_id=pulumi.get(__ret__, 'oci_cache_config_set_id'),
         primary_cluster_id=pulumi.get(__ret__, 'primary_cluster_id'),
         primary_endpoint_ip_address=pulumi.get(__ret__, 'primary_endpoint_ip_address'),
+        primary_endpoint_ipv6address=pulumi.get(__ret__, 'primary_endpoint_ipv6address'),
         primary_fqdn=pulumi.get(__ret__, 'primary_fqdn'),
         redis_cluster_id=pulumi.get(__ret__, 'redis_cluster_id'),
         replicas_endpoint_ip_address=pulumi.get(__ret__, 'replicas_endpoint_ip_address'),
+        replicas_endpoint_ipv6address=pulumi.get(__ret__, 'replicas_endpoint_ipv6address'),
         replicas_fqdn=pulumi.get(__ret__, 'replicas_fqdn'),
         security_attributes=pulumi.get(__ret__, 'security_attributes'),
         shard_count=pulumi.get(__ret__, 'shard_count'),
@@ -507,6 +546,7 @@ def get_redis_cluster_output(redis_cluster_id: pulumi.Input[Optional[_builtins.s
         compartment_id=pulumi.get(__response__, 'compartment_id'),
         defined_tags=pulumi.get(__response__, 'defined_tags'),
         discovery_endpoint_ip_address=pulumi.get(__response__, 'discovery_endpoint_ip_address'),
+        discovery_endpoint_ipv6address=pulumi.get(__response__, 'discovery_endpoint_ipv6address'),
         discovery_fqdn=pulumi.get(__response__, 'discovery_fqdn'),
         display_name=pulumi.get(__response__, 'display_name'),
         freeform_tags=pulumi.get(__response__, 'freeform_tags'),
@@ -520,9 +560,11 @@ def get_redis_cluster_output(redis_cluster_id: pulumi.Input[Optional[_builtins.s
         oci_cache_config_set_id=pulumi.get(__response__, 'oci_cache_config_set_id'),
         primary_cluster_id=pulumi.get(__response__, 'primary_cluster_id'),
         primary_endpoint_ip_address=pulumi.get(__response__, 'primary_endpoint_ip_address'),
+        primary_endpoint_ipv6address=pulumi.get(__response__, 'primary_endpoint_ipv6address'),
         primary_fqdn=pulumi.get(__response__, 'primary_fqdn'),
         redis_cluster_id=pulumi.get(__response__, 'redis_cluster_id'),
         replicas_endpoint_ip_address=pulumi.get(__response__, 'replicas_endpoint_ip_address'),
+        replicas_endpoint_ipv6address=pulumi.get(__response__, 'replicas_endpoint_ipv6address'),
         replicas_fqdn=pulumi.get(__response__, 'replicas_fqdn'),
         security_attributes=pulumi.get(__response__, 'security_attributes'),
         shard_count=pulumi.get(__response__, 'shard_count'),

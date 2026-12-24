@@ -22,6 +22,11 @@ namespace Pulumi.Oci.Oci.Outputs
         /// AI Data Platform Details if aidataplatform is included in services.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemAidataplatformResult> Aidataplatforms;
+        public readonly string ArchiveBucketInstanceId;
+        /// <summary>
+        /// Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemCacheResult> Caches;
         /// <summary>
         /// The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment in which to list resources.
         /// </summary>
@@ -31,6 +36,10 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemDataflowResult> Dataflows;
         /// <summary>
+        /// DataIntegration Details if DataIntegration is included in services.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemDataintegrationResult> Dataintegrations;
+        /// <summary>
         /// Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
         /// </summary>
         public readonly ImmutableDictionary<string, string> DefinedTags;
@@ -39,6 +48,10 @@ namespace Pulumi.Oci.Oci.Outputs
         /// A filter to return only resources that match the given display name exactly.
         /// </summary>
         public readonly string DisplayName;
+        /// <summary>
+        /// Enterprise AI application details if enterpriseai is included in services.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemEnterpriseaiResult> Enterpriseais;
         /// <summary>
         /// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
         /// </summary>
@@ -60,6 +73,10 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly string LifecycleDetails;
         /// <summary>
+        /// Managed Kafka cluster details if managedkafka is included in the services.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemManagedkafkaResult> Managedkafkas;
+        /// <summary>
         /// email id to which the stack notifications would be sent.
         /// </summary>
         public readonly string NotificationEmail;
@@ -75,6 +92,15 @@ namespace Pulumi.Oci.Oci.Outputs
         /// OMK Details if omk is included in services.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemOmkResult> Omks;
+        /// <summary>
+        /// OpenSearch cluster details if opensearch is included in services.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemOpensearchResult> Opensearches;
+        /// <summary>
+        /// PostgreSql DB System details if postgresql is included in the services.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemPostgresqlResult> Postgresqls;
+        public readonly int RetryTrigger;
         /// <summary>
         /// Details of the service onboarded for the data intelligence stack.
         /// </summary>
@@ -92,7 +118,7 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly string State;
         /// <summary>
-        /// The OCID of the subnet of the GGCS deployment's private endpoint.
+        /// OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         /// </summary>
         public readonly string SubnetId;
         /// <summary>
@@ -116,15 +142,23 @@ namespace Pulumi.Oci.Oci.Outputs
 
             ImmutableArray<Outputs.GetDifStacksStackCollectionItemAidataplatformResult> aidataplatforms,
 
+            string archiveBucketInstanceId,
+
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemCacheResult> caches,
+
             string compartmentId,
 
             ImmutableArray<Outputs.GetDifStacksStackCollectionItemDataflowResult> dataflows,
+
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemDataintegrationResult> dataintegrations,
 
             ImmutableDictionary<string, string> definedTags,
 
             int deployArtifactsTrigger,
 
             string displayName,
+
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemEnterpriseaiResult> enterpriseais,
 
             ImmutableDictionary<string, string> freeformTags,
 
@@ -136,6 +170,8 @@ namespace Pulumi.Oci.Oci.Outputs
 
             string lifecycleDetails,
 
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemManagedkafkaResult> managedkafkas,
+
             string notificationEmail,
 
             ImmutableArray<Outputs.GetDifStacksStackCollectionItemObjectstorageResult> objectstorages,
@@ -143,6 +179,12 @@ namespace Pulumi.Oci.Oci.Outputs
             ImmutableArray<Outputs.GetDifStacksStackCollectionItemOkeResult> okes,
 
             ImmutableArray<Outputs.GetDifStacksStackCollectionItemOmkResult> omks,
+
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemOpensearchResult> opensearches,
+
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemPostgresqlResult> postgresqls,
+
+            int retryTrigger,
 
             ImmutableArray<Outputs.GetDifStacksStackCollectionItemServiceDetailResult> serviceDetails,
 
@@ -163,20 +205,28 @@ namespace Pulumi.Oci.Oci.Outputs
             Adbs = adbs;
             AddServiceTrigger = addServiceTrigger;
             Aidataplatforms = aidataplatforms;
+            ArchiveBucketInstanceId = archiveBucketInstanceId;
+            Caches = caches;
             CompartmentId = compartmentId;
             Dataflows = dataflows;
+            Dataintegrations = dataintegrations;
             DefinedTags = definedTags;
             DeployArtifactsTrigger = deployArtifactsTrigger;
             DisplayName = displayName;
+            Enterpriseais = enterpriseais;
             FreeformTags = freeformTags;
             Genais = genais;
             Ggcs = ggcs;
             Id = id;
             LifecycleDetails = lifecycleDetails;
+            Managedkafkas = managedkafkas;
             NotificationEmail = notificationEmail;
             Objectstorages = objectstorages;
             Okes = okes;
             Omks = omks;
+            Opensearches = opensearches;
+            Postgresqls = postgresqls;
+            RetryTrigger = retryTrigger;
             ServiceDetails = serviceDetails;
             Services = services;
             StackTemplates = stackTemplates;

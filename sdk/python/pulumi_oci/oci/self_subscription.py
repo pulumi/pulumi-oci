@@ -578,20 +578,20 @@ class SelfSubscription(pulumi.CustomResource):
             seller_id=test_seller["id"],
             subscription_details={
                 "billing_details": [{
-                    "billingModel": subscription_subscription_details_billing_details_billing_model,
+                    "billing_model": subscription_subscription_details_billing_details_billing_model,
                     "meters": [{
                         "name": subscription_subscription_details_billing_details_meters_name,
-                        "rateAllocation": subscription_subscription_details_billing_details_meters_rate_allocation,
-                        "extendedMetadatas": [{
+                        "rate_allocation": subscription_subscription_details_billing_details_meters_rate_allocation,
+                        "extended_metadatas": [{
                             "key": subscription_subscription_details_billing_details_meters_extended_metadata_key,
                             "value": subscription_subscription_details_billing_details_meters_extended_metadata_value,
                         }],
                     }],
-                    "metricType": subscription_subscription_details_billing_details_metric_type,
-                    "pricingPlanKey": subscription_subscription_details_billing_details_pricing_plan_key,
-                    "rateAllocation": subscription_subscription_details_billing_details_rate_allocation,
+                    "metric_type": subscription_subscription_details_billing_details_metric_type,
+                    "pricing_plan_key": subscription_subscription_details_billing_details_pricing_plan_key,
+                    "rate_allocation": subscription_subscription_details_billing_details_rate_allocation,
                     "sku": subscription_subscription_details_billing_details_sku,
-                    "hasGovSku": subscription_subscription_details_billing_details_has_gov_sku,
+                    "has_gov_sku": subscription_subscription_details_billing_details_has_gov_sku,
                 }],
                 "partner_registration_url": subscription_subscription_details_partner_registration_url,
                 "pricing_plan": {
@@ -691,20 +691,20 @@ class SelfSubscription(pulumi.CustomResource):
             seller_id=test_seller["id"],
             subscription_details={
                 "billing_details": [{
-                    "billingModel": subscription_subscription_details_billing_details_billing_model,
+                    "billing_model": subscription_subscription_details_billing_details_billing_model,
                     "meters": [{
                         "name": subscription_subscription_details_billing_details_meters_name,
-                        "rateAllocation": subscription_subscription_details_billing_details_meters_rate_allocation,
-                        "extendedMetadatas": [{
+                        "rate_allocation": subscription_subscription_details_billing_details_meters_rate_allocation,
+                        "extended_metadatas": [{
                             "key": subscription_subscription_details_billing_details_meters_extended_metadata_key,
                             "value": subscription_subscription_details_billing_details_meters_extended_metadata_value,
                         }],
                     }],
-                    "metricType": subscription_subscription_details_billing_details_metric_type,
-                    "pricingPlanKey": subscription_subscription_details_billing_details_pricing_plan_key,
-                    "rateAllocation": subscription_subscription_details_billing_details_rate_allocation,
+                    "metric_type": subscription_subscription_details_billing_details_metric_type,
+                    "pricing_plan_key": subscription_subscription_details_billing_details_pricing_plan_key,
+                    "rate_allocation": subscription_subscription_details_billing_details_rate_allocation,
                     "sku": subscription_subscription_details_billing_details_sku,
-                    "hasGovSku": subscription_subscription_details_billing_details_has_gov_sku,
+                    "has_gov_sku": subscription_subscription_details_billing_details_has_gov_sku,
                 }],
                 "partner_registration_url": subscription_subscription_details_partner_registration_url,
                 "pricing_plan": {

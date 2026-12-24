@@ -18,6 +18,10 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly string? AutoTiering;
         /// <summary>
+        /// Details of the bring your own object-storage bucket.
+        /// </summary>
+        public readonly Outputs.DifStackObjectstorageExternalDataLake? ExternalDataLake;
+        /// <summary>
         /// (Updatable) Id for Object Storage instance to be provisioned.
         /// </summary>
         public readonly string InstanceId;
@@ -34,6 +38,8 @@ namespace Pulumi.Oci.Oci.Outputs
         private DifStackObjectstorage(
             string? autoTiering,
 
+            Outputs.DifStackObjectstorageExternalDataLake? externalDataLake,
+
             string instanceId,
 
             string objectVersioning,
@@ -41,6 +47,7 @@ namespace Pulumi.Oci.Oci.Outputs
             string storageTier)
         {
             AutoTiering = autoTiering;
+            ExternalDataLake = externalDataLake;
             InstanceId = instanceId;
             ObjectVersioning = objectVersioning;
             StorageTier = storageTier;

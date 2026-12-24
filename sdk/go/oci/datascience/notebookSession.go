@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -26,7 +26,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/datascience"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/datascience"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -66,6 +66,19 @@ import (
 //						Ocpus:       pulumi.Any(notebookSessionNotebookSessionConfigurationDetailsNotebookSessionShapeConfigDetailsOcpus),
 //					},
 //					PrivateEndpointId: pulumi.Any(testPrivateEndpoint.Id),
+//				},
+//				NotebookSessionIngressConfigDetails: &datascience.NotebookSessionNotebookSessionIngressConfigDetailsArgs{
+//					PortMappings: datascience.NotebookSessionNotebookSessionIngressConfigDetailsPortMappingArray{
+//						&datascience.NotebookSessionNotebookSessionIngressConfigDetailsPortMappingArgs{
+//							Port:  pulumi.Any(notebookSessionNotebookSessionIngressConfigDetailsPortMappingsPort),
+//							Route: pulumi.Any(notebookSessionNotebookSessionIngressConfigDetailsPortMappingsRoute),
+//						},
+//					},
+//					SshUsers: datascience.NotebookSessionNotebookSessionIngressConfigDetailsSshUserArray{
+//						&datascience.NotebookSessionNotebookSessionIngressConfigDetailsSshUserArgs{
+//							PubKey: pulumi.Any(notebookSessionNotebookSessionIngressConfigDetailsSshUsersPubKey),
+//						},
+//					},
 //				},
 //				NotebookSessionRuntimeConfigDetails: &datascience.NotebookSessionNotebookSessionRuntimeConfigDetailsArgs{
 //					CustomEnvironmentVariables: pulumi.Any(notebookSessionNotebookSessionRuntimeConfigDetailsCustomEnvironmentVariables),
@@ -125,6 +138,8 @@ type NotebookSession struct {
 	NotebookSessionConfigDetails NotebookSessionNotebookSessionConfigDetailsOutput `pulumi:"notebookSessionConfigDetails"`
 	// (Updatable) Details for the notebook session configuration.
 	NotebookSessionConfigurationDetails NotebookSessionNotebookSessionConfigurationDetailsOutput `pulumi:"notebookSessionConfigurationDetails"`
+	// (Updatable) Notebook Session Ingress configuration details.
+	NotebookSessionIngressConfigDetails NotebookSessionNotebookSessionIngressConfigDetailsOutput `pulumi:"notebookSessionIngressConfigDetails"`
 	// (Updatable) Notebook Session runtime configuration details.
 	NotebookSessionRuntimeConfigDetails NotebookSessionNotebookSessionRuntimeConfigDetailsOutput `pulumi:"notebookSessionRuntimeConfigDetails"`
 	// (Updatable) Collection of NotebookSessionStorageMountConfigurationDetails.
@@ -194,6 +209,8 @@ type notebookSessionState struct {
 	NotebookSessionConfigDetails *NotebookSessionNotebookSessionConfigDetails `pulumi:"notebookSessionConfigDetails"`
 	// (Updatable) Details for the notebook session configuration.
 	NotebookSessionConfigurationDetails *NotebookSessionNotebookSessionConfigurationDetails `pulumi:"notebookSessionConfigurationDetails"`
+	// (Updatable) Notebook Session Ingress configuration details.
+	NotebookSessionIngressConfigDetails *NotebookSessionNotebookSessionIngressConfigDetails `pulumi:"notebookSessionIngressConfigDetails"`
 	// (Updatable) Notebook Session runtime configuration details.
 	NotebookSessionRuntimeConfigDetails *NotebookSessionNotebookSessionRuntimeConfigDetails `pulumi:"notebookSessionRuntimeConfigDetails"`
 	// (Updatable) Collection of NotebookSessionStorageMountConfigurationDetails.
@@ -228,6 +245,8 @@ type NotebookSessionState struct {
 	NotebookSessionConfigDetails NotebookSessionNotebookSessionConfigDetailsPtrInput
 	// (Updatable) Details for the notebook session configuration.
 	NotebookSessionConfigurationDetails NotebookSessionNotebookSessionConfigurationDetailsPtrInput
+	// (Updatable) Notebook Session Ingress configuration details.
+	NotebookSessionIngressConfigDetails NotebookSessionNotebookSessionIngressConfigDetailsPtrInput
 	// (Updatable) Notebook Session runtime configuration details.
 	NotebookSessionRuntimeConfigDetails NotebookSessionNotebookSessionRuntimeConfigDetailsPtrInput
 	// (Updatable) Collection of NotebookSessionStorageMountConfigurationDetails.
@@ -268,6 +287,8 @@ type notebookSessionArgs struct {
 	NotebookSessionConfigDetails *NotebookSessionNotebookSessionConfigDetails `pulumi:"notebookSessionConfigDetails"`
 	// (Updatable) Details for the notebook session configuration.
 	NotebookSessionConfigurationDetails *NotebookSessionNotebookSessionConfigurationDetails `pulumi:"notebookSessionConfigurationDetails"`
+	// (Updatable) Notebook Session Ingress configuration details.
+	NotebookSessionIngressConfigDetails *NotebookSessionNotebookSessionIngressConfigDetails `pulumi:"notebookSessionIngressConfigDetails"`
 	// (Updatable) Notebook Session runtime configuration details.
 	NotebookSessionRuntimeConfigDetails *NotebookSessionNotebookSessionRuntimeConfigDetails `pulumi:"notebookSessionRuntimeConfigDetails"`
 	// (Updatable) Collection of NotebookSessionStorageMountConfigurationDetails.
@@ -295,6 +316,8 @@ type NotebookSessionArgs struct {
 	NotebookSessionConfigDetails NotebookSessionNotebookSessionConfigDetailsPtrInput
 	// (Updatable) Details for the notebook session configuration.
 	NotebookSessionConfigurationDetails NotebookSessionNotebookSessionConfigurationDetailsPtrInput
+	// (Updatable) Notebook Session Ingress configuration details.
+	NotebookSessionIngressConfigDetails NotebookSessionNotebookSessionIngressConfigDetailsPtrInput
 	// (Updatable) Notebook Session runtime configuration details.
 	NotebookSessionRuntimeConfigDetails NotebookSessionNotebookSessionRuntimeConfigDetailsPtrInput
 	// (Updatable) Collection of NotebookSessionStorageMountConfigurationDetails.
@@ -437,6 +460,13 @@ func (o NotebookSessionOutput) NotebookSessionConfigurationDetails() NotebookSes
 	return o.ApplyT(func(v *NotebookSession) NotebookSessionNotebookSessionConfigurationDetailsOutput {
 		return v.NotebookSessionConfigurationDetails
 	}).(NotebookSessionNotebookSessionConfigurationDetailsOutput)
+}
+
+// (Updatable) Notebook Session Ingress configuration details.
+func (o NotebookSessionOutput) NotebookSessionIngressConfigDetails() NotebookSessionNotebookSessionIngressConfigDetailsOutput {
+	return o.ApplyT(func(v *NotebookSession) NotebookSessionNotebookSessionIngressConfigDetailsOutput {
+		return v.NotebookSessionIngressConfigDetails
+	}).(NotebookSessionNotebookSessionIngressConfigDetailsOutput)
 }
 
 // (Updatable) Notebook Session runtime configuration details.

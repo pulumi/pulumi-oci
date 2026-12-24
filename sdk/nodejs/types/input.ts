@@ -6831,120 +6831,6 @@ export namespace Budget {
 }
 
 export namespace CapacityManagement {
-    export interface GetInternalNamespaceOccOverviewsFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalNamespaceOccOverviewsFilterArgs {
-        name: pulumi.Input<string>;
-        regex?: pulumi.Input<boolean | undefined>;
-        values: pulumi.Input<pulumi.Input<string>[]>;
-    }
-
-    export interface GetInternalOccAvailabilityCatalogsFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccAvailabilityCatalogsFilterArgs {
-        name: pulumi.Input<string>;
-        regex?: pulumi.Input<boolean | undefined>;
-        values: pulumi.Input<pulumi.Input<string>[]>;
-    }
-
-    export interface GetInternalOccHandoverResourceBlockDetailsFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccHandoverResourceBlockDetailsFilterArgs {
-        name: pulumi.Input<string>;
-        regex?: pulumi.Input<boolean | undefined>;
-        values: pulumi.Input<pulumi.Input<string>[]>;
-    }
-
-    export interface GetInternalOccHandoverResourceBlocksFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccHandoverResourceBlocksFilterArgs {
-        name: pulumi.Input<string>;
-        regex?: pulumi.Input<boolean | undefined>;
-        values: pulumi.Input<pulumi.Input<string>[]>;
-    }
-
-    export interface GetInternalOccmDemandSignalCatalogResourcesFilter {
-        /**
-         * A query parameter to filter the list of demand signal catalog resource based on the resource name.
-         */
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccmDemandSignalCatalogResourcesFilterArgs {
-        /**
-         * A query parameter to filter the list of demand signal catalog resource based on the resource name.
-         */
-        name: pulumi.Input<string>;
-        regex?: pulumi.Input<boolean | undefined>;
-        values: pulumi.Input<pulumi.Input<string>[]>;
-    }
-
-    export interface GetInternalOccmDemandSignalCatalogsFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccmDemandSignalCatalogsFilterArgs {
-        name: pulumi.Input<string>;
-        regex?: pulumi.Input<boolean | undefined>;
-        values: pulumi.Input<pulumi.Input<string>[]>;
-    }
-
-    export interface GetInternalOccmDemandSignalDeliveriesFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccmDemandSignalDeliveriesFilterArgs {
-        name: pulumi.Input<string>;
-        regex?: pulumi.Input<boolean | undefined>;
-        values: pulumi.Input<pulumi.Input<string>[]>;
-    }
-
-    export interface GetInternalOccmDemandSignalItemsFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccmDemandSignalItemsFilterArgs {
-        name: pulumi.Input<string>;
-        regex?: pulumi.Input<boolean | undefined>;
-        values: pulumi.Input<pulumi.Input<string>[]>;
-    }
-
-    export interface GetInternalOccmDemandSignalsFilter {
-        name: string;
-        regex?: boolean;
-        values: string[];
-    }
-
-    export interface GetInternalOccmDemandSignalsFilterArgs {
-        name: pulumi.Input<string>;
-        regex?: pulumi.Input<boolean | undefined>;
-        values: pulumi.Input<pulumi.Input<string>[]>;
-    }
-
     export interface GetNamespaceOccOverviewsFilter {
         name: string;
         regex?: boolean;
@@ -7029,6 +6915,18 @@ export namespace CapacityManagement {
         values: pulumi.Input<pulumi.Input<string>[]>;
     }
 
+    export interface GetOccmCapacityMoveRequestsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetOccmCapacityMoveRequestsFilterArgs {
+        name: pulumi.Input<string>;
+        regex?: pulumi.Input<boolean | undefined>;
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
     export interface GetOccmDemandSignalCatalogResourcesFilter {
         /**
          * A query parameter to filter the list of demand signal catalog resource based on the resource name.
@@ -7059,6 +6957,54 @@ export namespace CapacityManagement {
         values: pulumi.Input<pulumi.Input<string>[]>;
     }
 
+    export interface GetOccmDemandSignalDeliveryFulfillmentsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetOccmDemandSignalDeliveryFulfillmentsFilterArgs {
+        name: pulumi.Input<string>;
+        regex?: pulumi.Input<boolean | undefined>;
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArgs {
+        name: pulumi.Input<string>;
+        regex?: pulumi.Input<boolean | undefined>;
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface GetOccmDemandSignalDeliveryResourcesFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetOccmDemandSignalDeliveryResourcesFilterArgs {
+        name: pulumi.Input<string>;
+        regex?: pulumi.Input<boolean | undefined>;
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface GetOccmDemandSignalItemFulfillmentsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetOccmDemandSignalItemFulfillmentsFilterArgs {
+        name: pulumi.Input<string>;
+        regex?: pulumi.Input<boolean | undefined>;
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
     export interface GetOccmDemandSignalItemsFilter {
         name: string;
         regex?: boolean;
@@ -7066,6 +7012,18 @@ export namespace CapacityManagement {
     }
 
     export interface GetOccmDemandSignalItemsFilterArgs {
+        name: pulumi.Input<string>;
+        regex?: pulumi.Input<boolean | undefined>;
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface GetOccmDemandSignalNotificationConfsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetOccmDemandSignalNotificationConfsFilterArgs {
         name: pulumi.Input<string>;
         regex?: pulumi.Input<boolean | undefined>;
         values: pulumi.Input<pulumi.Input<string>[]>;
@@ -12760,7 +12718,7 @@ export namespace ContainerEngine {
          */
         serviceLbConfig?: pulumi.Input<inputs.ContainerEngine.ClusterOptionsServiceLbConfig | undefined>;
         /**
-         * The OCIDs of the subnets used for Kubernetes services load balancers.
+         * The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
          */
         serviceLbSubnetIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
@@ -12883,6 +12841,21 @@ export namespace ContainerEngine {
          * (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
          */
         freeformTags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * (Updatable) Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+         */
+        loadBalancerSubnetSets?: pulumi.Input<pulumi.Input<inputs.ContainerEngine.ClusterOptionsServiceLbConfigLoadBalancerSubnetSet>[] | undefined>;
+    }
+
+    export interface ClusterOptionsServiceLbConfigLoadBalancerSubnetSet {
+        /**
+         * (Updatable) The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+         */
+        subnetIds: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * (Updatable) The frontend visibility for Services that use this subnet selection.
+         */
+        visibility: pulumi.Input<string>;
     }
 
     export interface ContainerInstanceContainer {
@@ -30107,6 +30080,39 @@ export namespace DataScience {
          * (Updatable) The total number of OCPUs available to the notebook session instance.
          */
         ocpus?: pulumi.Input<number | undefined>;
+    }
+
+    export interface NotebookSessionNotebookSessionIngressConfigDetails {
+        /**
+         * (Updatable) This is a collection of port mapping pairs, where the route represents a URI path prefix, and the port specifies the corresponding port. For example, a PortMapping entity like, { "route": "/exampleRoute", "port": 9999 }  If a customer attempts to access /exampleRoute/{xyz}, the traffic will be routed to port 9999, equivalent to request host:9999/{xyz}. Constraints: Key: Must be a valid URI path and cannot exceed 128 characters in length. Value: Must be within the valid port range. Maximum accepted key-value pairs is 5.
+         */
+        portMappings?: pulumi.Input<pulumi.Input<inputs.DataScience.NotebookSessionNotebookSessionIngressConfigDetailsPortMapping>[] | undefined>;
+        /**
+         * (Updatable) This is a list of SSH users allowed to access the Notebook session. Each entry includes the user's OCID and their full public key in OpenSSH format. For example, an object like, { "userId": "ocid1.user.oc1..exampleuniqueID", "pubKey": "ssh-rsa AAAAB3NzaC1yc2EA...== user"}  Constraints:
+         * * userId: Must be a string of a valid user ocid.
+         * * pubKey : Must be a full public key in OpenSSH format
+         * * userTenancy: Optional value supplied if the user belongs to a tenancy other than the notebook. Must be a string of a valid tenancy ocid.
+         * * Maximum accepted entities is 10.
+         */
+        sshUsers?: pulumi.Input<pulumi.Input<inputs.DataScience.NotebookSessionNotebookSessionIngressConfigDetailsSshUser>[] | undefined>;
+    }
+
+    export interface NotebookSessionNotebookSessionIngressConfigDetailsPortMapping {
+        /**
+         * (Updatable) Port to be exposed on the Notebook container. Should be an integer value between 1024-65535.
+         */
+        port: pulumi.Input<number>;
+        /**
+         * (Updatable) The URI path prefix. Must be a valid URI path and cannot exceed 128 characters in length.
+         */
+        route: pulumi.Input<string>;
+    }
+
+    export interface NotebookSessionNotebookSessionIngressConfigDetailsSshUser {
+        /**
+         * (Updatable) The full public key associated with the user. Must be a full public key in OpenSSH format
+         */
+        pubKey: pulumi.Input<string>;
     }
 
     export interface NotebookSessionNotebookSessionRuntimeConfigDetails {
@@ -52305,6 +52311,10 @@ export namespace FleetSoftwareUpdate {
 
     export interface FsuCollectionComponentFleetDiscoveryFilter {
         /**
+         * Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+         */
+        customExadataReleases?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
          * Type of resource to match in the discovery.
          */
         entityType?: pulumi.Input<string | undefined>;
@@ -52377,6 +52387,10 @@ export namespace FleetSoftwareUpdate {
     }
 
     export interface FsuCollectionFleetDiscoveryFilter {
+        /**
+         * Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+         */
+        customExadataReleases?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
          * Type of resource to match in the discovery.
          */
@@ -52651,6 +52665,18 @@ export namespace FleetSoftwareUpdate {
         /**
          * Name of the patching issue.
          */
+        name: pulumi.Input<string>;
+        regex?: pulumi.Input<boolean | undefined>;
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface GetReleaseVersionsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetReleaseVersionsFilterArgs {
         name: pulumi.Input<string>;
         regex?: pulumi.Input<boolean | undefined>;
         values: pulumi.Input<pulumi.Input<string>[]>;
@@ -85144,7 +85170,7 @@ export namespace Jms {
          */
         globalLoggingLevel?: pulumi.Input<string | undefined>;
         /**
-         * (Updatable) test
+         * (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
          */
         minimumKeySizeSettings?: pulumi.Input<inputs.Jms.FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettings | undefined>;
         /**
@@ -85169,13 +85195,13 @@ export namespace Jms {
         /**
          * (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
          * * Changing minimum key length for RSA signed jars
-         * * Changing minimum key length for EC
          * * Changing minimum key length for DSA
          */
         jars?: pulumi.Input<pulumi.Input<inputs.Jms.FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsJar>[] | undefined>;
         /**
          * (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
          * * Changing minimum key length for Diffie-Hellman
+         * * Changing minimum key length for EC
          */
         tls?: pulumi.Input<pulumi.Input<inputs.Jms.FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsTl>[] | undefined>;
     }
@@ -85304,6 +85330,33 @@ export namespace Jms {
          * (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the log.
          */
         logId: pulumi.Input<string>;
+    }
+
+    export interface FleetLabelRuleSet {
+        /**
+         * (Updatable) The rules that must be satisfied within the rule set.
+         */
+        rules: pulumi.Input<pulumi.Input<inputs.Jms.FleetLabelRuleSetRule>[]>;
+    }
+
+    export interface FleetLabelRuleSetRule {
+        /**
+         * (Updatable) The application attribute used by the rule.
+         */
+        attribute: pulumi.Input<string>;
+        /**
+         * (Updatable) The operator used by the rule. `GLOB` supports the following wildcards:
+         * * `*` matches one or more characters.
+         * * `?` matches exactly one character.
+         */
+        operator: pulumi.Input<string>;
+        /**
+         * (Updatable) The value compared by the rule.
+         *
+         * ** IMPORTANT **
+         * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+         */
+        value: pulumi.Input<string>;
     }
 
     export interface FleetOperationLog {
@@ -85435,6 +85488,18 @@ export namespace Jms {
     }
 
     export interface GetFleetJavaMigrationAnalysisResultsFilterArgs {
+        name: pulumi.Input<string>;
+        regex?: pulumi.Input<boolean | undefined>;
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface GetFleetLabelsFilter {
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetFleetLabelsFilterArgs {
         name: pulumi.Input<string>;
         regex?: pulumi.Input<boolean | undefined>;
         values: pulumi.Input<pulumi.Input<string>[]>;
@@ -85793,6 +85858,10 @@ export namespace Jms {
          */
         deployedApplicationMigrationTaskRequest?: pulumi.Input<inputs.Jms.TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequest | undefined>;
         /**
+         * (Updatable) Details of the request to start data export.
+         */
+        exportDataTaskRequest?: pulumi.Input<inputs.Jms.TaskScheduleTaskDetailsExportDataTaskRequest | undefined>;
+        /**
          * (Updatable) Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
          */
         javaMigrationTaskRequest?: pulumi.Input<inputs.Jms.TaskScheduleTaskDetailsJavaMigrationTaskRequest | undefined>;
@@ -85933,6 +86002,96 @@ export namespace Jms {
          * (Updatable) The JDK version against which the migration analyses was performed to identify effort required to move from source JDK.
          */
         targetJdkVersion?: pulumi.Input<string | undefined>;
+    }
+
+    export interface TaskScheduleTaskDetailsExportDataTaskRequest {
+        /**
+         * (Updatable) The name of the scheduled data export.
+         */
+        displayName?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Filters applied when exporting data
+         */
+        exportDataFilters?: pulumi.Input<inputs.Jms.TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters | undefined>;
+        /**
+         * (Updatable) The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+         */
+        exportDuration?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Resource to export data associated from the fleets.
+         */
+        exportResources?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Acknowledgement for cross region target bucket configuration.
+         */
+        isCrossRegionAcknowledged?: pulumi.Input<boolean | undefined>;
+        /**
+         * (Updatable) The name of the bucket where data will be exported.
+         */
+        targetBucketName?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) The namespace of the bucket where data will be exported.
+         */
+        targetBucketNamespace?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) The id of the region of the target bucket.
+         */
+        targetBucketRegion?: pulumi.Input<string | undefined>;
+    }
+
+    export interface TaskScheduleTaskDetailsExportDataTaskRequestExportDataFilters {
+        /**
+         * (Updatable) List of application labels to filter by exact match
+         */
+        applicationLabels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) List of application names to filter by partial match
+         */
+        applicationNameContains?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) List of application names to filter by exact match
+         */
+        applicationNameEqualTos?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+         */
+        cvssScoreGreaterThan?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+         */
+        cvssScoreLessThan?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) List of Java major versions to filter by
+         */
+        javaMajorVersions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) List of Java vendors to filter by
+         */
+        javaVendors?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) List of Java versions to filter by
+         */
+        javaVersions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) List of library names to filter by partial match
+         */
+        libraryNameContains?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) List of library names to filter by exact match
+         */
+        libraryNameEqualTos?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) The security statuses of the Java Runtime
+         */
+        securityStatuses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) List of vulnerability keys to filter by partial match
+         */
+        vulnerabilityKeyContains?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) List of vulnerability keys to filter by exact match
+         */
+        vulnerabilityKeyEqualTos?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
     export interface TaskScheduleTaskDetailsJavaMigrationTaskRequest {
@@ -90683,6 +90842,24 @@ export namespace MeteringComputation {
         value?: pulumi.Input<string | undefined>;
     }
 
+    export interface ScheduleOutputOptions {
+        /**
+         * (Updatable) Optional settings that apply when outputFileFormat is CSV.
+         */
+        csv?: pulumi.Input<inputs.MeteringComputation.ScheduleOutputOptionsCsv | undefined>;
+    }
+
+    export interface ScheduleOutputOptionsCsv {
+        /**
+         * (Updatable) Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+         */
+        rowCount?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) Whether the CSV output is split into multiple files.
+         */
+        shouldSplitFiles?: pulumi.Input<boolean | undefined>;
+    }
+
     export interface ScheduleQueryProperties {
         /**
          * The depth level of the compartment.
@@ -90701,7 +90878,7 @@ export namespace MeteringComputation {
          */
         granularity: pulumi.Input<string>;
         /**
-         * Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+         * Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
          */
         groupBies?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
@@ -90751,11 +90928,11 @@ export namespace MeteringComputation {
 
     export interface ScheduleResultLocation {
         /**
-         * (Updatable) The bucket name where usage or cost CSVs will be uploaded.
+         * (Updatable) The name of the bucket where generated report files are uploaded.
          */
         bucket: pulumi.Input<string>;
         /**
-         * (Updatable) Defines the type of location where the usage or cost CSVs will be stored.
+         * (Updatable) The type of destination where generated report files are stored.
          */
         locationType: pulumi.Input<string>;
         /**
@@ -90936,7 +91113,7 @@ export namespace MeteringComputation {
          */
         granularity?: pulumi.Input<string | undefined>;
         /**
-         * (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+         * (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
          */
         groupBies?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
@@ -91051,6 +91228,10 @@ export namespace MeteringComputation {
          * The discretionary discount applied to the SKU.
          */
         discount?: pulumi.Input<number | undefined>;
+        /**
+         * The OCID of the billing invoice when the usage is associated with an invoice.
+         */
+        invoiceId?: pulumi.Input<string | undefined>;
         /**
          * The forecasted data.
          */
@@ -93745,6 +93926,24 @@ export namespace NetworkFirewall {
         values: pulumi.Input<pulumi.Input<string>[]>;
     }
 
+    export interface GetNetworkFirewallPolicyProfileUrlFilteringsFilter {
+        /**
+         * Unique name identifier for the URL filtering profile within the Network Firewall Policy.
+         */
+        name: string;
+        regex?: boolean;
+        values: string[];
+    }
+
+    export interface GetNetworkFirewallPolicyProfileUrlFilteringsFilterArgs {
+        /**
+         * Unique name identifier for the URL filtering profile within the Network Firewall Policy.
+         */
+        name: pulumi.Input<string>;
+        regex?: pulumi.Input<boolean | undefined>;
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
     export interface GetNetworkFirewallPolicySecurityRulesFilter {
         /**
          * Name for the Security rule, must be unique within the policy.
@@ -93864,9 +94063,21 @@ export namespace NetworkFirewall {
          */
         destinationAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
+         * (Updatable) An array of predefined URL category names to be evaluated against the request URL.
+         */
+        predefinedUrlCategories?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+         */
+        services?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
          * (Updatable) An array of IP address list names to be evaluated against the traffic source address.
          */
         sourceAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+         */
+        urls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
     export interface NetworkFirewallPolicyDecryptionRulePosition {
@@ -93879,6 +94090,8 @@ export namespace NetworkFirewall {
          *
          * ** IMPORTANT **
          * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+         *
+         * To clear `condition.predefined_url_category`, `condition.url`, or `condition.services`, set the corresponding list to `[]`. The provider sends a JSON null for an empty criterion, as required by the API. Omitting one of these optional computed criteria preserves its existing value in Terraform state.
          */
         beforeRule?: pulumi.Input<string | undefined>;
     }
@@ -93909,6 +94122,21 @@ export namespace NetworkFirewall {
         beforeRule?: pulumi.Input<string | undefined>;
     }
 
+    export interface NetworkFirewallPolicyProfileUrlFilteringAction {
+        /**
+         * (Updatable) Action to take for matching traffic.
+         */
+        action: pulumi.Input<string>;
+        /**
+         * (Updatable) Name of the URL list or predefined URL category to match. When `type` is URL_LIST, this references a URL list in the same Network Firewall Policy. When `type` is PRE_DEFINED_CATEGORY, this references a category returned by `ListUrlLists` with `urlListType` set to `PREDEFINED`.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * (Updatable) Type of URL category referenced by the action.
+         */
+        type: pulumi.Input<string>;
+    }
+
     export interface NetworkFirewallPolicySecurityRuleCondition {
         /**
          * (Updatable) An array of application group names to be evaluated against the traffic protocol and protocol-specific parameters.
@@ -93932,6 +94160,13 @@ export namespace NetworkFirewall {
         urls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
+    export interface NetworkFirewallPolicySecurityRuleInspectionProfiles {
+        /**
+         * (Updatable) Name of a URL filtering profile in the same Network Firewall Policy.
+         */
+        urlFilteringProfileName: pulumi.Input<string>;
+    }
+
     export interface NetworkFirewallPolicySecurityRulePosition {
         /**
          * (Updatable) Identifier for rule after which this rule lies.
@@ -93942,6 +94177,8 @@ export namespace NetworkFirewall {
          *
          * ** IMPORTANT **
          * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+         *
+         * Set `inspectionProfiles = []` to remove the attached URL filtering profile. At most one profile can be attached. Omitting this computed optional attribute preserves the existing attachment.
          */
         beforeRule?: pulumi.Input<string | undefined>;
     }
@@ -95849,6 +96086,20 @@ export namespace Opensearch {
         loadBalancerServiceType: pulumi.Input<string>;
     }
 
+    export interface ClusterLoggingConfig {
+        /**
+         * (Updatable) Specifies configured sink clusters for logs
+         */
+        openSearchLoggingConfigs?: pulumi.Input<pulumi.Input<inputs.Opensearch.ClusterLoggingConfigOpenSearchLoggingConfig>[] | undefined>;
+    }
+
+    export interface ClusterLoggingConfigOpenSearchLoggingConfig {
+        /**
+         * (Updatable) the age of an index after which the index will get deleted by ISM policy
+         */
+        logRetentionDays: pulumi.Input<number>;
+    }
+
     export interface ClusterMaintenanceDetails {
         /**
          * End time of the maintenance activity
@@ -96039,6 +96290,20 @@ export namespace Opensearch {
         name: pulumi.Input<string>;
         regex?: pulumi.Input<boolean | undefined>;
         values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface OpensearchClusterPipelineLoggingConfig {
+        /**
+         * (Updatable) Specifies configured sink clusters for logs
+         */
+        openSearchLoggingConfigs?: pulumi.Input<pulumi.Input<inputs.Opensearch.OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig>[] | undefined>;
+    }
+
+    export interface OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig {
+        /**
+         * (Updatable) the age of an index after which the index will get deleted by ISM policy
+         */
+        logRetentionDays: pulumi.Input<number>;
     }
 
     export interface OpensearchClusterPipelineReverseConnectionEndpoint {
@@ -100640,6 +100905,21 @@ export namespace Queue {
          * (Updatable) The type of the capability. Could be CONSUMER_GROUPS and/or LARGE_MESSAGES
          */
         type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface QueueFifoConfig {
+        /**
+         * The deduplication window in seconds, from `60` through `86400`. The service default on creation is `300`. Immutable after creation.
+         */
+        deduplicationWindowSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * `"TRUE"` or `"FALSE"`. When `"TRUE"`, deduplication is derived from the message payload when a deduplication ID is not provided. The service default on creation is `"FALSE"`. Immutable after creation.
+         */
+        isContentBasedDedupEnabled?: pulumi.Input<string | undefined>;
+        /**
+         * The maximum number of in-flight messages per channel for a single-message receive. The only supported value is `1`. Immutable after creation. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+         */
+        maxInflightPerChannel?: pulumi.Input<number | undefined>;
     }
 }
 
@@ -106826,6 +107106,10 @@ export namespace oci {
          */
         ecpu: pulumi.Input<number>;
         /**
+         * Details of the bring your own ADB instance.
+         */
+        externalDataLake?: pulumi.Input<inputs.oci.DifStackAdbExternalDataLake | undefined>;
+        /**
          * Id for the adw instance.
          */
         instanceId: pulumi.Input<string>;
@@ -106862,7 +107146,22 @@ export namespace oci {
         userType: pulumi.Input<string>;
     }
 
+    export interface DifStackAdbExternalDataLake {
+        /**
+         * OCID of the bring your own ADB instance.
+         */
+        adbId: pulumi.Input<string>;
+    }
+
     export interface DifStackAidataplatform {
+        /**
+         * Lakehouse Configuration for enabling AI features in AIDP instance.
+         */
+        alhConfiguration?: pulumi.Input<inputs.oci.DifStackAidataplatformAlhConfiguration | undefined>;
+        /**
+         * Catalogs to configure during artifact deployment.
+         */
+        catalogs?: pulumi.Input<pulumi.Input<inputs.oci.DifStackAidataplatformCatalog>[] | undefined>;
         /**
          * A default workspace will be created with this name.
          */
@@ -106871,6 +107170,266 @@ export namespace oci {
          * Identifier for AIDP instance to be provisioned.
          */
         instanceId: pulumi.Input<string>;
+        /**
+         * Object Storage path to the AIDP deployment manifest.
+         */
+        manifestObjectStoragePath?: pulumi.Input<string | undefined>;
+        /**
+         * Workspaces to create or update during artifact deployment.
+         */
+        workspaces?: pulumi.Input<pulumi.Input<inputs.oci.DifStackAidataplatformWorkspace>[] | undefined>;
+    }
+
+    export interface DifStackAidataplatformAlhConfiguration {
+        /**
+         * The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
+         */
+        adminPasswordId: pulumi.Input<string>;
+        /**
+         * DIF Service Dependency Details.
+         */
+        difDependency?: pulumi.Input<inputs.oci.DifStackAidataplatformAlhConfigurationDifDependency | undefined>;
+    }
+
+    export interface DifStackAidataplatformAlhConfigurationDifDependency {
+        /**
+         * InstanceId of service which is part of the Stack.
+         */
+        serviceInstanceId: pulumi.Input<string>;
+        /**
+         * Supported service name.
+         */
+        serviceType: pulumi.Input<string>;
+    }
+
+    export interface DifStackAidataplatformCatalog {
+        /**
+         * action.
+         */
+        action: pulumi.Input<string>;
+        /**
+         * catalog name.
+         */
+        catalogName: pulumi.Input<string>;
+        /**
+         * catalog type.
+         */
+        catalogType?: pulumi.Input<string | undefined>;
+        /**
+         * connection details.
+         */
+        connectionDetails?: pulumi.Input<inputs.oci.DifStackAidataplatformCatalogConnectionDetails | undefined>;
+        /**
+         * source type.
+         */
+        sourceType?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DifStackAidataplatformCatalogConnectionDetails {
+        /**
+         * connection properties.
+         */
+        connectionProperties: pulumi.Input<inputs.oci.DifStackAidataplatformCatalogConnectionDetailsConnectionProperties>;
+        /**
+         * dif dependency.
+         */
+        difDependency?: pulumi.Input<inputs.oci.DifStackAidataplatformCatalogConnectionDetailsDifDependency | undefined>;
+    }
+
+    export interface DifStackAidataplatformCatalogConnectionDetailsConnectionProperties {
+        /**
+         * db connection profile.
+         */
+        dbConnectionProfile?: pulumi.Input<string | undefined>;
+        /**
+         * db password secret id. Sensitive value.
+         */
+        dbPasswordSecretId?: pulumi.Input<string | undefined>;
+        /**
+         * db user name.
+         */
+        dbUserName?: pulumi.Input<string | undefined>;
+        /**
+         * private workspace name.
+         */
+        privateWorkspaceName?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DifStackAidataplatformCatalogConnectionDetailsDifDependency {
+        /**
+         * service instance id.
+         */
+        serviceInstanceId: pulumi.Input<string>;
+        /**
+         * service type.
+         */
+        serviceType: pulumi.Input<string>;
+    }
+
+    export interface DifStackAidataplatformWorkspace {
+        /**
+         * action.
+         */
+        action: pulumi.Input<string>;
+        /**
+         * env configs object storage path.
+         */
+        envConfigsObjectStoragePath?: pulumi.Input<string | undefined>;
+        /**
+         * name.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * workspace details.
+         */
+        workspaceDetails?: pulumi.Input<inputs.oci.DifStackAidataplatformWorkspaceWorkspaceDetails | undefined>;
+    }
+
+    export interface DifStackAidataplatformWorkspaceWorkspaceDetails {
+        /**
+         * default catalog name.
+         */
+        defaultCatalogName?: pulumi.Input<string | undefined>;
+        /**
+         * network.
+         */
+        network?: pulumi.Input<inputs.oci.DifStackAidataplatformWorkspaceWorkspaceDetailsNetwork | undefined>;
+    }
+
+    export interface DifStackAidataplatformWorkspaceWorkspaceDetailsNetwork {
+        /**
+         * nsg ids.
+         */
+        nsgIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * scan details.
+         */
+        scanDetails?: pulumi.Input<pulumi.Input<inputs.oci.DifStackAidataplatformWorkspaceWorkspaceDetailsNetworkScanDetail>[] | undefined>;
+        /**
+         * subnet id.
+         */
+        subnetId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DifStackAidataplatformWorkspaceWorkspaceDetailsNetworkScanDetail {
+        /**
+         * fqdn.
+         */
+        fqdn: pulumi.Input<string>;
+        /**
+         * port.
+         */
+        port: pulumi.Input<string>;
+    }
+
+    export interface DifStackCache {
+        /**
+         * Oracle Cloud Infrastructure Cache Cluster definitions.
+         */
+        clusters: pulumi.Input<pulumi.Input<inputs.oci.DifStackCacheCluster>[]>;
+        /**
+         * Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+         */
+        users?: pulumi.Input<pulumi.Input<inputs.oci.DifStackCacheUser>[] | undefined>;
+    }
+
+    export interface DifStackCacheCluster {
+        /**
+         * Oracle Cloud Infrastructure Cache cluster topology mode.
+         */
+        clusterMode: pulumi.Input<string>;
+        /**
+         * Inline Config Set parameter values. Only one of configSetId and configSetDetail can be provided.
+         */
+        configSetDetails?: pulumi.Input<pulumi.Input<inputs.oci.DifStackCacheClusterConfigSetDetail>[] | undefined>;
+        /**
+         * Existing Oracle Cloud Infrastructure Cache Config Set OCID. Only one of configSetId and configSetDetail can be provided.
+         */
+        configSetId?: pulumi.Input<string | undefined>;
+        /**
+         * Cache users to attach to this Cluster.
+         */
+        difDependencies?: pulumi.Input<pulumi.Input<inputs.oci.DifStackCacheClusterDifDependency>[] | undefined>;
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: pulumi.Input<string>;
+        /**
+         * Number of database nodes. One node is primary and additional nodes are read replicas.
+         */
+        nodeCount: pulumi.Input<number>;
+        /**
+         * Memory in GB available to each node.
+         */
+        nodeMemoryInGbs: pulumi.Input<number>;
+        /**
+         * Network Security Group OCIDs associated with the DB System.
+         */
+        nsgIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Required for SHARDED Cluster mode and not allowed for NONSHARDED Cluster mode.
+         */
+        shardCount?: pulumi.Input<number | undefined>;
+        /**
+         * Oracle Cloud Infrastructure Cache software version.
+         */
+        softwareVersion: pulumi.Input<string>;
+        /**
+         * (Updatable) Subnet id for the Private Endpoint creation for artifact deployment.
+         */
+        subnetId: pulumi.Input<string>;
+    }
+
+    export interface DifStackCacheClusterConfigSetDetail {
+        /**
+         * Oracle Cloud Infrastructure Cache configuration parameter name.
+         */
+        configKey: pulumi.Input<string>;
+        /**
+         * Oracle Cloud Infrastructure Cache configuration parameter value.
+         */
+        configValue: pulumi.Input<string>;
+    }
+
+    export interface DifStackCacheClusterDifDependency {
+        /**
+         * InstanceId of service which is part of the Stack.
+         */
+        serviceInstanceId: pulumi.Input<string>;
+        /**
+         * Supported service name.
+         */
+        serviceType: pulumi.Input<string>;
+    }
+
+    export interface DifStackCacheUser {
+        /**
+         * Redis ACL rules applied to the Cache user.
+         */
+        aclString: pulumi.Input<string>;
+        /**
+         * Oracle Cloud Infrastructure Cache user authentication details.
+         */
+        authenticationMode: pulumi.Input<inputs.oci.DifStackCacheUserAuthenticationMode>;
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId: pulumi.Input<string>;
+        /**
+         * Oracle Cloud Infrastructure Cache user status.
+         */
+        status?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DifStackCacheUserAuthenticationMode {
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
+        secretId?: pulumi.Input<string | undefined>;
+        /**
+         * Type of the environment variable.
+         */
+        type: pulumi.Input<string>;
     }
 
     export interface DifStackDataflow {
@@ -106983,6 +107542,460 @@ export namespace oci {
         ocpus: pulumi.Input<number>;
     }
 
+    export interface DifStackDataintegration {
+        /**
+         * Data assets and their connections to configure.
+         */
+        dataAssets?: pulumi.Input<inputs.oci.DifStackDataintegrationDataAssets | undefined>;
+        /**
+         * Data Integration applications or projects to import.
+         */
+        importRequests?: pulumi.Input<pulumi.Input<inputs.oci.DifStackDataintegrationImportRequest>[] | undefined>;
+        /**
+         * Id for the DataIntegration instance to be provisioned. Keep this identifier unchanged for an existing instance.
+         */
+        instanceId: pulumi.Input<string>;
+        /**
+         * Specifies whether the private network connection is enabled or disabled.
+         */
+        isPrivateNetworkEnabled: pulumi.Input<boolean>;
+        /**
+         * The OCID of the private subnet.
+         */
+        subnetId?: pulumi.Input<string | undefined>;
+        /**
+         * Schedule updates for imported applications.
+         */
+        updateTaskSchedules?: pulumi.Input<pulumi.Input<inputs.oci.DifStackDataintegrationUpdateTaskSchedule>[] | undefined>;
+    }
+
+    export interface DifStackDataintegrationDataAssets {
+        /**
+         * adb.
+         */
+        adbs?: pulumi.Input<pulumi.Input<inputs.oci.DifStackDataintegrationDataAssetsAdb>[] | undefined>;
+        /**
+         * objectstorage.
+         */
+        objectstorages?: pulumi.Input<pulumi.Input<inputs.oci.DifStackDataintegrationDataAssetsObjectstorage>[] | undefined>;
+    }
+
+    export interface DifStackDataintegrationDataAssetsAdb {
+        /**
+         * connections.
+         */
+        connections?: pulumi.Input<pulumi.Input<inputs.oci.DifStackDataintegrationDataAssetsAdbConnection>[] | undefined>;
+        /**
+         * default connection.
+         */
+        defaultConnection?: pulumi.Input<string | undefined>;
+        /**
+         * dif dependencies.
+         */
+        difDependencies?: pulumi.Input<pulumi.Input<inputs.oci.DifStackDataintegrationDataAssetsAdbDifDependency>[] | undefined>;
+        /**
+         * identifier.
+         */
+        identifier?: pulumi.Input<string | undefined>;
+        /**
+         * type.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * wallet id.
+         */
+        walletId?: pulumi.Input<string | undefined>;
+        /**
+         * wallet password id. Sensitive value.
+         */
+        walletPasswordId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DifStackDataintegrationDataAssetsAdbConnection {
+        /**
+         * connection identifier.
+         */
+        connectionIdentifier?: pulumi.Input<string | undefined>;
+        /**
+         * password id. Sensitive value.
+         */
+        passwordId?: pulumi.Input<string | undefined>;
+        /**
+         * tns alias.
+         */
+        tnsAlias?: pulumi.Input<string | undefined>;
+        /**
+         * username.
+         */
+        username?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DifStackDataintegrationDataAssetsAdbDifDependency {
+        /**
+         * service id.
+         */
+        serviceId?: pulumi.Input<string | undefined>;
+        /**
+         * service instance id.
+         */
+        serviceInstanceId?: pulumi.Input<string | undefined>;
+        /**
+         * service type.
+         */
+        serviceType: pulumi.Input<string>;
+    }
+
+    export interface DifStackDataintegrationDataAssetsObjectstorage {
+        /**
+         * connection identifier.
+         */
+        connectionIdentifier?: pulumi.Input<string | undefined>;
+        /**
+         * identifier.
+         */
+        identifier?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DifStackDataintegrationImportRequest {
+        /**
+         * are data asset references included.
+         */
+        areDataAssetReferencesIncluded?: pulumi.Input<boolean | undefined>;
+        /**
+         * backup bucket id.
+         */
+        backupBucketId?: pulumi.Input<string | undefined>;
+        /**
+         * bucket name.
+         */
+        bucketName: pulumi.Input<string>;
+        /**
+         * file name.
+         */
+        fileName: pulumi.Input<string>;
+        /**
+         * identifier.
+         */
+        identifier: pulumi.Input<string>;
+        /**
+         * import conflict resolution.
+         */
+        importConflictResolution?: pulumi.Input<inputs.oci.DifStackDataintegrationImportRequestImportConflictResolution | undefined>;
+        /**
+         * object type.
+         */
+        objectType: pulumi.Input<string>;
+    }
+
+    export interface DifStackDataintegrationImportRequestImportConflictResolution {
+        /**
+         * duplicate prefix.
+         */
+        duplicatePrefix?: pulumi.Input<string | undefined>;
+        /**
+         * duplicate suffix.
+         */
+        duplicateSuffix?: pulumi.Input<string | undefined>;
+        /**
+         * import conflict resolution type.
+         */
+        importConflictResolutionType: pulumi.Input<string>;
+    }
+
+    export interface DifStackDataintegrationUpdateTaskSchedule {
+        /**
+         * identifier.
+         */
+        identifier: pulumi.Input<string>;
+        /**
+         * params.
+         */
+        params: pulumi.Input<pulumi.Input<inputs.oci.DifStackDataintegrationUpdateTaskScheduleParam>[]>;
+        /**
+         * task schedule identifier.
+         */
+        taskScheduleIdentifier: pulumi.Input<string>;
+    }
+
+    export interface DifStackDataintegrationUpdateTaskScheduleParam {
+        /**
+         * dif dependency.
+         */
+        difDependency?: pulumi.Input<inputs.oci.DifStackDataintegrationUpdateTaskScheduleParamDifDependency | undefined>;
+        /**
+         * param name.
+         */
+        paramName: pulumi.Input<string>;
+        /**
+         * param value.
+         */
+        paramValue?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DifStackDataintegrationUpdateTaskScheduleParamDifDependency {
+        /**
+         * service instance id.
+         */
+        serviceInstanceId: pulumi.Input<string>;
+        /**
+         * service type.
+         */
+        serviceType: pulumi.Input<string>;
+    }
+
+    export interface DifStackEnterpriseai {
+        /**
+         * (Updatable) Enterprise AI hosted application configuration.
+         */
+        application?: pulumi.Input<inputs.oci.DifStackEnterpriseaiApplication | undefined>;
+        /**
+         * Container image and tag for deploying an existing Enterprise AI application.
+         */
+        artifactApplication?: pulumi.Input<inputs.oci.DifStackEnterpriseaiArtifactApplication | undefined>;
+        /**
+         * Identifier for the Enterprise AI application instance to be provisioned. Keep this identifier unchanged for an existing instance.
+         */
+        instanceId: pulumi.Input<string>;
+        /**
+         * (Updatable) Private endpoint settings for the hosted application.
+         */
+        privateEndpoint?: pulumi.Input<inputs.oci.DifStackEnterpriseaiPrivateEndpoint | undefined>;
+        /**
+         * (Updatable) Configuration for Enterprise AI Project.
+         */
+        project?: pulumi.Input<inputs.oci.DifStackEnterpriseaiProject | undefined>;
+        /**
+         * (Updatable) Vector store configuration for Enterprise AI projects.
+         */
+        vectorStore?: pulumi.Input<inputs.oci.DifStackEnterpriseaiVectorStore | undefined>;
+    }
+
+    export interface DifStackEnterpriseaiApplication {
+        /**
+         * (Updatable) Environment variables for the application runtime.
+         */
+        environmentVariables?: pulumi.Input<pulumi.Input<inputs.oci.DifStackEnterpriseaiApplicationEnvironmentVariable>[] | undefined>;
+        /**
+         * (Updatable) The client-side inbound authentication configuration for the Hosted Application.
+         */
+        inboundAuthConfig: pulumi.Input<inputs.oci.DifStackEnterpriseaiApplicationInboundAuthConfig>;
+        /**
+         * (Updatable) The client-side inbound networking configuration for the Hosted Application.
+         */
+        inboundNetworkingConfig: pulumi.Input<inputs.oci.DifStackEnterpriseaiApplicationInboundNetworkingConfig>;
+        /**
+         * (Updatable) Outbound networking configuration. customSubnetId and nsgIds are required when networkMode is CUSTOM.
+         */
+        outboundNetworkingConfig: pulumi.Input<inputs.oci.DifStackEnterpriseaiApplicationOutboundNetworkingConfig>;
+        /**
+         * (Updatable) The auto scaling configuration for the Hosted Application.
+         */
+        scalingConfig?: pulumi.Input<inputs.oci.DifStackEnterpriseaiApplicationScalingConfig | undefined>;
+        /**
+         * (Updatable) Storage bindings to be injected into the application through environment variables.
+         */
+        storageConfigs?: pulumi.Input<pulumi.Input<inputs.oci.DifStackEnterpriseaiApplicationStorageConfig>[] | undefined>;
+    }
+
+    export interface DifStackEnterpriseaiApplicationEnvironmentVariable {
+        /**
+         * (Updatable) Name of the environment variable.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * (Updatable) Type of the environment variable.
+         */
+        type: pulumi.Input<string>;
+        /**
+         * (Updatable) Value of the environment variable.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface DifStackEnterpriseaiApplicationInboundAuthConfig {
+        /**
+         * (Updatable) Audience for IDCS.
+         */
+        audience?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Domain URL for IDCS.
+         */
+        domainUrl: pulumi.Input<string>;
+        /**
+         * (Updatable) Scope for IDCS.
+         */
+        scope: pulumi.Input<string>;
+    }
+
+    export interface DifStackEnterpriseaiApplicationInboundNetworkingConfig {
+        /**
+         * (Updatable) Inbounding from public or private endpoint.
+         */
+        endpointMode: pulumi.Input<string>;
+        /**
+         * (Updatable) The OCID of Private Endpoint when endpointMode=Private.
+         */
+        privateEndpointId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DifStackEnterpriseaiApplicationOutboundNetworkingConfig {
+        /**
+         * (Updatable) OCID of customer subnet when networkMode=Custom.
+         */
+        customSubnetId?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Outbounding to managed internet or customer network.
+         */
+        networkMode: pulumi.Input<string>;
+        /**
+         * (Updatable) A list of the OCIDs of the network security groups that the private endpoint's VNIC belongs to.
+         */
+        nsgIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface DifStackEnterpriseaiApplicationScalingConfig {
+        /**
+         * (Updatable) Maximum number of replicas allowed. Must be greater than or equal to minReplica.
+         */
+        maxReplica?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) Minimum number of replicas to keep running. Must be less than or equal to maxReplica.
+         */
+        minReplica?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) Scaling type for application.
+         */
+        scalingType?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Number of simultaneous requests that can be processed by each replica.
+         */
+        targetConcurrencyThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) Scale up if average CPU utilization exceeds this threshold.
+         */
+        targetCpuThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) Scale up if average memory utilization exceeds this threshold.
+         */
+        targetMemoryThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) Requests-per-second per replica of an application.
+         */
+        targetRpsThreshold?: pulumi.Input<number | undefined>;
+    }
+
+    export interface DifStackEnterpriseaiApplicationStorageConfig {
+        /**
+         * (Updatable) The key of environment variable to store the database connection.
+         */
+        environmentVariableKey: pulumi.Input<string>;
+        /**
+         * (Updatable) The OCID of ApplicationStorage.
+         */
+        storageId: pulumi.Input<string>;
+    }
+
+    export interface DifStackEnterpriseaiArtifactApplication {
+        /**
+         * container uri.
+         */
+        containerUri: pulumi.Input<string>;
+        /**
+         * tag.
+         */
+        tag: pulumi.Input<string>;
+    }
+
+    export interface DifStackEnterpriseaiPrivateEndpoint {
+        /**
+         * (Updatable) DNS Prefix of the private endpoint FQDN.
+         */
+        dnsPrefix: pulumi.Input<string>;
+        /**
+         * (Updatable) Flag that allows access to on-demand models using this private endpoint.
+         */
+        isAllowOnDemand?: pulumi.Input<boolean | undefined>;
+        /**
+         * (Updatable) A list of the OCIDs of the network security groups (NSGs) to add the private endpoint's VNIC to.
+         */
+        nsgIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The resource type for the Generative AI private endpoint. Immutable after the private endpoint exists.
+         */
+        resourceType?: pulumi.Input<string | undefined>;
+        /**
+         * OCID of the customer's subnet where the private endpoint VNIC resides. Immutable after the private endpoint exists.
+         */
+        subnetId: pulumi.Input<string>;
+    }
+
+    export interface DifStackEnterpriseaiProject {
+        /**
+         * (Updatable) Holds configuration related to conversation retention
+         */
+        conversationConfig?: pulumi.Input<inputs.oci.DifStackEnterpriseaiProjectConversationConfig | undefined>;
+        /**
+         * (Updatable) Configuration settings for long-term memory behavior.
+         */
+        longTermMemoryConfig?: pulumi.Input<inputs.oci.DifStackEnterpriseaiProjectLongTermMemoryConfig | undefined>;
+        /**
+         * (Updatable) Configuration settings for short-term memory optimization.
+         */
+        shortTermMemoryOptimizationConfig?: pulumi.Input<inputs.oci.DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfig | undefined>;
+    }
+
+    export interface DifStackEnterpriseaiProjectConversationConfig {
+        /**
+         * (Updatable) Retention period (in hours) for conversations.
+         */
+        conversationsRetentionInHours?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) Retention period (in hours) for responses.
+         */
+        responsesRetentionInHours?: pulumi.Input<number | undefined>;
+    }
+
+    export interface DifStackEnterpriseaiProjectLongTermMemoryConfig {
+        /**
+         * (Updatable) Identifier for the embedding model to use for long-term memory behavior.
+         */
+        embeddingModelId: pulumi.Input<string>;
+        /**
+         * (Updatable) Identifier for the extraction model to use for long-term memory behavior.
+         */
+        extractionModelId: pulumi.Input<string>;
+    }
+
+    export interface DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfig {
+        /**
+         * (Updatable) Identifier for the condenser model.
+         */
+        condenserConfigModelId: pulumi.Input<string>;
+    }
+
+    export interface DifStackEnterpriseaiVectorStore {
+        /**
+         * (Updatable) Defines the data source that the semantic model connects to.
+         */
+        dataSourceType: pulumi.Input<string>;
+        /**
+         * (Updatable) Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        enrichmentConnectionId?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        queryingConnectionId?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Optional when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        refreshSchedule?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+         */
+        schemas?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
     export interface DifStackGenai {
         /**
          * Name of the base model.
@@ -107028,6 +108041,10 @@ export namespace oci {
          */
         connections?: pulumi.Input<pulumi.Input<inputs.oci.DifStackGgcConnection>[] | undefined>;
         /**
+         * The type of GGCS Deployment.
+         */
+        deploymentType?: pulumi.Input<string | undefined>;
+        /**
          * Id for the GGCS instance to provision.
          */
         instanceId: pulumi.Input<string>;
@@ -107060,7 +108077,7 @@ export namespace oci {
          */
         targets?: pulumi.Input<pulumi.Input<inputs.oci.DifStackGgcTarget>[] | undefined>;
         /**
-         * Ggcs user details to be created or updated.
+         * Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
          */
         users?: pulumi.Input<pulumi.Input<inputs.oci.DifStackGgcUser>[] | undefined>;
     }
@@ -107096,9 +108113,6 @@ export namespace oci {
     }
 
     export interface DifStackGgcSource {
-        /**
-         * Action to be done over the user. Allowed values are "CREATE" or "UPDATE".
-         */
         action: pulumi.Input<string>;
         /**
          * Boolean value that determines source operations should start or not.
@@ -107119,9 +108133,6 @@ export namespace oci {
     }
 
     export interface DifStackGgcTarget {
-        /**
-         * Action to be done over the user. Allowed values are "CREATE" or "UPDATE".
-         */
         action: pulumi.Input<string>;
         /**
          * Boolean value that determines target operations should start or not.
@@ -107142,13 +108153,63 @@ export namespace oci {
     }
 
     export interface DifStackGgcUser {
-        /**
-         * Action to be done over the user. Allowed values are "CREATE" or "UPDATE".
-         */
         action: pulumi.Input<string>;
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
         secretId: pulumi.Input<string>;
         userName: pulumi.Input<string>;
         userType: pulumi.Input<string>;
+    }
+
+    export interface DifStackManagedkafka {
+        /**
+         * (Updatable) Subnets where broker/coordinator VNICs will be created.
+         */
+        accessSubnets: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * Object Storage ZIP path containing Kafka artifact definitions.
+         */
+        artifactObjectStoragePath?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Broker shape definition for a Kafka cluster.
+         */
+        brokerShape: pulumi.Input<inputs.oci.DifStackManagedkafkaBrokerShape>;
+        /**
+         * (Updatable) The Kafka metadata management mode (coordinationType).
+         */
+        coordinationType: pulumi.Input<string>;
+        /**
+         * Identifier for the Kafka cluster to be provisioned. Should be alphanumeric, ≤20 characters, unique per stack. Keep this identifier unchanged for an existing instance.
+         */
+        instanceId: pulumi.Input<string>;
+        /**
+         * Kafka version for the cluster.
+         */
+        kafkaVersion: pulumi.Input<string>;
+        /**
+         * (Updatable) OCID of the secret where the generated superuser password will be stored.
+         */
+        superUserSecretId: pulumi.Input<string>;
+    }
+
+    export interface DifStackManagedkafkaBrokerShape {
+        /**
+         * (Updatable) Number of Kafka broker nodes.
+         */
+        nodeCount: pulumi.Input<number>;
+        /**
+         * (Updatable) Node(VM) Shape for the Kafka Cluster.
+         */
+        nodeShape?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Number of OCPUs per node.
+         */
+        ocpuCount: pulumi.Input<number>;
+        /**
+         * (Updatable) Storage size per node (in GB). Optional; default is 50.
+         */
+        storageSizeInGbs?: pulumi.Input<number | undefined>;
     }
 
     export interface DifStackObjectstorage {
@@ -107156,6 +108217,10 @@ export namespace oci {
          * (Updatable) It sets the auto-tiering status on the bucket.Allowed values are "DISABLED" / "INFREQUENTACCESS"
          */
         autoTiering?: pulumi.Input<string | undefined>;
+        /**
+         * Details of the bring your own object-storage bucket.
+         */
+        externalDataLake?: pulumi.Input<inputs.oci.DifStackObjectstorageExternalDataLake | undefined>;
         /**
          * (Updatable) Id for Object Storage instance to be provisioned.
          */
@@ -107170,15 +108235,34 @@ export namespace oci {
         storageTier: pulumi.Input<string>;
     }
 
+    export interface DifStackObjectstorageExternalDataLake {
+        /**
+         * Name of the bring your own object-storage bucket.
+         */
+        bucket: pulumi.Input<string>;
+        /**
+         * OCID of the bring your own object-storage bucket.
+         */
+        bucketId: pulumi.Input<string>;
+    }
+
     export interface DifStackOke {
         /**
-         * OCID of existing OKE cluster.
+         * Helm deployment action (`CREATE` or `DELETE`). Required when `helmChartDetails` is provided; omit both for a non-Helm deployment.
          */
-        clusterId: pulumi.Input<string>;
+        action?: pulumi.Input<string | undefined>;
+        /**
+         * OCID of existing OKE cluster. Required when newOkeDetails is not provided.
+         */
+        clusterId?: pulumi.Input<string | undefined>;
         /**
          * Component overrides for stack specific parameters applied during artifact template rendering.
          */
         componentValueOverrides?: pulumi.Input<pulumi.Input<inputs.oci.DifStackOkeComponentValueOverride>[] | undefined>;
+        /**
+         * Independent Helm releases. Required when `action` is provided. Release names must be unique.
+         */
+        helmChartDetails?: pulumi.Input<pulumi.Input<inputs.oci.DifStackOkeHelmChartDetail>[] | undefined>;
         /**
          * Unique identifier for an oke instance.
          */
@@ -107191,6 +108275,10 @@ export namespace oci {
          * Kubernetes namespace-name of OKE cluster.
          */
         namespaceName: pulumi.Input<string>;
+        /**
+         * (Updatable) Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+         */
+        newOkeDetails?: pulumi.Input<inputs.oci.DifStackOkeNewOkeDetails | undefined>;
         /**
          * List of kubernetes secrets to create or update in the namespace-name of the target cluster. Each entry source secret values from OCI vault.
          */
@@ -107208,6 +108296,184 @@ export namespace oci {
          * Example: `{"WORKER_THREADS": "8"}`
          */
         valueOverrides: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    }
+
+    export interface DifStackOkeHelmChartDetail {
+        /**
+         * Version-pinned OCI Registry chart reference. Required for `CREATE`, for example `oci://phx.ocir.io/namespace/repository/chart:1.0.0`.
+         */
+        imageUrl?: pulumi.Input<string | undefined>;
+        /**
+         * Helm release name; matches `component_value_overrides.component_name` when overrides are used.
+         */
+        releaseName: pulumi.Input<string>;
+    }
+
+    export interface DifStackOkeNewOkeDetails {
+        /**
+         * CNI type for the OKE cluster.
+         */
+        cniType?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) NSG OCIDs to associate with the Kubernetes API endpoint.
+         */
+        endpointNsgIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * OCID of the subnet used for the Kubernetes API endpoint. Required when type is ENHANCED_CLUSTER.
+         */
+        endpointSubnetId?: pulumi.Input<string | undefined>;
+        /**
+         * IP families for the OKE cluster.
+         */
+        ipFamilies?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) Whether a public IP should be enabled for the Kubernetes API endpoint.
+         */
+        isEndpointPublicIpEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * (Updatable) Kubernetes version for the OKE cluster.
+         */
+        kubernetesVersion: pulumi.Input<string>;
+        /**
+         * (Updatable) Node pools to create for the OKE cluster.
+         */
+        nodePools?: pulumi.Input<pulumi.Input<inputs.oci.DifStackOkeNewOkeDetailsNodePool>[] | undefined>;
+        /**
+         * CIDR block used for pod IP addresses when applicable.
+         */
+        podsCidr?: pulumi.Input<string | undefined>;
+        /**
+         * Subnet OCIDs used for Kubernetes service load balancers.
+         */
+        serviceLbSubnetIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * CIDR block used for Kubernetes service IP addresses.
+         */
+        servicesCidr?: pulumi.Input<string | undefined>;
+        /**
+         * OKE cluster type. If omitted, OKE service defaults may apply.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * OCID of the VCN used for the OKE cluster endpoint, load balancer subnets, worker subnets, and pod subnets.
+         */
+        vcnId: pulumi.Input<string>;
+    }
+
+    export interface DifStackOkeNewOkeDetailsNodePool {
+        /**
+         * (Updatable) Boot volume size in GBs for worker nodes.
+         */
+        bootVolumeSizeInGbs?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) OCID of the image to use for node pool workers.
+         */
+        imageId?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Initial labels that will be added to the Kubernetes Virtual Node object when it registers
+         */
+        initialVirtualNodeLabels?: pulumi.Input<pulumi.Input<inputs.oci.DifStackOkeNewOkeDetailsNodePoolInitialVirtualNodeLabel>[] | undefined>;
+        /**
+         * (Updatable) Flag to determine the nodePool Type
+         */
+        isVirtualNode: pulumi.Input<boolean>;
+        /**
+         * (Updatable) Kubernetes version for the OKE node pool.
+         */
+        kubernetesVersion?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Maximum number of pods allowed per worker node.
+         */
+        maxPodsPerNode?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) Memory in GBs for flexible node shapes.
+         */
+        memoryInGbs?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) Metadata to apply to worker nodes.
+         */
+        nodeMetadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * (Updatable) NSG OCIDs to associate with worker nodes.
+         */
+        nodeNsgIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) Name of the OKE node pool. Must not exceed 32 characters.
+         */
+        nodePoolName: pulumi.Input<string>;
+        /**
+         * (Updatable) Shape to use for worker nodes in the node pool.
+         */
+        nodeShape?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Number of OCPUs for flexible node shapes.
+         */
+        ocpus?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) Placement configuration for worker nodes.
+         */
+        placementConfigs: pulumi.Input<pulumi.Input<inputs.oci.DifStackOkeNewOkeDetailsNodePoolPlacementConfig>[]>;
+        /**
+         * (Updatable) NSG OCIDs to associate with pods.
+         */
+        podNsgIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) Shape of the pods for Virtual Node Pools
+         */
+        podShape?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Pod subnet OCIDs used when the cluster uses VCN-native pod networking.
+         */
+        podSubnetIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) Number of worker nodes in the node pool.
+         */
+        size: pulumi.Input<number>;
+        /**
+         * (Updatable) Taints will be applied to the Virtual Nodes of this Virtual Node Pool for Kubernetes scheduling.
+         */
+        taints?: pulumi.Input<pulumi.Input<inputs.oci.DifStackOkeNewOkeDetailsNodePoolTaint>[] | undefined>;
+    }
+
+    export interface DifStackOkeNewOkeDetailsNodePoolInitialVirtualNodeLabel {
+        /**
+         * (Updatable) Key of InitialVirtualNodeLabel
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Value of InitialVirtualNodeLabel
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DifStackOkeNewOkeDetailsNodePoolPlacementConfig {
+        /**
+         * (Updatable) Availability domain where worker nodes should be placed.
+         */
+        availabilityDomain: pulumi.Input<string>;
+        /**
+         * (Updatable) Fault domains where worker nodes should be placed.
+         */
+        faultDomains?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Updatable) Worker subnet OCID for this placement.
+         */
+        subnetId: pulumi.Input<string>;
+    }
+
+    export interface DifStackOkeNewOkeDetailsNodePoolTaint {
+        /**
+         * (Updatable) Effect of Taint
+         */
+        effect?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Key of Taint
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Value of Taint
+         */
+        value?: pulumi.Input<string | undefined>;
     }
 
     export interface DifStackOkeSecret {
@@ -107238,13 +108504,13 @@ export namespace oci {
 
     export interface DifStackOmk {
         /**
-         * OCID of cluster assigned to OMK cluster-namespace.
+         * OCID of cluster assigned to OMK cluster-namespace. Required when newOmkDetails is not provided.
          */
-        clusterId: pulumi.Input<string>;
+        clusterId?: pulumi.Input<string | undefined>;
         /**
-         * OCID of existing OMK cluster-namespace.
+         * OCID of existing OMK cluster-namespace. Required when newOmkDetails is not provided.
          */
-        clusterNamespaceId: pulumi.Input<string>;
+        clusterNamespaceId?: pulumi.Input<string | undefined>;
         /**
          * Component overrides for stack specific parameters applied during artifact template rendering.
          */
@@ -107258,9 +108524,13 @@ export namespace oci {
          */
         manifestObjectStoragePath?: pulumi.Input<string | undefined>;
         /**
-         * Kubernetes namespace-name of OMK cluster-namespace.
+         * Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
          */
-        namespaceName: pulumi.Input<string>;
+        namespaceName?: pulumi.Input<string | undefined>;
+        /**
+         * (Updatable) Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+         */
+        newOmkDetails?: pulumi.Input<inputs.oci.DifStackOmkNewOmkDetails | undefined>;
         /**
          * List of kubernetes secrets to create or update in the namespace-name of target cluster-namespace. Each entry source secret values from OCI vault.
          */
@@ -107278,6 +108548,43 @@ export namespace oci {
          * Example: `{"WORKER_THREADS": "8"}`
          */
         valueOverrides: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    }
+
+    export interface DifStackOmkNewOmkDetails {
+        /**
+         * (Updatable) OCID of the cluster namespace profile version to use for creating the OMK cluster namespace.
+         */
+        clusterNamespaceProfileVersionId: pulumi.Input<string>;
+        /**
+         * (Updatable) Namespace annotations to apply when creating the OMK cluster namespace. Annotation keys must be unique.
+         */
+        namespaceAnnotations: pulumi.Input<pulumi.Input<inputs.oci.DifStackOmkNewOmkDetailsNamespaceAnnotation>[]>;
+        /**
+         * (Updatable) Namespace labels to apply when creating the OMK cluster namespace. Label keys must be unique.
+         */
+        namespaceLabels?: pulumi.Input<pulumi.Input<inputs.oci.DifStackOmkNewOmkDetailsNamespaceLabel>[] | undefined>;
+    }
+
+    export interface DifStackOmkNewOmkDetailsNamespaceAnnotation {
+        /**
+         * (Updatable) Metadata key.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * (Updatable) Metadata value.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface DifStackOmkNewOmkDetailsNamespaceLabel {
+        /**
+         * (Updatable) Metadata key.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * (Updatable) Metadata value.
+         */
+        value: pulumi.Input<string>;
     }
 
     export interface DifStackOmkSecret {
@@ -107306,6 +108613,201 @@ export namespace oci {
         secretId: pulumi.Input<string>;
     }
 
+    export interface DifStackOpensearch {
+        /**
+         * (Updatable) OpenSearch Dashboard Node configuration.
+         */
+        dashboardNode: pulumi.Input<inputs.oci.DifStackOpensearchDashboardNode>;
+        /**
+         * (Updatable) OpenSearch Data Node configuration.
+         */
+        dataNode: pulumi.Input<inputs.oci.DifStackOpensearchDataNode>;
+        /**
+         * Identifier for the OpenSearch cluster to be provisioned. Keep this identifier unchanged for an existing instance.
+         */
+        instanceId: pulumi.Input<string>;
+        /**
+         * (Updatable) OpenSearch Master Node configuration.
+         */
+        masterNode: pulumi.Input<inputs.oci.DifStackOpensearchMasterNode>;
+        /**
+         * (Updatable) OCID of the secret containing the OpenSearch master user credentials.
+         */
+        masterSecretId: pulumi.Input<string>;
+        /**
+         * OCID of the subnet where the OpenSearch cluster will be deployed.
+         */
+        subnetId: pulumi.Input<string>;
+        /**
+         * (Updatable) OpenSearch version to deploy.
+         */
+        version: pulumi.Input<string>;
+    }
+
+    export interface DifStackOpensearchDashboardNode {
+        /**
+         * (Updatable) The number of OpenSearch Dashboard nodes to configure for the cluster.
+         */
+        opendashboardNodeCount: pulumi.Input<number>;
+        /**
+         * (Updatable) The amount of memory in GB, to configure for the cluster's OpenSearch Dashboard nodes.
+         */
+        opendashboardNodeHostMemoryGb: pulumi.Input<number>;
+        /**
+         * (Updatable) The number of OCPUs to configure for the cluster's OpenSearch Dashboard nodes.
+         */
+        opendashboardNodeHostOcpuCount: pulumi.Input<number>;
+    }
+
+    export interface DifStackOpensearchDataNode {
+        /**
+         * (Updatable) The number of data nodes to configure for the cluster.
+         */
+        dataNodeCount: pulumi.Input<number>;
+        /**
+         * (Updatable) The amount of memory in GB, to configure per node for the cluster's data nodes.
+         */
+        dataNodeHostMemoryGb: pulumi.Input<number>;
+        /**
+         * (Updatable) The number of OCPUs to configure for the cluster's data nodes.
+         */
+        dataNodeHostOcpuCount: pulumi.Input<number>;
+        /**
+         * (Updatable) The amount of storage in GB, to configure per node for the cluster's data nodes.
+         */
+        dataNodeStorageGb: pulumi.Input<number>;
+    }
+
+    export interface DifStackOpensearchMasterNode {
+        /**
+         * (Updatable) The number of master nodes to configure for the cluster.
+         */
+        masterNodeCount: pulumi.Input<number>;
+        /**
+         * (Updatable) The amount of memory in GB, to configure per node for the cluster's master nodes.
+         */
+        masterNodeHostMemoryGb: pulumi.Input<number>;
+        /**
+         * (Updatable) The number of OCPUs to configure for the cluser's master nodes.
+         */
+        masterNodeHostOcpuCount: pulumi.Input<number>;
+    }
+
+    export interface DifStackPostgresql {
+        /**
+         * Object Storage ZIP path for PostgreSQL artifacts.
+         */
+        artifactObjectStoragePath?: pulumi.Input<string | undefined>;
+        /**
+         * OCID of a compatible PostgreSql configuration. Oracle Cloud Infrastructure applies a compatible default configuration when omitted.
+         */
+        configId?: pulumi.Input<string | undefined>;
+        /**
+         * PostgreSql administrator credentials stored in Oracle Cloud Infrastructure Vault.
+         */
+        credentials: pulumi.Input<inputs.oci.DifStackPostgresqlCredentials>;
+        /**
+         * Vault-backed PostgreSQL credentials for artifact execution.
+         */
+        dbCredentials?: pulumi.Input<pulumi.Input<inputs.oci.DifStackPostgresqlDbCredential>[] | undefined>;
+        /**
+         * PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
+         */
+        dbVersion: pulumi.Input<string>;
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack. Keep this identifier unchanged for an existing instance.
+         */
+        instanceId: pulumi.Input<string>;
+        /**
+         * (Updatable) Memory in GB allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+         */
+        instanceMemorySizeInGbs?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) Number of OCPUs allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+         */
+        instanceOcpuCount?: pulumi.Input<number | undefined>;
+        /**
+         * (Updatable) Storage performance in IOPS. Values of 375000 or greater require at least 16 OCPUs.
+         */
+        iops: pulumi.Input<string>;
+        /**
+         * (Updatable) Network configuration for the PostgreSql DB System.
+         */
+        networkDetails: pulumi.Input<inputs.oci.DifStackPostgresqlNetworkDetails>;
+        /**
+         * Number of database nodes. One node is primary and additional nodes are read replicas.
+         */
+        nodeCount?: pulumi.Input<number | undefined>;
+        /**
+         * Optional node details. When provided, the number of entries must match nodeCount.
+         */
+        nodeDetails?: pulumi.Input<pulumi.Input<inputs.oci.DifStackPostgresqlNodeDetail>[] | undefined>;
+        /**
+         * (Updatable) Oracle Cloud Infrastructure PostgreSql shape returned by the ListShapes operation in the selected region.
+         */
+        shape: pulumi.Input<string>;
+    }
+
+    export interface DifStackPostgresqlCredentials {
+        /**
+         * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         */
+        secretId: pulumi.Input<string>;
+        /**
+         * Version of the specified Vault secret. The current secret version is used when omitted.
+         */
+        secretVersion?: pulumi.Input<string | undefined>;
+        /**
+         * PostgreSql administrator username.
+         */
+        username: pulumi.Input<string>;
+    }
+
+    export interface DifStackPostgresqlDbCredential {
+        /**
+         * Vault secret OCID containing the password. Sensitive value.
+         */
+        secretId: pulumi.Input<string>;
+        /**
+         * Database username referenced by the artifact.
+         */
+        userName: pulumi.Input<string>;
+        /**
+         * Credential type, such as `ADMIN` or `CUSTOM`, matching the artifact context.
+         */
+        userType: pulumi.Input<string>;
+    }
+
+    export interface DifStackPostgresqlNetworkDetails {
+        /**
+         * (Updatable) Enables the reader endpoint. For a single-node DB System, connections are routed to the primary node.
+         */
+        isReaderEndpointEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * (Updatable) Network Security Group OCIDs associated with the DB System.
+         */
+        nsgIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Private IPv4 address for the primary read/write endpoint. Oracle Cloud Infrastructure assigns an available address when omitted.
+         */
+        primaryDbEndpointPrivateIp?: pulumi.Input<string | undefined>;
+        /**
+         * OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+         */
+        subnetId: pulumi.Input<string>;
+    }
+
+    export interface DifStackPostgresqlNodeDetail {
+        /**
+         * Display name of the database node. It must be unique within the DB System.
+         */
+        displayName: pulumi.Input<string>;
+        /**
+         * Private IPv4 address within the selected subnet. Oracle Cloud Infrastructure assigns an available address when omitted.
+         */
+        privateIp?: pulumi.Input<string | undefined>;
+    }
+
     export interface DifStackServiceDetail {
         /**
          * Additional details about the provisioned services
@@ -107320,7 +108822,7 @@ export namespace oci {
          */
         displayName?: pulumi.Input<string | undefined>;
         /**
-         * ID for the service instance.
+         * Logical identifier of the PostgreSql DB System within the stack.
          */
         instanceId?: pulumi.Input<string | undefined>;
         /**
@@ -107328,7 +108830,7 @@ export namespace oci {
          */
         serviceId?: pulumi.Input<string | undefined>;
         /**
-         * name of the cloud service
+         * Supported service name.
          */
         serviceType?: pulumi.Input<string | undefined>;
         /**
@@ -107336,7 +108838,7 @@ export namespace oci {
          */
         serviceUrl?: pulumi.Input<string | undefined>;
         /**
-         * state of the service
+         * Oracle Cloud Infrastructure Cache user status.
          */
         status?: pulumi.Input<string | undefined>;
     }
@@ -107351,9 +108853,29 @@ export namespace oci {
          */
         clusterId?: pulumi.Input<string | undefined>;
         /**
+         * Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+         */
+        configSets?: pulumi.Input<pulumi.Input<inputs.oci.DifStackServiceDetailAdditionalDetailConfigSet>[] | undefined>;
+        /**
          * details of all endpoints assigned to cluster
          */
         endpointDetails?: pulumi.Input<pulumi.Input<inputs.oci.DifStackServiceDetailAdditionalDetailEndpointDetail>[] | undefined>;
+        /**
+         * OCID of Enterprise AI private endpoint.
+         */
+        enterpriseAiPrivateEndpointId?: pulumi.Input<string | undefined>;
+        /**
+         * Helm releases deployed to the OKE cluster.
+         */
+        helmReleases?: pulumi.Input<pulumi.Input<inputs.oci.DifStackServiceDetailAdditionalDetailHelmRelease>[] | undefined>;
+        /**
+         * OCID of Cluster Config for the Kafka Cluster
+         */
+        kafkaClusterConfigId?: pulumi.Input<string | undefined>;
+        /**
+         * Owner of the lifecycle management.
+         */
+        managedBy?: pulumi.Input<string | undefined>;
         /**
          * OCID of model
          */
@@ -107367,13 +108889,29 @@ export namespace oci {
          */
         namespace?: pulumi.Input<string | undefined>;
         /**
+         * OKE node pools created for the cluster.
+         */
+        nodePools?: pulumi.Input<pulumi.Input<inputs.oci.DifStackServiceDetailAdditionalDetailNodePool>[] | undefined>;
+        /**
          * region of cluster
          */
         ociRegion?: pulumi.Input<string | undefined>;
         /**
-         * OCID of model
+         * The OCID of Private Endpoint when endpointMode=Private.
          */
         privateEndpointId?: pulumi.Input<string | undefined>;
+        /**
+         * OCID of Enterprise AI project.
+         */
+        projectId?: pulumi.Input<string | undefined>;
+        /**
+         * Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+         */
+        usersAttacheds?: pulumi.Input<pulumi.Input<inputs.oci.DifStackServiceDetailAdditionalDetailUsersAttached>[] | undefined>;
+        /**
+         * Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+         */
+        vectorStoreId?: pulumi.Input<string | undefined>;
     }
 
     export interface DifStackServiceDetailAdditionalDetailAssignedConnection {
@@ -107391,6 +108929,17 @@ export namespace oci {
         requestedBy?: pulumi.Input<string | undefined>;
     }
 
+    export interface DifStackServiceDetailAdditionalDetailConfigSet {
+        /**
+         * Owner of the lifecycle management.
+         */
+        managedBy?: pulumi.Input<string | undefined>;
+        /**
+         * OCID of the associated Oracle Cloud Infrastructure Cache Config Set.
+         */
+        ociCacheConfigSetId?: pulumi.Input<string | undefined>;
+    }
+
     export interface DifStackServiceDetailAdditionalDetailEndpointDetail {
         /**
          * OCID of the endpoint.
@@ -107400,6 +108949,43 @@ export namespace oci {
          * Identifier for each endpoint.
          */
         endpointName?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DifStackServiceDetailAdditionalDetailHelmRelease {
+        /**
+         * Version of the deployed Helm chart.
+         */
+        helmChartVersion?: pulumi.Input<string | undefined>;
+        /**
+         * Name of the Helm release.
+         */
+        releaseName?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DifStackServiceDetailAdditionalDetailNodePool {
+        /**
+         * OCID of the OKE node pool.
+         */
+        nodePoolId?: pulumi.Input<string | undefined>;
+        /**
+         * Name of the OKE node pool.
+         */
+        nodePoolName?: pulumi.Input<string | undefined>;
+        /**
+         * Type of the environment variable.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DifStackServiceDetailAdditionalDetailUsersAttached {
+        /**
+         * Logical identifier of the PostgreSql DB System within the stack.
+         */
+        instanceId?: pulumi.Input<string | undefined>;
+        /**
+         * OCID of the attached Oracle Cloud Infrastructure Cache User.
+         */
+        ociCacheUserId?: pulumi.Input<string | undefined>;
     }
 
     export interface DistributedDatabaseDistributedAutonomousDatabaseAutoResourceManagementConfig {
@@ -115764,12 +117350,18 @@ export namespace oci {
     }
 
     export interface GetDifStacksFilter {
+        /**
+         * Name of the environment variable.
+         */
         name: string;
         regex?: boolean;
         values: string[];
     }
 
     export interface GetDifStacksFilterArgs {
+        /**
+         * Name of the environment variable.
+         */
         name: pulumi.Input<string>;
         regex?: pulumi.Input<boolean | undefined>;
         values: pulumi.Input<pulumi.Input<string>[]>;
@@ -116683,7 +118275,7 @@ export namespace oci {
         /**
          * Billing details associated with the subscription plan and its usage dimensions.
          */
-        billingDetails: pulumi.Input<inputs.oci.SelfSubscriptionSubscriptionDetailsBillingDetails>;
+        billingDetails: pulumi.Input<pulumi.Input<inputs.oci.SelfSubscriptionSubscriptionDetailsBillingDetail>[]>;
         /**
          * The currency supported, in the format specified by ISO-4217
          */
@@ -116702,7 +118294,7 @@ export namespace oci {
         pricingPlan: pulumi.Input<inputs.oci.SelfSubscriptionSubscriptionDetailsPricingPlan>;
     }
 
-    export interface SelfSubscriptionSubscriptionDetailsBillingDetails {
+    export interface SelfSubscriptionSubscriptionDetailsBillingDetail {
         /**
          * The billing model this billing detail applies to.
          */
@@ -116714,7 +118306,7 @@ export namespace oci {
         /**
          * The meters associated with sku.
          */
-        meters: pulumi.Input<pulumi.Input<inputs.oci.SelfSubscriptionSubscriptionDetailsBillingDetailsMeter>[]>;
+        meters: pulumi.Input<pulumi.Input<inputs.oci.SelfSubscriptionSubscriptionDetailsBillingDetailMeter>[]>;
         /**
          * The part's metric.
          */
@@ -116733,11 +118325,11 @@ export namespace oci {
         sku: pulumi.Input<string>;
     }
 
-    export interface SelfSubscriptionSubscriptionDetailsBillingDetailsMeter {
+    export interface SelfSubscriptionSubscriptionDetailsBillingDetailMeter {
         /**
          * Additional data give by sku.
          */
-        extendedMetadatas?: pulumi.Input<pulumi.Input<inputs.oci.SelfSubscriptionSubscriptionDetailsBillingDetailsMeterExtendedMetadata>[] | undefined>;
+        extendedMetadatas?: pulumi.Input<pulumi.Input<inputs.oci.SelfSubscriptionSubscriptionDetailsBillingDetailMeterExtendedMetadata>[] | undefined>;
         /**
          * Name of meter.
          */
@@ -116748,7 +118340,7 @@ export namespace oci {
         rateAllocation: pulumi.Input<number>;
     }
 
-    export interface SelfSubscriptionSubscriptionDetailsBillingDetailsMeterExtendedMetadata {
+    export interface SelfSubscriptionSubscriptionDetailsBillingDetailMeterExtendedMetadata {
         /**
          * Additional attribute for extendedMetadata.
          */

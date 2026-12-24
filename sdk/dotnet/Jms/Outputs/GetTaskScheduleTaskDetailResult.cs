@@ -26,6 +26,10 @@ namespace Pulumi.Oci.Jms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestResult> DeployedApplicationMigrationTaskRequests;
         /// <summary>
+        /// Details of the request to start data export.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetTaskScheduleTaskDetailExportDataTaskRequestResult> ExportDataTaskRequests;
+        /// <summary>
         /// Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTaskScheduleTaskDetailJavaMigrationTaskRequestResult> JavaMigrationTaskRequests;
@@ -62,6 +66,8 @@ namespace Pulumi.Oci.Jms.Outputs
 
             ImmutableArray<Outputs.GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequestResult> deployedApplicationMigrationTaskRequests,
 
+            ImmutableArray<Outputs.GetTaskScheduleTaskDetailExportDataTaskRequestResult> exportDataTaskRequests,
+
             ImmutableArray<Outputs.GetTaskScheduleTaskDetailJavaMigrationTaskRequestResult> javaMigrationTaskRequests,
 
             ImmutableArray<Outputs.GetTaskScheduleTaskDetailJfrTaskRequestResult> jfrTaskRequests,
@@ -79,6 +85,7 @@ namespace Pulumi.Oci.Jms.Outputs
             AddInstallationSiteTaskRequests = addInstallationSiteTaskRequests;
             CryptoTaskRequests = cryptoTaskRequests;
             DeployedApplicationMigrationTaskRequests = deployedApplicationMigrationTaskRequests;
+            ExportDataTaskRequests = exportDataTaskRequests;
             JavaMigrationTaskRequests = javaMigrationTaskRequests;
             JfrTaskRequests = jfrTaskRequests;
             PerformanceTuningTaskRequests = performanceTuningTaskRequests;

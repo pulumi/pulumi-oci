@@ -13,7 +13,13 @@ namespace Pulumi.Oci.Oci.Outputs
     [OutputType]
     public sealed class GetDifStackOmkSecretSecretDataResult
     {
+        /// <summary>
+        /// Metadata key.
+        /// </summary>
         public readonly string Key;
+        /// <summary>
+        /// OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        /// </summary>
         public readonly string SecretId;
 
         [OutputConstructor]

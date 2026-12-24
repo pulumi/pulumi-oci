@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/capacitymanagement"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/capacitymanagement"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -60,6 +60,8 @@ type LookupOccCustomerGroupArgs struct {
 type LookupOccCustomerGroupResult struct {
 	// The OCID of the tenancy containing the customer group.
 	CompartmentId string `pulumi:"compartmentId"`
+	// Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+	Config map[string]string `pulumi:"config"`
 	// A list containing all the customers that belong to this customer group
 	CustomersLists []GetOccCustomerGroupCustomersList `pulumi:"customersLists"`
 	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
@@ -121,6 +123,11 @@ func (o LookupOccCustomerGroupResultOutput) ToLookupOccCustomerGroupResultOutput
 // The OCID of the tenancy containing the customer group.
 func (o LookupOccCustomerGroupResultOutput) CompartmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupOccCustomerGroupResult) string { return v.CompartmentId }).(pulumi.StringOutput)
+}
+
+// Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+func (o LookupOccCustomerGroupResultOutput) Config() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupOccCustomerGroupResult) map[string]string { return v.Config }).(pulumi.StringMapOutput)
 }
 
 // A list containing all the customers that belong to this customer group

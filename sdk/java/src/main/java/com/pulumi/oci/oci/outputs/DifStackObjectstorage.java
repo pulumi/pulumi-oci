@@ -5,6 +5,7 @@ package com.pulumi.oci.oci.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.oci.outputs.DifStackObjectstorageExternalDataLake;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -17,6 +18,11 @@ public final class DifStackObjectstorage {
      * 
      */
     private @Nullable String autoTiering;
+    /**
+     * @return Details of the bring your own object-storage bucket.
+     * 
+     */
+    private @Nullable DifStackObjectstorageExternalDataLake externalDataLake;
     /**
      * @return (Updatable) Id for Object Storage instance to be provisioned.
      * 
@@ -40,6 +46,13 @@ public final class DifStackObjectstorage {
      */
     public Optional<String> autoTiering() {
         return Optional.ofNullable(this.autoTiering);
+    }
+    /**
+     * @return Details of the bring your own object-storage bucket.
+     * 
+     */
+    public Optional<DifStackObjectstorageExternalDataLake> externalDataLake() {
+        return Optional.ofNullable(this.externalDataLake);
     }
     /**
      * @return (Updatable) Id for Object Storage instance to be provisioned.
@@ -73,6 +86,7 @@ public final class DifStackObjectstorage {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String autoTiering;
+        private @Nullable DifStackObjectstorageExternalDataLake externalDataLake;
         private String instanceId;
         private String objectVersioning;
         private String storageTier;
@@ -80,6 +94,7 @@ public final class DifStackObjectstorage {
         public Builder(DifStackObjectstorage defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.autoTiering = defaults.autoTiering;
+    	      this.externalDataLake = defaults.externalDataLake;
     	      this.instanceId = defaults.instanceId;
     	      this.objectVersioning = defaults.objectVersioning;
     	      this.storageTier = defaults.storageTier;
@@ -89,6 +104,12 @@ public final class DifStackObjectstorage {
         public Builder autoTiering(@Nullable String autoTiering) {
 
             this.autoTiering = autoTiering;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder externalDataLake(@Nullable DifStackObjectstorageExternalDataLake externalDataLake) {
+
+            this.externalDataLake = externalDataLake;
             return this;
         }
         @CustomType.Setter
@@ -118,6 +139,7 @@ public final class DifStackObjectstorage {
         public DifStackObjectstorage build() {
             final var _resultValue = new DifStackObjectstorage();
             _resultValue.autoTiering = autoTiering;
+            _resultValue.externalDataLake = externalDataLake;
             _resultValue.instanceId = instanceId;
             _resultValue.objectVersioning = objectVersioning;
             _resultValue.storageTier = storageTier;

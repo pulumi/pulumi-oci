@@ -30,7 +30,7 @@ public final class GetSendersSender {
      */
     private String emailAddress;
     /**
-     * @return The email domain used to assert responsibility for emails sent from this sender.
+     * @return A filter to only return resources that match the given email domain resource exactly.
      * 
      */
     private String emailDomainId;
@@ -98,7 +98,7 @@ public final class GetSendersSender {
         return this.emailAddress;
     }
     /**
-     * @return The email domain used to assert responsibility for emails sent from this sender.
+     * @return A filter to only return resources that match the given email domain resource exactly.
      * 
      */
     public String emailDomainId() {

@@ -27,7 +27,7 @@ class GetNetworkFirewallPolicySecurityRuleResult:
     """
     A collection of values returned by getNetworkFirewallPolicySecurityRule.
     """
-    def __init__(__self__, action=None, conditions=None, description=None, id=None, inspection=None, name=None, network_firewall_policy_id=None, parent_resource_id=None, positions=None, priority_order=None):
+    def __init__(__self__, action=None, conditions=None, description=None, id=None, inspection=None, inspection_profiles=None, name=None, network_firewall_policy_id=None, parent_resource_id=None, positions=None, priority_order=None):
         if action and not isinstance(action, str):
             raise TypeError("Expected argument 'action' to be a str")
         pulumi.set(__self__, "action", action)
@@ -43,6 +43,9 @@ class GetNetworkFirewallPolicySecurityRuleResult:
         if inspection and not isinstance(inspection, str):
             raise TypeError("Expected argument 'inspection' to be a str")
         pulumi.set(__self__, "inspection", inspection)
+        if inspection_profiles and not isinstance(inspection_profiles, list):
+            raise TypeError("Expected argument 'inspection_profiles' to be a list")
+        pulumi.set(__self__, "inspection_profiles", inspection_profiles)
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
@@ -103,6 +106,14 @@ class GetNetworkFirewallPolicySecurityRuleResult:
         return pulumi.get(self, "inspection")
 
     @_builtins.property
+    @pulumi.getter(name="inspectionProfiles")
+    def inspection_profiles(self) -> Sequence['outputs.GetNetworkFirewallPolicySecurityRuleInspectionProfileResult']:
+        """
+        Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+        """
+        return pulumi.get(self, "inspection_profiles")
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
@@ -148,6 +159,7 @@ class AwaitableGetNetworkFirewallPolicySecurityRuleResult(GetNetworkFirewallPoli
             description=self.description,
             id=self.id,
             inspection=self.inspection,
+            inspection_profiles=self.inspection_profiles,
             name=self.name,
             network_firewall_policy_id=self.network_firewall_policy_id,
             parent_resource_id=self.parent_resource_id,
@@ -189,6 +201,7 @@ def get_network_firewall_policy_security_rule(name: Optional[_builtins.str] = No
         description=pulumi.get(__ret__, 'description'),
         id=pulumi.get(__ret__, 'id'),
         inspection=pulumi.get(__ret__, 'inspection'),
+        inspection_profiles=pulumi.get(__ret__, 'inspection_profiles'),
         name=pulumi.get(__ret__, 'name'),
         network_firewall_policy_id=pulumi.get(__ret__, 'network_firewall_policy_id'),
         parent_resource_id=pulumi.get(__ret__, 'parent_resource_id'),
@@ -227,6 +240,7 @@ def get_network_firewall_policy_security_rule_output(name: pulumi.Input[Optional
         description=pulumi.get(__response__, 'description'),
         id=pulumi.get(__response__, 'id'),
         inspection=pulumi.get(__response__, 'inspection'),
+        inspection_profiles=pulumi.get(__response__, 'inspection_profiles'),
         name=pulumi.get(__response__, 'name'),
         network_firewall_policy_id=pulumi.get(__response__, 'network_firewall_policy_id'),
         parent_resource_id=pulumi.get(__response__, 'parent_resource_id'),

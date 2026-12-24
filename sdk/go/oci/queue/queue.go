@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -23,7 +23,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/queue"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/queue"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -53,6 +53,7 @@ import (
 //				FreeformTags: pulumi.StringMap{
 //					"bar-key": pulumi.String("value"),
 //				},
+//				QueueType:           pulumi.String("STANDARD"),
 //				RetentionInSeconds:  pulumi.Any(queueRetentionInSeconds),
 //				TimeoutInSeconds:    pulumi.Any(queueTimeoutInSeconds),
 //				VisibilityInSeconds: pulumi.Any(queueVisibilityInSeconds),
@@ -66,6 +67,41 @@ import (
 //
 // ```
 //
+// To create a FIFO queue, use `queueType = "FIFO"` and omit the `CONSUMER_GROUPS` capability:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/queue"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := queue.NewQueue(ctx, "fifo_queue", &queue.QueueArgs{
+//				CompartmentId: pulumi.Any(compartmentId),
+//				DisplayName:   pulumi.String("fifo-queue"),
+//				QueueType:     pulumi.String("FIFO"),
+//				FifoConfig: &queue.QueueFifoConfigArgs{
+//					DeduplicationWindowSeconds: pulumi.Int(300),
+//					IsContentBasedDedupEnabled: pulumi.String("TRUE"),
+//					MaxInflightPerChannel:      pulumi.Int(1),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// Omitting `fifoConfig` when creating a FIFO queue uses the service defaults: a 300-second deduplication window, content-based deduplication disabled (`"FALSE"`), and one in-flight message per channel. Changing `queueType` or a configured FIFO setting replaces the queue. Omitting these optional fields on an existing queue preserves its current policy.
+//
 // ## Import
 //
 // Queues can be imported using the `id`, e.g.
@@ -76,7 +112,7 @@ import (
 type Queue struct {
 	pulumi.CustomResourceState
 
-	// (Updatable) The capability to add on the queue
+	// (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
 	Capabilities QueueCapabilityArrayOutput `pulumi:"capabilities"`
 	// (Updatable) The percentage of allocated queue resources that can be consumed by a single channel. For example, if a queue has a storage limit of 2Gb, and a single channel consumption limit is 0.1 (10%), that means data size of a single channel  can't exceed 200Mb. Consumption limit of 100% (default) means that a single channel can consume up-to all allocated queue's resources.
 	ChannelConsumptionLimit pulumi.IntOutput `pulumi:"channelConsumptionLimit"`
@@ -90,6 +126,8 @@ type Queue struct {
 	DefinedTags pulumi.StringMapOutput `pulumi:"definedTags"`
 	// (Updatable) The user-friendly name of the queue.
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
+	// FIFO-specific configuration for `queueType = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
+	FifoConfig QueueFifoConfigOutput `pulumi:"fifoConfig"`
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags pulumi.StringMapOutput `pulumi:"freeformTags"`
 	// Any additional details about the current state of the queue.
@@ -103,6 +141,8 @@ type Queue struct {
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
 	PurgeType pulumi.StringPtrOutput `pulumi:"purgeType"`
+	// `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+	QueueType pulumi.StringOutput `pulumi:"queueType"`
 	// The retention period of messages in the queue, in seconds.
 	RetentionInSeconds pulumi.IntOutput `pulumi:"retentionInSeconds"`
 	// The current state of the queue.
@@ -155,7 +195,7 @@ func GetQueue(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Queue resources.
 type queueState struct {
-	// (Updatable) The capability to add on the queue
+	// (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
 	Capabilities []QueueCapability `pulumi:"capabilities"`
 	// (Updatable) The percentage of allocated queue resources that can be consumed by a single channel. For example, if a queue has a storage limit of 2Gb, and a single channel consumption limit is 0.1 (10%), that means data size of a single channel  can't exceed 200Mb. Consumption limit of 100% (default) means that a single channel can consume up-to all allocated queue's resources.
 	ChannelConsumptionLimit *int `pulumi:"channelConsumptionLimit"`
@@ -169,6 +209,8 @@ type queueState struct {
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// (Updatable) The user-friendly name of the queue.
 	DisplayName *string `pulumi:"displayName"`
+	// FIFO-specific configuration for `queueType = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
+	FifoConfig *QueueFifoConfig `pulumi:"fifoConfig"`
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// Any additional details about the current state of the queue.
@@ -182,6 +224,8 @@ type queueState struct {
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
 	PurgeType *string `pulumi:"purgeType"`
+	// `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+	QueueType *string `pulumi:"queueType"`
 	// The retention period of messages in the queue, in seconds.
 	RetentionInSeconds *int `pulumi:"retentionInSeconds"`
 	// The current state of the queue.
@@ -199,7 +243,7 @@ type queueState struct {
 }
 
 type QueueState struct {
-	// (Updatable) The capability to add on the queue
+	// (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
 	Capabilities QueueCapabilityArrayInput
 	// (Updatable) The percentage of allocated queue resources that can be consumed by a single channel. For example, if a queue has a storage limit of 2Gb, and a single channel consumption limit is 0.1 (10%), that means data size of a single channel  can't exceed 200Mb. Consumption limit of 100% (default) means that a single channel can consume up-to all allocated queue's resources.
 	ChannelConsumptionLimit pulumi.IntPtrInput
@@ -213,6 +257,8 @@ type QueueState struct {
 	DefinedTags pulumi.StringMapInput
 	// (Updatable) The user-friendly name of the queue.
 	DisplayName pulumi.StringPtrInput
+	// FIFO-specific configuration for `queueType = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
+	FifoConfig QueueFifoConfigPtrInput
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags pulumi.StringMapInput
 	// Any additional details about the current state of the queue.
@@ -226,6 +272,8 @@ type QueueState struct {
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
 	PurgeType pulumi.StringPtrInput
+	// `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+	QueueType pulumi.StringPtrInput
 	// The retention period of messages in the queue, in seconds.
 	RetentionInSeconds pulumi.IntPtrInput
 	// The current state of the queue.
@@ -253,7 +301,7 @@ func QueueExists(ctx *pulumi.Context,
 }
 
 type queueArgs struct {
-	// (Updatable) The capability to add on the queue
+	// (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
 	Capabilities []QueueCapability `pulumi:"capabilities"`
 	// (Updatable) The percentage of allocated queue resources that can be consumed by a single channel. For example, if a queue has a storage limit of 2Gb, and a single channel consumption limit is 0.1 (10%), that means data size of a single channel  can't exceed 200Mb. Consumption limit of 100% (default) means that a single channel can consume up-to all allocated queue's resources.
 	ChannelConsumptionLimit *int `pulumi:"channelConsumptionLimit"`
@@ -267,6 +315,8 @@ type queueArgs struct {
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// (Updatable) The user-friendly name of the queue.
 	DisplayName string `pulumi:"displayName"`
+	// FIFO-specific configuration for `queueType = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
+	FifoConfig *QueueFifoConfig `pulumi:"fifoConfig"`
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// (Updatable) An optional property when incremented triggers Purge. Could be set to any integer value.
@@ -276,6 +326,8 @@ type queueArgs struct {
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
 	PurgeType *string `pulumi:"purgeType"`
+	// `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+	QueueType *string `pulumi:"queueType"`
 	// The retention period of messages in the queue, in seconds.
 	RetentionInSeconds *int `pulumi:"retentionInSeconds"`
 	// (Updatable) The default polling timeout of the messages in the queue, in seconds.
@@ -286,7 +338,7 @@ type queueArgs struct {
 
 // The set of arguments for constructing a Queue resource.
 type QueueArgs struct {
-	// (Updatable) The capability to add on the queue
+	// (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
 	Capabilities QueueCapabilityArrayInput
 	// (Updatable) The percentage of allocated queue resources that can be consumed by a single channel. For example, if a queue has a storage limit of 2Gb, and a single channel consumption limit is 0.1 (10%), that means data size of a single channel  can't exceed 200Mb. Consumption limit of 100% (default) means that a single channel can consume up-to all allocated queue's resources.
 	ChannelConsumptionLimit pulumi.IntPtrInput
@@ -300,6 +352,8 @@ type QueueArgs struct {
 	DefinedTags pulumi.StringMapInput
 	// (Updatable) The user-friendly name of the queue.
 	DisplayName pulumi.StringInput
+	// FIFO-specific configuration for `queueType = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
+	FifoConfig QueueFifoConfigPtrInput
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags pulumi.StringMapInput
 	// (Updatable) An optional property when incremented triggers Purge. Could be set to any integer value.
@@ -309,6 +363,8 @@ type QueueArgs struct {
 	// ** IMPORTANT **
 	// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
 	PurgeType pulumi.StringPtrInput
+	// `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+	QueueType pulumi.StringPtrInput
 	// The retention period of messages in the queue, in seconds.
 	RetentionInSeconds pulumi.IntPtrInput
 	// (Updatable) The default polling timeout of the messages in the queue, in seconds.
@@ -404,7 +460,7 @@ func (o QueueOutput) ToQueueOutputWithContext(ctx context.Context) QueueOutput {
 	return o
 }
 
-// (Updatable) The capability to add on the queue
+// (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
 func (o QueueOutput) Capabilities() QueueCapabilityArrayOutput {
 	return o.ApplyT(func(v *Queue) QueueCapabilityArrayOutput { return v.Capabilities }).(QueueCapabilityArrayOutput)
 }
@@ -439,6 +495,11 @@ func (o QueueOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Queue) pulumi.StringOutput { return v.DisplayName }).(pulumi.StringOutput)
 }
 
+// FIFO-specific configuration for `queueType = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
+func (o QueueOutput) FifoConfig() QueueFifoConfigOutput {
+	return o.ApplyT(func(v *Queue) QueueFifoConfigOutput { return v.FifoConfig }).(QueueFifoConfigOutput)
+}
+
 // (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 func (o QueueOutput) FreeformTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Queue) pulumi.StringMapOutput { return v.FreeformTags }).(pulumi.StringMapOutput)
@@ -465,6 +526,11 @@ func (o QueueOutput) PurgeTrigger() pulumi.IntPtrOutput {
 // Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
 func (o QueueOutput) PurgeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Queue) pulumi.StringPtrOutput { return v.PurgeType }).(pulumi.StringPtrOutput)
+}
+
+// `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+func (o QueueOutput) QueueType() pulumi.StringOutput {
+	return o.ApplyT(func(v *Queue) pulumi.StringOutput { return v.QueueType }).(pulumi.StringOutput)
 }
 
 // The retention period of messages in the queue, in seconds.

@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -21,12 +21,18 @@ import (
 //
 // ## Example Usage
 //
+// ### Cost Analysis with an inline query
+//
+// This example uses `queryProperties`. To use a saved Cost Analysis report instead,
+// replace the entire `queryProperties` block with `savedReportId = var.saved_report_id`;
+// do not specify both. Cost Analysis schedules must not specify `invoiceId`.
+//
 // ```go
 // package main
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/meteringcomputation"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/meteringcomputation"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -34,46 +40,74 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := meteringcomputation.NewSchedule(ctx, "test_schedule", &meteringcomputation.ScheduleArgs{
-//				CompartmentId: pulumi.Any(compartmentId),
-//				Name:          pulumi.Any(scheduleName),
+//				CompartmentId:       pulumi.Any(compartmentId),
+//				Name:                pulumi.Any(scheduleName),
+//				ReportType:          pulumi.String("COST_ANALYSIS"),
+//				ScheduleRecurrences: pulumi.String("DAILY"),
+//				TimeScheduled:       pulumi.Any(scheduleTimeScheduled),
+//				OutputFileFormat:    pulumi.String("CSV"),
+//				QueryProperties: &meteringcomputation.ScheduleQueryPropertiesArgs{
+//					Granularity: pulumi.String("DAILY"),
+//					DateRange: &meteringcomputation.ScheduleQueryPropertiesDateRangeArgs{
+//						DateRangeType:        pulumi.String("DYNAMIC"),
+//						DynamicDateRangeType: pulumi.String("LAST_7_DAYS"),
+//					},
+//				},
 //				ResultLocation: &meteringcomputation.ScheduleResultLocationArgs{
 //					Bucket:       pulumi.Any(scheduleResultLocationBucket),
-//					LocationType: pulumi.Any(scheduleResultLocationLocationType),
+//					LocationType: pulumi.String("OBJECT_STORAGE"),
 //					Namespace:    pulumi.Any(scheduleResultLocationNamespace),
 //					Region:       pulumi.Any(scheduleResultLocationRegion),
 //				},
-//				ScheduleRecurrences: pulumi.Any(scheduleScheduleRecurrences),
+//				OutputOptions: &meteringcomputation.ScheduleOutputOptionsArgs{
+//					Csv: &meteringcomputation.ScheduleOutputOptionsCsvArgs{
+//						ShouldSplitFiles: pulumi.Bool(true),
+//						RowCount:         pulumi.Int(1000),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### One-time invoice reconciliation
+//
+// Set `var.invoice_id` to the billing invoice OCID. Invoice reconciliation schedules
+// must not specify `queryProperties` or `savedReportId`. For a recurring invoice
+// schedule, change `scheduleRecurrences` to `"EVERY_INVOICE"` and omit `invoiceId`.
+// Supply `timeScheduled` as an RFC 3339 timestamp in both examples.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/meteringcomputation"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := meteringcomputation.NewSchedule(ctx, "invoice_reconciliation", &meteringcomputation.ScheduleArgs{
+//				CompartmentId:       pulumi.Any(compartmentId),
+//				Name:                pulumi.Any(invoiceScheduleName),
+//				ReportType:          pulumi.String("INVOICE_RECONCILIATION"),
+//				ScheduleRecurrences: pulumi.String("ONETIME"),
+//				InvoiceId:           pulumi.Any(invoiceId),
 //				TimeScheduled:       pulumi.Any(scheduleTimeScheduled),
-//				DefinedTags: pulumi.StringMap{
-//					"foo-namespace.bar-key": pulumi.String("value"),
+//				OutputFileFormat:    pulumi.String("PARQUET"),
+//				ResultLocation: &meteringcomputation.ScheduleResultLocationArgs{
+//					Bucket:       pulumi.Any(scheduleResultLocationBucket),
+//					LocationType: pulumi.String("OBJECT_STORAGE"),
+//					Namespace:    pulumi.Any(scheduleResultLocationNamespace),
+//					Region:       pulumi.Any(scheduleResultLocationRegion),
 //				},
-//				Description: pulumi.Any(scheduleDescription),
-//				FreeformTags: pulumi.StringMap{
-//					"bar-key": pulumi.String("value"),
-//				},
-//				OutputFileFormat: pulumi.Any(scheduleOutputFileFormat),
-//				QueryProperties: &meteringcomputation.ScheduleQueryPropertiesArgs{
-//					DateRange: &meteringcomputation.ScheduleQueryPropertiesDateRangeArgs{
-//						DateRangeType:        pulumi.Any(scheduleQueryPropertiesDateRangeDateRangeType),
-//						DynamicDateRangeType: pulumi.Any(scheduleQueryPropertiesDateRangeDynamicDateRangeType),
-//						TimeUsageEnded:       pulumi.Any(scheduleQueryPropertiesDateRangeTimeUsageEnded),
-//						TimeUsageStarted:     pulumi.Any(scheduleQueryPropertiesDateRangeTimeUsageStarted),
-//					},
-//					Granularity:      pulumi.Any(scheduleQueryPropertiesGranularity),
-//					CompartmentDepth: pulumi.Any(scheduleQueryPropertiesCompartmentDepth),
-//					Filter:           pulumi.Any(scheduleQueryPropertiesFilter),
-//					GroupBies:        pulumi.Any(scheduleQueryPropertiesGroupBy),
-//					GroupByTags: meteringcomputation.ScheduleQueryPropertiesGroupByTagArray{
-//						&meteringcomputation.ScheduleQueryPropertiesGroupByTagArgs{
-//							Key:       pulumi.Any(scheduleQueryPropertiesGroupByTagKey),
-//							Namespace: pulumi.Any(scheduleQueryPropertiesGroupByTagNamespace),
-//							Value:     pulumi.Any(scheduleQueryPropertiesGroupByTagValue),
-//						},
-//					},
-//					IsAggregateByTime: pulumi.Any(scheduleQueryPropertiesIsAggregateByTime),
-//					QueryType:         pulumi.Any(scheduleQueryPropertiesQueryType),
-//				},
-//				SavedReportId: pulumi.Any(testReport.Id),
 //			})
 //			if err != nil {
 //				return err
@@ -102,17 +136,23 @@ type Schedule struct {
 	Description pulumi.StringOutput `pulumi:"description"`
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"bar-key": "value"}`
 	FreeformTags pulumi.StringMapOutput `pulumi:"freeformTags"`
+	// The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+	InvoiceId pulumi.StringOutput `pulumi:"invoiceId"`
 	// The unique name of the user-created schedule.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// (Updatable) Specifies the supported output file format.
 	OutputFileFormat pulumi.StringOutput `pulumi:"outputFileFormat"`
+	// (Updatable) Optional output settings, scoped to the selected output file format.
+	OutputOptions ScheduleOutputOptionsOutput `pulumi:"outputOptions"`
 	// The query properties.
 	QueryProperties ScheduleQueryPropertiesOutput `pulumi:"queryProperties"`
-	// (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+	// (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+	ReportType pulumi.StringOutput `pulumi:"reportType"`
+	// (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
 	ResultLocation ScheduleResultLocationOutput `pulumi:"resultLocation"`
-	// The saved report ID which can also be used to generate a query.
+	// The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
 	SavedReportId pulumi.StringOutput `pulumi:"savedReportId"`
-	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
 	ScheduleRecurrences pulumi.StringOutput `pulumi:"scheduleRecurrences"`
 	// The schedule lifecycle state.
 	State pulumi.StringOutput `pulumi:"state"`
@@ -122,6 +162,8 @@ type Schedule struct {
 	TimeCreated pulumi.StringOutput `pulumi:"timeCreated"`
 	// The date and time of the next job execution.
 	TimeNextRun pulumi.StringOutput `pulumi:"timeNextRun"`
+	// (Updatable) The date and time after which no new scheduled runs are created.
+	TimeScheduleEnded pulumi.StringOutput `pulumi:"timeScheduleEnded"`
 	// The date and time of the first time job execution.
 	//
 	// ** IMPORTANT **
@@ -179,17 +221,23 @@ type scheduleState struct {
 	Description *string `pulumi:"description"`
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"bar-key": "value"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
+	// The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+	InvoiceId *string `pulumi:"invoiceId"`
 	// The unique name of the user-created schedule.
 	Name *string `pulumi:"name"`
 	// (Updatable) Specifies the supported output file format.
 	OutputFileFormat *string `pulumi:"outputFileFormat"`
+	// (Updatable) Optional output settings, scoped to the selected output file format.
+	OutputOptions *ScheduleOutputOptions `pulumi:"outputOptions"`
 	// The query properties.
 	QueryProperties *ScheduleQueryProperties `pulumi:"queryProperties"`
-	// (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+	// (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+	ReportType *string `pulumi:"reportType"`
+	// (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
 	ResultLocation *ScheduleResultLocation `pulumi:"resultLocation"`
-	// The saved report ID which can also be used to generate a query.
+	// The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
 	SavedReportId *string `pulumi:"savedReportId"`
-	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
 	ScheduleRecurrences *string `pulumi:"scheduleRecurrences"`
 	// The schedule lifecycle state.
 	State *string `pulumi:"state"`
@@ -199,6 +247,8 @@ type scheduleState struct {
 	TimeCreated *string `pulumi:"timeCreated"`
 	// The date and time of the next job execution.
 	TimeNextRun *string `pulumi:"timeNextRun"`
+	// (Updatable) The date and time after which no new scheduled runs are created.
+	TimeScheduleEnded *string `pulumi:"timeScheduleEnded"`
 	// The date and time of the first time job execution.
 	//
 	// ** IMPORTANT **
@@ -215,17 +265,23 @@ type ScheduleState struct {
 	Description pulumi.StringPtrInput
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"bar-key": "value"}`
 	FreeformTags pulumi.StringMapInput
+	// The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+	InvoiceId pulumi.StringPtrInput
 	// The unique name of the user-created schedule.
 	Name pulumi.StringPtrInput
 	// (Updatable) Specifies the supported output file format.
 	OutputFileFormat pulumi.StringPtrInput
+	// (Updatable) Optional output settings, scoped to the selected output file format.
+	OutputOptions ScheduleOutputOptionsPtrInput
 	// The query properties.
 	QueryProperties ScheduleQueryPropertiesPtrInput
-	// (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+	// (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+	ReportType pulumi.StringPtrInput
+	// (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
 	ResultLocation ScheduleResultLocationPtrInput
-	// The saved report ID which can also be used to generate a query.
+	// The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
 	SavedReportId pulumi.StringPtrInput
-	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
 	ScheduleRecurrences pulumi.StringPtrInput
 	// The schedule lifecycle state.
 	State pulumi.StringPtrInput
@@ -235,6 +291,8 @@ type ScheduleState struct {
 	TimeCreated pulumi.StringPtrInput
 	// The date and time of the next job execution.
 	TimeNextRun pulumi.StringPtrInput
+	// (Updatable) The date and time after which no new scheduled runs are created.
+	TimeScheduleEnded pulumi.StringPtrInput
 	// The date and time of the first time job execution.
 	//
 	// ** IMPORTANT **
@@ -261,18 +319,26 @@ type scheduleArgs struct {
 	Description *string `pulumi:"description"`
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"bar-key": "value"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
+	// The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+	InvoiceId *string `pulumi:"invoiceId"`
 	// The unique name of the user-created schedule.
 	Name *string `pulumi:"name"`
 	// (Updatable) Specifies the supported output file format.
 	OutputFileFormat *string `pulumi:"outputFileFormat"`
+	// (Updatable) Optional output settings, scoped to the selected output file format.
+	OutputOptions *ScheduleOutputOptions `pulumi:"outputOptions"`
 	// The query properties.
 	QueryProperties *ScheduleQueryProperties `pulumi:"queryProperties"`
-	// (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+	// (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+	ReportType *string `pulumi:"reportType"`
+	// (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
 	ResultLocation ScheduleResultLocation `pulumi:"resultLocation"`
-	// The saved report ID which can also be used to generate a query.
+	// The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
 	SavedReportId *string `pulumi:"savedReportId"`
-	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
 	ScheduleRecurrences string `pulumi:"scheduleRecurrences"`
+	// (Updatable) The date and time after which no new scheduled runs are created.
+	TimeScheduleEnded *string `pulumi:"timeScheduleEnded"`
 	// The date and time of the first time job execution.
 	//
 	// ** IMPORTANT **
@@ -290,18 +356,26 @@ type ScheduleArgs struct {
 	Description pulumi.StringPtrInput
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"bar-key": "value"}`
 	FreeformTags pulumi.StringMapInput
+	// The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+	InvoiceId pulumi.StringPtrInput
 	// The unique name of the user-created schedule.
 	Name pulumi.StringPtrInput
 	// (Updatable) Specifies the supported output file format.
 	OutputFileFormat pulumi.StringPtrInput
+	// (Updatable) Optional output settings, scoped to the selected output file format.
+	OutputOptions ScheduleOutputOptionsPtrInput
 	// The query properties.
 	QueryProperties ScheduleQueryPropertiesPtrInput
-	// (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+	// (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+	ReportType pulumi.StringPtrInput
+	// (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
 	ResultLocation ScheduleResultLocationInput
-	// The saved report ID which can also be used to generate a query.
+	// The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
 	SavedReportId pulumi.StringPtrInput
-	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
 	ScheduleRecurrences pulumi.StringInput
+	// (Updatable) The date and time after which no new scheduled runs are created.
+	TimeScheduleEnded pulumi.StringPtrInput
 	// The date and time of the first time job execution.
 	//
 	// ** IMPORTANT **
@@ -416,6 +490,11 @@ func (o ScheduleOutput) FreeformTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringMapOutput { return v.FreeformTags }).(pulumi.StringMapOutput)
 }
 
+// The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+func (o ScheduleOutput) InvoiceId() pulumi.StringOutput {
+	return o.ApplyT(func(v *Schedule) pulumi.StringOutput { return v.InvoiceId }).(pulumi.StringOutput)
+}
+
 // The unique name of the user-created schedule.
 func (o ScheduleOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
@@ -426,22 +505,32 @@ func (o ScheduleOutput) OutputFileFormat() pulumi.StringOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringOutput { return v.OutputFileFormat }).(pulumi.StringOutput)
 }
 
+// (Updatable) Optional output settings, scoped to the selected output file format.
+func (o ScheduleOutput) OutputOptions() ScheduleOutputOptionsOutput {
+	return o.ApplyT(func(v *Schedule) ScheduleOutputOptionsOutput { return v.OutputOptions }).(ScheduleOutputOptionsOutput)
+}
+
 // The query properties.
 func (o ScheduleOutput) QueryProperties() ScheduleQueryPropertiesOutput {
 	return o.ApplyT(func(v *Schedule) ScheduleQueryPropertiesOutput { return v.QueryProperties }).(ScheduleQueryPropertiesOutput)
 }
 
-// (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+// (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+func (o ScheduleOutput) ReportType() pulumi.StringOutput {
+	return o.ApplyT(func(v *Schedule) pulumi.StringOutput { return v.ReportType }).(pulumi.StringOutput)
+}
+
+// (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
 func (o ScheduleOutput) ResultLocation() ScheduleResultLocationOutput {
 	return o.ApplyT(func(v *Schedule) ScheduleResultLocationOutput { return v.ResultLocation }).(ScheduleResultLocationOutput)
 }
 
-// The saved report ID which can also be used to generate a query.
+// The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
 func (o ScheduleOutput) SavedReportId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringOutput { return v.SavedReportId }).(pulumi.StringOutput)
 }
 
-// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
 func (o ScheduleOutput) ScheduleRecurrences() pulumi.StringOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringOutput { return v.ScheduleRecurrences }).(pulumi.StringOutput)
 }
@@ -464,6 +553,11 @@ func (o ScheduleOutput) TimeCreated() pulumi.StringOutput {
 // The date and time of the next job execution.
 func (o ScheduleOutput) TimeNextRun() pulumi.StringOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringOutput { return v.TimeNextRun }).(pulumi.StringOutput)
+}
+
+// (Updatable) The date and time after which no new scheduled runs are created.
+func (o ScheduleOutput) TimeScheduleEnded() pulumi.StringOutput {
+	return o.ApplyT(func(v *Schedule) pulumi.StringOutput { return v.TimeScheduleEnded }).(pulumi.StringOutput)
 }
 
 // The date and time of the first time job execution.

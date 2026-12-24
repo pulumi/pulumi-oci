@@ -28,7 +28,7 @@ class GetFleetPerformanceTuningAnalysisResultsResult:
     """
     A collection of values returned by getFleetPerformanceTuningAnalysisResults.
     """
-    def __init__(__self__, application_id=None, application_name=None, filters=None, fleet_id=None, host_name=None, id=None, managed_instance_id=None, performance_tuning_analysis_result_collections=None, time_end=None, time_start=None):
+    def __init__(__self__, application_id=None, application_name=None, filters=None, fleet_id=None, host_name=None, id=None, managed_instance_id=None, performance_tuning_analysis_result_collections=None, time_end=None, time_start=None, work_request_id=None):
         if application_id and not isinstance(application_id, str):
             raise TypeError("Expected argument 'application_id' to be a str")
         pulumi.set(__self__, "application_id", application_id)
@@ -59,6 +59,9 @@ class GetFleetPerformanceTuningAnalysisResultsResult:
         if time_start and not isinstance(time_start, str):
             raise TypeError("Expected argument 'time_start' to be a str")
         pulumi.set(__self__, "time_start", time_start)
+        if work_request_id and not isinstance(work_request_id, str):
+            raise TypeError("Expected argument 'work_request_id' to be a str")
+        pulumi.set(__self__, "work_request_id", work_request_id)
 
     @_builtins.property
     @pulumi.getter(name="applicationId")
@@ -131,6 +134,14 @@ class GetFleetPerformanceTuningAnalysisResultsResult:
     def time_start(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "time_start")
 
+    @_builtins.property
+    @pulumi.getter(name="workRequestId")
+    def work_request_id(self) -> Optional[_builtins.str]:
+        """
+        The OCID of the work request to start the analysis.
+        """
+        return pulumi.get(self, "work_request_id")
+
 
 class AwaitableGetFleetPerformanceTuningAnalysisResultsResult(GetFleetPerformanceTuningAnalysisResultsResult):
     # pylint: disable=using-constant-test
@@ -147,7 +158,8 @@ class AwaitableGetFleetPerformanceTuningAnalysisResultsResult(GetFleetPerformanc
             managed_instance_id=self.managed_instance_id,
             performance_tuning_analysis_result_collections=self.performance_tuning_analysis_result_collections,
             time_end=self.time_end,
-            time_start=self.time_start)
+            time_start=self.time_start,
+            work_request_id=self.work_request_id)
 
 
 def get_fleet_performance_tuning_analysis_results(application_id: Optional[_builtins.str] = None,
@@ -158,6 +170,7 @@ def get_fleet_performance_tuning_analysis_results(application_id: Optional[_buil
                                                   managed_instance_id: Optional[_builtins.str] = None,
                                                   time_end: Optional[_builtins.str] = None,
                                                   time_start: Optional[_builtins.str] = None,
+                                                  work_request_id: Optional[_builtins.str] = None,
                                                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetFleetPerformanceTuningAnalysisResultsResult:
     """
     This data source provides the list of Fleet Performance Tuning Analysis Results in Oracle Cloud Infrastructure Jms service.
@@ -170,13 +183,19 @@ def get_fleet_performance_tuning_analysis_results(application_id: Optional[_buil
     import pulumi
     import pulumi_oci as oci
 
+    config = pulumi.Config()
+    # The JMS work-request OCID returned when starting the performance tuning analysis.
+    performance_tuning_analysis_work_request_id = config.get_object("performanceTuningAnalysisWorkRequestId")
+    if performance_tuning_analysis_work_request_id is None:
+        performance_tuning_analysis_work_request_id = None
     test_fleet_performance_tuning_analysis_results = oci.jms.get_fleet_performance_tuning_analysis_results(fleet_id=test_fleet["id"],
         application_id=fleet_performance_tuning_analysis_result_application_id,
         application_name=fleet_performance_tuning_analysis_result_application_name,
         host_name=fleet_performance_tuning_analysis_result_host_name,
         managed_instance_id=fleet_performance_tuning_analysis_result_managed_instance_id,
         time_end=fleet_performance_tuning_analysis_result_time_end,
-        time_start=fleet_performance_tuning_analysis_result_time_start)
+        time_start=fleet_performance_tuning_analysis_result_time_start,
+        work_request_id=performance_tuning_analysis_work_request_id)
     ```
 
 
@@ -187,6 +206,7 @@ def get_fleet_performance_tuning_analysis_results(application_id: Optional[_buil
     :param _builtins.str managed_instance_id: The Fleet-unique identifier of the related managed instance.
     :param _builtins.str time_end: The end of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
     :param _builtins.str time_start: The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
+    :param _builtins.str work_request_id: Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
     """
     __args__ = dict()
     __args__['applicationId'] = application_id
@@ -197,6 +217,7 @@ def get_fleet_performance_tuning_analysis_results(application_id: Optional[_buil
     __args__['managedInstanceId'] = managed_instance_id
     __args__['timeEnd'] = time_end
     __args__['timeStart'] = time_start
+    __args__['workRequestId'] = work_request_id
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('oci:Jms/getFleetPerformanceTuningAnalysisResults:getFleetPerformanceTuningAnalysisResults', __args__, opts=opts, typ=GetFleetPerformanceTuningAnalysisResultsResult).value
 
@@ -210,7 +231,8 @@ def get_fleet_performance_tuning_analysis_results(application_id: Optional[_buil
         managed_instance_id=pulumi.get(__ret__, 'managed_instance_id'),
         performance_tuning_analysis_result_collections=pulumi.get(__ret__, 'performance_tuning_analysis_result_collections'),
         time_end=pulumi.get(__ret__, 'time_end'),
-        time_start=pulumi.get(__ret__, 'time_start'))
+        time_start=pulumi.get(__ret__, 'time_start'),
+        work_request_id=pulumi.get(__ret__, 'work_request_id'))
 def get_fleet_performance_tuning_analysis_results_output(application_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                          application_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFleetPerformanceTuningAnalysisResultsFilterArgs', 'GetFleetPerformanceTuningAnalysisResultsFilterArgsDict', 'outputs.GetFleetPerformanceTuningAnalysisResultsFilterResult']]]]] = None,
@@ -219,6 +241,7 @@ def get_fleet_performance_tuning_analysis_results_output(application_id: pulumi.
                                                          managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                          time_end: pulumi.Input[Optional[_builtins.str]] = None,
                                                          time_start: pulumi.Input[Optional[_builtins.str]] = None,
+                                                         work_request_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetPerformanceTuningAnalysisResultsResult]:
     """
     This data source provides the list of Fleet Performance Tuning Analysis Results in Oracle Cloud Infrastructure Jms service.
@@ -231,13 +254,19 @@ def get_fleet_performance_tuning_analysis_results_output(application_id: pulumi.
     import pulumi
     import pulumi_oci as oci
 
+    config = pulumi.Config()
+    # The JMS work-request OCID returned when starting the performance tuning analysis.
+    performance_tuning_analysis_work_request_id = config.get_object("performanceTuningAnalysisWorkRequestId")
+    if performance_tuning_analysis_work_request_id is None:
+        performance_tuning_analysis_work_request_id = None
     test_fleet_performance_tuning_analysis_results = oci.jms.get_fleet_performance_tuning_analysis_results(fleet_id=test_fleet["id"],
         application_id=fleet_performance_tuning_analysis_result_application_id,
         application_name=fleet_performance_tuning_analysis_result_application_name,
         host_name=fleet_performance_tuning_analysis_result_host_name,
         managed_instance_id=fleet_performance_tuning_analysis_result_managed_instance_id,
         time_end=fleet_performance_tuning_analysis_result_time_end,
-        time_start=fleet_performance_tuning_analysis_result_time_start)
+        time_start=fleet_performance_tuning_analysis_result_time_start,
+        work_request_id=performance_tuning_analysis_work_request_id)
     ```
 
 
@@ -248,6 +277,7 @@ def get_fleet_performance_tuning_analysis_results_output(application_id: pulumi.
     :param _builtins.str managed_instance_id: The Fleet-unique identifier of the related managed instance.
     :param _builtins.str time_end: The end of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
     :param _builtins.str time_start: The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
+    :param _builtins.str work_request_id: Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
     """
     __args__ = dict()
     __args__['applicationId'] = application_id
@@ -258,6 +288,7 @@ def get_fleet_performance_tuning_analysis_results_output(application_id: pulumi.
     __args__['managedInstanceId'] = managed_instance_id
     __args__['timeEnd'] = time_end
     __args__['timeStart'] = time_start
+    __args__['workRequestId'] = work_request_id
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('oci:Jms/getFleetPerformanceTuningAnalysisResults:getFleetPerformanceTuningAnalysisResults', __args__, opts=opts, typ=GetFleetPerformanceTuningAnalysisResultsResult)
     return __ret__.apply(lambda __response__: GetFleetPerformanceTuningAnalysisResultsResult(
@@ -270,4 +301,5 @@ def get_fleet_performance_tuning_analysis_results_output(application_id: pulumi.
         managed_instance_id=pulumi.get(__response__, 'managed_instance_id'),
         performance_tuning_analysis_result_collections=pulumi.get(__response__, 'performance_tuning_analysis_result_collections'),
         time_end=pulumi.get(__response__, 'time_end'),
-        time_start=pulumi.get(__response__, 'time_start')))
+        time_start=pulumi.get(__response__, 'time_start'),
+        work_request_id=pulumi.get(__response__, 'work_request_id')))

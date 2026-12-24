@@ -6,6 +6,7 @@ package com.pulumi.oci.oci.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.oci.inputs.DifStackObjectstorageExternalDataLakeArgs;
 import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
@@ -29,6 +30,21 @@ public final class DifStackObjectstorageArgs extends com.pulumi.resources.Resour
      */
     public Optional<Output<String>> autoTiering() {
         return Optional.ofNullable(this.autoTiering);
+    }
+
+    /**
+     * Details of the bring your own object-storage bucket.
+     * 
+     */
+    @Import(name="externalDataLake")
+    private @Nullable Output<DifStackObjectstorageExternalDataLakeArgs> externalDataLake;
+
+    /**
+     * @return Details of the bring your own object-storage bucket.
+     * 
+     */
+    public Optional<Output<DifStackObjectstorageExternalDataLakeArgs>> externalDataLake() {
+        return Optional.ofNullable(this.externalDataLake);
     }
 
     /**
@@ -80,6 +96,7 @@ public final class DifStackObjectstorageArgs extends com.pulumi.resources.Resour
 
     private DifStackObjectstorageArgs(DifStackObjectstorageArgs $) {
         this.autoTiering = $.autoTiering;
+        this.externalDataLake = $.externalDataLake;
         this.instanceId = $.instanceId;
         this.objectVersioning = $.objectVersioning;
         this.storageTier = $.storageTier;
@@ -122,6 +139,27 @@ public final class DifStackObjectstorageArgs extends com.pulumi.resources.Resour
          */
         public Builder autoTiering(String autoTiering) {
             return autoTiering(Output.of(autoTiering));
+        }
+
+        /**
+         * @param externalDataLake Details of the bring your own object-storage bucket.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalDataLake(@Nullable Output<DifStackObjectstorageExternalDataLakeArgs> externalDataLake) {
+            $.externalDataLake = externalDataLake;
+            return this;
+        }
+
+        /**
+         * @param externalDataLake Details of the bring your own object-storage bucket.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder externalDataLake(DifStackObjectstorageExternalDataLakeArgs externalDataLake) {
+            return externalDataLake(Output.of(externalDataLake));
         }
 
         /**

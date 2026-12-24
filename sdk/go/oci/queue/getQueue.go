@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/queue"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/queue"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -58,7 +58,7 @@ type LookupQueueArgs struct {
 
 // A collection of values returned by getQueue.
 type LookupQueueResult struct {
-	// The list of capabilities enabled on the queue
+	// The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
 	Capabilities []GetQueueCapability `pulumi:"capabilities"`
 	// The percentage of allocated queue resources that can be consumed by a single channel. For example, if a queue has a storage limit of 2Gb, and a single channel consumption limit is 0.1 (10%), that means data size of a single channel  can't exceed 200Mb. Consumption limit of 100% (default) means that a single channel can consume up-to all allocated queue's resources.
 	ChannelConsumptionLimit int `pulumi:"channelConsumptionLimit"`
@@ -72,6 +72,8 @@ type LookupQueueResult struct {
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// A user-friendly name for the queue. Does not have to be unique, and it's changeable. Avoid entering confidential information.
 	DisplayName string `pulumi:"displayName"`
+	// FIFO-specific configuration selected at creation and immutable after creation. This field is only applicable when `queueType` is `FIFO`.
+	FifoConfigs []GetQueueFifoConfig `pulumi:"fifoConfigs"`
 	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// A unique identifier for the queue that is immutable on creation.
@@ -83,6 +85,8 @@ type LookupQueueResult struct {
 	PurgeTrigger     int    `pulumi:"purgeTrigger"`
 	PurgeType        string `pulumi:"purgeType"`
 	QueueId          string `pulumi:"queueId"`
+	// The queue type. Queue type is immutable after creation.
+	QueueType string `pulumi:"queueType"`
 	// The retention period of the messages in the queue, in seconds.
 	RetentionInSeconds int `pulumi:"retentionInSeconds"`
 	// The current state of the queue.
@@ -129,7 +133,7 @@ func (o LookupQueueResultOutput) ToLookupQueueResultOutputWithContext(ctx contex
 	return o
 }
 
-// The list of capabilities enabled on the queue
+// The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
 func (o LookupQueueResultOutput) Capabilities() GetQueueCapabilityArrayOutput {
 	return o.ApplyT(func(v LookupQueueResult) []GetQueueCapability { return v.Capabilities }).(GetQueueCapabilityArrayOutput)
 }
@@ -164,6 +168,11 @@ func (o LookupQueueResultOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupQueueResult) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
+// FIFO-specific configuration selected at creation and immutable after creation. This field is only applicable when `queueType` is `FIFO`.
+func (o LookupQueueResultOutput) FifoConfigs() GetQueueFifoConfigArrayOutput {
+	return o.ApplyT(func(v LookupQueueResult) []GetQueueFifoConfig { return v.FifoConfigs }).(GetQueueFifoConfigArrayOutput)
+}
+
 // Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 func (o LookupQueueResultOutput) FreeformTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupQueueResult) map[string]string { return v.FreeformTags }).(pulumi.StringMapOutput)
@@ -194,6 +203,11 @@ func (o LookupQueueResultOutput) PurgeType() pulumi.StringOutput {
 
 func (o LookupQueueResultOutput) QueueId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupQueueResult) string { return v.QueueId }).(pulumi.StringOutput)
+}
+
+// The queue type. Queue type is immutable after creation.
+func (o LookupQueueResultOutput) QueueType() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupQueueResult) string { return v.QueueType }).(pulumi.StringOutput)
 }
 
 // The retention period of the messages in the queue, in seconds.

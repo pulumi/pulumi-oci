@@ -17,6 +17,9 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as oci from "@pulumi/oci";
  *
+ * const config = new pulumi.Config();
+ * // The JMS work-request OCID returned when starting the performance tuning analysis.
+ * const performanceTuningAnalysisWorkRequestId = config.get("performanceTuningAnalysisWorkRequestId");
  * const testFleetPerformanceTuningAnalysisResults = oci.jms.getFleetPerformanceTuningAnalysisResults({
  *     fleetId: testFleet.id,
  *     applicationId: fleetPerformanceTuningAnalysisResultApplicationId,
@@ -25,6 +28,7 @@ import * as utilities from "../utilities";
  *     managedInstanceId: fleetPerformanceTuningAnalysisResultManagedInstanceId,
  *     timeEnd: fleetPerformanceTuningAnalysisResultTimeEnd,
  *     timeStart: fleetPerformanceTuningAnalysisResultTimeStart,
+ *     workRequestId: performanceTuningAnalysisWorkRequestId,
  * });
  * ```
  */
@@ -39,6 +43,7 @@ export function getFleetPerformanceTuningAnalysisResults(args: GetFleetPerforman
         "managedInstanceId": args.managedInstanceId,
         "timeEnd": args.timeEnd,
         "timeStart": args.timeStart,
+        "workRequestId": args.workRequestId,
     }, opts);
 }
 
@@ -75,6 +80,10 @@ export interface GetFleetPerformanceTuningAnalysisResultsArgs {
      * The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
      */
     timeStart?: string;
+    /**
+     * Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
+     */
+    workRequestId?: string;
 }
 
 /**
@@ -112,6 +121,10 @@ export interface GetFleetPerformanceTuningAnalysisResultsResult {
     readonly performanceTuningAnalysisResultCollections: outputs.Jms.GetFleetPerformanceTuningAnalysisResultsPerformanceTuningAnalysisResultCollection[];
     readonly timeEnd?: string;
     readonly timeStart?: string;
+    /**
+     * The OCID of the work request to start the analysis.
+     */
+    readonly workRequestId?: string;
 }
 /**
  * This data source provides the list of Fleet Performance Tuning Analysis Results in Oracle Cloud Infrastructure Jms service.
@@ -124,6 +137,9 @@ export interface GetFleetPerformanceTuningAnalysisResultsResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as oci from "@pulumi/oci";
  *
+ * const config = new pulumi.Config();
+ * // The JMS work-request OCID returned when starting the performance tuning analysis.
+ * const performanceTuningAnalysisWorkRequestId = config.get("performanceTuningAnalysisWorkRequestId");
  * const testFleetPerformanceTuningAnalysisResults = oci.jms.getFleetPerformanceTuningAnalysisResults({
  *     fleetId: testFleet.id,
  *     applicationId: fleetPerformanceTuningAnalysisResultApplicationId,
@@ -132,6 +148,7 @@ export interface GetFleetPerformanceTuningAnalysisResultsResult {
  *     managedInstanceId: fleetPerformanceTuningAnalysisResultManagedInstanceId,
  *     timeEnd: fleetPerformanceTuningAnalysisResultTimeEnd,
  *     timeStart: fleetPerformanceTuningAnalysisResultTimeStart,
+ *     workRequestId: performanceTuningAnalysisWorkRequestId,
  * });
  * ```
  */
@@ -146,6 +163,7 @@ export function getFleetPerformanceTuningAnalysisResultsOutput(args: GetFleetPer
         "managedInstanceId": args.managedInstanceId,
         "timeEnd": args.timeEnd,
         "timeStart": args.timeStart,
+        "workRequestId": args.workRequestId,
     }, opts);
 }
 
@@ -182,4 +200,8 @@ export interface GetFleetPerformanceTuningAnalysisResultsOutputArgs {
      * The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
      */
     timeStart?: pulumi.Input<string | undefined>;
+    /**
+     * Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
+     */
+    workRequestId?: pulumi.Input<string | undefined>;
 }

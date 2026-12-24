@@ -20,12 +20,15 @@ import com.pulumi.oci.FleetSoftwareUpdate.inputs.GetFsuReadinessCheckArgs;
 import com.pulumi.oci.FleetSoftwareUpdate.inputs.GetFsuReadinessCheckPlainArgs;
 import com.pulumi.oci.FleetSoftwareUpdate.inputs.GetFsuReadinessChecksArgs;
 import com.pulumi.oci.FleetSoftwareUpdate.inputs.GetFsuReadinessChecksPlainArgs;
+import com.pulumi.oci.FleetSoftwareUpdate.inputs.GetReleaseVersionsArgs;
+import com.pulumi.oci.FleetSoftwareUpdate.inputs.GetReleaseVersionsPlainArgs;
 import com.pulumi.oci.FleetSoftwareUpdate.outputs.GetFsuCollectionResult;
 import com.pulumi.oci.FleetSoftwareUpdate.outputs.GetFsuCollectionsResult;
 import com.pulumi.oci.FleetSoftwareUpdate.outputs.GetFsuCycleResult;
 import com.pulumi.oci.FleetSoftwareUpdate.outputs.GetFsuCyclesResult;
 import com.pulumi.oci.FleetSoftwareUpdate.outputs.GetFsuReadinessCheckResult;
 import com.pulumi.oci.FleetSoftwareUpdate.outputs.GetFsuReadinessChecksResult;
+import com.pulumi.oci.FleetSoftwareUpdate.outputs.GetReleaseVersionsResult;
 import com.pulumi.oci.Utilities;
 import java.util.concurrent.CompletableFuture;
 
@@ -1349,5 +1352,220 @@ public final class FleetSoftwareUpdateFunctions {
      */
     public static CompletableFuture<GetFsuReadinessChecksResult> getFsuReadinessChecksPlain(GetFsuReadinessChecksPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("oci:FleetSoftwareUpdate/getFsuReadinessChecks:getFsuReadinessChecks", TypeShape.of(GetFsuReadinessChecksResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Release Versions in Oracle Cloud Infrastructure Fleet Software Update service.
+     * 
+     * Lists release version tokens.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.FleetSoftwareUpdate.FleetSoftwareUpdateFunctions;
+     * import com.pulumi.oci.FleetSoftwareUpdate.inputs.GetReleaseVersionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testReleaseVersions = FleetSoftwareUpdateFunctions.getReleaseVersions(GetReleaseVersionsArgs.builder()
+     *             .versionType(releaseVersionVersionType)
+     *             .majorFamily(releaseVersionMajorFamily)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetReleaseVersionsResult> getReleaseVersions(GetReleaseVersionsArgs args) {
+        return getReleaseVersions(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Release Versions in Oracle Cloud Infrastructure Fleet Software Update service.
+     * 
+     * Lists release version tokens.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.FleetSoftwareUpdate.FleetSoftwareUpdateFunctions;
+     * import com.pulumi.oci.FleetSoftwareUpdate.inputs.GetReleaseVersionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testReleaseVersions = FleetSoftwareUpdateFunctions.getReleaseVersions(GetReleaseVersionsArgs.builder()
+     *             .versionType(releaseVersionVersionType)
+     *             .majorFamily(releaseVersionMajorFamily)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetReleaseVersionsResult> getReleaseVersionsPlain(GetReleaseVersionsPlainArgs args) {
+        return getReleaseVersionsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Release Versions in Oracle Cloud Infrastructure Fleet Software Update service.
+     * 
+     * Lists release version tokens.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.FleetSoftwareUpdate.FleetSoftwareUpdateFunctions;
+     * import com.pulumi.oci.FleetSoftwareUpdate.inputs.GetReleaseVersionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testReleaseVersions = FleetSoftwareUpdateFunctions.getReleaseVersions(GetReleaseVersionsArgs.builder()
+     *             .versionType(releaseVersionVersionType)
+     *             .majorFamily(releaseVersionMajorFamily)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetReleaseVersionsResult> getReleaseVersions(GetReleaseVersionsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:FleetSoftwareUpdate/getReleaseVersions:getReleaseVersions", TypeShape.of(GetReleaseVersionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Release Versions in Oracle Cloud Infrastructure Fleet Software Update service.
+     * 
+     * Lists release version tokens.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.FleetSoftwareUpdate.FleetSoftwareUpdateFunctions;
+     * import com.pulumi.oci.FleetSoftwareUpdate.inputs.GetReleaseVersionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testReleaseVersions = FleetSoftwareUpdateFunctions.getReleaseVersions(GetReleaseVersionsArgs.builder()
+     *             .versionType(releaseVersionVersionType)
+     *             .majorFamily(releaseVersionMajorFamily)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetReleaseVersionsResult> getReleaseVersions(GetReleaseVersionsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:FleetSoftwareUpdate/getReleaseVersions:getReleaseVersions", TypeShape.of(GetReleaseVersionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Release Versions in Oracle Cloud Infrastructure Fleet Software Update service.
+     * 
+     * Lists release version tokens.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.FleetSoftwareUpdate.FleetSoftwareUpdateFunctions;
+     * import com.pulumi.oci.FleetSoftwareUpdate.inputs.GetReleaseVersionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testReleaseVersions = FleetSoftwareUpdateFunctions.getReleaseVersions(GetReleaseVersionsArgs.builder()
+     *             .versionType(releaseVersionVersionType)
+     *             .majorFamily(releaseVersionMajorFamily)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetReleaseVersionsResult> getReleaseVersionsPlain(GetReleaseVersionsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:FleetSoftwareUpdate/getReleaseVersions:getReleaseVersions", TypeShape.of(GetReleaseVersionsResult.class), args, Utilities.withVersion(options));
     }
 }

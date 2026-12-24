@@ -17,6 +17,9 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as oci from "@pulumi/oci";
  *
+ * const config = new pulumi.Config();
+ * // The JMS work-request OCID returned when starting the Java migration analysis.
+ * const javaMigrationAnalysisWorkRequestId = config.get("javaMigrationAnalysisWorkRequestId");
  * const testFleetJavaMigrationAnalysisResults = oci.jms.getFleetJavaMigrationAnalysisResults({
  *     fleetId: testFleet.id,
  *     applicationName: fleetJavaMigrationAnalysisResultApplicationName,
@@ -24,6 +27,7 @@ import * as utilities from "../utilities";
  *     managedInstanceId: fleetJavaMigrationAnalysisResultManagedInstanceId,
  *     timeEnd: fleetJavaMigrationAnalysisResultTimeEnd,
  *     timeStart: fleetJavaMigrationAnalysisResultTimeStart,
+ *     workRequestId: javaMigrationAnalysisWorkRequestId,
  * });
  * ```
  */
@@ -37,6 +41,7 @@ export function getFleetJavaMigrationAnalysisResults(args: GetFleetJavaMigration
         "managedInstanceId": args.managedInstanceId,
         "timeEnd": args.timeEnd,
         "timeStart": args.timeStart,
+        "workRequestId": args.workRequestId,
     }, opts);
 }
 
@@ -69,6 +74,10 @@ export interface GetFleetJavaMigrationAnalysisResultsArgs {
      * The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
      */
     timeStart?: string;
+    /**
+     * Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
+     */
+    workRequestId?: string;
 }
 
 /**
@@ -102,6 +111,10 @@ export interface GetFleetJavaMigrationAnalysisResultsResult {
     readonly managedInstanceId?: string;
     readonly timeEnd?: string;
     readonly timeStart?: string;
+    /**
+     * The OCID of the work request of this analysis.
+     */
+    readonly workRequestId?: string;
 }
 /**
  * This data source provides the list of Fleet Java Migration Analysis Results in Oracle Cloud Infrastructure Jms service.
@@ -114,6 +127,9 @@ export interface GetFleetJavaMigrationAnalysisResultsResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as oci from "@pulumi/oci";
  *
+ * const config = new pulumi.Config();
+ * // The JMS work-request OCID returned when starting the Java migration analysis.
+ * const javaMigrationAnalysisWorkRequestId = config.get("javaMigrationAnalysisWorkRequestId");
  * const testFleetJavaMigrationAnalysisResults = oci.jms.getFleetJavaMigrationAnalysisResults({
  *     fleetId: testFleet.id,
  *     applicationName: fleetJavaMigrationAnalysisResultApplicationName,
@@ -121,6 +137,7 @@ export interface GetFleetJavaMigrationAnalysisResultsResult {
  *     managedInstanceId: fleetJavaMigrationAnalysisResultManagedInstanceId,
  *     timeEnd: fleetJavaMigrationAnalysisResultTimeEnd,
  *     timeStart: fleetJavaMigrationAnalysisResultTimeStart,
+ *     workRequestId: javaMigrationAnalysisWorkRequestId,
  * });
  * ```
  */
@@ -134,6 +151,7 @@ export function getFleetJavaMigrationAnalysisResultsOutput(args: GetFleetJavaMig
         "managedInstanceId": args.managedInstanceId,
         "timeEnd": args.timeEnd,
         "timeStart": args.timeStart,
+        "workRequestId": args.workRequestId,
     }, opts);
 }
 
@@ -166,4 +184,8 @@ export interface GetFleetJavaMigrationAnalysisResultsOutputArgs {
      * The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
      */
     timeStart?: pulumi.Input<string | undefined>;
+    /**
+     * Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
+     */
+    workRequestId?: pulumi.Input<string | undefined>;
 }

@@ -163,6 +163,10 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly loadBalancerConfig: pulumi.Output<outputs.Opensearch.ClusterLoadBalancerConfig>;
     /**
+     * (Updatable) Specifies logging configuration for the given cluster or pipeline
+     */
+    declare public readonly loggingConfig: pulumi.Output<outputs.Opensearch.ClusterLoggingConfig>;
+    /**
      * (Updatable) Details for creation of maintenance details
      */
     declare public readonly maintenanceDetails: pulumi.Output<outputs.Opensearch.ClusterMaintenanceDetails>;
@@ -402,6 +406,7 @@ export class Cluster extends pulumi.CustomResource {
             resourceInputs["inboundClusterIds"] = state?.inboundClusterIds;
             resourceInputs["lifecycleDetails"] = state?.lifecycleDetails;
             resourceInputs["loadBalancerConfig"] = state?.loadBalancerConfig;
+            resourceInputs["loggingConfig"] = state?.loggingConfig;
             resourceInputs["maintenanceDetails"] = state?.maintenanceDetails;
             resourceInputs["masterNodeCount"] = state?.masterNodeCount;
             resourceInputs["masterNodeHostBareMetalShape"] = state?.masterNodeHostBareMetalShape;
@@ -531,6 +536,7 @@ export class Cluster extends pulumi.CustomResource {
             resourceInputs["freeformTags"] = args?.freeformTags;
             resourceInputs["inboundClusterIds"] = args?.inboundClusterIds;
             resourceInputs["loadBalancerConfig"] = args?.loadBalancerConfig;
+            resourceInputs["loggingConfig"] = args?.loggingConfig;
             resourceInputs["maintenanceDetails"] = args?.maintenanceDetails;
             resourceInputs["masterNodeCount"] = args?.masterNodeCount;
             resourceInputs["masterNodeHostBareMetalShape"] = args?.masterNodeHostBareMetalShape;
@@ -688,6 +694,10 @@ export interface ClusterState {
      * (Updatable) This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
      */
     loadBalancerConfig?: pulumi.Input<inputs.Opensearch.ClusterLoadBalancerConfig | undefined>;
+    /**
+     * (Updatable) Specifies logging configuration for the given cluster or pipeline
+     */
+    loggingConfig?: pulumi.Input<inputs.Opensearch.ClusterLoggingConfig | undefined>;
     /**
      * (Updatable) Details for creation of maintenance details
      */
@@ -977,6 +987,10 @@ export interface ClusterArgs {
      * (Updatable) This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
      */
     loadBalancerConfig?: pulumi.Input<inputs.Opensearch.ClusterLoadBalancerConfig | undefined>;
+    /**
+     * (Updatable) Specifies logging configuration for the given cluster or pipeline
+     */
+    loggingConfig?: pulumi.Input<inputs.Opensearch.ClusterLoggingConfig | undefined>;
     /**
      * (Updatable) Details for creation of maintenance details
      */

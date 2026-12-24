@@ -55,12 +55,28 @@ public final class GetNetworkFirewallPolicyUrlListsArgs extends com.pulumi.resou
         return this.networkFirewallPolicyId;
     }
 
+    /**
+     * The type of entries to return. CUSTOM returns customer-managed URL lists in the policy. PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy. Omitting this parameter retains the existing custom URL list behavior.
+     * 
+     */
+    @Import(name="urlListType")
+    private @Nullable Output<String> urlListType;
+
+    /**
+     * @return The type of entries to return. CUSTOM returns customer-managed URL lists in the policy. PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy. Omitting this parameter retains the existing custom URL list behavior.
+     * 
+     */
+    public Optional<Output<String>> urlListType() {
+        return Optional.ofNullable(this.urlListType);
+    }
+
     private GetNetworkFirewallPolicyUrlListsArgs() {}
 
     private GetNetworkFirewallPolicyUrlListsArgs(GetNetworkFirewallPolicyUrlListsArgs $) {
         this.displayName = $.displayName;
         this.filters = $.filters;
         this.networkFirewallPolicyId = $.networkFirewallPolicyId;
+        this.urlListType = $.urlListType;
     }
 
     public static Builder builder() {
@@ -134,6 +150,27 @@ public final class GetNetworkFirewallPolicyUrlListsArgs extends com.pulumi.resou
          */
         public Builder networkFirewallPolicyId(String networkFirewallPolicyId) {
             return networkFirewallPolicyId(Output.of(networkFirewallPolicyId));
+        }
+
+        /**
+         * @param urlListType The type of entries to return. CUSTOM returns customer-managed URL lists in the policy. PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy. Omitting this parameter retains the existing custom URL list behavior.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlListType(@Nullable Output<String> urlListType) {
+            $.urlListType = urlListType;
+            return this;
+        }
+
+        /**
+         * @param urlListType The type of entries to return. CUSTOM returns customer-managed URL lists in the policy. PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy. Omitting this parameter retains the existing custom URL list behavior.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder urlListType(String urlListType) {
+            return urlListType(Output.of(urlListType));
         }
 
         public GetNetworkFirewallPolicyUrlListsArgs build() {

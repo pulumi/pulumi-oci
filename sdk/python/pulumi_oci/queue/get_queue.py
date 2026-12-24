@@ -27,7 +27,7 @@ class GetQueueResult:
     """
     A collection of values returned by getQueue.
     """
-    def __init__(__self__, capabilities=None, channel_consumption_limit=None, compartment_id=None, custom_encryption_key_id=None, dead_letter_queue_delivery_count=None, defined_tags=None, display_name=None, freeform_tags=None, id=None, lifecycle_details=None, messages_endpoint=None, purge_trigger=None, purge_type=None, queue_id=None, retention_in_seconds=None, state=None, system_tags=None, time_created=None, time_updated=None, timeout_in_seconds=None, visibility_in_seconds=None):
+    def __init__(__self__, capabilities=None, channel_consumption_limit=None, compartment_id=None, custom_encryption_key_id=None, dead_letter_queue_delivery_count=None, defined_tags=None, display_name=None, fifo_configs=None, freeform_tags=None, id=None, lifecycle_details=None, messages_endpoint=None, purge_trigger=None, purge_type=None, queue_id=None, queue_type=None, retention_in_seconds=None, state=None, system_tags=None, time_created=None, time_updated=None, timeout_in_seconds=None, visibility_in_seconds=None):
         if capabilities and not isinstance(capabilities, list):
             raise TypeError("Expected argument 'capabilities' to be a list")
         pulumi.set(__self__, "capabilities", capabilities)
@@ -49,6 +49,9 @@ class GetQueueResult:
         if display_name and not isinstance(display_name, str):
             raise TypeError("Expected argument 'display_name' to be a str")
         pulumi.set(__self__, "display_name", display_name)
+        if fifo_configs and not isinstance(fifo_configs, list):
+            raise TypeError("Expected argument 'fifo_configs' to be a list")
+        pulumi.set(__self__, "fifo_configs", fifo_configs)
         if freeform_tags and not isinstance(freeform_tags, dict):
             raise TypeError("Expected argument 'freeform_tags' to be a dict")
         pulumi.set(__self__, "freeform_tags", freeform_tags)
@@ -70,6 +73,9 @@ class GetQueueResult:
         if queue_id and not isinstance(queue_id, str):
             raise TypeError("Expected argument 'queue_id' to be a str")
         pulumi.set(__self__, "queue_id", queue_id)
+        if queue_type and not isinstance(queue_type, str):
+            raise TypeError("Expected argument 'queue_type' to be a str")
+        pulumi.set(__self__, "queue_type", queue_type)
         if retention_in_seconds and not isinstance(retention_in_seconds, int):
             raise TypeError("Expected argument 'retention_in_seconds' to be a int")
         pulumi.set(__self__, "retention_in_seconds", retention_in_seconds)
@@ -96,7 +102,7 @@ class GetQueueResult:
     @pulumi.getter
     def capabilities(self) -> Sequence['outputs.GetQueueCapabilityResult']:
         """
-        The list of capabilities enabled on the queue
+        The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
         """
         return pulumi.get(self, "capabilities")
 
@@ -149,6 +155,14 @@ class GetQueueResult:
         return pulumi.get(self, "display_name")
 
     @_builtins.property
+    @pulumi.getter(name="fifoConfigs")
+    def fifo_configs(self) -> Sequence['outputs.GetQueueFifoConfigResult']:
+        """
+        FIFO-specific configuration selected at creation and immutable after creation. This field is only applicable when `queueType` is `FIFO`.
+        """
+        return pulumi.get(self, "fifo_configs")
+
+    @_builtins.property
     @pulumi.getter(name="freeformTags")
     def freeform_tags(self) -> Mapping[str, _builtins.str]:
         """
@@ -194,6 +208,14 @@ class GetQueueResult:
     @pulumi.getter(name="queueId")
     def queue_id(self) -> _builtins.str:
         return pulumi.get(self, "queue_id")
+
+    @_builtins.property
+    @pulumi.getter(name="queueType")
+    def queue_type(self) -> _builtins.str:
+        """
+        The queue type. Queue type is immutable after creation.
+        """
+        return pulumi.get(self, "queue_type")
 
     @_builtins.property
     @pulumi.getter(name="retentionInSeconds")
@@ -265,6 +287,7 @@ class AwaitableGetQueueResult(GetQueueResult):
             dead_letter_queue_delivery_count=self.dead_letter_queue_delivery_count,
             defined_tags=self.defined_tags,
             display_name=self.display_name,
+            fifo_configs=self.fifo_configs,
             freeform_tags=self.freeform_tags,
             id=self.id,
             lifecycle_details=self.lifecycle_details,
@@ -272,6 +295,7 @@ class AwaitableGetQueueResult(GetQueueResult):
             purge_trigger=self.purge_trigger,
             purge_type=self.purge_type,
             queue_id=self.queue_id,
+            queue_type=self.queue_type,
             retention_in_seconds=self.retention_in_seconds,
             state=self.state,
             system_tags=self.system_tags,
@@ -313,6 +337,7 @@ def get_queue(queue_id: Optional[_builtins.str] = None,
         dead_letter_queue_delivery_count=pulumi.get(__ret__, 'dead_letter_queue_delivery_count'),
         defined_tags=pulumi.get(__ret__, 'defined_tags'),
         display_name=pulumi.get(__ret__, 'display_name'),
+        fifo_configs=pulumi.get(__ret__, 'fifo_configs'),
         freeform_tags=pulumi.get(__ret__, 'freeform_tags'),
         id=pulumi.get(__ret__, 'id'),
         lifecycle_details=pulumi.get(__ret__, 'lifecycle_details'),
@@ -320,6 +345,7 @@ def get_queue(queue_id: Optional[_builtins.str] = None,
         purge_trigger=pulumi.get(__ret__, 'purge_trigger'),
         purge_type=pulumi.get(__ret__, 'purge_type'),
         queue_id=pulumi.get(__ret__, 'queue_id'),
+        queue_type=pulumi.get(__ret__, 'queue_type'),
         retention_in_seconds=pulumi.get(__ret__, 'retention_in_seconds'),
         state=pulumi.get(__ret__, 'state'),
         system_tags=pulumi.get(__ret__, 'system_tags'),
@@ -358,6 +384,7 @@ def get_queue_output(queue_id: pulumi.Input[Optional[_builtins.str]] = None,
         dead_letter_queue_delivery_count=pulumi.get(__response__, 'dead_letter_queue_delivery_count'),
         defined_tags=pulumi.get(__response__, 'defined_tags'),
         display_name=pulumi.get(__response__, 'display_name'),
+        fifo_configs=pulumi.get(__response__, 'fifo_configs'),
         freeform_tags=pulumi.get(__response__, 'freeform_tags'),
         id=pulumi.get(__response__, 'id'),
         lifecycle_details=pulumi.get(__response__, 'lifecycle_details'),
@@ -365,6 +392,7 @@ def get_queue_output(queue_id: pulumi.Input[Optional[_builtins.str]] = None,
         purge_trigger=pulumi.get(__response__, 'purge_trigger'),
         purge_type=pulumi.get(__response__, 'purge_type'),
         queue_id=pulumi.get(__response__, 'queue_id'),
+        queue_type=pulumi.get(__response__, 'queue_type'),
         retention_in_seconds=pulumi.get(__response__, 'retention_in_seconds'),
         state=pulumi.get(__response__, 'state'),
         system_tags=pulumi.get(__response__, 'system_tags'),

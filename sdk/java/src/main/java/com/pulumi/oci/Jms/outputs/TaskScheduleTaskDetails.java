@@ -8,6 +8,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.Jms.outputs.TaskScheduleTaskDetailsAddInstallationSiteTaskRequest;
 import com.pulumi.oci.Jms.outputs.TaskScheduleTaskDetailsCryptoTaskRequest;
 import com.pulumi.oci.Jms.outputs.TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequest;
+import com.pulumi.oci.Jms.outputs.TaskScheduleTaskDetailsExportDataTaskRequest;
 import com.pulumi.oci.Jms.outputs.TaskScheduleTaskDetailsJavaMigrationTaskRequest;
 import com.pulumi.oci.Jms.outputs.TaskScheduleTaskDetailsJfrTaskRequest;
 import com.pulumi.oci.Jms.outputs.TaskScheduleTaskDetailsPerformanceTuningTaskRequest;
@@ -36,6 +37,11 @@ public final class TaskScheduleTaskDetails {
      * 
      */
     private @Nullable TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequest deployedApplicationMigrationTaskRequest;
+    /**
+     * @return (Updatable) Details of the request to start data export.
+     * 
+     */
+    private @Nullable TaskScheduleTaskDetailsExportDataTaskRequest exportDataTaskRequest;
     /**
      * @return (Updatable) Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
      * 
@@ -96,6 +102,13 @@ public final class TaskScheduleTaskDetails {
      */
     public Optional<TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequest> deployedApplicationMigrationTaskRequest() {
         return Optional.ofNullable(this.deployedApplicationMigrationTaskRequest);
+    }
+    /**
+     * @return (Updatable) Details of the request to start data export.
+     * 
+     */
+    public Optional<TaskScheduleTaskDetailsExportDataTaskRequest> exportDataTaskRequest() {
+        return Optional.ofNullable(this.exportDataTaskRequest);
     }
     /**
      * @return (Updatable) Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
@@ -162,6 +175,7 @@ public final class TaskScheduleTaskDetails {
         private @Nullable TaskScheduleTaskDetailsAddInstallationSiteTaskRequest addInstallationSiteTaskRequest;
         private @Nullable TaskScheduleTaskDetailsCryptoTaskRequest cryptoTaskRequest;
         private @Nullable TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequest deployedApplicationMigrationTaskRequest;
+        private @Nullable TaskScheduleTaskDetailsExportDataTaskRequest exportDataTaskRequest;
         private @Nullable TaskScheduleTaskDetailsJavaMigrationTaskRequest javaMigrationTaskRequest;
         private @Nullable TaskScheduleTaskDetailsJfrTaskRequest jfrTaskRequest;
         private @Nullable TaskScheduleTaskDetailsPerformanceTuningTaskRequest performanceTuningTaskRequest;
@@ -175,6 +189,7 @@ public final class TaskScheduleTaskDetails {
     	      this.addInstallationSiteTaskRequest = defaults.addInstallationSiteTaskRequest;
     	      this.cryptoTaskRequest = defaults.cryptoTaskRequest;
     	      this.deployedApplicationMigrationTaskRequest = defaults.deployedApplicationMigrationTaskRequest;
+    	      this.exportDataTaskRequest = defaults.exportDataTaskRequest;
     	      this.javaMigrationTaskRequest = defaults.javaMigrationTaskRequest;
     	      this.jfrTaskRequest = defaults.jfrTaskRequest;
     	      this.performanceTuningTaskRequest = defaults.performanceTuningTaskRequest;
@@ -200,6 +215,12 @@ public final class TaskScheduleTaskDetails {
         public Builder deployedApplicationMigrationTaskRequest(@Nullable TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequest deployedApplicationMigrationTaskRequest) {
 
             this.deployedApplicationMigrationTaskRequest = deployedApplicationMigrationTaskRequest;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder exportDataTaskRequest(@Nullable TaskScheduleTaskDetailsExportDataTaskRequest exportDataTaskRequest) {
+
+            this.exportDataTaskRequest = exportDataTaskRequest;
             return this;
         }
         @CustomType.Setter
@@ -251,6 +272,7 @@ public final class TaskScheduleTaskDetails {
             _resultValue.addInstallationSiteTaskRequest = addInstallationSiteTaskRequest;
             _resultValue.cryptoTaskRequest = cryptoTaskRequest;
             _resultValue.deployedApplicationMigrationTaskRequest = deployedApplicationMigrationTaskRequest;
+            _resultValue.exportDataTaskRequest = exportDataTaskRequest;
             _resultValue.javaMigrationTaskRequest = javaMigrationTaskRequest;
             _resultValue.jfrTaskRequest = jfrTaskRequest;
             _resultValue.performanceTuningTaskRequest = performanceTuningTaskRequest;

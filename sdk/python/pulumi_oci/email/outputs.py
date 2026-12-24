@@ -2087,7 +2087,7 @@ class GetSendersSenderResult(dict):
         :param _builtins.str compartment_id: The OCID for the compartment.
         :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
         :param _builtins.str email_address: The email address of the approved sender.
-        :param _builtins.str email_domain_id: The email domain used to assert responsibility for emails sent from this sender.
+        :param _builtins.str email_domain_id: A filter to only return resources that match the given email domain resource exactly.
         :param _builtins.str email_ip_pool_id: A filter to only return resources that match the given IpPool resource exactly.
         :param Mapping[str, _builtins.str] freeform_tags: Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
         :param _builtins.str id: The unique OCID of the sender.
@@ -2138,7 +2138,7 @@ class GetSendersSenderResult(dict):
     @pulumi.getter(name="emailDomainId")
     def email_domain_id(self) -> _builtins.str:
         """
-        The email domain used to assert responsibility for emails sent from this sender.
+        A filter to only return resources that match the given email domain resource exactly.
         """
         return pulumi.get(self, "email_domain_id")
 

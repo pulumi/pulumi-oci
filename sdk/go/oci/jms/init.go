@@ -7,7 +7,7 @@ import (
 	"fmt"
 
 	"github.com/blang/semver"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -27,6 +27,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &FleetAdvancedFeatureConfiguration{}
 	case "oci:Jms/fleetAgentConfiguration:FleetAgentConfiguration":
 		r = &FleetAgentConfiguration{}
+	case "oci:Jms/fleetLabel:FleetLabel":
+		r = &FleetLabel{}
 	case "oci:Jms/javaDownloadsJavaDownloadReport:JavaDownloadsJavaDownloadReport":
 		r = &JavaDownloadsJavaDownloadReport{}
 	case "oci:Jms/javaDownloadsJavaDownloadToken:JavaDownloadsJavaDownloadToken":
@@ -67,6 +69,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"oci",
 		"Jms/fleetAgentConfiguration",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"oci",
+		"Jms/fleetLabel",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

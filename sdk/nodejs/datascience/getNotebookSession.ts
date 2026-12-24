@@ -81,6 +81,10 @@ export interface GetNotebookSessionResult {
     readonly notebookSessionConfigurationDetails: outputs.DataScience.GetNotebookSessionNotebookSessionConfigurationDetail[];
     readonly notebookSessionId: string;
     /**
+     * Notebook Session Ingress configuration details.
+     */
+    readonly notebookSessionIngressConfigDetails: outputs.DataScience.GetNotebookSessionNotebookSessionIngressConfigDetail[];
+    /**
      * Notebook Session runtime configuration details.
      */
     readonly notebookSessionRuntimeConfigDetails: outputs.DataScience.GetNotebookSessionNotebookSessionRuntimeConfigDetail[];

@@ -189,7 +189,7 @@ namespace Pulumi.Oci.Oci
         /// </summary>
         public readonly string? CompartmentId;
         /// <summary>
-        /// name of the service
+        /// Display name of the database node. It must be unique within the DB System.
         /// </summary>
         public readonly string? DisplayName;
         public readonly ImmutableArray<Outputs.GetDifStacksFilterResult> Filters;

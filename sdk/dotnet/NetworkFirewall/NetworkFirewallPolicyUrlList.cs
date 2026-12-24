@@ -87,6 +87,13 @@ namespace Pulumi.Oci.NetworkFirewall
         public Output<int> TotalUrls { get; private set; } = null!;
 
         /// <summary>
+        /// The type of pattern.
+        /// * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+        /// </summary>
+        [Output("type")]
+        public Output<string> Type { get; private set; } = null!;
+
+        /// <summary>
         /// (Updatable) List of urls.
         /// </summary>
         [Output("urls")]
@@ -205,6 +212,13 @@ namespace Pulumi.Oci.NetworkFirewall
         /// </summary>
         [Input("totalUrls")]
         public Input<int>? TotalUrls { get; set; }
+
+        /// <summary>
+        /// The type of pattern.
+        /// * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+        /// </summary>
+        [Input("type")]
+        public Input<string>? Type { get; set; }
 
         [Input("urls")]
         private InputList<Inputs.NetworkFirewallPolicyUrlListUrlGetArgs>? _urls;

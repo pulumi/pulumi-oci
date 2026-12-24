@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -918,4778 +918,6 @@ func (o OccCustomerGroupCustomersListArrayOutput) Index(i pulumi.IntInput) OccCu
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OccCustomerGroupCustomersList {
 		return vs[0].([]OccCustomerGroupCustomersList)[vs[1].(int)]
 	}).(OccCustomerGroupCustomersListOutput)
-}
-
-type GetInternalNamespaceOccOverviewsFilter struct {
-	Name   string   `pulumi:"name"`
-	Regex  *bool    `pulumi:"regex"`
-	Values []string `pulumi:"values"`
-}
-
-// GetInternalNamespaceOccOverviewsFilterInput is an input type that accepts GetInternalNamespaceOccOverviewsFilterArgs and GetInternalNamespaceOccOverviewsFilterOutput values.
-// You can construct a concrete instance of `GetInternalNamespaceOccOverviewsFilterInput` via:
-//
-//	GetInternalNamespaceOccOverviewsFilterArgs{...}
-type GetInternalNamespaceOccOverviewsFilterInput interface {
-	pulumi.Input
-
-	ToGetInternalNamespaceOccOverviewsFilterOutput() GetInternalNamespaceOccOverviewsFilterOutput
-	ToGetInternalNamespaceOccOverviewsFilterOutputWithContext(context.Context) GetInternalNamespaceOccOverviewsFilterOutput
-}
-
-type GetInternalNamespaceOccOverviewsFilterArgs struct {
-	Name   pulumi.StringInput      `pulumi:"name"`
-	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetInternalNamespaceOccOverviewsFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalNamespaceOccOverviewsFilter)(nil)).Elem()
-}
-
-func (i GetInternalNamespaceOccOverviewsFilterArgs) ToGetInternalNamespaceOccOverviewsFilterOutput() GetInternalNamespaceOccOverviewsFilterOutput {
-	return i.ToGetInternalNamespaceOccOverviewsFilterOutputWithContext(context.Background())
-}
-
-func (i GetInternalNamespaceOccOverviewsFilterArgs) ToGetInternalNamespaceOccOverviewsFilterOutputWithContext(ctx context.Context) GetInternalNamespaceOccOverviewsFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalNamespaceOccOverviewsFilterOutput)
-}
-
-// GetInternalNamespaceOccOverviewsFilterArrayInput is an input type that accepts GetInternalNamespaceOccOverviewsFilterArray and GetInternalNamespaceOccOverviewsFilterArrayOutput values.
-// You can construct a concrete instance of `GetInternalNamespaceOccOverviewsFilterArrayInput` via:
-//
-//	GetInternalNamespaceOccOverviewsFilterArray{ GetInternalNamespaceOccOverviewsFilterArgs{...} }
-type GetInternalNamespaceOccOverviewsFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalNamespaceOccOverviewsFilterArrayOutput() GetInternalNamespaceOccOverviewsFilterArrayOutput
-	ToGetInternalNamespaceOccOverviewsFilterArrayOutputWithContext(context.Context) GetInternalNamespaceOccOverviewsFilterArrayOutput
-}
-
-type GetInternalNamespaceOccOverviewsFilterArray []GetInternalNamespaceOccOverviewsFilterInput
-
-func (GetInternalNamespaceOccOverviewsFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalNamespaceOccOverviewsFilter)(nil)).Elem()
-}
-
-func (i GetInternalNamespaceOccOverviewsFilterArray) ToGetInternalNamespaceOccOverviewsFilterArrayOutput() GetInternalNamespaceOccOverviewsFilterArrayOutput {
-	return i.ToGetInternalNamespaceOccOverviewsFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalNamespaceOccOverviewsFilterArray) ToGetInternalNamespaceOccOverviewsFilterArrayOutputWithContext(ctx context.Context) GetInternalNamespaceOccOverviewsFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalNamespaceOccOverviewsFilterArrayOutput)
-}
-
-type GetInternalNamespaceOccOverviewsFilterOutput struct{ *pulumi.OutputState }
-
-func (GetInternalNamespaceOccOverviewsFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalNamespaceOccOverviewsFilter)(nil)).Elem()
-}
-
-func (o GetInternalNamespaceOccOverviewsFilterOutput) ToGetInternalNamespaceOccOverviewsFilterOutput() GetInternalNamespaceOccOverviewsFilterOutput {
-	return o
-}
-
-func (o GetInternalNamespaceOccOverviewsFilterOutput) ToGetInternalNamespaceOccOverviewsFilterOutputWithContext(ctx context.Context) GetInternalNamespaceOccOverviewsFilterOutput {
-	return o
-}
-
-func (o GetInternalNamespaceOccOverviewsFilterOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsFilter) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetInternalNamespaceOccOverviewsFilterOutput) Regex() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
-}
-
-func (o GetInternalNamespaceOccOverviewsFilterOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
-}
-
-type GetInternalNamespaceOccOverviewsFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalNamespaceOccOverviewsFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalNamespaceOccOverviewsFilter)(nil)).Elem()
-}
-
-func (o GetInternalNamespaceOccOverviewsFilterArrayOutput) ToGetInternalNamespaceOccOverviewsFilterArrayOutput() GetInternalNamespaceOccOverviewsFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalNamespaceOccOverviewsFilterArrayOutput) ToGetInternalNamespaceOccOverviewsFilterArrayOutputWithContext(ctx context.Context) GetInternalNamespaceOccOverviewsFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalNamespaceOccOverviewsFilterArrayOutput) Index(i pulumi.IntInput) GetInternalNamespaceOccOverviewsFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalNamespaceOccOverviewsFilter {
-		return vs[0].([]GetInternalNamespaceOccOverviewsFilter)[vs[1].(int)]
-	}).(GetInternalNamespaceOccOverviewsFilterOutput)
-}
-
-type GetInternalNamespaceOccOverviewsOccOverviewCollection struct {
-	// An array of overview summary.
-	Items []GetInternalNamespaceOccOverviewsOccOverviewCollectionItem `pulumi:"items"`
-}
-
-// GetInternalNamespaceOccOverviewsOccOverviewCollectionInput is an input type that accepts GetInternalNamespaceOccOverviewsOccOverviewCollectionArgs and GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput values.
-// You can construct a concrete instance of `GetInternalNamespaceOccOverviewsOccOverviewCollectionInput` via:
-//
-//	GetInternalNamespaceOccOverviewsOccOverviewCollectionArgs{...}
-type GetInternalNamespaceOccOverviewsOccOverviewCollectionInput interface {
-	pulumi.Input
-
-	ToGetInternalNamespaceOccOverviewsOccOverviewCollectionOutput() GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput
-	ToGetInternalNamespaceOccOverviewsOccOverviewCollectionOutputWithContext(context.Context) GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput
-}
-
-type GetInternalNamespaceOccOverviewsOccOverviewCollectionArgs struct {
-	// An array of overview summary.
-	Items GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayInput `pulumi:"items"`
-}
-
-func (GetInternalNamespaceOccOverviewsOccOverviewCollectionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalNamespaceOccOverviewsOccOverviewCollection)(nil)).Elem()
-}
-
-func (i GetInternalNamespaceOccOverviewsOccOverviewCollectionArgs) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionOutput() GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput {
-	return i.ToGetInternalNamespaceOccOverviewsOccOverviewCollectionOutputWithContext(context.Background())
-}
-
-func (i GetInternalNamespaceOccOverviewsOccOverviewCollectionArgs) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionOutputWithContext(ctx context.Context) GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput)
-}
-
-// GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayInput is an input type that accepts GetInternalNamespaceOccOverviewsOccOverviewCollectionArray and GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput values.
-// You can construct a concrete instance of `GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayInput` via:
-//
-//	GetInternalNamespaceOccOverviewsOccOverviewCollectionArray{ GetInternalNamespaceOccOverviewsOccOverviewCollectionArgs{...} }
-type GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput() GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput
-	ToGetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutputWithContext(context.Context) GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput
-}
-
-type GetInternalNamespaceOccOverviewsOccOverviewCollectionArray []GetInternalNamespaceOccOverviewsOccOverviewCollectionInput
-
-func (GetInternalNamespaceOccOverviewsOccOverviewCollectionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalNamespaceOccOverviewsOccOverviewCollection)(nil)).Elem()
-}
-
-func (i GetInternalNamespaceOccOverviewsOccOverviewCollectionArray) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput() GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput {
-	return i.ToGetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalNamespaceOccOverviewsOccOverviewCollectionArray) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutputWithContext(ctx context.Context) GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput)
-}
-
-type GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput struct{ *pulumi.OutputState }
-
-func (GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalNamespaceOccOverviewsOccOverviewCollection)(nil)).Elem()
-}
-
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionOutput() GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput {
-	return o
-}
-
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionOutputWithContext(ctx context.Context) GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput {
-	return o
-}
-
-// An array of overview summary.
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput) Items() GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsOccOverviewCollection) []GetInternalNamespaceOccOverviewsOccOverviewCollectionItem {
-		return v.Items
-	}).(GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput)
-}
-
-type GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalNamespaceOccOverviewsOccOverviewCollection)(nil)).Elem()
-}
-
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput() GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutputWithContext(ctx context.Context) GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput) Index(i pulumi.IntInput) GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalNamespaceOccOverviewsOccOverviewCollection {
-		return vs[0].([]GetInternalNamespaceOccOverviewsOccOverviewCollection)[vs[1].(int)]
-	}).(GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput)
-}
-
-type GetInternalNamespaceOccOverviewsOccOverviewCollectionItem struct {
-	// A raw json blob containing all the capacity requests corresponding to the resource name
-	CapacityRequestsBlob string `pulumi:"capacityRequestsBlob"`
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId string `pulumi:"compartmentId"`
-	// The name of the month along with year for which this summary corresponds to.
-	PeriodValue string `pulumi:"periodValue"`
-	// The name of the resource for which we have aggregated the value.
-	ResourceName string `pulumi:"resourceName"`
-	// The quantity of the resource which is available at the end of the period of aggregationDetails model in consideration.
-	TotalAvailable string `pulumi:"totalAvailable"`
-	// The quantity of the resource which is cancelled by the customer. Once the capacity request was submitted, the customer can still cancel it. This field sums up those values.
-	TotalCancelled string `pulumi:"totalCancelled"`
-	// The quantity of the resource which is demanded by customers via capacity requests against the resource name at the end of the time period in consideration for overview.
-	TotalDemanded string `pulumi:"totalDemanded"`
-	// The quantity of the resource which is rejected by Oracle.
-	TotalRejected string `pulumi:"totalRejected"`
-	// The quantity of the resource which is supplied by Oracle to the customer against the resource name at the end of the time period in consideration.
-	TotalSupplied string `pulumi:"totalSupplied"`
-	// The quantity of the resource which Oracle was unable to supply. For a given capacity request, Oracle sometimes cannot supply the entire value demanded by the customer. In such cases a partial value is provided, thereby leaving behind a portion of unfulfilled values. This field sums that up.
-	TotalUnfulfilled string `pulumi:"totalUnfulfilled"`
-	// The unit e.g SERVER in which the above values like totalAvailable, totalSupplied etc is measured.
-	Unit string `pulumi:"unit"`
-	// A raw json blob containing breakdown of totalAvailable, totalDemanded, totalSupplied, totalRejected, totalCancelled and totalUnfulfilled by workload types
-	WorkloadTypeBreakdownBlob string `pulumi:"workloadTypeBreakdownBlob"`
-}
-
-// GetInternalNamespaceOccOverviewsOccOverviewCollectionItemInput is an input type that accepts GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArgs and GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput values.
-// You can construct a concrete instance of `GetInternalNamespaceOccOverviewsOccOverviewCollectionItemInput` via:
-//
-//	GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArgs{...}
-type GetInternalNamespaceOccOverviewsOccOverviewCollectionItemInput interface {
-	pulumi.Input
-
-	ToGetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput() GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput
-	ToGetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutputWithContext(context.Context) GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput
-}
-
-type GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArgs struct {
-	// A raw json blob containing all the capacity requests corresponding to the resource name
-	CapacityRequestsBlob pulumi.StringInput `pulumi:"capacityRequestsBlob"`
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
-	// The name of the month along with year for which this summary corresponds to.
-	PeriodValue pulumi.StringInput `pulumi:"periodValue"`
-	// The name of the resource for which we have aggregated the value.
-	ResourceName pulumi.StringInput `pulumi:"resourceName"`
-	// The quantity of the resource which is available at the end of the period of aggregationDetails model in consideration.
-	TotalAvailable pulumi.StringInput `pulumi:"totalAvailable"`
-	// The quantity of the resource which is cancelled by the customer. Once the capacity request was submitted, the customer can still cancel it. This field sums up those values.
-	TotalCancelled pulumi.StringInput `pulumi:"totalCancelled"`
-	// The quantity of the resource which is demanded by customers via capacity requests against the resource name at the end of the time period in consideration for overview.
-	TotalDemanded pulumi.StringInput `pulumi:"totalDemanded"`
-	// The quantity of the resource which is rejected by Oracle.
-	TotalRejected pulumi.StringInput `pulumi:"totalRejected"`
-	// The quantity of the resource which is supplied by Oracle to the customer against the resource name at the end of the time period in consideration.
-	TotalSupplied pulumi.StringInput `pulumi:"totalSupplied"`
-	// The quantity of the resource which Oracle was unable to supply. For a given capacity request, Oracle sometimes cannot supply the entire value demanded by the customer. In such cases a partial value is provided, thereby leaving behind a portion of unfulfilled values. This field sums that up.
-	TotalUnfulfilled pulumi.StringInput `pulumi:"totalUnfulfilled"`
-	// The unit e.g SERVER in which the above values like totalAvailable, totalSupplied etc is measured.
-	Unit pulumi.StringInput `pulumi:"unit"`
-	// A raw json blob containing breakdown of totalAvailable, totalDemanded, totalSupplied, totalRejected, totalCancelled and totalUnfulfilled by workload types
-	WorkloadTypeBreakdownBlob pulumi.StringInput `pulumi:"workloadTypeBreakdownBlob"`
-}
-
-func (GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalNamespaceOccOverviewsOccOverviewCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArgs) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput() GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput {
-	return i.ToGetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutputWithContext(context.Background())
-}
-
-func (i GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArgs) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutputWithContext(ctx context.Context) GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput)
-}
-
-// GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayInput is an input type that accepts GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArray and GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput values.
-// You can construct a concrete instance of `GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayInput` via:
-//
-//	GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArray{ GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArgs{...} }
-type GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput() GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput
-	ToGetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutputWithContext(context.Context) GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput
-}
-
-type GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArray []GetInternalNamespaceOccOverviewsOccOverviewCollectionItemInput
-
-func (GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalNamespaceOccOverviewsOccOverviewCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArray) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput() GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput {
-	return i.ToGetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArray) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput)
-}
-
-type GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput struct{ *pulumi.OutputState }
-
-func (GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalNamespaceOccOverviewsOccOverviewCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput() GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput {
-	return o
-}
-
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutputWithContext(ctx context.Context) GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput {
-	return o
-}
-
-// A raw json blob containing all the capacity requests corresponding to the resource name
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput) CapacityRequestsBlob() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsOccOverviewCollectionItem) string {
-		return v.CapacityRequestsBlob
-	}).(pulumi.StringOutput)
-}
-
-// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput) CompartmentId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsOccOverviewCollectionItem) string { return v.CompartmentId }).(pulumi.StringOutput)
-}
-
-// The name of the month along with year for which this summary corresponds to.
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput) PeriodValue() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsOccOverviewCollectionItem) string { return v.PeriodValue }).(pulumi.StringOutput)
-}
-
-// The name of the resource for which we have aggregated the value.
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput) ResourceName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsOccOverviewCollectionItem) string { return v.ResourceName }).(pulumi.StringOutput)
-}
-
-// The quantity of the resource which is available at the end of the period of aggregationDetails model in consideration.
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput) TotalAvailable() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsOccOverviewCollectionItem) string { return v.TotalAvailable }).(pulumi.StringOutput)
-}
-
-// The quantity of the resource which is cancelled by the customer. Once the capacity request was submitted, the customer can still cancel it. This field sums up those values.
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput) TotalCancelled() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsOccOverviewCollectionItem) string { return v.TotalCancelled }).(pulumi.StringOutput)
-}
-
-// The quantity of the resource which is demanded by customers via capacity requests against the resource name at the end of the time period in consideration for overview.
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput) TotalDemanded() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsOccOverviewCollectionItem) string { return v.TotalDemanded }).(pulumi.StringOutput)
-}
-
-// The quantity of the resource which is rejected by Oracle.
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput) TotalRejected() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsOccOverviewCollectionItem) string { return v.TotalRejected }).(pulumi.StringOutput)
-}
-
-// The quantity of the resource which is supplied by Oracle to the customer against the resource name at the end of the time period in consideration.
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput) TotalSupplied() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsOccOverviewCollectionItem) string { return v.TotalSupplied }).(pulumi.StringOutput)
-}
-
-// The quantity of the resource which Oracle was unable to supply. For a given capacity request, Oracle sometimes cannot supply the entire value demanded by the customer. In such cases a partial value is provided, thereby leaving behind a portion of unfulfilled values. This field sums that up.
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput) TotalUnfulfilled() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsOccOverviewCollectionItem) string { return v.TotalUnfulfilled }).(pulumi.StringOutput)
-}
-
-// The unit e.g SERVER in which the above values like totalAvailable, totalSupplied etc is measured.
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput) Unit() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsOccOverviewCollectionItem) string { return v.Unit }).(pulumi.StringOutput)
-}
-
-// A raw json blob containing breakdown of totalAvailable, totalDemanded, totalSupplied, totalRejected, totalCancelled and totalUnfulfilled by workload types
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput) WorkloadTypeBreakdownBlob() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalNamespaceOccOverviewsOccOverviewCollectionItem) string {
-		return v.WorkloadTypeBreakdownBlob
-	}).(pulumi.StringOutput)
-}
-
-type GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalNamespaceOccOverviewsOccOverviewCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput() GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput) ToGetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput) Index(i pulumi.IntInput) GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalNamespaceOccOverviewsOccOverviewCollectionItem {
-		return vs[0].([]GetInternalNamespaceOccOverviewsOccOverviewCollectionItem)[vs[1].(int)]
-	}).(GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput)
-}
-
-type GetInternalOccAvailabilityCatalogsFilter struct {
-	Name   string   `pulumi:"name"`
-	Regex  *bool    `pulumi:"regex"`
-	Values []string `pulumi:"values"`
-}
-
-// GetInternalOccAvailabilityCatalogsFilterInput is an input type that accepts GetInternalOccAvailabilityCatalogsFilterArgs and GetInternalOccAvailabilityCatalogsFilterOutput values.
-// You can construct a concrete instance of `GetInternalOccAvailabilityCatalogsFilterInput` via:
-//
-//	GetInternalOccAvailabilityCatalogsFilterArgs{...}
-type GetInternalOccAvailabilityCatalogsFilterInput interface {
-	pulumi.Input
-
-	ToGetInternalOccAvailabilityCatalogsFilterOutput() GetInternalOccAvailabilityCatalogsFilterOutput
-	ToGetInternalOccAvailabilityCatalogsFilterOutputWithContext(context.Context) GetInternalOccAvailabilityCatalogsFilterOutput
-}
-
-type GetInternalOccAvailabilityCatalogsFilterArgs struct {
-	Name   pulumi.StringInput      `pulumi:"name"`
-	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetInternalOccAvailabilityCatalogsFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccAvailabilityCatalogsFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccAvailabilityCatalogsFilterArgs) ToGetInternalOccAvailabilityCatalogsFilterOutput() GetInternalOccAvailabilityCatalogsFilterOutput {
-	return i.ToGetInternalOccAvailabilityCatalogsFilterOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccAvailabilityCatalogsFilterArgs) ToGetInternalOccAvailabilityCatalogsFilterOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccAvailabilityCatalogsFilterOutput)
-}
-
-// GetInternalOccAvailabilityCatalogsFilterArrayInput is an input type that accepts GetInternalOccAvailabilityCatalogsFilterArray and GetInternalOccAvailabilityCatalogsFilterArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccAvailabilityCatalogsFilterArrayInput` via:
-//
-//	GetInternalOccAvailabilityCatalogsFilterArray{ GetInternalOccAvailabilityCatalogsFilterArgs{...} }
-type GetInternalOccAvailabilityCatalogsFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccAvailabilityCatalogsFilterArrayOutput() GetInternalOccAvailabilityCatalogsFilterArrayOutput
-	ToGetInternalOccAvailabilityCatalogsFilterArrayOutputWithContext(context.Context) GetInternalOccAvailabilityCatalogsFilterArrayOutput
-}
-
-type GetInternalOccAvailabilityCatalogsFilterArray []GetInternalOccAvailabilityCatalogsFilterInput
-
-func (GetInternalOccAvailabilityCatalogsFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccAvailabilityCatalogsFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccAvailabilityCatalogsFilterArray) ToGetInternalOccAvailabilityCatalogsFilterArrayOutput() GetInternalOccAvailabilityCatalogsFilterArrayOutput {
-	return i.ToGetInternalOccAvailabilityCatalogsFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccAvailabilityCatalogsFilterArray) ToGetInternalOccAvailabilityCatalogsFilterArrayOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccAvailabilityCatalogsFilterArrayOutput)
-}
-
-type GetInternalOccAvailabilityCatalogsFilterOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccAvailabilityCatalogsFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccAvailabilityCatalogsFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccAvailabilityCatalogsFilterOutput) ToGetInternalOccAvailabilityCatalogsFilterOutput() GetInternalOccAvailabilityCatalogsFilterOutput {
-	return o
-}
-
-func (o GetInternalOccAvailabilityCatalogsFilterOutput) ToGetInternalOccAvailabilityCatalogsFilterOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsFilterOutput {
-	return o
-}
-
-func (o GetInternalOccAvailabilityCatalogsFilterOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsFilter) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetInternalOccAvailabilityCatalogsFilterOutput) Regex() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
-}
-
-func (o GetInternalOccAvailabilityCatalogsFilterOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
-}
-
-type GetInternalOccAvailabilityCatalogsFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccAvailabilityCatalogsFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccAvailabilityCatalogsFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccAvailabilityCatalogsFilterArrayOutput) ToGetInternalOccAvailabilityCatalogsFilterArrayOutput() GetInternalOccAvailabilityCatalogsFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccAvailabilityCatalogsFilterArrayOutput) ToGetInternalOccAvailabilityCatalogsFilterArrayOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccAvailabilityCatalogsFilterArrayOutput) Index(i pulumi.IntInput) GetInternalOccAvailabilityCatalogsFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccAvailabilityCatalogsFilter {
-		return vs[0].([]GetInternalOccAvailabilityCatalogsFilter)[vs[1].(int)]
-	}).(GetInternalOccAvailabilityCatalogsFilterOutput)
-}
-
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollection struct {
-	// An array of availability catalogs.
-	Items []GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem `pulumi:"items"`
-}
-
-// GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionInput is an input type that accepts GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArgs and GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput values.
-// You can construct a concrete instance of `GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionInput` via:
-//
-//	GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArgs{...}
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionInput interface {
-	pulumi.Input
-
-	ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput
-	ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutputWithContext(context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput
-}
-
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArgs struct {
-	// An array of availability catalogs.
-	Items GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayInput `pulumi:"items"`
-}
-
-func (GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArgs) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput {
-	return i.ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArgs) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput)
-}
-
-// GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayInput is an input type that accepts GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArray and GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayInput` via:
-//
-//	GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArray{ GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArgs{...} }
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput
-	ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutputWithContext(context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput
-}
-
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArray []GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionInput
-
-func (GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArray) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput {
-	return i.ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArray) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput)
-}
-
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput {
-	return o
-}
-
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput {
-	return o
-}
-
-// An array of availability catalogs.
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput) Items() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollection) []GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem {
-		return v.Items
-	}).(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput)
-}
-
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput) Index(i pulumi.IntInput) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollection {
-		return vs[0].([]GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollection)[vs[1].(int)]
-	}).(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput)
-}
-
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem struct {
-	// Filter the list of availability catalogs based on the catalog state.
-	CatalogState string `pulumi:"catalogState"`
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId string `pulumi:"compartmentId"`
-	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-	DefinedTags map[string]string `pulumi:"definedTags"`
-	// Text information about the availability catalog.
-	Description string `pulumi:"description"`
-	// A filter to return only the resources that match the entire display name. The match is not case sensitive.
-	DisplayName string `pulumi:"displayName"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-	FreeformTags map[string]string `pulumi:"freeformTags"`
-	// The OCID of the availability catalog to filter the list of availability catalogs.
-	Id string `pulumi:"id"`
-	// A message describing the current state in more detail. For example, can be used to provide actionable information for a resource in a Failed State.
-	LifecycleDetails string `pulumi:"lifecycleDetails"`
-	// Used for representing the metadata of the catalog. This denotes the version and format of the CSV file for parsing.
-	MetadataDetails []GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetail `pulumi:"metadataDetails"`
-	// The namespace by which we would filter the list.
-	Namespace string `pulumi:"namespace"`
-	// The customer group ocid by which we would filter the list.
-	OccCustomerGroupId string `pulumi:"occCustomerGroupId"`
-	// The current lifecycle state of the customer group.
-	State string `pulumi:"state"`
-	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-	SystemTags map[string]string `pulumi:"systemTags"`
-	// The time when the availability catalog was created.
-	TimeCreated string `pulumi:"timeCreated"`
-	// The time when the availability catalog was last updated.
-	TimeUpdated string `pulumi:"timeUpdated"`
-}
-
-// GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemInput is an input type that accepts GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArgs and GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput values.
-// You can construct a concrete instance of `GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemInput` via:
-//
-//	GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArgs{...}
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemInput interface {
-	pulumi.Input
-
-	ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput
-	ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutputWithContext(context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput
-}
-
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArgs struct {
-	// Filter the list of availability catalogs based on the catalog state.
-	CatalogState pulumi.StringInput `pulumi:"catalogState"`
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
-	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
-	// Text information about the availability catalog.
-	Description pulumi.StringInput `pulumi:"description"`
-	// A filter to return only the resources that match the entire display name. The match is not case sensitive.
-	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
-	// The OCID of the availability catalog to filter the list of availability catalogs.
-	Id pulumi.StringInput `pulumi:"id"`
-	// A message describing the current state in more detail. For example, can be used to provide actionable information for a resource in a Failed State.
-	LifecycleDetails pulumi.StringInput `pulumi:"lifecycleDetails"`
-	// Used for representing the metadata of the catalog. This denotes the version and format of the CSV file for parsing.
-	MetadataDetails GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayInput `pulumi:"metadataDetails"`
-	// The namespace by which we would filter the list.
-	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// The customer group ocid by which we would filter the list.
-	OccCustomerGroupId pulumi.StringInput `pulumi:"occCustomerGroupId"`
-	// The current lifecycle state of the customer group.
-	State pulumi.StringInput `pulumi:"state"`
-	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-	SystemTags pulumi.StringMapInput `pulumi:"systemTags"`
-	// The time when the availability catalog was created.
-	TimeCreated pulumi.StringInput `pulumi:"timeCreated"`
-	// The time when the availability catalog was last updated.
-	TimeUpdated pulumi.StringInput `pulumi:"timeUpdated"`
-}
-
-func (GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArgs) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput {
-	return i.ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArgs) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput)
-}
-
-// GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayInput is an input type that accepts GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArray and GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayInput` via:
-//
-//	GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArray{ GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArgs{...} }
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput
-	ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutputWithContext(context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput
-}
-
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArray []GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemInput
-
-func (GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArray) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput {
-	return i.ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArray) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput)
-}
-
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput {
-	return o
-}
-
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput {
-	return o
-}
-
-// Filter the list of availability catalogs based on the catalog state.
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) CatalogState() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem) string {
-		return v.CatalogState
-	}).(pulumi.StringOutput)
-}
-
-// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) CompartmentId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem) string {
-		return v.CompartmentId
-	}).(pulumi.StringOutput)
-}
-
-// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) DefinedTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem) map[string]string {
-		return v.DefinedTags
-	}).(pulumi.StringMapOutput)
-}
-
-// Text information about the availability catalog.
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) Description() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem) string {
-		return v.Description
-	}).(pulumi.StringOutput)
-}
-
-// A filter to return only the resources that match the entire display name. The match is not case sensitive.
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) DisplayName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem) string {
-		return v.DisplayName
-	}).(pulumi.StringOutput)
-}
-
-// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) FreeformTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem) map[string]string {
-		return v.FreeformTags
-	}).(pulumi.StringMapOutput)
-}
-
-// The OCID of the availability catalog to filter the list of availability catalogs.
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// A message describing the current state in more detail. For example, can be used to provide actionable information for a resource in a Failed State.
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) LifecycleDetails() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem) string {
-		return v.LifecycleDetails
-	}).(pulumi.StringOutput)
-}
-
-// Used for representing the metadata of the catalog. This denotes the version and format of the CSV file for parsing.
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) MetadataDetails() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem) []GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetail {
-		return v.MetadataDetails
-	}).(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput)
-}
-
-// The namespace by which we would filter the list.
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) Namespace() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem) string {
-		return v.Namespace
-	}).(pulumi.StringOutput)
-}
-
-// The customer group ocid by which we would filter the list.
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) OccCustomerGroupId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem) string {
-		return v.OccCustomerGroupId
-	}).(pulumi.StringOutput)
-}
-
-// The current lifecycle state of the customer group.
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) State() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem) string { return v.State }).(pulumi.StringOutput)
-}
-
-// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) SystemTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem) map[string]string {
-		return v.SystemTags
-	}).(pulumi.StringMapOutput)
-}
-
-// The time when the availability catalog was created.
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) TimeCreated() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem) string {
-		return v.TimeCreated
-	}).(pulumi.StringOutput)
-}
-
-// The time when the availability catalog was last updated.
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput) TimeUpdated() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem) string {
-		return v.TimeUpdated
-	}).(pulumi.StringOutput)
-}
-
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput) Index(i pulumi.IntInput) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem {
-		return vs[0].([]GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItem)[vs[1].(int)]
-	}).(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput)
-}
-
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetail struct {
-	// The version for the format of the catalog file being uploaded.
-	FormatVersion string `pulumi:"formatVersion"`
-}
-
-// GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailInput is an input type that accepts GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArgs and GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput values.
-// You can construct a concrete instance of `GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailInput` via:
-//
-//	GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArgs{...}
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailInput interface {
-	pulumi.Input
-
-	ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput
-	ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutputWithContext(context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput
-}
-
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArgs struct {
-	// The version for the format of the catalog file being uploaded.
-	FormatVersion pulumi.StringInput `pulumi:"formatVersion"`
-}
-
-func (GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetail)(nil)).Elem()
-}
-
-func (i GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArgs) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput {
-	return i.ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArgs) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput)
-}
-
-// GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayInput is an input type that accepts GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArray and GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayInput` via:
-//
-//	GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArray{ GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArgs{...} }
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput
-	ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutputWithContext(context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput
-}
-
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArray []GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailInput
-
-func (GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetail)(nil)).Elem()
-}
-
-func (i GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArray) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput {
-	return i.ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArray) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput)
-}
-
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetail)(nil)).Elem()
-}
-
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput {
-	return o
-}
-
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput {
-	return o
-}
-
-// The version for the format of the catalog file being uploaded.
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput) FormatVersion() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetail) string {
-		return v.FormatVersion
-	}).(pulumi.StringOutput)
-}
-
-type GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetail)(nil)).Elem()
-}
-
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput() GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput {
-	return o
-}
-
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput) ToGetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutputWithContext(ctx context.Context) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput {
-	return o
-}
-
-func (o GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput) Index(i pulumi.IntInput) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetail {
-		return vs[0].([]GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetail)[vs[1].(int)]
-	}).(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput)
-}
-
-type GetInternalOccHandoverResourceBlockDetailsFilter struct {
-	Name   string   `pulumi:"name"`
-	Regex  *bool    `pulumi:"regex"`
-	Values []string `pulumi:"values"`
-}
-
-// GetInternalOccHandoverResourceBlockDetailsFilterInput is an input type that accepts GetInternalOccHandoverResourceBlockDetailsFilterArgs and GetInternalOccHandoverResourceBlockDetailsFilterOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlockDetailsFilterInput` via:
-//
-//	GetInternalOccHandoverResourceBlockDetailsFilterArgs{...}
-type GetInternalOccHandoverResourceBlockDetailsFilterInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlockDetailsFilterOutput() GetInternalOccHandoverResourceBlockDetailsFilterOutput
-	ToGetInternalOccHandoverResourceBlockDetailsFilterOutputWithContext(context.Context) GetInternalOccHandoverResourceBlockDetailsFilterOutput
-}
-
-type GetInternalOccHandoverResourceBlockDetailsFilterArgs struct {
-	Name   pulumi.StringInput      `pulumi:"name"`
-	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetInternalOccHandoverResourceBlockDetailsFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlockDetailsFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlockDetailsFilterArgs) ToGetInternalOccHandoverResourceBlockDetailsFilterOutput() GetInternalOccHandoverResourceBlockDetailsFilterOutput {
-	return i.ToGetInternalOccHandoverResourceBlockDetailsFilterOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlockDetailsFilterArgs) ToGetInternalOccHandoverResourceBlockDetailsFilterOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlockDetailsFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlockDetailsFilterOutput)
-}
-
-// GetInternalOccHandoverResourceBlockDetailsFilterArrayInput is an input type that accepts GetInternalOccHandoverResourceBlockDetailsFilterArray and GetInternalOccHandoverResourceBlockDetailsFilterArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlockDetailsFilterArrayInput` via:
-//
-//	GetInternalOccHandoverResourceBlockDetailsFilterArray{ GetInternalOccHandoverResourceBlockDetailsFilterArgs{...} }
-type GetInternalOccHandoverResourceBlockDetailsFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlockDetailsFilterArrayOutput() GetInternalOccHandoverResourceBlockDetailsFilterArrayOutput
-	ToGetInternalOccHandoverResourceBlockDetailsFilterArrayOutputWithContext(context.Context) GetInternalOccHandoverResourceBlockDetailsFilterArrayOutput
-}
-
-type GetInternalOccHandoverResourceBlockDetailsFilterArray []GetInternalOccHandoverResourceBlockDetailsFilterInput
-
-func (GetInternalOccHandoverResourceBlockDetailsFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlockDetailsFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlockDetailsFilterArray) ToGetInternalOccHandoverResourceBlockDetailsFilterArrayOutput() GetInternalOccHandoverResourceBlockDetailsFilterArrayOutput {
-	return i.ToGetInternalOccHandoverResourceBlockDetailsFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlockDetailsFilterArray) ToGetInternalOccHandoverResourceBlockDetailsFilterArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlockDetailsFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlockDetailsFilterArrayOutput)
-}
-
-type GetInternalOccHandoverResourceBlockDetailsFilterOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlockDetailsFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlockDetailsFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsFilterOutput) ToGetInternalOccHandoverResourceBlockDetailsFilterOutput() GetInternalOccHandoverResourceBlockDetailsFilterOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsFilterOutput) ToGetInternalOccHandoverResourceBlockDetailsFilterOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlockDetailsFilterOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsFilterOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlockDetailsFilter) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsFilterOutput) Regex() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlockDetailsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsFilterOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlockDetailsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
-}
-
-type GetInternalOccHandoverResourceBlockDetailsFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlockDetailsFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlockDetailsFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsFilterArrayOutput) ToGetInternalOccHandoverResourceBlockDetailsFilterArrayOutput() GetInternalOccHandoverResourceBlockDetailsFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsFilterArrayOutput) ToGetInternalOccHandoverResourceBlockDetailsFilterArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlockDetailsFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsFilterArrayOutput) Index(i pulumi.IntInput) GetInternalOccHandoverResourceBlockDetailsFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccHandoverResourceBlockDetailsFilter {
-		return vs[0].([]GetInternalOccHandoverResourceBlockDetailsFilter)[vs[1].(int)]
-	}).(GetInternalOccHandoverResourceBlockDetailsFilterOutput)
-}
-
-type GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollection struct {
-	// An array of details about an occ handover resource block.
-	Items []GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItem `pulumi:"items"`
-}
-
-// GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionInput is an input type that accepts GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArgs and GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionInput` via:
-//
-//	GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArgs{...}
-type GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput() GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput
-	ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutputWithContext(context.Context) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput
-}
-
-type GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArgs struct {
-	// An array of details about an occ handover resource block.
-	Items GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayInput `pulumi:"items"`
-}
-
-func (GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArgs) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput() GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput {
-	return i.ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArgs) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput)
-}
-
-// GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayInput is an input type that accepts GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArray and GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayInput` via:
-//
-//	GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArray{ GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArgs{...} }
-type GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput() GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput
-	ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutputWithContext(context.Context) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput
-}
-
-type GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArray []GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionInput
-
-func (GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArray) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput() GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput {
-	return i.ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArray) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput)
-}
-
-type GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput() GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput {
-	return o
-}
-
-// An array of details about an occ handover resource block.
-func (o GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput) Items() GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollection) []GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItem {
-		return v.Items
-	}).(GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput)
-}
-
-type GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput() GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput) Index(i pulumi.IntInput) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollection {
-		return vs[0].([]GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollection)[vs[1].(int)]
-	}).(GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput)
-}
-
-type GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItem struct {
-	// A map that contains additional details for a given handover resource. For example for compute namespace this includes host ocid, host serial etc.
-	Details map[string]string `pulumi:"details"`
-	// The OCID of the occResourceHandoverBlock.
-	OccResourceHandoverBlockId string `pulumi:"occResourceHandoverBlockId"`
-}
-
-// GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemInput is an input type that accepts GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArgs and GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemInput` via:
-//
-//	GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArgs{...}
-type GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput() GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput
-	ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutputWithContext(context.Context) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput
-}
-
-type GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArgs struct {
-	// A map that contains additional details for a given handover resource. For example for compute namespace this includes host ocid, host serial etc.
-	Details pulumi.StringMapInput `pulumi:"details"`
-	// The OCID of the occResourceHandoverBlock.
-	OccResourceHandoverBlockId pulumi.StringInput `pulumi:"occResourceHandoverBlockId"`
-}
-
-func (GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArgs) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput() GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput {
-	return i.ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArgs) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput)
-}
-
-// GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayInput is an input type that accepts GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArray and GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayInput` via:
-//
-//	GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArray{ GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArgs{...} }
-type GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput() GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput
-	ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutputWithContext(context.Context) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput
-}
-
-type GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArray []GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemInput
-
-func (GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArray) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput() GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput {
-	return i.ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArray) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput)
-}
-
-type GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput() GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput {
-	return o
-}
-
-// A map that contains additional details for a given handover resource. For example for compute namespace this includes host ocid, host serial etc.
-func (o GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput) Details() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItem) map[string]string {
-		return v.Details
-	}).(pulumi.StringMapOutput)
-}
-
-// The OCID of the occResourceHandoverBlock.
-func (o GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput) OccResourceHandoverBlockId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItem) string {
-		return v.OccResourceHandoverBlockId
-	}).(pulumi.StringOutput)
-}
-
-type GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput() GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput) ToGetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput) Index(i pulumi.IntInput) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItem {
-		return vs[0].([]GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItem)[vs[1].(int)]
-	}).(GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput)
-}
-
-type GetInternalOccHandoverResourceBlocksFilter struct {
-	Name   string   `pulumi:"name"`
-	Regex  *bool    `pulumi:"regex"`
-	Values []string `pulumi:"values"`
-}
-
-// GetInternalOccHandoverResourceBlocksFilterInput is an input type that accepts GetInternalOccHandoverResourceBlocksFilterArgs and GetInternalOccHandoverResourceBlocksFilterOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlocksFilterInput` via:
-//
-//	GetInternalOccHandoverResourceBlocksFilterArgs{...}
-type GetInternalOccHandoverResourceBlocksFilterInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlocksFilterOutput() GetInternalOccHandoverResourceBlocksFilterOutput
-	ToGetInternalOccHandoverResourceBlocksFilterOutputWithContext(context.Context) GetInternalOccHandoverResourceBlocksFilterOutput
-}
-
-type GetInternalOccHandoverResourceBlocksFilterArgs struct {
-	Name   pulumi.StringInput      `pulumi:"name"`
-	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetInternalOccHandoverResourceBlocksFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlocksFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlocksFilterArgs) ToGetInternalOccHandoverResourceBlocksFilterOutput() GetInternalOccHandoverResourceBlocksFilterOutput {
-	return i.ToGetInternalOccHandoverResourceBlocksFilterOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlocksFilterArgs) ToGetInternalOccHandoverResourceBlocksFilterOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlocksFilterOutput)
-}
-
-// GetInternalOccHandoverResourceBlocksFilterArrayInput is an input type that accepts GetInternalOccHandoverResourceBlocksFilterArray and GetInternalOccHandoverResourceBlocksFilterArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlocksFilterArrayInput` via:
-//
-//	GetInternalOccHandoverResourceBlocksFilterArray{ GetInternalOccHandoverResourceBlocksFilterArgs{...} }
-type GetInternalOccHandoverResourceBlocksFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlocksFilterArrayOutput() GetInternalOccHandoverResourceBlocksFilterArrayOutput
-	ToGetInternalOccHandoverResourceBlocksFilterArrayOutputWithContext(context.Context) GetInternalOccHandoverResourceBlocksFilterArrayOutput
-}
-
-type GetInternalOccHandoverResourceBlocksFilterArray []GetInternalOccHandoverResourceBlocksFilterInput
-
-func (GetInternalOccHandoverResourceBlocksFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlocksFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlocksFilterArray) ToGetInternalOccHandoverResourceBlocksFilterArrayOutput() GetInternalOccHandoverResourceBlocksFilterArrayOutput {
-	return i.ToGetInternalOccHandoverResourceBlocksFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlocksFilterArray) ToGetInternalOccHandoverResourceBlocksFilterArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlocksFilterArrayOutput)
-}
-
-type GetInternalOccHandoverResourceBlocksFilterOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlocksFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlocksFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlocksFilterOutput) ToGetInternalOccHandoverResourceBlocksFilterOutput() GetInternalOccHandoverResourceBlocksFilterOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksFilterOutput) ToGetInternalOccHandoverResourceBlocksFilterOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksFilterOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksFilterOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksFilter) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetInternalOccHandoverResourceBlocksFilterOutput) Regex() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
-}
-
-func (o GetInternalOccHandoverResourceBlocksFilterOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
-}
-
-type GetInternalOccHandoverResourceBlocksFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlocksFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlocksFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlocksFilterArrayOutput) ToGetInternalOccHandoverResourceBlocksFilterArrayOutput() GetInternalOccHandoverResourceBlocksFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksFilterArrayOutput) ToGetInternalOccHandoverResourceBlocksFilterArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksFilterArrayOutput) Index(i pulumi.IntInput) GetInternalOccHandoverResourceBlocksFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccHandoverResourceBlocksFilter {
-		return vs[0].([]GetInternalOccHandoverResourceBlocksFilter)[vs[1].(int)]
-	}).(GetInternalOccHandoverResourceBlocksFilterOutput)
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollection struct {
-	// An array of occ handover resource blocks.
-	Items []GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem `pulumi:"items"`
-}
-
-// GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionInput is an input type that accepts GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArgs and GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionInput` via:
-//
-//	GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArgs{...}
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutputWithContext(context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArgs struct {
-	// An array of occ handover resource blocks.
-	Items GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayInput `pulumi:"items"`
-}
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArgs) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput {
-	return i.ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArgs) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput)
-}
-
-// GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayInput is an input type that accepts GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArray and GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayInput` via:
-//
-//	GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArray{ GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArgs{...} }
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutputWithContext(context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArray []GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionInput
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArray) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput {
-	return i.ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArray) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput)
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput {
-	return o
-}
-
-// An array of occ handover resource blocks.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput) Items() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollection) []GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem {
-		return v.Items
-	}).(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput)
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput) Index(i pulumi.IntInput) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollection {
-		return vs[0].([]GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollection)[vs[1].(int)]
-	}).(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput)
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem struct {
-	// A list containing details about the capacity requests against which the resources were provisioned by oracle.
-	AssociatedCapacityRequests []GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequest `pulumi:"associatedCapacityRequests"`
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId string `pulumi:"compartmentId"`
-	// The date on which the resource was handed over to the customer.
-	HandoverDate string `pulumi:"handoverDate"`
-	// A filter to return only the list of resources that match the name provided in this filter.
-	HandoverResourceName string `pulumi:"handoverResourceName"`
-	// The OCID of the resource block.
-	Id string `pulumi:"id"`
-	// The namespace enum value that needs to be passed as a required query parameter.
-	Namespace string `pulumi:"namespace"`
-	// The customer group ocid by which we would filter the list.
-	OccCustomerGroupId string `pulumi:"occCustomerGroupId"`
-	// Details like building, room and block where the resource was placed after provisioning in the datacenter.
-	PlacementDetails []GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail `pulumi:"placementDetails"`
-	// The total quantity of the resource that was made available to the customer by Oracle.
-	TotalHandoverQuantity string `pulumi:"totalHandoverQuantity"`
-}
-
-// GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemInput is an input type that accepts GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArgs and GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemInput` via:
-//
-//	GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArgs{...}
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutputWithContext(context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArgs struct {
-	// A list containing details about the capacity requests against which the resources were provisioned by oracle.
-	AssociatedCapacityRequests GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayInput `pulumi:"associatedCapacityRequests"`
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
-	// The date on which the resource was handed over to the customer.
-	HandoverDate pulumi.StringInput `pulumi:"handoverDate"`
-	// A filter to return only the list of resources that match the name provided in this filter.
-	HandoverResourceName pulumi.StringInput `pulumi:"handoverResourceName"`
-	// The OCID of the resource block.
-	Id pulumi.StringInput `pulumi:"id"`
-	// The namespace enum value that needs to be passed as a required query parameter.
-	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// The customer group ocid by which we would filter the list.
-	OccCustomerGroupId pulumi.StringInput `pulumi:"occCustomerGroupId"`
-	// Details like building, room and block where the resource was placed after provisioning in the datacenter.
-	PlacementDetails GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayInput `pulumi:"placementDetails"`
-	// The total quantity of the resource that was made available to the customer by Oracle.
-	TotalHandoverQuantity pulumi.StringInput `pulumi:"totalHandoverQuantity"`
-}
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArgs) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput {
-	return i.ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArgs) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput)
-}
-
-// GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayInput is an input type that accepts GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArray and GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayInput` via:
-//
-//	GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArray{ GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArgs{...} }
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutputWithContext(context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArray []GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemInput
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArray) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput {
-	return i.ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArray) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput)
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput {
-	return o
-}
-
-// A list containing details about the capacity requests against which the resources were provisioned by oracle.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput) AssociatedCapacityRequests() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem) []GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequest {
-		return v.AssociatedCapacityRequests
-	}).(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput)
-}
-
-// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput) CompartmentId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem) string {
-		return v.CompartmentId
-	}).(pulumi.StringOutput)
-}
-
-// The date on which the resource was handed over to the customer.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput) HandoverDate() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem) string {
-		return v.HandoverDate
-	}).(pulumi.StringOutput)
-}
-
-// A filter to return only the list of resources that match the name provided in this filter.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput) HandoverResourceName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem) string {
-		return v.HandoverResourceName
-	}).(pulumi.StringOutput)
-}
-
-// The OCID of the resource block.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// The namespace enum value that needs to be passed as a required query parameter.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput) Namespace() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem) string {
-		return v.Namespace
-	}).(pulumi.StringOutput)
-}
-
-// The customer group ocid by which we would filter the list.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput) OccCustomerGroupId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem) string {
-		return v.OccCustomerGroupId
-	}).(pulumi.StringOutput)
-}
-
-// Details like building, room and block where the resource was placed after provisioning in the datacenter.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput) PlacementDetails() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem) []GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail {
-		return v.PlacementDetails
-	}).(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput)
-}
-
-// The total quantity of the resource that was made available to the customer by Oracle.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput) TotalHandoverQuantity() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem) string {
-		return v.TotalHandoverQuantity
-	}).(pulumi.StringOutput)
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput) Index(i pulumi.IntInput) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem {
-		return vs[0].([]GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItem)[vs[1].(int)]
-	}).(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput)
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequest struct {
-	// The total quantity of the bare metal hardware that was made available corresponding to the capacity request ocid.
-	HandoverQuantity string `pulumi:"handoverQuantity"`
-	// The OCID of the capacity request against which the resources were provisioned.
-	OccCapacityRequestId string `pulumi:"occCapacityRequestId"`
-}
-
-// GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestInput is an input type that accepts GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArgs and GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestInput` via:
-//
-//	GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArgs{...}
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutputWithContext(context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArgs struct {
-	// The total quantity of the bare metal hardware that was made available corresponding to the capacity request ocid.
-	HandoverQuantity pulumi.StringInput `pulumi:"handoverQuantity"`
-	// The OCID of the capacity request against which the resources were provisioned.
-	OccCapacityRequestId pulumi.StringInput `pulumi:"occCapacityRequestId"`
-}
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequest)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArgs) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput {
-	return i.ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArgs) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput)
-}
-
-// GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayInput is an input type that accepts GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArray and GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayInput` via:
-//
-//	GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArray{ GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArgs{...} }
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutputWithContext(context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArray []GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestInput
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequest)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArray) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput {
-	return i.ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArray) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput)
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequest)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput {
-	return o
-}
-
-// The total quantity of the bare metal hardware that was made available corresponding to the capacity request ocid.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput) HandoverQuantity() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequest) string {
-		return v.HandoverQuantity
-	}).(pulumi.StringOutput)
-}
-
-// The OCID of the capacity request against which the resources were provisioned.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput) OccCapacityRequestId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequest) string {
-		return v.OccCapacityRequestId
-	}).(pulumi.StringOutput)
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequest)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput) Index(i pulumi.IntInput) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequest {
-		return vs[0].([]GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequest)[vs[1].(int)]
-	}).(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput)
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail struct {
-	// The availability domain (AD) for which the resources were provisioned.
-	AvailabilityDomain string `pulumi:"availabilityDomain"`
-	// The block in the datacenter room where the resource was placed.
-	Block string `pulumi:"block"`
-	// The datacenter building where the resource was placed.
-	Building string `pulumi:"building"`
-	// The name of the region for which the resources were provisioned.
-	Region string `pulumi:"region"`
-	// The name of the room in the dataacenter building where the resource was placed.
-	Room string `pulumi:"room"`
-	// The type of workload to which these resources were provisioned.
-	WorkloadType string `pulumi:"workloadType"`
-}
-
-// GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailInput is an input type that accepts GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArgs and GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailInput` via:
-//
-//	GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArgs{...}
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutputWithContext(context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArgs struct {
-	// The availability domain (AD) for which the resources were provisioned.
-	AvailabilityDomain pulumi.StringInput `pulumi:"availabilityDomain"`
-	// The block in the datacenter room where the resource was placed.
-	Block pulumi.StringInput `pulumi:"block"`
-	// The datacenter building where the resource was placed.
-	Building pulumi.StringInput `pulumi:"building"`
-	// The name of the region for which the resources were provisioned.
-	Region pulumi.StringInput `pulumi:"region"`
-	// The name of the room in the dataacenter building where the resource was placed.
-	Room pulumi.StringInput `pulumi:"room"`
-	// The type of workload to which these resources were provisioned.
-	WorkloadType pulumi.StringInput `pulumi:"workloadType"`
-}
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArgs) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput {
-	return i.ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArgs) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput)
-}
-
-// GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayInput is an input type that accepts GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArray and GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayInput` via:
-//
-//	GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArray{ GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArgs{...} }
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput
-	ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutputWithContext(context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArray []GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailInput
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail)(nil)).Elem()
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArray) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput {
-	return i.ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArray) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput)
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput {
-	return o
-}
-
-// The availability domain (AD) for which the resources were provisioned.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput) AvailabilityDomain() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail) string {
-		return v.AvailabilityDomain
-	}).(pulumi.StringOutput)
-}
-
-// The block in the datacenter room where the resource was placed.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput) Block() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail) string {
-		return v.Block
-	}).(pulumi.StringOutput)
-}
-
-// The datacenter building where the resource was placed.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput) Building() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail) string {
-		return v.Building
-	}).(pulumi.StringOutput)
-}
-
-// The name of the region for which the resources were provisioned.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput) Region() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail) string {
-		return v.Region
-	}).(pulumi.StringOutput)
-}
-
-// The name of the room in the dataacenter building where the resource was placed.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput) Room() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail) string {
-		return v.Room
-	}).(pulumi.StringOutput)
-}
-
-// The type of workload to which these resources were provisioned.
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput) WorkloadType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail) string {
-		return v.WorkloadType
-	}).(pulumi.StringOutput)
-}
-
-type GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail)(nil)).Elem()
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput() GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput) ToGetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutputWithContext(ctx context.Context) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput {
-	return o
-}
-
-func (o GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput) Index(i pulumi.IntInput) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail {
-		return vs[0].([]GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetail)[vs[1].(int)]
-	}).(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesFilter struct {
-	// A query parameter to filter the list of demand signal catalog resource based on the resource name.
-	Name   string   `pulumi:"name"`
-	Regex  *bool    `pulumi:"regex"`
-	Values []string `pulumi:"values"`
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesFilterInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesFilterArgs and GetInternalOccmDemandSignalCatalogResourcesFilterOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesFilterInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesFilterArgs{...}
-type GetInternalOccmDemandSignalCatalogResourcesFilterInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesFilterOutput() GetInternalOccmDemandSignalCatalogResourcesFilterOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesFilterOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesFilterOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesFilterArgs struct {
-	// A query parameter to filter the list of demand signal catalog resource based on the resource name.
-	Name   pulumi.StringInput      `pulumi:"name"`
-	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetInternalOccmDemandSignalCatalogResourcesFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesFilterArgs) ToGetInternalOccmDemandSignalCatalogResourcesFilterOutput() GetInternalOccmDemandSignalCatalogResourcesFilterOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesFilterOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesFilterArgs) ToGetInternalOccmDemandSignalCatalogResourcesFilterOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesFilterOutput)
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesFilterArrayInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesFilterArray and GetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesFilterArrayInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesFilterArray{ GetInternalOccmDemandSignalCatalogResourcesFilterArgs{...} }
-type GetInternalOccmDemandSignalCatalogResourcesFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput() GetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesFilterArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesFilterArray []GetInternalOccmDemandSignalCatalogResourcesFilterInput
-
-func (GetInternalOccmDemandSignalCatalogResourcesFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesFilterArray) ToGetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput() GetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesFilterArray) ToGetInternalOccmDemandSignalCatalogResourcesFilterArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesFilterOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesFilterOutput) ToGetInternalOccmDemandSignalCatalogResourcesFilterOutput() GetInternalOccmDemandSignalCatalogResourcesFilterOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesFilterOutput) ToGetInternalOccmDemandSignalCatalogResourcesFilterOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesFilterOutput {
-	return o
-}
-
-// A query parameter to filter the list of demand signal catalog resource based on the resource name.
-func (o GetInternalOccmDemandSignalCatalogResourcesFilterOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesFilter) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesFilterOutput) Regex() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesFilterOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput() GetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesFilterArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalCatalogResourcesFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalCatalogResourcesFilter {
-		return vs[0].([]GetInternalOccmDemandSignalCatalogResourcesFilter)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalCatalogResourcesFilterOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollection struct {
-	// An array of items containing detailed information about a resource's property dependecies.
-	Items []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem `pulumi:"items"`
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArgs and GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArgs{...}
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArgs struct {
-	// An array of items containing detailed information about a resource's property dependecies.
-	Items GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayInput `pulumi:"items"`
-}
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArgs) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArgs) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput)
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArray and GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArray{ GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArgs{...} }
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArray []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionInput
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArray) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArray) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput {
-	return o
-}
-
-// An array of items containing detailed information about a resource's property dependecies.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput) Items() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollection) []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem {
-		return v.Items
-	}).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollection {
-		return vs[0].([]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollection)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem struct {
-	// The name of the availability domain for which you want to request the Oracle Cloud Infrastructure resource. This is an optional parameter.
-	AvailabilityDomain string `pulumi:"availabilityDomain"`
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId string `pulumi:"compartmentId"`
-	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-	DefinedTags map[string]string `pulumi:"definedTags"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-	FreeformTags map[string]string `pulumi:"freeformTags"`
-	// The OCID of the demand signal catalog resource.
-	Id string `pulumi:"id"`
-	// A query parameter to filter the list of demand signal catalog resource based on the resource name.
-	Name string `pulumi:"name"`
-	// The name of the Oracle Cloud Infrastructure service in consideration for demand signal submission. For example: COMPUTE, NETWORK, GPU etc.
-	Namespace string `pulumi:"namespace"`
-	// The customer group ocid by which we would filter the list.
-	OccCustomerGroupId string `pulumi:"occCustomerGroupId"`
-	// The ocid of demand signal catalog id.
-	OccmDemandSignalCatalogId string `pulumi:"occmDemandSignalCatalogId"`
-	// The name of region for which you want to request the Oracle Cloud Infrastructure resource. This is an optional parameter.
-	Region string `pulumi:"region"`
-	// A list containing detailed information about a resource's properties.
-	ResourceProperties []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourceProperty `pulumi:"resourceProperties"`
-	// A list containing detailed information about a resource's property constraints.
-	ResourcePropertyConstraints []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint `pulumi:"resourcePropertyConstraints"`
-	// The current lifecycle state of the demand signal catalog resource.
-	State string `pulumi:"state"`
-	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-	SystemTags map[string]string `pulumi:"systemTags"`
-	// The OCID of the customer tenancy for which this resource will be available for the customer to order against.
-	TargetCompartmentId string `pulumi:"targetCompartmentId"`
-	// The time when the demand signal catalog resource was created.
-	TimeCreated string `pulumi:"timeCreated"`
-	// The time when the demand signal catalog resource was last updated.
-	TimeUpdated string `pulumi:"timeUpdated"`
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArgs and GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArgs{...}
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArgs struct {
-	// The name of the availability domain for which you want to request the Oracle Cloud Infrastructure resource. This is an optional parameter.
-	AvailabilityDomain pulumi.StringInput `pulumi:"availabilityDomain"`
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
-	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
-	// The OCID of the demand signal catalog resource.
-	Id pulumi.StringInput `pulumi:"id"`
-	// A query parameter to filter the list of demand signal catalog resource based on the resource name.
-	Name pulumi.StringInput `pulumi:"name"`
-	// The name of the Oracle Cloud Infrastructure service in consideration for demand signal submission. For example: COMPUTE, NETWORK, GPU etc.
-	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// The customer group ocid by which we would filter the list.
-	OccCustomerGroupId pulumi.StringInput `pulumi:"occCustomerGroupId"`
-	// The ocid of demand signal catalog id.
-	OccmDemandSignalCatalogId pulumi.StringInput `pulumi:"occmDemandSignalCatalogId"`
-	// The name of region for which you want to request the Oracle Cloud Infrastructure resource. This is an optional parameter.
-	Region pulumi.StringInput `pulumi:"region"`
-	// A list containing detailed information about a resource's properties.
-	ResourceProperties GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayInput `pulumi:"resourceProperties"`
-	// A list containing detailed information about a resource's property constraints.
-	ResourcePropertyConstraints GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayInput `pulumi:"resourcePropertyConstraints"`
-	// The current lifecycle state of the demand signal catalog resource.
-	State pulumi.StringInput `pulumi:"state"`
-	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-	SystemTags pulumi.StringMapInput `pulumi:"systemTags"`
-	// The OCID of the customer tenancy for which this resource will be available for the customer to order against.
-	TargetCompartmentId pulumi.StringInput `pulumi:"targetCompartmentId"`
-	// The time when the demand signal catalog resource was created.
-	TimeCreated pulumi.StringInput `pulumi:"timeCreated"`
-	// The time when the demand signal catalog resource was last updated.
-	TimeUpdated pulumi.StringInput `pulumi:"timeUpdated"`
-}
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArgs) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArgs) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput)
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArray and GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArray{ GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArgs{...} }
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArray []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemInput
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArray) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArray) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput {
-	return o
-}
-
-// The name of the availability domain for which you want to request the Oracle Cloud Infrastructure resource. This is an optional parameter.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) AvailabilityDomain() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) string {
-		return v.AvailabilityDomain
-	}).(pulumi.StringOutput)
-}
-
-// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) CompartmentId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) string {
-		return v.CompartmentId
-	}).(pulumi.StringOutput)
-}
-
-// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) DefinedTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) map[string]string {
-		return v.DefinedTags
-	}).(pulumi.StringMapOutput)
-}
-
-// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) FreeformTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) map[string]string {
-		return v.FreeformTags
-	}).(pulumi.StringMapOutput)
-}
-
-// The OCID of the demand signal catalog resource.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) string {
-		return v.Id
-	}).(pulumi.StringOutput)
-}
-
-// A query parameter to filter the list of demand signal catalog resource based on the resource name.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) string {
-		return v.Name
-	}).(pulumi.StringOutput)
-}
-
-// The name of the Oracle Cloud Infrastructure service in consideration for demand signal submission. For example: COMPUTE, NETWORK, GPU etc.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) Namespace() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) string {
-		return v.Namespace
-	}).(pulumi.StringOutput)
-}
-
-// The customer group ocid by which we would filter the list.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) OccCustomerGroupId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) string {
-		return v.OccCustomerGroupId
-	}).(pulumi.StringOutput)
-}
-
-// The ocid of demand signal catalog id.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) OccmDemandSignalCatalogId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) string {
-		return v.OccmDemandSignalCatalogId
-	}).(pulumi.StringOutput)
-}
-
-// The name of region for which you want to request the Oracle Cloud Infrastructure resource. This is an optional parameter.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) Region() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) string {
-		return v.Region
-	}).(pulumi.StringOutput)
-}
-
-// A list containing detailed information about a resource's properties.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) ResourceProperties() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourceProperty {
-		return v.ResourceProperties
-	}).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput)
-}
-
-// A list containing detailed information about a resource's property constraints.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) ResourcePropertyConstraints() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint {
-		return v.ResourcePropertyConstraints
-	}).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput)
-}
-
-// The current lifecycle state of the demand signal catalog resource.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) State() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) string {
-		return v.State
-	}).(pulumi.StringOutput)
-}
-
-// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) SystemTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) map[string]string {
-		return v.SystemTags
-	}).(pulumi.StringMapOutput)
-}
-
-// The OCID of the customer tenancy for which this resource will be available for the customer to order against.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) TargetCompartmentId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) string {
-		return v.TargetCompartmentId
-	}).(pulumi.StringOutput)
-}
-
-// The time when the demand signal catalog resource was created.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) TimeCreated() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) string {
-		return v.TimeCreated
-	}).(pulumi.StringOutput)
-}
-
-// The time when the demand signal catalog resource was last updated.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput) TimeUpdated() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem) string {
-		return v.TimeUpdated
-	}).(pulumi.StringOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem {
-		return vs[0].([]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItem)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourceProperty struct {
-	// An array of items containing detailed information about a resource's property dependecies.
-	Items []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem `pulumi:"items"`
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArgs and GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArgs{...}
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArgs struct {
-	// An array of items containing detailed information about a resource's property dependecies.
-	Items GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayInput `pulumi:"items"`
-}
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourceProperty)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArgs) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArgs) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput)
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArray and GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArray{ GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArgs{...} }
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArray []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyInput
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourceProperty)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArray) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArray) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourceProperty)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput {
-	return o
-}
-
-// An array of items containing detailed information about a resource's property dependecies.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput) Items() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourceProperty) []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem {
-		return v.Items
-	}).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourceProperty)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourceProperty {
-		return vs[0].([]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourceProperty)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint struct {
-	// An array of items containing detailed information about a resource's property dependecies.
-	Items []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem `pulumi:"items"`
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArgs and GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArgs{...}
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArgs struct {
-	// An array of items containing detailed information about a resource's property dependecies.
-	Items GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayInput `pulumi:"items"`
-}
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArgs) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArgs) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput)
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArray and GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArray{ GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArgs{...} }
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArray []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintInput
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArray) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArray) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput {
-	return o
-}
-
-// An array of items containing detailed information about a resource's property dependecies.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput) Items() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint) []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem {
-		return v.Items
-	}).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint {
-		return vs[0].([]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem struct {
-	// The name of demand signal resource's property constraint.
-	ConstraintName string `pulumi:"constraintName"`
-	// The value of demand signal resource's property constraint.
-	ConstraintValue string `pulumi:"constraintValue"`
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArgs and GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArgs{...}
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArgs struct {
-	// The name of demand signal resource's property constraint.
-	ConstraintName pulumi.StringInput `pulumi:"constraintName"`
-	// The value of demand signal resource's property constraint.
-	ConstraintValue pulumi.StringInput `pulumi:"constraintValue"`
-}
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArgs) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArgs) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput)
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArray and GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArray{ GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArgs{...} }
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArray []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemInput
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArray) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArray) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput {
-	return o
-}
-
-// The name of demand signal resource's property constraint.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput) ConstraintName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem) string {
-		return v.ConstraintName
-	}).(pulumi.StringOutput)
-}
-
-// The value of demand signal resource's property constraint.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput) ConstraintValue() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem) string {
-		return v.ConstraintValue
-	}).(pulumi.StringOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem {
-		return vs[0].([]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem struct {
-	// This will indicate if demand signal resource's property is editable.
-	IsEditable bool `pulumi:"isEditable"`
-	// The maximum value of demand signal resource's property. This is an optional parameter.
-	PropertyMaxValue string `pulumi:"propertyMaxValue"`
-	// The minimum value of demand signal resource's property. This is an optional parameter.
-	PropertyMinValue string `pulumi:"propertyMinValue"`
-	// The name of demand signal resource's property.
-	PropertyName string `pulumi:"propertyName"`
-	// Predefined options for demand signal resource's property. This is an optional parameter.
-	PropertyOptions []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOption `pulumi:"propertyOptions"`
-	// Unit for demand signal resource's property.
-	PropertyUnit string `pulumi:"propertyUnit"`
-	// Default value of demand signal resource's property.
-	PropertyValue string `pulumi:"propertyValue"`
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArgs and GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArgs{...}
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArgs struct {
-	// This will indicate if demand signal resource's property is editable.
-	IsEditable pulumi.BoolInput `pulumi:"isEditable"`
-	// The maximum value of demand signal resource's property. This is an optional parameter.
-	PropertyMaxValue pulumi.StringInput `pulumi:"propertyMaxValue"`
-	// The minimum value of demand signal resource's property. This is an optional parameter.
-	PropertyMinValue pulumi.StringInput `pulumi:"propertyMinValue"`
-	// The name of demand signal resource's property.
-	PropertyName pulumi.StringInput `pulumi:"propertyName"`
-	// Predefined options for demand signal resource's property. This is an optional parameter.
-	PropertyOptions GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayInput `pulumi:"propertyOptions"`
-	// Unit for demand signal resource's property.
-	PropertyUnit pulumi.StringInput `pulumi:"propertyUnit"`
-	// Default value of demand signal resource's property.
-	PropertyValue pulumi.StringInput `pulumi:"propertyValue"`
-}
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArgs) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArgs) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput)
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArray and GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArray{ GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArgs{...} }
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArray []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemInput
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArray) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArray) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput {
-	return o
-}
-
-// This will indicate if demand signal resource's property is editable.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput) IsEditable() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem) bool {
-		return v.IsEditable
-	}).(pulumi.BoolOutput)
-}
-
-// The maximum value of demand signal resource's property. This is an optional parameter.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput) PropertyMaxValue() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem) string {
-		return v.PropertyMaxValue
-	}).(pulumi.StringOutput)
-}
-
-// The minimum value of demand signal resource's property. This is an optional parameter.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput) PropertyMinValue() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem) string {
-		return v.PropertyMinValue
-	}).(pulumi.StringOutput)
-}
-
-// The name of demand signal resource's property.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput) PropertyName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem) string {
-		return v.PropertyName
-	}).(pulumi.StringOutput)
-}
-
-// Predefined options for demand signal resource's property. This is an optional parameter.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput) PropertyOptions() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem) []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOption {
-		return v.PropertyOptions
-	}).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput)
-}
-
-// Unit for demand signal resource's property.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput) PropertyUnit() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem) string {
-		return v.PropertyUnit
-	}).(pulumi.StringOutput)
-}
-
-// Default value of demand signal resource's property.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput) PropertyValue() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem) string {
-		return v.PropertyValue
-	}).(pulumi.StringOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem {
-		return vs[0].([]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOption struct {
-	// key of a property option like memoryValue, ocpuValue.
-	OptionKey string `pulumi:"optionKey"`
-	// value of a property option like 64, 2 fastconnect etc.
-	OptionValue string `pulumi:"optionValue"`
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArgs and GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArgs{...}
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArgs struct {
-	// key of a property option like memoryValue, ocpuValue.
-	OptionKey pulumi.StringInput `pulumi:"optionKey"`
-	// value of a property option like 64, 2 fastconnect etc.
-	OptionValue pulumi.StringInput `pulumi:"optionValue"`
-}
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOption)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArgs) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArgs) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput)
-}
-
-// GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayInput is an input type that accepts GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArray and GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArray{ GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArgs{...} }
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput
-	ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArray []GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionInput
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOption)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArray) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArray) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOption)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput {
-	return o
-}
-
-// key of a property option like memoryValue, ocpuValue.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput) OptionKey() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOption) string {
-		return v.OptionKey
-	}).(pulumi.StringOutput)
-}
-
-// value of a property option like 64, 2 fastconnect etc.
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput) OptionValue() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOption) string {
-		return v.OptionValue
-	}).(pulumi.StringOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOption)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput() GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput) ToGetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOption {
-		return vs[0].([]GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOption)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogsFilter struct {
-	Name   string   `pulumi:"name"`
-	Regex  *bool    `pulumi:"regex"`
-	Values []string `pulumi:"values"`
-}
-
-// GetInternalOccmDemandSignalCatalogsFilterInput is an input type that accepts GetInternalOccmDemandSignalCatalogsFilterArgs and GetInternalOccmDemandSignalCatalogsFilterOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogsFilterInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogsFilterArgs{...}
-type GetInternalOccmDemandSignalCatalogsFilterInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogsFilterOutput() GetInternalOccmDemandSignalCatalogsFilterOutput
-	ToGetInternalOccmDemandSignalCatalogsFilterOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogsFilterOutput
-}
-
-type GetInternalOccmDemandSignalCatalogsFilterArgs struct {
-	Name   pulumi.StringInput      `pulumi:"name"`
-	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetInternalOccmDemandSignalCatalogsFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogsFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogsFilterArgs) ToGetInternalOccmDemandSignalCatalogsFilterOutput() GetInternalOccmDemandSignalCatalogsFilterOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogsFilterOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogsFilterArgs) ToGetInternalOccmDemandSignalCatalogsFilterOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogsFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogsFilterOutput)
-}
-
-// GetInternalOccmDemandSignalCatalogsFilterArrayInput is an input type that accepts GetInternalOccmDemandSignalCatalogsFilterArray and GetInternalOccmDemandSignalCatalogsFilterArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogsFilterArrayInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogsFilterArray{ GetInternalOccmDemandSignalCatalogsFilterArgs{...} }
-type GetInternalOccmDemandSignalCatalogsFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogsFilterArrayOutput() GetInternalOccmDemandSignalCatalogsFilterArrayOutput
-	ToGetInternalOccmDemandSignalCatalogsFilterArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogsFilterArrayOutput
-}
-
-type GetInternalOccmDemandSignalCatalogsFilterArray []GetInternalOccmDemandSignalCatalogsFilterInput
-
-func (GetInternalOccmDemandSignalCatalogsFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogsFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogsFilterArray) ToGetInternalOccmDemandSignalCatalogsFilterArrayOutput() GetInternalOccmDemandSignalCatalogsFilterArrayOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogsFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogsFilterArray) ToGetInternalOccmDemandSignalCatalogsFilterArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogsFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogsFilterArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogsFilterOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogsFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogsFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogsFilterOutput) ToGetInternalOccmDemandSignalCatalogsFilterOutput() GetInternalOccmDemandSignalCatalogsFilterOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogsFilterOutput) ToGetInternalOccmDemandSignalCatalogsFilterOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogsFilterOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogsFilterOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogsFilter) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetInternalOccmDemandSignalCatalogsFilterOutput) Regex() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
-}
-
-func (o GetInternalOccmDemandSignalCatalogsFilterOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogsFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogsFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogsFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogsFilterArrayOutput) ToGetInternalOccmDemandSignalCatalogsFilterArrayOutput() GetInternalOccmDemandSignalCatalogsFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogsFilterArrayOutput) ToGetInternalOccmDemandSignalCatalogsFilterArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogsFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogsFilterArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalCatalogsFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalCatalogsFilter {
-		return vs[0].([]GetInternalOccmDemandSignalCatalogsFilter)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalCatalogsFilterOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollection struct {
-	Items []GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem `pulumi:"items"`
-}
-
-// GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionInput is an input type that accepts GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArgs and GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArgs{...}
-type GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput() GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput
-	ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput
-}
-
-type GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArgs struct {
-	Items GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayInput `pulumi:"items"`
-}
-
-func (GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArgs) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput() GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArgs) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput)
-}
-
-// GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayInput is an input type that accepts GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArray and GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArray{ GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArgs{...} }
-type GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput() GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput
-	ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput
-}
-
-type GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArray []GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionInput
-
-func (GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArray) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput() GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArray) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput() GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput) Items() GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollection) []GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem {
-		return v.Items
-	}).(GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput() GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollection {
-		return vs[0].([]GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollection)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem struct {
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId string `pulumi:"compartmentId"`
-	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-	DefinedTags map[string]string `pulumi:"definedTags"`
-	// description of demand signal catalog.
-	Description string `pulumi:"description"`
-	// A filter to return only the resources that match the entire display name. The match is not case sensitive.
-	DisplayName string `pulumi:"displayName"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-	FreeformTags map[string]string `pulumi:"freeformTags"`
-	// The ocid of demand signal catalog.
-	Id string `pulumi:"id"`
-	// The customer group ocid by which we would filter the list.
-	OccCustomerGroupId string `pulumi:"occCustomerGroupId"`
-	// The current lifecycle state of the resource.
-	State string `pulumi:"state"`
-	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-	SystemTags map[string]string `pulumi:"systemTags"`
-	// The time when the demand signal catalog was created.
-	TimeCreated string `pulumi:"timeCreated"`
-	// The time when the demand signal catalog was last updated.
-	TimeUpdated string `pulumi:"timeUpdated"`
-}
-
-// GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemInput is an input type that accepts GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArgs and GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArgs{...}
-type GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput() GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput
-	ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput
-}
-
-type GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArgs struct {
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
-	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
-	// description of demand signal catalog.
-	Description pulumi.StringInput `pulumi:"description"`
-	// A filter to return only the resources that match the entire display name. The match is not case sensitive.
-	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
-	// The ocid of demand signal catalog.
-	Id pulumi.StringInput `pulumi:"id"`
-	// The customer group ocid by which we would filter the list.
-	OccCustomerGroupId pulumi.StringInput `pulumi:"occCustomerGroupId"`
-	// The current lifecycle state of the resource.
-	State pulumi.StringInput `pulumi:"state"`
-	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-	SystemTags pulumi.StringMapInput `pulumi:"systemTags"`
-	// The time when the demand signal catalog was created.
-	TimeCreated pulumi.StringInput `pulumi:"timeCreated"`
-	// The time when the demand signal catalog was last updated.
-	TimeUpdated pulumi.StringInput `pulumi:"timeUpdated"`
-}
-
-func (GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArgs) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput() GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArgs) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput)
-}
-
-// GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayInput is an input type that accepts GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArray and GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayInput` via:
-//
-//	GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArray{ GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArgs{...} }
-type GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput() GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput
-	ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput
-}
-
-type GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArray []GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemInput
-
-func (GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArray) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput() GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput {
-	return i.ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArray) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput() GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput {
-	return o
-}
-
-// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput) CompartmentId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem) string {
-		return v.CompartmentId
-	}).(pulumi.StringOutput)
-}
-
-// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput) DefinedTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem) map[string]string {
-		return v.DefinedTags
-	}).(pulumi.StringMapOutput)
-}
-
-// description of demand signal catalog.
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput) Description() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem) string {
-		return v.Description
-	}).(pulumi.StringOutput)
-}
-
-// A filter to return only the resources that match the entire display name. The match is not case sensitive.
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput) DisplayName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem) string {
-		return v.DisplayName
-	}).(pulumi.StringOutput)
-}
-
-// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput) FreeformTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem) map[string]string {
-		return v.FreeformTags
-	}).(pulumi.StringMapOutput)
-}
-
-// The ocid of demand signal catalog.
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// The customer group ocid by which we would filter the list.
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput) OccCustomerGroupId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem) string {
-		return v.OccCustomerGroupId
-	}).(pulumi.StringOutput)
-}
-
-// The current lifecycle state of the resource.
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput) State() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem) string {
-		return v.State
-	}).(pulumi.StringOutput)
-}
-
-// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput) SystemTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem) map[string]string {
-		return v.SystemTags
-	}).(pulumi.StringMapOutput)
-}
-
-// The time when the demand signal catalog was created.
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput) TimeCreated() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem) string {
-		return v.TimeCreated
-	}).(pulumi.StringOutput)
-}
-
-// The time when the demand signal catalog was last updated.
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput) TimeUpdated() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem) string {
-		return v.TimeUpdated
-	}).(pulumi.StringOutput)
-}
-
-type GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput() GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput) ToGetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem {
-		return vs[0].([]GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItem)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput)
-}
-
-type GetInternalOccmDemandSignalDeliveriesFilter struct {
-	Name   string   `pulumi:"name"`
-	Regex  *bool    `pulumi:"regex"`
-	Values []string `pulumi:"values"`
-}
-
-// GetInternalOccmDemandSignalDeliveriesFilterInput is an input type that accepts GetInternalOccmDemandSignalDeliveriesFilterArgs and GetInternalOccmDemandSignalDeliveriesFilterOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalDeliveriesFilterInput` via:
-//
-//	GetInternalOccmDemandSignalDeliveriesFilterArgs{...}
-type GetInternalOccmDemandSignalDeliveriesFilterInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalDeliveriesFilterOutput() GetInternalOccmDemandSignalDeliveriesFilterOutput
-	ToGetInternalOccmDemandSignalDeliveriesFilterOutputWithContext(context.Context) GetInternalOccmDemandSignalDeliveriesFilterOutput
-}
-
-type GetInternalOccmDemandSignalDeliveriesFilterArgs struct {
-	Name   pulumi.StringInput      `pulumi:"name"`
-	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetInternalOccmDemandSignalDeliveriesFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalDeliveriesFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalDeliveriesFilterArgs) ToGetInternalOccmDemandSignalDeliveriesFilterOutput() GetInternalOccmDemandSignalDeliveriesFilterOutput {
-	return i.ToGetInternalOccmDemandSignalDeliveriesFilterOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalDeliveriesFilterArgs) ToGetInternalOccmDemandSignalDeliveriesFilterOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalDeliveriesFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalDeliveriesFilterOutput)
-}
-
-// GetInternalOccmDemandSignalDeliveriesFilterArrayInput is an input type that accepts GetInternalOccmDemandSignalDeliveriesFilterArray and GetInternalOccmDemandSignalDeliveriesFilterArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalDeliveriesFilterArrayInput` via:
-//
-//	GetInternalOccmDemandSignalDeliveriesFilterArray{ GetInternalOccmDemandSignalDeliveriesFilterArgs{...} }
-type GetInternalOccmDemandSignalDeliveriesFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalDeliveriesFilterArrayOutput() GetInternalOccmDemandSignalDeliveriesFilterArrayOutput
-	ToGetInternalOccmDemandSignalDeliveriesFilterArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalDeliveriesFilterArrayOutput
-}
-
-type GetInternalOccmDemandSignalDeliveriesFilterArray []GetInternalOccmDemandSignalDeliveriesFilterInput
-
-func (GetInternalOccmDemandSignalDeliveriesFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalDeliveriesFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalDeliveriesFilterArray) ToGetInternalOccmDemandSignalDeliveriesFilterArrayOutput() GetInternalOccmDemandSignalDeliveriesFilterArrayOutput {
-	return i.ToGetInternalOccmDemandSignalDeliveriesFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalDeliveriesFilterArray) ToGetInternalOccmDemandSignalDeliveriesFilterArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalDeliveriesFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalDeliveriesFilterArrayOutput)
-}
-
-type GetInternalOccmDemandSignalDeliveriesFilterOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalDeliveriesFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalDeliveriesFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesFilterOutput) ToGetInternalOccmDemandSignalDeliveriesFilterOutput() GetInternalOccmDemandSignalDeliveriesFilterOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesFilterOutput) ToGetInternalOccmDemandSignalDeliveriesFilterOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalDeliveriesFilterOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesFilterOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesFilter) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesFilterOutput) Regex() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesFilterOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
-}
-
-type GetInternalOccmDemandSignalDeliveriesFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalDeliveriesFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalDeliveriesFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesFilterArrayOutput) ToGetInternalOccmDemandSignalDeliveriesFilterArrayOutput() GetInternalOccmDemandSignalDeliveriesFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesFilterArrayOutput) ToGetInternalOccmDemandSignalDeliveriesFilterArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalDeliveriesFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesFilterArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalDeliveriesFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalDeliveriesFilter {
-		return vs[0].([]GetInternalOccmDemandSignalDeliveriesFilter)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalDeliveriesFilterOutput)
-}
-
-type GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollection struct {
-	Items []GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem `pulumi:"items"`
-}
-
-// GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionInput is an input type that accepts GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArgs and GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionInput` via:
-//
-//	GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArgs{...}
-type GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput() GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput
-	ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutputWithContext(context.Context) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput
-}
-
-type GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArgs struct {
-	Items GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayInput `pulumi:"items"`
-}
-
-func (GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArgs) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput() GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput {
-	return i.ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArgs) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput)
-}
-
-// GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayInput is an input type that accepts GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArray and GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayInput` via:
-//
-//	GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArray{ GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArgs{...} }
-type GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput() GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput
-	ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput
-}
-
-type GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArray []GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionInput
-
-func (GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArray) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput() GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput {
-	return i.ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArray) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput)
-}
-
-type GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput() GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput) Items() GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollection) []GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem {
-		return v.Items
-	}).(GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput)
-}
-
-type GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput() GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollection {
-		return vs[0].([]GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollection)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput)
-}
-
-type GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem struct {
-	// The quantity of the resource that Oracle Cloud Infrastructure will supply to the customer.
-	AcceptedQuantity string `pulumi:"acceptedQuantity"`
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId string `pulumi:"compartmentId"`
-	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-	DefinedTags map[string]string `pulumi:"definedTags"`
-	// The OCID of the demand signal under which this delivery will be grouped.
-	DemandSignalId string `pulumi:"demandSignalId"`
-	// The OCID of the demand signal item corresponding to which this delivery is made.
-	DemandSignalItemId string `pulumi:"demandSignalItemId"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-	FreeformTags map[string]string `pulumi:"freeformTags"`
-	// A query parameter to filter the list of demand signals based on it's OCID.
-	Id string `pulumi:"id"`
-	// This field could be used by Oracle Cloud Infrastructure to communicate the reason for accepting or declining the request.
-	Justification string `pulumi:"justification"`
-	// The enum values corresponding to the various states associated with the delivery resource.
-	LifecycleDetails string `pulumi:"lifecycleDetails"`
-	// This field acts as a notes section for operators.
-	Notes string `pulumi:"notes"`
-	// The customer group ocid by which we would filter the list.
-	OccCustomerGroupId string `pulumi:"occCustomerGroupId"`
-	// The current lifecycle state of the resource.
-	State string `pulumi:"state"`
-	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-	SystemTags map[string]string `pulumi:"systemTags"`
-	// The date on which the Oracle Cloud Infrastructure delivered the resource to the customers. The default value for this will be the corresponding demand signal item resource's need by date.
-	TimeDelivered string `pulumi:"timeDelivered"`
-}
-
-// GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemInput is an input type that accepts GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArgs and GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemInput` via:
-//
-//	GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArgs{...}
-type GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput() GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput
-	ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutputWithContext(context.Context) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput
-}
-
-type GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArgs struct {
-	// The quantity of the resource that Oracle Cloud Infrastructure will supply to the customer.
-	AcceptedQuantity pulumi.StringInput `pulumi:"acceptedQuantity"`
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
-	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
-	// The OCID of the demand signal under which this delivery will be grouped.
-	DemandSignalId pulumi.StringInput `pulumi:"demandSignalId"`
-	// The OCID of the demand signal item corresponding to which this delivery is made.
-	DemandSignalItemId pulumi.StringInput `pulumi:"demandSignalItemId"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
-	// A query parameter to filter the list of demand signals based on it's OCID.
-	Id pulumi.StringInput `pulumi:"id"`
-	// This field could be used by Oracle Cloud Infrastructure to communicate the reason for accepting or declining the request.
-	Justification pulumi.StringInput `pulumi:"justification"`
-	// The enum values corresponding to the various states associated with the delivery resource.
-	LifecycleDetails pulumi.StringInput `pulumi:"lifecycleDetails"`
-	// This field acts as a notes section for operators.
-	Notes pulumi.StringInput `pulumi:"notes"`
-	// The customer group ocid by which we would filter the list.
-	OccCustomerGroupId pulumi.StringInput `pulumi:"occCustomerGroupId"`
-	// The current lifecycle state of the resource.
-	State pulumi.StringInput `pulumi:"state"`
-	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-	SystemTags pulumi.StringMapInput `pulumi:"systemTags"`
-	// The date on which the Oracle Cloud Infrastructure delivered the resource to the customers. The default value for this will be the corresponding demand signal item resource's need by date.
-	TimeDelivered pulumi.StringInput `pulumi:"timeDelivered"`
-}
-
-func (GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArgs) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput() GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput {
-	return i.ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArgs) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput)
-}
-
-// GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayInput is an input type that accepts GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArray and GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayInput` via:
-//
-//	GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArray{ GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArgs{...} }
-type GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput() GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput
-	ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput
-}
-
-type GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArray []GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemInput
-
-func (GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArray) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput() GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput {
-	return i.ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArray) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput)
-}
-
-type GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput() GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput {
-	return o
-}
-
-// The quantity of the resource that Oracle Cloud Infrastructure will supply to the customer.
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) AcceptedQuantity() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem) string {
-		return v.AcceptedQuantity
-	}).(pulumi.StringOutput)
-}
-
-// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) CompartmentId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem) string {
-		return v.CompartmentId
-	}).(pulumi.StringOutput)
-}
-
-// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) DefinedTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem) map[string]string {
-		return v.DefinedTags
-	}).(pulumi.StringMapOutput)
-}
-
-// The OCID of the demand signal under which this delivery will be grouped.
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) DemandSignalId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem) string {
-		return v.DemandSignalId
-	}).(pulumi.StringOutput)
-}
-
-// The OCID of the demand signal item corresponding to which this delivery is made.
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) DemandSignalItemId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem) string {
-		return v.DemandSignalItemId
-	}).(pulumi.StringOutput)
-}
-
-// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) FreeformTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem) map[string]string {
-		return v.FreeformTags
-	}).(pulumi.StringMapOutput)
-}
-
-// A query parameter to filter the list of demand signals based on it's OCID.
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem) string {
-		return v.Id
-	}).(pulumi.StringOutput)
-}
-
-// This field could be used by Oracle Cloud Infrastructure to communicate the reason for accepting or declining the request.
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) Justification() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem) string {
-		return v.Justification
-	}).(pulumi.StringOutput)
-}
-
-// The enum values corresponding to the various states associated with the delivery resource.
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) LifecycleDetails() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem) string {
-		return v.LifecycleDetails
-	}).(pulumi.StringOutput)
-}
-
-// This field acts as a notes section for operators.
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) Notes() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem) string {
-		return v.Notes
-	}).(pulumi.StringOutput)
-}
-
-// The customer group ocid by which we would filter the list.
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) OccCustomerGroupId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem) string {
-		return v.OccCustomerGroupId
-	}).(pulumi.StringOutput)
-}
-
-// The current lifecycle state of the resource.
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) State() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem) string {
-		return v.State
-	}).(pulumi.StringOutput)
-}
-
-// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) SystemTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem) map[string]string {
-		return v.SystemTags
-	}).(pulumi.StringMapOutput)
-}
-
-// The date on which the Oracle Cloud Infrastructure delivered the resource to the customers. The default value for this will be the corresponding demand signal item resource's need by date.
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput) TimeDelivered() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem) string {
-		return v.TimeDelivered
-	}).(pulumi.StringOutput)
-}
-
-type GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput() GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput) ToGetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem {
-		return vs[0].([]GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItem)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput)
-}
-
-type GetInternalOccmDemandSignalItemsFilter struct {
-	Name   string   `pulumi:"name"`
-	Regex  *bool    `pulumi:"regex"`
-	Values []string `pulumi:"values"`
-}
-
-// GetInternalOccmDemandSignalItemsFilterInput is an input type that accepts GetInternalOccmDemandSignalItemsFilterArgs and GetInternalOccmDemandSignalItemsFilterOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalItemsFilterInput` via:
-//
-//	GetInternalOccmDemandSignalItemsFilterArgs{...}
-type GetInternalOccmDemandSignalItemsFilterInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalItemsFilterOutput() GetInternalOccmDemandSignalItemsFilterOutput
-	ToGetInternalOccmDemandSignalItemsFilterOutputWithContext(context.Context) GetInternalOccmDemandSignalItemsFilterOutput
-}
-
-type GetInternalOccmDemandSignalItemsFilterArgs struct {
-	Name   pulumi.StringInput      `pulumi:"name"`
-	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetInternalOccmDemandSignalItemsFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalItemsFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalItemsFilterArgs) ToGetInternalOccmDemandSignalItemsFilterOutput() GetInternalOccmDemandSignalItemsFilterOutput {
-	return i.ToGetInternalOccmDemandSignalItemsFilterOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalItemsFilterArgs) ToGetInternalOccmDemandSignalItemsFilterOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalItemsFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalItemsFilterOutput)
-}
-
-// GetInternalOccmDemandSignalItemsFilterArrayInput is an input type that accepts GetInternalOccmDemandSignalItemsFilterArray and GetInternalOccmDemandSignalItemsFilterArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalItemsFilterArrayInput` via:
-//
-//	GetInternalOccmDemandSignalItemsFilterArray{ GetInternalOccmDemandSignalItemsFilterArgs{...} }
-type GetInternalOccmDemandSignalItemsFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalItemsFilterArrayOutput() GetInternalOccmDemandSignalItemsFilterArrayOutput
-	ToGetInternalOccmDemandSignalItemsFilterArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalItemsFilterArrayOutput
-}
-
-type GetInternalOccmDemandSignalItemsFilterArray []GetInternalOccmDemandSignalItemsFilterInput
-
-func (GetInternalOccmDemandSignalItemsFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalItemsFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalItemsFilterArray) ToGetInternalOccmDemandSignalItemsFilterArrayOutput() GetInternalOccmDemandSignalItemsFilterArrayOutput {
-	return i.ToGetInternalOccmDemandSignalItemsFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalItemsFilterArray) ToGetInternalOccmDemandSignalItemsFilterArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalItemsFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalItemsFilterArrayOutput)
-}
-
-type GetInternalOccmDemandSignalItemsFilterOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalItemsFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalItemsFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalItemsFilterOutput) ToGetInternalOccmDemandSignalItemsFilterOutput() GetInternalOccmDemandSignalItemsFilterOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalItemsFilterOutput) ToGetInternalOccmDemandSignalItemsFilterOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalItemsFilterOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalItemsFilterOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsFilter) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetInternalOccmDemandSignalItemsFilterOutput) Regex() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
-}
-
-func (o GetInternalOccmDemandSignalItemsFilterOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
-}
-
-type GetInternalOccmDemandSignalItemsFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalItemsFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalItemsFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalItemsFilterArrayOutput) ToGetInternalOccmDemandSignalItemsFilterArrayOutput() GetInternalOccmDemandSignalItemsFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalItemsFilterArrayOutput) ToGetInternalOccmDemandSignalItemsFilterArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalItemsFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalItemsFilterArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalItemsFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalItemsFilter {
-		return vs[0].([]GetInternalOccmDemandSignalItemsFilter)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalItemsFilterOutput)
-}
-
-type GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollection struct {
-	// An array of items containing detailed information about different resource demanded as part of a demand signal.
-	Items []GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem `pulumi:"items"`
-}
-
-// GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionInput is an input type that accepts GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArgs and GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionInput` via:
-//
-//	GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArgs{...}
-type GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput() GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput
-	ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutputWithContext(context.Context) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput
-}
-
-type GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArgs struct {
-	// An array of items containing detailed information about different resource demanded as part of a demand signal.
-	Items GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayInput `pulumi:"items"`
-}
-
-func (GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArgs) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput() GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput {
-	return i.ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArgs) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput)
-}
-
-// GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayInput is an input type that accepts GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArray and GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayInput` via:
-//
-//	GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArray{ GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArgs{...} }
-type GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput() GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput
-	ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput
-}
-
-type GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArray []GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionInput
-
-func (GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArray) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput() GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput {
-	return i.ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArray) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput)
-}
-
-type GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput() GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput {
-	return o
-}
-
-// An array of items containing detailed information about different resource demanded as part of a demand signal.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput) Items() GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollection) []GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem {
-		return v.Items
-	}).(GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput)
-}
-
-type GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput() GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollection {
-		return vs[0].([]GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollection)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput)
-}
-
-type GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem struct {
-	// The name of the availability domain for which you want to request the Oracle Cloud Infrastructure resource.
-	AvailabilityDomain string `pulumi:"availabilityDomain"`
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId string `pulumi:"compartmentId"`
-	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-	DefinedTags map[string]string `pulumi:"definedTags"`
-	// The OCID of the corresponding demand signal catalog resource.
-	DemandSignalCatalogResourceId string `pulumi:"demandSignalCatalogResourceId"`
-	// The OCID of the demand signal under which this item will be grouped.
-	DemandSignalId string `pulumi:"demandSignalId"`
-	// A query parameter to filter the list of demand signal details based on the namespace.
-	DemandSignalNamespace string `pulumi:"demandSignalNamespace"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-	FreeformTags map[string]string `pulumi:"freeformTags"`
-	// The OCID of the demand signal resource request.
-	Id string `pulumi:"id"`
-	// This field will serve as notes section for you. You can use this section to convey a message to Oracle Cloud Infrastructure regarding your resource request.
-	Notes string `pulumi:"notes"`
-	// The customer group ocid by which we would filter the list.
-	OccCustomerGroupId string `pulumi:"occCustomerGroupId"`
-	// The quantity of the resource that you want to demand from Oracle Cloud Infrastructure or return to OCI.
-	Quantity string `pulumi:"quantity"`
-	// The name of region for which you want to request the Oracle Cloud Infrastructure resource.
-	Region string `pulumi:"region"`
-	// The type of request (DEMAND or RETURN) made against a particular demand signal item.
-	RequestType string `pulumi:"requestType"`
-	// A query parameter to filter the list of demand signal details based on the resource name.
-	ResourceName string `pulumi:"resourceName"`
-	// A map of various properties associated with the Oracle Cloud Infrastructure resource.
-	ResourceProperties map[string]string `pulumi:"resourceProperties"`
-	// The current lifecycle state of the demand signal item.
-	State string `pulumi:"state"`
-	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-	SystemTags map[string]string `pulumi:"systemTags"`
-	// The ocid of the tenancy for which you want to request the Oracle Cloud Infrastructure resource for. This is an optional parameter.
-	TargetCompartmentId string `pulumi:"targetCompartmentId"`
-	// the date before which you would ideally like the Oracle Cloud Infrastructure resource to be delivered to you.
-	TimeNeededBefore string `pulumi:"timeNeededBefore"`
-}
-
-// GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemInput is an input type that accepts GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArgs and GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemInput` via:
-//
-//	GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArgs{...}
-type GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput() GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput
-	ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutputWithContext(context.Context) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput
-}
-
-type GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArgs struct {
-	// The name of the availability domain for which you want to request the Oracle Cloud Infrastructure resource.
-	AvailabilityDomain pulumi.StringInput `pulumi:"availabilityDomain"`
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
-	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
-	// The OCID of the corresponding demand signal catalog resource.
-	DemandSignalCatalogResourceId pulumi.StringInput `pulumi:"demandSignalCatalogResourceId"`
-	// The OCID of the demand signal under which this item will be grouped.
-	DemandSignalId pulumi.StringInput `pulumi:"demandSignalId"`
-	// A query parameter to filter the list of demand signal details based on the namespace.
-	DemandSignalNamespace pulumi.StringInput `pulumi:"demandSignalNamespace"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
-	// The OCID of the demand signal resource request.
-	Id pulumi.StringInput `pulumi:"id"`
-	// This field will serve as notes section for you. You can use this section to convey a message to Oracle Cloud Infrastructure regarding your resource request.
-	Notes pulumi.StringInput `pulumi:"notes"`
-	// The customer group ocid by which we would filter the list.
-	OccCustomerGroupId pulumi.StringInput `pulumi:"occCustomerGroupId"`
-	// The quantity of the resource that you want to demand from Oracle Cloud Infrastructure or return to OCI.
-	Quantity pulumi.StringInput `pulumi:"quantity"`
-	// The name of region for which you want to request the Oracle Cloud Infrastructure resource.
-	Region pulumi.StringInput `pulumi:"region"`
-	// The type of request (DEMAND or RETURN) made against a particular demand signal item.
-	RequestType pulumi.StringInput `pulumi:"requestType"`
-	// A query parameter to filter the list of demand signal details based on the resource name.
-	ResourceName pulumi.StringInput `pulumi:"resourceName"`
-	// A map of various properties associated with the Oracle Cloud Infrastructure resource.
-	ResourceProperties pulumi.StringMapInput `pulumi:"resourceProperties"`
-	// The current lifecycle state of the demand signal item.
-	State pulumi.StringInput `pulumi:"state"`
-	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-	SystemTags pulumi.StringMapInput `pulumi:"systemTags"`
-	// The ocid of the tenancy for which you want to request the Oracle Cloud Infrastructure resource for. This is an optional parameter.
-	TargetCompartmentId pulumi.StringInput `pulumi:"targetCompartmentId"`
-	// the date before which you would ideally like the Oracle Cloud Infrastructure resource to be delivered to you.
-	TimeNeededBefore pulumi.StringInput `pulumi:"timeNeededBefore"`
-}
-
-func (GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArgs) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput() GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput {
-	return i.ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArgs) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput)
-}
-
-// GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayInput is an input type that accepts GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArray and GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayInput` via:
-//
-//	GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArray{ GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArgs{...} }
-type GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput() GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput
-	ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput
-}
-
-type GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArray []GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemInput
-
-func (GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArray) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput() GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput {
-	return i.ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArray) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput)
-}
-
-type GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput() GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput {
-	return o
-}
-
-// The name of the availability domain for which you want to request the Oracle Cloud Infrastructure resource.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) AvailabilityDomain() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) string {
-		return v.AvailabilityDomain
-	}).(pulumi.StringOutput)
-}
-
-// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) CompartmentId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) string {
-		return v.CompartmentId
-	}).(pulumi.StringOutput)
-}
-
-// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) DefinedTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) map[string]string {
-		return v.DefinedTags
-	}).(pulumi.StringMapOutput)
-}
-
-// The OCID of the corresponding demand signal catalog resource.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) DemandSignalCatalogResourceId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) string {
-		return v.DemandSignalCatalogResourceId
-	}).(pulumi.StringOutput)
-}
-
-// The OCID of the demand signal under which this item will be grouped.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) DemandSignalId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) string {
-		return v.DemandSignalId
-	}).(pulumi.StringOutput)
-}
-
-// A query parameter to filter the list of demand signal details based on the namespace.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) DemandSignalNamespace() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) string {
-		return v.DemandSignalNamespace
-	}).(pulumi.StringOutput)
-}
-
-// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) FreeformTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) map[string]string {
-		return v.FreeformTags
-	}).(pulumi.StringMapOutput)
-}
-
-// The OCID of the demand signal resource request.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// This field will serve as notes section for you. You can use this section to convey a message to Oracle Cloud Infrastructure regarding your resource request.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) Notes() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) string {
-		return v.Notes
-	}).(pulumi.StringOutput)
-}
-
-// The customer group ocid by which we would filter the list.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) OccCustomerGroupId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) string {
-		return v.OccCustomerGroupId
-	}).(pulumi.StringOutput)
-}
-
-// The quantity of the resource that you want to demand from Oracle Cloud Infrastructure or return to OCI.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) Quantity() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) string {
-		return v.Quantity
-	}).(pulumi.StringOutput)
-}
-
-// The name of region for which you want to request the Oracle Cloud Infrastructure resource.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) Region() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) string {
-		return v.Region
-	}).(pulumi.StringOutput)
-}
-
-// The type of request (DEMAND or RETURN) made against a particular demand signal item.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) RequestType() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) string {
-		return v.RequestType
-	}).(pulumi.StringOutput)
-}
-
-// A query parameter to filter the list of demand signal details based on the resource name.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) ResourceName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) string {
-		return v.ResourceName
-	}).(pulumi.StringOutput)
-}
-
-// A map of various properties associated with the Oracle Cloud Infrastructure resource.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) ResourceProperties() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) map[string]string {
-		return v.ResourceProperties
-	}).(pulumi.StringMapOutput)
-}
-
-// The current lifecycle state of the demand signal item.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) State() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) string {
-		return v.State
-	}).(pulumi.StringOutput)
-}
-
-// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) SystemTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) map[string]string {
-		return v.SystemTags
-	}).(pulumi.StringMapOutput)
-}
-
-// The ocid of the tenancy for which you want to request the Oracle Cloud Infrastructure resource for. This is an optional parameter.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) TargetCompartmentId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) string {
-		return v.TargetCompartmentId
-	}).(pulumi.StringOutput)
-}
-
-// the date before which you would ideally like the Oracle Cloud Infrastructure resource to be delivered to you.
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput) TimeNeededBefore() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem) string {
-		return v.TimeNeededBefore
-	}).(pulumi.StringOutput)
-}
-
-type GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput() GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput) ToGetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem {
-		return vs[0].([]GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItem)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput)
-}
-
-type GetInternalOccmDemandSignalsFilter struct {
-	Name   string   `pulumi:"name"`
-	Regex  *bool    `pulumi:"regex"`
-	Values []string `pulumi:"values"`
-}
-
-// GetInternalOccmDemandSignalsFilterInput is an input type that accepts GetInternalOccmDemandSignalsFilterArgs and GetInternalOccmDemandSignalsFilterOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalsFilterInput` via:
-//
-//	GetInternalOccmDemandSignalsFilterArgs{...}
-type GetInternalOccmDemandSignalsFilterInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalsFilterOutput() GetInternalOccmDemandSignalsFilterOutput
-	ToGetInternalOccmDemandSignalsFilterOutputWithContext(context.Context) GetInternalOccmDemandSignalsFilterOutput
-}
-
-type GetInternalOccmDemandSignalsFilterArgs struct {
-	Name   pulumi.StringInput      `pulumi:"name"`
-	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
-	Values pulumi.StringArrayInput `pulumi:"values"`
-}
-
-func (GetInternalOccmDemandSignalsFilterArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalsFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalsFilterArgs) ToGetInternalOccmDemandSignalsFilterOutput() GetInternalOccmDemandSignalsFilterOutput {
-	return i.ToGetInternalOccmDemandSignalsFilterOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalsFilterArgs) ToGetInternalOccmDemandSignalsFilterOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalsFilterOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalsFilterOutput)
-}
-
-// GetInternalOccmDemandSignalsFilterArrayInput is an input type that accepts GetInternalOccmDemandSignalsFilterArray and GetInternalOccmDemandSignalsFilterArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalsFilterArrayInput` via:
-//
-//	GetInternalOccmDemandSignalsFilterArray{ GetInternalOccmDemandSignalsFilterArgs{...} }
-type GetInternalOccmDemandSignalsFilterArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalsFilterArrayOutput() GetInternalOccmDemandSignalsFilterArrayOutput
-	ToGetInternalOccmDemandSignalsFilterArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalsFilterArrayOutput
-}
-
-type GetInternalOccmDemandSignalsFilterArray []GetInternalOccmDemandSignalsFilterInput
-
-func (GetInternalOccmDemandSignalsFilterArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalsFilter)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalsFilterArray) ToGetInternalOccmDemandSignalsFilterArrayOutput() GetInternalOccmDemandSignalsFilterArrayOutput {
-	return i.ToGetInternalOccmDemandSignalsFilterArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalsFilterArray) ToGetInternalOccmDemandSignalsFilterArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalsFilterArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalsFilterArrayOutput)
-}
-
-type GetInternalOccmDemandSignalsFilterOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalsFilterOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalsFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalsFilterOutput) ToGetInternalOccmDemandSignalsFilterOutput() GetInternalOccmDemandSignalsFilterOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalsFilterOutput) ToGetInternalOccmDemandSignalsFilterOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalsFilterOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalsFilterOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsFilter) string { return v.Name }).(pulumi.StringOutput)
-}
-
-func (o GetInternalOccmDemandSignalsFilterOutput) Regex() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
-}
-
-func (o GetInternalOccmDemandSignalsFilterOutput) Values() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
-}
-
-type GetInternalOccmDemandSignalsFilterArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalsFilterArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalsFilter)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalsFilterArrayOutput) ToGetInternalOccmDemandSignalsFilterArrayOutput() GetInternalOccmDemandSignalsFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalsFilterArrayOutput) ToGetInternalOccmDemandSignalsFilterArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalsFilterArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalsFilterArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalsFilterOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalsFilter {
-		return vs[0].([]GetInternalOccmDemandSignalsFilter)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalsFilterOutput)
-}
-
-type GetInternalOccmDemandSignalsInternalOccmDemandSignalCollection struct {
-	Items []GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem `pulumi:"items"`
-}
-
-// GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionInput is an input type that accepts GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArgs and GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionInput` via:
-//
-//	GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArgs{...}
-type GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput() GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput
-	ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutputWithContext(context.Context) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput
-}
-
-type GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArgs struct {
-	Items GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayInput `pulumi:"items"`
-}
-
-func (GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalsInternalOccmDemandSignalCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArgs) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput() GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput {
-	return i.ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArgs) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput)
-}
-
-// GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayInput is an input type that accepts GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArray and GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayInput` via:
-//
-//	GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArray{ GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArgs{...} }
-type GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput() GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput
-	ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput
-}
-
-type GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArray []GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionInput
-
-func (GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalsInternalOccmDemandSignalCollection)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArray) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput() GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput {
-	return i.ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArray) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput)
-}
-
-type GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalsInternalOccmDemandSignalCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput() GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput) Items() GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsInternalOccmDemandSignalCollection) []GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem {
-		return v.Items
-	}).(GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput)
-}
-
-type GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalsInternalOccmDemandSignalCollection)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput() GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollection {
-		return vs[0].([]GetInternalOccmDemandSignalsInternalOccmDemandSignalCollection)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput)
-}
-
-type GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem struct {
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId string `pulumi:"compartmentId"`
-	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-	DefinedTags map[string]string `pulumi:"definedTags"`
-	// A short description about the demand signal.
-	Description string `pulumi:"description"`
-	// A filter to return only the resources that match the entire display name. The match is not case sensitive.
-	DisplayName string `pulumi:"displayName"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-	FreeformTags map[string]string `pulumi:"freeformTags"`
-	// A query parameter to filter the list of demand signals based on it's OCID.
-	Id string `pulumi:"id"`
-	// A query parameter to filter the list of demand signals based on its state.
-	LifecycleDetails string `pulumi:"lifecycleDetails"`
-	// The customer group ocid by which we would filter the list.
-	OccCustomerGroupId string `pulumi:"occCustomerGroupId"`
-	OccmDemandSignalId string `pulumi:"occmDemandSignalId"`
-	// The current lifecycle state of the demand signal.
-	State string `pulumi:"state"`
-	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-	SystemTags map[string]string `pulumi:"systemTags"`
-	// The time when the demand signal was created.
-	TimeCreated string `pulumi:"timeCreated"`
-	// The time when the demand signal was last updated.
-	TimeUpdated string `pulumi:"timeUpdated"`
-}
-
-// GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemInput is an input type that accepts GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArgs and GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemInput` via:
-//
-//	GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArgs{...}
-type GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput() GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput
-	ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutputWithContext(context.Context) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput
-}
-
-type GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArgs struct {
-	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
-	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
-	// A short description about the demand signal.
-	Description pulumi.StringInput `pulumi:"description"`
-	// A filter to return only the resources that match the entire display name. The match is not case sensitive.
-	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
-	// A query parameter to filter the list of demand signals based on it's OCID.
-	Id pulumi.StringInput `pulumi:"id"`
-	// A query parameter to filter the list of demand signals based on its state.
-	LifecycleDetails pulumi.StringInput `pulumi:"lifecycleDetails"`
-	// The customer group ocid by which we would filter the list.
-	OccCustomerGroupId pulumi.StringInput `pulumi:"occCustomerGroupId"`
-	OccmDemandSignalId pulumi.StringInput `pulumi:"occmDemandSignalId"`
-	// The current lifecycle state of the demand signal.
-	State pulumi.StringInput `pulumi:"state"`
-	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-	SystemTags pulumi.StringMapInput `pulumi:"systemTags"`
-	// The time when the demand signal was created.
-	TimeCreated pulumi.StringInput `pulumi:"timeCreated"`
-	// The time when the demand signal was last updated.
-	TimeUpdated pulumi.StringInput `pulumi:"timeUpdated"`
-}
-
-func (GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArgs) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput() GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput {
-	return i.ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArgs) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput)
-}
-
-// GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayInput is an input type that accepts GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArray and GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput values.
-// You can construct a concrete instance of `GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayInput` via:
-//
-//	GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArray{ GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArgs{...} }
-type GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayInput interface {
-	pulumi.Input
-
-	ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput() GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput
-	ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutputWithContext(context.Context) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput
-}
-
-type GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArray []GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemInput
-
-func (GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem)(nil)).Elem()
-}
-
-func (i GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArray) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput() GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput {
-	return i.ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutputWithContext(context.Background())
-}
-
-func (i GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArray) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput)
-}
-
-type GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput() GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput {
-	return o
-}
-
-// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) CompartmentId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem) string {
-		return v.CompartmentId
-	}).(pulumi.StringOutput)
-}
-
-// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) DefinedTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem) map[string]string {
-		return v.DefinedTags
-	}).(pulumi.StringMapOutput)
-}
-
-// A short description about the demand signal.
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) Description() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem) string {
-		return v.Description
-	}).(pulumi.StringOutput)
-}
-
-// A filter to return only the resources that match the entire display name. The match is not case sensitive.
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) DisplayName() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem) string {
-		return v.DisplayName
-	}).(pulumi.StringOutput)
-}
-
-// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) FreeformTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem) map[string]string {
-		return v.FreeformTags
-	}).(pulumi.StringMapOutput)
-}
-
-// A query parameter to filter the list of demand signals based on it's OCID.
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem) string { return v.Id }).(pulumi.StringOutput)
-}
-
-// A query parameter to filter the list of demand signals based on its state.
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) LifecycleDetails() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem) string {
-		return v.LifecycleDetails
-	}).(pulumi.StringOutput)
-}
-
-// The customer group ocid by which we would filter the list.
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) OccCustomerGroupId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem) string {
-		return v.OccCustomerGroupId
-	}).(pulumi.StringOutput)
-}
-
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) OccmDemandSignalId() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem) string {
-		return v.OccmDemandSignalId
-	}).(pulumi.StringOutput)
-}
-
-// The current lifecycle state of the demand signal.
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) State() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem) string { return v.State }).(pulumi.StringOutput)
-}
-
-// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) SystemTags() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem) map[string]string {
-		return v.SystemTags
-	}).(pulumi.StringMapOutput)
-}
-
-// The time when the demand signal was created.
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) TimeCreated() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem) string {
-		return v.TimeCreated
-	}).(pulumi.StringOutput)
-}
-
-// The time when the demand signal was last updated.
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput) TimeUpdated() pulumi.StringOutput {
-	return o.ApplyT(func(v GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem) string {
-		return v.TimeUpdated
-	}).(pulumi.StringOutput)
-}
-
-type GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput struct{ *pulumi.OutputState }
-
-func (GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem)(nil)).Elem()
-}
-
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput() GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput) ToGetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutputWithContext(ctx context.Context) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput {
-	return o
-}
-
-func (o GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput) Index(i pulumi.IntInput) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem {
-		return vs[0].([]GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItem)[vs[1].(int)]
-	}).(GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput)
 }
 
 type GetNamespaceOccOverviewsFilter struct {
@@ -9272,6 +4500,8 @@ func (o GetOccCustomerGroupsOccCustomerGroupCollectionArrayOutput) Index(i pulum
 type GetOccCustomerGroupsOccCustomerGroupCollectionItem struct {
 	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
 	CompartmentId string `pulumi:"compartmentId"`
+	// Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+	Config map[string]string `pulumi:"config"`
 	// A list containing all the customers that belong to this customer group
 	CustomersLists []GetOccCustomerGroupsOccCustomerGroupCollectionItemCustomersList `pulumi:"customersLists"`
 	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
@@ -9312,6 +4542,8 @@ type GetOccCustomerGroupsOccCustomerGroupCollectionItemInput interface {
 type GetOccCustomerGroupsOccCustomerGroupCollectionItemArgs struct {
 	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
 	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
+	// Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+	Config pulumi.StringMapInput `pulumi:"config"`
 	// A list containing all the customers that belong to this customer group
 	CustomersLists GetOccCustomerGroupsOccCustomerGroupCollectionItemCustomersListArrayInput `pulumi:"customersLists"`
 	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
@@ -9392,6 +4624,11 @@ func (o GetOccCustomerGroupsOccCustomerGroupCollectionItemOutput) ToGetOccCustom
 // The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
 func (o GetOccCustomerGroupsOccCustomerGroupCollectionItemOutput) CompartmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOccCustomerGroupsOccCustomerGroupCollectionItem) string { return v.CompartmentId }).(pulumi.StringOutput)
+}
+
+// Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+func (o GetOccCustomerGroupsOccCustomerGroupCollectionItemOutput) Config() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetOccCustomerGroupsOccCustomerGroupCollectionItem) map[string]string { return v.Config }).(pulumi.StringMapOutput)
 }
 
 // A list containing all the customers that belong to this customer group
@@ -10578,6 +5815,550 @@ func (o GetOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacem
 	}).(GetOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput)
 }
 
+type GetOccmCapacityMoveRequestsFilter struct {
+	Name   string   `pulumi:"name"`
+	Regex  *bool    `pulumi:"regex"`
+	Values []string `pulumi:"values"`
+}
+
+// GetOccmCapacityMoveRequestsFilterInput is an input type that accepts GetOccmCapacityMoveRequestsFilterArgs and GetOccmCapacityMoveRequestsFilterOutput values.
+// You can construct a concrete instance of `GetOccmCapacityMoveRequestsFilterInput` via:
+//
+//	GetOccmCapacityMoveRequestsFilterArgs{...}
+type GetOccmCapacityMoveRequestsFilterInput interface {
+	pulumi.Input
+
+	ToGetOccmCapacityMoveRequestsFilterOutput() GetOccmCapacityMoveRequestsFilterOutput
+	ToGetOccmCapacityMoveRequestsFilterOutputWithContext(context.Context) GetOccmCapacityMoveRequestsFilterOutput
+}
+
+type GetOccmCapacityMoveRequestsFilterArgs struct {
+	Name   pulumi.StringInput      `pulumi:"name"`
+	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetOccmCapacityMoveRequestsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmCapacityMoveRequestsFilter)(nil)).Elem()
+}
+
+func (i GetOccmCapacityMoveRequestsFilterArgs) ToGetOccmCapacityMoveRequestsFilterOutput() GetOccmCapacityMoveRequestsFilterOutput {
+	return i.ToGetOccmCapacityMoveRequestsFilterOutputWithContext(context.Background())
+}
+
+func (i GetOccmCapacityMoveRequestsFilterArgs) ToGetOccmCapacityMoveRequestsFilterOutputWithContext(ctx context.Context) GetOccmCapacityMoveRequestsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmCapacityMoveRequestsFilterOutput)
+}
+
+// GetOccmCapacityMoveRequestsFilterArrayInput is an input type that accepts GetOccmCapacityMoveRequestsFilterArray and GetOccmCapacityMoveRequestsFilterArrayOutput values.
+// You can construct a concrete instance of `GetOccmCapacityMoveRequestsFilterArrayInput` via:
+//
+//	GetOccmCapacityMoveRequestsFilterArray{ GetOccmCapacityMoveRequestsFilterArgs{...} }
+type GetOccmCapacityMoveRequestsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmCapacityMoveRequestsFilterArrayOutput() GetOccmCapacityMoveRequestsFilterArrayOutput
+	ToGetOccmCapacityMoveRequestsFilterArrayOutputWithContext(context.Context) GetOccmCapacityMoveRequestsFilterArrayOutput
+}
+
+type GetOccmCapacityMoveRequestsFilterArray []GetOccmCapacityMoveRequestsFilterInput
+
+func (GetOccmCapacityMoveRequestsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmCapacityMoveRequestsFilter)(nil)).Elem()
+}
+
+func (i GetOccmCapacityMoveRequestsFilterArray) ToGetOccmCapacityMoveRequestsFilterArrayOutput() GetOccmCapacityMoveRequestsFilterArrayOutput {
+	return i.ToGetOccmCapacityMoveRequestsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmCapacityMoveRequestsFilterArray) ToGetOccmCapacityMoveRequestsFilterArrayOutputWithContext(ctx context.Context) GetOccmCapacityMoveRequestsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmCapacityMoveRequestsFilterArrayOutput)
+}
+
+type GetOccmCapacityMoveRequestsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetOccmCapacityMoveRequestsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmCapacityMoveRequestsFilter)(nil)).Elem()
+}
+
+func (o GetOccmCapacityMoveRequestsFilterOutput) ToGetOccmCapacityMoveRequestsFilterOutput() GetOccmCapacityMoveRequestsFilterOutput {
+	return o
+}
+
+func (o GetOccmCapacityMoveRequestsFilterOutput) ToGetOccmCapacityMoveRequestsFilterOutputWithContext(ctx context.Context) GetOccmCapacityMoveRequestsFilterOutput {
+	return o
+}
+
+func (o GetOccmCapacityMoveRequestsFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetOccmCapacityMoveRequestsFilterOutput) Regex() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
+}
+
+func (o GetOccmCapacityMoveRequestsFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetOccmCapacityMoveRequestsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmCapacityMoveRequestsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmCapacityMoveRequestsFilter)(nil)).Elem()
+}
+
+func (o GetOccmCapacityMoveRequestsFilterArrayOutput) ToGetOccmCapacityMoveRequestsFilterArrayOutput() GetOccmCapacityMoveRequestsFilterArrayOutput {
+	return o
+}
+
+func (o GetOccmCapacityMoveRequestsFilterArrayOutput) ToGetOccmCapacityMoveRequestsFilterArrayOutputWithContext(ctx context.Context) GetOccmCapacityMoveRequestsFilterArrayOutput {
+	return o
+}
+
+func (o GetOccmCapacityMoveRequestsFilterArrayOutput) Index(i pulumi.IntInput) GetOccmCapacityMoveRequestsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmCapacityMoveRequestsFilter {
+		return vs[0].([]GetOccmCapacityMoveRequestsFilter)[vs[1].(int)]
+	}).(GetOccmCapacityMoveRequestsFilterOutput)
+}
+
+type GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollection struct {
+	Items []GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem `pulumi:"items"`
+}
+
+// GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionInput is an input type that accepts GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArgs and GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput values.
+// You can construct a concrete instance of `GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionInput` via:
+//
+//	GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArgs{...}
+type GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionInput interface {
+	pulumi.Input
+
+	ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput() GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput
+	ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutputWithContext(context.Context) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput
+}
+
+type GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArgs struct {
+	Items GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayInput `pulumi:"items"`
+}
+
+func (GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollection)(nil)).Elem()
+}
+
+func (i GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArgs) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput() GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput {
+	return i.ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutputWithContext(context.Background())
+}
+
+func (i GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArgs) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutputWithContext(ctx context.Context) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput)
+}
+
+// GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayInput is an input type that accepts GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArray and GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput values.
+// You can construct a concrete instance of `GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayInput` via:
+//
+//	GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArray{ GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArgs{...} }
+type GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput() GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput
+	ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutputWithContext(context.Context) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput
+}
+
+type GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArray []GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionInput
+
+func (GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollection)(nil)).Elem()
+}
+
+func (i GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArray) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput() GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput {
+	return i.ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArray) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutputWithContext(ctx context.Context) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput)
+}
+
+type GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput struct{ *pulumi.OutputState }
+
+func (GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollection)(nil)).Elem()
+}
+
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput() GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput {
+	return o
+}
+
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutputWithContext(ctx context.Context) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput {
+	return o
+}
+
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput) Items() GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollection) []GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem {
+		return v.Items
+	}).(GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput)
+}
+
+type GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollection)(nil)).Elem()
+}
+
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput() GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput {
+	return o
+}
+
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutputWithContext(ctx context.Context) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput {
+	return o
+}
+
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput) Index(i pulumi.IntInput) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollection {
+		return vs[0].([]GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollection)[vs[1].(int)]
+	}).(GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput)
+}
+
+type GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem struct {
+	// Filter by the saved capacity movement request identifier.
+	CapacityMoveRequestId string `pulumi:"capacityMoveRequestId"`
+	// The OCID of the compartment or tenancy in which movement requests are to be listed. Required unless capacityMoveRequestId is supplied. For an ID-only lookup, authorization uses the request's saved owning compartment. When both filters are supplied, the request must belong to the specified compartment.
+	CompartmentId string `pulumi:"compartmentId"`
+	// The exact demand signal OCID pinned to the instruction.
+	DemandSignalId string `pulumi:"demandSignalId"`
+	// The existing demand signal item OCID targeted by this instruction.
+	DemandSignalItemId string `pulumi:"demandSignalItemId"`
+	// Customer-safe details of the current lifecycle state. PARTIALLY_SUCCEEDED and FAILED include the authoritative shortfall or rejection reason. Partial success retains suppliedQuantity and outstandingQuantity, and confirmed resources remain available through the paginated delivery resource LIST. Uncertain outcomes do not establish a final shortfall or authorize release of protected quantity.
+	LifecycleDetails string `pulumi:"lifecycleDetails"`
+	// The immutable requestedQuantity minus confirmed suppliedQuantity. Retained after a terminal shortfall.
+	OutstandingQuantity string `pulumi:"outstandingQuantity"`
+	// The reason for registration, distinguishing customer acceptance, acceptance expiry, SCE handover on behalf of the customer, and direct SCE handover.
+	RequestReason string `pulumi:"requestReason"`
+	// The immutable positive quantity originally admitted for this instruction.
+	RequestedQuantity string `pulumi:"requestedQuantity"`
+	// Filter by the current capacity movement instruction lifecycle state. Values match OccmCapacityMoveRequestSummary.lifecycleState.
+	State string `pulumi:"state"`
+	// The cumulative quantity of distinct, fully validated resources supplied for this request.
+	SuppliedQuantity string `pulumi:"suppliedQuantity"`
+	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags map[string]string `pulumi:"systemTags"`
+	// The authoritative actual time all requested resources were confirmed supplied. Returned as null until full completion, including on final partial success or failure.
+	TimeCompleted string `pulumi:"timeCompleted"`
+	// The time the request record was durably created in SDS.
+	TimeCreated string `pulumi:"timeCreated"`
+	// The time the customer-visible request projection last changed.
+	TimeUpdated string `pulumi:"timeUpdated"`
+}
+
+// GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemInput is an input type that accepts GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArgs and GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput values.
+// You can construct a concrete instance of `GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemInput` via:
+//
+//	GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArgs{...}
+type GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemInput interface {
+	pulumi.Input
+
+	ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput() GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput
+	ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutputWithContext(context.Context) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput
+}
+
+type GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArgs struct {
+	// Filter by the saved capacity movement request identifier.
+	CapacityMoveRequestId pulumi.StringInput `pulumi:"capacityMoveRequestId"`
+	// The OCID of the compartment or tenancy in which movement requests are to be listed. Required unless capacityMoveRequestId is supplied. For an ID-only lookup, authorization uses the request's saved owning compartment. When both filters are supplied, the request must belong to the specified compartment.
+	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
+	// The exact demand signal OCID pinned to the instruction.
+	DemandSignalId pulumi.StringInput `pulumi:"demandSignalId"`
+	// The existing demand signal item OCID targeted by this instruction.
+	DemandSignalItemId pulumi.StringInput `pulumi:"demandSignalItemId"`
+	// Customer-safe details of the current lifecycle state. PARTIALLY_SUCCEEDED and FAILED include the authoritative shortfall or rejection reason. Partial success retains suppliedQuantity and outstandingQuantity, and confirmed resources remain available through the paginated delivery resource LIST. Uncertain outcomes do not establish a final shortfall or authorize release of protected quantity.
+	LifecycleDetails pulumi.StringInput `pulumi:"lifecycleDetails"`
+	// The immutable requestedQuantity minus confirmed suppliedQuantity. Retained after a terminal shortfall.
+	OutstandingQuantity pulumi.StringInput `pulumi:"outstandingQuantity"`
+	// The reason for registration, distinguishing customer acceptance, acceptance expiry, SCE handover on behalf of the customer, and direct SCE handover.
+	RequestReason pulumi.StringInput `pulumi:"requestReason"`
+	// The immutable positive quantity originally admitted for this instruction.
+	RequestedQuantity pulumi.StringInput `pulumi:"requestedQuantity"`
+	// Filter by the current capacity movement instruction lifecycle state. Values match OccmCapacityMoveRequestSummary.lifecycleState.
+	State pulumi.StringInput `pulumi:"state"`
+	// The cumulative quantity of distinct, fully validated resources supplied for this request.
+	SuppliedQuantity pulumi.StringInput `pulumi:"suppliedQuantity"`
+	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags pulumi.StringMapInput `pulumi:"systemTags"`
+	// The authoritative actual time all requested resources were confirmed supplied. Returned as null until full completion, including on final partial success or failure.
+	TimeCompleted pulumi.StringInput `pulumi:"timeCompleted"`
+	// The time the request record was durably created in SDS.
+	TimeCreated pulumi.StringInput `pulumi:"timeCreated"`
+	// The time the customer-visible request projection last changed.
+	TimeUpdated pulumi.StringInput `pulumi:"timeUpdated"`
+}
+
+func (GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem)(nil)).Elem()
+}
+
+func (i GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArgs) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput() GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput {
+	return i.ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutputWithContext(context.Background())
+}
+
+func (i GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArgs) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutputWithContext(ctx context.Context) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput)
+}
+
+// GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayInput is an input type that accepts GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArray and GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput values.
+// You can construct a concrete instance of `GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayInput` via:
+//
+//	GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArray{ GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArgs{...} }
+type GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput() GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput
+	ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutputWithContext(context.Context) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput
+}
+
+type GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArray []GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemInput
+
+func (GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem)(nil)).Elem()
+}
+
+func (i GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArray) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput() GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput {
+	return i.ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArray) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutputWithContext(ctx context.Context) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput)
+}
+
+type GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput struct{ *pulumi.OutputState }
+
+func (GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem)(nil)).Elem()
+}
+
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput() GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput {
+	return o
+}
+
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutputWithContext(ctx context.Context) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput {
+	return o
+}
+
+// Filter by the saved capacity movement request identifier.
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) CapacityMoveRequestId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem) string {
+		return v.CapacityMoveRequestId
+	}).(pulumi.StringOutput)
+}
+
+// The OCID of the compartment or tenancy in which movement requests are to be listed. Required unless capacityMoveRequestId is supplied. For an ID-only lookup, authorization uses the request's saved owning compartment. When both filters are supplied, the request must belong to the specified compartment.
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) CompartmentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem) string {
+		return v.CompartmentId
+	}).(pulumi.StringOutput)
+}
+
+// The exact demand signal OCID pinned to the instruction.
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) DemandSignalId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem) string {
+		return v.DemandSignalId
+	}).(pulumi.StringOutput)
+}
+
+// The existing demand signal item OCID targeted by this instruction.
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) DemandSignalItemId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem) string {
+		return v.DemandSignalItemId
+	}).(pulumi.StringOutput)
+}
+
+// Customer-safe details of the current lifecycle state. PARTIALLY_SUCCEEDED and FAILED include the authoritative shortfall or rejection reason. Partial success retains suppliedQuantity and outstandingQuantity, and confirmed resources remain available through the paginated delivery resource LIST. Uncertain outcomes do not establish a final shortfall or authorize release of protected quantity.
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) LifecycleDetails() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem) string {
+		return v.LifecycleDetails
+	}).(pulumi.StringOutput)
+}
+
+// The immutable requestedQuantity minus confirmed suppliedQuantity. Retained after a terminal shortfall.
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) OutstandingQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem) string {
+		return v.OutstandingQuantity
+	}).(pulumi.StringOutput)
+}
+
+// The reason for registration, distinguishing customer acceptance, acceptance expiry, SCE handover on behalf of the customer, and direct SCE handover.
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) RequestReason() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem) string {
+		return v.RequestReason
+	}).(pulumi.StringOutput)
+}
+
+// The immutable positive quantity originally admitted for this instruction.
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) RequestedQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem) string {
+		return v.RequestedQuantity
+	}).(pulumi.StringOutput)
+}
+
+// Filter by the current capacity movement instruction lifecycle state. Values match OccmCapacityMoveRequestSummary.lifecycleState.
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) State() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem) string { return v.State }).(pulumi.StringOutput)
+}
+
+// The cumulative quantity of distinct, fully validated resources supplied for this request.
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) SuppliedQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem) string {
+		return v.SuppliedQuantity
+	}).(pulumi.StringOutput)
+}
+
+// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) SystemTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem) map[string]string {
+		return v.SystemTags
+	}).(pulumi.StringMapOutput)
+}
+
+// The authoritative actual time all requested resources were confirmed supplied. Returned as null until full completion, including on final partial success or failure.
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) TimeCompleted() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem) string {
+		return v.TimeCompleted
+	}).(pulumi.StringOutput)
+}
+
+// The time the request record was durably created in SDS.
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) TimeCreated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem) string { return v.TimeCreated }).(pulumi.StringOutput)
+}
+
+// The time the customer-visible request projection last changed.
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput) TimeUpdated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem) string { return v.TimeUpdated }).(pulumi.StringOutput)
+}
+
+type GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem)(nil)).Elem()
+}
+
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput() GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput) ToGetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutputWithContext(ctx context.Context) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput) Index(i pulumi.IntInput) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem {
+		return vs[0].([]GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItem)[vs[1].(int)]
+	}).(GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput)
+}
+
+type GetOccmCustomerGroupConfigItem struct {
+	// The top-level key in the stored customer group configuration, such as key1 or key2.
+	Item string `pulumi:"item"`
+	// The complete property object associated with this item in the stored configuration. Property names and nested JSON structures depend on the item. Each value is a string and may contain serialized JSON that clients parse separately. An empty map indicates that no item properties are configured.
+	ItemProperties map[string]string `pulumi:"itemProperties"`
+}
+
+// GetOccmCustomerGroupConfigItemInput is an input type that accepts GetOccmCustomerGroupConfigItemArgs and GetOccmCustomerGroupConfigItemOutput values.
+// You can construct a concrete instance of `GetOccmCustomerGroupConfigItemInput` via:
+//
+//	GetOccmCustomerGroupConfigItemArgs{...}
+type GetOccmCustomerGroupConfigItemInput interface {
+	pulumi.Input
+
+	ToGetOccmCustomerGroupConfigItemOutput() GetOccmCustomerGroupConfigItemOutput
+	ToGetOccmCustomerGroupConfigItemOutputWithContext(context.Context) GetOccmCustomerGroupConfigItemOutput
+}
+
+type GetOccmCustomerGroupConfigItemArgs struct {
+	// The top-level key in the stored customer group configuration, such as key1 or key2.
+	Item pulumi.StringInput `pulumi:"item"`
+	// The complete property object associated with this item in the stored configuration. Property names and nested JSON structures depend on the item. Each value is a string and may contain serialized JSON that clients parse separately. An empty map indicates that no item properties are configured.
+	ItemProperties pulumi.StringMapInput `pulumi:"itemProperties"`
+}
+
+func (GetOccmCustomerGroupConfigItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmCustomerGroupConfigItem)(nil)).Elem()
+}
+
+func (i GetOccmCustomerGroupConfigItemArgs) ToGetOccmCustomerGroupConfigItemOutput() GetOccmCustomerGroupConfigItemOutput {
+	return i.ToGetOccmCustomerGroupConfigItemOutputWithContext(context.Background())
+}
+
+func (i GetOccmCustomerGroupConfigItemArgs) ToGetOccmCustomerGroupConfigItemOutputWithContext(ctx context.Context) GetOccmCustomerGroupConfigItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmCustomerGroupConfigItemOutput)
+}
+
+// GetOccmCustomerGroupConfigItemArrayInput is an input type that accepts GetOccmCustomerGroupConfigItemArray and GetOccmCustomerGroupConfigItemArrayOutput values.
+// You can construct a concrete instance of `GetOccmCustomerGroupConfigItemArrayInput` via:
+//
+//	GetOccmCustomerGroupConfigItemArray{ GetOccmCustomerGroupConfigItemArgs{...} }
+type GetOccmCustomerGroupConfigItemArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmCustomerGroupConfigItemArrayOutput() GetOccmCustomerGroupConfigItemArrayOutput
+	ToGetOccmCustomerGroupConfigItemArrayOutputWithContext(context.Context) GetOccmCustomerGroupConfigItemArrayOutput
+}
+
+type GetOccmCustomerGroupConfigItemArray []GetOccmCustomerGroupConfigItemInput
+
+func (GetOccmCustomerGroupConfigItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmCustomerGroupConfigItem)(nil)).Elem()
+}
+
+func (i GetOccmCustomerGroupConfigItemArray) ToGetOccmCustomerGroupConfigItemArrayOutput() GetOccmCustomerGroupConfigItemArrayOutput {
+	return i.ToGetOccmCustomerGroupConfigItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmCustomerGroupConfigItemArray) ToGetOccmCustomerGroupConfigItemArrayOutputWithContext(ctx context.Context) GetOccmCustomerGroupConfigItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmCustomerGroupConfigItemArrayOutput)
+}
+
+type GetOccmCustomerGroupConfigItemOutput struct{ *pulumi.OutputState }
+
+func (GetOccmCustomerGroupConfigItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmCustomerGroupConfigItem)(nil)).Elem()
+}
+
+func (o GetOccmCustomerGroupConfigItemOutput) ToGetOccmCustomerGroupConfigItemOutput() GetOccmCustomerGroupConfigItemOutput {
+	return o
+}
+
+func (o GetOccmCustomerGroupConfigItemOutput) ToGetOccmCustomerGroupConfigItemOutputWithContext(ctx context.Context) GetOccmCustomerGroupConfigItemOutput {
+	return o
+}
+
+// The top-level key in the stored customer group configuration, such as key1 or key2.
+func (o GetOccmCustomerGroupConfigItemOutput) Item() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmCustomerGroupConfigItem) string { return v.Item }).(pulumi.StringOutput)
+}
+
+// The complete property object associated with this item in the stored configuration. Property names and nested JSON structures depend on the item. Each value is a string and may contain serialized JSON that clients parse separately. An empty map indicates that no item properties are configured.
+func (o GetOccmCustomerGroupConfigItemOutput) ItemProperties() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetOccmCustomerGroupConfigItem) map[string]string { return v.ItemProperties }).(pulumi.StringMapOutput)
+}
+
+type GetOccmCustomerGroupConfigItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmCustomerGroupConfigItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmCustomerGroupConfigItem)(nil)).Elem()
+}
+
+func (o GetOccmCustomerGroupConfigItemArrayOutput) ToGetOccmCustomerGroupConfigItemArrayOutput() GetOccmCustomerGroupConfigItemArrayOutput {
+	return o
+}
+
+func (o GetOccmCustomerGroupConfigItemArrayOutput) ToGetOccmCustomerGroupConfigItemArrayOutputWithContext(ctx context.Context) GetOccmCustomerGroupConfigItemArrayOutput {
+	return o
+}
+
+func (o GetOccmCustomerGroupConfigItemArrayOutput) Index(i pulumi.IntInput) GetOccmCustomerGroupConfigItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmCustomerGroupConfigItem {
+		return vs[0].([]GetOccmCustomerGroupConfigItem)[vs[1].(int)]
+	}).(GetOccmCustomerGroupConfigItemOutput)
+}
+
 type GetOccmDemandSignalCatalogResourcesFilter struct {
 	// A query parameter to filter the list of demand signal catalog resource based on the resource name.
 	Name   string   `pulumi:"name"`
@@ -10688,7 +6469,7 @@ func (o GetOccmDemandSignalCatalogResourcesFilterArrayOutput) Index(i pulumi.Int
 }
 
 type GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollection struct {
-	// An array of items containing detailed information about a resource's property dependecies.
+	// An array of items containing detailed information about a resource's property dependencies.
 	Items []GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItem `pulumi:"items"`
 }
 
@@ -10704,7 +6485,7 @@ type GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectio
 }
 
 type GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionArgs struct {
-	// An array of items containing detailed information about a resource's property dependecies.
+	// An array of items containing detailed information about a resource's property dependencies.
 	Items GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemArrayInput `pulumi:"items"`
 }
 
@@ -10759,7 +6540,7 @@ func (o GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollec
 	return o
 }
 
-// An array of items containing detailed information about a resource's property dependecies.
+// An array of items containing detailed information about a resource's property dependencies.
 func (o GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionOutput) Items() GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemArrayOutput {
 	return o.ApplyT(func(v GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollection) []GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItem {
 		return v.Items
@@ -11040,7 +6821,7 @@ func (o GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollec
 }
 
 type GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourceProperty struct {
-	// An array of items containing detailed information about a resource's property dependecies.
+	// An array of items containing detailed information about a resource's property dependencies.
 	Items []GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem `pulumi:"items"`
 }
 
@@ -11056,7 +6837,7 @@ type GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectio
 }
 
 type GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArgs struct {
-	// An array of items containing detailed information about a resource's property dependecies.
+	// An array of items containing detailed information about a resource's property dependencies.
 	Items GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayInput `pulumi:"items"`
 }
 
@@ -11111,7 +6892,7 @@ func (o GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollec
 	return o
 }
 
-// An array of items containing detailed information about a resource's property dependecies.
+// An array of items containing detailed information about a resource's property dependencies.
 func (o GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput) Items() GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput {
 	return o.ApplyT(func(v GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourceProperty) []GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItem {
 		return v.Items
@@ -11139,7 +6920,7 @@ func (o GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollec
 }
 
 type GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint struct {
-	// An array of items containing detailed information about a resource's property dependecies.
+	// An array of items containing detailed information about a resource's property dependencies.
 	Items []GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem `pulumi:"items"`
 }
 
@@ -11155,7 +6936,7 @@ type GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectio
 }
 
 type GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArgs struct {
-	// An array of items containing detailed information about a resource's property dependecies.
+	// An array of items containing detailed information about a resource's property dependencies.
 	Items GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayInput `pulumi:"items"`
 }
 
@@ -11210,7 +6991,7 @@ func (o GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollec
 	return o
 }
 
-// An array of items containing detailed information about a resource's property dependecies.
+// An array of items containing detailed information about a resource's property dependencies.
 func (o GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput) Items() GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput {
 	return o.ApplyT(func(v GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraint) []GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItem {
 		return v.Items
@@ -12043,6 +7824,2041 @@ func (o GetOccmDemandSignalDeliveriesOccmDemandSignalDeliveryCollectionItemArray
 	}).(GetOccmDemandSignalDeliveriesOccmDemandSignalDeliveryCollectionItemOutput)
 }
 
+type GetOccmDemandSignalDeliveryFulfillmentsFilter struct {
+	Name   string   `pulumi:"name"`
+	Regex  *bool    `pulumi:"regex"`
+	Values []string `pulumi:"values"`
+}
+
+// GetOccmDemandSignalDeliveryFulfillmentsFilterInput is an input type that accepts GetOccmDemandSignalDeliveryFulfillmentsFilterArgs and GetOccmDemandSignalDeliveryFulfillmentsFilterOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryFulfillmentsFilterInput` via:
+//
+//	GetOccmDemandSignalDeliveryFulfillmentsFilterArgs{...}
+type GetOccmDemandSignalDeliveryFulfillmentsFilterInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryFulfillmentsFilterOutput() GetOccmDemandSignalDeliveryFulfillmentsFilterOutput
+	ToGetOccmDemandSignalDeliveryFulfillmentsFilterOutputWithContext(context.Context) GetOccmDemandSignalDeliveryFulfillmentsFilterOutput
+}
+
+type GetOccmDemandSignalDeliveryFulfillmentsFilterArgs struct {
+	Name   pulumi.StringInput      `pulumi:"name"`
+	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetOccmDemandSignalDeliveryFulfillmentsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryFulfillmentsFilter)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryFulfillmentsFilterArgs) ToGetOccmDemandSignalDeliveryFulfillmentsFilterOutput() GetOccmDemandSignalDeliveryFulfillmentsFilterOutput {
+	return i.ToGetOccmDemandSignalDeliveryFulfillmentsFilterOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryFulfillmentsFilterArgs) ToGetOccmDemandSignalDeliveryFulfillmentsFilterOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryFulfillmentsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryFulfillmentsFilterOutput)
+}
+
+// GetOccmDemandSignalDeliveryFulfillmentsFilterArrayInput is an input type that accepts GetOccmDemandSignalDeliveryFulfillmentsFilterArray and GetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryFulfillmentsFilterArrayInput` via:
+//
+//	GetOccmDemandSignalDeliveryFulfillmentsFilterArray{ GetOccmDemandSignalDeliveryFulfillmentsFilterArgs{...} }
+type GetOccmDemandSignalDeliveryFulfillmentsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput() GetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput
+	ToGetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutputWithContext(context.Context) GetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput
+}
+
+type GetOccmDemandSignalDeliveryFulfillmentsFilterArray []GetOccmDemandSignalDeliveryFulfillmentsFilterInput
+
+func (GetOccmDemandSignalDeliveryFulfillmentsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryFulfillmentsFilter)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryFulfillmentsFilterArray) ToGetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput() GetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput {
+	return i.ToGetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryFulfillmentsFilterArray) ToGetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryFulfillmentsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryFulfillmentsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryFulfillmentsFilter)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsFilterOutput) ToGetOccmDemandSignalDeliveryFulfillmentsFilterOutput() GetOccmDemandSignalDeliveryFulfillmentsFilterOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsFilterOutput) ToGetOccmDemandSignalDeliveryFulfillmentsFilterOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryFulfillmentsFilterOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsFilterOutput) Regex() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryFulfillmentsFilter)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput) ToGetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput() GetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput) ToGetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalDeliveryFulfillmentsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalDeliveryFulfillmentsFilter {
+		return vs[0].([]GetOccmDemandSignalDeliveryFulfillmentsFilter)[vs[1].(int)]
+	}).(GetOccmDemandSignalDeliveryFulfillmentsFilterOutput)
+}
+
+type GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollection struct {
+	Items []GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem `pulumi:"items"`
+}
+
+// GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionInput is an input type that accepts GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArgs and GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionInput` via:
+//
+//	GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArgs{...}
+type GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput() GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput
+	ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutputWithContext(context.Context) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput
+}
+
+type GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArgs struct {
+	Items GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayInput `pulumi:"items"`
+}
+
+func (GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollection)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArgs) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput() GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput {
+	return i.ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArgs) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput)
+}
+
+// GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayInput is an input type that accepts GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArray and GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayInput` via:
+//
+//	GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArray{ GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArgs{...} }
+type GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput() GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput
+	ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutputWithContext(context.Context) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput
+}
+
+type GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArray []GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionInput
+
+func (GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollection)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArray) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput() GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput {
+	return i.ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArray) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollection)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput() GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput) Items() GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollection) []GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem {
+		return v.Items
+	}).(GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollection)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput() GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollection {
+		return vs[0].([]GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollection)[vs[1].(int)]
+	}).(GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput)
+}
+
+type GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem struct {
+	// The owning compartment or tenancy OCID. Required unless occmDemandSignalDeliveryId is supplied. For an ID-only lookup, resolve and authorize the saved owning compartment internally using DELIVERY_INSPECT; the caller does not need DELIVERY_READ. Other filters do not replace this scope requirement. When both parameters are supplied, the resource must belong to this compartment.
+	CompartmentId string `pulumi:"compartmentId"`
+	// Quantity actually made available in holding after the corresponding delivery's current Oracle Cloud Infrastructure committed date (timeDelivered). Use the latest persisted date, including revisions; rescheduling can change whether an existing arrival is delayed. Compare each distinct arrival quantity with its own delivery commitment before aggregating; availability exactly at the committed time is on time. An item sums this quantity across its deliveries. Capacity that has not arrived is not included. Later production supply does not remove an arrival from this calculation, so this value may overlap suppliedQuantity or exceed remainingQuantity. Return null when the arrival or current commitment facts needed for an exact total are unavailable.
+	DelayedQuantity string `pulumi:"delayedQuantity"`
+	// The OCID of the exact demand signal delivery version selected by this summary.
+	DemandSignalDeliveryId string `pulumi:"demandSignalDeliveryId"`
+	// The OCID of the demand signal owning the selected resource.
+	DemandSignalId string `pulumi:"demandSignalId"`
+	// The OCID of the exact parent demand signal item version.
+	DemandSignalItemId string `pulumi:"demandSignalItemId"`
+	// Oracle Cloud Infrastructure committed quantity for the selected scope. For an item, sum acceptedQuantity across its exact version's schedules whose stored business state is ACCEPTED or DELIVERED. Do not include internal SUBMITTED or IN_REVIEW schedules merely because their public state projects as ACCEPTED. For a delivery, its acceptedQuantity contributes only while its stored business state is ACCEPTED or DELIVERED; otherwise its committed contribution is zero. This is not the original demand quantity.
+	OciCommittedQuantity string `pulumi:"ociCommittedQuantity"`
+	// Oracle Cloud Infrastructure committed quantity whose current delivery commitment date (timeDelivered) has passed and which has not yet been made available in holding. Use the latest persisted date, including revisions; rescheduling into the future can reduce or clear this quantity. Calculate per delivery and sum for an item. Use cumulative distinct holding arrivals, not current holding balance: capacity already supplied to production must not become overdue again merely because it left holding. Unlike delayedQuantity, this measures capacity still awaiting holding availability. Return null when the required attribution, arrival history or current commitment date is unknown.
+	OverdueQuantity string `pulumi:"overdueQuantity"`
+	// Outstanding unsupplied quantity covered by customer or automatic movement, including expired holding awaiting automatic movement even before an instruction is recorded. Count expired holding already covered by an outstanding instruction only once. Item totals include instructions awaiting CCMS acceptance; partially supplied instructions contribute only their outstanding quantity. Delivery totals require CCMS attribution. Return null when missing facts or unresolved attribution prevent an exact total; do not present a partial attributed total as complete. Attribution transfers existing protection and must not add or release the same quantity a second time.
+	PendingSupplyQuantity string `pulumi:"pendingSupplyQuantity"`
+	// ociCommittedQuantity minus suppliedQuantity for the selected scope. Return null when suppliedQuantity is unknown. Includes pending supply and capacity not currently requestable, so it need not equal pendingSupplyQuantity plus requestableQuantity. Never clamp an inconsistent negative result to zero.
+	RemainingQuantity string `pulumi:"remainingQuantity"`
+	// Eligible holding quantity available for a new item-level movement request after accounting for saved protected claims and eligibility cutoffs without double counting. An item's value includes claims awaiting CCMS attribution and is not a sum of only the known delivery values. A delivery's value is informational and does not permit a schedule-level customer action. Return null when unresolved item claims or unavailable facts prevent the exact delivery quantity from being known. Eligibility is revalidated atomically when an item movement instruction is submitted.
+	RequestableQuantity string `pulumi:"requestableQuantity"`
+	// Filter by the current fulfillment status. Unknown status matches only when this filter is omitted.
+	Status string `pulumi:"status"`
+	// Quantity confirmed supplied to production for the selected scope. Count each confirmed supply once and only after the complete associated resource set has been stored and validated. Item totals cover the exact item version; delivery totals include only supply attributed to that schedule. Return null when confirmed supply is unavailable; a legacy DELIVERED label alone does not establish this quantity.
+	SuppliedQuantity string `pulumi:"suppliedQuantity"`
+	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags map[string]string `pulumi:"systemTags"`
+}
+
+// GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemInput is an input type that accepts GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArgs and GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemInput` via:
+//
+//	GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArgs{...}
+type GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput() GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput
+	ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutputWithContext(context.Context) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput
+}
+
+type GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArgs struct {
+	// The owning compartment or tenancy OCID. Required unless occmDemandSignalDeliveryId is supplied. For an ID-only lookup, resolve and authorize the saved owning compartment internally using DELIVERY_INSPECT; the caller does not need DELIVERY_READ. Other filters do not replace this scope requirement. When both parameters are supplied, the resource must belong to this compartment.
+	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
+	// Quantity actually made available in holding after the corresponding delivery's current Oracle Cloud Infrastructure committed date (timeDelivered). Use the latest persisted date, including revisions; rescheduling can change whether an existing arrival is delayed. Compare each distinct arrival quantity with its own delivery commitment before aggregating; availability exactly at the committed time is on time. An item sums this quantity across its deliveries. Capacity that has not arrived is not included. Later production supply does not remove an arrival from this calculation, so this value may overlap suppliedQuantity or exceed remainingQuantity. Return null when the arrival or current commitment facts needed for an exact total are unavailable.
+	DelayedQuantity pulumi.StringInput `pulumi:"delayedQuantity"`
+	// The OCID of the exact demand signal delivery version selected by this summary.
+	DemandSignalDeliveryId pulumi.StringInput `pulumi:"demandSignalDeliveryId"`
+	// The OCID of the demand signal owning the selected resource.
+	DemandSignalId pulumi.StringInput `pulumi:"demandSignalId"`
+	// The OCID of the exact parent demand signal item version.
+	DemandSignalItemId pulumi.StringInput `pulumi:"demandSignalItemId"`
+	// Oracle Cloud Infrastructure committed quantity for the selected scope. For an item, sum acceptedQuantity across its exact version's schedules whose stored business state is ACCEPTED or DELIVERED. Do not include internal SUBMITTED or IN_REVIEW schedules merely because their public state projects as ACCEPTED. For a delivery, its acceptedQuantity contributes only while its stored business state is ACCEPTED or DELIVERED; otherwise its committed contribution is zero. This is not the original demand quantity.
+	OciCommittedQuantity pulumi.StringInput `pulumi:"ociCommittedQuantity"`
+	// Oracle Cloud Infrastructure committed quantity whose current delivery commitment date (timeDelivered) has passed and which has not yet been made available in holding. Use the latest persisted date, including revisions; rescheduling into the future can reduce or clear this quantity. Calculate per delivery and sum for an item. Use cumulative distinct holding arrivals, not current holding balance: capacity already supplied to production must not become overdue again merely because it left holding. Unlike delayedQuantity, this measures capacity still awaiting holding availability. Return null when the required attribution, arrival history or current commitment date is unknown.
+	OverdueQuantity pulumi.StringInput `pulumi:"overdueQuantity"`
+	// Outstanding unsupplied quantity covered by customer or automatic movement, including expired holding awaiting automatic movement even before an instruction is recorded. Count expired holding already covered by an outstanding instruction only once. Item totals include instructions awaiting CCMS acceptance; partially supplied instructions contribute only their outstanding quantity. Delivery totals require CCMS attribution. Return null when missing facts or unresolved attribution prevent an exact total; do not present a partial attributed total as complete. Attribution transfers existing protection and must not add or release the same quantity a second time.
+	PendingSupplyQuantity pulumi.StringInput `pulumi:"pendingSupplyQuantity"`
+	// ociCommittedQuantity minus suppliedQuantity for the selected scope. Return null when suppliedQuantity is unknown. Includes pending supply and capacity not currently requestable, so it need not equal pendingSupplyQuantity plus requestableQuantity. Never clamp an inconsistent negative result to zero.
+	RemainingQuantity pulumi.StringInput `pulumi:"remainingQuantity"`
+	// Eligible holding quantity available for a new item-level movement request after accounting for saved protected claims and eligibility cutoffs without double counting. An item's value includes claims awaiting CCMS attribution and is not a sum of only the known delivery values. A delivery's value is informational and does not permit a schedule-level customer action. Return null when unresolved item claims or unavailable facts prevent the exact delivery quantity from being known. Eligibility is revalidated atomically when an item movement instruction is submitted.
+	RequestableQuantity pulumi.StringInput `pulumi:"requestableQuantity"`
+	// Filter by the current fulfillment status. Unknown status matches only when this filter is omitted.
+	Status pulumi.StringInput `pulumi:"status"`
+	// Quantity confirmed supplied to production for the selected scope. Count each confirmed supply once and only after the complete associated resource set has been stored and validated. Item totals cover the exact item version; delivery totals include only supply attributed to that schedule. Return null when confirmed supply is unavailable; a legacy DELIVERED label alone does not establish this quantity.
+	SuppliedQuantity pulumi.StringInput `pulumi:"suppliedQuantity"`
+	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags pulumi.StringMapInput `pulumi:"systemTags"`
+}
+
+func (GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArgs) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput() GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput {
+	return i.ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArgs) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput)
+}
+
+// GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayInput is an input type that accepts GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArray and GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayInput` via:
+//
+//	GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArray{ GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArgs{...} }
+type GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput() GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput
+	ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutputWithContext(context.Context) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput
+}
+
+type GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArray []GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemInput
+
+func (GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArray) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput() GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput {
+	return i.ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArray) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput() GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput {
+	return o
+}
+
+// The owning compartment or tenancy OCID. Required unless occmDemandSignalDeliveryId is supplied. For an ID-only lookup, resolve and authorize the saved owning compartment internally using DELIVERY_INSPECT; the caller does not need DELIVERY_READ. Other filters do not replace this scope requirement. When both parameters are supplied, the resource must belong to this compartment.
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) CompartmentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem) string {
+		return v.CompartmentId
+	}).(pulumi.StringOutput)
+}
+
+// Quantity actually made available in holding after the corresponding delivery's current Oracle Cloud Infrastructure committed date (timeDelivered). Use the latest persisted date, including revisions; rescheduling can change whether an existing arrival is delayed. Compare each distinct arrival quantity with its own delivery commitment before aggregating; availability exactly at the committed time is on time. An item sums this quantity across its deliveries. Capacity that has not arrived is not included. Later production supply does not remove an arrival from this calculation, so this value may overlap suppliedQuantity or exceed remainingQuantity. Return null when the arrival or current commitment facts needed for an exact total are unavailable.
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) DelayedQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem) string {
+		return v.DelayedQuantity
+	}).(pulumi.StringOutput)
+}
+
+// The OCID of the exact demand signal delivery version selected by this summary.
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) DemandSignalDeliveryId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem) string {
+		return v.DemandSignalDeliveryId
+	}).(pulumi.StringOutput)
+}
+
+// The OCID of the demand signal owning the selected resource.
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) DemandSignalId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem) string {
+		return v.DemandSignalId
+	}).(pulumi.StringOutput)
+}
+
+// The OCID of the exact parent demand signal item version.
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) DemandSignalItemId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem) string {
+		return v.DemandSignalItemId
+	}).(pulumi.StringOutput)
+}
+
+// Oracle Cloud Infrastructure committed quantity for the selected scope. For an item, sum acceptedQuantity across its exact version's schedules whose stored business state is ACCEPTED or DELIVERED. Do not include internal SUBMITTED or IN_REVIEW schedules merely because their public state projects as ACCEPTED. For a delivery, its acceptedQuantity contributes only while its stored business state is ACCEPTED or DELIVERED; otherwise its committed contribution is zero. This is not the original demand quantity.
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) OciCommittedQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem) string {
+		return v.OciCommittedQuantity
+	}).(pulumi.StringOutput)
+}
+
+// Oracle Cloud Infrastructure committed quantity whose current delivery commitment date (timeDelivered) has passed and which has not yet been made available in holding. Use the latest persisted date, including revisions; rescheduling into the future can reduce or clear this quantity. Calculate per delivery and sum for an item. Use cumulative distinct holding arrivals, not current holding balance: capacity already supplied to production must not become overdue again merely because it left holding. Unlike delayedQuantity, this measures capacity still awaiting holding availability. Return null when the required attribution, arrival history or current commitment date is unknown.
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) OverdueQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem) string {
+		return v.OverdueQuantity
+	}).(pulumi.StringOutput)
+}
+
+// Outstanding unsupplied quantity covered by customer or automatic movement, including expired holding awaiting automatic movement even before an instruction is recorded. Count expired holding already covered by an outstanding instruction only once. Item totals include instructions awaiting CCMS acceptance; partially supplied instructions contribute only their outstanding quantity. Delivery totals require CCMS attribution. Return null when missing facts or unresolved attribution prevent an exact total; do not present a partial attributed total as complete. Attribution transfers existing protection and must not add or release the same quantity a second time.
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) PendingSupplyQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem) string {
+		return v.PendingSupplyQuantity
+	}).(pulumi.StringOutput)
+}
+
+// ociCommittedQuantity minus suppliedQuantity for the selected scope. Return null when suppliedQuantity is unknown. Includes pending supply and capacity not currently requestable, so it need not equal pendingSupplyQuantity plus requestableQuantity. Never clamp an inconsistent negative result to zero.
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) RemainingQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem) string {
+		return v.RemainingQuantity
+	}).(pulumi.StringOutput)
+}
+
+// Eligible holding quantity available for a new item-level movement request after accounting for saved protected claims and eligibility cutoffs without double counting. An item's value includes claims awaiting CCMS attribution and is not a sum of only the known delivery values. A delivery's value is informational and does not permit a schedule-level customer action. Return null when unresolved item claims or unavailable facts prevent the exact delivery quantity from being known. Eligibility is revalidated atomically when an item movement instruction is submitted.
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) RequestableQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem) string {
+		return v.RequestableQuantity
+	}).(pulumi.StringOutput)
+}
+
+// Filter by the current fulfillment status. Unknown status matches only when this filter is omitted.
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem) string {
+		return v.Status
+	}).(pulumi.StringOutput)
+}
+
+// Quantity confirmed supplied to production for the selected scope. Count each confirmed supply once and only after the complete associated resource set has been stored and validated. Item totals cover the exact item version; delivery totals include only supply attributed to that schedule. Return null when confirmed supply is unavailable; a legacy DELIVERED label alone does not establish this quantity.
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) SuppliedQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem) string {
+		return v.SuppliedQuantity
+	}).(pulumi.StringOutput)
+}
+
+// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput) SystemTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem) map[string]string {
+		return v.SystemTags
+	}).(pulumi.StringMapOutput)
+}
+
+type GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput() GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput) ToGetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem {
+		return vs[0].([]GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItem)[vs[1].(int)]
+	}).(GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput)
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilter struct {
+	Name   string   `pulumi:"name"`
+	Regex  *bool    `pulumi:"regex"`
+	Values []string `pulumi:"values"`
+}
+
+// GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterInput is an input type that accepts GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArgs and GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterInput` via:
+//
+//	GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArgs{...}
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutputWithContext(context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArgs struct {
+	Name   pulumi.StringInput      `pulumi:"name"`
+	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilter)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArgs) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput {
+	return i.ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArgs) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput)
+}
+
+// GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayInput is an input type that accepts GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArray and GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayInput` via:
+//
+//	GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArray{ GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArgs{...} }
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutputWithContext(context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArray []GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterInput
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilter)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArray) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput {
+	return i.ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArray) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilter)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput) Regex() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilter)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilter {
+		return vs[0].([]GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilter)[vs[1].(int)]
+	}).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput)
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollection struct {
+	// The matching records in this page.
+	Items []GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem `pulumi:"items"`
+}
+
+// GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionInput is an input type that accepts GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArgs and GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionInput` via:
+//
+//	GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArgs{...}
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutputWithContext(context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArgs struct {
+	// The matching records in this page.
+	Items GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayInput `pulumi:"items"`
+}
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollection)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArgs) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput {
+	return i.ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArgs) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput)
+}
+
+// GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayInput is an input type that accepts GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArray and GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayInput` via:
+//
+//	GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArray{ GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArgs{...} }
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutputWithContext(context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArray []GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionInput
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollection)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArray) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput {
+	return i.ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArray) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollection)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput {
+	return o
+}
+
+// The matching records in this page.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput) Items() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollection) []GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem {
+		return v.Items
+	}).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollection)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollection {
+		return vs[0].([]GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollection)[vs[1].(int)]
+	}).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput)
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem struct {
+	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+	CompartmentId string `pulumi:"compartmentId"`
+	// Read-only labels projected from the authorized, pinned demand and item. Named optional fields may be added.
+	Contexts []GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContext `pulumi:"contexts"`
+	// The demand signal delivery OCID associated with the reported holding entry.
+	DemandSignalDeliveryId string `pulumi:"demandSignalDeliveryId"`
+	// The exact demand signal OCID.
+	DemandSignalId string `pulumi:"demandSignalId"`
+	// The exact demand signal item OCID.
+	DemandSignalItemId string `pulumi:"demandSignalItemId"`
+	// Complete elapsed UTC days between max(timeOciCommitted, timeAvailable) and the stored timeExpires. Discard partial days. Return null when an input is unknown or expiry precedes the later input. This field does not recalculate or change the stored expiry.
+	ExpiryIntervalInDays string `pulumi:"expiryIntervalInDays"`
+	// Effective physical quantity in this entry, including capacity covered by pending movement requests. When a split creates an accepted child, deduct that child's whole portion from the original's latest reported balance while movement is pending. The accepted child has a separate holding entry. After its final update reports the original's reduced balance, stop deducting the completed child and exclude its entry. Never subtract the same portion twice or write inferred balances on read. Saving a movement request alone does not reduce holding. The fulfillment requestableQuantity determines how much more the customer can request; this entry's quantity is not an action limit.
+	HoldingQuantity string `pulumi:"holdingQuantity"`
+	// Authoritative reported capacity location. Return unknown location attributes as JSON null.
+	SourceLocations []GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocation `pulumi:"sourceLocations"`
+	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags map[string]string `pulumi:"systemTags"`
+	// PARTNER_ALLOCATION_CREATION_TIME, the authoritative date and time capacity first became physically available in this holding entry, in RFC 3339 format. Quantity reductions, newer snapshots and retries do not reset this time. Preserve actual arrival history for any later additions. This field is always present and non-null. Missing saved physical availability is an internal data error; the API returns 500 rather than substituting another timestamp. Do not infer it from SDS record creation, receipt time or partner snapshot version.
+	TimeAvailable string `pulumi:"timeAvailable"`
+	// The stored OCCM_PARTNER_ALLOCATION.TIME_EXPIRES, returned directly in UTC without recomputing a deadline. Expired entries remain visible while holdingQuantity is positive. Return null when the stored expiry is unknown.
+	TimeExpires string `pulumi:"timeExpires"`
+	// The latest saved timeDelivered of the associated Kiev delivery, rendered in UTC. Return null when missing or invalid. A saved date-only value is interpreted at UTC midnight.
+	TimeOciCommitted string `pulumi:"timeOciCommitted"`
+	// The reported PARTNER_ALLOCATION_UPDATE_TIME, separate from database audit UPDATED_AT. Return null when unknown. Equivalent reads do not modify this value.
+	TimeUpdated string `pulumi:"timeUpdated"`
+}
+
+// GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemInput is an input type that accepts GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArgs and GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemInput` via:
+//
+//	GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArgs{...}
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutputWithContext(context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArgs struct {
+	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
+	// Read-only labels projected from the authorized, pinned demand and item. Named optional fields may be added.
+	Contexts GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayInput `pulumi:"contexts"`
+	// The demand signal delivery OCID associated with the reported holding entry.
+	DemandSignalDeliveryId pulumi.StringInput `pulumi:"demandSignalDeliveryId"`
+	// The exact demand signal OCID.
+	DemandSignalId pulumi.StringInput `pulumi:"demandSignalId"`
+	// The exact demand signal item OCID.
+	DemandSignalItemId pulumi.StringInput `pulumi:"demandSignalItemId"`
+	// Complete elapsed UTC days between max(timeOciCommitted, timeAvailable) and the stored timeExpires. Discard partial days. Return null when an input is unknown or expiry precedes the later input. This field does not recalculate or change the stored expiry.
+	ExpiryIntervalInDays pulumi.StringInput `pulumi:"expiryIntervalInDays"`
+	// Effective physical quantity in this entry, including capacity covered by pending movement requests. When a split creates an accepted child, deduct that child's whole portion from the original's latest reported balance while movement is pending. The accepted child has a separate holding entry. After its final update reports the original's reduced balance, stop deducting the completed child and exclude its entry. Never subtract the same portion twice or write inferred balances on read. Saving a movement request alone does not reduce holding. The fulfillment requestableQuantity determines how much more the customer can request; this entry's quantity is not an action limit.
+	HoldingQuantity pulumi.StringInput `pulumi:"holdingQuantity"`
+	// Authoritative reported capacity location. Return unknown location attributes as JSON null.
+	SourceLocations GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayInput `pulumi:"sourceLocations"`
+	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags pulumi.StringMapInput `pulumi:"systemTags"`
+	// PARTNER_ALLOCATION_CREATION_TIME, the authoritative date and time capacity first became physically available in this holding entry, in RFC 3339 format. Quantity reductions, newer snapshots and retries do not reset this time. Preserve actual arrival history for any later additions. This field is always present and non-null. Missing saved physical availability is an internal data error; the API returns 500 rather than substituting another timestamp. Do not infer it from SDS record creation, receipt time or partner snapshot version.
+	TimeAvailable pulumi.StringInput `pulumi:"timeAvailable"`
+	// The stored OCCM_PARTNER_ALLOCATION.TIME_EXPIRES, returned directly in UTC without recomputing a deadline. Expired entries remain visible while holdingQuantity is positive. Return null when the stored expiry is unknown.
+	TimeExpires pulumi.StringInput `pulumi:"timeExpires"`
+	// The latest saved timeDelivered of the associated Kiev delivery, rendered in UTC. Return null when missing or invalid. A saved date-only value is interpreted at UTC midnight.
+	TimeOciCommitted pulumi.StringInput `pulumi:"timeOciCommitted"`
+	// The reported PARTNER_ALLOCATION_UPDATE_TIME, separate from database audit UPDATED_AT. Return null when unknown. Equivalent reads do not modify this value.
+	TimeUpdated pulumi.StringInput `pulumi:"timeUpdated"`
+}
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArgs) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput {
+	return i.ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArgs) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput)
+}
+
+// GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayInput is an input type that accepts GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArray and GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayInput` via:
+//
+//	GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArray{ GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArgs{...} }
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutputWithContext(context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArray []GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemInput
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArray) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput {
+	return i.ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArray) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput {
+	return o
+}
+
+// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) CompartmentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem) string {
+		return v.CompartmentId
+	}).(pulumi.StringOutput)
+}
+
+// Read-only labels projected from the authorized, pinned demand and item. Named optional fields may be added.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) Contexts() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem) []GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContext {
+		return v.Contexts
+	}).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput)
+}
+
+// The demand signal delivery OCID associated with the reported holding entry.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) DemandSignalDeliveryId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem) string {
+		return v.DemandSignalDeliveryId
+	}).(pulumi.StringOutput)
+}
+
+// The exact demand signal OCID.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) DemandSignalId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem) string {
+		return v.DemandSignalId
+	}).(pulumi.StringOutput)
+}
+
+// The exact demand signal item OCID.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) DemandSignalItemId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem) string {
+		return v.DemandSignalItemId
+	}).(pulumi.StringOutput)
+}
+
+// Complete elapsed UTC days between max(timeOciCommitted, timeAvailable) and the stored timeExpires. Discard partial days. Return null when an input is unknown or expiry precedes the later input. This field does not recalculate or change the stored expiry.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) ExpiryIntervalInDays() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem) string {
+		return v.ExpiryIntervalInDays
+	}).(pulumi.StringOutput)
+}
+
+// Effective physical quantity in this entry, including capacity covered by pending movement requests. When a split creates an accepted child, deduct that child's whole portion from the original's latest reported balance while movement is pending. The accepted child has a separate holding entry. After its final update reports the original's reduced balance, stop deducting the completed child and exclude its entry. Never subtract the same portion twice or write inferred balances on read. Saving a movement request alone does not reduce holding. The fulfillment requestableQuantity determines how much more the customer can request; this entry's quantity is not an action limit.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) HoldingQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem) string {
+		return v.HoldingQuantity
+	}).(pulumi.StringOutput)
+}
+
+// Authoritative reported capacity location. Return unknown location attributes as JSON null.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) SourceLocations() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem) []GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocation {
+		return v.SourceLocations
+	}).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput)
+}
+
+// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) SystemTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem) map[string]string {
+		return v.SystemTags
+	}).(pulumi.StringMapOutput)
+}
+
+// PARTNER_ALLOCATION_CREATION_TIME, the authoritative date and time capacity first became physically available in this holding entry, in RFC 3339 format. Quantity reductions, newer snapshots and retries do not reset this time. Preserve actual arrival history for any later additions. This field is always present and non-null. Missing saved physical availability is an internal data error; the API returns 500 rather than substituting another timestamp. Do not infer it from SDS record creation, receipt time or partner snapshot version.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) TimeAvailable() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem) string {
+		return v.TimeAvailable
+	}).(pulumi.StringOutput)
+}
+
+// The stored OCCM_PARTNER_ALLOCATION.TIME_EXPIRES, returned directly in UTC without recomputing a deadline. Expired entries remain visible while holdingQuantity is positive. Return null when the stored expiry is unknown.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) TimeExpires() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem) string {
+		return v.TimeExpires
+	}).(pulumi.StringOutput)
+}
+
+// The latest saved timeDelivered of the associated Kiev delivery, rendered in UTC. Return null when missing or invalid. A saved date-only value is interpreted at UTC midnight.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) TimeOciCommitted() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem) string {
+		return v.TimeOciCommitted
+	}).(pulumi.StringOutput)
+}
+
+// The reported PARTNER_ALLOCATION_UPDATE_TIME, separate from database audit UPDATED_AT. Return null when unknown. Equivalent reads do not modify this value.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput) TimeUpdated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem) string {
+		return v.TimeUpdated
+	}).(pulumi.StringOutput)
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem {
+		return vs[0].([]GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItem)[vs[1].(int)]
+	}).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput)
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContext struct {
+	// The display name of the demand signal.
+	DemandDisplayName string `pulumi:"demandDisplayName"`
+	// The service namespace of the demand signal item.
+	DemandSignalNamespace string `pulumi:"demandSignalNamespace"`
+	// The name of the requested resource.
+	ResourceName string `pulumi:"resourceName"`
+}
+
+// GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextInput is an input type that accepts GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArgs and GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextInput` via:
+//
+//	GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArgs{...}
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutputWithContext(context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArgs struct {
+	// The display name of the demand signal.
+	DemandDisplayName pulumi.StringInput `pulumi:"demandDisplayName"`
+	// The service namespace of the demand signal item.
+	DemandSignalNamespace pulumi.StringInput `pulumi:"demandSignalNamespace"`
+	// The name of the requested resource.
+	ResourceName pulumi.StringInput `pulumi:"resourceName"`
+}
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContext)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArgs) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput {
+	return i.ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArgs) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput)
+}
+
+// GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayInput is an input type that accepts GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArray and GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayInput` via:
+//
+//	GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArray{ GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArgs{...} }
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutputWithContext(context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArray []GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextInput
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContext)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArray) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput {
+	return i.ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArray) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContext)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput {
+	return o
+}
+
+// The display name of the demand signal.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput) DemandDisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContext) string {
+		return v.DemandDisplayName
+	}).(pulumi.StringOutput)
+}
+
+// The service namespace of the demand signal item.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput) DemandSignalNamespace() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContext) string {
+		return v.DemandSignalNamespace
+	}).(pulumi.StringOutput)
+}
+
+// The name of the requested resource.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput) ResourceName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContext) string {
+		return v.ResourceName
+	}).(pulumi.StringOutput)
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContext)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContext {
+		return vs[0].([]GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContext)[vs[1].(int)]
+	}).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput)
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocation struct {
+	// The logical availability domain visible to the caller.
+	AvailabilityDomain string `pulumi:"availabilityDomain"`
+	// The Oracle Cloud Infrastructure region.
+	Region string `pulumi:"region"`
+}
+
+// GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationInput is an input type that accepts GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArgs and GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationInput` via:
+//
+//	GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArgs{...}
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutputWithContext(context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArgs struct {
+	// The logical availability domain visible to the caller.
+	AvailabilityDomain pulumi.StringInput `pulumi:"availabilityDomain"`
+	// The Oracle Cloud Infrastructure region.
+	Region pulumi.StringInput `pulumi:"region"`
+}
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocation)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArgs) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput {
+	return i.ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArgs) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput)
+}
+
+// GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayInput is an input type that accepts GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArray and GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayInput` via:
+//
+//	GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArray{ GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArgs{...} }
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput
+	ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutputWithContext(context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArray []GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationInput
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocation)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArray) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput {
+	return i.ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArray) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocation)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput {
+	return o
+}
+
+// The logical availability domain visible to the caller.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput) AvailabilityDomain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocation) string {
+		return v.AvailabilityDomain
+	}).(pulumi.StringOutput)
+}
+
+// The Oracle Cloud Infrastructure region.
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocation) string {
+		return v.Region
+	}).(pulumi.StringOutput)
+}
+
+type GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocation)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput() GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput) ToGetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocation {
+		return vs[0].([]GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocation)[vs[1].(int)]
+	}).(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput)
+}
+
+type GetOccmDemandSignalDeliveryResourcesFilter struct {
+	Name   string   `pulumi:"name"`
+	Regex  *bool    `pulumi:"regex"`
+	Values []string `pulumi:"values"`
+}
+
+// GetOccmDemandSignalDeliveryResourcesFilterInput is an input type that accepts GetOccmDemandSignalDeliveryResourcesFilterArgs and GetOccmDemandSignalDeliveryResourcesFilterOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryResourcesFilterInput` via:
+//
+//	GetOccmDemandSignalDeliveryResourcesFilterArgs{...}
+type GetOccmDemandSignalDeliveryResourcesFilterInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryResourcesFilterOutput() GetOccmDemandSignalDeliveryResourcesFilterOutput
+	ToGetOccmDemandSignalDeliveryResourcesFilterOutputWithContext(context.Context) GetOccmDemandSignalDeliveryResourcesFilterOutput
+}
+
+type GetOccmDemandSignalDeliveryResourcesFilterArgs struct {
+	Name   pulumi.StringInput      `pulumi:"name"`
+	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetOccmDemandSignalDeliveryResourcesFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesFilter)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesFilterArgs) ToGetOccmDemandSignalDeliveryResourcesFilterOutput() GetOccmDemandSignalDeliveryResourcesFilterOutput {
+	return i.ToGetOccmDemandSignalDeliveryResourcesFilterOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesFilterArgs) ToGetOccmDemandSignalDeliveryResourcesFilterOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryResourcesFilterOutput)
+}
+
+// GetOccmDemandSignalDeliveryResourcesFilterArrayInput is an input type that accepts GetOccmDemandSignalDeliveryResourcesFilterArray and GetOccmDemandSignalDeliveryResourcesFilterArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryResourcesFilterArrayInput` via:
+//
+//	GetOccmDemandSignalDeliveryResourcesFilterArray{ GetOccmDemandSignalDeliveryResourcesFilterArgs{...} }
+type GetOccmDemandSignalDeliveryResourcesFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryResourcesFilterArrayOutput() GetOccmDemandSignalDeliveryResourcesFilterArrayOutput
+	ToGetOccmDemandSignalDeliveryResourcesFilterArrayOutputWithContext(context.Context) GetOccmDemandSignalDeliveryResourcesFilterArrayOutput
+}
+
+type GetOccmDemandSignalDeliveryResourcesFilterArray []GetOccmDemandSignalDeliveryResourcesFilterInput
+
+func (GetOccmDemandSignalDeliveryResourcesFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryResourcesFilter)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesFilterArray) ToGetOccmDemandSignalDeliveryResourcesFilterArrayOutput() GetOccmDemandSignalDeliveryResourcesFilterArrayOutput {
+	return i.ToGetOccmDemandSignalDeliveryResourcesFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesFilterArray) ToGetOccmDemandSignalDeliveryResourcesFilterArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryResourcesFilterArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryResourcesFilterOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryResourcesFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesFilter)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesFilterOutput) ToGetOccmDemandSignalDeliveryResourcesFilterOutput() GetOccmDemandSignalDeliveryResourcesFilterOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesFilterOutput) ToGetOccmDemandSignalDeliveryResourcesFilterOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesFilterOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesFilterOutput) Regex() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryResourcesFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryResourcesFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryResourcesFilter)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesFilterArrayOutput) ToGetOccmDemandSignalDeliveryResourcesFilterArrayOutput() GetOccmDemandSignalDeliveryResourcesFilterArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesFilterArrayOutput) ToGetOccmDemandSignalDeliveryResourcesFilterArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesFilterArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesFilterArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalDeliveryResourcesFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalDeliveryResourcesFilter {
+		return vs[0].([]GetOccmDemandSignalDeliveryResourcesFilter)[vs[1].(int)]
+	}).(GetOccmDemandSignalDeliveryResourcesFilterOutput)
+}
+
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollection struct {
+	// The matching records in this page.
+	Items []GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem `pulumi:"items"`
+}
+
+// GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionInput is an input type that accepts GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArgs and GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionInput` via:
+//
+//	GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArgs{...}
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput
+	ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutputWithContext(context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput
+}
+
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArgs struct {
+	// The matching records in this page.
+	Items GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayInput `pulumi:"items"`
+}
+
+func (GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollection)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArgs) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput {
+	return i.ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArgs) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput)
+}
+
+// GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayInput is an input type that accepts GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArray and GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayInput` via:
+//
+//	GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArray{ GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArgs{...} }
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput
+	ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutputWithContext(context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput
+}
+
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArray []GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionInput
+
+func (GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollection)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArray) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput {
+	return i.ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArray) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollection)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput {
+	return o
+}
+
+// The matching records in this page.
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput) Items() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollection) []GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem {
+		return v.Items
+	}).(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollection)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollection {
+		return vs[0].([]GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollection)[vs[1].(int)]
+	}).(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput)
+}
+
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem struct {
+	// Filter by the exact customer-visible availability domain of the supplied resource.
+	AvailabilityDomain string `pulumi:"availabilityDomain"`
+	// Filter by the saved capacity movement request identifier.
+	CapacityMoveRequestId string `pulumi:"capacityMoveRequestId"`
+	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+	CompartmentId string `pulumi:"compartmentId"`
+	// The demand signal delivery OCID attributed by the confirmed supply.
+	DemandSignalDeliveryId string `pulumi:"demandSignalDeliveryId"`
+	// The exact demand signal OCID fulfilled by this resource.
+	DemandSignalId string `pulumi:"demandSignalId"`
+	// The exact demand signal item OCID fulfilled by this resource.
+	DemandSignalItemId string `pulumi:"demandSignalItemId"`
+	// Filter by the exact region where the resource became available to the customer.
+	Region string `pulumi:"region"`
+	// The capacity allocation identifier and quantity associated with the confirmed delivery.
+	ResourceProperties []GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourceProperty `pulumi:"resourceProperties"`
+	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags map[string]string `pulumi:"systemTags"`
+	// The authoritative date and time the resource became available for use by the customer, in RFC 3339 UTC format. Read DELIVERY_HANDOVER_TIME, which is actual resource availability. Never substitute notification or record receipt time. Missing saved supply time is an internal data error; the API returns 500 rather than substituting another timestamp.
+	TimeSupplied string `pulumi:"timeSupplied"`
+}
+
+// GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemInput is an input type that accepts GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArgs and GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemInput` via:
+//
+//	GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArgs{...}
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput
+	ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutputWithContext(context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput
+}
+
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArgs struct {
+	// Filter by the exact customer-visible availability domain of the supplied resource.
+	AvailabilityDomain pulumi.StringInput `pulumi:"availabilityDomain"`
+	// Filter by the saved capacity movement request identifier.
+	CapacityMoveRequestId pulumi.StringInput `pulumi:"capacityMoveRequestId"`
+	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
+	// The demand signal delivery OCID attributed by the confirmed supply.
+	DemandSignalDeliveryId pulumi.StringInput `pulumi:"demandSignalDeliveryId"`
+	// The exact demand signal OCID fulfilled by this resource.
+	DemandSignalId pulumi.StringInput `pulumi:"demandSignalId"`
+	// The exact demand signal item OCID fulfilled by this resource.
+	DemandSignalItemId pulumi.StringInput `pulumi:"demandSignalItemId"`
+	// Filter by the exact region where the resource became available to the customer.
+	Region pulumi.StringInput `pulumi:"region"`
+	// The capacity allocation identifier and quantity associated with the confirmed delivery.
+	ResourceProperties GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayInput `pulumi:"resourceProperties"`
+	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags pulumi.StringMapInput `pulumi:"systemTags"`
+	// The authoritative date and time the resource became available for use by the customer, in RFC 3339 UTC format. Read DELIVERY_HANDOVER_TIME, which is actual resource availability. Never substitute notification or record receipt time. Missing saved supply time is an internal data error; the API returns 500 rather than substituting another timestamp.
+	TimeSupplied pulumi.StringInput `pulumi:"timeSupplied"`
+}
+
+func (GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArgs) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput {
+	return i.ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArgs) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput)
+}
+
+// GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayInput is an input type that accepts GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArray and GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayInput` via:
+//
+//	GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArray{ GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArgs{...} }
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput
+	ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutputWithContext(context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput
+}
+
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArray []GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemInput
+
+func (GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArray) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput {
+	return i.ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArray) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput {
+	return o
+}
+
+// Filter by the exact customer-visible availability domain of the supplied resource.
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput) AvailabilityDomain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem) string {
+		return v.AvailabilityDomain
+	}).(pulumi.StringOutput)
+}
+
+// Filter by the saved capacity movement request identifier.
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput) CapacityMoveRequestId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem) string {
+		return v.CapacityMoveRequestId
+	}).(pulumi.StringOutput)
+}
+
+// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput) CompartmentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem) string {
+		return v.CompartmentId
+	}).(pulumi.StringOutput)
+}
+
+// The demand signal delivery OCID attributed by the confirmed supply.
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput) DemandSignalDeliveryId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem) string {
+		return v.DemandSignalDeliveryId
+	}).(pulumi.StringOutput)
+}
+
+// The exact demand signal OCID fulfilled by this resource.
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput) DemandSignalId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem) string {
+		return v.DemandSignalId
+	}).(pulumi.StringOutput)
+}
+
+// The exact demand signal item OCID fulfilled by this resource.
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput) DemandSignalItemId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem) string {
+		return v.DemandSignalItemId
+	}).(pulumi.StringOutput)
+}
+
+// Filter by the exact region where the resource became available to the customer.
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem) string {
+		return v.Region
+	}).(pulumi.StringOutput)
+}
+
+// The capacity allocation identifier and quantity associated with the confirmed delivery.
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput) ResourceProperties() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem) []GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourceProperty {
+		return v.ResourceProperties
+	}).(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput)
+}
+
+// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput) SystemTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem) map[string]string {
+		return v.SystemTags
+	}).(pulumi.StringMapOutput)
+}
+
+// The authoritative date and time the resource became available for use by the customer, in RFC 3339 UTC format. Read DELIVERY_HANDOVER_TIME, which is actual resource availability. Never substitute notification or record receipt time. Missing saved supply time is an internal data error; the API returns 500 rather than substituting another timestamp.
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput) TimeSupplied() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem) string {
+		return v.TimeSupplied
+	}).(pulumi.StringOutput)
+}
+
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem {
+		return vs[0].([]GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItem)[vs[1].(int)]
+	}).(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput)
+}
+
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourceProperty struct {
+	// The capacity allocation identifier reported in the partner execution details.
+	CapacityAllocationId string `pulumi:"capacityAllocationId"`
+	// The delivered quantity reported as the partner execution report's top-level quantity.
+	Quantity string `pulumi:"quantity"`
+}
+
+// GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyInput is an input type that accepts GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArgs and GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyInput` via:
+//
+//	GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArgs{...}
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput
+	ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutputWithContext(context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput
+}
+
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArgs struct {
+	// The capacity allocation identifier reported in the partner execution details.
+	CapacityAllocationId pulumi.StringInput `pulumi:"capacityAllocationId"`
+	// The delivered quantity reported as the partner execution report's top-level quantity.
+	Quantity pulumi.StringInput `pulumi:"quantity"`
+}
+
+func (GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourceProperty)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArgs) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput {
+	return i.ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArgs) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput)
+}
+
+// GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayInput is an input type that accepts GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArray and GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayInput` via:
+//
+//	GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArray{ GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArgs{...} }
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput
+	ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutputWithContext(context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput
+}
+
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArray []GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyInput
+
+func (GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourceProperty)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArray) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput {
+	return i.ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArray) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput)
+}
+
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourceProperty)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput {
+	return o
+}
+
+// The capacity allocation identifier reported in the partner execution details.
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput) CapacityAllocationId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourceProperty) string {
+		return v.CapacityAllocationId
+	}).(pulumi.StringOutput)
+}
+
+// The delivered quantity reported as the partner execution report's top-level quantity.
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput) Quantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourceProperty) string {
+		return v.Quantity
+	}).(pulumi.StringOutput)
+}
+
+type GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourceProperty)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput() GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput) ToGetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourceProperty {
+		return vs[0].([]GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourceProperty)[vs[1].(int)]
+	}).(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput)
+}
+
+type GetOccmDemandSignalItemFulfillmentsFilter struct {
+	Name   string   `pulumi:"name"`
+	Regex  *bool    `pulumi:"regex"`
+	Values []string `pulumi:"values"`
+}
+
+// GetOccmDemandSignalItemFulfillmentsFilterInput is an input type that accepts GetOccmDemandSignalItemFulfillmentsFilterArgs and GetOccmDemandSignalItemFulfillmentsFilterOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalItemFulfillmentsFilterInput` via:
+//
+//	GetOccmDemandSignalItemFulfillmentsFilterArgs{...}
+type GetOccmDemandSignalItemFulfillmentsFilterInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalItemFulfillmentsFilterOutput() GetOccmDemandSignalItemFulfillmentsFilterOutput
+	ToGetOccmDemandSignalItemFulfillmentsFilterOutputWithContext(context.Context) GetOccmDemandSignalItemFulfillmentsFilterOutput
+}
+
+type GetOccmDemandSignalItemFulfillmentsFilterArgs struct {
+	Name   pulumi.StringInput      `pulumi:"name"`
+	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetOccmDemandSignalItemFulfillmentsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalItemFulfillmentsFilter)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalItemFulfillmentsFilterArgs) ToGetOccmDemandSignalItemFulfillmentsFilterOutput() GetOccmDemandSignalItemFulfillmentsFilterOutput {
+	return i.ToGetOccmDemandSignalItemFulfillmentsFilterOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalItemFulfillmentsFilterArgs) ToGetOccmDemandSignalItemFulfillmentsFilterOutputWithContext(ctx context.Context) GetOccmDemandSignalItemFulfillmentsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalItemFulfillmentsFilterOutput)
+}
+
+// GetOccmDemandSignalItemFulfillmentsFilterArrayInput is an input type that accepts GetOccmDemandSignalItemFulfillmentsFilterArray and GetOccmDemandSignalItemFulfillmentsFilterArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalItemFulfillmentsFilterArrayInput` via:
+//
+//	GetOccmDemandSignalItemFulfillmentsFilterArray{ GetOccmDemandSignalItemFulfillmentsFilterArgs{...} }
+type GetOccmDemandSignalItemFulfillmentsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalItemFulfillmentsFilterArrayOutput() GetOccmDemandSignalItemFulfillmentsFilterArrayOutput
+	ToGetOccmDemandSignalItemFulfillmentsFilterArrayOutputWithContext(context.Context) GetOccmDemandSignalItemFulfillmentsFilterArrayOutput
+}
+
+type GetOccmDemandSignalItemFulfillmentsFilterArray []GetOccmDemandSignalItemFulfillmentsFilterInput
+
+func (GetOccmDemandSignalItemFulfillmentsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalItemFulfillmentsFilter)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalItemFulfillmentsFilterArray) ToGetOccmDemandSignalItemFulfillmentsFilterArrayOutput() GetOccmDemandSignalItemFulfillmentsFilterArrayOutput {
+	return i.ToGetOccmDemandSignalItemFulfillmentsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalItemFulfillmentsFilterArray) ToGetOccmDemandSignalItemFulfillmentsFilterArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalItemFulfillmentsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalItemFulfillmentsFilterArrayOutput)
+}
+
+type GetOccmDemandSignalItemFulfillmentsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalItemFulfillmentsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalItemFulfillmentsFilter)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsFilterOutput) ToGetOccmDemandSignalItemFulfillmentsFilterOutput() GetOccmDemandSignalItemFulfillmentsFilterOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsFilterOutput) ToGetOccmDemandSignalItemFulfillmentsFilterOutputWithContext(ctx context.Context) GetOccmDemandSignalItemFulfillmentsFilterOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsFilterOutput) Regex() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetOccmDemandSignalItemFulfillmentsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalItemFulfillmentsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalItemFulfillmentsFilter)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsFilterArrayOutput) ToGetOccmDemandSignalItemFulfillmentsFilterArrayOutput() GetOccmDemandSignalItemFulfillmentsFilterArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsFilterArrayOutput) ToGetOccmDemandSignalItemFulfillmentsFilterArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalItemFulfillmentsFilterArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsFilterArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalItemFulfillmentsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalItemFulfillmentsFilter {
+		return vs[0].([]GetOccmDemandSignalItemFulfillmentsFilter)[vs[1].(int)]
+	}).(GetOccmDemandSignalItemFulfillmentsFilterOutput)
+}
+
+type GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollection struct {
+	Items []GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem `pulumi:"items"`
+}
+
+// GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionInput is an input type that accepts GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArgs and GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionInput` via:
+//
+//	GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArgs{...}
+type GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput() GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput
+	ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutputWithContext(context.Context) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput
+}
+
+type GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArgs struct {
+	Items GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayInput `pulumi:"items"`
+}
+
+func (GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollection)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArgs) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput() GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput {
+	return i.ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArgs) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutputWithContext(ctx context.Context) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput)
+}
+
+// GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayInput is an input type that accepts GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArray and GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayInput` via:
+//
+//	GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArray{ GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArgs{...} }
+type GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput() GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput
+	ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutputWithContext(context.Context) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput
+}
+
+type GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArray []GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionInput
+
+func (GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollection)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArray) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput() GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput {
+	return i.ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArray) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput)
+}
+
+type GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollection)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput() GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutputWithContext(ctx context.Context) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput) Items() GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollection) []GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem {
+		return v.Items
+	}).(GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput)
+}
+
+type GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollection)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput() GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollection {
+		return vs[0].([]GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollection)[vs[1].(int)]
+	}).(GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput)
+}
+
+type GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem struct {
+	// The owning compartment or tenancy OCID. Required unless occmDemandSignalItemId is supplied. For an ID-only lookup, resolve and authorize the saved owning compartment internally using DELIVERY_INSPECT; the caller does not need DELIVERY_READ. Other filters do not replace this scope requirement. When both parameters are supplied, the resource must belong to this compartment.
+	CompartmentId string `pulumi:"compartmentId"`
+	// Quantity actually made available in holding after the corresponding delivery's current Oracle Cloud Infrastructure committed date (timeDelivered). Use the latest persisted date, including revisions. Compare each distinct arrival quantity with its own delivery commitment before aggregating; availability exactly at the committed time is on time. An item sums this quantity across its deliveries. Capacity that has not arrived is not included. Later production supply does not remove an arrival from this calculation, so this value may overlap suppliedQuantity or exceed remainingQuantity. Return null when the arrival or current commitment facts needed for an exact total are unavailable.
+	DelayedQuantity string `pulumi:"delayedQuantity"`
+	// The OCID of the demand signal owning the selected resource.
+	DemandSignalId string `pulumi:"demandSignalId"`
+	// The OCID of the exact demand signal item version selected by this summary.
+	DemandSignalItemId string `pulumi:"demandSignalItemId"`
+	// Oracle Cloud Infrastructure committed quantity for the selected scope. For an item, sum acceptedQuantity across its exact version's schedules whose stored business state is ACCEPTED or DELIVERED. Do not include internal SUBMITTED or IN_REVIEW schedules merely because their public state projects as ACCEPTED. For a delivery, its acceptedQuantity contributes only while its stored business state is ACCEPTED or DELIVERED; otherwise its committed contribution is zero. This is not the original demand quantity.
+	OciCommittedQuantity string `pulumi:"ociCommittedQuantity"`
+	// Oracle Cloud Infrastructure committed quantity whose current delivery commitment date (timeDelivered) has passed and which has not yet been made available in holding. Use the latest persisted date, including revisions; rescheduling into the future can reduce or clear this quantity. Calculate per delivery and sum for an item. Use cumulative distinct holding arrivals, not current holding balance: capacity already supplied to production must not become overdue again merely because it left holding. Unlike delayedQuantity, this measures capacity still awaiting holding availability. Return null when the required attribution, arrival history or current commitment date is unknown.
+	OverdueQuantity string `pulumi:"overdueQuantity"`
+	// Outstanding unsupplied quantity covered by customer or automatic movement, including expired holding awaiting automatic movement even before an instruction is recorded. Count expired holding already covered by an outstanding instruction only once. Item totals include instructions awaiting CCMS acceptance; partially supplied instructions contribute only their outstanding quantity. Delivery totals require CCMS attribution. Return null when missing facts or unresolved attribution prevent an exact total; do not present a partial attributed total as complete. Attribution transfers existing protection and must not add or release the same quantity a second time.
+	PendingSupplyQuantity string `pulumi:"pendingSupplyQuantity"`
+	// ociCommittedQuantity minus suppliedQuantity for the selected scope. Return null when suppliedQuantity is unknown. Includes pending supply and capacity not currently requestable, so it need not equal pendingSupplyQuantity plus requestableQuantity. Never clamp an inconsistent negative result to zero.
+	RemainingQuantity string `pulumi:"remainingQuantity"`
+	// Eligible holding quantity available for a new item-level movement request after accounting for saved protected claims and eligibility cutoffs without double counting. An item's value includes claims awaiting CCMS attribution and is not a sum of only the known delivery values. A delivery's value is informational and does not permit a schedule-level customer action. Return null when unresolved item claims or unavailable facts prevent the exact delivery quantity from being known. Eligibility is revalidated atomically when an item movement instruction is submitted.
+	RequestableQuantity string `pulumi:"requestableQuantity"`
+	// Filter by the current fulfillment status. Unknown status matches only when this filter is omitted.
+	Status string `pulumi:"status"`
+	// Quantity confirmed supplied to production for the selected scope. Count each confirmed supply once and only after the complete associated resource set has been stored and validated. Item totals cover the exact item version; delivery totals include only supply attributed to that schedule. Return null when confirmed supply is unavailable; a legacy DELIVERED label alone does not establish this quantity.
+	SuppliedQuantity string `pulumi:"suppliedQuantity"`
+	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags map[string]string `pulumi:"systemTags"`
+}
+
+// GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemInput is an input type that accepts GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArgs and GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemInput` via:
+//
+//	GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArgs{...}
+type GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput() GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput
+	ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutputWithContext(context.Context) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput
+}
+
+type GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArgs struct {
+	// The owning compartment or tenancy OCID. Required unless occmDemandSignalItemId is supplied. For an ID-only lookup, resolve and authorize the saved owning compartment internally using DELIVERY_INSPECT; the caller does not need DELIVERY_READ. Other filters do not replace this scope requirement. When both parameters are supplied, the resource must belong to this compartment.
+	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
+	// Quantity actually made available in holding after the corresponding delivery's current Oracle Cloud Infrastructure committed date (timeDelivered). Use the latest persisted date, including revisions. Compare each distinct arrival quantity with its own delivery commitment before aggregating; availability exactly at the committed time is on time. An item sums this quantity across its deliveries. Capacity that has not arrived is not included. Later production supply does not remove an arrival from this calculation, so this value may overlap suppliedQuantity or exceed remainingQuantity. Return null when the arrival or current commitment facts needed for an exact total are unavailable.
+	DelayedQuantity pulumi.StringInput `pulumi:"delayedQuantity"`
+	// The OCID of the demand signal owning the selected resource.
+	DemandSignalId pulumi.StringInput `pulumi:"demandSignalId"`
+	// The OCID of the exact demand signal item version selected by this summary.
+	DemandSignalItemId pulumi.StringInput `pulumi:"demandSignalItemId"`
+	// Oracle Cloud Infrastructure committed quantity for the selected scope. For an item, sum acceptedQuantity across its exact version's schedules whose stored business state is ACCEPTED or DELIVERED. Do not include internal SUBMITTED or IN_REVIEW schedules merely because their public state projects as ACCEPTED. For a delivery, its acceptedQuantity contributes only while its stored business state is ACCEPTED or DELIVERED; otherwise its committed contribution is zero. This is not the original demand quantity.
+	OciCommittedQuantity pulumi.StringInput `pulumi:"ociCommittedQuantity"`
+	// Oracle Cloud Infrastructure committed quantity whose current delivery commitment date (timeDelivered) has passed and which has not yet been made available in holding. Use the latest persisted date, including revisions; rescheduling into the future can reduce or clear this quantity. Calculate per delivery and sum for an item. Use cumulative distinct holding arrivals, not current holding balance: capacity already supplied to production must not become overdue again merely because it left holding. Unlike delayedQuantity, this measures capacity still awaiting holding availability. Return null when the required attribution, arrival history or current commitment date is unknown.
+	OverdueQuantity pulumi.StringInput `pulumi:"overdueQuantity"`
+	// Outstanding unsupplied quantity covered by customer or automatic movement, including expired holding awaiting automatic movement even before an instruction is recorded. Count expired holding already covered by an outstanding instruction only once. Item totals include instructions awaiting CCMS acceptance; partially supplied instructions contribute only their outstanding quantity. Delivery totals require CCMS attribution. Return null when missing facts or unresolved attribution prevent an exact total; do not present a partial attributed total as complete. Attribution transfers existing protection and must not add or release the same quantity a second time.
+	PendingSupplyQuantity pulumi.StringInput `pulumi:"pendingSupplyQuantity"`
+	// ociCommittedQuantity minus suppliedQuantity for the selected scope. Return null when suppliedQuantity is unknown. Includes pending supply and capacity not currently requestable, so it need not equal pendingSupplyQuantity plus requestableQuantity. Never clamp an inconsistent negative result to zero.
+	RemainingQuantity pulumi.StringInput `pulumi:"remainingQuantity"`
+	// Eligible holding quantity available for a new item-level movement request after accounting for saved protected claims and eligibility cutoffs without double counting. An item's value includes claims awaiting CCMS attribution and is not a sum of only the known delivery values. A delivery's value is informational and does not permit a schedule-level customer action. Return null when unresolved item claims or unavailable facts prevent the exact delivery quantity from being known. Eligibility is revalidated atomically when an item movement instruction is submitted.
+	RequestableQuantity pulumi.StringInput `pulumi:"requestableQuantity"`
+	// Filter by the current fulfillment status. Unknown status matches only when this filter is omitted.
+	Status pulumi.StringInput `pulumi:"status"`
+	// Quantity confirmed supplied to production for the selected scope. Count each confirmed supply once and only after the complete associated resource set has been stored and validated. Item totals cover the exact item version; delivery totals include only supply attributed to that schedule. Return null when confirmed supply is unavailable; a legacy DELIVERED label alone does not establish this quantity.
+	SuppliedQuantity pulumi.StringInput `pulumi:"suppliedQuantity"`
+	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags pulumi.StringMapInput `pulumi:"systemTags"`
+}
+
+func (GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArgs) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput() GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput {
+	return i.ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArgs) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutputWithContext(ctx context.Context) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput)
+}
+
+// GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayInput is an input type that accepts GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArray and GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayInput` via:
+//
+//	GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArray{ GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArgs{...} }
+type GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput() GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput
+	ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutputWithContext(context.Context) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput
+}
+
+type GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArray []GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemInput
+
+func (GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArray) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput() GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput {
+	return i.ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArray) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput)
+}
+
+type GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput() GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutputWithContext(ctx context.Context) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput {
+	return o
+}
+
+// The owning compartment or tenancy OCID. Required unless occmDemandSignalItemId is supplied. For an ID-only lookup, resolve and authorize the saved owning compartment internally using DELIVERY_INSPECT; the caller does not need DELIVERY_READ. Other filters do not replace this scope requirement. When both parameters are supplied, the resource must belong to this compartment.
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput) CompartmentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem) string {
+		return v.CompartmentId
+	}).(pulumi.StringOutput)
+}
+
+// Quantity actually made available in holding after the corresponding delivery's current Oracle Cloud Infrastructure committed date (timeDelivered). Use the latest persisted date, including revisions. Compare each distinct arrival quantity with its own delivery commitment before aggregating; availability exactly at the committed time is on time. An item sums this quantity across its deliveries. Capacity that has not arrived is not included. Later production supply does not remove an arrival from this calculation, so this value may overlap suppliedQuantity or exceed remainingQuantity. Return null when the arrival or current commitment facts needed for an exact total are unavailable.
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput) DelayedQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem) string {
+		return v.DelayedQuantity
+	}).(pulumi.StringOutput)
+}
+
+// The OCID of the demand signal owning the selected resource.
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput) DemandSignalId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem) string {
+		return v.DemandSignalId
+	}).(pulumi.StringOutput)
+}
+
+// The OCID of the exact demand signal item version selected by this summary.
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput) DemandSignalItemId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem) string {
+		return v.DemandSignalItemId
+	}).(pulumi.StringOutput)
+}
+
+// Oracle Cloud Infrastructure committed quantity for the selected scope. For an item, sum acceptedQuantity across its exact version's schedules whose stored business state is ACCEPTED or DELIVERED. Do not include internal SUBMITTED or IN_REVIEW schedules merely because their public state projects as ACCEPTED. For a delivery, its acceptedQuantity contributes only while its stored business state is ACCEPTED or DELIVERED; otherwise its committed contribution is zero. This is not the original demand quantity.
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput) OciCommittedQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem) string {
+		return v.OciCommittedQuantity
+	}).(pulumi.StringOutput)
+}
+
+// Oracle Cloud Infrastructure committed quantity whose current delivery commitment date (timeDelivered) has passed and which has not yet been made available in holding. Use the latest persisted date, including revisions; rescheduling into the future can reduce or clear this quantity. Calculate per delivery and sum for an item. Use cumulative distinct holding arrivals, not current holding balance: capacity already supplied to production must not become overdue again merely because it left holding. Unlike delayedQuantity, this measures capacity still awaiting holding availability. Return null when the required attribution, arrival history or current commitment date is unknown.
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput) OverdueQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem) string {
+		return v.OverdueQuantity
+	}).(pulumi.StringOutput)
+}
+
+// Outstanding unsupplied quantity covered by customer or automatic movement, including expired holding awaiting automatic movement even before an instruction is recorded. Count expired holding already covered by an outstanding instruction only once. Item totals include instructions awaiting CCMS acceptance; partially supplied instructions contribute only their outstanding quantity. Delivery totals require CCMS attribution. Return null when missing facts or unresolved attribution prevent an exact total; do not present a partial attributed total as complete. Attribution transfers existing protection and must not add or release the same quantity a second time.
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput) PendingSupplyQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem) string {
+		return v.PendingSupplyQuantity
+	}).(pulumi.StringOutput)
+}
+
+// ociCommittedQuantity minus suppliedQuantity for the selected scope. Return null when suppliedQuantity is unknown. Includes pending supply and capacity not currently requestable, so it need not equal pendingSupplyQuantity plus requestableQuantity. Never clamp an inconsistent negative result to zero.
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput) RemainingQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem) string {
+		return v.RemainingQuantity
+	}).(pulumi.StringOutput)
+}
+
+// Eligible holding quantity available for a new item-level movement request after accounting for saved protected claims and eligibility cutoffs without double counting. An item's value includes claims awaiting CCMS attribution and is not a sum of only the known delivery values. A delivery's value is informational and does not permit a schedule-level customer action. Return null when unresolved item claims or unavailable facts prevent the exact delivery quantity from being known. Eligibility is revalidated atomically when an item movement instruction is submitted.
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput) RequestableQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem) string {
+		return v.RequestableQuantity
+	}).(pulumi.StringOutput)
+}
+
+// Filter by the current fulfillment status. Unknown status matches only when this filter is omitted.
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem) string {
+		return v.Status
+	}).(pulumi.StringOutput)
+}
+
+// Quantity confirmed supplied to production for the selected scope. Count each confirmed supply once and only after the complete associated resource set has been stored and validated. Item totals cover the exact item version; delivery totals include only supply attributed to that schedule. Return null when confirmed supply is unavailable; a legacy DELIVERED label alone does not establish this quantity.
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput) SuppliedQuantity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem) string {
+		return v.SuppliedQuantity
+	}).(pulumi.StringOutput)
+}
+
+// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput) SystemTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem) map[string]string {
+		return v.SystemTags
+	}).(pulumi.StringMapOutput)
+}
+
+type GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput() GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput) ToGetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem {
+		return vs[0].([]GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItem)[vs[1].(int)]
+	}).(GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput)
+}
+
 type GetOccmDemandSignalItemsFilter struct {
 	Name   string   `pulumi:"name"`
 	Regex  *bool    `pulumi:"regex"`
@@ -12509,6 +10325,450 @@ func (o GetOccmDemandSignalItemsOccmDemandSignalItemCollectionItemArrayOutput) I
 	}).(GetOccmDemandSignalItemsOccmDemandSignalItemCollectionItemOutput)
 }
 
+type GetOccmDemandSignalNotificationConfsFilter struct {
+	Name   string   `pulumi:"name"`
+	Regex  *bool    `pulumi:"regex"`
+	Values []string `pulumi:"values"`
+}
+
+// GetOccmDemandSignalNotificationConfsFilterInput is an input type that accepts GetOccmDemandSignalNotificationConfsFilterArgs and GetOccmDemandSignalNotificationConfsFilterOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalNotificationConfsFilterInput` via:
+//
+//	GetOccmDemandSignalNotificationConfsFilterArgs{...}
+type GetOccmDemandSignalNotificationConfsFilterInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalNotificationConfsFilterOutput() GetOccmDemandSignalNotificationConfsFilterOutput
+	ToGetOccmDemandSignalNotificationConfsFilterOutputWithContext(context.Context) GetOccmDemandSignalNotificationConfsFilterOutput
+}
+
+type GetOccmDemandSignalNotificationConfsFilterArgs struct {
+	Name   pulumi.StringInput      `pulumi:"name"`
+	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetOccmDemandSignalNotificationConfsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalNotificationConfsFilter)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalNotificationConfsFilterArgs) ToGetOccmDemandSignalNotificationConfsFilterOutput() GetOccmDemandSignalNotificationConfsFilterOutput {
+	return i.ToGetOccmDemandSignalNotificationConfsFilterOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalNotificationConfsFilterArgs) ToGetOccmDemandSignalNotificationConfsFilterOutputWithContext(ctx context.Context) GetOccmDemandSignalNotificationConfsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalNotificationConfsFilterOutput)
+}
+
+// GetOccmDemandSignalNotificationConfsFilterArrayInput is an input type that accepts GetOccmDemandSignalNotificationConfsFilterArray and GetOccmDemandSignalNotificationConfsFilterArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalNotificationConfsFilterArrayInput` via:
+//
+//	GetOccmDemandSignalNotificationConfsFilterArray{ GetOccmDemandSignalNotificationConfsFilterArgs{...} }
+type GetOccmDemandSignalNotificationConfsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalNotificationConfsFilterArrayOutput() GetOccmDemandSignalNotificationConfsFilterArrayOutput
+	ToGetOccmDemandSignalNotificationConfsFilterArrayOutputWithContext(context.Context) GetOccmDemandSignalNotificationConfsFilterArrayOutput
+}
+
+type GetOccmDemandSignalNotificationConfsFilterArray []GetOccmDemandSignalNotificationConfsFilterInput
+
+func (GetOccmDemandSignalNotificationConfsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalNotificationConfsFilter)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalNotificationConfsFilterArray) ToGetOccmDemandSignalNotificationConfsFilterArrayOutput() GetOccmDemandSignalNotificationConfsFilterArrayOutput {
+	return i.ToGetOccmDemandSignalNotificationConfsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalNotificationConfsFilterArray) ToGetOccmDemandSignalNotificationConfsFilterArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalNotificationConfsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalNotificationConfsFilterArrayOutput)
+}
+
+type GetOccmDemandSignalNotificationConfsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalNotificationConfsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalNotificationConfsFilter)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalNotificationConfsFilterOutput) ToGetOccmDemandSignalNotificationConfsFilterOutput() GetOccmDemandSignalNotificationConfsFilterOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalNotificationConfsFilterOutput) ToGetOccmDemandSignalNotificationConfsFilterOutputWithContext(ctx context.Context) GetOccmDemandSignalNotificationConfsFilterOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalNotificationConfsFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetOccmDemandSignalNotificationConfsFilterOutput) Regex() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
+}
+
+func (o GetOccmDemandSignalNotificationConfsFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetOccmDemandSignalNotificationConfsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalNotificationConfsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalNotificationConfsFilter)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalNotificationConfsFilterArrayOutput) ToGetOccmDemandSignalNotificationConfsFilterArrayOutput() GetOccmDemandSignalNotificationConfsFilterArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalNotificationConfsFilterArrayOutput) ToGetOccmDemandSignalNotificationConfsFilterArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalNotificationConfsFilterArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalNotificationConfsFilterArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalNotificationConfsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalNotificationConfsFilter {
+		return vs[0].([]GetOccmDemandSignalNotificationConfsFilter)[vs[1].(int)]
+	}).(GetOccmDemandSignalNotificationConfsFilterOutput)
+}
+
+type GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollection struct {
+	Items []GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem `pulumi:"items"`
+}
+
+// GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionInput is an input type that accepts GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArgs and GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionInput` via:
+//
+//	GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArgs{...}
+type GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput() GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput
+	ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutputWithContext(context.Context) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput
+}
+
+type GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArgs struct {
+	Items GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayInput `pulumi:"items"`
+}
+
+func (GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollection)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArgs) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput() GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput {
+	return i.ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArgs) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutputWithContext(ctx context.Context) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput)
+}
+
+// GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayInput is an input type that accepts GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArray and GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayInput` via:
+//
+//	GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArray{ GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArgs{...} }
+type GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput() GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput
+	ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutputWithContext(context.Context) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput
+}
+
+type GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArray []GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionInput
+
+func (GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollection)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArray) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput() GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput {
+	return i.ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArray) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput)
+}
+
+type GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollection)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput() GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutputWithContext(ctx context.Context) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput) Items() GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollection) []GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem {
+		return v.Items
+	}).(GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput)
+}
+
+type GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollection)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput() GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollection {
+		return vs[0].([]GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollection)[vs[1].(int)]
+	}).(GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput)
+}
+
+type GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem struct {
+	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+	CompartmentId string `pulumi:"compartmentId"`
+	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
+	DefinedTags map[string]string `pulumi:"definedTags"`
+	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+	FreeformTags map[string]string `pulumi:"freeformTags"`
+	// OCID of demand signal notification configuration
+	Id string `pulumi:"id"`
+	// Filter notification configurations by the notification type.
+	NotificationType string `pulumi:"notificationType"`
+	// Customer topic region
+	Region string `pulumi:"region"`
+	// Filter notification configurations by lifecycle state. When omitted, return configurations in all lifecycle states.
+	State string `pulumi:"state"`
+	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags map[string]string `pulumi:"systemTags"`
+	// The time when the demand signal notification configuration was created.
+	TimeCreated string `pulumi:"timeCreated"`
+	// The time when the demand signal notification configuration was last updated.
+	TimeUpdated string `pulumi:"timeUpdated"`
+	// The OCID of the compartment containing the destination ONS topic. This is separate from the notification configuration's owning tenancy.
+	TopicCompartmentId string `pulumi:"topicCompartmentId"`
+	// Filter notification configurations by the notification topic OCID.
+	TopicId string `pulumi:"topicId"`
+	// Validation status of the demand signal notification configuration
+	ValidationStatus string `pulumi:"validationStatus"`
+	// Latest error message getting from Oracle Cloud Infrastructure notification service
+	Warning string `pulumi:"warning"`
+}
+
+// GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemInput is an input type that accepts GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArgs and GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemInput` via:
+//
+//	GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArgs{...}
+type GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput() GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput
+	ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutputWithContext(context.Context) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput
+}
+
+type GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArgs struct {
+	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
+	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
+	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
+	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
+	// OCID of demand signal notification configuration
+	Id pulumi.StringInput `pulumi:"id"`
+	// Filter notification configurations by the notification type.
+	NotificationType pulumi.StringInput `pulumi:"notificationType"`
+	// Customer topic region
+	Region pulumi.StringInput `pulumi:"region"`
+	// Filter notification configurations by lifecycle state. When omitted, return configurations in all lifecycle states.
+	State pulumi.StringInput `pulumi:"state"`
+	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags pulumi.StringMapInput `pulumi:"systemTags"`
+	// The time when the demand signal notification configuration was created.
+	TimeCreated pulumi.StringInput `pulumi:"timeCreated"`
+	// The time when the demand signal notification configuration was last updated.
+	TimeUpdated pulumi.StringInput `pulumi:"timeUpdated"`
+	// The OCID of the compartment containing the destination ONS topic. This is separate from the notification configuration's owning tenancy.
+	TopicCompartmentId pulumi.StringInput `pulumi:"topicCompartmentId"`
+	// Filter notification configurations by the notification topic OCID.
+	TopicId pulumi.StringInput `pulumi:"topicId"`
+	// Validation status of the demand signal notification configuration
+	ValidationStatus pulumi.StringInput `pulumi:"validationStatus"`
+	// Latest error message getting from Oracle Cloud Infrastructure notification service
+	Warning pulumi.StringInput `pulumi:"warning"`
+}
+
+func (GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArgs) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput() GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput {
+	return i.ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArgs) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutputWithContext(ctx context.Context) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput)
+}
+
+// GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayInput is an input type that accepts GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArray and GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput values.
+// You can construct a concrete instance of `GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayInput` via:
+//
+//	GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArray{ GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArgs{...} }
+type GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayInput interface {
+	pulumi.Input
+
+	ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput() GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput
+	ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutputWithContext(context.Context) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput
+}
+
+type GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArray []GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemInput
+
+func (GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem)(nil)).Elem()
+}
+
+func (i GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArray) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput() GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput {
+	return i.ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArray) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput)
+}
+
+type GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput() GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutputWithContext(ctx context.Context) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput {
+	return o
+}
+
+// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) CompartmentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem) string {
+		return v.CompartmentId
+	}).(pulumi.StringOutput)
+}
+
+// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) DefinedTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem) map[string]string {
+		return v.DefinedTags
+	}).(pulumi.StringMapOutput)
+}
+
+// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) FreeformTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem) map[string]string {
+		return v.FreeformTags
+	}).(pulumi.StringMapOutput)
+}
+
+// OCID of demand signal notification configuration
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem) string {
+		return v.Id
+	}).(pulumi.StringOutput)
+}
+
+// Filter notification configurations by the notification type.
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) NotificationType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem) string {
+		return v.NotificationType
+	}).(pulumi.StringOutput)
+}
+
+// Customer topic region
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem) string {
+		return v.Region
+	}).(pulumi.StringOutput)
+}
+
+// Filter notification configurations by lifecycle state. When omitted, return configurations in all lifecycle states.
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) State() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem) string {
+		return v.State
+	}).(pulumi.StringOutput)
+}
+
+// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) SystemTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem) map[string]string {
+		return v.SystemTags
+	}).(pulumi.StringMapOutput)
+}
+
+// The time when the demand signal notification configuration was created.
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) TimeCreated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem) string {
+		return v.TimeCreated
+	}).(pulumi.StringOutput)
+}
+
+// The time when the demand signal notification configuration was last updated.
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) TimeUpdated() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem) string {
+		return v.TimeUpdated
+	}).(pulumi.StringOutput)
+}
+
+// The OCID of the compartment containing the destination ONS topic. This is separate from the notification configuration's owning tenancy.
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) TopicCompartmentId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem) string {
+		return v.TopicCompartmentId
+	}).(pulumi.StringOutput)
+}
+
+// Filter notification configurations by the notification topic OCID.
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) TopicId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem) string {
+		return v.TopicId
+	}).(pulumi.StringOutput)
+}
+
+// Validation status of the demand signal notification configuration
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) ValidationStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem) string {
+		return v.ValidationStatus
+	}).(pulumi.StringOutput)
+}
+
+// Latest error message getting from Oracle Cloud Infrastructure notification service
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput) Warning() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem) string {
+		return v.Warning
+	}).(pulumi.StringOutput)
+}
+
+type GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem)(nil)).Elem()
+}
+
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput() GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput) ToGetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutputWithContext(ctx context.Context) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput) Index(i pulumi.IntInput) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem {
+		return vs[0].([]GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItem)[vs[1].(int)]
+	}).(GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput)
+}
+
 type GetOccmDemandSignalsFilter struct {
 	Name   string   `pulumi:"name"`
 	Regex  *bool    `pulumi:"regex"`
@@ -12714,6 +10974,8 @@ func (o GetOccmDemandSignalsOccmDemandSignalCollectionArrayOutput) Index(i pulum
 type GetOccmDemandSignalsOccmDemandSignalCollectionItem struct {
 	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
 	CompartmentId string `pulumi:"compartmentId"`
+	// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+	CreationSource string `pulumi:"creationSource"`
 	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// Meaningful text about the demand signal.
@@ -12724,8 +10986,10 @@ type GetOccmDemandSignalsOccmDemandSignalCollectionItem struct {
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// A query parameter to filter the list of demand signals based on it's OCID.
 	Id string `pulumi:"id"`
-	// A query parameter to filter the list of demand signals based on its state.
+	// Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
 	LifecycleDetails string `pulumi:"lifecycleDetails"`
+	// Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+	SerialNumber string `pulumi:"serialNumber"`
 	// The current lifecycle state of the resource.
 	State string `pulumi:"state"`
 	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
@@ -12750,6 +11014,8 @@ type GetOccmDemandSignalsOccmDemandSignalCollectionItemInput interface {
 type GetOccmDemandSignalsOccmDemandSignalCollectionItemArgs struct {
 	// The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.
 	CompartmentId pulumi.StringInput `pulumi:"compartmentId"`
+	// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+	CreationSource pulumi.StringInput `pulumi:"creationSource"`
 	// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
 	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
 	// Meaningful text about the demand signal.
@@ -12760,8 +11026,10 @@ type GetOccmDemandSignalsOccmDemandSignalCollectionItemArgs struct {
 	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
 	// A query parameter to filter the list of demand signals based on it's OCID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A query parameter to filter the list of demand signals based on its state.
+	// Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
 	LifecycleDetails pulumi.StringInput `pulumi:"lifecycleDetails"`
+	// Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+	SerialNumber pulumi.StringInput `pulumi:"serialNumber"`
 	// The current lifecycle state of the resource.
 	State pulumi.StringInput `pulumi:"state"`
 	// System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud.free-tier-retained": "true"}`
@@ -12828,6 +11096,11 @@ func (o GetOccmDemandSignalsOccmDemandSignalCollectionItemOutput) CompartmentId(
 	return o.ApplyT(func(v GetOccmDemandSignalsOccmDemandSignalCollectionItem) string { return v.CompartmentId }).(pulumi.StringOutput)
 }
 
+// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+func (o GetOccmDemandSignalsOccmDemandSignalCollectionItemOutput) CreationSource() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalsOccmDemandSignalCollectionItem) string { return v.CreationSource }).(pulumi.StringOutput)
+}
+
 // Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
 func (o GetOccmDemandSignalsOccmDemandSignalCollectionItemOutput) DefinedTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetOccmDemandSignalsOccmDemandSignalCollectionItem) map[string]string { return v.DefinedTags }).(pulumi.StringMapOutput)
@@ -12853,9 +11126,14 @@ func (o GetOccmDemandSignalsOccmDemandSignalCollectionItemOutput) Id() pulumi.St
 	return o.ApplyT(func(v GetOccmDemandSignalsOccmDemandSignalCollectionItem) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A query parameter to filter the list of demand signals based on its state.
+// Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
 func (o GetOccmDemandSignalsOccmDemandSignalCollectionItemOutput) LifecycleDetails() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOccmDemandSignalsOccmDemandSignalCollectionItem) string { return v.LifecycleDetails }).(pulumi.StringOutput)
+}
+
+// Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+func (o GetOccmDemandSignalsOccmDemandSignalCollectionItemOutput) SerialNumber() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOccmDemandSignalsOccmDemandSignalCollectionItem) string { return v.SerialNumber }).(pulumi.StringOutput)
 }
 
 // The current lifecycle state of the resource.
@@ -12911,76 +11189,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OccCapacityRequestPatchOperationArrayInput)(nil)).Elem(), OccCapacityRequestPatchOperationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OccCustomerGroupCustomersListInput)(nil)).Elem(), OccCustomerGroupCustomersListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OccCustomerGroupCustomersListArrayInput)(nil)).Elem(), OccCustomerGroupCustomersListArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalNamespaceOccOverviewsFilterInput)(nil)).Elem(), GetInternalNamespaceOccOverviewsFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalNamespaceOccOverviewsFilterArrayInput)(nil)).Elem(), GetInternalNamespaceOccOverviewsFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalNamespaceOccOverviewsOccOverviewCollectionInput)(nil)).Elem(), GetInternalNamespaceOccOverviewsOccOverviewCollectionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayInput)(nil)).Elem(), GetInternalNamespaceOccOverviewsOccOverviewCollectionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalNamespaceOccOverviewsOccOverviewCollectionItemInput)(nil)).Elem(), GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayInput)(nil)).Elem(), GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccAvailabilityCatalogsFilterInput)(nil)).Elem(), GetInternalOccAvailabilityCatalogsFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccAvailabilityCatalogsFilterArrayInput)(nil)).Elem(), GetInternalOccAvailabilityCatalogsFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionInput)(nil)).Elem(), GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayInput)(nil)).Elem(), GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemInput)(nil)).Elem(), GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayInput)(nil)).Elem(), GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailInput)(nil)).Elem(), GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayInput)(nil)).Elem(), GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlockDetailsFilterInput)(nil)).Elem(), GetInternalOccHandoverResourceBlockDetailsFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlockDetailsFilterArrayInput)(nil)).Elem(), GetInternalOccHandoverResourceBlockDetailsFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionInput)(nil)).Elem(), GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayInput)(nil)).Elem(), GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemInput)(nil)).Elem(), GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayInput)(nil)).Elem(), GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlocksFilterInput)(nil)).Elem(), GetInternalOccHandoverResourceBlocksFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlocksFilterArrayInput)(nil)).Elem(), GetInternalOccHandoverResourceBlocksFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionInput)(nil)).Elem(), GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayInput)(nil)).Elem(), GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemInput)(nil)).Elem(), GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayInput)(nil)).Elem(), GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestInput)(nil)).Elem(), GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayInput)(nil)).Elem(), GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailInput)(nil)).Elem(), GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayInput)(nil)).Elem(), GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesFilterInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesFilterArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogsFilterInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogsFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogsFilterArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogsFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalDeliveriesFilterInput)(nil)).Elem(), GetInternalOccmDemandSignalDeliveriesFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalDeliveriesFilterArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalDeliveriesFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionInput)(nil)).Elem(), GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemInput)(nil)).Elem(), GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalItemsFilterInput)(nil)).Elem(), GetInternalOccmDemandSignalItemsFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalItemsFilterArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalItemsFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionInput)(nil)).Elem(), GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemInput)(nil)).Elem(), GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalsFilterInput)(nil)).Elem(), GetInternalOccmDemandSignalsFilterArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalsFilterArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalsFilterArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionInput)(nil)).Elem(), GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemInput)(nil)).Elem(), GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayInput)(nil)).Elem(), GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNamespaceOccOverviewsFilterInput)(nil)).Elem(), GetNamespaceOccOverviewsFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNamespaceOccOverviewsFilterArrayInput)(nil)).Elem(), GetNamespaceOccOverviewsFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNamespaceOccOverviewsOccOverviewCollectionInput)(nil)).Elem(), GetNamespaceOccOverviewsOccOverviewCollectionArgs{})
@@ -13051,6 +11259,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayInput)(nil)).Elem(), GetOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailInput)(nil)).Elem(), GetOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayInput)(nil)).Elem(), GetOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmCapacityMoveRequestsFilterInput)(nil)).Elem(), GetOccmCapacityMoveRequestsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmCapacityMoveRequestsFilterArrayInput)(nil)).Elem(), GetOccmCapacityMoveRequestsFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionInput)(nil)).Elem(), GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayInput)(nil)).Elem(), GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemInput)(nil)).Elem(), GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayInput)(nil)).Elem(), GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmCustomerGroupConfigItemInput)(nil)).Elem(), GetOccmCustomerGroupConfigItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmCustomerGroupConfigItemArrayInput)(nil)).Elem(), GetOccmCustomerGroupConfigItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalCatalogResourcesFilterInput)(nil)).Elem(), GetOccmDemandSignalCatalogResourcesFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalCatalogResourcesFilterArrayInput)(nil)).Elem(), GetOccmDemandSignalCatalogResourcesFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionInput)(nil)).Elem(), GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionArgs{})
@@ -13073,12 +11289,48 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveriesOccmDemandSignalDeliveryCollectionArrayInput)(nil)).Elem(), GetOccmDemandSignalDeliveriesOccmDemandSignalDeliveryCollectionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveriesOccmDemandSignalDeliveryCollectionItemInput)(nil)).Elem(), GetOccmDemandSignalDeliveriesOccmDemandSignalDeliveryCollectionItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveriesOccmDemandSignalDeliveryCollectionItemArrayInput)(nil)).Elem(), GetOccmDemandSignalDeliveriesOccmDemandSignalDeliveryCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryFulfillmentsFilterInput)(nil)).Elem(), GetOccmDemandSignalDeliveryFulfillmentsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryFulfillmentsFilterArrayInput)(nil)).Elem(), GetOccmDemandSignalDeliveryFulfillmentsFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionInput)(nil)).Elem(), GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayInput)(nil)).Elem(), GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemInput)(nil)).Elem(), GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayInput)(nil)).Elem(), GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterInput)(nil)).Elem(), GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayInput)(nil)).Elem(), GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionInput)(nil)).Elem(), GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayInput)(nil)).Elem(), GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemInput)(nil)).Elem(), GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayInput)(nil)).Elem(), GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextInput)(nil)).Elem(), GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayInput)(nil)).Elem(), GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationInput)(nil)).Elem(), GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayInput)(nil)).Elem(), GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesFilterInput)(nil)).Elem(), GetOccmDemandSignalDeliveryResourcesFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesFilterArrayInput)(nil)).Elem(), GetOccmDemandSignalDeliveryResourcesFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionInput)(nil)).Elem(), GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayInput)(nil)).Elem(), GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemInput)(nil)).Elem(), GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayInput)(nil)).Elem(), GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyInput)(nil)).Elem(), GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayInput)(nil)).Elem(), GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalItemFulfillmentsFilterInput)(nil)).Elem(), GetOccmDemandSignalItemFulfillmentsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalItemFulfillmentsFilterArrayInput)(nil)).Elem(), GetOccmDemandSignalItemFulfillmentsFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionInput)(nil)).Elem(), GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayInput)(nil)).Elem(), GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemInput)(nil)).Elem(), GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayInput)(nil)).Elem(), GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalItemsFilterInput)(nil)).Elem(), GetOccmDemandSignalItemsFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalItemsFilterArrayInput)(nil)).Elem(), GetOccmDemandSignalItemsFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalItemsOccmDemandSignalItemCollectionInput)(nil)).Elem(), GetOccmDemandSignalItemsOccmDemandSignalItemCollectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalItemsOccmDemandSignalItemCollectionArrayInput)(nil)).Elem(), GetOccmDemandSignalItemsOccmDemandSignalItemCollectionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalItemsOccmDemandSignalItemCollectionItemInput)(nil)).Elem(), GetOccmDemandSignalItemsOccmDemandSignalItemCollectionItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalItemsOccmDemandSignalItemCollectionItemArrayInput)(nil)).Elem(), GetOccmDemandSignalItemsOccmDemandSignalItemCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalNotificationConfsFilterInput)(nil)).Elem(), GetOccmDemandSignalNotificationConfsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalNotificationConfsFilterArrayInput)(nil)).Elem(), GetOccmDemandSignalNotificationConfsFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionInput)(nil)).Elem(), GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayInput)(nil)).Elem(), GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemInput)(nil)).Elem(), GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayInput)(nil)).Elem(), GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalsFilterInput)(nil)).Elem(), GetOccmDemandSignalsFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalsFilterArrayInput)(nil)).Elem(), GetOccmDemandSignalsFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOccmDemandSignalsOccmDemandSignalCollectionInput)(nil)).Elem(), GetOccmDemandSignalsOccmDemandSignalCollectionArgs{})
@@ -13097,76 +11349,6 @@ func init() {
 	pulumi.RegisterOutputType(OccCapacityRequestPatchOperationArrayOutput{})
 	pulumi.RegisterOutputType(OccCustomerGroupCustomersListOutput{})
 	pulumi.RegisterOutputType(OccCustomerGroupCustomersListArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalNamespaceOccOverviewsFilterOutput{})
-	pulumi.RegisterOutputType(GetInternalNamespaceOccOverviewsFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalNamespaceOccOverviewsOccOverviewCollectionOutput{})
-	pulumi.RegisterOutputType(GetInternalNamespaceOccOverviewsOccOverviewCollectionArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalNamespaceOccOverviewsOccOverviewCollectionItemOutput{})
-	pulumi.RegisterOutputType(GetInternalNamespaceOccOverviewsOccOverviewCollectionItemArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccAvailabilityCatalogsFilterOutput{})
-	pulumi.RegisterOutputType(GetInternalOccAvailabilityCatalogsFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionOutput{})
-	pulumi.RegisterOutputType(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemOutput{})
-	pulumi.RegisterOutputType(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailOutput{})
-	pulumi.RegisterOutputType(GetInternalOccAvailabilityCatalogsOccAvailabilityCatalogCollectionItemMetadataDetailArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlockDetailsFilterOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlockDetailsFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlockDetailsOccHandoverResourceBlockDetailCollectionItemArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlocksFilterOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlocksFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput{})
-	pulumi.RegisterOutputType(GetInternalOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesFilterOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyConstraintItemArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogResourcesInternalOccmDemandSignalCatalogResourceCollectionItemResourcePropertyItemPropertyOptionArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogsFilterOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogsFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalCatalogsOccmDemandSignalCatalogCollectionItemArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalDeliveriesFilterOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalDeliveriesFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalDeliveriesInternalOccmDemandSignalDeliveryCollectionItemArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalItemsFilterOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalItemsFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalItemsInternalOccmDemandSignalItemCollectionItemArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalsFilterOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalsFilterArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionArrayOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemOutput{})
-	pulumi.RegisterOutputType(GetInternalOccmDemandSignalsInternalOccmDemandSignalCollectionItemArrayOutput{})
 	pulumi.RegisterOutputType(GetNamespaceOccOverviewsFilterOutput{})
 	pulumi.RegisterOutputType(GetNamespaceOccOverviewsFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetNamespaceOccOverviewsOccOverviewCollectionOutput{})
@@ -13237,6 +11419,14 @@ func init() {
 	pulumi.RegisterOutputType(GetOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemAssociatedCapacityRequestArrayOutput{})
 	pulumi.RegisterOutputType(GetOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailOutput{})
 	pulumi.RegisterOutputType(GetOccHandoverResourceBlocksOccHandoverResourceBlockCollectionItemPlacementDetailArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmCapacityMoveRequestsFilterOutput{})
+	pulumi.RegisterOutputType(GetOccmCapacityMoveRequestsFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionOutput{})
+	pulumi.RegisterOutputType(GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemOutput{})
+	pulumi.RegisterOutputType(GetOccmCapacityMoveRequestsOccmCapacityMoveRequestCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmCustomerGroupConfigItemOutput{})
+	pulumi.RegisterOutputType(GetOccmCustomerGroupConfigItemArrayOutput{})
 	pulumi.RegisterOutputType(GetOccmDemandSignalCatalogResourcesFilterOutput{})
 	pulumi.RegisterOutputType(GetOccmDemandSignalCatalogResourcesFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetOccmDemandSignalCatalogResourcesOccmDemandSignalCatalogResourceCollectionOutput{})
@@ -13259,12 +11449,48 @@ func init() {
 	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveriesOccmDemandSignalDeliveryCollectionArrayOutput{})
 	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveriesOccmDemandSignalDeliveryCollectionItemOutput{})
 	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveriesOccmDemandSignalDeliveryCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryFulfillmentsFilterOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryFulfillmentsFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryFulfillmentsOccmDemandSignalDeliveryFulfillmentCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemContextArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryHoldingAvailabilitiesOccmDemandSignalDeliveryHoldingAvailabilityCollectionItemSourceLocationArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryResourcesFilterOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryResourcesFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalDeliveryResourcesOccmDemandSignalDeliveryResourceCollectionItemResourcePropertyArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalItemFulfillmentsFilterOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalItemFulfillmentsFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalItemFulfillmentsOccmDemandSignalItemFulfillmentCollectionItemArrayOutput{})
 	pulumi.RegisterOutputType(GetOccmDemandSignalItemsFilterOutput{})
 	pulumi.RegisterOutputType(GetOccmDemandSignalItemsFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetOccmDemandSignalItemsOccmDemandSignalItemCollectionOutput{})
 	pulumi.RegisterOutputType(GetOccmDemandSignalItemsOccmDemandSignalItemCollectionArrayOutput{})
 	pulumi.RegisterOutputType(GetOccmDemandSignalItemsOccmDemandSignalItemCollectionItemOutput{})
 	pulumi.RegisterOutputType(GetOccmDemandSignalItemsOccmDemandSignalItemCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalNotificationConfsFilterOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalNotificationConfsFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionArrayOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemOutput{})
+	pulumi.RegisterOutputType(GetOccmDemandSignalNotificationConfsOccmDemandSignalNotificationConfCollectionItemArrayOutput{})
 	pulumi.RegisterOutputType(GetOccmDemandSignalsFilterOutput{})
 	pulumi.RegisterOutputType(GetOccmDemandSignalsFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetOccmDemandSignalsOccmDemandSignalCollectionOutput{})

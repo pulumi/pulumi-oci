@@ -7,13 +7,21 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
 // This data source provides the list of Network Firewall Policy Url Lists in Oracle Cloud Infrastructure Network Firewall service.
 //
 // Returns a list of URL lists for the Network Firewall Policy.
+// Omitting urlListType is identical to CUSTOM: existing response fields, custom-list counts, filtering and pagination behavior are unchanged.
+// Set urlListType to PREDEFINED to return active predefined URL categories instead of customer-managed lists.
+// Predefined entries are read-only catalog entries, not policy-owned URL lists, and do not consume URL list quotas.
+// For PREDEFINED, displayName matches a category name exactly (2 to 128 characters), and sortBy supports only displayName.
+// Category names are dynamic and are not represented by a fixed public API enum.
+// PREDEFINED page tokens must be used with the same list type, filters and sort order that produced them.
+// This discovery mode does not change rule or profile references: predefined category names continue to use PRE_DEFINED_CATEGORY in profile actions.
+// Create, get-by-name, update, delete and bulk URL List operations continue to operate on custom URL lists only.
 //
 // ## Example Usage
 //
@@ -22,7 +30,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/networkfirewall"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/networkfirewall"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -32,6 +40,7 @@ import (
 //			_, err := networkfirewall.GetNetworkFirewallPolicyUrlLists(ctx, &networkfirewall.GetNetworkFirewallPolicyUrlListsArgs{
 //				NetworkFirewallPolicyId: testNetworkFirewallPolicy.Id,
 //				DisplayName:             pulumi.StringRef(networkFirewallPolicyUrlListDisplayName),
+//				UrlListType:             pulumi.StringRef(networkFirewallPolicyUrlListUrlListType),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -58,6 +67,8 @@ type GetNetworkFirewallPolicyUrlListsArgs struct {
 	Filters     []GetNetworkFirewallPolicyUrlListsFilter `pulumi:"filters"`
 	// Unique Network Firewall Policy identifier
 	NetworkFirewallPolicyId string `pulumi:"networkFirewallPolicyId"`
+	// The type of entries to return. CUSTOM returns customer-managed URL lists in the policy. PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy. Omitting this parameter retains the existing custom URL list behavior.
+	UrlListType *string `pulumi:"urlListType"`
 }
 
 // A collection of values returned by getNetworkFirewallPolicyUrlLists.
@@ -69,6 +80,7 @@ type GetNetworkFirewallPolicyUrlListsResult struct {
 	NetworkFirewallPolicyId string `pulumi:"networkFirewallPolicyId"`
 	// The list of url_list_summary_collection.
 	UrlListSummaryCollections []GetNetworkFirewallPolicyUrlListsUrlListSummaryCollection `pulumi:"urlListSummaryCollections"`
+	UrlListType               *string                                                    `pulumi:"urlListType"`
 }
 
 func GetNetworkFirewallPolicyUrlListsOutput(ctx *pulumi.Context, args GetNetworkFirewallPolicyUrlListsOutputArgs, opts ...pulumi.InvokeOption) GetNetworkFirewallPolicyUrlListsResultOutput {
@@ -83,6 +95,8 @@ type GetNetworkFirewallPolicyUrlListsOutputArgs struct {
 	Filters     GetNetworkFirewallPolicyUrlListsFilterArrayInput `pulumi:"filters"`
 	// Unique Network Firewall Policy identifier
 	NetworkFirewallPolicyId pulumi.StringInput `pulumi:"networkFirewallPolicyId"`
+	// The type of entries to return. CUSTOM returns customer-managed URL lists in the policy. PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy. Omitting this parameter retains the existing custom URL list behavior.
+	UrlListType pulumi.StringPtrInput `pulumi:"urlListType"`
 }
 
 func (GetNetworkFirewallPolicyUrlListsOutputArgs) ElementType() reflect.Type {
@@ -128,6 +142,10 @@ func (o GetNetworkFirewallPolicyUrlListsResultOutput) UrlListSummaryCollections(
 	return o.ApplyT(func(v GetNetworkFirewallPolicyUrlListsResult) []GetNetworkFirewallPolicyUrlListsUrlListSummaryCollection {
 		return v.UrlListSummaryCollections
 	}).(GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionArrayOutput)
+}
+
+func (o GetNetworkFirewallPolicyUrlListsResultOutput) UrlListType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetNetworkFirewallPolicyUrlListsResult) *string { return v.UrlListType }).(pulumi.StringPtrOutput)
 }
 
 func init() {

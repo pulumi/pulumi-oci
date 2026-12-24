@@ -36,6 +36,7 @@ namespace Pulumi.Oci.Email
     ///             { "Operations.CostCenter", "42" },
     ///         },
     ///         EmailIpPoolId = testEmailIpPool.Id,
+    ///         EmailDomainId = testEmailDomain.Id,
     ///         FreeformTags = 
     ///         {
     ///             { "Department", "Finance" },
@@ -75,7 +76,7 @@ namespace Pulumi.Oci.Email
         public Output<string> EmailAddress { get; private set; } = null!;
 
         /// <summary>
-        /// The email domain used to assert responsibility for emails sent from this sender.
+        /// (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
         /// </summary>
         [Output("emailDomainId")]
         public Output<string> EmailDomainId { get; private set; } = null!;
@@ -196,6 +197,12 @@ namespace Pulumi.Oci.Email
         public Input<string> EmailAddress { get; set; } = null!;
 
         /// <summary>
+        /// (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+        /// </summary>
+        [Input("emailDomainId")]
+        public Input<string>? EmailDomainId { get; set; }
+
+        /// <summary>
         /// (Updatable) An optional field. The IpPool [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) used to submit an email by Email Delivery when sent from this sender.
         /// </summary>
         [Input("emailIpPoolId")]
@@ -249,7 +256,7 @@ namespace Pulumi.Oci.Email
         public Input<string>? EmailAddress { get; set; }
 
         /// <summary>
-        /// The email domain used to assert responsibility for emails sent from this sender.
+        /// (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
         /// </summary>
         [Input("emailDomainId")]
         public Input<string>? EmailDomainId { get; set; }

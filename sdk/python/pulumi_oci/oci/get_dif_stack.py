@@ -27,7 +27,7 @@ class GetDifStackResult:
     """
     A collection of values returned by getDifStack.
     """
-    def __init__(__self__, adbs=None, add_service_trigger=None, aidataplatforms=None, compartment_id=None, dataflows=None, defined_tags=None, deploy_artifacts_trigger=None, display_name=None, freeform_tags=None, genais=None, ggcs=None, id=None, lifecycle_details=None, notification_email=None, objectstorages=None, okes=None, omks=None, service_details=None, services=None, stack_id=None, stack_templates=None, state=None, subnet_id=None, system_tags=None, time_created=None, time_updated=None):
+    def __init__(__self__, adbs=None, add_service_trigger=None, aidataplatforms=None, archive_bucket_instance_id=None, caches=None, compartment_id=None, dataflows=None, dataintegrations=None, defined_tags=None, deploy_artifacts_trigger=None, display_name=None, enterpriseais=None, freeform_tags=None, genais=None, ggcs=None, id=None, lifecycle_details=None, managedkafkas=None, notification_email=None, objectstorages=None, okes=None, omks=None, opensearches=None, postgresqls=None, retry_trigger=None, service_details=None, services=None, stack_id=None, stack_templates=None, state=None, subnet_id=None, system_tags=None, time_created=None, time_updated=None):
         if adbs and not isinstance(adbs, list):
             raise TypeError("Expected argument 'adbs' to be a list")
         pulumi.set(__self__, "adbs", adbs)
@@ -37,12 +37,21 @@ class GetDifStackResult:
         if aidataplatforms and not isinstance(aidataplatforms, list):
             raise TypeError("Expected argument 'aidataplatforms' to be a list")
         pulumi.set(__self__, "aidataplatforms", aidataplatforms)
+        if archive_bucket_instance_id and not isinstance(archive_bucket_instance_id, str):
+            raise TypeError("Expected argument 'archive_bucket_instance_id' to be a str")
+        pulumi.set(__self__, "archive_bucket_instance_id", archive_bucket_instance_id)
+        if caches and not isinstance(caches, list):
+            raise TypeError("Expected argument 'caches' to be a list")
+        pulumi.set(__self__, "caches", caches)
         if compartment_id and not isinstance(compartment_id, str):
             raise TypeError("Expected argument 'compartment_id' to be a str")
         pulumi.set(__self__, "compartment_id", compartment_id)
         if dataflows and not isinstance(dataflows, list):
             raise TypeError("Expected argument 'dataflows' to be a list")
         pulumi.set(__self__, "dataflows", dataflows)
+        if dataintegrations and not isinstance(dataintegrations, list):
+            raise TypeError("Expected argument 'dataintegrations' to be a list")
+        pulumi.set(__self__, "dataintegrations", dataintegrations)
         if defined_tags and not isinstance(defined_tags, dict):
             raise TypeError("Expected argument 'defined_tags' to be a dict")
         pulumi.set(__self__, "defined_tags", defined_tags)
@@ -52,6 +61,9 @@ class GetDifStackResult:
         if display_name and not isinstance(display_name, str):
             raise TypeError("Expected argument 'display_name' to be a str")
         pulumi.set(__self__, "display_name", display_name)
+        if enterpriseais and not isinstance(enterpriseais, list):
+            raise TypeError("Expected argument 'enterpriseais' to be a list")
+        pulumi.set(__self__, "enterpriseais", enterpriseais)
         if freeform_tags and not isinstance(freeform_tags, dict):
             raise TypeError("Expected argument 'freeform_tags' to be a dict")
         pulumi.set(__self__, "freeform_tags", freeform_tags)
@@ -67,6 +79,9 @@ class GetDifStackResult:
         if lifecycle_details and not isinstance(lifecycle_details, str):
             raise TypeError("Expected argument 'lifecycle_details' to be a str")
         pulumi.set(__self__, "lifecycle_details", lifecycle_details)
+        if managedkafkas and not isinstance(managedkafkas, list):
+            raise TypeError("Expected argument 'managedkafkas' to be a list")
+        pulumi.set(__self__, "managedkafkas", managedkafkas)
         if notification_email and not isinstance(notification_email, str):
             raise TypeError("Expected argument 'notification_email' to be a str")
         pulumi.set(__self__, "notification_email", notification_email)
@@ -79,6 +94,15 @@ class GetDifStackResult:
         if omks and not isinstance(omks, list):
             raise TypeError("Expected argument 'omks' to be a list")
         pulumi.set(__self__, "omks", omks)
+        if opensearches and not isinstance(opensearches, list):
+            raise TypeError("Expected argument 'opensearches' to be a list")
+        pulumi.set(__self__, "opensearches", opensearches)
+        if postgresqls and not isinstance(postgresqls, list):
+            raise TypeError("Expected argument 'postgresqls' to be a list")
+        pulumi.set(__self__, "postgresqls", postgresqls)
+        if retry_trigger and not isinstance(retry_trigger, int):
+            raise TypeError("Expected argument 'retry_trigger' to be a int")
+        pulumi.set(__self__, "retry_trigger", retry_trigger)
         if service_details and not isinstance(service_details, list):
             raise TypeError("Expected argument 'service_details' to be a list")
         pulumi.set(__self__, "service_details", service_details)
@@ -129,6 +153,19 @@ class GetDifStackResult:
         return pulumi.get(self, "aidataplatforms")
 
     @_builtins.property
+    @pulumi.getter(name="archiveBucketInstanceId")
+    def archive_bucket_instance_id(self) -> _builtins.str:
+        return pulumi.get(self, "archive_bucket_instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def caches(self) -> Sequence['outputs.GetDifStackCacheResult']:
+        """
+        Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+        """
+        return pulumi.get(self, "caches")
+
+    @_builtins.property
     @pulumi.getter(name="compartmentId")
     def compartment_id(self) -> _builtins.str:
         """
@@ -143,6 +180,14 @@ class GetDifStackResult:
         DATAFLOW details if dataflow is included in the services.
         """
         return pulumi.get(self, "dataflows")
+
+    @_builtins.property
+    @pulumi.getter
+    def dataintegrations(self) -> Sequence['outputs.GetDifStackDataintegrationResult']:
+        """
+        DataIntegration Details if DataIntegration is included in services.
+        """
+        return pulumi.get(self, "dataintegrations")
 
     @_builtins.property
     @pulumi.getter(name="definedTags")
@@ -161,9 +206,17 @@ class GetDifStackResult:
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        name of the service
+        Display name of the database node. It must be unique within the DB System.
         """
         return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def enterpriseais(self) -> Sequence['outputs.GetDifStackEnterpriseaiResult']:
+        """
+        Enterprise AI application details if enterpriseai is included in services.
+        """
+        return pulumi.get(self, "enterpriseais")
 
     @_builtins.property
     @pulumi.getter(name="freeformTags")
@@ -206,6 +259,14 @@ class GetDifStackResult:
         return pulumi.get(self, "lifecycle_details")
 
     @_builtins.property
+    @pulumi.getter
+    def managedkafkas(self) -> Sequence['outputs.GetDifStackManagedkafkaResult']:
+        """
+        Managed Kafka cluster details if managedkafka is included in the services.
+        """
+        return pulumi.get(self, "managedkafkas")
+
+    @_builtins.property
     @pulumi.getter(name="notificationEmail")
     def notification_email(self) -> _builtins.str:
         """
@@ -236,6 +297,27 @@ class GetDifStackResult:
         OMK Details if omk is included in services.
         """
         return pulumi.get(self, "omks")
+
+    @_builtins.property
+    @pulumi.getter
+    def opensearches(self) -> Sequence['outputs.GetDifStackOpensearchResult']:
+        """
+        OpenSearch cluster details if opensearch is included in services.
+        """
+        return pulumi.get(self, "opensearches")
+
+    @_builtins.property
+    @pulumi.getter
+    def postgresqls(self) -> Sequence['outputs.GetDifStackPostgresqlResult']:
+        """
+        PostgreSql DB System details if postgresql is included in the services.
+        """
+        return pulumi.get(self, "postgresqls")
+
+    @_builtins.property
+    @pulumi.getter(name="retryTrigger")
+    def retry_trigger(self) -> _builtins.int:
+        return pulumi.get(self, "retry_trigger")
 
     @_builtins.property
     @pulumi.getter(name="serviceDetails")
@@ -278,7 +360,7 @@ class GetDifStackResult:
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> _builtins.str:
         """
-        The OCID of the subnet of the GGCS deployment's private endpoint.
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -316,20 +398,28 @@ class AwaitableGetDifStackResult(GetDifStackResult):
             adbs=self.adbs,
             add_service_trigger=self.add_service_trigger,
             aidataplatforms=self.aidataplatforms,
+            archive_bucket_instance_id=self.archive_bucket_instance_id,
+            caches=self.caches,
             compartment_id=self.compartment_id,
             dataflows=self.dataflows,
+            dataintegrations=self.dataintegrations,
             defined_tags=self.defined_tags,
             deploy_artifacts_trigger=self.deploy_artifacts_trigger,
             display_name=self.display_name,
+            enterpriseais=self.enterpriseais,
             freeform_tags=self.freeform_tags,
             genais=self.genais,
             ggcs=self.ggcs,
             id=self.id,
             lifecycle_details=self.lifecycle_details,
+            managedkafkas=self.managedkafkas,
             notification_email=self.notification_email,
             objectstorages=self.objectstorages,
             okes=self.okes,
             omks=self.omks,
+            opensearches=self.opensearches,
+            postgresqls=self.postgresqls,
+            retry_trigger=self.retry_trigger,
             service_details=self.service_details,
             services=self.services,
             stack_id=self.stack_id,
@@ -369,20 +459,28 @@ def get_dif_stack(stack_id: Optional[_builtins.str] = None,
         adbs=pulumi.get(__ret__, 'adbs'),
         add_service_trigger=pulumi.get(__ret__, 'add_service_trigger'),
         aidataplatforms=pulumi.get(__ret__, 'aidataplatforms'),
+        archive_bucket_instance_id=pulumi.get(__ret__, 'archive_bucket_instance_id'),
+        caches=pulumi.get(__ret__, 'caches'),
         compartment_id=pulumi.get(__ret__, 'compartment_id'),
         dataflows=pulumi.get(__ret__, 'dataflows'),
+        dataintegrations=pulumi.get(__ret__, 'dataintegrations'),
         defined_tags=pulumi.get(__ret__, 'defined_tags'),
         deploy_artifacts_trigger=pulumi.get(__ret__, 'deploy_artifacts_trigger'),
         display_name=pulumi.get(__ret__, 'display_name'),
+        enterpriseais=pulumi.get(__ret__, 'enterpriseais'),
         freeform_tags=pulumi.get(__ret__, 'freeform_tags'),
         genais=pulumi.get(__ret__, 'genais'),
         ggcs=pulumi.get(__ret__, 'ggcs'),
         id=pulumi.get(__ret__, 'id'),
         lifecycle_details=pulumi.get(__ret__, 'lifecycle_details'),
+        managedkafkas=pulumi.get(__ret__, 'managedkafkas'),
         notification_email=pulumi.get(__ret__, 'notification_email'),
         objectstorages=pulumi.get(__ret__, 'objectstorages'),
         okes=pulumi.get(__ret__, 'okes'),
         omks=pulumi.get(__ret__, 'omks'),
+        opensearches=pulumi.get(__ret__, 'opensearches'),
+        postgresqls=pulumi.get(__ret__, 'postgresqls'),
+        retry_trigger=pulumi.get(__ret__, 'retry_trigger'),
         service_details=pulumi.get(__ret__, 'service_details'),
         services=pulumi.get(__ret__, 'services'),
         stack_id=pulumi.get(__ret__, 'stack_id'),
@@ -419,20 +517,28 @@ def get_dif_stack_output(stack_id: pulumi.Input[Optional[_builtins.str]] = None,
         adbs=pulumi.get(__response__, 'adbs'),
         add_service_trigger=pulumi.get(__response__, 'add_service_trigger'),
         aidataplatforms=pulumi.get(__response__, 'aidataplatforms'),
+        archive_bucket_instance_id=pulumi.get(__response__, 'archive_bucket_instance_id'),
+        caches=pulumi.get(__response__, 'caches'),
         compartment_id=pulumi.get(__response__, 'compartment_id'),
         dataflows=pulumi.get(__response__, 'dataflows'),
+        dataintegrations=pulumi.get(__response__, 'dataintegrations'),
         defined_tags=pulumi.get(__response__, 'defined_tags'),
         deploy_artifacts_trigger=pulumi.get(__response__, 'deploy_artifacts_trigger'),
         display_name=pulumi.get(__response__, 'display_name'),
+        enterpriseais=pulumi.get(__response__, 'enterpriseais'),
         freeform_tags=pulumi.get(__response__, 'freeform_tags'),
         genais=pulumi.get(__response__, 'genais'),
         ggcs=pulumi.get(__response__, 'ggcs'),
         id=pulumi.get(__response__, 'id'),
         lifecycle_details=pulumi.get(__response__, 'lifecycle_details'),
+        managedkafkas=pulumi.get(__response__, 'managedkafkas'),
         notification_email=pulumi.get(__response__, 'notification_email'),
         objectstorages=pulumi.get(__response__, 'objectstorages'),
         okes=pulumi.get(__response__, 'okes'),
         omks=pulumi.get(__response__, 'omks'),
+        opensearches=pulumi.get(__response__, 'opensearches'),
+        postgresqls=pulumi.get(__response__, 'postgresqls'),
+        retry_trigger=pulumi.get(__response__, 'retry_trigger'),
         service_details=pulumi.get(__response__, 'service_details'),
         services=pulumi.get(__response__, 'services'),
         stack_id=pulumi.get(__response__, 'stack_id'),

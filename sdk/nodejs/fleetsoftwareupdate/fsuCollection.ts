@@ -31,6 +31,7 @@ import * as utilities from "../utilities";
  *             strategy: fsuCollectionComponentsFleetDiscoveryStrategy,
  *             filters: [{
  *                 type: fsuCollectionComponentsFleetDiscoveryFiltersType,
+ *                 customExadataReleases: fsuCollectionComponentsFleetDiscoveryFiltersCustomExadataReleases,
  *                 entityType: fsuCollectionComponentsFleetDiscoveryFiltersEntityType,
  *                 exadataReleases: fsuCollectionComponentsFleetDiscoveryFiltersExadataReleases,
  *                 identifiers: fsuCollectionComponentsFleetDiscoveryFiltersIdentifiers,
@@ -56,6 +57,7 @@ import * as utilities from "../utilities";
  *         strategy: fsuCollectionFleetDiscoveryStrategy,
  *         filters: [{
  *             type: fsuCollectionFleetDiscoveryFiltersType,
+ *             customExadataReleases: fsuCollectionFleetDiscoveryFiltersCustomExadataReleases,
  *             entityType: fsuCollectionFleetDiscoveryFiltersEntityType,
  *             exadataReleases: fsuCollectionFleetDiscoveryFiltersExadataReleases,
  *             identifiers: fsuCollectionFleetDiscoveryFiltersIdentifiers,

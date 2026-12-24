@@ -94,6 +94,23 @@ public final class NetworkFirewallPolicyUrlListState extends com.pulumi.resource
     }
 
     /**
+     * The type of pattern.
+     * * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+     * 
+     */
+    @Import(name="type")
+    private @Nullable Output<String> type;
+
+    /**
+     * @return The type of pattern.
+     * * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+     * 
+     */
+    public Optional<Output<String>> type() {
+        return Optional.ofNullable(this.type);
+    }
+
+    /**
      * (Updatable) List of urls.
      * 
      */
@@ -116,6 +133,7 @@ public final class NetworkFirewallPolicyUrlListState extends com.pulumi.resource
         this.networkFirewallPolicyId = $.networkFirewallPolicyId;
         this.parentResourceId = $.parentResourceId;
         this.totalUrls = $.totalUrls;
+        this.type = $.type;
         this.urls = $.urls;
     }
 
@@ -240,6 +258,29 @@ public final class NetworkFirewallPolicyUrlListState extends com.pulumi.resource
          */
         public Builder totalUrls(Integer totalUrls) {
             return totalUrls(Output.of(totalUrls));
+        }
+
+        /**
+         * @param type The type of pattern.
+         * * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder type(@Nullable Output<String> type) {
+            $.type = type;
+            return this;
+        }
+
+        /**
+         * @param type The type of pattern.
+         * * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder type(String type) {
+            return type(Output.of(type));
         }
 
         /**

@@ -14,6 +14,10 @@ namespace Pulumi.Oci.FleetSoftwareUpdate.Outputs
     public sealed class FsuCollectionComponentFleetDiscoveryFilter
     {
         /// <summary>
+        /// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_&lt;OracleLinux majorVersion&gt;_&lt;Exadata major release version&gt;_&lt;Exadata patch release version&gt;, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+        /// </summary>
+        public readonly ImmutableArray<string> CustomExadataReleases;
+        /// <summary>
         /// Type of resource to match in the discovery.
         /// </summary>
         public readonly string? EntityType;
@@ -48,6 +52,8 @@ namespace Pulumi.Oci.FleetSoftwareUpdate.Outputs
 
         [OutputConstructor]
         private FsuCollectionComponentFleetDiscoveryFilter(
+            ImmutableArray<string> customExadataReleases,
+
             string? entityType,
 
             ImmutableArray<string> exadataReleases,
@@ -64,6 +70,7 @@ namespace Pulumi.Oci.FleetSoftwareUpdate.Outputs
 
             ImmutableArray<string> versions)
         {
+            CustomExadataReleases = customExadataReleases;
             EntityType = entityType;
             ExadataReleases = exadataReleases;
             Identifiers = identifiers;

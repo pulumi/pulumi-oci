@@ -146,6 +146,10 @@ export interface GetOpensearchClusterResult {
      */
     readonly loadBalancerConfigs: outputs.Opensearch.GetOpensearchClusterLoadBalancerConfig[];
     /**
+     * Specifies logging configuration for the given cluster or pipeline
+     */
+    readonly loggingConfigs: outputs.Opensearch.GetOpensearchClusterLoggingConfig[];
+    /**
      * Details for the maintenance activity.
      */
     readonly maintenanceDetails: outputs.Opensearch.GetOpensearchClusterMaintenanceDetail[];

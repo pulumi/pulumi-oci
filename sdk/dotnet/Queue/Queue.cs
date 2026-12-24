@@ -52,6 +52,7 @@ namespace Pulumi.Oci.Queue
     ///         {
     ///             { "bar-key", "value" },
     ///         },
+    ///         QueueType = "STANDARD",
     ///         RetentionInSeconds = queueRetentionInSeconds,
     ///         TimeoutInSeconds = queueTimeoutInSeconds,
     ///         VisibilityInSeconds = queueVisibilityInSeconds,
@@ -59,6 +60,34 @@ namespace Pulumi.Oci.Queue
     /// 
     /// });
     /// ```
+    /// 
+    /// To create a FIFO queue, use `QueueType = "FIFO"` and omit the `CONSUMER_GROUPS` capability:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Oci = Pulumi.Oci;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var fifoQueue = new Oci.Queue.Queue("fifo_queue", new()
+    ///     {
+    ///         CompartmentId = compartmentId,
+    ///         DisplayName = "fifo-queue",
+    ///         QueueType = "FIFO",
+    ///         FifoConfig = new Oci.Queue.Inputs.QueueFifoConfigArgs
+    ///         {
+    ///             DeduplicationWindowSeconds = 300,
+    ///             IsContentBasedDedupEnabled = "TRUE",
+    ///             MaxInflightPerChannel = 1,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// Omitting `FifoConfig` when creating a FIFO queue uses the service defaults: a 300-second deduplication window, content-based deduplication disabled (`"FALSE"`), and one in-flight message per channel. Changing `QueueType` or a configured FIFO setting replaces the queue. Omitting these optional fields on an existing queue preserves its current policy.
     /// 
     /// ## Import
     /// 
@@ -72,7 +101,7 @@ namespace Pulumi.Oci.Queue
     public partial class Queue : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Updatable) The capability to add on the queue
+        /// (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
         /// </summary>
         [Output("capabilities")]
         public Output<ImmutableArray<Outputs.QueueCapability>> Capabilities { get; private set; } = null!;
@@ -114,6 +143,12 @@ namespace Pulumi.Oci.Queue
         public Output<string> DisplayName { get; private set; } = null!;
 
         /// <summary>
+        /// FIFO-specific configuration for `QueueType = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
+        /// </summary>
+        [Output("fifoConfig")]
+        public Output<Outputs.QueueFifoConfig> FifoConfig { get; private set; } = null!;
+
+        /// <summary>
         /// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
         /// </summary>
         [Output("freeformTags")]
@@ -145,6 +180,12 @@ namespace Pulumi.Oci.Queue
         /// </summary>
         [Output("purgeType")]
         public Output<string?> PurgeType { get; private set; } = null!;
+
+        /// <summary>
+        /// `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+        /// </summary>
+        [Output("queueType")]
+        public Output<string> QueueType { get; private set; } = null!;
 
         /// <summary>
         /// The retention period of messages in the queue, in seconds.
@@ -238,7 +279,7 @@ namespace Pulumi.Oci.Queue
         private InputList<Inputs.QueueCapabilityArgs>? _capabilities;
 
         /// <summary>
-        /// (Updatable) The capability to add on the queue
+        /// (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
         /// </summary>
         public InputList<Inputs.QueueCapabilityArgs> Capabilities
         {
@@ -288,6 +329,12 @@ namespace Pulumi.Oci.Queue
         [Input("displayName", required: true)]
         public Input<string> DisplayName { get; set; } = null!;
 
+        /// <summary>
+        /// FIFO-specific configuration for `QueueType = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
+        /// </summary>
+        [Input("fifoConfig")]
+        public Input<Inputs.QueueFifoConfigArgs>? FifoConfig { get; set; }
+
         [Input("freeformTags")]
         private InputMap<string>? _freeformTags;
 
@@ -314,6 +361,12 @@ namespace Pulumi.Oci.Queue
         /// </summary>
         [Input("purgeType")]
         public Input<string>? PurgeType { get; set; }
+
+        /// <summary>
+        /// `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+        /// </summary>
+        [Input("queueType")]
+        public Input<string>? QueueType { get; set; }
 
         /// <summary>
         /// The retention period of messages in the queue, in seconds.
@@ -345,7 +398,7 @@ namespace Pulumi.Oci.Queue
         private InputList<Inputs.QueueCapabilityGetArgs>? _capabilities;
 
         /// <summary>
-        /// (Updatable) The capability to add on the queue
+        /// (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
         /// </summary>
         public InputList<Inputs.QueueCapabilityGetArgs> Capabilities
         {
@@ -395,6 +448,12 @@ namespace Pulumi.Oci.Queue
         [Input("displayName")]
         public Input<string>? DisplayName { get; set; }
 
+        /// <summary>
+        /// FIFO-specific configuration for `QueueType = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
+        /// </summary>
+        [Input("fifoConfig")]
+        public Input<Inputs.QueueFifoConfigGetArgs>? FifoConfig { get; set; }
+
         [Input("freeformTags")]
         private InputMap<string>? _freeformTags;
 
@@ -433,6 +492,12 @@ namespace Pulumi.Oci.Queue
         /// </summary>
         [Input("purgeType")]
         public Input<string>? PurgeType { get; set; }
+
+        /// <summary>
+        /// `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+        /// </summary>
+        [Input("queueType")]
+        public Input<string>? QueueType { get; set; }
 
         /// <summary>
         /// The retention period of messages in the queue, in seconds.

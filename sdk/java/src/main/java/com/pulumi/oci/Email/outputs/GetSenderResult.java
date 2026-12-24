@@ -30,7 +30,7 @@ public final class GetSenderResult {
      */
     private String emailAddress;
     /**
-     * @return The email domain used to assert responsibility for emails sent from this sender.
+     * @return The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
      * 
      */
     private String emailDomainId;
@@ -99,7 +99,7 @@ public final class GetSenderResult {
         return this.emailAddress;
     }
     /**
-     * @return The email domain used to assert responsibility for emails sent from this sender.
+     * @return The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
      * 
      */
     public String emailDomainId() {

@@ -44,6 +44,10 @@ import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyNatRulePlai
 import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyNatRulesArgs;
 import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyNatRulesPlainArgs;
 import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyPlainArgs;
+import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyProfileUrlFilteringArgs;
+import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyProfileUrlFilteringPlainArgs;
+import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyProfileUrlFilteringsArgs;
+import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyProfileUrlFilteringsPlainArgs;
 import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicySecurityRuleArgs;
 import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicySecurityRulePlainArgs;
 import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicySecurityRulesArgs;
@@ -82,6 +86,8 @@ import com.pulumi.oci.NetworkFirewall.outputs.GetNetworkFirewallPolicyMappedSecr
 import com.pulumi.oci.NetworkFirewall.outputs.GetNetworkFirewallPolicyMappedSecretsResult;
 import com.pulumi.oci.NetworkFirewall.outputs.GetNetworkFirewallPolicyNatRuleResult;
 import com.pulumi.oci.NetworkFirewall.outputs.GetNetworkFirewallPolicyNatRulesResult;
+import com.pulumi.oci.NetworkFirewall.outputs.GetNetworkFirewallPolicyProfileUrlFilteringResult;
+import com.pulumi.oci.NetworkFirewall.outputs.GetNetworkFirewallPolicyProfileUrlFilteringsResult;
 import com.pulumi.oci.NetworkFirewall.outputs.GetNetworkFirewallPolicyResult;
 import com.pulumi.oci.NetworkFirewall.outputs.GetNetworkFirewallPolicySecurityRuleResult;
 import com.pulumi.oci.NetworkFirewall.outputs.GetNetworkFirewallPolicySecurityRulesResult;
@@ -3975,6 +3981,436 @@ public final class NetworkFirewallFunctions {
         return Deployment.getInstance().invokeAsync("oci:NetworkFirewall/getNetworkFirewallPolicyNatRules:getNetworkFirewallPolicyNatRules", TypeShape.of(GetNetworkFirewallPolicyNatRulesResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * This data source provides details about a specific Network Firewall Policy Url Filtering Profile resource in Oracle Cloud Infrastructure Network Firewall service.
+     * 
+     * Gets a URL filtering profile by name in the context of a Network Firewall Policy.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.NetworkFirewall.NetworkFirewallFunctions;
+     * import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyProfileUrlFilteringArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testNetworkFirewallPolicyProfileUrlFiltering = NetworkFirewallFunctions.getNetworkFirewallPolicyProfileUrlFiltering(GetNetworkFirewallPolicyProfileUrlFilteringArgs.builder()
+     *             .name(networkFirewallPolicyProfileUrlFilteringName)
+     *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNetworkFirewallPolicyProfileUrlFilteringResult> getNetworkFirewallPolicyProfileUrlFiltering(GetNetworkFirewallPolicyProfileUrlFilteringArgs args) {
+        return getNetworkFirewallPolicyProfileUrlFiltering(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Network Firewall Policy Url Filtering Profile resource in Oracle Cloud Infrastructure Network Firewall service.
+     * 
+     * Gets a URL filtering profile by name in the context of a Network Firewall Policy.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.NetworkFirewall.NetworkFirewallFunctions;
+     * import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyProfileUrlFilteringArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testNetworkFirewallPolicyProfileUrlFiltering = NetworkFirewallFunctions.getNetworkFirewallPolicyProfileUrlFiltering(GetNetworkFirewallPolicyProfileUrlFilteringArgs.builder()
+     *             .name(networkFirewallPolicyProfileUrlFilteringName)
+     *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNetworkFirewallPolicyProfileUrlFilteringResult> getNetworkFirewallPolicyProfileUrlFilteringPlain(GetNetworkFirewallPolicyProfileUrlFilteringPlainArgs args) {
+        return getNetworkFirewallPolicyProfileUrlFilteringPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Network Firewall Policy Url Filtering Profile resource in Oracle Cloud Infrastructure Network Firewall service.
+     * 
+     * Gets a URL filtering profile by name in the context of a Network Firewall Policy.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.NetworkFirewall.NetworkFirewallFunctions;
+     * import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyProfileUrlFilteringArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testNetworkFirewallPolicyProfileUrlFiltering = NetworkFirewallFunctions.getNetworkFirewallPolicyProfileUrlFiltering(GetNetworkFirewallPolicyProfileUrlFilteringArgs.builder()
+     *             .name(networkFirewallPolicyProfileUrlFilteringName)
+     *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNetworkFirewallPolicyProfileUrlFilteringResult> getNetworkFirewallPolicyProfileUrlFiltering(GetNetworkFirewallPolicyProfileUrlFilteringArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:NetworkFirewall/getNetworkFirewallPolicyProfileUrlFiltering:getNetworkFirewallPolicyProfileUrlFiltering", TypeShape.of(GetNetworkFirewallPolicyProfileUrlFilteringResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Network Firewall Policy Url Filtering Profile resource in Oracle Cloud Infrastructure Network Firewall service.
+     * 
+     * Gets a URL filtering profile by name in the context of a Network Firewall Policy.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.NetworkFirewall.NetworkFirewallFunctions;
+     * import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyProfileUrlFilteringArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testNetworkFirewallPolicyProfileUrlFiltering = NetworkFirewallFunctions.getNetworkFirewallPolicyProfileUrlFiltering(GetNetworkFirewallPolicyProfileUrlFilteringArgs.builder()
+     *             .name(networkFirewallPolicyProfileUrlFilteringName)
+     *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNetworkFirewallPolicyProfileUrlFilteringResult> getNetworkFirewallPolicyProfileUrlFiltering(GetNetworkFirewallPolicyProfileUrlFilteringArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:NetworkFirewall/getNetworkFirewallPolicyProfileUrlFiltering:getNetworkFirewallPolicyProfileUrlFiltering", TypeShape.of(GetNetworkFirewallPolicyProfileUrlFilteringResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Network Firewall Policy Url Filtering Profile resource in Oracle Cloud Infrastructure Network Firewall service.
+     * 
+     * Gets a URL filtering profile by name in the context of a Network Firewall Policy.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.NetworkFirewall.NetworkFirewallFunctions;
+     * import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyProfileUrlFilteringArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testNetworkFirewallPolicyProfileUrlFiltering = NetworkFirewallFunctions.getNetworkFirewallPolicyProfileUrlFiltering(GetNetworkFirewallPolicyProfileUrlFilteringArgs.builder()
+     *             .name(networkFirewallPolicyProfileUrlFilteringName)
+     *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNetworkFirewallPolicyProfileUrlFilteringResult> getNetworkFirewallPolicyProfileUrlFilteringPlain(GetNetworkFirewallPolicyProfileUrlFilteringPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:NetworkFirewall/getNetworkFirewallPolicyProfileUrlFiltering:getNetworkFirewallPolicyProfileUrlFiltering", TypeShape.of(GetNetworkFirewallPolicyProfileUrlFilteringResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Network Firewall Policy Url Filtering Profiles in Oracle Cloud Infrastructure Network Firewall service.
+     * 
+     * Returns a list of URL filtering profile summaries for the Network Firewall Policy.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.NetworkFirewall.NetworkFirewallFunctions;
+     * import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyProfileUrlFilteringsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testNetworkFirewallPolicyProfileUrlFilterings = NetworkFirewallFunctions.getNetworkFirewallPolicyProfileUrlFilterings(GetNetworkFirewallPolicyProfileUrlFilteringsArgs.builder()
+     *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
+     *             .displayName(networkFirewallPolicyProfileUrlFilteringDisplayName)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNetworkFirewallPolicyProfileUrlFilteringsResult> getNetworkFirewallPolicyProfileUrlFilterings(GetNetworkFirewallPolicyProfileUrlFilteringsArgs args) {
+        return getNetworkFirewallPolicyProfileUrlFilterings(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Network Firewall Policy Url Filtering Profiles in Oracle Cloud Infrastructure Network Firewall service.
+     * 
+     * Returns a list of URL filtering profile summaries for the Network Firewall Policy.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.NetworkFirewall.NetworkFirewallFunctions;
+     * import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyProfileUrlFilteringsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testNetworkFirewallPolicyProfileUrlFilterings = NetworkFirewallFunctions.getNetworkFirewallPolicyProfileUrlFilterings(GetNetworkFirewallPolicyProfileUrlFilteringsArgs.builder()
+     *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
+     *             .displayName(networkFirewallPolicyProfileUrlFilteringDisplayName)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNetworkFirewallPolicyProfileUrlFilteringsResult> getNetworkFirewallPolicyProfileUrlFilteringsPlain(GetNetworkFirewallPolicyProfileUrlFilteringsPlainArgs args) {
+        return getNetworkFirewallPolicyProfileUrlFilteringsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Network Firewall Policy Url Filtering Profiles in Oracle Cloud Infrastructure Network Firewall service.
+     * 
+     * Returns a list of URL filtering profile summaries for the Network Firewall Policy.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.NetworkFirewall.NetworkFirewallFunctions;
+     * import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyProfileUrlFilteringsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testNetworkFirewallPolicyProfileUrlFilterings = NetworkFirewallFunctions.getNetworkFirewallPolicyProfileUrlFilterings(GetNetworkFirewallPolicyProfileUrlFilteringsArgs.builder()
+     *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
+     *             .displayName(networkFirewallPolicyProfileUrlFilteringDisplayName)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNetworkFirewallPolicyProfileUrlFilteringsResult> getNetworkFirewallPolicyProfileUrlFilterings(GetNetworkFirewallPolicyProfileUrlFilteringsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:NetworkFirewall/getNetworkFirewallPolicyProfileUrlFilterings:getNetworkFirewallPolicyProfileUrlFilterings", TypeShape.of(GetNetworkFirewallPolicyProfileUrlFilteringsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Network Firewall Policy Url Filtering Profiles in Oracle Cloud Infrastructure Network Firewall service.
+     * 
+     * Returns a list of URL filtering profile summaries for the Network Firewall Policy.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.NetworkFirewall.NetworkFirewallFunctions;
+     * import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyProfileUrlFilteringsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testNetworkFirewallPolicyProfileUrlFilterings = NetworkFirewallFunctions.getNetworkFirewallPolicyProfileUrlFilterings(GetNetworkFirewallPolicyProfileUrlFilteringsArgs.builder()
+     *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
+     *             .displayName(networkFirewallPolicyProfileUrlFilteringDisplayName)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetNetworkFirewallPolicyProfileUrlFilteringsResult> getNetworkFirewallPolicyProfileUrlFilterings(GetNetworkFirewallPolicyProfileUrlFilteringsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:NetworkFirewall/getNetworkFirewallPolicyProfileUrlFilterings:getNetworkFirewallPolicyProfileUrlFilterings", TypeShape.of(GetNetworkFirewallPolicyProfileUrlFilteringsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Network Firewall Policy Url Filtering Profiles in Oracle Cloud Infrastructure Network Firewall service.
+     * 
+     * Returns a list of URL filtering profile summaries for the Network Firewall Policy.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.NetworkFirewall.NetworkFirewallFunctions;
+     * import com.pulumi.oci.NetworkFirewall.inputs.GetNetworkFirewallPolicyProfileUrlFilteringsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testNetworkFirewallPolicyProfileUrlFilterings = NetworkFirewallFunctions.getNetworkFirewallPolicyProfileUrlFilterings(GetNetworkFirewallPolicyProfileUrlFilteringsArgs.builder()
+     *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
+     *             .displayName(networkFirewallPolicyProfileUrlFilteringDisplayName)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetNetworkFirewallPolicyProfileUrlFilteringsResult> getNetworkFirewallPolicyProfileUrlFilteringsPlain(GetNetworkFirewallPolicyProfileUrlFilteringsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:NetworkFirewall/getNetworkFirewallPolicyProfileUrlFilterings:getNetworkFirewallPolicyProfileUrlFilterings", TypeShape.of(GetNetworkFirewallPolicyProfileUrlFilteringsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides details about a specific Network Firewall Policy Security Rule resource in Oracle Cloud Infrastructure Network Firewall service.
      * 
      * Get Security Rule by the given name in the context of network firewall policy.
@@ -5923,6 +6359,14 @@ public final class NetworkFirewallFunctions {
      * This data source provides the list of Network Firewall Policy Url Lists in Oracle Cloud Infrastructure Network Firewall service.
      * 
      * Returns a list of URL lists for the Network Firewall Policy.
+     * Omitting urlListType is identical to CUSTOM: existing response fields, custom-list counts, filtering and pagination behavior are unchanged.
+     * Set urlListType to PREDEFINED to return active predefined URL categories instead of customer-managed lists.
+     * Predefined entries are read-only catalog entries, not policy-owned URL lists, and do not consume URL list quotas.
+     * For PREDEFINED, displayName matches a category name exactly (2 to 128 characters), and sortBy supports only displayName.
+     * Category names are dynamic and are not represented by a fixed public API enum.
+     * PREDEFINED page tokens must be used with the same list type, filters and sort order that produced them.
+     * This discovery mode does not change rule or profile references: predefined category names continue to use PRE_DEFINED_CATEGORY in profile actions.
+     * Create, get-by-name, update, delete and bulk URL List operations continue to operate on custom URL lists only.
      * 
      * ## Example Usage
      * 
@@ -5951,6 +6395,7 @@ public final class NetworkFirewallFunctions {
      *         final var testNetworkFirewallPolicyUrlLists = NetworkFirewallFunctions.getNetworkFirewallPolicyUrlLists(GetNetworkFirewallPolicyUrlListsArgs.builder()
      *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
      *             .displayName(networkFirewallPolicyUrlListDisplayName)
+     *             .urlListType(networkFirewallPolicyUrlListUrlListType)
      *             .build());
      * 
      *     }
@@ -5966,6 +6411,14 @@ public final class NetworkFirewallFunctions {
      * This data source provides the list of Network Firewall Policy Url Lists in Oracle Cloud Infrastructure Network Firewall service.
      * 
      * Returns a list of URL lists for the Network Firewall Policy.
+     * Omitting urlListType is identical to CUSTOM: existing response fields, custom-list counts, filtering and pagination behavior are unchanged.
+     * Set urlListType to PREDEFINED to return active predefined URL categories instead of customer-managed lists.
+     * Predefined entries are read-only catalog entries, not policy-owned URL lists, and do not consume URL list quotas.
+     * For PREDEFINED, displayName matches a category name exactly (2 to 128 characters), and sortBy supports only displayName.
+     * Category names are dynamic and are not represented by a fixed public API enum.
+     * PREDEFINED page tokens must be used with the same list type, filters and sort order that produced them.
+     * This discovery mode does not change rule or profile references: predefined category names continue to use PRE_DEFINED_CATEGORY in profile actions.
+     * Create, get-by-name, update, delete and bulk URL List operations continue to operate on custom URL lists only.
      * 
      * ## Example Usage
      * 
@@ -5994,6 +6447,7 @@ public final class NetworkFirewallFunctions {
      *         final var testNetworkFirewallPolicyUrlLists = NetworkFirewallFunctions.getNetworkFirewallPolicyUrlLists(GetNetworkFirewallPolicyUrlListsArgs.builder()
      *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
      *             .displayName(networkFirewallPolicyUrlListDisplayName)
+     *             .urlListType(networkFirewallPolicyUrlListUrlListType)
      *             .build());
      * 
      *     }
@@ -6009,6 +6463,14 @@ public final class NetworkFirewallFunctions {
      * This data source provides the list of Network Firewall Policy Url Lists in Oracle Cloud Infrastructure Network Firewall service.
      * 
      * Returns a list of URL lists for the Network Firewall Policy.
+     * Omitting urlListType is identical to CUSTOM: existing response fields, custom-list counts, filtering and pagination behavior are unchanged.
+     * Set urlListType to PREDEFINED to return active predefined URL categories instead of customer-managed lists.
+     * Predefined entries are read-only catalog entries, not policy-owned URL lists, and do not consume URL list quotas.
+     * For PREDEFINED, displayName matches a category name exactly (2 to 128 characters), and sortBy supports only displayName.
+     * Category names are dynamic and are not represented by a fixed public API enum.
+     * PREDEFINED page tokens must be used with the same list type, filters and sort order that produced them.
+     * This discovery mode does not change rule or profile references: predefined category names continue to use PRE_DEFINED_CATEGORY in profile actions.
+     * Create, get-by-name, update, delete and bulk URL List operations continue to operate on custom URL lists only.
      * 
      * ## Example Usage
      * 
@@ -6037,6 +6499,7 @@ public final class NetworkFirewallFunctions {
      *         final var testNetworkFirewallPolicyUrlLists = NetworkFirewallFunctions.getNetworkFirewallPolicyUrlLists(GetNetworkFirewallPolicyUrlListsArgs.builder()
      *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
      *             .displayName(networkFirewallPolicyUrlListDisplayName)
+     *             .urlListType(networkFirewallPolicyUrlListUrlListType)
      *             .build());
      * 
      *     }
@@ -6052,6 +6515,14 @@ public final class NetworkFirewallFunctions {
      * This data source provides the list of Network Firewall Policy Url Lists in Oracle Cloud Infrastructure Network Firewall service.
      * 
      * Returns a list of URL lists for the Network Firewall Policy.
+     * Omitting urlListType is identical to CUSTOM: existing response fields, custom-list counts, filtering and pagination behavior are unchanged.
+     * Set urlListType to PREDEFINED to return active predefined URL categories instead of customer-managed lists.
+     * Predefined entries are read-only catalog entries, not policy-owned URL lists, and do not consume URL list quotas.
+     * For PREDEFINED, displayName matches a category name exactly (2 to 128 characters), and sortBy supports only displayName.
+     * Category names are dynamic and are not represented by a fixed public API enum.
+     * PREDEFINED page tokens must be used with the same list type, filters and sort order that produced them.
+     * This discovery mode does not change rule or profile references: predefined category names continue to use PRE_DEFINED_CATEGORY in profile actions.
+     * Create, get-by-name, update, delete and bulk URL List operations continue to operate on custom URL lists only.
      * 
      * ## Example Usage
      * 
@@ -6080,6 +6551,7 @@ public final class NetworkFirewallFunctions {
      *         final var testNetworkFirewallPolicyUrlLists = NetworkFirewallFunctions.getNetworkFirewallPolicyUrlLists(GetNetworkFirewallPolicyUrlListsArgs.builder()
      *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
      *             .displayName(networkFirewallPolicyUrlListDisplayName)
+     *             .urlListType(networkFirewallPolicyUrlListUrlListType)
      *             .build());
      * 
      *     }
@@ -6095,6 +6567,14 @@ public final class NetworkFirewallFunctions {
      * This data source provides the list of Network Firewall Policy Url Lists in Oracle Cloud Infrastructure Network Firewall service.
      * 
      * Returns a list of URL lists for the Network Firewall Policy.
+     * Omitting urlListType is identical to CUSTOM: existing response fields, custom-list counts, filtering and pagination behavior are unchanged.
+     * Set urlListType to PREDEFINED to return active predefined URL categories instead of customer-managed lists.
+     * Predefined entries are read-only catalog entries, not policy-owned URL lists, and do not consume URL list quotas.
+     * For PREDEFINED, displayName matches a category name exactly (2 to 128 characters), and sortBy supports only displayName.
+     * Category names are dynamic and are not represented by a fixed public API enum.
+     * PREDEFINED page tokens must be used with the same list type, filters and sort order that produced them.
+     * This discovery mode does not change rule or profile references: predefined category names continue to use PRE_DEFINED_CATEGORY in profile actions.
+     * Create, get-by-name, update, delete and bulk URL List operations continue to operate on custom URL lists only.
      * 
      * ## Example Usage
      * 
@@ -6123,6 +6603,7 @@ public final class NetworkFirewallFunctions {
      *         final var testNetworkFirewallPolicyUrlLists = NetworkFirewallFunctions.getNetworkFirewallPolicyUrlLists(GetNetworkFirewallPolicyUrlListsArgs.builder()
      *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
      *             .displayName(networkFirewallPolicyUrlListDisplayName)
+     *             .urlListType(networkFirewallPolicyUrlListUrlListType)
      *             .build());
      * 
      *     }

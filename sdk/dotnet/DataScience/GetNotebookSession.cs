@@ -161,6 +161,10 @@ namespace Pulumi.Oci.DataScience
         public readonly ImmutableArray<Outputs.GetNotebookSessionNotebookSessionConfigurationDetailResult> NotebookSessionConfigurationDetails;
         public readonly string NotebookSessionId;
         /// <summary>
+        /// Notebook Session Ingress configuration details.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetNotebookSessionNotebookSessionIngressConfigDetailResult> NotebookSessionIngressConfigDetails;
+        /// <summary>
         /// Notebook Session runtime configuration details.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNotebookSessionNotebookSessionRuntimeConfigDetailResult> NotebookSessionRuntimeConfigDetails;
@@ -207,6 +211,8 @@ namespace Pulumi.Oci.DataScience
 
             string notebookSessionId,
 
+            ImmutableArray<Outputs.GetNotebookSessionNotebookSessionIngressConfigDetailResult> notebookSessionIngressConfigDetails,
+
             ImmutableArray<Outputs.GetNotebookSessionNotebookSessionRuntimeConfigDetailResult> notebookSessionRuntimeConfigDetails,
 
             ImmutableArray<Outputs.GetNotebookSessionNotebookSessionStorageMountConfigurationDetailsListResult> notebookSessionStorageMountConfigurationDetailsLists,
@@ -229,6 +235,7 @@ namespace Pulumi.Oci.DataScience
             NotebookSessionConfigDetails = notebookSessionConfigDetails;
             NotebookSessionConfigurationDetails = notebookSessionConfigurationDetails;
             NotebookSessionId = notebookSessionId;
+            NotebookSessionIngressConfigDetails = notebookSessionIngressConfigDetails;
             NotebookSessionRuntimeConfigDetails = notebookSessionRuntimeConfigDetails;
             NotebookSessionStorageMountConfigurationDetailsLists = notebookSessionStorageMountConfigurationDetailsLists;
             NotebookSessionUrl = notebookSessionUrl;

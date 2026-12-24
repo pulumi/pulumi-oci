@@ -27,6 +27,7 @@ import * as utilities from "../utilities";
  *         "Operations.CostCenter": "42",
  *     },
  *     emailIpPoolId: testEmailIpPool.id,
+ *     emailDomainId: testEmailDomain.id,
  *     freeformTags: {
  *         Department: "Finance",
  *     },
@@ -93,9 +94,9 @@ export class Sender extends pulumi.CustomResource {
      */
     declare public readonly emailAddress: pulumi.Output<string>;
     /**
-     * The email domain used to assert responsibility for emails sent from this sender.
+     * (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
      */
-    declare public /*out*/ readonly emailDomainId: pulumi.Output<string>;
+    declare public readonly emailDomainId: pulumi.Output<string>;
     /**
      * (Updatable) An optional field. The IpPool [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) used to submit an email by Email Delivery when sent from this sender.
      */
@@ -163,9 +164,9 @@ export class Sender extends pulumi.CustomResource {
             resourceInputs["compartmentId"] = args?.compartmentId;
             resourceInputs["definedTags"] = args?.definedTags;
             resourceInputs["emailAddress"] = args?.emailAddress;
+            resourceInputs["emailDomainId"] = args?.emailDomainId;
             resourceInputs["emailIpPoolId"] = args?.emailIpPoolId;
             resourceInputs["freeformTags"] = args?.freeformTags;
-            resourceInputs["emailDomainId"] = undefined /*out*/;
             resourceInputs["isSpf"] = undefined /*out*/;
             resourceInputs["locks"] = undefined /*out*/;
             resourceInputs["state"] = undefined /*out*/;
@@ -194,7 +195,7 @@ export interface SenderState {
      */
     emailAddress?: pulumi.Input<string | undefined>;
     /**
-     * The email domain used to assert responsibility for emails sent from this sender.
+     * (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
      */
     emailDomainId?: pulumi.Input<string | undefined>;
     /**
@@ -246,6 +247,10 @@ export interface SenderArgs {
      * The email address of the sender.
      */
     emailAddress: pulumi.Input<string>;
+    /**
+     * (Updatable) The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+     */
+    emailDomainId?: pulumi.Input<string | undefined>;
     /**
      * (Updatable) An optional field. The IpPool [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) used to submit an email by Email Delivery when sent from this sender.
      */

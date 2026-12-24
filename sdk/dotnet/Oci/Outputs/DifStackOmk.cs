@@ -14,13 +14,13 @@ namespace Pulumi.Oci.Oci.Outputs
     public sealed class DifStackOmk
     {
         /// <summary>
-        /// OCID of cluster assigned to OMK cluster-namespace.
+        /// OCID of cluster assigned to OMK cluster-namespace. Required when NewOmkDetails is not provided.
         /// </summary>
-        public readonly string ClusterId;
+        public readonly string? ClusterId;
         /// <summary>
-        /// OCID of existing OMK cluster-namespace.
+        /// OCID of existing OMK cluster-namespace. Required when NewOmkDetails is not provided.
         /// </summary>
-        public readonly string ClusterNamespaceId;
+        public readonly string? ClusterNamespaceId;
         /// <summary>
         /// Component overrides for stack specific parameters applied during artifact template rendering.
         /// </summary>
@@ -34,9 +34,13 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly string? ManifestObjectStoragePath;
         /// <summary>
-        /// Kubernetes namespace-name of OMK cluster-namespace.
+        /// Kubernetes namespace-name of OMK cluster-namespace. Required when NewOmkDetails is not provided.
         /// </summary>
-        public readonly string NamespaceName;
+        public readonly string? NamespaceName;
+        /// <summary>
+        /// (Updatable) Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+        /// </summary>
+        public readonly Outputs.DifStackOmkNewOmkDetails? NewOmkDetails;
         /// <summary>
         /// List of kubernetes secrets to create or update in the namespace-name of target cluster-namespace. Each entry source secret values from OCI vault.
         /// </summary>
@@ -44,9 +48,9 @@ namespace Pulumi.Oci.Oci.Outputs
 
         [OutputConstructor]
         private DifStackOmk(
-            string clusterId,
+            string? clusterId,
 
-            string clusterNamespaceId,
+            string? clusterNamespaceId,
 
             ImmutableArray<Outputs.DifStackOmkComponentValueOverride> componentValueOverrides,
 
@@ -54,7 +58,9 @@ namespace Pulumi.Oci.Oci.Outputs
 
             string? manifestObjectStoragePath,
 
-            string namespaceName,
+            string? namespaceName,
+
+            Outputs.DifStackOmkNewOmkDetails? newOmkDetails,
 
             ImmutableArray<Outputs.DifStackOmkSecret> secrets)
         {
@@ -64,6 +70,7 @@ namespace Pulumi.Oci.Oci.Outputs
             InstanceId = instanceId;
             ManifestObjectStoragePath = manifestObjectStoragePath;
             NamespaceName = namespaceName;
+            NewOmkDetails = newOmkDetails;
             Secrets = secrets;
         }
     }

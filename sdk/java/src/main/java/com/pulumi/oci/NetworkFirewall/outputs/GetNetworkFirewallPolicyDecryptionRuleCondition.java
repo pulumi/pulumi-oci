@@ -17,10 +17,25 @@ public final class GetNetworkFirewallPolicyDecryptionRuleCondition {
      */
     private List<String> destinationAddresses;
     /**
+     * @return An array of predefined URL category names to be evaluated against the request URL.
+     * 
+     */
+    private List<String> predefinedUrlCategories;
+    /**
+     * @return An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+     * 
+     */
+    private List<String> services;
+    /**
      * @return An array of address list names to be evaluated against the traffic source address.
      * 
      */
     private List<String> sourceAddresses;
+    /**
+     * @return An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+     * 
+     */
+    private List<String> urls;
 
     private GetNetworkFirewallPolicyDecryptionRuleCondition() {}
     /**
@@ -31,11 +46,32 @@ public final class GetNetworkFirewallPolicyDecryptionRuleCondition {
         return this.destinationAddresses;
     }
     /**
+     * @return An array of predefined URL category names to be evaluated against the request URL.
+     * 
+     */
+    public List<String> predefinedUrlCategories() {
+        return this.predefinedUrlCategories;
+    }
+    /**
+     * @return An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+     * 
+     */
+    public List<String> services() {
+        return this.services;
+    }
+    /**
      * @return An array of address list names to be evaluated against the traffic source address.
      * 
      */
     public List<String> sourceAddresses() {
         return this.sourceAddresses;
+    }
+    /**
+     * @return An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+     * 
+     */
+    public List<String> urls() {
+        return this.urls;
     }
 
     public static Builder builder() {
@@ -48,12 +84,18 @@ public final class GetNetworkFirewallPolicyDecryptionRuleCondition {
     @CustomType.Builder
     public static final class Builder {
         private List<String> destinationAddresses;
+        private List<String> predefinedUrlCategories;
+        private List<String> services;
         private List<String> sourceAddresses;
+        private List<String> urls;
         public Builder() {}
         public Builder(GetNetworkFirewallPolicyDecryptionRuleCondition defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.destinationAddresses = defaults.destinationAddresses;
+    	      this.predefinedUrlCategories = defaults.predefinedUrlCategories;
+    	      this.services = defaults.services;
     	      this.sourceAddresses = defaults.sourceAddresses;
+    	      this.urls = defaults.urls;
         }
 
         @CustomType.Setter
@@ -68,6 +110,28 @@ public final class GetNetworkFirewallPolicyDecryptionRuleCondition {
             return destinationAddresses(List.of(destinationAddresses));
         }
         @CustomType.Setter
+        public Builder predefinedUrlCategories(List<String> predefinedUrlCategories) {
+            if (predefinedUrlCategories == null) {
+              throw new MissingRequiredPropertyException("GetNetworkFirewallPolicyDecryptionRuleCondition", "predefinedUrlCategories");
+            }
+            this.predefinedUrlCategories = predefinedUrlCategories;
+            return this;
+        }
+        public Builder predefinedUrlCategories(String... predefinedUrlCategories) {
+            return predefinedUrlCategories(List.of(predefinedUrlCategories));
+        }
+        @CustomType.Setter
+        public Builder services(List<String> services) {
+            if (services == null) {
+              throw new MissingRequiredPropertyException("GetNetworkFirewallPolicyDecryptionRuleCondition", "services");
+            }
+            this.services = services;
+            return this;
+        }
+        public Builder services(String... services) {
+            return services(List.of(services));
+        }
+        @CustomType.Setter
         public Builder sourceAddresses(List<String> sourceAddresses) {
             if (sourceAddresses == null) {
               throw new MissingRequiredPropertyException("GetNetworkFirewallPolicyDecryptionRuleCondition", "sourceAddresses");
@@ -78,10 +142,24 @@ public final class GetNetworkFirewallPolicyDecryptionRuleCondition {
         public Builder sourceAddresses(String... sourceAddresses) {
             return sourceAddresses(List.of(sourceAddresses));
         }
+        @CustomType.Setter
+        public Builder urls(List<String> urls) {
+            if (urls == null) {
+              throw new MissingRequiredPropertyException("GetNetworkFirewallPolicyDecryptionRuleCondition", "urls");
+            }
+            this.urls = urls;
+            return this;
+        }
+        public Builder urls(String... urls) {
+            return urls(List.of(urls));
+        }
         public GetNetworkFirewallPolicyDecryptionRuleCondition build() {
             final var _resultValue = new GetNetworkFirewallPolicyDecryptionRuleCondition();
             _resultValue.destinationAddresses = destinationAddresses;
+            _resultValue.predefinedUrlCategories = predefinedUrlCategories;
+            _resultValue.services = services;
             _resultValue.sourceAddresses = sourceAddresses;
+            _resultValue.urls = urls;
             return _resultValue;
         }
     }

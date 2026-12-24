@@ -27,24 +27,6 @@ __all__ = [
     'OccCapacityRequestPatchOperationArgsDict',
     'OccCustomerGroupCustomersListArgs',
     'OccCustomerGroupCustomersListArgsDict',
-    'GetInternalNamespaceOccOverviewsFilterArgs',
-    'GetInternalNamespaceOccOverviewsFilterArgsDict',
-    'GetInternalOccAvailabilityCatalogsFilterArgs',
-    'GetInternalOccAvailabilityCatalogsFilterArgsDict',
-    'GetInternalOccHandoverResourceBlockDetailsFilterArgs',
-    'GetInternalOccHandoverResourceBlockDetailsFilterArgsDict',
-    'GetInternalOccHandoverResourceBlocksFilterArgs',
-    'GetInternalOccHandoverResourceBlocksFilterArgsDict',
-    'GetInternalOccmDemandSignalCatalogResourcesFilterArgs',
-    'GetInternalOccmDemandSignalCatalogResourcesFilterArgsDict',
-    'GetInternalOccmDemandSignalCatalogsFilterArgs',
-    'GetInternalOccmDemandSignalCatalogsFilterArgsDict',
-    'GetInternalOccmDemandSignalDeliveriesFilterArgs',
-    'GetInternalOccmDemandSignalDeliveriesFilterArgsDict',
-    'GetInternalOccmDemandSignalItemsFilterArgs',
-    'GetInternalOccmDemandSignalItemsFilterArgsDict',
-    'GetInternalOccmDemandSignalsFilterArgs',
-    'GetInternalOccmDemandSignalsFilterArgsDict',
     'GetNamespaceOccOverviewsFilterArgs',
     'GetNamespaceOccOverviewsFilterArgsDict',
     'GetOccAvailabilityCatalogOccAvailabilitiesFilterArgs',
@@ -59,12 +41,24 @@ __all__ = [
     'GetOccHandoverResourceBlockDetailsFilterArgsDict',
     'GetOccHandoverResourceBlocksFilterArgs',
     'GetOccHandoverResourceBlocksFilterArgsDict',
+    'GetOccmCapacityMoveRequestsFilterArgs',
+    'GetOccmCapacityMoveRequestsFilterArgsDict',
     'GetOccmDemandSignalCatalogResourcesFilterArgs',
     'GetOccmDemandSignalCatalogResourcesFilterArgsDict',
     'GetOccmDemandSignalDeliveriesFilterArgs',
     'GetOccmDemandSignalDeliveriesFilterArgsDict',
+    'GetOccmDemandSignalDeliveryFulfillmentsFilterArgs',
+    'GetOccmDemandSignalDeliveryFulfillmentsFilterArgsDict',
+    'GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArgs',
+    'GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArgsDict',
+    'GetOccmDemandSignalDeliveryResourcesFilterArgs',
+    'GetOccmDemandSignalDeliveryResourcesFilterArgsDict',
+    'GetOccmDemandSignalItemFulfillmentsFilterArgs',
+    'GetOccmDemandSignalItemFulfillmentsFilterArgsDict',
     'GetOccmDemandSignalItemsFilterArgs',
     'GetOccmDemandSignalItemsFilterArgsDict',
+    'GetOccmDemandSignalNotificationConfsFilterArgs',
+    'GetOccmDemandSignalNotificationConfsFilterArgsDict',
     'GetOccmDemandSignalsFilterArgs',
     'GetOccmDemandSignalsFilterArgsDict',
 ]
@@ -852,411 +846,6 @@ class OccCustomerGroupCustomersListArgs:
         pulumi.set(self, "status", value)
 
 
-class GetInternalNamespaceOccOverviewsFilterArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
-    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
-    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-
-@pulumi.input_type
-class GetInternalNamespaceOccOverviewsFilterArgs:
-    def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str],
-                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "name")
-
-    @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
-        return pulumi.get(self, "values")
-
-    @values.setter
-    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "values", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "regex")
-
-    @regex.setter
-    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "regex", value)
-
-
-class GetInternalOccAvailabilityCatalogsFilterArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
-    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
-    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-
-@pulumi.input_type
-class GetInternalOccAvailabilityCatalogsFilterArgs:
-    def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str],
-                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "name")
-
-    @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
-        return pulumi.get(self, "values")
-
-    @values.setter
-    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "values", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "regex")
-
-    @regex.setter
-    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "regex", value)
-
-
-class GetInternalOccHandoverResourceBlockDetailsFilterArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
-    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
-    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-
-@pulumi.input_type
-class GetInternalOccHandoverResourceBlockDetailsFilterArgs:
-    def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str],
-                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "name")
-
-    @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
-        return pulumi.get(self, "values")
-
-    @values.setter
-    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "values", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "regex")
-
-    @regex.setter
-    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "regex", value)
-
-
-class GetInternalOccHandoverResourceBlocksFilterArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
-    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
-    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-
-@pulumi.input_type
-class GetInternalOccHandoverResourceBlocksFilterArgs:
-    def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str],
-                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "name")
-
-    @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
-        return pulumi.get(self, "values")
-
-    @values.setter
-    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "values", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "regex")
-
-    @regex.setter
-    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "regex", value)
-
-
-class GetInternalOccmDemandSignalCatalogResourcesFilterArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
-    """
-    A query parameter to filter the list of demand signal catalog resource based on the resource name.
-    """
-    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
-    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-
-@pulumi.input_type
-class GetInternalOccmDemandSignalCatalogResourcesFilterArgs:
-    def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str],
-                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
-        """
-        :param pulumi.Input[_builtins.str] name: A query parameter to filter the list of demand signal catalog resource based on the resource name.
-        """
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
-        """
-        A query parameter to filter the list of demand signal catalog resource based on the resource name.
-        """
-        return pulumi.get(self, "name")
-
-    @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
-        return pulumi.get(self, "values")
-
-    @values.setter
-    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "values", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "regex")
-
-    @regex.setter
-    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "regex", value)
-
-
-class GetInternalOccmDemandSignalCatalogsFilterArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
-    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
-    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-
-@pulumi.input_type
-class GetInternalOccmDemandSignalCatalogsFilterArgs:
-    def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str],
-                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "name")
-
-    @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
-        return pulumi.get(self, "values")
-
-    @values.setter
-    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "values", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "regex")
-
-    @regex.setter
-    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "regex", value)
-
-
-class GetInternalOccmDemandSignalDeliveriesFilterArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
-    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
-    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-
-@pulumi.input_type
-class GetInternalOccmDemandSignalDeliveriesFilterArgs:
-    def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str],
-                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "name")
-
-    @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
-        return pulumi.get(self, "values")
-
-    @values.setter
-    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "values", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "regex")
-
-    @regex.setter
-    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "regex", value)
-
-
-class GetInternalOccmDemandSignalItemsFilterArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
-    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
-    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-
-@pulumi.input_type
-class GetInternalOccmDemandSignalItemsFilterArgs:
-    def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str],
-                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "name")
-
-    @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
-        return pulumi.get(self, "values")
-
-    @values.setter
-    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "values", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "regex")
-
-    @regex.setter
-    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "regex", value)
-
-
-class GetInternalOccmDemandSignalsFilterArgsDict(TypedDict):
-    name: pulumi.Input[_builtins.str]
-    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
-    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-
-@pulumi.input_type
-class GetInternalOccmDemandSignalsFilterArgs:
-    def __init__(__self__, *,
-                 name: pulumi.Input[_builtins.str],
-                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
-        pulumi.set(__self__, "name", name)
-        pulumi.set(__self__, "values", values)
-        if regex is not None:
-            pulumi.set(__self__, "regex", regex)
-
-    @_builtins.property
-    @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str]:
-        return pulumi.get(self, "name")
-
-    @name.setter
-    def name(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "name", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
-        return pulumi.get(self, "values")
-
-    @values.setter
-    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
-        pulumi.set(self, "values", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        return pulumi.get(self, "regex")
-
-    @regex.setter
-    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "regex", value)
-
-
 class GetNamespaceOccOverviewsFilterArgsDict(TypedDict):
     name: pulumi.Input[_builtins.str]
     values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
@@ -1565,6 +1154,50 @@ class GetOccHandoverResourceBlocksFilterArgs:
         pulumi.set(self, "regex", value)
 
 
+class GetOccmCapacityMoveRequestsFilterArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+
+@pulumi.input_type
+class GetOccmCapacityMoveRequestsFilterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "regex")
+
+    @regex.setter
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "regex", value)
+
+
 class GetOccmDemandSignalCatalogResourcesFilterArgsDict(TypedDict):
     name: pulumi.Input[_builtins.str]
     """
@@ -1662,6 +1295,182 @@ class GetOccmDemandSignalDeliveriesFilterArgs:
         pulumi.set(self, "regex", value)
 
 
+class GetOccmDemandSignalDeliveryFulfillmentsFilterArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+
+@pulumi.input_type
+class GetOccmDemandSignalDeliveryFulfillmentsFilterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "regex")
+
+    @regex.setter
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "regex", value)
+
+
+class GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+
+@pulumi.input_type
+class GetOccmDemandSignalDeliveryHoldingAvailabilitiesFilterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "regex")
+
+    @regex.setter
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "regex", value)
+
+
+class GetOccmDemandSignalDeliveryResourcesFilterArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+
+@pulumi.input_type
+class GetOccmDemandSignalDeliveryResourcesFilterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "regex")
+
+    @regex.setter
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "regex", value)
+
+
+class GetOccmDemandSignalItemFulfillmentsFilterArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+
+@pulumi.input_type
+class GetOccmDemandSignalItemFulfillmentsFilterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "regex")
+
+    @regex.setter
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "regex", value)
+
+
 class GetOccmDemandSignalItemsFilterArgsDict(TypedDict):
     name: pulumi.Input[_builtins.str]
     values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
@@ -1669,6 +1478,50 @@ class GetOccmDemandSignalItemsFilterArgsDict(TypedDict):
 
 @pulumi.input_type
 class GetOccmDemandSignalItemsFilterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "regex")
+
+    @regex.setter
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "regex", value)
+
+
+class GetOccmDemandSignalNotificationConfsFilterArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+
+@pulumi.input_type
+class GetOccmDemandSignalNotificationConfsFilterArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
                  values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],

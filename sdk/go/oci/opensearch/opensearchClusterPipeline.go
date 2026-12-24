@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -26,7 +26,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/opensearch"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/opensearch"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -46,6 +46,13 @@ import (
 //				},
 //				FreeformTags: pulumi.StringMap{
 //					"bar-key": pulumi.String("value"),
+//				},
+//				LoggingConfig: &opensearch.OpensearchClusterPipelineLoggingConfigArgs{
+//					OpenSearchLoggingConfigs: opensearch.OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArray{
+//						&opensearch.OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs{
+//							LogRetentionDays: pulumi.Any(opensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigLogRetentionDays),
+//						},
+//					},
 //				},
 //				NodeShape: pulumi.Any(opensearchClusterPipelineNodeShape),
 //				NsgId:     pulumi.Any(testNsg.Id),
@@ -90,6 +97,8 @@ type OpensearchClusterPipeline struct {
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags pulumi.StringMapOutput `pulumi:"freeformTags"`
+	// (Updatable) Specifies logging configuration for the given cluster or pipeline
+	LoggingConfig OpensearchClusterPipelineLoggingConfigOutput `pulumi:"loggingConfig"`
 	// (Updatable) The amount of memory in GB, for each pipeline node.
 	MemoryGb pulumi.IntOutput `pulumi:"memoryGb"`
 	// (Updatable) The number of nodes configured for the pipeline.
@@ -194,6 +203,8 @@ type opensearchClusterPipelineState struct {
 	DisplayName *string `pulumi:"displayName"`
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
+	// (Updatable) Specifies logging configuration for the given cluster or pipeline
+	LoggingConfig *OpensearchClusterPipelineLoggingConfig `pulumi:"loggingConfig"`
 	// (Updatable) The amount of memory in GB, for each pipeline node.
 	MemoryGb *int `pulumi:"memoryGb"`
 	// (Updatable) The number of nodes configured for the pipeline.
@@ -248,6 +259,8 @@ type OpensearchClusterPipelineState struct {
 	DisplayName pulumi.StringPtrInput
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags pulumi.StringMapInput
+	// (Updatable) Specifies logging configuration for the given cluster or pipeline
+	LoggingConfig OpensearchClusterPipelineLoggingConfigPtrInput
 	// (Updatable) The amount of memory in GB, for each pipeline node.
 	MemoryGb pulumi.IntPtrInput
 	// (Updatable) The number of nodes configured for the pipeline.
@@ -312,6 +325,8 @@ type opensearchClusterPipelineArgs struct {
 	DisplayName string `pulumi:"displayName"`
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
+	// (Updatable) Specifies logging configuration for the given cluster or pipeline
+	LoggingConfig *OpensearchClusterPipelineLoggingConfig `pulumi:"loggingConfig"`
 	// (Updatable) The amount of memory in GB, for each pipeline node.
 	MemoryGb int `pulumi:"memoryGb"`
 	// (Updatable) The number of nodes configured for the pipeline.
@@ -353,6 +368,8 @@ type OpensearchClusterPipelineArgs struct {
 	DisplayName pulumi.StringInput
 	// (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags pulumi.StringMapInput
+	// (Updatable) Specifies logging configuration for the given cluster or pipeline
+	LoggingConfig OpensearchClusterPipelineLoggingConfigPtrInput
 	// (Updatable) The amount of memory in GB, for each pipeline node.
 	MemoryGb pulumi.IntInput
 	// (Updatable) The number of nodes configured for the pipeline.
@@ -492,6 +509,13 @@ func (o OpensearchClusterPipelineOutput) DisplayName() pulumi.StringOutput {
 // (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 func (o OpensearchClusterPipelineOutput) FreeformTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *OpensearchClusterPipeline) pulumi.StringMapOutput { return v.FreeformTags }).(pulumi.StringMapOutput)
+}
+
+// (Updatable) Specifies logging configuration for the given cluster or pipeline
+func (o OpensearchClusterPipelineOutput) LoggingConfig() OpensearchClusterPipelineLoggingConfigOutput {
+	return o.ApplyT(func(v *OpensearchClusterPipeline) OpensearchClusterPipelineLoggingConfigOutput {
+		return v.LoggingConfig
+	}).(OpensearchClusterPipelineLoggingConfigOutput)
 }
 
 // (Updatable) The amount of memory in GB, for each pipeline node.

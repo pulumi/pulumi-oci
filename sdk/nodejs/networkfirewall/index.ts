@@ -95,6 +95,16 @@ export const getNetworkFirewallPolicyNatRules: typeof import("./getNetworkFirewa
 export const getNetworkFirewallPolicyNatRulesOutput: typeof import("./getNetworkFirewallPolicyNatRules").getNetworkFirewallPolicyNatRulesOutput = null as any;
 utilities.lazyLoad(exports, ["getNetworkFirewallPolicyNatRules","getNetworkFirewallPolicyNatRulesOutput"], () => require("./getNetworkFirewallPolicyNatRules"));
 
+export { GetNetworkFirewallPolicyProfileUrlFilteringArgs, GetNetworkFirewallPolicyProfileUrlFilteringResult, GetNetworkFirewallPolicyProfileUrlFilteringOutputArgs } from "./getNetworkFirewallPolicyProfileUrlFiltering";
+export const getNetworkFirewallPolicyProfileUrlFiltering: typeof import("./getNetworkFirewallPolicyProfileUrlFiltering").getNetworkFirewallPolicyProfileUrlFiltering = null as any;
+export const getNetworkFirewallPolicyProfileUrlFilteringOutput: typeof import("./getNetworkFirewallPolicyProfileUrlFiltering").getNetworkFirewallPolicyProfileUrlFilteringOutput = null as any;
+utilities.lazyLoad(exports, ["getNetworkFirewallPolicyProfileUrlFiltering","getNetworkFirewallPolicyProfileUrlFilteringOutput"], () => require("./getNetworkFirewallPolicyProfileUrlFiltering"));
+
+export { GetNetworkFirewallPolicyProfileUrlFilteringsArgs, GetNetworkFirewallPolicyProfileUrlFilteringsResult, GetNetworkFirewallPolicyProfileUrlFilteringsOutputArgs } from "./getNetworkFirewallPolicyProfileUrlFilterings";
+export const getNetworkFirewallPolicyProfileUrlFilterings: typeof import("./getNetworkFirewallPolicyProfileUrlFilterings").getNetworkFirewallPolicyProfileUrlFilterings = null as any;
+export const getNetworkFirewallPolicyProfileUrlFilteringsOutput: typeof import("./getNetworkFirewallPolicyProfileUrlFilterings").getNetworkFirewallPolicyProfileUrlFilteringsOutput = null as any;
+utilities.lazyLoad(exports, ["getNetworkFirewallPolicyProfileUrlFilterings","getNetworkFirewallPolicyProfileUrlFilteringsOutput"], () => require("./getNetworkFirewallPolicyProfileUrlFilterings"));
+
 export { GetNetworkFirewallPolicySecurityRuleArgs, GetNetworkFirewallPolicySecurityRuleResult, GetNetworkFirewallPolicySecurityRuleOutputArgs } from "./getNetworkFirewallPolicySecurityRule";
 export const getNetworkFirewallPolicySecurityRule: typeof import("./getNetworkFirewallPolicySecurityRule").getNetworkFirewallPolicySecurityRule = null as any;
 export const getNetworkFirewallPolicySecurityRuleOutput: typeof import("./getNetworkFirewallPolicySecurityRule").getNetworkFirewallPolicySecurityRuleOutput = null as any;
@@ -195,6 +205,11 @@ export type NetworkFirewallPolicyNatRule = import("./networkFirewallPolicyNatRul
 export const NetworkFirewallPolicyNatRule: typeof import("./networkFirewallPolicyNatRule").NetworkFirewallPolicyNatRule = null as any;
 utilities.lazyLoad(exports, ["NetworkFirewallPolicyNatRule"], () => require("./networkFirewallPolicyNatRule"));
 
+export { NetworkFirewallPolicyProfileUrlFilteringArgs, NetworkFirewallPolicyProfileUrlFilteringState } from "./networkFirewallPolicyProfileUrlFiltering";
+export type NetworkFirewallPolicyProfileUrlFiltering = import("./networkFirewallPolicyProfileUrlFiltering").NetworkFirewallPolicyProfileUrlFiltering;
+export const NetworkFirewallPolicyProfileUrlFiltering: typeof import("./networkFirewallPolicyProfileUrlFiltering").NetworkFirewallPolicyProfileUrlFiltering = null as any;
+utilities.lazyLoad(exports, ["NetworkFirewallPolicyProfileUrlFiltering"], () => require("./networkFirewallPolicyProfileUrlFiltering"));
+
 export { NetworkFirewallPolicySecurityRuleArgs, NetworkFirewallPolicySecurityRuleState } from "./networkFirewallPolicySecurityRule";
 export type NetworkFirewallPolicySecurityRule = import("./networkFirewallPolicySecurityRule").NetworkFirewallPolicySecurityRule;
 export const NetworkFirewallPolicySecurityRule: typeof import("./networkFirewallPolicySecurityRule").NetworkFirewallPolicySecurityRule = null as any;
@@ -243,6 +258,8 @@ const _module = {
                 return new NetworkFirewallPolicyMappedSecret(name, <any>undefined, { urn })
             case "oci:NetworkFirewall/networkFirewallPolicyNatRule:NetworkFirewallPolicyNatRule":
                 return new NetworkFirewallPolicyNatRule(name, <any>undefined, { urn })
+            case "oci:NetworkFirewall/networkFirewallPolicyProfileUrlFiltering:NetworkFirewallPolicyProfileUrlFiltering":
+                return new NetworkFirewallPolicyProfileUrlFiltering(name, <any>undefined, { urn })
             case "oci:NetworkFirewall/networkFirewallPolicySecurityRule:NetworkFirewallPolicySecurityRule":
                 return new NetworkFirewallPolicySecurityRule(name, <any>undefined, { urn })
             case "oci:NetworkFirewall/networkFirewallPolicyService:NetworkFirewallPolicyService":
@@ -267,6 +284,7 @@ pulumi.runtime.registerResourceModule("oci", "NetworkFirewall/networkFirewallPol
 pulumi.runtime.registerResourceModule("oci", "NetworkFirewall/networkFirewallPolicyDecryptionRule", _module)
 pulumi.runtime.registerResourceModule("oci", "NetworkFirewall/networkFirewallPolicyMappedSecret", _module)
 pulumi.runtime.registerResourceModule("oci", "NetworkFirewall/networkFirewallPolicyNatRule", _module)
+pulumi.runtime.registerResourceModule("oci", "NetworkFirewall/networkFirewallPolicyProfileUrlFiltering", _module)
 pulumi.runtime.registerResourceModule("oci", "NetworkFirewall/networkFirewallPolicySecurityRule", _module)
 pulumi.runtime.registerResourceModule("oci", "NetworkFirewall/networkFirewallPolicyService", _module)
 pulumi.runtime.registerResourceModule("oci", "NetworkFirewall/networkFirewallPolicyServiceList", _module)

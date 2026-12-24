@@ -81,6 +81,32 @@ namespace Pulumi.Oci.Jms
     ///                     },
     ///                 },
     ///             },
+    ///             ExportDataTaskRequest = new Oci.Jms.Inputs.TaskScheduleTaskDetailsExportDataTaskRequestArgs
+    ///             {
+    ///                 DisplayName = "Weekly fleet export",
+    ///                 ExportDuration = "LAST_30_DAYS",
+    ///                 ExportResources = "MANAGED_INSTANCE_JAVA_RUNTIME_APPLICATION_LIBRARY",
+    ///                 IsCrossRegionAcknowledged = false,
+    ///                 TargetBucketName = exportBucketName,
+    ///                 TargetBucketNamespace = exportBucketNamespace,
+    ///                 TargetBucketRegion = region,
+    ///                 ExportDataFilters = new Oci.Jms.Inputs.TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs
+    ///                 {
+    ///                     ApplicationLabels = new[]
+    ///                     {
+    ///                         "production",
+    ///                     },
+    ///                     LibraryNameContains = new[]
+    ///                     {
+    ///                         "logging",
+    ///                     },
+    ///                     CvssScoreGreaterThan = 7.0,
+    ///                     VulnerabilityKeyContains = new[]
+    ///                     {
+    ///                         "CVE-",
+    ///                     },
+    ///                 },
+    ///             },
     ///             JavaMigrationTaskRequest = new Oci.Jms.Inputs.TaskScheduleTaskDetailsJavaMigrationTaskRequestArgs
     ///             {
     ///                 Targets = new[]
@@ -161,11 +187,13 @@ namespace Pulumi.Oci.Jms
     /// 
     /// ## Import
     /// 
-    /// TaskSchedules can be imported using the `Id`, e.g.
+    /// TaskSchedules can be imported using the fleet ID and task schedule ID, e.g.
     /// 
     /// ```sh
-    /// $ pulumi import oci:Jms/taskSchedule:TaskSchedule test_task_schedule "id"
+    /// $ pulumi import oci:Jms/taskSchedule:TaskSchedule test_task_schedule "fleets/&lt;fleetId&gt;/taskSchedules/&lt;taskScheduleId&gt;"
     /// ```
+    /// 
+    /// The importer also accepts a task schedule ID alone for endpoints that support reads without a fleet ID.
     /// </summary>
     [OciResourceType("oci:Jms/taskSchedule:TaskSchedule")]
     public partial class TaskSchedule : global::Pulumi.CustomResource

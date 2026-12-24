@@ -17,6 +17,11 @@ public final class GetOccmDemandSignalResult {
      */
     private String compartmentId;
     /**
+     * @return The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+     * 
+     */
+    private String creationSource;
+    /**
      * @return Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{&#34;foo-namespace.bar-key&#34;: &#34;value&#34;}`
      * 
      */
@@ -48,6 +53,11 @@ public final class GetOccmDemandSignalResult {
     private String lifecycleDetails;
     private String occmDemandSignalId;
     /**
+     * @return Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+     * 
+     */
+    private String serialNumber;
+    /**
      * @return The current lifecycle state of the resource.
      * 
      */
@@ -75,6 +85,13 @@ public final class GetOccmDemandSignalResult {
      */
     public String compartmentId() {
         return this.compartmentId;
+    }
+    /**
+     * @return The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+     * 
+     */
+    public String creationSource() {
+        return this.creationSource;
     }
     /**
      * @return Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{&#34;foo-namespace.bar-key&#34;: &#34;value&#34;}`
@@ -122,6 +139,13 @@ public final class GetOccmDemandSignalResult {
         return this.occmDemandSignalId;
     }
     /**
+     * @return Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+     * 
+     */
+    public String serialNumber() {
+        return this.serialNumber;
+    }
+    /**
      * @return The current lifecycle state of the resource.
      * 
      */
@@ -160,6 +184,7 @@ public final class GetOccmDemandSignalResult {
     @CustomType.Builder
     public static final class Builder {
         private String compartmentId;
+        private String creationSource;
         private Map<String,String> definedTags;
         private String description;
         private String displayName;
@@ -167,6 +192,7 @@ public final class GetOccmDemandSignalResult {
         private String id;
         private String lifecycleDetails;
         private String occmDemandSignalId;
+        private String serialNumber;
         private String state;
         private Map<String,String> systemTags;
         private String timeCreated;
@@ -175,6 +201,7 @@ public final class GetOccmDemandSignalResult {
         public Builder(GetOccmDemandSignalResult defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.compartmentId = defaults.compartmentId;
+    	      this.creationSource = defaults.creationSource;
     	      this.definedTags = defaults.definedTags;
     	      this.description = defaults.description;
     	      this.displayName = defaults.displayName;
@@ -182,6 +209,7 @@ public final class GetOccmDemandSignalResult {
     	      this.id = defaults.id;
     	      this.lifecycleDetails = defaults.lifecycleDetails;
     	      this.occmDemandSignalId = defaults.occmDemandSignalId;
+    	      this.serialNumber = defaults.serialNumber;
     	      this.state = defaults.state;
     	      this.systemTags = defaults.systemTags;
     	      this.timeCreated = defaults.timeCreated;
@@ -194,6 +222,14 @@ public final class GetOccmDemandSignalResult {
               throw new MissingRequiredPropertyException("GetOccmDemandSignalResult", "compartmentId");
             }
             this.compartmentId = compartmentId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder creationSource(String creationSource) {
+            if (creationSource == null) {
+              throw new MissingRequiredPropertyException("GetOccmDemandSignalResult", "creationSource");
+            }
+            this.creationSource = creationSource;
             return this;
         }
         @CustomType.Setter
@@ -253,6 +289,14 @@ public final class GetOccmDemandSignalResult {
             return this;
         }
         @CustomType.Setter
+        public Builder serialNumber(String serialNumber) {
+            if (serialNumber == null) {
+              throw new MissingRequiredPropertyException("GetOccmDemandSignalResult", "serialNumber");
+            }
+            this.serialNumber = serialNumber;
+            return this;
+        }
+        @CustomType.Setter
         public Builder state(String state) {
             if (state == null) {
               throw new MissingRequiredPropertyException("GetOccmDemandSignalResult", "state");
@@ -287,6 +331,7 @@ public final class GetOccmDemandSignalResult {
         public GetOccmDemandSignalResult build() {
             final var _resultValue = new GetOccmDemandSignalResult();
             _resultValue.compartmentId = compartmentId;
+            _resultValue.creationSource = creationSource;
             _resultValue.definedTags = definedTags;
             _resultValue.description = description;
             _resultValue.displayName = displayName;
@@ -294,6 +339,7 @@ public final class GetOccmDemandSignalResult {
             _resultValue.id = id;
             _resultValue.lifecycleDetails = lifecycleDetails;
             _resultValue.occmDemandSignalId = occmDemandSignalId;
+            _resultValue.serialNumber = serialNumber;
             _resultValue.state = state;
             _resultValue.systemTags = systemTags;
             _resultValue.timeCreated = timeCreated;

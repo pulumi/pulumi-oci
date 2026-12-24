@@ -22,6 +22,7 @@ import * as utilities from "../utilities";
  *     domain: senderDomain,
  *     emailAddress: senderEmailAddress,
  *     emailIpPoolId: testEmailIpPool.id,
+ *     emailDomainId: testEmailDomain.id,
  *     state: senderState,
  * });
  * ```
@@ -32,6 +33,7 @@ export function getSenders(args: GetSendersArgs, opts?: pulumi.InvokeOptions): P
         "compartmentId": args.compartmentId,
         "domain": args.domain,
         "emailAddress": args.emailAddress,
+        "emailDomainId": args.emailDomainId,
         "emailIpPoolId": args.emailIpPoolId,
         "filters": args.filters,
         "state": args.state,
@@ -54,6 +56,10 @@ export interface GetSendersArgs {
      * The email address of the approved sender.
      */
     emailAddress?: string;
+    /**
+     * A filter to only return resources that match the given email domain resource exactly.
+     */
+    emailDomainId?: string;
     /**
      * A filter to only return resources that match the given IpPool resource exactly.
      */
@@ -78,6 +84,10 @@ export interface GetSendersResult {
      * The email address of the sender.
      */
     readonly emailAddress?: string;
+    /**
+     * The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+     */
+    readonly emailDomainId?: string;
     /**
      * The IpPool [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) used to submit an email by Email Delivery when sent from this sender.
      */
@@ -112,6 +122,7 @@ export interface GetSendersResult {
  *     domain: senderDomain,
  *     emailAddress: senderEmailAddress,
  *     emailIpPoolId: testEmailIpPool.id,
+ *     emailDomainId: testEmailDomain.id,
  *     state: senderState,
  * });
  * ```
@@ -122,6 +133,7 @@ export function getSendersOutput(args: GetSendersOutputArgs, opts?: pulumi.Invok
         "compartmentId": args.compartmentId,
         "domain": args.domain,
         "emailAddress": args.emailAddress,
+        "emailDomainId": args.emailDomainId,
         "emailIpPoolId": args.emailIpPoolId,
         "filters": args.filters,
         "state": args.state,
@@ -144,6 +156,10 @@ export interface GetSendersOutputArgs {
      * The email address of the approved sender.
      */
     emailAddress?: pulumi.Input<string | undefined>;
+    /**
+     * A filter to only return resources that match the given email domain resource exactly.
+     */
+    emailDomainId?: pulumi.Input<string | undefined>;
     /**
      * A filter to only return resources that match the given IpPool resource exactly.
      */

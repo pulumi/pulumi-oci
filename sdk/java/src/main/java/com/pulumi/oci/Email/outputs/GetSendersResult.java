@@ -27,6 +27,11 @@ public final class GetSendersResult {
      */
     private @Nullable String emailAddress;
     /**
+     * @return The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+     * 
+     */
+    private @Nullable String emailDomainId;
+    /**
      * @return The IpPool [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) used to submit an email by Email Delivery when sent from this sender.
      * 
      */
@@ -65,6 +70,13 @@ public final class GetSendersResult {
      */
     public Optional<String> emailAddress() {
         return Optional.ofNullable(this.emailAddress);
+    }
+    /**
+     * @return The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+     * 
+     */
+    public Optional<String> emailDomainId() {
+        return Optional.ofNullable(this.emailDomainId);
     }
     /**
      * @return The IpPool [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) used to submit an email by Email Delivery when sent from this sender.
@@ -110,6 +122,7 @@ public final class GetSendersResult {
         private String compartmentId;
         private @Nullable String domain;
         private @Nullable String emailAddress;
+        private @Nullable String emailDomainId;
         private @Nullable String emailIpPoolId;
         private @Nullable List<GetSendersFilter> filters;
         private String id;
@@ -121,6 +134,7 @@ public final class GetSendersResult {
     	      this.compartmentId = defaults.compartmentId;
     	      this.domain = defaults.domain;
     	      this.emailAddress = defaults.emailAddress;
+    	      this.emailDomainId = defaults.emailDomainId;
     	      this.emailIpPoolId = defaults.emailIpPoolId;
     	      this.filters = defaults.filters;
     	      this.id = defaults.id;
@@ -146,6 +160,12 @@ public final class GetSendersResult {
         public Builder emailAddress(@Nullable String emailAddress) {
 
             this.emailAddress = emailAddress;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder emailDomainId(@Nullable String emailDomainId) {
+
+            this.emailDomainId = emailDomainId;
             return this;
         }
         @CustomType.Setter
@@ -193,6 +213,7 @@ public final class GetSendersResult {
             _resultValue.compartmentId = compartmentId;
             _resultValue.domain = domain;
             _resultValue.emailAddress = emailAddress;
+            _resultValue.emailDomainId = emailDomainId;
             _resultValue.emailIpPoolId = emailIpPoolId;
             _resultValue.filters = filters;
             _resultValue.id = id;

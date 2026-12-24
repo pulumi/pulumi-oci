@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -26,7 +26,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/networkfirewall"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/networkfirewall"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -42,8 +42,11 @@ import (
 //				Name:   pulumi.Any(networkFirewallPolicyDecryptionRuleName),
 //				Action: pulumi.Any(networkFirewallPolicyDecryptionRuleAction),
 //				Condition: &networkfirewall.NetworkFirewallPolicyDecryptionRuleConditionArgs{
-//					DestinationAddresses: pulumi.Any(networkFirewallPolicyDecryptionRuleConditionDestinationAddress),
-//					SourceAddresses:      pulumi.Any(networkFirewallPolicyDecryptionRuleConditionSourceAddress),
+//					DestinationAddresses:    pulumi.Any(networkFirewallPolicyDecryptionRuleConditionDestinationAddress),
+//					PredefinedUrlCategories: pulumi.Any(networkFirewallPolicyDecryptionRuleConditionPredefinedUrlCategory),
+//					Services:                pulumi.Any(networkFirewallPolicyDecryptionRuleConditionServices),
+//					SourceAddresses:         pulumi.Any(networkFirewallPolicyDecryptionRuleConditionSourceAddress),
+//					Urls:                    pulumi.Any(networkFirewallPolicyDecryptionRuleConditionUrl),
 //				},
 //				NetworkFirewallPolicyId: pulumi.Any(testNetworkFirewallPolicy.Id),
 //				Description:             pulumi.Any(networkFirewallPolicyDecryptionRuleDescription),

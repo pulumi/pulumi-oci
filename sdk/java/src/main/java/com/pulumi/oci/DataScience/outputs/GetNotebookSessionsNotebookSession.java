@@ -7,6 +7,7 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.DataScience.outputs.GetNotebookSessionsNotebookSessionNotebookSessionConfigDetail;
 import com.pulumi.oci.DataScience.outputs.GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetail;
+import com.pulumi.oci.DataScience.outputs.GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail;
 import com.pulumi.oci.DataScience.outputs.GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetail;
 import com.pulumi.oci.DataScience.outputs.GetNotebookSessionsNotebookSessionNotebookSessionStorageMountConfigurationDetailsList;
 import java.lang.String;
@@ -61,6 +62,11 @@ public final class GetNotebookSessionsNotebookSession {
      * 
      */
     private List<GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetail> notebookSessionConfigurationDetails;
+    /**
+     * @return Notebook Session Ingress configuration details.
+     * 
+     */
+    private List<GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail> notebookSessionIngressConfigDetails;
     /**
      * @return Notebook Session runtime configuration details.
      * 
@@ -157,6 +163,13 @@ public final class GetNotebookSessionsNotebookSession {
         return this.notebookSessionConfigurationDetails;
     }
     /**
+     * @return Notebook Session Ingress configuration details.
+     * 
+     */
+    public List<GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail> notebookSessionIngressConfigDetails() {
+        return this.notebookSessionIngressConfigDetails;
+    }
+    /**
      * @return Notebook Session runtime configuration details.
      * 
      */
@@ -217,6 +230,7 @@ public final class GetNotebookSessionsNotebookSession {
         private String lifecycleDetails;
         private List<GetNotebookSessionsNotebookSessionNotebookSessionConfigDetail> notebookSessionConfigDetails;
         private List<GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetail> notebookSessionConfigurationDetails;
+        private List<GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail> notebookSessionIngressConfigDetails;
         private List<GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetail> notebookSessionRuntimeConfigDetails;
         private List<GetNotebookSessionsNotebookSessionNotebookSessionStorageMountConfigurationDetailsList> notebookSessionStorageMountConfigurationDetailsLists;
         private String notebookSessionUrl;
@@ -235,6 +249,7 @@ public final class GetNotebookSessionsNotebookSession {
     	      this.lifecycleDetails = defaults.lifecycleDetails;
     	      this.notebookSessionConfigDetails = defaults.notebookSessionConfigDetails;
     	      this.notebookSessionConfigurationDetails = defaults.notebookSessionConfigurationDetails;
+    	      this.notebookSessionIngressConfigDetails = defaults.notebookSessionIngressConfigDetails;
     	      this.notebookSessionRuntimeConfigDetails = defaults.notebookSessionRuntimeConfigDetails;
     	      this.notebookSessionStorageMountConfigurationDetailsLists = defaults.notebookSessionStorageMountConfigurationDetailsLists;
     	      this.notebookSessionUrl = defaults.notebookSessionUrl;
@@ -322,6 +337,17 @@ public final class GetNotebookSessionsNotebookSession {
             return notebookSessionConfigurationDetails(List.of(notebookSessionConfigurationDetails));
         }
         @CustomType.Setter
+        public Builder notebookSessionIngressConfigDetails(List<GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail> notebookSessionIngressConfigDetails) {
+            if (notebookSessionIngressConfigDetails == null) {
+              throw new MissingRequiredPropertyException("GetNotebookSessionsNotebookSession", "notebookSessionIngressConfigDetails");
+            }
+            this.notebookSessionIngressConfigDetails = notebookSessionIngressConfigDetails;
+            return this;
+        }
+        public Builder notebookSessionIngressConfigDetails(GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetail... notebookSessionIngressConfigDetails) {
+            return notebookSessionIngressConfigDetails(List.of(notebookSessionIngressConfigDetails));
+        }
+        @CustomType.Setter
         public Builder notebookSessionRuntimeConfigDetails(List<GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetail> notebookSessionRuntimeConfigDetails) {
             if (notebookSessionRuntimeConfigDetails == null) {
               throw new MissingRequiredPropertyException("GetNotebookSessionsNotebookSession", "notebookSessionRuntimeConfigDetails");
@@ -386,6 +412,7 @@ public final class GetNotebookSessionsNotebookSession {
             _resultValue.lifecycleDetails = lifecycleDetails;
             _resultValue.notebookSessionConfigDetails = notebookSessionConfigDetails;
             _resultValue.notebookSessionConfigurationDetails = notebookSessionConfigurationDetails;
+            _resultValue.notebookSessionIngressConfigDetails = notebookSessionIngressConfigDetails;
             _resultValue.notebookSessionRuntimeConfigDetails = notebookSessionRuntimeConfigDetails;
             _resultValue.notebookSessionStorageMountConfigurationDetailsLists = notebookSessionStorageMountConfigurationDetailsLists;
             _resultValue.notebookSessionUrl = notebookSessionUrl;

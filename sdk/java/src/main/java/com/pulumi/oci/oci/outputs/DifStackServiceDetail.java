@@ -29,7 +29,7 @@ public final class DifStackServiceDetail {
      */
     private @Nullable String displayName;
     /**
-     * @return ID for the service instance.
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     private @Nullable String instanceId;
@@ -39,7 +39,7 @@ public final class DifStackServiceDetail {
      */
     private @Nullable String serviceId;
     /**
-     * @return name of the cloud service
+     * @return Supported service name.
      * 
      */
     private @Nullable String serviceType;
@@ -49,7 +49,7 @@ public final class DifStackServiceDetail {
      */
     private @Nullable String serviceUrl;
     /**
-     * @return state of the service
+     * @return Oracle Cloud Infrastructure Cache user status.
      * 
      */
     private @Nullable String status;
@@ -77,7 +77,7 @@ public final class DifStackServiceDetail {
         return Optional.ofNullable(this.displayName);
     }
     /**
-     * @return ID for the service instance.
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     public Optional<String> instanceId() {
@@ -91,7 +91,7 @@ public final class DifStackServiceDetail {
         return Optional.ofNullable(this.serviceId);
     }
     /**
-     * @return name of the cloud service
+     * @return Supported service name.
      * 
      */
     public Optional<String> serviceType() {
@@ -105,7 +105,7 @@ public final class DifStackServiceDetail {
         return Optional.ofNullable(this.serviceUrl);
     }
     /**
-     * @return state of the service
+     * @return Oracle Cloud Infrastructure Cache user status.
      * 
      */
     public Optional<String> status() {

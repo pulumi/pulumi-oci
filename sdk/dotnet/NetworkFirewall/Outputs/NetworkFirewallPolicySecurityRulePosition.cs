@@ -22,6 +22,8 @@ namespace Pulumi.Oci.NetworkFirewall.Outputs
         /// 
         /// ** IMPORTANT **
         /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        /// 
+        /// Set `InspectionProfiles = []` to remove the attached URL filtering profile. At most one profile can be attached. Omitting this computed optional attribute preserves the existing attachment.
         /// </summary>
         public readonly string? BeforeRule;
 

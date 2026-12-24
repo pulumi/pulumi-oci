@@ -10,23 +10,23 @@ import java.util.Objects;
 
 @CustomType
 public final class DifStackGgcUser {
+    private String action;
     /**
-     * @return Action to be done over the user. Allowed values are &#34;CREATE&#34; or &#34;UPDATE&#34;.
+     * @return OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
      * 
      */
-    private String action;
     private String secretId;
     private String userName;
     private String userType;
 
     private DifStackGgcUser() {}
-    /**
-     * @return Action to be done over the user. Allowed values are &#34;CREATE&#34; or &#34;UPDATE&#34;.
-     * 
-     */
     public String action() {
         return this.action;
     }
+    /**
+     * @return OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+     * 
+     */
     public String secretId() {
         return this.secretId;
     }

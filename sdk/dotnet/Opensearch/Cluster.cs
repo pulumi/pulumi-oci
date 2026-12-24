@@ -176,6 +176,12 @@ namespace Pulumi.Oci.Opensearch
         public Output<Outputs.ClusterLoadBalancerConfig> LoadBalancerConfig { get; private set; } = null!;
 
         /// <summary>
+        /// (Updatable) Specifies logging configuration for the given cluster or pipeline
+        /// </summary>
+        [Output("loggingConfig")]
+        public Output<Outputs.ClusterLoggingConfig> LoggingConfig { get; private set; } = null!;
+
+        /// <summary>
         /// (Updatable) Details for creation of maintenance details
         /// </summary>
         [Output("maintenanceDetails")]
@@ -668,6 +674,12 @@ namespace Pulumi.Oci.Opensearch
         public Input<Inputs.ClusterLoadBalancerConfigArgs>? LoadBalancerConfig { get; set; }
 
         /// <summary>
+        /// (Updatable) Specifies logging configuration for the given cluster or pipeline
+        /// </summary>
+        [Input("loggingConfig")]
+        public Input<Inputs.ClusterLoggingConfigArgs>? LoggingConfig { get; set; }
+
+        /// <summary>
         /// (Updatable) Details for creation of maintenance details
         /// </summary>
         [Input("maintenanceDetails")]
@@ -1117,6 +1129,12 @@ namespace Pulumi.Oci.Opensearch
         /// </summary>
         [Input("loadBalancerConfig")]
         public Input<Inputs.ClusterLoadBalancerConfigGetArgs>? LoadBalancerConfig { get; set; }
+
+        /// <summary>
+        /// (Updatable) Specifies logging configuration for the given cluster or pipeline
+        /// </summary>
+        [Input("loggingConfig")]
+        public Input<Inputs.ClusterLoggingConfigGetArgs>? LoggingConfig { get; set; }
 
         /// <summary>
         /// (Updatable) Details for creation of maintenance details

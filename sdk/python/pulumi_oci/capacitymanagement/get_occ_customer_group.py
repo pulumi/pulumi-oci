@@ -27,10 +27,13 @@ class GetOccCustomerGroupResult:
     """
     A collection of values returned by getOccCustomerGroup.
     """
-    def __init__(__self__, compartment_id=None, customers_lists=None, defined_tags=None, description=None, display_name=None, freeform_tags=None, id=None, lifecycle_details=None, occ_customer_group_id=None, state=None, status=None, system_tags=None, time_created=None, time_updated=None):
+    def __init__(__self__, compartment_id=None, config=None, customers_lists=None, defined_tags=None, description=None, display_name=None, freeform_tags=None, id=None, lifecycle_details=None, occ_customer_group_id=None, state=None, status=None, system_tags=None, time_created=None, time_updated=None):
         if compartment_id and not isinstance(compartment_id, str):
             raise TypeError("Expected argument 'compartment_id' to be a str")
         pulumi.set(__self__, "compartment_id", compartment_id)
+        if config and not isinstance(config, dict):
+            raise TypeError("Expected argument 'config' to be a dict")
+        pulumi.set(__self__, "config", config)
         if customers_lists and not isinstance(customers_lists, list):
             raise TypeError("Expected argument 'customers_lists' to be a list")
         pulumi.set(__self__, "customers_lists", customers_lists)
@@ -78,6 +81,14 @@ class GetOccCustomerGroupResult:
         The OCID of the tenancy containing the customer group.
         """
         return pulumi.get(self, "compartment_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> Mapping[str, _builtins.str]:
+        """
+        Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+        """
+        return pulumi.get(self, "config")
 
     @_builtins.property
     @pulumi.getter(name="customersLists")
@@ -191,6 +202,7 @@ class AwaitableGetOccCustomerGroupResult(GetOccCustomerGroupResult):
             yield self
         return GetOccCustomerGroupResult(
             compartment_id=self.compartment_id,
+            config=self.config,
             customers_lists=self.customers_lists,
             defined_tags=self.defined_tags,
             description=self.description,
@@ -232,6 +244,7 @@ def get_occ_customer_group(occ_customer_group_id: Optional[_builtins.str] = None
 
     return AwaitableGetOccCustomerGroupResult(
         compartment_id=pulumi.get(__ret__, 'compartment_id'),
+        config=pulumi.get(__ret__, 'config'),
         customers_lists=pulumi.get(__ret__, 'customers_lists'),
         defined_tags=pulumi.get(__ret__, 'defined_tags'),
         description=pulumi.get(__ret__, 'description'),
@@ -270,6 +283,7 @@ def get_occ_customer_group_output(occ_customer_group_id: pulumi.Input[Optional[_
     __ret__ = pulumi.runtime.invoke_output('oci:CapacityManagement/getOccCustomerGroup:getOccCustomerGroup', __args__, opts=opts, typ=GetOccCustomerGroupResult)
     return __ret__.apply(lambda __response__: GetOccCustomerGroupResult(
         compartment_id=pulumi.get(__response__, 'compartment_id'),
+        config=pulumi.get(__response__, 'config'),
         customers_lists=pulumi.get(__response__, 'customers_lists'),
         defined_tags=pulumi.get(__response__, 'defined_tags'),
         description=pulumi.get(__response__, 'description'),

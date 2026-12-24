@@ -8,6 +8,7 @@ import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.Jms.outputs.GetTaskScheduleTaskDetailAddInstallationSiteTaskRequest;
 import com.pulumi.oci.Jms.outputs.GetTaskScheduleTaskDetailCryptoTaskRequest;
 import com.pulumi.oci.Jms.outputs.GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequest;
+import com.pulumi.oci.Jms.outputs.GetTaskScheduleTaskDetailExportDataTaskRequest;
 import com.pulumi.oci.Jms.outputs.GetTaskScheduleTaskDetailJavaMigrationTaskRequest;
 import com.pulumi.oci.Jms.outputs.GetTaskScheduleTaskDetailJfrTaskRequest;
 import com.pulumi.oci.Jms.outputs.GetTaskScheduleTaskDetailPerformanceTuningTaskRequest;
@@ -35,6 +36,11 @@ public final class GetTaskScheduleTaskDetail {
      * 
      */
     private List<GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequest> deployedApplicationMigrationTaskRequests;
+    /**
+     * @return Details of the request to start data export.
+     * 
+     */
+    private List<GetTaskScheduleTaskDetailExportDataTaskRequest> exportDataTaskRequests;
     /**
      * @return Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
      * 
@@ -92,6 +98,13 @@ public final class GetTaskScheduleTaskDetail {
      */
     public List<GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequest> deployedApplicationMigrationTaskRequests() {
         return this.deployedApplicationMigrationTaskRequests;
+    }
+    /**
+     * @return Details of the request to start data export.
+     * 
+     */
+    public List<GetTaskScheduleTaskDetailExportDataTaskRequest> exportDataTaskRequests() {
+        return this.exportDataTaskRequests;
     }
     /**
      * @return Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
@@ -155,6 +168,7 @@ public final class GetTaskScheduleTaskDetail {
         private List<GetTaskScheduleTaskDetailAddInstallationSiteTaskRequest> addInstallationSiteTaskRequests;
         private List<GetTaskScheduleTaskDetailCryptoTaskRequest> cryptoTaskRequests;
         private List<GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequest> deployedApplicationMigrationTaskRequests;
+        private List<GetTaskScheduleTaskDetailExportDataTaskRequest> exportDataTaskRequests;
         private List<GetTaskScheduleTaskDetailJavaMigrationTaskRequest> javaMigrationTaskRequests;
         private List<GetTaskScheduleTaskDetailJfrTaskRequest> jfrTaskRequests;
         private List<GetTaskScheduleTaskDetailPerformanceTuningTaskRequest> performanceTuningTaskRequests;
@@ -168,6 +182,7 @@ public final class GetTaskScheduleTaskDetail {
     	      this.addInstallationSiteTaskRequests = defaults.addInstallationSiteTaskRequests;
     	      this.cryptoTaskRequests = defaults.cryptoTaskRequests;
     	      this.deployedApplicationMigrationTaskRequests = defaults.deployedApplicationMigrationTaskRequests;
+    	      this.exportDataTaskRequests = defaults.exportDataTaskRequests;
     	      this.javaMigrationTaskRequests = defaults.javaMigrationTaskRequests;
     	      this.jfrTaskRequests = defaults.jfrTaskRequests;
     	      this.performanceTuningTaskRequests = defaults.performanceTuningTaskRequests;
@@ -209,6 +224,17 @@ public final class GetTaskScheduleTaskDetail {
         }
         public Builder deployedApplicationMigrationTaskRequests(GetTaskScheduleTaskDetailDeployedApplicationMigrationTaskRequest... deployedApplicationMigrationTaskRequests) {
             return deployedApplicationMigrationTaskRequests(List.of(deployedApplicationMigrationTaskRequests));
+        }
+        @CustomType.Setter
+        public Builder exportDataTaskRequests(List<GetTaskScheduleTaskDetailExportDataTaskRequest> exportDataTaskRequests) {
+            if (exportDataTaskRequests == null) {
+              throw new MissingRequiredPropertyException("GetTaskScheduleTaskDetail", "exportDataTaskRequests");
+            }
+            this.exportDataTaskRequests = exportDataTaskRequests;
+            return this;
+        }
+        public Builder exportDataTaskRequests(GetTaskScheduleTaskDetailExportDataTaskRequest... exportDataTaskRequests) {
+            return exportDataTaskRequests(List.of(exportDataTaskRequests));
         }
         @CustomType.Setter
         public Builder javaMigrationTaskRequests(List<GetTaskScheduleTaskDetailJavaMigrationTaskRequest> javaMigrationTaskRequests) {
@@ -289,6 +315,7 @@ public final class GetTaskScheduleTaskDetail {
             _resultValue.addInstallationSiteTaskRequests = addInstallationSiteTaskRequests;
             _resultValue.cryptoTaskRequests = cryptoTaskRequests;
             _resultValue.deployedApplicationMigrationTaskRequests = deployedApplicationMigrationTaskRequests;
+            _resultValue.exportDataTaskRequests = exportDataTaskRequests;
             _resultValue.javaMigrationTaskRequests = javaMigrationTaskRequests;
             _resultValue.jfrTaskRequests = jfrTaskRequests;
             _resultValue.performanceTuningTaskRequests = performanceTuningTaskRequests;

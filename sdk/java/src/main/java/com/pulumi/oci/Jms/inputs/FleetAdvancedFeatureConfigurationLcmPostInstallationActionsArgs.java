@@ -67,14 +67,14 @@ public final class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsAr
     }
 
     /**
-     * (Updatable) test
+     * (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
      * 
      */
     @Import(name="minimumKeySizeSettings")
     private @Nullable Output<FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsArgs> minimumKeySizeSettings;
 
     /**
-     * @return (Updatable) test
+     * @return (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
      * 
      */
     public Optional<Output<FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsArgs>> minimumKeySizeSettings() {
@@ -219,7 +219,7 @@ public final class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsAr
         }
 
         /**
-         * @param minimumKeySizeSettings (Updatable) test
+         * @param minimumKeySizeSettings (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsAr
         }
 
         /**
-         * @param minimumKeySizeSettings (Updatable) test
+         * @param minimumKeySizeSettings (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
          * 
          * @return builder
          * 

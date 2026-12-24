@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -380,6 +380,242 @@ func (o ClusterLoadBalancerConfigPtrOutput) LoadBalancerServiceType() pulumi.Str
 		}
 		return &v.LoadBalancerServiceType
 	}).(pulumi.StringPtrOutput)
+}
+
+type ClusterLoggingConfig struct {
+	// (Updatable) Specifies configured sink clusters for logs
+	OpenSearchLoggingConfigs []ClusterLoggingConfigOpenSearchLoggingConfig `pulumi:"openSearchLoggingConfigs"`
+}
+
+// ClusterLoggingConfigInput is an input type that accepts ClusterLoggingConfigArgs and ClusterLoggingConfigOutput values.
+// You can construct a concrete instance of `ClusterLoggingConfigInput` via:
+//
+//	ClusterLoggingConfigArgs{...}
+type ClusterLoggingConfigInput interface {
+	pulumi.Input
+
+	ToClusterLoggingConfigOutput() ClusterLoggingConfigOutput
+	ToClusterLoggingConfigOutputWithContext(context.Context) ClusterLoggingConfigOutput
+}
+
+type ClusterLoggingConfigArgs struct {
+	// (Updatable) Specifies configured sink clusters for logs
+	OpenSearchLoggingConfigs ClusterLoggingConfigOpenSearchLoggingConfigArrayInput `pulumi:"openSearchLoggingConfigs"`
+}
+
+func (ClusterLoggingConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterLoggingConfig)(nil)).Elem()
+}
+
+func (i ClusterLoggingConfigArgs) ToClusterLoggingConfigOutput() ClusterLoggingConfigOutput {
+	return i.ToClusterLoggingConfigOutputWithContext(context.Background())
+}
+
+func (i ClusterLoggingConfigArgs) ToClusterLoggingConfigOutputWithContext(ctx context.Context) ClusterLoggingConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterLoggingConfigOutput)
+}
+
+func (i ClusterLoggingConfigArgs) ToClusterLoggingConfigPtrOutput() ClusterLoggingConfigPtrOutput {
+	return i.ToClusterLoggingConfigPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterLoggingConfigArgs) ToClusterLoggingConfigPtrOutputWithContext(ctx context.Context) ClusterLoggingConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterLoggingConfigOutput).ToClusterLoggingConfigPtrOutputWithContext(ctx)
+}
+
+// ClusterLoggingConfigPtrInput is an input type that accepts ClusterLoggingConfigArgs, ClusterLoggingConfigPtr and ClusterLoggingConfigPtrOutput values.
+// You can construct a concrete instance of `ClusterLoggingConfigPtrInput` via:
+//
+//	        ClusterLoggingConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterLoggingConfigPtrInput interface {
+	pulumi.Input
+
+	ToClusterLoggingConfigPtrOutput() ClusterLoggingConfigPtrOutput
+	ToClusterLoggingConfigPtrOutputWithContext(context.Context) ClusterLoggingConfigPtrOutput
+}
+
+type clusterLoggingConfigPtrType ClusterLoggingConfigArgs
+
+func ClusterLoggingConfigPtr(v *ClusterLoggingConfigArgs) ClusterLoggingConfigPtrInput {
+	return (*clusterLoggingConfigPtrType)(v)
+}
+
+func (*clusterLoggingConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterLoggingConfig)(nil)).Elem()
+}
+
+func (i *clusterLoggingConfigPtrType) ToClusterLoggingConfigPtrOutput() ClusterLoggingConfigPtrOutput {
+	return i.ToClusterLoggingConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterLoggingConfigPtrType) ToClusterLoggingConfigPtrOutputWithContext(ctx context.Context) ClusterLoggingConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterLoggingConfigPtrOutput)
+}
+
+type ClusterLoggingConfigOutput struct{ *pulumi.OutputState }
+
+func (ClusterLoggingConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterLoggingConfig)(nil)).Elem()
+}
+
+func (o ClusterLoggingConfigOutput) ToClusterLoggingConfigOutput() ClusterLoggingConfigOutput {
+	return o
+}
+
+func (o ClusterLoggingConfigOutput) ToClusterLoggingConfigOutputWithContext(ctx context.Context) ClusterLoggingConfigOutput {
+	return o
+}
+
+func (o ClusterLoggingConfigOutput) ToClusterLoggingConfigPtrOutput() ClusterLoggingConfigPtrOutput {
+	return o.ToClusterLoggingConfigPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterLoggingConfigOutput) ToClusterLoggingConfigPtrOutputWithContext(ctx context.Context) ClusterLoggingConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterLoggingConfig) *ClusterLoggingConfig {
+		return &v
+	}).(ClusterLoggingConfigPtrOutput)
+}
+
+// (Updatable) Specifies configured sink clusters for logs
+func (o ClusterLoggingConfigOutput) OpenSearchLoggingConfigs() ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o.ApplyT(func(v ClusterLoggingConfig) []ClusterLoggingConfigOpenSearchLoggingConfig {
+		return v.OpenSearchLoggingConfigs
+	}).(ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput)
+}
+
+type ClusterLoggingConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterLoggingConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterLoggingConfig)(nil)).Elem()
+}
+
+func (o ClusterLoggingConfigPtrOutput) ToClusterLoggingConfigPtrOutput() ClusterLoggingConfigPtrOutput {
+	return o
+}
+
+func (o ClusterLoggingConfigPtrOutput) ToClusterLoggingConfigPtrOutputWithContext(ctx context.Context) ClusterLoggingConfigPtrOutput {
+	return o
+}
+
+func (o ClusterLoggingConfigPtrOutput) Elem() ClusterLoggingConfigOutput {
+	return o.ApplyT(func(v *ClusterLoggingConfig) ClusterLoggingConfig {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterLoggingConfig
+		return ret
+	}).(ClusterLoggingConfigOutput)
+}
+
+// (Updatable) Specifies configured sink clusters for logs
+func (o ClusterLoggingConfigPtrOutput) OpenSearchLoggingConfigs() ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o.ApplyT(func(v *ClusterLoggingConfig) []ClusterLoggingConfigOpenSearchLoggingConfig {
+		if v == nil {
+			return nil
+		}
+		return v.OpenSearchLoggingConfigs
+	}).(ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput)
+}
+
+type ClusterLoggingConfigOpenSearchLoggingConfig struct {
+	// (Updatable) the age of an index after which the index will get deleted by ISM policy
+	LogRetentionDays int `pulumi:"logRetentionDays"`
+}
+
+// ClusterLoggingConfigOpenSearchLoggingConfigInput is an input type that accepts ClusterLoggingConfigOpenSearchLoggingConfigArgs and ClusterLoggingConfigOpenSearchLoggingConfigOutput values.
+// You can construct a concrete instance of `ClusterLoggingConfigOpenSearchLoggingConfigInput` via:
+//
+//	ClusterLoggingConfigOpenSearchLoggingConfigArgs{...}
+type ClusterLoggingConfigOpenSearchLoggingConfigInput interface {
+	pulumi.Input
+
+	ToClusterLoggingConfigOpenSearchLoggingConfigOutput() ClusterLoggingConfigOpenSearchLoggingConfigOutput
+	ToClusterLoggingConfigOpenSearchLoggingConfigOutputWithContext(context.Context) ClusterLoggingConfigOpenSearchLoggingConfigOutput
+}
+
+type ClusterLoggingConfigOpenSearchLoggingConfigArgs struct {
+	// (Updatable) the age of an index after which the index will get deleted by ISM policy
+	LogRetentionDays pulumi.IntInput `pulumi:"logRetentionDays"`
+}
+
+func (ClusterLoggingConfigOpenSearchLoggingConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (i ClusterLoggingConfigOpenSearchLoggingConfigArgs) ToClusterLoggingConfigOpenSearchLoggingConfigOutput() ClusterLoggingConfigOpenSearchLoggingConfigOutput {
+	return i.ToClusterLoggingConfigOpenSearchLoggingConfigOutputWithContext(context.Background())
+}
+
+func (i ClusterLoggingConfigOpenSearchLoggingConfigArgs) ToClusterLoggingConfigOpenSearchLoggingConfigOutputWithContext(ctx context.Context) ClusterLoggingConfigOpenSearchLoggingConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterLoggingConfigOpenSearchLoggingConfigOutput)
+}
+
+// ClusterLoggingConfigOpenSearchLoggingConfigArrayInput is an input type that accepts ClusterLoggingConfigOpenSearchLoggingConfigArray and ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput values.
+// You can construct a concrete instance of `ClusterLoggingConfigOpenSearchLoggingConfigArrayInput` via:
+//
+//	ClusterLoggingConfigOpenSearchLoggingConfigArray{ ClusterLoggingConfigOpenSearchLoggingConfigArgs{...} }
+type ClusterLoggingConfigOpenSearchLoggingConfigArrayInput interface {
+	pulumi.Input
+
+	ToClusterLoggingConfigOpenSearchLoggingConfigArrayOutput() ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput
+	ToClusterLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(context.Context) ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput
+}
+
+type ClusterLoggingConfigOpenSearchLoggingConfigArray []ClusterLoggingConfigOpenSearchLoggingConfigInput
+
+func (ClusterLoggingConfigOpenSearchLoggingConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClusterLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (i ClusterLoggingConfigOpenSearchLoggingConfigArray) ToClusterLoggingConfigOpenSearchLoggingConfigArrayOutput() ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return i.ToClusterLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(context.Background())
+}
+
+func (i ClusterLoggingConfigOpenSearchLoggingConfigArray) ToClusterLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(ctx context.Context) ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput)
+}
+
+type ClusterLoggingConfigOpenSearchLoggingConfigOutput struct{ *pulumi.OutputState }
+
+func (ClusterLoggingConfigOpenSearchLoggingConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (o ClusterLoggingConfigOpenSearchLoggingConfigOutput) ToClusterLoggingConfigOpenSearchLoggingConfigOutput() ClusterLoggingConfigOpenSearchLoggingConfigOutput {
+	return o
+}
+
+func (o ClusterLoggingConfigOpenSearchLoggingConfigOutput) ToClusterLoggingConfigOpenSearchLoggingConfigOutputWithContext(ctx context.Context) ClusterLoggingConfigOpenSearchLoggingConfigOutput {
+	return o
+}
+
+// (Updatable) the age of an index after which the index will get deleted by ISM policy
+func (o ClusterLoggingConfigOpenSearchLoggingConfigOutput) LogRetentionDays() pulumi.IntOutput {
+	return o.ApplyT(func(v ClusterLoggingConfigOpenSearchLoggingConfig) int { return v.LogRetentionDays }).(pulumi.IntOutput)
+}
+
+type ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClusterLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (o ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput) ToClusterLoggingConfigOpenSearchLoggingConfigArrayOutput() ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o
+}
+
+func (o ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput) ToClusterLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(ctx context.Context) ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o
+}
+
+func (o ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput) Index(i pulumi.IntInput) ClusterLoggingConfigOpenSearchLoggingConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClusterLoggingConfigOpenSearchLoggingConfig {
+		return vs[0].([]ClusterLoggingConfigOpenSearchLoggingConfig)[vs[1].(int)]
+	}).(ClusterLoggingConfigOpenSearchLoggingConfigOutput)
 }
 
 type ClusterMaintenanceDetails struct {
@@ -1965,6 +2201,242 @@ func (o ClusterSecuritySamlConfigPtrOutput) SubjectKey() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
+type OpensearchClusterPipelineLoggingConfig struct {
+	// (Updatable) Specifies configured sink clusters for logs
+	OpenSearchLoggingConfigs []OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig `pulumi:"openSearchLoggingConfigs"`
+}
+
+// OpensearchClusterPipelineLoggingConfigInput is an input type that accepts OpensearchClusterPipelineLoggingConfigArgs and OpensearchClusterPipelineLoggingConfigOutput values.
+// You can construct a concrete instance of `OpensearchClusterPipelineLoggingConfigInput` via:
+//
+//	OpensearchClusterPipelineLoggingConfigArgs{...}
+type OpensearchClusterPipelineLoggingConfigInput interface {
+	pulumi.Input
+
+	ToOpensearchClusterPipelineLoggingConfigOutput() OpensearchClusterPipelineLoggingConfigOutput
+	ToOpensearchClusterPipelineLoggingConfigOutputWithContext(context.Context) OpensearchClusterPipelineLoggingConfigOutput
+}
+
+type OpensearchClusterPipelineLoggingConfigArgs struct {
+	// (Updatable) Specifies configured sink clusters for logs
+	OpenSearchLoggingConfigs OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayInput `pulumi:"openSearchLoggingConfigs"`
+}
+
+func (OpensearchClusterPipelineLoggingConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OpensearchClusterPipelineLoggingConfig)(nil)).Elem()
+}
+
+func (i OpensearchClusterPipelineLoggingConfigArgs) ToOpensearchClusterPipelineLoggingConfigOutput() OpensearchClusterPipelineLoggingConfigOutput {
+	return i.ToOpensearchClusterPipelineLoggingConfigOutputWithContext(context.Background())
+}
+
+func (i OpensearchClusterPipelineLoggingConfigArgs) ToOpensearchClusterPipelineLoggingConfigOutputWithContext(ctx context.Context) OpensearchClusterPipelineLoggingConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OpensearchClusterPipelineLoggingConfigOutput)
+}
+
+func (i OpensearchClusterPipelineLoggingConfigArgs) ToOpensearchClusterPipelineLoggingConfigPtrOutput() OpensearchClusterPipelineLoggingConfigPtrOutput {
+	return i.ToOpensearchClusterPipelineLoggingConfigPtrOutputWithContext(context.Background())
+}
+
+func (i OpensearchClusterPipelineLoggingConfigArgs) ToOpensearchClusterPipelineLoggingConfigPtrOutputWithContext(ctx context.Context) OpensearchClusterPipelineLoggingConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OpensearchClusterPipelineLoggingConfigOutput).ToOpensearchClusterPipelineLoggingConfigPtrOutputWithContext(ctx)
+}
+
+// OpensearchClusterPipelineLoggingConfigPtrInput is an input type that accepts OpensearchClusterPipelineLoggingConfigArgs, OpensearchClusterPipelineLoggingConfigPtr and OpensearchClusterPipelineLoggingConfigPtrOutput values.
+// You can construct a concrete instance of `OpensearchClusterPipelineLoggingConfigPtrInput` via:
+//
+//	        OpensearchClusterPipelineLoggingConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type OpensearchClusterPipelineLoggingConfigPtrInput interface {
+	pulumi.Input
+
+	ToOpensearchClusterPipelineLoggingConfigPtrOutput() OpensearchClusterPipelineLoggingConfigPtrOutput
+	ToOpensearchClusterPipelineLoggingConfigPtrOutputWithContext(context.Context) OpensearchClusterPipelineLoggingConfigPtrOutput
+}
+
+type opensearchClusterPipelineLoggingConfigPtrType OpensearchClusterPipelineLoggingConfigArgs
+
+func OpensearchClusterPipelineLoggingConfigPtr(v *OpensearchClusterPipelineLoggingConfigArgs) OpensearchClusterPipelineLoggingConfigPtrInput {
+	return (*opensearchClusterPipelineLoggingConfigPtrType)(v)
+}
+
+func (*opensearchClusterPipelineLoggingConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OpensearchClusterPipelineLoggingConfig)(nil)).Elem()
+}
+
+func (i *opensearchClusterPipelineLoggingConfigPtrType) ToOpensearchClusterPipelineLoggingConfigPtrOutput() OpensearchClusterPipelineLoggingConfigPtrOutput {
+	return i.ToOpensearchClusterPipelineLoggingConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *opensearchClusterPipelineLoggingConfigPtrType) ToOpensearchClusterPipelineLoggingConfigPtrOutputWithContext(ctx context.Context) OpensearchClusterPipelineLoggingConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OpensearchClusterPipelineLoggingConfigPtrOutput)
+}
+
+type OpensearchClusterPipelineLoggingConfigOutput struct{ *pulumi.OutputState }
+
+func (OpensearchClusterPipelineLoggingConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OpensearchClusterPipelineLoggingConfig)(nil)).Elem()
+}
+
+func (o OpensearchClusterPipelineLoggingConfigOutput) ToOpensearchClusterPipelineLoggingConfigOutput() OpensearchClusterPipelineLoggingConfigOutput {
+	return o
+}
+
+func (o OpensearchClusterPipelineLoggingConfigOutput) ToOpensearchClusterPipelineLoggingConfigOutputWithContext(ctx context.Context) OpensearchClusterPipelineLoggingConfigOutput {
+	return o
+}
+
+func (o OpensearchClusterPipelineLoggingConfigOutput) ToOpensearchClusterPipelineLoggingConfigPtrOutput() OpensearchClusterPipelineLoggingConfigPtrOutput {
+	return o.ToOpensearchClusterPipelineLoggingConfigPtrOutputWithContext(context.Background())
+}
+
+func (o OpensearchClusterPipelineLoggingConfigOutput) ToOpensearchClusterPipelineLoggingConfigPtrOutputWithContext(ctx context.Context) OpensearchClusterPipelineLoggingConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OpensearchClusterPipelineLoggingConfig) *OpensearchClusterPipelineLoggingConfig {
+		return &v
+	}).(OpensearchClusterPipelineLoggingConfigPtrOutput)
+}
+
+// (Updatable) Specifies configured sink clusters for logs
+func (o OpensearchClusterPipelineLoggingConfigOutput) OpenSearchLoggingConfigs() OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o.ApplyT(func(v OpensearchClusterPipelineLoggingConfig) []OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig {
+		return v.OpenSearchLoggingConfigs
+	}).(OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput)
+}
+
+type OpensearchClusterPipelineLoggingConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (OpensearchClusterPipelineLoggingConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OpensearchClusterPipelineLoggingConfig)(nil)).Elem()
+}
+
+func (o OpensearchClusterPipelineLoggingConfigPtrOutput) ToOpensearchClusterPipelineLoggingConfigPtrOutput() OpensearchClusterPipelineLoggingConfigPtrOutput {
+	return o
+}
+
+func (o OpensearchClusterPipelineLoggingConfigPtrOutput) ToOpensearchClusterPipelineLoggingConfigPtrOutputWithContext(ctx context.Context) OpensearchClusterPipelineLoggingConfigPtrOutput {
+	return o
+}
+
+func (o OpensearchClusterPipelineLoggingConfigPtrOutput) Elem() OpensearchClusterPipelineLoggingConfigOutput {
+	return o.ApplyT(func(v *OpensearchClusterPipelineLoggingConfig) OpensearchClusterPipelineLoggingConfig {
+		if v != nil {
+			return *v
+		}
+		var ret OpensearchClusterPipelineLoggingConfig
+		return ret
+	}).(OpensearchClusterPipelineLoggingConfigOutput)
+}
+
+// (Updatable) Specifies configured sink clusters for logs
+func (o OpensearchClusterPipelineLoggingConfigPtrOutput) OpenSearchLoggingConfigs() OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o.ApplyT(func(v *OpensearchClusterPipelineLoggingConfig) []OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig {
+		if v == nil {
+			return nil
+		}
+		return v.OpenSearchLoggingConfigs
+	}).(OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput)
+}
+
+type OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig struct {
+	// (Updatable) the age of an index after which the index will get deleted by ISM policy
+	LogRetentionDays int `pulumi:"logRetentionDays"`
+}
+
+// OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigInput is an input type that accepts OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs and OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput values.
+// You can construct a concrete instance of `OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigInput` via:
+//
+//	OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs{...}
+type OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigInput interface {
+	pulumi.Input
+
+	ToOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput() OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput
+	ToOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutputWithContext(context.Context) OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput
+}
+
+type OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs struct {
+	// (Updatable) the age of an index after which the index will get deleted by ISM policy
+	LogRetentionDays pulumi.IntInput `pulumi:"logRetentionDays"`
+}
+
+func (OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (i OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs) ToOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput() OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput {
+	return i.ToOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutputWithContext(context.Background())
+}
+
+func (i OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs) ToOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutputWithContext(ctx context.Context) OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput)
+}
+
+// OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayInput is an input type that accepts OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArray and OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput values.
+// You can construct a concrete instance of `OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayInput` via:
+//
+//	OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArray{ OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs{...} }
+type OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayInput interface {
+	pulumi.Input
+
+	ToOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput() OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput
+	ToOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(context.Context) OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput
+}
+
+type OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArray []OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigInput
+
+func (OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (i OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArray) ToOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput() OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return i.ToOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(context.Background())
+}
+
+func (i OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArray) ToOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(ctx context.Context) OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput)
+}
+
+type OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput struct{ *pulumi.OutputState }
+
+func (OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (o OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput) ToOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput() OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput {
+	return o
+}
+
+func (o OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput) ToOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutputWithContext(ctx context.Context) OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput {
+	return o
+}
+
+// (Updatable) the age of an index after which the index will get deleted by ISM policy
+func (o OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput) LogRetentionDays() pulumi.IntOutput {
+	return o.ApplyT(func(v OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig) int { return v.LogRetentionDays }).(pulumi.IntOutput)
+}
+
+type OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (o OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput) ToOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput() OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o
+}
+
+func (o OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput) ToOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(ctx context.Context) OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o
+}
+
+func (o OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput) Index(i pulumi.IntInput) OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig {
+		return vs[0].([]OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig)[vs[1].(int)]
+	}).(OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput)
+}
+
 type OpensearchClusterPipelineReverseConnectionEndpoint struct {
 	// (Updatable) The fully qualified domain name of the customerIp in the customer VCN
 	CustomerFqdn string `pulumi:"customerFqdn"`
@@ -2308,6 +2780,202 @@ func (o GetOpensearchClusterLoadBalancerConfigArrayOutput) Index(i pulumi.IntInp
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOpensearchClusterLoadBalancerConfig {
 		return vs[0].([]GetOpensearchClusterLoadBalancerConfig)[vs[1].(int)]
 	}).(GetOpensearchClusterLoadBalancerConfigOutput)
+}
+
+type GetOpensearchClusterLoggingConfig struct {
+	// Specifies configured sink clusters for logs
+	OpenSearchLoggingConfigs []GetOpensearchClusterLoggingConfigOpenSearchLoggingConfig `pulumi:"openSearchLoggingConfigs"`
+}
+
+// GetOpensearchClusterLoggingConfigInput is an input type that accepts GetOpensearchClusterLoggingConfigArgs and GetOpensearchClusterLoggingConfigOutput values.
+// You can construct a concrete instance of `GetOpensearchClusterLoggingConfigInput` via:
+//
+//	GetOpensearchClusterLoggingConfigArgs{...}
+type GetOpensearchClusterLoggingConfigInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClusterLoggingConfigOutput() GetOpensearchClusterLoggingConfigOutput
+	ToGetOpensearchClusterLoggingConfigOutputWithContext(context.Context) GetOpensearchClusterLoggingConfigOutput
+}
+
+type GetOpensearchClusterLoggingConfigArgs struct {
+	// Specifies configured sink clusters for logs
+	OpenSearchLoggingConfigs GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayInput `pulumi:"openSearchLoggingConfigs"`
+}
+
+func (GetOpensearchClusterLoggingConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClusterLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClusterLoggingConfigArgs) ToGetOpensearchClusterLoggingConfigOutput() GetOpensearchClusterLoggingConfigOutput {
+	return i.ToGetOpensearchClusterLoggingConfigOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClusterLoggingConfigArgs) ToGetOpensearchClusterLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClusterLoggingConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClusterLoggingConfigOutput)
+}
+
+// GetOpensearchClusterLoggingConfigArrayInput is an input type that accepts GetOpensearchClusterLoggingConfigArray and GetOpensearchClusterLoggingConfigArrayOutput values.
+// You can construct a concrete instance of `GetOpensearchClusterLoggingConfigArrayInput` via:
+//
+//	GetOpensearchClusterLoggingConfigArray{ GetOpensearchClusterLoggingConfigArgs{...} }
+type GetOpensearchClusterLoggingConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClusterLoggingConfigArrayOutput() GetOpensearchClusterLoggingConfigArrayOutput
+	ToGetOpensearchClusterLoggingConfigArrayOutputWithContext(context.Context) GetOpensearchClusterLoggingConfigArrayOutput
+}
+
+type GetOpensearchClusterLoggingConfigArray []GetOpensearchClusterLoggingConfigInput
+
+func (GetOpensearchClusterLoggingConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClusterLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClusterLoggingConfigArray) ToGetOpensearchClusterLoggingConfigArrayOutput() GetOpensearchClusterLoggingConfigArrayOutput {
+	return i.ToGetOpensearchClusterLoggingConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClusterLoggingConfigArray) ToGetOpensearchClusterLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClusterLoggingConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClusterLoggingConfigArrayOutput)
+}
+
+type GetOpensearchClusterLoggingConfigOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClusterLoggingConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClusterLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClusterLoggingConfigOutput) ToGetOpensearchClusterLoggingConfigOutput() GetOpensearchClusterLoggingConfigOutput {
+	return o
+}
+
+func (o GetOpensearchClusterLoggingConfigOutput) ToGetOpensearchClusterLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClusterLoggingConfigOutput {
+	return o
+}
+
+// Specifies configured sink clusters for logs
+func (o GetOpensearchClusterLoggingConfigOutput) OpenSearchLoggingConfigs() GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o.ApplyT(func(v GetOpensearchClusterLoggingConfig) []GetOpensearchClusterLoggingConfigOpenSearchLoggingConfig {
+		return v.OpenSearchLoggingConfigs
+	}).(GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput)
+}
+
+type GetOpensearchClusterLoggingConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClusterLoggingConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClusterLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClusterLoggingConfigArrayOutput) ToGetOpensearchClusterLoggingConfigArrayOutput() GetOpensearchClusterLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClusterLoggingConfigArrayOutput) ToGetOpensearchClusterLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClusterLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClusterLoggingConfigArrayOutput) Index(i pulumi.IntInput) GetOpensearchClusterLoggingConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOpensearchClusterLoggingConfig {
+		return vs[0].([]GetOpensearchClusterLoggingConfig)[vs[1].(int)]
+	}).(GetOpensearchClusterLoggingConfigOutput)
+}
+
+type GetOpensearchClusterLoggingConfigOpenSearchLoggingConfig struct {
+	// the age of an index after which the index will get deleted by ISM policy
+	LogRetentionDays int `pulumi:"logRetentionDays"`
+}
+
+// GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigInput is an input type that accepts GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArgs and GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput values.
+// You can construct a concrete instance of `GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigInput` via:
+//
+//	GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArgs{...}
+type GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput() GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput
+	ToGetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutputWithContext(context.Context) GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput
+}
+
+type GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArgs struct {
+	// the age of an index after which the index will get deleted by ISM policy
+	LogRetentionDays pulumi.IntInput `pulumi:"logRetentionDays"`
+}
+
+func (GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClusterLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArgs) ToGetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput() GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput {
+	return i.ToGetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArgs) ToGetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput)
+}
+
+// GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayInput is an input type that accepts GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArray and GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput values.
+// You can construct a concrete instance of `GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayInput` via:
+//
+//	GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArray{ GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArgs{...} }
+type GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput() GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput
+	ToGetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(context.Context) GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput
+}
+
+type GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArray []GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigInput
+
+func (GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClusterLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArray) ToGetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput() GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return i.ToGetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArray) ToGetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput)
+}
+
+type GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClusterLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput) ToGetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput() GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput {
+	return o
+}
+
+func (o GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput) ToGetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput {
+	return o
+}
+
+// the age of an index after which the index will get deleted by ISM policy
+func (o GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput) LogRetentionDays() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOpensearchClusterLoggingConfigOpenSearchLoggingConfig) int { return v.LogRetentionDays }).(pulumi.IntOutput)
+}
+
+type GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClusterLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput) ToGetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput() GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput) ToGetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput) Index(i pulumi.IntInput) GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOpensearchClusterLoggingConfigOpenSearchLoggingConfig {
+		return vs[0].([]GetOpensearchClusterLoggingConfigOpenSearchLoggingConfig)[vs[1].(int)]
+	}).(GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput)
 }
 
 type GetOpensearchClusterMaintenanceDetail struct {
@@ -2675,6 +3343,204 @@ func (o GetOpensearchClusterOutboundClusterConfigOutboundClusterArrayOutput) Ind
 	}).(GetOpensearchClusterOutboundClusterConfigOutboundClusterOutput)
 }
 
+type GetOpensearchClusterPipelineLoggingConfig struct {
+	// Specifies configured sink clusters for logs
+	OpenSearchLoggingConfigs []GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig `pulumi:"openSearchLoggingConfigs"`
+}
+
+// GetOpensearchClusterPipelineLoggingConfigInput is an input type that accepts GetOpensearchClusterPipelineLoggingConfigArgs and GetOpensearchClusterPipelineLoggingConfigOutput values.
+// You can construct a concrete instance of `GetOpensearchClusterPipelineLoggingConfigInput` via:
+//
+//	GetOpensearchClusterPipelineLoggingConfigArgs{...}
+type GetOpensearchClusterPipelineLoggingConfigInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClusterPipelineLoggingConfigOutput() GetOpensearchClusterPipelineLoggingConfigOutput
+	ToGetOpensearchClusterPipelineLoggingConfigOutputWithContext(context.Context) GetOpensearchClusterPipelineLoggingConfigOutput
+}
+
+type GetOpensearchClusterPipelineLoggingConfigArgs struct {
+	// Specifies configured sink clusters for logs
+	OpenSearchLoggingConfigs GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayInput `pulumi:"openSearchLoggingConfigs"`
+}
+
+func (GetOpensearchClusterPipelineLoggingConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClusterPipelineLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClusterPipelineLoggingConfigArgs) ToGetOpensearchClusterPipelineLoggingConfigOutput() GetOpensearchClusterPipelineLoggingConfigOutput {
+	return i.ToGetOpensearchClusterPipelineLoggingConfigOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClusterPipelineLoggingConfigArgs) ToGetOpensearchClusterPipelineLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClusterPipelineLoggingConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClusterPipelineLoggingConfigOutput)
+}
+
+// GetOpensearchClusterPipelineLoggingConfigArrayInput is an input type that accepts GetOpensearchClusterPipelineLoggingConfigArray and GetOpensearchClusterPipelineLoggingConfigArrayOutput values.
+// You can construct a concrete instance of `GetOpensearchClusterPipelineLoggingConfigArrayInput` via:
+//
+//	GetOpensearchClusterPipelineLoggingConfigArray{ GetOpensearchClusterPipelineLoggingConfigArgs{...} }
+type GetOpensearchClusterPipelineLoggingConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClusterPipelineLoggingConfigArrayOutput() GetOpensearchClusterPipelineLoggingConfigArrayOutput
+	ToGetOpensearchClusterPipelineLoggingConfigArrayOutputWithContext(context.Context) GetOpensearchClusterPipelineLoggingConfigArrayOutput
+}
+
+type GetOpensearchClusterPipelineLoggingConfigArray []GetOpensearchClusterPipelineLoggingConfigInput
+
+func (GetOpensearchClusterPipelineLoggingConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClusterPipelineLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClusterPipelineLoggingConfigArray) ToGetOpensearchClusterPipelineLoggingConfigArrayOutput() GetOpensearchClusterPipelineLoggingConfigArrayOutput {
+	return i.ToGetOpensearchClusterPipelineLoggingConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClusterPipelineLoggingConfigArray) ToGetOpensearchClusterPipelineLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClusterPipelineLoggingConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClusterPipelineLoggingConfigArrayOutput)
+}
+
+type GetOpensearchClusterPipelineLoggingConfigOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClusterPipelineLoggingConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClusterPipelineLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClusterPipelineLoggingConfigOutput) ToGetOpensearchClusterPipelineLoggingConfigOutput() GetOpensearchClusterPipelineLoggingConfigOutput {
+	return o
+}
+
+func (o GetOpensearchClusterPipelineLoggingConfigOutput) ToGetOpensearchClusterPipelineLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClusterPipelineLoggingConfigOutput {
+	return o
+}
+
+// Specifies configured sink clusters for logs
+func (o GetOpensearchClusterPipelineLoggingConfigOutput) OpenSearchLoggingConfigs() GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o.ApplyT(func(v GetOpensearchClusterPipelineLoggingConfig) []GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig {
+		return v.OpenSearchLoggingConfigs
+	}).(GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput)
+}
+
+type GetOpensearchClusterPipelineLoggingConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClusterPipelineLoggingConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClusterPipelineLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClusterPipelineLoggingConfigArrayOutput) ToGetOpensearchClusterPipelineLoggingConfigArrayOutput() GetOpensearchClusterPipelineLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClusterPipelineLoggingConfigArrayOutput) ToGetOpensearchClusterPipelineLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClusterPipelineLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClusterPipelineLoggingConfigArrayOutput) Index(i pulumi.IntInput) GetOpensearchClusterPipelineLoggingConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOpensearchClusterPipelineLoggingConfig {
+		return vs[0].([]GetOpensearchClusterPipelineLoggingConfig)[vs[1].(int)]
+	}).(GetOpensearchClusterPipelineLoggingConfigOutput)
+}
+
+type GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig struct {
+	// the age of an index after which the index will get deleted by ISM policy
+	LogRetentionDays int `pulumi:"logRetentionDays"`
+}
+
+// GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigInput is an input type that accepts GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs and GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput values.
+// You can construct a concrete instance of `GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigInput` via:
+//
+//	GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs{...}
+type GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput() GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput
+	ToGetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutputWithContext(context.Context) GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput
+}
+
+type GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs struct {
+	// the age of an index after which the index will get deleted by ISM policy
+	LogRetentionDays pulumi.IntInput `pulumi:"logRetentionDays"`
+}
+
+func (GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs) ToGetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput() GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput {
+	return i.ToGetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs) ToGetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput)
+}
+
+// GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayInput is an input type that accepts GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArray and GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput values.
+// You can construct a concrete instance of `GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayInput` via:
+//
+//	GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArray{ GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs{...} }
+type GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput() GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput
+	ToGetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(context.Context) GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput
+}
+
+type GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArray []GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigInput
+
+func (GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArray) ToGetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput() GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return i.ToGetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArray) ToGetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput)
+}
+
+type GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput) ToGetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput() GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput {
+	return o
+}
+
+func (o GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput) ToGetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput {
+	return o
+}
+
+// the age of an index after which the index will get deleted by ISM policy
+func (o GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput) LogRetentionDays() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig) int {
+		return v.LogRetentionDays
+	}).(pulumi.IntOutput)
+}
+
+type GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput) ToGetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput() GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput) ToGetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput) Index(i pulumi.IntInput) GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig {
+		return vs[0].([]GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig)[vs[1].(int)]
+	}).(GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput)
+}
+
 type GetOpensearchClusterPipelineReverseConnectionEndpoint struct {
 	// The fully qualified domain name of the customerIp in the customer VCN
 	CustomerFqdn string `pulumi:"customerFqdn"`
@@ -2996,6 +3862,8 @@ type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItem struct
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// unique OpensearchClusterPipeline identifier
 	Id string `pulumi:"id"`
+	// Specifies logging configuration for the given cluster or pipeline
+	LoggingConfigs []GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig `pulumi:"loggingConfigs"`
 	// The amount of memory in GB, for each pipeline node.
 	MemoryGb int `pulumi:"memoryGb"`
 	// The number of nodes configured for the pipeline.
@@ -3059,6 +3927,8 @@ type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemArgs st
 	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
 	// unique OpensearchClusterPipeline identifier
 	Id pulumi.StringInput `pulumi:"id"`
+	// Specifies logging configuration for the given cluster or pipeline
+	LoggingConfigs GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayInput `pulumi:"loggingConfigs"`
 	// The amount of memory in GB, for each pipeline node.
 	MemoryGb pulumi.IntInput `pulumi:"memoryGb"`
 	// The number of nodes configured for the pipeline.
@@ -3187,6 +4057,13 @@ func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemOutp
 // unique OpensearchClusterPipeline identifier
 func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItem) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Specifies logging configuration for the given cluster or pipeline
+func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemOutput) LoggingConfigs() GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput {
+	return o.ApplyT(func(v GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItem) []GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig {
+		return v.LoggingConfigs
+	}).(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput)
 }
 
 // The amount of memory in GB, for each pipeline node.
@@ -3323,6 +4200,204 @@ func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemArra
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItem {
 		return vs[0].([]GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItem)[vs[1].(int)]
 	}).(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemOutput)
+}
+
+type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig struct {
+	// Specifies configured sink clusters for logs
+	OpenSearchLoggingConfigs []GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfig `pulumi:"openSearchLoggingConfigs"`
+}
+
+// GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigInput is an input type that accepts GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArgs and GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput values.
+// You can construct a concrete instance of `GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigInput` via:
+//
+//	GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArgs{...}
+type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput() GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput
+	ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutputWithContext(context.Context) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput
+}
+
+type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArgs struct {
+	// Specifies configured sink clusters for logs
+	OpenSearchLoggingConfigs GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayInput `pulumi:"openSearchLoggingConfigs"`
+}
+
+func (GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArgs) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput() GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput {
+	return i.ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArgs) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput)
+}
+
+// GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayInput is an input type that accepts GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArray and GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput values.
+// You can construct a concrete instance of `GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayInput` via:
+//
+//	GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArray{ GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArgs{...} }
+type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput() GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput
+	ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutputWithContext(context.Context) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput
+}
+
+type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArray []GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigInput
+
+func (GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArray) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput() GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput {
+	return i.ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArray) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput)
+}
+
+type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput() GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput {
+	return o
+}
+
+func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput {
+	return o
+}
+
+// Specifies configured sink clusters for logs
+func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput) OpenSearchLoggingConfigs() GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o.ApplyT(func(v GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig) []GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfig {
+		return v.OpenSearchLoggingConfigs
+	}).(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput)
+}
+
+type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput() GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput) Index(i pulumi.IntInput) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig {
+		return vs[0].([]GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfig)[vs[1].(int)]
+	}).(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput)
+}
+
+type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfig struct {
+	// the age of an index after which the index will get deleted by ISM policy
+	LogRetentionDays int `pulumi:"logRetentionDays"`
+}
+
+// GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigInput is an input type that accepts GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArgs and GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput values.
+// You can construct a concrete instance of `GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigInput` via:
+//
+//	GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArgs{...}
+type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput() GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput
+	ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutputWithContext(context.Context) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput
+}
+
+type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArgs struct {
+	// the age of an index after which the index will get deleted by ISM policy
+	LogRetentionDays pulumi.IntInput `pulumi:"logRetentionDays"`
+}
+
+func (GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArgs) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput() GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput {
+	return i.ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArgs) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput)
+}
+
+// GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayInput is an input type that accepts GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArray and GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput values.
+// You can construct a concrete instance of `GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayInput` via:
+//
+//	GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArray{ GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArgs{...} }
+type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput() GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput
+	ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(context.Context) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput
+}
+
+type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArray []GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigInput
+
+func (GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArray) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput() GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return i.ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArray) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput)
+}
+
+type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput() GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput {
+	return o
+}
+
+func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput {
+	return o
+}
+
+// the age of an index after which the index will get deleted by ISM policy
+func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput) LogRetentionDays() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfig) int {
+		return v.LogRetentionDays
+	}).(pulumi.IntOutput)
+}
+
+type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput() GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput) ToGetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput) Index(i pulumi.IntInput) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfig {
+		return vs[0].([]GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfig)[vs[1].(int)]
+	}).(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput)
 }
 
 type GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemReverseConnectionEndpoint struct {
@@ -4463,6 +5538,8 @@ type GetOpensearchClustersOpensearchClusterCollectionItem struct {
 	LifecycleDetails string `pulumi:"lifecycleDetails"`
 	// This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
 	LoadBalancerConfigs []GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfig `pulumi:"loadBalancerConfigs"`
+	// Specifies logging configuration for the given cluster or pipeline
+	LoggingConfigs []GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfig `pulumi:"loggingConfigs"`
 	// Details for the maintenance activity.
 	MaintenanceDetails []GetOpensearchClustersOpensearchClusterCollectionItemMaintenanceDetail `pulumi:"maintenanceDetails"`
 	// The number of master nodes configured for the cluster.
@@ -4621,6 +5698,8 @@ type GetOpensearchClustersOpensearchClusterCollectionItemArgs struct {
 	LifecycleDetails pulumi.StringInput `pulumi:"lifecycleDetails"`
 	// This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
 	LoadBalancerConfigs GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigArrayInput `pulumi:"loadBalancerConfigs"`
+	// Specifies logging configuration for the given cluster or pipeline
+	LoggingConfigs GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayInput `pulumi:"loggingConfigs"`
 	// Details for the maintenance activity.
 	MaintenanceDetails GetOpensearchClustersOpensearchClusterCollectionItemMaintenanceDetailArrayInput `pulumi:"maintenanceDetails"`
 	// The number of master nodes configured for the cluster.
@@ -4898,6 +5977,13 @@ func (o GetOpensearchClustersOpensearchClusterCollectionItemOutput) LoadBalancer
 	return o.ApplyT(func(v GetOpensearchClustersOpensearchClusterCollectionItem) []GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfig {
 		return v.LoadBalancerConfigs
 	}).(GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigArrayOutput)
+}
+
+// Specifies logging configuration for the given cluster or pipeline
+func (o GetOpensearchClustersOpensearchClusterCollectionItemOutput) LoggingConfigs() GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput {
+	return o.ApplyT(func(v GetOpensearchClustersOpensearchClusterCollectionItem) []GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfig {
+		return v.LoggingConfigs
+	}).(GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput)
 }
 
 // Details for the maintenance activity.
@@ -5444,6 +6530,204 @@ func (o GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigAr
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfig {
 		return vs[0].([]GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfig)[vs[1].(int)]
 	}).(GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigOutput)
+}
+
+type GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfig struct {
+	// Specifies configured sink clusters for logs
+	OpenSearchLoggingConfigs []GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfig `pulumi:"openSearchLoggingConfigs"`
+}
+
+// GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigInput is an input type that accepts GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArgs and GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput values.
+// You can construct a concrete instance of `GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigInput` via:
+//
+//	GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArgs{...}
+type GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput() GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput
+	ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutputWithContext(context.Context) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput
+}
+
+type GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArgs struct {
+	// Specifies configured sink clusters for logs
+	OpenSearchLoggingConfigs GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayInput `pulumi:"openSearchLoggingConfigs"`
+}
+
+func (GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArgs) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput() GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput {
+	return i.ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArgs) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput)
+}
+
+// GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayInput is an input type that accepts GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArray and GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput values.
+// You can construct a concrete instance of `GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayInput` via:
+//
+//	GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArray{ GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArgs{...} }
+type GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput() GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput
+	ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutputWithContext(context.Context) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput
+}
+
+type GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArray []GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigInput
+
+func (GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArray) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput() GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput {
+	return i.ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArray) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput)
+}
+
+type GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput() GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput {
+	return o
+}
+
+func (o GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput {
+	return o
+}
+
+// Specifies configured sink clusters for logs
+func (o GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput) OpenSearchLoggingConfigs() GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o.ApplyT(func(v GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfig) []GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfig {
+		return v.OpenSearchLoggingConfigs
+	}).(GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput)
+}
+
+type GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput() GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput) Index(i pulumi.IntInput) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfig {
+		return vs[0].([]GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfig)[vs[1].(int)]
+	}).(GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput)
+}
+
+type GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfig struct {
+	// the age of an index after which the index will get deleted by ISM policy
+	LogRetentionDays int `pulumi:"logRetentionDays"`
+}
+
+// GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigInput is an input type that accepts GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArgs and GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput values.
+// You can construct a concrete instance of `GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigInput` via:
+//
+//	GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArgs{...}
+type GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput() GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput
+	ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutputWithContext(context.Context) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput
+}
+
+type GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArgs struct {
+	// the age of an index after which the index will get deleted by ISM policy
+	LogRetentionDays pulumi.IntInput `pulumi:"logRetentionDays"`
+}
+
+func (GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArgs) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput() GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput {
+	return i.ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArgs) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput)
+}
+
+// GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayInput is an input type that accepts GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArray and GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput values.
+// You can construct a concrete instance of `GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayInput` via:
+//
+//	GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArray{ GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArgs{...} }
+type GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput() GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput
+	ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(context.Context) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput
+}
+
+type GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArray []GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigInput
+
+func (GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (i GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArray) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput() GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return i.ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArray) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput)
+}
+
+type GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput() GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput {
+	return o
+}
+
+func (o GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutputWithContext(ctx context.Context) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput {
+	return o
+}
+
+// the age of an index after which the index will get deleted by ISM policy
+func (o GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput) LogRetentionDays() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfig) int {
+		return v.LogRetentionDays
+	}).(pulumi.IntOutput)
+}
+
+type GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfig)(nil)).Elem()
+}
+
+func (o GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput() GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput) ToGetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutputWithContext(ctx context.Context) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput {
+	return o
+}
+
+func (o GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput) Index(i pulumi.IntInput) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfig {
+		return vs[0].([]GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfig)[vs[1].(int)]
+	}).(GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput)
 }
 
 type GetOpensearchClustersOpensearchClusterCollectionItemMaintenanceDetail struct {
@@ -7037,6 +8321,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterCertificateConfigPtrInput)(nil)).Elem(), ClusterCertificateConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterLoadBalancerConfigInput)(nil)).Elem(), ClusterLoadBalancerConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterLoadBalancerConfigPtrInput)(nil)).Elem(), ClusterLoadBalancerConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterLoggingConfigInput)(nil)).Elem(), ClusterLoggingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterLoggingConfigPtrInput)(nil)).Elem(), ClusterLoggingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterLoggingConfigOpenSearchLoggingConfigInput)(nil)).Elem(), ClusterLoggingConfigOpenSearchLoggingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterLoggingConfigOpenSearchLoggingConfigArrayInput)(nil)).Elem(), ClusterLoggingConfigOpenSearchLoggingConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterMaintenanceDetailsInput)(nil)).Elem(), ClusterMaintenanceDetailsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterMaintenanceDetailsPtrInput)(nil)).Elem(), ClusterMaintenanceDetailsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterOutboundClusterConfigInput)(nil)).Elem(), ClusterOutboundClusterConfigArgs{})
@@ -7057,18 +8345,30 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterSecurityMasterUserAuthDetailsUserDetailsPasswordDetailsPtrInput)(nil)).Elem(), ClusterSecurityMasterUserAuthDetailsUserDetailsPasswordDetailsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterSecuritySamlConfigInput)(nil)).Elem(), ClusterSecuritySamlConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterSecuritySamlConfigPtrInput)(nil)).Elem(), ClusterSecuritySamlConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OpensearchClusterPipelineLoggingConfigInput)(nil)).Elem(), OpensearchClusterPipelineLoggingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OpensearchClusterPipelineLoggingConfigPtrInput)(nil)).Elem(), OpensearchClusterPipelineLoggingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigInput)(nil)).Elem(), OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayInput)(nil)).Elem(), OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OpensearchClusterPipelineReverseConnectionEndpointInput)(nil)).Elem(), OpensearchClusterPipelineReverseConnectionEndpointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OpensearchClusterPipelineReverseConnectionEndpointArrayInput)(nil)).Elem(), OpensearchClusterPipelineReverseConnectionEndpointArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterCertificateConfigInput)(nil)).Elem(), GetOpensearchClusterCertificateConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterCertificateConfigArrayInput)(nil)).Elem(), GetOpensearchClusterCertificateConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterLoadBalancerConfigInput)(nil)).Elem(), GetOpensearchClusterLoadBalancerConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterLoadBalancerConfigArrayInput)(nil)).Elem(), GetOpensearchClusterLoadBalancerConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterLoggingConfigInput)(nil)).Elem(), GetOpensearchClusterLoggingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterLoggingConfigArrayInput)(nil)).Elem(), GetOpensearchClusterLoggingConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigInput)(nil)).Elem(), GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayInput)(nil)).Elem(), GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterMaintenanceDetailInput)(nil)).Elem(), GetOpensearchClusterMaintenanceDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterMaintenanceDetailArrayInput)(nil)).Elem(), GetOpensearchClusterMaintenanceDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterOutboundClusterConfigInput)(nil)).Elem(), GetOpensearchClusterOutboundClusterConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterOutboundClusterConfigArrayInput)(nil)).Elem(), GetOpensearchClusterOutboundClusterConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterOutboundClusterConfigOutboundClusterInput)(nil)).Elem(), GetOpensearchClusterOutboundClusterConfigOutboundClusterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterOutboundClusterConfigOutboundClusterArrayInput)(nil)).Elem(), GetOpensearchClusterOutboundClusterConfigOutboundClusterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelineLoggingConfigInput)(nil)).Elem(), GetOpensearchClusterPipelineLoggingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelineLoggingConfigArrayInput)(nil)).Elem(), GetOpensearchClusterPipelineLoggingConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigInput)(nil)).Elem(), GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayInput)(nil)).Elem(), GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelineReverseConnectionEndpointInput)(nil)).Elem(), GetOpensearchClusterPipelineReverseConnectionEndpointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelineReverseConnectionEndpointArrayInput)(nil)).Elem(), GetOpensearchClusterPipelineReverseConnectionEndpointArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelinesFilterInput)(nil)).Elem(), GetOpensearchClusterPipelinesFilterArgs{})
@@ -7077,6 +8377,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionArrayInput)(nil)).Elem(), GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemInput)(nil)).Elem(), GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemArrayInput)(nil)).Elem(), GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigInput)(nil)).Elem(), GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayInput)(nil)).Elem(), GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigInput)(nil)).Elem(), GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayInput)(nil)).Elem(), GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemReverseConnectionEndpointInput)(nil)).Elem(), GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemReverseConnectionEndpointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemReverseConnectionEndpointArrayInput)(nil)).Elem(), GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemReverseConnectionEndpointArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClusterRemoteReindexTrustConfigInput)(nil)).Elem(), GetOpensearchClusterRemoteReindexTrustConfigArgs{})
@@ -7103,6 +8407,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClustersOpensearchClusterCollectionItemCertificateConfigArrayInput)(nil)).Elem(), GetOpensearchClustersOpensearchClusterCollectionItemCertificateConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigInput)(nil)).Elem(), GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigArrayInput)(nil)).Elem(), GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigInput)(nil)).Elem(), GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayInput)(nil)).Elem(), GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigInput)(nil)).Elem(), GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayInput)(nil)).Elem(), GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClustersOpensearchClusterCollectionItemMaintenanceDetailInput)(nil)).Elem(), GetOpensearchClustersOpensearchClusterCollectionItemMaintenanceDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClustersOpensearchClusterCollectionItemMaintenanceDetailArrayInput)(nil)).Elem(), GetOpensearchClustersOpensearchClusterCollectionItemMaintenanceDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpensearchClustersOpensearchClusterCollectionItemOutboundClusterConfigInput)(nil)).Elem(), GetOpensearchClustersOpensearchClusterCollectionItemOutboundClusterConfigArgs{})
@@ -7135,6 +8443,10 @@ func init() {
 	pulumi.RegisterOutputType(ClusterCertificateConfigPtrOutput{})
 	pulumi.RegisterOutputType(ClusterLoadBalancerConfigOutput{})
 	pulumi.RegisterOutputType(ClusterLoadBalancerConfigPtrOutput{})
+	pulumi.RegisterOutputType(ClusterLoggingConfigOutput{})
+	pulumi.RegisterOutputType(ClusterLoggingConfigPtrOutput{})
+	pulumi.RegisterOutputType(ClusterLoggingConfigOpenSearchLoggingConfigOutput{})
+	pulumi.RegisterOutputType(ClusterLoggingConfigOpenSearchLoggingConfigArrayOutput{})
 	pulumi.RegisterOutputType(ClusterMaintenanceDetailsOutput{})
 	pulumi.RegisterOutputType(ClusterMaintenanceDetailsPtrOutput{})
 	pulumi.RegisterOutputType(ClusterOutboundClusterConfigOutput{})
@@ -7155,18 +8467,30 @@ func init() {
 	pulumi.RegisterOutputType(ClusterSecurityMasterUserAuthDetailsUserDetailsPasswordDetailsPtrOutput{})
 	pulumi.RegisterOutputType(ClusterSecuritySamlConfigOutput{})
 	pulumi.RegisterOutputType(ClusterSecuritySamlConfigPtrOutput{})
+	pulumi.RegisterOutputType(OpensearchClusterPipelineLoggingConfigOutput{})
+	pulumi.RegisterOutputType(OpensearchClusterPipelineLoggingConfigPtrOutput{})
+	pulumi.RegisterOutputType(OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput{})
+	pulumi.RegisterOutputType(OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput{})
 	pulumi.RegisterOutputType(OpensearchClusterPipelineReverseConnectionEndpointOutput{})
 	pulumi.RegisterOutputType(OpensearchClusterPipelineReverseConnectionEndpointArrayOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterCertificateConfigOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterCertificateConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterLoadBalancerConfigOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterLoadBalancerConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClusterLoggingConfigOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClusterLoggingConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterMaintenanceDetailOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterMaintenanceDetailArrayOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterOutboundClusterConfigOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterOutboundClusterConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterOutboundClusterConfigOutboundClusterOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterOutboundClusterConfigOutboundClusterArrayOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClusterPipelineLoggingConfigOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClusterPipelineLoggingConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterPipelineReverseConnectionEndpointOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterPipelineReverseConnectionEndpointArrayOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterPipelinesFilterOutput{})
@@ -7175,6 +8499,10 @@ func init() {
 	pulumi.RegisterOutputType(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionArrayOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemReverseConnectionEndpointOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemReverseConnectionEndpointArrayOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClusterRemoteReindexTrustConfigOutput{})
@@ -7201,6 +8529,10 @@ func init() {
 	pulumi.RegisterOutputType(GetOpensearchClustersOpensearchClusterCollectionItemCertificateConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigOutput{})
+	pulumi.RegisterOutputType(GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClustersOpensearchClusterCollectionItemMaintenanceDetailOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClustersOpensearchClusterCollectionItemMaintenanceDetailArrayOutput{})
 	pulumi.RegisterOutputType(GetOpensearchClustersOpensearchClusterCollectionItemOutboundClusterConfigOutput{})

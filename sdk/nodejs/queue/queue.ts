@@ -38,11 +38,32 @@ import * as utilities from "../utilities";
  *     freeformTags: {
  *         "bar-key": "value",
  *     },
+ *     queueType: "STANDARD",
  *     retentionInSeconds: queueRetentionInSeconds,
  *     timeoutInSeconds: queueTimeoutInSeconds,
  *     visibilityInSeconds: queueVisibilityInSeconds,
  * });
  * ```
+ *
+ * To create a FIFO queue, use `queueType = "FIFO"` and omit the `CONSUMER_GROUPS` capability:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as oci from "@pulumi/oci";
+ *
+ * const fifoQueue = new oci.queue.Queue("fifo_queue", {
+ *     compartmentId: compartmentId,
+ *     displayName: "fifo-queue",
+ *     queueType: "FIFO",
+ *     fifoConfig: {
+ *         deduplicationWindowSeconds: 300,
+ *         isContentBasedDedupEnabled: "TRUE",
+ *         maxInflightPerChannel: 1,
+ *     },
+ * });
+ * ```
+ *
+ * Omitting `fifoConfig` when creating a FIFO queue uses the service defaults: a 300-second deduplication window, content-based deduplication disabled (`"FALSE"`), and one in-flight message per channel. Changing `queueType` or a configured FIFO setting replaces the queue. Omitting these optional fields on an existing queue preserves its current policy.
  *
  * ## Import
  *
@@ -92,7 +113,7 @@ export class Queue extends pulumi.CustomResource {
     }
 
     /**
-     * (Updatable) The capability to add on the queue
+     * (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
      */
     declare public readonly capabilities: pulumi.Output<outputs.Queue.QueueCapability[]>;
     /**
@@ -120,6 +141,10 @@ export class Queue extends pulumi.CustomResource {
      */
     declare public readonly displayName: pulumi.Output<string>;
     /**
+     * FIFO-specific configuration for `queueType = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
+     */
+    declare public readonly fifoConfig: pulumi.Output<outputs.Queue.QueueFifoConfig>;
+    /**
      * (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
      */
     declare public readonly freeformTags: pulumi.Output<{[key: string]: string}>;
@@ -142,6 +167,10 @@ export class Queue extends pulumi.CustomResource {
      * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
      */
     declare public readonly purgeType: pulumi.Output<string | undefined>;
+    /**
+     * `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+     */
+    declare public readonly queueType: pulumi.Output<string>;
     /**
      * The retention period of messages in the queue, in seconds.
      */
@@ -191,11 +220,13 @@ export class Queue extends pulumi.CustomResource {
             resourceInputs["deadLetterQueueDeliveryCount"] = state?.deadLetterQueueDeliveryCount;
             resourceInputs["definedTags"] = state?.definedTags;
             resourceInputs["displayName"] = state?.displayName;
+            resourceInputs["fifoConfig"] = state?.fifoConfig;
             resourceInputs["freeformTags"] = state?.freeformTags;
             resourceInputs["lifecycleDetails"] = state?.lifecycleDetails;
             resourceInputs["messagesEndpoint"] = state?.messagesEndpoint;
             resourceInputs["purgeTrigger"] = state?.purgeTrigger;
             resourceInputs["purgeType"] = state?.purgeType;
+            resourceInputs["queueType"] = state?.queueType;
             resourceInputs["retentionInSeconds"] = state?.retentionInSeconds;
             resourceInputs["state"] = state?.state;
             resourceInputs["systemTags"] = state?.systemTags;
@@ -218,9 +249,11 @@ export class Queue extends pulumi.CustomResource {
             resourceInputs["deadLetterQueueDeliveryCount"] = args?.deadLetterQueueDeliveryCount;
             resourceInputs["definedTags"] = args?.definedTags;
             resourceInputs["displayName"] = args?.displayName;
+            resourceInputs["fifoConfig"] = args?.fifoConfig;
             resourceInputs["freeformTags"] = args?.freeformTags;
             resourceInputs["purgeTrigger"] = args?.purgeTrigger;
             resourceInputs["purgeType"] = args?.purgeType;
+            resourceInputs["queueType"] = args?.queueType;
             resourceInputs["retentionInSeconds"] = args?.retentionInSeconds;
             resourceInputs["timeoutInSeconds"] = args?.timeoutInSeconds;
             resourceInputs["visibilityInSeconds"] = args?.visibilityInSeconds;
@@ -241,7 +274,7 @@ export class Queue extends pulumi.CustomResource {
  */
 export interface QueueState {
     /**
-     * (Updatable) The capability to add on the queue
+     * (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
      */
     capabilities?: pulumi.Input<pulumi.Input<inputs.Queue.QueueCapability>[] | undefined>;
     /**
@@ -269,6 +302,10 @@ export interface QueueState {
      */
     displayName?: pulumi.Input<string | undefined>;
     /**
+     * FIFO-specific configuration for `queueType = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
+     */
+    fifoConfig?: pulumi.Input<inputs.Queue.QueueFifoConfig | undefined>;
+    /**
      * (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
      */
     freeformTags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
@@ -291,6 +328,10 @@ export interface QueueState {
      * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
      */
     purgeType?: pulumi.Input<string | undefined>;
+    /**
+     * `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+     */
+    queueType?: pulumi.Input<string | undefined>;
     /**
      * The retention period of messages in the queue, in seconds.
      */
@@ -326,7 +367,7 @@ export interface QueueState {
  */
 export interface QueueArgs {
     /**
-     * (Updatable) The capability to add on the queue
+     * (Updatable) The capability to add on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
      */
     capabilities?: pulumi.Input<pulumi.Input<inputs.Queue.QueueCapability>[] | undefined>;
     /**
@@ -354,6 +395,10 @@ export interface QueueArgs {
      */
     displayName: pulumi.Input<string>;
     /**
+     * FIFO-specific configuration for `queueType = "FIFO"`. Immutable after creation; changing a configured value replaces the queue.
+     */
+    fifoConfig?: pulumi.Input<inputs.Queue.QueueFifoConfig | undefined>;
+    /**
      * (Updatable) Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
      */
     freeformTags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
@@ -368,6 +413,10 @@ export interface QueueArgs {
      * Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
      */
     purgeType?: pulumi.Input<string | undefined>;
+    /**
+     * `STANDARD` or `FIFO`. The service default on creation is `STANDARD`. Immutable after creation; changing it replaces the queue.
+     */
+    queueType?: pulumi.Input<string | undefined>;
     /**
      * The retention period of messages in the queue, in seconds.
      */

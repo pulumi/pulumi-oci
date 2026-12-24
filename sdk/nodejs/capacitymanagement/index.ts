@@ -5,66 +5,6 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
-export { GetInternalNamespaceOccOverviewsArgs, GetInternalNamespaceOccOverviewsResult, GetInternalNamespaceOccOverviewsOutputArgs } from "./getInternalNamespaceOccOverviews";
-export const getInternalNamespaceOccOverviews: typeof import("./getInternalNamespaceOccOverviews").getInternalNamespaceOccOverviews = null as any;
-export const getInternalNamespaceOccOverviewsOutput: typeof import("./getInternalNamespaceOccOverviews").getInternalNamespaceOccOverviewsOutput = null as any;
-utilities.lazyLoad(exports, ["getInternalNamespaceOccOverviews","getInternalNamespaceOccOverviewsOutput"], () => require("./getInternalNamespaceOccOverviews"));
-
-export { GetInternalOccAvailabilityCatalogsArgs, GetInternalOccAvailabilityCatalogsResult, GetInternalOccAvailabilityCatalogsOutputArgs } from "./getInternalOccAvailabilityCatalogs";
-export const getInternalOccAvailabilityCatalogs: typeof import("./getInternalOccAvailabilityCatalogs").getInternalOccAvailabilityCatalogs = null as any;
-export const getInternalOccAvailabilityCatalogsOutput: typeof import("./getInternalOccAvailabilityCatalogs").getInternalOccAvailabilityCatalogsOutput = null as any;
-utilities.lazyLoad(exports, ["getInternalOccAvailabilityCatalogs","getInternalOccAvailabilityCatalogsOutput"], () => require("./getInternalOccAvailabilityCatalogs"));
-
-export { GetInternalOccHandoverResourceBlockDetailsArgs, GetInternalOccHandoverResourceBlockDetailsResult, GetInternalOccHandoverResourceBlockDetailsOutputArgs } from "./getInternalOccHandoverResourceBlockDetails";
-export const getInternalOccHandoverResourceBlockDetails: typeof import("./getInternalOccHandoverResourceBlockDetails").getInternalOccHandoverResourceBlockDetails = null as any;
-export const getInternalOccHandoverResourceBlockDetailsOutput: typeof import("./getInternalOccHandoverResourceBlockDetails").getInternalOccHandoverResourceBlockDetailsOutput = null as any;
-utilities.lazyLoad(exports, ["getInternalOccHandoverResourceBlockDetails","getInternalOccHandoverResourceBlockDetailsOutput"], () => require("./getInternalOccHandoverResourceBlockDetails"));
-
-export { GetInternalOccHandoverResourceBlocksArgs, GetInternalOccHandoverResourceBlocksResult, GetInternalOccHandoverResourceBlocksOutputArgs } from "./getInternalOccHandoverResourceBlocks";
-export const getInternalOccHandoverResourceBlocks: typeof import("./getInternalOccHandoverResourceBlocks").getInternalOccHandoverResourceBlocks = null as any;
-export const getInternalOccHandoverResourceBlocksOutput: typeof import("./getInternalOccHandoverResourceBlocks").getInternalOccHandoverResourceBlocksOutput = null as any;
-utilities.lazyLoad(exports, ["getInternalOccHandoverResourceBlocks","getInternalOccHandoverResourceBlocksOutput"], () => require("./getInternalOccHandoverResourceBlocks"));
-
-export { GetInternalOccmDemandSignalArgs, GetInternalOccmDemandSignalResult, GetInternalOccmDemandSignalOutputArgs } from "./getInternalOccmDemandSignal";
-export const getInternalOccmDemandSignal: typeof import("./getInternalOccmDemandSignal").getInternalOccmDemandSignal = null as any;
-export const getInternalOccmDemandSignalOutput: typeof import("./getInternalOccmDemandSignal").getInternalOccmDemandSignalOutput = null as any;
-utilities.lazyLoad(exports, ["getInternalOccmDemandSignal","getInternalOccmDemandSignalOutput"], () => require("./getInternalOccmDemandSignal"));
-
-export { GetInternalOccmDemandSignalCatalogArgs, GetInternalOccmDemandSignalCatalogResult, GetInternalOccmDemandSignalCatalogOutputArgs } from "./getInternalOccmDemandSignalCatalog";
-export const getInternalOccmDemandSignalCatalog: typeof import("./getInternalOccmDemandSignalCatalog").getInternalOccmDemandSignalCatalog = null as any;
-export const getInternalOccmDemandSignalCatalogOutput: typeof import("./getInternalOccmDemandSignalCatalog").getInternalOccmDemandSignalCatalogOutput = null as any;
-utilities.lazyLoad(exports, ["getInternalOccmDemandSignalCatalog","getInternalOccmDemandSignalCatalogOutput"], () => require("./getInternalOccmDemandSignalCatalog"));
-
-export { GetInternalOccmDemandSignalCatalogResourcesArgs, GetInternalOccmDemandSignalCatalogResourcesResult, GetInternalOccmDemandSignalCatalogResourcesOutputArgs } from "./getInternalOccmDemandSignalCatalogResources";
-export const getInternalOccmDemandSignalCatalogResources: typeof import("./getInternalOccmDemandSignalCatalogResources").getInternalOccmDemandSignalCatalogResources = null as any;
-export const getInternalOccmDemandSignalCatalogResourcesOutput: typeof import("./getInternalOccmDemandSignalCatalogResources").getInternalOccmDemandSignalCatalogResourcesOutput = null as any;
-utilities.lazyLoad(exports, ["getInternalOccmDemandSignalCatalogResources","getInternalOccmDemandSignalCatalogResourcesOutput"], () => require("./getInternalOccmDemandSignalCatalogResources"));
-
-export { GetInternalOccmDemandSignalCatalogsArgs, GetInternalOccmDemandSignalCatalogsResult, GetInternalOccmDemandSignalCatalogsOutputArgs } from "./getInternalOccmDemandSignalCatalogs";
-export const getInternalOccmDemandSignalCatalogs: typeof import("./getInternalOccmDemandSignalCatalogs").getInternalOccmDemandSignalCatalogs = null as any;
-export const getInternalOccmDemandSignalCatalogsOutput: typeof import("./getInternalOccmDemandSignalCatalogs").getInternalOccmDemandSignalCatalogsOutput = null as any;
-utilities.lazyLoad(exports, ["getInternalOccmDemandSignalCatalogs","getInternalOccmDemandSignalCatalogsOutput"], () => require("./getInternalOccmDemandSignalCatalogs"));
-
-export { GetInternalOccmDemandSignalDeliveriesArgs, GetInternalOccmDemandSignalDeliveriesResult, GetInternalOccmDemandSignalDeliveriesOutputArgs } from "./getInternalOccmDemandSignalDeliveries";
-export const getInternalOccmDemandSignalDeliveries: typeof import("./getInternalOccmDemandSignalDeliveries").getInternalOccmDemandSignalDeliveries = null as any;
-export const getInternalOccmDemandSignalDeliveriesOutput: typeof import("./getInternalOccmDemandSignalDeliveries").getInternalOccmDemandSignalDeliveriesOutput = null as any;
-utilities.lazyLoad(exports, ["getInternalOccmDemandSignalDeliveries","getInternalOccmDemandSignalDeliveriesOutput"], () => require("./getInternalOccmDemandSignalDeliveries"));
-
-export { GetInternalOccmDemandSignalDeliveryArgs, GetInternalOccmDemandSignalDeliveryResult, GetInternalOccmDemandSignalDeliveryOutputArgs } from "./getInternalOccmDemandSignalDelivery";
-export const getInternalOccmDemandSignalDelivery: typeof import("./getInternalOccmDemandSignalDelivery").getInternalOccmDemandSignalDelivery = null as any;
-export const getInternalOccmDemandSignalDeliveryOutput: typeof import("./getInternalOccmDemandSignalDelivery").getInternalOccmDemandSignalDeliveryOutput = null as any;
-utilities.lazyLoad(exports, ["getInternalOccmDemandSignalDelivery","getInternalOccmDemandSignalDeliveryOutput"], () => require("./getInternalOccmDemandSignalDelivery"));
-
-export { GetInternalOccmDemandSignalItemsArgs, GetInternalOccmDemandSignalItemsResult, GetInternalOccmDemandSignalItemsOutputArgs } from "./getInternalOccmDemandSignalItems";
-export const getInternalOccmDemandSignalItems: typeof import("./getInternalOccmDemandSignalItems").getInternalOccmDemandSignalItems = null as any;
-export const getInternalOccmDemandSignalItemsOutput: typeof import("./getInternalOccmDemandSignalItems").getInternalOccmDemandSignalItemsOutput = null as any;
-utilities.lazyLoad(exports, ["getInternalOccmDemandSignalItems","getInternalOccmDemandSignalItemsOutput"], () => require("./getInternalOccmDemandSignalItems"));
-
-export { GetInternalOccmDemandSignalsArgs, GetInternalOccmDemandSignalsResult, GetInternalOccmDemandSignalsOutputArgs } from "./getInternalOccmDemandSignals";
-export const getInternalOccmDemandSignals: typeof import("./getInternalOccmDemandSignals").getInternalOccmDemandSignals = null as any;
-export const getInternalOccmDemandSignalsOutput: typeof import("./getInternalOccmDemandSignals").getInternalOccmDemandSignalsOutput = null as any;
-utilities.lazyLoad(exports, ["getInternalOccmDemandSignals","getInternalOccmDemandSignalsOutput"], () => require("./getInternalOccmDemandSignals"));
-
 export { GetNamespaceOccOverviewsArgs, GetNamespaceOccOverviewsResult, GetNamespaceOccOverviewsOutputArgs } from "./getNamespaceOccOverviews";
 export const getNamespaceOccOverviews: typeof import("./getNamespaceOccOverviews").getNamespaceOccOverviews = null as any;
 export const getNamespaceOccOverviewsOutput: typeof import("./getNamespaceOccOverviews").getNamespaceOccOverviewsOutput = null as any;
@@ -120,6 +60,21 @@ export const getOccHandoverResourceBlocks: typeof import("./getOccHandoverResour
 export const getOccHandoverResourceBlocksOutput: typeof import("./getOccHandoverResourceBlocks").getOccHandoverResourceBlocksOutput = null as any;
 utilities.lazyLoad(exports, ["getOccHandoverResourceBlocks","getOccHandoverResourceBlocksOutput"], () => require("./getOccHandoverResourceBlocks"));
 
+export { GetOccmCapacityMoveRequestArgs, GetOccmCapacityMoveRequestResult, GetOccmCapacityMoveRequestOutputArgs } from "./getOccmCapacityMoveRequest";
+export const getOccmCapacityMoveRequest: typeof import("./getOccmCapacityMoveRequest").getOccmCapacityMoveRequest = null as any;
+export const getOccmCapacityMoveRequestOutput: typeof import("./getOccmCapacityMoveRequest").getOccmCapacityMoveRequestOutput = null as any;
+utilities.lazyLoad(exports, ["getOccmCapacityMoveRequest","getOccmCapacityMoveRequestOutput"], () => require("./getOccmCapacityMoveRequest"));
+
+export { GetOccmCapacityMoveRequestsArgs, GetOccmCapacityMoveRequestsResult, GetOccmCapacityMoveRequestsOutputArgs } from "./getOccmCapacityMoveRequests";
+export const getOccmCapacityMoveRequests: typeof import("./getOccmCapacityMoveRequests").getOccmCapacityMoveRequests = null as any;
+export const getOccmCapacityMoveRequestsOutput: typeof import("./getOccmCapacityMoveRequests").getOccmCapacityMoveRequestsOutput = null as any;
+utilities.lazyLoad(exports, ["getOccmCapacityMoveRequests","getOccmCapacityMoveRequestsOutput"], () => require("./getOccmCapacityMoveRequests"));
+
+export { GetOccmCustomerGroupConfigArgs, GetOccmCustomerGroupConfigResult, GetOccmCustomerGroupConfigOutputArgs } from "./getOccmCustomerGroupConfig";
+export const getOccmCustomerGroupConfig: typeof import("./getOccmCustomerGroupConfig").getOccmCustomerGroupConfig = null as any;
+export const getOccmCustomerGroupConfigOutput: typeof import("./getOccmCustomerGroupConfig").getOccmCustomerGroupConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getOccmCustomerGroupConfig","getOccmCustomerGroupConfigOutput"], () => require("./getOccmCustomerGroupConfig"));
+
 export { GetOccmDemandSignalArgs, GetOccmDemandSignalResult, GetOccmDemandSignalOutputArgs } from "./getOccmDemandSignal";
 export const getOccmDemandSignal: typeof import("./getOccmDemandSignal").getOccmDemandSignal = null as any;
 export const getOccmDemandSignalOutput: typeof import("./getOccmDemandSignal").getOccmDemandSignalOutput = null as any;
@@ -135,30 +90,60 @@ export const getOccmDemandSignalDeliveries: typeof import("./getOccmDemandSignal
 export const getOccmDemandSignalDeliveriesOutput: typeof import("./getOccmDemandSignalDeliveries").getOccmDemandSignalDeliveriesOutput = null as any;
 utilities.lazyLoad(exports, ["getOccmDemandSignalDeliveries","getOccmDemandSignalDeliveriesOutput"], () => require("./getOccmDemandSignalDeliveries"));
 
+export { GetOccmDemandSignalDeliveryFulfillmentArgs, GetOccmDemandSignalDeliveryFulfillmentResult, GetOccmDemandSignalDeliveryFulfillmentOutputArgs } from "./getOccmDemandSignalDeliveryFulfillment";
+export const getOccmDemandSignalDeliveryFulfillment: typeof import("./getOccmDemandSignalDeliveryFulfillment").getOccmDemandSignalDeliveryFulfillment = null as any;
+export const getOccmDemandSignalDeliveryFulfillmentOutput: typeof import("./getOccmDemandSignalDeliveryFulfillment").getOccmDemandSignalDeliveryFulfillmentOutput = null as any;
+utilities.lazyLoad(exports, ["getOccmDemandSignalDeliveryFulfillment","getOccmDemandSignalDeliveryFulfillmentOutput"], () => require("./getOccmDemandSignalDeliveryFulfillment"));
+
+export { GetOccmDemandSignalDeliveryFulfillmentsArgs, GetOccmDemandSignalDeliveryFulfillmentsResult, GetOccmDemandSignalDeliveryFulfillmentsOutputArgs } from "./getOccmDemandSignalDeliveryFulfillments";
+export const getOccmDemandSignalDeliveryFulfillments: typeof import("./getOccmDemandSignalDeliveryFulfillments").getOccmDemandSignalDeliveryFulfillments = null as any;
+export const getOccmDemandSignalDeliveryFulfillmentsOutput: typeof import("./getOccmDemandSignalDeliveryFulfillments").getOccmDemandSignalDeliveryFulfillmentsOutput = null as any;
+utilities.lazyLoad(exports, ["getOccmDemandSignalDeliveryFulfillments","getOccmDemandSignalDeliveryFulfillmentsOutput"], () => require("./getOccmDemandSignalDeliveryFulfillments"));
+
+export { GetOccmDemandSignalDeliveryHoldingAvailabilitiesArgs, GetOccmDemandSignalDeliveryHoldingAvailabilitiesResult, GetOccmDemandSignalDeliveryHoldingAvailabilitiesOutputArgs } from "./getOccmDemandSignalDeliveryHoldingAvailabilities";
+export const getOccmDemandSignalDeliveryHoldingAvailabilities: typeof import("./getOccmDemandSignalDeliveryHoldingAvailabilities").getOccmDemandSignalDeliveryHoldingAvailabilities = null as any;
+export const getOccmDemandSignalDeliveryHoldingAvailabilitiesOutput: typeof import("./getOccmDemandSignalDeliveryHoldingAvailabilities").getOccmDemandSignalDeliveryHoldingAvailabilitiesOutput = null as any;
+utilities.lazyLoad(exports, ["getOccmDemandSignalDeliveryHoldingAvailabilities","getOccmDemandSignalDeliveryHoldingAvailabilitiesOutput"], () => require("./getOccmDemandSignalDeliveryHoldingAvailabilities"));
+
+export { GetOccmDemandSignalDeliveryResourcesArgs, GetOccmDemandSignalDeliveryResourcesResult, GetOccmDemandSignalDeliveryResourcesOutputArgs } from "./getOccmDemandSignalDeliveryResources";
+export const getOccmDemandSignalDeliveryResources: typeof import("./getOccmDemandSignalDeliveryResources").getOccmDemandSignalDeliveryResources = null as any;
+export const getOccmDemandSignalDeliveryResourcesOutput: typeof import("./getOccmDemandSignalDeliveryResources").getOccmDemandSignalDeliveryResourcesOutput = null as any;
+utilities.lazyLoad(exports, ["getOccmDemandSignalDeliveryResources","getOccmDemandSignalDeliveryResourcesOutput"], () => require("./getOccmDemandSignalDeliveryResources"));
+
 export { GetOccmDemandSignalItemArgs, GetOccmDemandSignalItemResult, GetOccmDemandSignalItemOutputArgs } from "./getOccmDemandSignalItem";
 export const getOccmDemandSignalItem: typeof import("./getOccmDemandSignalItem").getOccmDemandSignalItem = null as any;
 export const getOccmDemandSignalItemOutput: typeof import("./getOccmDemandSignalItem").getOccmDemandSignalItemOutput = null as any;
 utilities.lazyLoad(exports, ["getOccmDemandSignalItem","getOccmDemandSignalItemOutput"], () => require("./getOccmDemandSignalItem"));
+
+export { GetOccmDemandSignalItemFulfillmentArgs, GetOccmDemandSignalItemFulfillmentResult, GetOccmDemandSignalItemFulfillmentOutputArgs } from "./getOccmDemandSignalItemFulfillment";
+export const getOccmDemandSignalItemFulfillment: typeof import("./getOccmDemandSignalItemFulfillment").getOccmDemandSignalItemFulfillment = null as any;
+export const getOccmDemandSignalItemFulfillmentOutput: typeof import("./getOccmDemandSignalItemFulfillment").getOccmDemandSignalItemFulfillmentOutput = null as any;
+utilities.lazyLoad(exports, ["getOccmDemandSignalItemFulfillment","getOccmDemandSignalItemFulfillmentOutput"], () => require("./getOccmDemandSignalItemFulfillment"));
+
+export { GetOccmDemandSignalItemFulfillmentsArgs, GetOccmDemandSignalItemFulfillmentsResult, GetOccmDemandSignalItemFulfillmentsOutputArgs } from "./getOccmDemandSignalItemFulfillments";
+export const getOccmDemandSignalItemFulfillments: typeof import("./getOccmDemandSignalItemFulfillments").getOccmDemandSignalItemFulfillments = null as any;
+export const getOccmDemandSignalItemFulfillmentsOutput: typeof import("./getOccmDemandSignalItemFulfillments").getOccmDemandSignalItemFulfillmentsOutput = null as any;
+utilities.lazyLoad(exports, ["getOccmDemandSignalItemFulfillments","getOccmDemandSignalItemFulfillmentsOutput"], () => require("./getOccmDemandSignalItemFulfillments"));
 
 export { GetOccmDemandSignalItemsArgs, GetOccmDemandSignalItemsResult, GetOccmDemandSignalItemsOutputArgs } from "./getOccmDemandSignalItems";
 export const getOccmDemandSignalItems: typeof import("./getOccmDemandSignalItems").getOccmDemandSignalItems = null as any;
 export const getOccmDemandSignalItemsOutput: typeof import("./getOccmDemandSignalItems").getOccmDemandSignalItemsOutput = null as any;
 utilities.lazyLoad(exports, ["getOccmDemandSignalItems","getOccmDemandSignalItemsOutput"], () => require("./getOccmDemandSignalItems"));
 
+export { GetOccmDemandSignalNotificationConfArgs, GetOccmDemandSignalNotificationConfResult, GetOccmDemandSignalNotificationConfOutputArgs } from "./getOccmDemandSignalNotificationConf";
+export const getOccmDemandSignalNotificationConf: typeof import("./getOccmDemandSignalNotificationConf").getOccmDemandSignalNotificationConf = null as any;
+export const getOccmDemandSignalNotificationConfOutput: typeof import("./getOccmDemandSignalNotificationConf").getOccmDemandSignalNotificationConfOutput = null as any;
+utilities.lazyLoad(exports, ["getOccmDemandSignalNotificationConf","getOccmDemandSignalNotificationConfOutput"], () => require("./getOccmDemandSignalNotificationConf"));
+
+export { GetOccmDemandSignalNotificationConfsArgs, GetOccmDemandSignalNotificationConfsResult, GetOccmDemandSignalNotificationConfsOutputArgs } from "./getOccmDemandSignalNotificationConfs";
+export const getOccmDemandSignalNotificationConfs: typeof import("./getOccmDemandSignalNotificationConfs").getOccmDemandSignalNotificationConfs = null as any;
+export const getOccmDemandSignalNotificationConfsOutput: typeof import("./getOccmDemandSignalNotificationConfs").getOccmDemandSignalNotificationConfsOutput = null as any;
+utilities.lazyLoad(exports, ["getOccmDemandSignalNotificationConfs","getOccmDemandSignalNotificationConfsOutput"], () => require("./getOccmDemandSignalNotificationConfs"));
+
 export { GetOccmDemandSignalsArgs, GetOccmDemandSignalsResult, GetOccmDemandSignalsOutputArgs } from "./getOccmDemandSignals";
 export const getOccmDemandSignals: typeof import("./getOccmDemandSignals").getOccmDemandSignals = null as any;
 export const getOccmDemandSignalsOutput: typeof import("./getOccmDemandSignals").getOccmDemandSignalsOutput = null as any;
 utilities.lazyLoad(exports, ["getOccmDemandSignals","getOccmDemandSignalsOutput"], () => require("./getOccmDemandSignals"));
-
-export { InternalOccmDemandSignalArgs, InternalOccmDemandSignalState } from "./internalOccmDemandSignal";
-export type InternalOccmDemandSignal = import("./internalOccmDemandSignal").InternalOccmDemandSignal;
-export const InternalOccmDemandSignal: typeof import("./internalOccmDemandSignal").InternalOccmDemandSignal = null as any;
-utilities.lazyLoad(exports, ["InternalOccmDemandSignal"], () => require("./internalOccmDemandSignal"));
-
-export { InternalOccmDemandSignalDeliveryArgs, InternalOccmDemandSignalDeliveryState } from "./internalOccmDemandSignalDelivery";
-export type InternalOccmDemandSignalDelivery = import("./internalOccmDemandSignalDelivery").InternalOccmDemandSignalDelivery;
-export const InternalOccmDemandSignalDelivery: typeof import("./internalOccmDemandSignalDelivery").InternalOccmDemandSignalDelivery = null as any;
-utilities.lazyLoad(exports, ["InternalOccmDemandSignalDelivery"], () => require("./internalOccmDemandSignalDelivery"));
 
 export { OccAvailabilityCatalogArgs, OccAvailabilityCatalogState } from "./occAvailabilityCatalog";
 export type OccAvailabilityCatalog = import("./occAvailabilityCatalog").OccAvailabilityCatalog;
@@ -190,15 +175,16 @@ export type OccmDemandSignalItem = import("./occmDemandSignalItem").OccmDemandSi
 export const OccmDemandSignalItem: typeof import("./occmDemandSignalItem").OccmDemandSignalItem = null as any;
 utilities.lazyLoad(exports, ["OccmDemandSignalItem"], () => require("./occmDemandSignalItem"));
 
+export { OccmDemandSignalNotificationConfArgs, OccmDemandSignalNotificationConfState } from "./occmDemandSignalNotificationConf";
+export type OccmDemandSignalNotificationConf = import("./occmDemandSignalNotificationConf").OccmDemandSignalNotificationConf;
+export const OccmDemandSignalNotificationConf: typeof import("./occmDemandSignalNotificationConf").OccmDemandSignalNotificationConf = null as any;
+utilities.lazyLoad(exports, ["OccmDemandSignalNotificationConf"], () => require("./occmDemandSignalNotificationConf"));
+
 
 const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
-            case "oci:CapacityManagement/internalOccmDemandSignal:InternalOccmDemandSignal":
-                return new InternalOccmDemandSignal(name, <any>undefined, { urn })
-            case "oci:CapacityManagement/internalOccmDemandSignalDelivery:InternalOccmDemandSignalDelivery":
-                return new InternalOccmDemandSignalDelivery(name, <any>undefined, { urn })
             case "oci:CapacityManagement/occAvailabilityCatalog:OccAvailabilityCatalog":
                 return new OccAvailabilityCatalog(name, <any>undefined, { urn })
             case "oci:CapacityManagement/occCapacityRequest:OccCapacityRequest":
@@ -211,16 +197,17 @@ const _module = {
                 return new OccmDemandSignal(name, <any>undefined, { urn })
             case "oci:CapacityManagement/occmDemandSignalItem:OccmDemandSignalItem":
                 return new OccmDemandSignalItem(name, <any>undefined, { urn })
+            case "oci:CapacityManagement/occmDemandSignalNotificationConf:OccmDemandSignalNotificationConf":
+                return new OccmDemandSignalNotificationConf(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
     },
 };
-pulumi.runtime.registerResourceModule("oci", "CapacityManagement/internalOccmDemandSignal", _module)
-pulumi.runtime.registerResourceModule("oci", "CapacityManagement/internalOccmDemandSignalDelivery", _module)
 pulumi.runtime.registerResourceModule("oci", "CapacityManagement/occAvailabilityCatalog", _module)
 pulumi.runtime.registerResourceModule("oci", "CapacityManagement/occCapacityRequest", _module)
 pulumi.runtime.registerResourceModule("oci", "CapacityManagement/occCustomerGroup", _module)
 pulumi.runtime.registerResourceModule("oci", "CapacityManagement/occCustomerGroupOccCustomer", _module)
 pulumi.runtime.registerResourceModule("oci", "CapacityManagement/occmDemandSignal", _module)
 pulumi.runtime.registerResourceModule("oci", "CapacityManagement/occmDemandSignalItem", _module)
+pulumi.runtime.registerResourceModule("oci", "CapacityManagement/occmDemandSignalNotificationConf", _module)

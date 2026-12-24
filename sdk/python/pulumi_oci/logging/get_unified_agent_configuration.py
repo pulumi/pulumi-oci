@@ -27,7 +27,7 @@ class GetUnifiedAgentConfigurationResult:
     """
     A collection of values returned by getUnifiedAgentConfiguration.
     """
-    def __init__(__self__, compartment_id=None, configuration_state=None, defined_tags=None, description=None, display_name=None, freeform_tags=None, group_associations=None, id=None, is_enabled=None, service_configurations=None, state=None, time_created=None, time_last_modified=None, unified_agent_configuration_id=None):
+    def __init__(__self__, compartment_id=None, configuration_state=None, defined_tags=None, description=None, display_name=None, freeform_tags=None, group_associations=None, id=None, is_enabled=None, service_configurations=None, state=None, system_tags=None, time_created=None, time_last_modified=None, unified_agent_configuration_id=None):
         if compartment_id and not isinstance(compartment_id, str):
             raise TypeError("Expected argument 'compartment_id' to be a str")
         pulumi.set(__self__, "compartment_id", compartment_id)
@@ -61,6 +61,9 @@ class GetUnifiedAgentConfigurationResult:
         if state and not isinstance(state, str):
             raise TypeError("Expected argument 'state' to be a str")
         pulumi.set(__self__, "state", state)
+        if system_tags and not isinstance(system_tags, dict):
+            raise TypeError("Expected argument 'system_tags' to be a dict")
+        pulumi.set(__self__, "system_tags", system_tags)
         if time_created and not isinstance(time_created, str):
             raise TypeError("Expected argument 'time_created' to be a str")
         pulumi.set(__self__, "time_created", time_created)
@@ -160,6 +163,14 @@ class GetUnifiedAgentConfigurationResult:
         return pulumi.get(self, "state")
 
     @_builtins.property
+    @pulumi.getter(name="systemTags")
+    def system_tags(self) -> Mapping[str, _builtins.str]:
+        """
+        Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        """
+        return pulumi.get(self, "system_tags")
+
+    @_builtins.property
     @pulumi.getter(name="timeCreated")
     def time_created(self) -> _builtins.str:
         """
@@ -198,6 +209,7 @@ class AwaitableGetUnifiedAgentConfigurationResult(GetUnifiedAgentConfigurationRe
             is_enabled=self.is_enabled,
             service_configurations=self.service_configurations,
             state=self.state,
+            system_tags=self.system_tags,
             time_created=self.time_created,
             time_last_modified=self.time_last_modified,
             unified_agent_configuration_id=self.unified_agent_configuration_id)
@@ -239,6 +251,7 @@ def get_unified_agent_configuration(unified_agent_configuration_id: Optional[_bu
         is_enabled=pulumi.get(__ret__, 'is_enabled'),
         service_configurations=pulumi.get(__ret__, 'service_configurations'),
         state=pulumi.get(__ret__, 'state'),
+        system_tags=pulumi.get(__ret__, 'system_tags'),
         time_created=pulumi.get(__ret__, 'time_created'),
         time_last_modified=pulumi.get(__ret__, 'time_last_modified'),
         unified_agent_configuration_id=pulumi.get(__ret__, 'unified_agent_configuration_id'))
@@ -277,6 +290,7 @@ def get_unified_agent_configuration_output(unified_agent_configuration_id: pulum
         is_enabled=pulumi.get(__response__, 'is_enabled'),
         service_configurations=pulumi.get(__response__, 'service_configurations'),
         state=pulumi.get(__response__, 'state'),
+        system_tags=pulumi.get(__response__, 'system_tags'),
         time_created=pulumi.get(__response__, 'time_created'),
         time_last_modified=pulumi.get(__response__, 'time_last_modified'),
         unified_agent_configuration_id=pulumi.get(__response__, 'unified_agent_configuration_id')))

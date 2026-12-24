@@ -9,6 +9,7 @@ import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import com.pulumi.oci.Opensearch.OpensearchClusterPipelineArgs;
 import com.pulumi.oci.Opensearch.inputs.OpensearchClusterPipelineState;
+import com.pulumi.oci.Opensearch.outputs.OpensearchClusterPipelineLoggingConfig;
 import com.pulumi.oci.Opensearch.outputs.OpensearchClusterPipelineReverseConnectionEndpoint;
 import com.pulumi.oci.Utilities;
 import java.lang.Boolean;
@@ -37,6 +38,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.oci.Opensearch.OpensearchClusterPipeline;
  * import com.pulumi.oci.Opensearch.OpensearchClusterPipelineArgs;
+ * import com.pulumi.oci.Opensearch.inputs.OpensearchClusterPipelineLoggingConfigArgs;
+ * import com.pulumi.oci.Opensearch.inputs.OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs;
  * import com.pulumi.oci.Opensearch.inputs.OpensearchClusterPipelineReverseConnectionEndpointArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
@@ -61,6 +64,11 @@ import javax.annotation.Nullable;
  *             .pipelineConfigurationBody(opensearchClusterPipelinePipelineConfigurationBody)
  *             .definedTags(Map.of("foo-namespace.bar-key", "value"))
  *             .freeformTags(Map.of("bar-key", "value"))
+ *             .loggingConfig(OpensearchClusterPipelineLoggingConfigArgs.builder()
+ *                 .openSearchLoggingConfigs(OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs.builder()
+ *                     .logRetentionDays(opensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigLogRetentionDays)
+ *                     .build())
+ *                 .build())
  *             .nodeShape(opensearchClusterPipelineNodeShape)
  *             .nsgId(testNsg.get("id"))
  *             .opcDryRun(opensearchClusterPipelineOpcDryRun)
@@ -159,6 +167,20 @@ public class OpensearchClusterPipeline extends com.pulumi.resources.CustomResour
      */
     public Output<Map<String,String>> freeformTags() {
         return this.freeformTags;
+    }
+    /**
+     * (Updatable) Specifies logging configuration for the given cluster or pipeline
+     * 
+     */
+    @Export(name="loggingConfig", refs={OpensearchClusterPipelineLoggingConfig.class}, tree="[0]")
+    private Output<OpensearchClusterPipelineLoggingConfig> loggingConfig;
+
+    /**
+     * @return (Updatable) Specifies logging configuration for the given cluster or pipeline
+     * 
+     */
+    public Output<OpensearchClusterPipelineLoggingConfig> loggingConfig() {
+        return this.loggingConfig;
     }
     /**
      * (Updatable) The amount of memory in GB, for each pipeline node.

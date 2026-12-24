@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -84,6 +84,8 @@ type Cluster struct {
 	LifecycleDetails pulumi.StringOutput `pulumi:"lifecycleDetails"`
 	// (Updatable) This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
 	LoadBalancerConfig ClusterLoadBalancerConfigOutput `pulumi:"loadBalancerConfig"`
+	// (Updatable) Specifies logging configuration for the given cluster or pipeline
+	LoggingConfig ClusterLoggingConfigOutput `pulumi:"loggingConfig"`
 	// (Updatable) Details for creation of maintenance details
 	MaintenanceDetails ClusterMaintenanceDetailsOutput `pulumi:"maintenanceDetails"`
 	// (Updatable) The number of master nodes to configure for the cluster.
@@ -333,6 +335,8 @@ type clusterState struct {
 	LifecycleDetails *string `pulumi:"lifecycleDetails"`
 	// (Updatable) This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
 	LoadBalancerConfig *ClusterLoadBalancerConfig `pulumi:"loadBalancerConfig"`
+	// (Updatable) Specifies logging configuration for the given cluster or pipeline
+	LoggingConfig *ClusterLoggingConfig `pulumi:"loggingConfig"`
 	// (Updatable) Details for creation of maintenance details
 	MaintenanceDetails *ClusterMaintenanceDetails `pulumi:"maintenanceDetails"`
 	// (Updatable) The number of master nodes to configure for the cluster.
@@ -485,6 +489,8 @@ type ClusterState struct {
 	LifecycleDetails pulumi.StringPtrInput
 	// (Updatable) This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
 	LoadBalancerConfig ClusterLoadBalancerConfigPtrInput
+	// (Updatable) Specifies logging configuration for the given cluster or pipeline
+	LoggingConfig ClusterLoggingConfigPtrInput
 	// (Updatable) Details for creation of maintenance details
 	MaintenanceDetails ClusterMaintenanceDetailsPtrInput
 	// (Updatable) The number of master nodes to configure for the cluster.
@@ -641,6 +647,8 @@ type clusterArgs struct {
 	InboundClusterIds []string `pulumi:"inboundClusterIds"`
 	// (Updatable) This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
 	LoadBalancerConfig *ClusterLoadBalancerConfig `pulumi:"loadBalancerConfig"`
+	// (Updatable) Specifies logging configuration for the given cluster or pipeline
+	LoggingConfig *ClusterLoggingConfig `pulumi:"loggingConfig"`
 	// (Updatable) Details for creation of maintenance details
 	MaintenanceDetails *ClusterMaintenanceDetails `pulumi:"maintenanceDetails"`
 	// (Updatable) The number of master nodes to configure for the cluster.
@@ -768,6 +776,8 @@ type ClusterArgs struct {
 	InboundClusterIds pulumi.StringArrayInput
 	// (Updatable) This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
 	LoadBalancerConfig ClusterLoadBalancerConfigPtrInput
+	// (Updatable) Specifies logging configuration for the given cluster or pipeline
+	LoggingConfig ClusterLoggingConfigPtrInput
 	// (Updatable) Details for creation of maintenance details
 	MaintenanceDetails ClusterMaintenanceDetailsPtrInput
 	// (Updatable) The number of master nodes to configure for the cluster.
@@ -1053,6 +1063,11 @@ func (o ClusterOutput) LifecycleDetails() pulumi.StringOutput {
 // (Updatable) This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
 func (o ClusterOutput) LoadBalancerConfig() ClusterLoadBalancerConfigOutput {
 	return o.ApplyT(func(v *Cluster) ClusterLoadBalancerConfigOutput { return v.LoadBalancerConfig }).(ClusterLoadBalancerConfigOutput)
+}
+
+// (Updatable) Specifies logging configuration for the given cluster or pipeline
+func (o ClusterOutput) LoggingConfig() ClusterLoggingConfigOutput {
+	return o.ApplyT(func(v *Cluster) ClusterLoggingConfigOutput { return v.LoggingConfig }).(ClusterLoggingConfigOutput)
 }
 
 // (Updatable) Details for creation of maintenance details

@@ -68,6 +68,12 @@ namespace Pulumi.Oci.Oci.Inputs
         public Input<int> Ecpu { get; set; } = null!;
 
         /// <summary>
+        /// Details of the bring your own ADB instance.
+        /// </summary>
+        [Input("externalDataLake")]
+        public Input<Inputs.DifStackAdbExternalDataLakeArgs>? ExternalDataLake { get; set; }
+
+        /// <summary>
         /// Id for the adw instance.
         /// </summary>
         [Input("instanceId", required: true)]

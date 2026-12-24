@@ -19,6 +19,12 @@ namespace Pulumi.Oci.Oci.Inputs
         public Input<string>? AutoTiering { get; set; }
 
         /// <summary>
+        /// Details of the bring your own object-storage bucket.
+        /// </summary>
+        [Input("externalDataLake")]
+        public Input<Inputs.DifStackObjectstorageExternalDataLakeGetArgs>? ExternalDataLake { get; set; }
+
+        /// <summary>
         /// (Updatable) Id for Object Storage instance to be provisioned.
         /// </summary>
         [Input("instanceId", required: true)]

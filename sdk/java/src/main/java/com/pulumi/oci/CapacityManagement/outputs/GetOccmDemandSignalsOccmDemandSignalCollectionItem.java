@@ -17,6 +17,11 @@ public final class GetOccmDemandSignalsOccmDemandSignalCollectionItem {
      */
     private String compartmentId;
     /**
+     * @return The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+     * 
+     */
+    private String creationSource;
+    /**
      * @return Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{&#34;foo-namespace.bar-key&#34;: &#34;value&#34;}`
      * 
      */
@@ -42,10 +47,15 @@ public final class GetOccmDemandSignalsOccmDemandSignalCollectionItem {
      */
     private String id;
     /**
-     * @return A query parameter to filter the list of demand signals based on its state.
+     * @return Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
      * 
      */
     private String lifecycleDetails;
+    /**
+     * @return Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+     * 
+     */
+    private String serialNumber;
     /**
      * @return The current lifecycle state of the resource.
      * 
@@ -74,6 +84,13 @@ public final class GetOccmDemandSignalsOccmDemandSignalCollectionItem {
      */
     public String compartmentId() {
         return this.compartmentId;
+    }
+    /**
+     * @return The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+     * 
+     */
+    public String creationSource() {
+        return this.creationSource;
     }
     /**
      * @return Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{&#34;foo-namespace.bar-key&#34;: &#34;value&#34;}`
@@ -111,11 +128,18 @@ public final class GetOccmDemandSignalsOccmDemandSignalCollectionItem {
         return this.id;
     }
     /**
-     * @return A query parameter to filter the list of demand signals based on its state.
+     * @return Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.
      * 
      */
     public String lifecycleDetails() {
         return this.lifecycleDetails;
+    }
+    /**
+     * @return Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+     * 
+     */
+    public String serialNumber() {
+        return this.serialNumber;
     }
     /**
      * @return The current lifecycle state of the resource.
@@ -156,12 +180,14 @@ public final class GetOccmDemandSignalsOccmDemandSignalCollectionItem {
     @CustomType.Builder
     public static final class Builder {
         private String compartmentId;
+        private String creationSource;
         private Map<String,String> definedTags;
         private String description;
         private String displayName;
         private Map<String,String> freeformTags;
         private String id;
         private String lifecycleDetails;
+        private String serialNumber;
         private String state;
         private Map<String,String> systemTags;
         private String timeCreated;
@@ -170,12 +196,14 @@ public final class GetOccmDemandSignalsOccmDemandSignalCollectionItem {
         public Builder(GetOccmDemandSignalsOccmDemandSignalCollectionItem defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.compartmentId = defaults.compartmentId;
+    	      this.creationSource = defaults.creationSource;
     	      this.definedTags = defaults.definedTags;
     	      this.description = defaults.description;
     	      this.displayName = defaults.displayName;
     	      this.freeformTags = defaults.freeformTags;
     	      this.id = defaults.id;
     	      this.lifecycleDetails = defaults.lifecycleDetails;
+    	      this.serialNumber = defaults.serialNumber;
     	      this.state = defaults.state;
     	      this.systemTags = defaults.systemTags;
     	      this.timeCreated = defaults.timeCreated;
@@ -188,6 +216,14 @@ public final class GetOccmDemandSignalsOccmDemandSignalCollectionItem {
               throw new MissingRequiredPropertyException("GetOccmDemandSignalsOccmDemandSignalCollectionItem", "compartmentId");
             }
             this.compartmentId = compartmentId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder creationSource(String creationSource) {
+            if (creationSource == null) {
+              throw new MissingRequiredPropertyException("GetOccmDemandSignalsOccmDemandSignalCollectionItem", "creationSource");
+            }
+            this.creationSource = creationSource;
             return this;
         }
         @CustomType.Setter
@@ -239,6 +275,14 @@ public final class GetOccmDemandSignalsOccmDemandSignalCollectionItem {
             return this;
         }
         @CustomType.Setter
+        public Builder serialNumber(String serialNumber) {
+            if (serialNumber == null) {
+              throw new MissingRequiredPropertyException("GetOccmDemandSignalsOccmDemandSignalCollectionItem", "serialNumber");
+            }
+            this.serialNumber = serialNumber;
+            return this;
+        }
+        @CustomType.Setter
         public Builder state(String state) {
             if (state == null) {
               throw new MissingRequiredPropertyException("GetOccmDemandSignalsOccmDemandSignalCollectionItem", "state");
@@ -273,12 +317,14 @@ public final class GetOccmDemandSignalsOccmDemandSignalCollectionItem {
         public GetOccmDemandSignalsOccmDemandSignalCollectionItem build() {
             final var _resultValue = new GetOccmDemandSignalsOccmDemandSignalCollectionItem();
             _resultValue.compartmentId = compartmentId;
+            _resultValue.creationSource = creationSource;
             _resultValue.definedTags = definedTags;
             _resultValue.description = description;
             _resultValue.displayName = displayName;
             _resultValue.freeformTags = freeformTags;
             _resultValue.id = id;
             _resultValue.lifecycleDetails = lifecycleDetails;
+            _resultValue.serialNumber = serialNumber;
             _resultValue.state = state;
             _resultValue.systemTags = systemTags;
             _resultValue.timeCreated = timeCreated;

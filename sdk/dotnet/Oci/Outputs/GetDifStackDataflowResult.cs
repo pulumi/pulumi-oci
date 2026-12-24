@@ -36,7 +36,7 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDifStackDataflowExecutorShapeConfigResult> ExecutorShapeConfigs;
         /// <summary>
-        /// ID for the service instance.
+        /// Logical identifier of the PostgreSql DB System within the stack.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
@@ -48,7 +48,7 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly int NumExecutors;
         /// <summary>
-        /// OCID of model
+        /// The OCID of Private Endpoint when endpointMode=Private.
         /// </summary>
         public readonly string PrivateEndpointId;
         /// <summary>

@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -450,6 +450,8 @@ func (o FsuCollectionComponentFleetDiscoveryPtrOutput) Targets() pulumi.StringAr
 }
 
 type FsuCollectionComponentFleetDiscoveryFilter struct {
+	// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+	CustomExadataReleases []string `pulumi:"customExadataReleases"`
 	// Type of resource to match in the discovery.
 	EntityType *string `pulumi:"entityType"`
 	// List of Exadata Release versions to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
@@ -480,6 +482,8 @@ type FsuCollectionComponentFleetDiscoveryFilterInput interface {
 }
 
 type FsuCollectionComponentFleetDiscoveryFilterArgs struct {
+	// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+	CustomExadataReleases pulumi.StringArrayInput `pulumi:"customExadataReleases"`
 	// Type of resource to match in the discovery.
 	EntityType pulumi.StringPtrInput `pulumi:"entityType"`
 	// List of Exadata Release versions to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
@@ -547,6 +551,11 @@ func (o FsuCollectionComponentFleetDiscoveryFilterOutput) ToFsuCollectionCompone
 
 func (o FsuCollectionComponentFleetDiscoveryFilterOutput) ToFsuCollectionComponentFleetDiscoveryFilterOutputWithContext(ctx context.Context) FsuCollectionComponentFleetDiscoveryFilterOutput {
 	return o
+}
+
+// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+func (o FsuCollectionComponentFleetDiscoveryFilterOutput) CustomExadataReleases() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FsuCollectionComponentFleetDiscoveryFilter) []string { return v.CustomExadataReleases }).(pulumi.StringArrayOutput)
 }
 
 // Type of resource to match in the discovery.
@@ -940,6 +949,8 @@ func (o FsuCollectionFleetDiscoveryPtrOutput) Targets() pulumi.StringArrayOutput
 }
 
 type FsuCollectionFleetDiscoveryFilter struct {
+	// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+	CustomExadataReleases []string `pulumi:"customExadataReleases"`
 	// Type of resource to match in the discovery.
 	EntityType *string `pulumi:"entityType"`
 	// List of Exadata Release versions to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
@@ -972,6 +983,8 @@ type FsuCollectionFleetDiscoveryFilterInput interface {
 }
 
 type FsuCollectionFleetDiscoveryFilterArgs struct {
+	// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+	CustomExadataReleases pulumi.StringArrayInput `pulumi:"customExadataReleases"`
 	// Type of resource to match in the discovery.
 	EntityType pulumi.StringPtrInput `pulumi:"entityType"`
 	// List of Exadata Release versions to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
@@ -1041,6 +1054,11 @@ func (o FsuCollectionFleetDiscoveryFilterOutput) ToFsuCollectionFleetDiscoveryFi
 
 func (o FsuCollectionFleetDiscoveryFilterOutput) ToFsuCollectionFleetDiscoveryFilterOutputWithContext(ctx context.Context) FsuCollectionFleetDiscoveryFilterOutput {
 	return o
+}
+
+// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+func (o FsuCollectionFleetDiscoveryFilterOutput) CustomExadataReleases() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FsuCollectionFleetDiscoveryFilter) []string { return v.CustomExadataReleases }).(pulumi.StringArrayOutput)
 }
 
 // Type of resource to match in the discovery.
@@ -3250,6 +3268,8 @@ func (o GetFsuCollectionComponentFleetDiscoveryArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetFsuCollectionComponentFleetDiscoveryFilter struct {
+	// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+	CustomExadataReleases []string `pulumi:"customExadataReleases"`
 	// Type of resource to match in the discovery.
 	EntityType string `pulumi:"entityType"`
 	// List of Exadata Release versions to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
@@ -3280,6 +3300,8 @@ type GetFsuCollectionComponentFleetDiscoveryFilterInput interface {
 }
 
 type GetFsuCollectionComponentFleetDiscoveryFilterArgs struct {
+	// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+	CustomExadataReleases pulumi.StringArrayInput `pulumi:"customExadataReleases"`
 	// Type of resource to match in the discovery.
 	EntityType pulumi.StringInput `pulumi:"entityType"`
 	// List of Exadata Release versions to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
@@ -3347,6 +3369,11 @@ func (o GetFsuCollectionComponentFleetDiscoveryFilterOutput) ToGetFsuCollectionC
 
 func (o GetFsuCollectionComponentFleetDiscoveryFilterOutput) ToGetFsuCollectionComponentFleetDiscoveryFilterOutputWithContext(ctx context.Context) GetFsuCollectionComponentFleetDiscoveryFilterOutput {
 	return o
+}
+
+// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+func (o GetFsuCollectionComponentFleetDiscoveryFilterOutput) CustomExadataReleases() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetFsuCollectionComponentFleetDiscoveryFilter) []string { return v.CustomExadataReleases }).(pulumi.StringArrayOutput)
 }
 
 // Type of resource to match in the discovery.
@@ -3660,6 +3687,8 @@ func (o GetFsuCollectionFleetDiscoveryArrayOutput) Index(i pulumi.IntInput) GetF
 }
 
 type GetFsuCollectionFleetDiscoveryFilter struct {
+	// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+	CustomExadataReleases []string `pulumi:"customExadataReleases"`
 	// Type of resource to match in the discovery.
 	EntityType string `pulumi:"entityType"`
 	// List of Exadata Release versions to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
@@ -3692,6 +3721,8 @@ type GetFsuCollectionFleetDiscoveryFilterInput interface {
 }
 
 type GetFsuCollectionFleetDiscoveryFilterArgs struct {
+	// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+	CustomExadataReleases pulumi.StringArrayInput `pulumi:"customExadataReleases"`
 	// Type of resource to match in the discovery.
 	EntityType pulumi.StringInput `pulumi:"entityType"`
 	// List of Exadata Release versions to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
@@ -3761,6 +3792,11 @@ func (o GetFsuCollectionFleetDiscoveryFilterOutput) ToGetFsuCollectionFleetDisco
 
 func (o GetFsuCollectionFleetDiscoveryFilterOutput) ToGetFsuCollectionFleetDiscoveryFilterOutputWithContext(ctx context.Context) GetFsuCollectionFleetDiscoveryFilterOutput {
 	return o
+}
+
+// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+func (o GetFsuCollectionFleetDiscoveryFilterOutput) CustomExadataReleases() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetFsuCollectionFleetDiscoveryFilter) []string { return v.CustomExadataReleases }).(pulumi.StringArrayOutput)
 }
 
 // Type of resource to match in the discovery.
@@ -4770,6 +4806,8 @@ func (o GetFsuCollectionsFsuCollectionSummaryCollectionItemComponentFleetDiscove
 }
 
 type GetFsuCollectionsFsuCollectionSummaryCollectionItemComponentFleetDiscoveryFilter struct {
+	// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+	CustomExadataReleases []string `pulumi:"customExadataReleases"`
 	// Type of resource to match in the discovery.
 	EntityType string `pulumi:"entityType"`
 	// List of Exadata Release versions to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
@@ -4800,6 +4838,8 @@ type GetFsuCollectionsFsuCollectionSummaryCollectionItemComponentFleetDiscoveryF
 }
 
 type GetFsuCollectionsFsuCollectionSummaryCollectionItemComponentFleetDiscoveryFilterArgs struct {
+	// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+	CustomExadataReleases pulumi.StringArrayInput `pulumi:"customExadataReleases"`
 	// Type of resource to match in the discovery.
 	EntityType pulumi.StringInput `pulumi:"entityType"`
 	// List of Exadata Release versions to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
@@ -4867,6 +4907,13 @@ func (o GetFsuCollectionsFsuCollectionSummaryCollectionItemComponentFleetDiscove
 
 func (o GetFsuCollectionsFsuCollectionSummaryCollectionItemComponentFleetDiscoveryFilterOutput) ToGetFsuCollectionsFsuCollectionSummaryCollectionItemComponentFleetDiscoveryFilterOutputWithContext(ctx context.Context) GetFsuCollectionsFsuCollectionSummaryCollectionItemComponentFleetDiscoveryFilterOutput {
 	return o
+}
+
+// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+func (o GetFsuCollectionsFsuCollectionSummaryCollectionItemComponentFleetDiscoveryFilterOutput) CustomExadataReleases() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetFsuCollectionsFsuCollectionSummaryCollectionItemComponentFleetDiscoveryFilter) []string {
+		return v.CustomExadataReleases
+	}).(pulumi.StringArrayOutput)
 }
 
 // Type of resource to match in the discovery.
@@ -5204,6 +5251,8 @@ func (o GetFsuCollectionsFsuCollectionSummaryCollectionItemFleetDiscoveryArrayOu
 }
 
 type GetFsuCollectionsFsuCollectionSummaryCollectionItemFleetDiscoveryFilter struct {
+	// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+	CustomExadataReleases []string `pulumi:"customExadataReleases"`
 	// Type of resource to match in the discovery.
 	EntityType string `pulumi:"entityType"`
 	// List of Exadata Release versions to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
@@ -5236,6 +5285,8 @@ type GetFsuCollectionsFsuCollectionSummaryCollectionItemFleetDiscoveryFilterInpu
 }
 
 type GetFsuCollectionsFsuCollectionSummaryCollectionItemFleetDiscoveryFilterArgs struct {
+	// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+	CustomExadataReleases pulumi.StringArrayInput `pulumi:"customExadataReleases"`
 	// Type of resource to match in the discovery.
 	EntityType pulumi.StringInput `pulumi:"entityType"`
 	// List of Exadata Release versions to include when discovering Exadata VM Cluster targets for a 'GUEST_OS' collection.
@@ -5305,6 +5356,13 @@ func (o GetFsuCollectionsFsuCollectionSummaryCollectionItemFleetDiscoveryFilterO
 
 func (o GetFsuCollectionsFsuCollectionSummaryCollectionItemFleetDiscoveryFilterOutput) ToGetFsuCollectionsFsuCollectionSummaryCollectionItemFleetDiscoveryFilterOutputWithContext(ctx context.Context) GetFsuCollectionsFsuCollectionSummaryCollectionItemFleetDiscoveryFilterOutput {
 	return o
+}
+
+// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+func (o GetFsuCollectionsFsuCollectionSummaryCollectionItemFleetDiscoveryFilterOutput) CustomExadataReleases() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetFsuCollectionsFsuCollectionSummaryCollectionItemFleetDiscoveryFilter) []string {
+		return v.CustomExadataReleases
+	}).(pulumi.StringArrayOutput)
 }
 
 // Type of resource to match in the discovery.
@@ -9132,6 +9190,344 @@ func (o GetFsuReadinessChecksFsuReadinessCheckCollectionItemTargetArrayOutput) I
 	}).(GetFsuReadinessChecksFsuReadinessCheckCollectionItemTargetOutput)
 }
 
+type GetReleaseVersionsFilter struct {
+	Name   string   `pulumi:"name"`
+	Regex  *bool    `pulumi:"regex"`
+	Values []string `pulumi:"values"`
+}
+
+// GetReleaseVersionsFilterInput is an input type that accepts GetReleaseVersionsFilterArgs and GetReleaseVersionsFilterOutput values.
+// You can construct a concrete instance of `GetReleaseVersionsFilterInput` via:
+//
+//	GetReleaseVersionsFilterArgs{...}
+type GetReleaseVersionsFilterInput interface {
+	pulumi.Input
+
+	ToGetReleaseVersionsFilterOutput() GetReleaseVersionsFilterOutput
+	ToGetReleaseVersionsFilterOutputWithContext(context.Context) GetReleaseVersionsFilterOutput
+}
+
+type GetReleaseVersionsFilterArgs struct {
+	Name   pulumi.StringInput      `pulumi:"name"`
+	Regex  pulumi.BoolPtrInput     `pulumi:"regex"`
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetReleaseVersionsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetReleaseVersionsFilter)(nil)).Elem()
+}
+
+func (i GetReleaseVersionsFilterArgs) ToGetReleaseVersionsFilterOutput() GetReleaseVersionsFilterOutput {
+	return i.ToGetReleaseVersionsFilterOutputWithContext(context.Background())
+}
+
+func (i GetReleaseVersionsFilterArgs) ToGetReleaseVersionsFilterOutputWithContext(ctx context.Context) GetReleaseVersionsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetReleaseVersionsFilterOutput)
+}
+
+// GetReleaseVersionsFilterArrayInput is an input type that accepts GetReleaseVersionsFilterArray and GetReleaseVersionsFilterArrayOutput values.
+// You can construct a concrete instance of `GetReleaseVersionsFilterArrayInput` via:
+//
+//	GetReleaseVersionsFilterArray{ GetReleaseVersionsFilterArgs{...} }
+type GetReleaseVersionsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetReleaseVersionsFilterArrayOutput() GetReleaseVersionsFilterArrayOutput
+	ToGetReleaseVersionsFilterArrayOutputWithContext(context.Context) GetReleaseVersionsFilterArrayOutput
+}
+
+type GetReleaseVersionsFilterArray []GetReleaseVersionsFilterInput
+
+func (GetReleaseVersionsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetReleaseVersionsFilter)(nil)).Elem()
+}
+
+func (i GetReleaseVersionsFilterArray) ToGetReleaseVersionsFilterArrayOutput() GetReleaseVersionsFilterArrayOutput {
+	return i.ToGetReleaseVersionsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetReleaseVersionsFilterArray) ToGetReleaseVersionsFilterArrayOutputWithContext(ctx context.Context) GetReleaseVersionsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetReleaseVersionsFilterArrayOutput)
+}
+
+type GetReleaseVersionsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetReleaseVersionsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetReleaseVersionsFilter)(nil)).Elem()
+}
+
+func (o GetReleaseVersionsFilterOutput) ToGetReleaseVersionsFilterOutput() GetReleaseVersionsFilterOutput {
+	return o
+}
+
+func (o GetReleaseVersionsFilterOutput) ToGetReleaseVersionsFilterOutputWithContext(ctx context.Context) GetReleaseVersionsFilterOutput {
+	return o
+}
+
+func (o GetReleaseVersionsFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetReleaseVersionsFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+func (o GetReleaseVersionsFilterOutput) Regex() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetReleaseVersionsFilter) *bool { return v.Regex }).(pulumi.BoolPtrOutput)
+}
+
+func (o GetReleaseVersionsFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetReleaseVersionsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetReleaseVersionsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetReleaseVersionsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetReleaseVersionsFilter)(nil)).Elem()
+}
+
+func (o GetReleaseVersionsFilterArrayOutput) ToGetReleaseVersionsFilterArrayOutput() GetReleaseVersionsFilterArrayOutput {
+	return o
+}
+
+func (o GetReleaseVersionsFilterArrayOutput) ToGetReleaseVersionsFilterArrayOutputWithContext(ctx context.Context) GetReleaseVersionsFilterArrayOutput {
+	return o
+}
+
+func (o GetReleaseVersionsFilterArrayOutput) Index(i pulumi.IntInput) GetReleaseVersionsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetReleaseVersionsFilter {
+		return vs[0].([]GetReleaseVersionsFilter)[vs[1].(int)]
+	}).(GetReleaseVersionsFilterOutput)
+}
+
+type GetReleaseVersionsReleaseVersionCollection struct {
+	// Catalog entries for the requested release version category.
+	Items []GetReleaseVersionsReleaseVersionCollectionItem `pulumi:"items"`
+}
+
+// GetReleaseVersionsReleaseVersionCollectionInput is an input type that accepts GetReleaseVersionsReleaseVersionCollectionArgs and GetReleaseVersionsReleaseVersionCollectionOutput values.
+// You can construct a concrete instance of `GetReleaseVersionsReleaseVersionCollectionInput` via:
+//
+//	GetReleaseVersionsReleaseVersionCollectionArgs{...}
+type GetReleaseVersionsReleaseVersionCollectionInput interface {
+	pulumi.Input
+
+	ToGetReleaseVersionsReleaseVersionCollectionOutput() GetReleaseVersionsReleaseVersionCollectionOutput
+	ToGetReleaseVersionsReleaseVersionCollectionOutputWithContext(context.Context) GetReleaseVersionsReleaseVersionCollectionOutput
+}
+
+type GetReleaseVersionsReleaseVersionCollectionArgs struct {
+	// Catalog entries for the requested release version category.
+	Items GetReleaseVersionsReleaseVersionCollectionItemArrayInput `pulumi:"items"`
+}
+
+func (GetReleaseVersionsReleaseVersionCollectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetReleaseVersionsReleaseVersionCollection)(nil)).Elem()
+}
+
+func (i GetReleaseVersionsReleaseVersionCollectionArgs) ToGetReleaseVersionsReleaseVersionCollectionOutput() GetReleaseVersionsReleaseVersionCollectionOutput {
+	return i.ToGetReleaseVersionsReleaseVersionCollectionOutputWithContext(context.Background())
+}
+
+func (i GetReleaseVersionsReleaseVersionCollectionArgs) ToGetReleaseVersionsReleaseVersionCollectionOutputWithContext(ctx context.Context) GetReleaseVersionsReleaseVersionCollectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetReleaseVersionsReleaseVersionCollectionOutput)
+}
+
+// GetReleaseVersionsReleaseVersionCollectionArrayInput is an input type that accepts GetReleaseVersionsReleaseVersionCollectionArray and GetReleaseVersionsReleaseVersionCollectionArrayOutput values.
+// You can construct a concrete instance of `GetReleaseVersionsReleaseVersionCollectionArrayInput` via:
+//
+//	GetReleaseVersionsReleaseVersionCollectionArray{ GetReleaseVersionsReleaseVersionCollectionArgs{...} }
+type GetReleaseVersionsReleaseVersionCollectionArrayInput interface {
+	pulumi.Input
+
+	ToGetReleaseVersionsReleaseVersionCollectionArrayOutput() GetReleaseVersionsReleaseVersionCollectionArrayOutput
+	ToGetReleaseVersionsReleaseVersionCollectionArrayOutputWithContext(context.Context) GetReleaseVersionsReleaseVersionCollectionArrayOutput
+}
+
+type GetReleaseVersionsReleaseVersionCollectionArray []GetReleaseVersionsReleaseVersionCollectionInput
+
+func (GetReleaseVersionsReleaseVersionCollectionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetReleaseVersionsReleaseVersionCollection)(nil)).Elem()
+}
+
+func (i GetReleaseVersionsReleaseVersionCollectionArray) ToGetReleaseVersionsReleaseVersionCollectionArrayOutput() GetReleaseVersionsReleaseVersionCollectionArrayOutput {
+	return i.ToGetReleaseVersionsReleaseVersionCollectionArrayOutputWithContext(context.Background())
+}
+
+func (i GetReleaseVersionsReleaseVersionCollectionArray) ToGetReleaseVersionsReleaseVersionCollectionArrayOutputWithContext(ctx context.Context) GetReleaseVersionsReleaseVersionCollectionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetReleaseVersionsReleaseVersionCollectionArrayOutput)
+}
+
+type GetReleaseVersionsReleaseVersionCollectionOutput struct{ *pulumi.OutputState }
+
+func (GetReleaseVersionsReleaseVersionCollectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetReleaseVersionsReleaseVersionCollection)(nil)).Elem()
+}
+
+func (o GetReleaseVersionsReleaseVersionCollectionOutput) ToGetReleaseVersionsReleaseVersionCollectionOutput() GetReleaseVersionsReleaseVersionCollectionOutput {
+	return o
+}
+
+func (o GetReleaseVersionsReleaseVersionCollectionOutput) ToGetReleaseVersionsReleaseVersionCollectionOutputWithContext(ctx context.Context) GetReleaseVersionsReleaseVersionCollectionOutput {
+	return o
+}
+
+// Catalog entries for the requested release version category.
+func (o GetReleaseVersionsReleaseVersionCollectionOutput) Items() GetReleaseVersionsReleaseVersionCollectionItemArrayOutput {
+	return o.ApplyT(func(v GetReleaseVersionsReleaseVersionCollection) []GetReleaseVersionsReleaseVersionCollectionItem {
+		return v.Items
+	}).(GetReleaseVersionsReleaseVersionCollectionItemArrayOutput)
+}
+
+type GetReleaseVersionsReleaseVersionCollectionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetReleaseVersionsReleaseVersionCollectionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetReleaseVersionsReleaseVersionCollection)(nil)).Elem()
+}
+
+func (o GetReleaseVersionsReleaseVersionCollectionArrayOutput) ToGetReleaseVersionsReleaseVersionCollectionArrayOutput() GetReleaseVersionsReleaseVersionCollectionArrayOutput {
+	return o
+}
+
+func (o GetReleaseVersionsReleaseVersionCollectionArrayOutput) ToGetReleaseVersionsReleaseVersionCollectionArrayOutputWithContext(ctx context.Context) GetReleaseVersionsReleaseVersionCollectionArrayOutput {
+	return o
+}
+
+func (o GetReleaseVersionsReleaseVersionCollectionArrayOutput) Index(i pulumi.IntInput) GetReleaseVersionsReleaseVersionCollectionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetReleaseVersionsReleaseVersionCollection {
+		return vs[0].([]GetReleaseVersionsReleaseVersionCollection)[vs[1].(int)]
+	}).(GetReleaseVersionsReleaseVersionCollectionOutput)
+}
+
+type GetReleaseVersionsReleaseVersionCollectionItem struct {
+	// Display name for the release version.
+	DisplayName string `pulumi:"displayName"`
+	// Whether this entry is the latest supported release version for the category.
+	IsLatest bool `pulumi:"isLatest"`
+	// A filter to return only release versions that belong to the specified major version family.
+	MajorFamily string `pulumi:"majorFamily"`
+	// Release version key
+	ReleaseVersionKey string `pulumi:"releaseVersionKey"`
+	// Status of the release version.
+	Status string `pulumi:"status"`
+}
+
+// GetReleaseVersionsReleaseVersionCollectionItemInput is an input type that accepts GetReleaseVersionsReleaseVersionCollectionItemArgs and GetReleaseVersionsReleaseVersionCollectionItemOutput values.
+// You can construct a concrete instance of `GetReleaseVersionsReleaseVersionCollectionItemInput` via:
+//
+//	GetReleaseVersionsReleaseVersionCollectionItemArgs{...}
+type GetReleaseVersionsReleaseVersionCollectionItemInput interface {
+	pulumi.Input
+
+	ToGetReleaseVersionsReleaseVersionCollectionItemOutput() GetReleaseVersionsReleaseVersionCollectionItemOutput
+	ToGetReleaseVersionsReleaseVersionCollectionItemOutputWithContext(context.Context) GetReleaseVersionsReleaseVersionCollectionItemOutput
+}
+
+type GetReleaseVersionsReleaseVersionCollectionItemArgs struct {
+	// Display name for the release version.
+	DisplayName pulumi.StringInput `pulumi:"displayName"`
+	// Whether this entry is the latest supported release version for the category.
+	IsLatest pulumi.BoolInput `pulumi:"isLatest"`
+	// A filter to return only release versions that belong to the specified major version family.
+	MajorFamily pulumi.StringInput `pulumi:"majorFamily"`
+	// Release version key
+	ReleaseVersionKey pulumi.StringInput `pulumi:"releaseVersionKey"`
+	// Status of the release version.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetReleaseVersionsReleaseVersionCollectionItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetReleaseVersionsReleaseVersionCollectionItem)(nil)).Elem()
+}
+
+func (i GetReleaseVersionsReleaseVersionCollectionItemArgs) ToGetReleaseVersionsReleaseVersionCollectionItemOutput() GetReleaseVersionsReleaseVersionCollectionItemOutput {
+	return i.ToGetReleaseVersionsReleaseVersionCollectionItemOutputWithContext(context.Background())
+}
+
+func (i GetReleaseVersionsReleaseVersionCollectionItemArgs) ToGetReleaseVersionsReleaseVersionCollectionItemOutputWithContext(ctx context.Context) GetReleaseVersionsReleaseVersionCollectionItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetReleaseVersionsReleaseVersionCollectionItemOutput)
+}
+
+// GetReleaseVersionsReleaseVersionCollectionItemArrayInput is an input type that accepts GetReleaseVersionsReleaseVersionCollectionItemArray and GetReleaseVersionsReleaseVersionCollectionItemArrayOutput values.
+// You can construct a concrete instance of `GetReleaseVersionsReleaseVersionCollectionItemArrayInput` via:
+//
+//	GetReleaseVersionsReleaseVersionCollectionItemArray{ GetReleaseVersionsReleaseVersionCollectionItemArgs{...} }
+type GetReleaseVersionsReleaseVersionCollectionItemArrayInput interface {
+	pulumi.Input
+
+	ToGetReleaseVersionsReleaseVersionCollectionItemArrayOutput() GetReleaseVersionsReleaseVersionCollectionItemArrayOutput
+	ToGetReleaseVersionsReleaseVersionCollectionItemArrayOutputWithContext(context.Context) GetReleaseVersionsReleaseVersionCollectionItemArrayOutput
+}
+
+type GetReleaseVersionsReleaseVersionCollectionItemArray []GetReleaseVersionsReleaseVersionCollectionItemInput
+
+func (GetReleaseVersionsReleaseVersionCollectionItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetReleaseVersionsReleaseVersionCollectionItem)(nil)).Elem()
+}
+
+func (i GetReleaseVersionsReleaseVersionCollectionItemArray) ToGetReleaseVersionsReleaseVersionCollectionItemArrayOutput() GetReleaseVersionsReleaseVersionCollectionItemArrayOutput {
+	return i.ToGetReleaseVersionsReleaseVersionCollectionItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetReleaseVersionsReleaseVersionCollectionItemArray) ToGetReleaseVersionsReleaseVersionCollectionItemArrayOutputWithContext(ctx context.Context) GetReleaseVersionsReleaseVersionCollectionItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetReleaseVersionsReleaseVersionCollectionItemArrayOutput)
+}
+
+type GetReleaseVersionsReleaseVersionCollectionItemOutput struct{ *pulumi.OutputState }
+
+func (GetReleaseVersionsReleaseVersionCollectionItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetReleaseVersionsReleaseVersionCollectionItem)(nil)).Elem()
+}
+
+func (o GetReleaseVersionsReleaseVersionCollectionItemOutput) ToGetReleaseVersionsReleaseVersionCollectionItemOutput() GetReleaseVersionsReleaseVersionCollectionItemOutput {
+	return o
+}
+
+func (o GetReleaseVersionsReleaseVersionCollectionItemOutput) ToGetReleaseVersionsReleaseVersionCollectionItemOutputWithContext(ctx context.Context) GetReleaseVersionsReleaseVersionCollectionItemOutput {
+	return o
+}
+
+// Display name for the release version.
+func (o GetReleaseVersionsReleaseVersionCollectionItemOutput) DisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetReleaseVersionsReleaseVersionCollectionItem) string { return v.DisplayName }).(pulumi.StringOutput)
+}
+
+// Whether this entry is the latest supported release version for the category.
+func (o GetReleaseVersionsReleaseVersionCollectionItemOutput) IsLatest() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetReleaseVersionsReleaseVersionCollectionItem) bool { return v.IsLatest }).(pulumi.BoolOutput)
+}
+
+// A filter to return only release versions that belong to the specified major version family.
+func (o GetReleaseVersionsReleaseVersionCollectionItemOutput) MajorFamily() pulumi.StringOutput {
+	return o.ApplyT(func(v GetReleaseVersionsReleaseVersionCollectionItem) string { return v.MajorFamily }).(pulumi.StringOutput)
+}
+
+// Release version key
+func (o GetReleaseVersionsReleaseVersionCollectionItemOutput) ReleaseVersionKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetReleaseVersionsReleaseVersionCollectionItem) string { return v.ReleaseVersionKey }).(pulumi.StringOutput)
+}
+
+// Status of the release version.
+func (o GetReleaseVersionsReleaseVersionCollectionItemOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetReleaseVersionsReleaseVersionCollectionItem) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetReleaseVersionsReleaseVersionCollectionItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetReleaseVersionsReleaseVersionCollectionItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetReleaseVersionsReleaseVersionCollectionItem)(nil)).Elem()
+}
+
+func (o GetReleaseVersionsReleaseVersionCollectionItemArrayOutput) ToGetReleaseVersionsReleaseVersionCollectionItemArrayOutput() GetReleaseVersionsReleaseVersionCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetReleaseVersionsReleaseVersionCollectionItemArrayOutput) ToGetReleaseVersionsReleaseVersionCollectionItemArrayOutputWithContext(ctx context.Context) GetReleaseVersionsReleaseVersionCollectionItemArrayOutput {
+	return o
+}
+
+func (o GetReleaseVersionsReleaseVersionCollectionItemArrayOutput) Index(i pulumi.IntInput) GetReleaseVersionsReleaseVersionCollectionItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetReleaseVersionsReleaseVersionCollectionItem {
+		return vs[0].([]GetReleaseVersionsReleaseVersionCollectionItem)[vs[1].(int)]
+	}).(GetReleaseVersionsReleaseVersionCollectionItemOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FsuCollectionActiveFsuCycleInput)(nil)).Elem(), FsuCollectionActiveFsuCycleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FsuCollectionActiveFsuCycleArrayInput)(nil)).Elem(), FsuCollectionActiveFsuCycleArray{})
@@ -9264,6 +9660,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFsuReadinessChecksFsuReadinessCheckCollectionItemIssueArrayInput)(nil)).Elem(), GetFsuReadinessChecksFsuReadinessCheckCollectionItemIssueArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFsuReadinessChecksFsuReadinessCheckCollectionItemTargetInput)(nil)).Elem(), GetFsuReadinessChecksFsuReadinessCheckCollectionItemTargetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFsuReadinessChecksFsuReadinessCheckCollectionItemTargetArrayInput)(nil)).Elem(), GetFsuReadinessChecksFsuReadinessCheckCollectionItemTargetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetReleaseVersionsFilterInput)(nil)).Elem(), GetReleaseVersionsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetReleaseVersionsFilterArrayInput)(nil)).Elem(), GetReleaseVersionsFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetReleaseVersionsReleaseVersionCollectionInput)(nil)).Elem(), GetReleaseVersionsReleaseVersionCollectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetReleaseVersionsReleaseVersionCollectionArrayInput)(nil)).Elem(), GetReleaseVersionsReleaseVersionCollectionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetReleaseVersionsReleaseVersionCollectionItemInput)(nil)).Elem(), GetReleaseVersionsReleaseVersionCollectionItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetReleaseVersionsReleaseVersionCollectionItemArrayInput)(nil)).Elem(), GetReleaseVersionsReleaseVersionCollectionItemArray{})
 	pulumi.RegisterOutputType(FsuCollectionActiveFsuCycleOutput{})
 	pulumi.RegisterOutputType(FsuCollectionActiveFsuCycleArrayOutput{})
 	pulumi.RegisterOutputType(FsuCollectionComponentOutput{})
@@ -9395,4 +9797,10 @@ func init() {
 	pulumi.RegisterOutputType(GetFsuReadinessChecksFsuReadinessCheckCollectionItemIssueArrayOutput{})
 	pulumi.RegisterOutputType(GetFsuReadinessChecksFsuReadinessCheckCollectionItemTargetOutput{})
 	pulumi.RegisterOutputType(GetFsuReadinessChecksFsuReadinessCheckCollectionItemTargetArrayOutput{})
+	pulumi.RegisterOutputType(GetReleaseVersionsFilterOutput{})
+	pulumi.RegisterOutputType(GetReleaseVersionsFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetReleaseVersionsReleaseVersionCollectionOutput{})
+	pulumi.RegisterOutputType(GetReleaseVersionsReleaseVersionCollectionArrayOutput{})
+	pulumi.RegisterOutputType(GetReleaseVersionsReleaseVersionCollectionItemOutput{})
+	pulumi.RegisterOutputType(GetReleaseVersionsReleaseVersionCollectionItemArrayOutput{})
 }

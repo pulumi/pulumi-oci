@@ -12,6 +12,18 @@ namespace Pulumi.Oci.FleetSoftwareUpdate.Inputs
 
     public sealed class FsuCollectionComponentFleetDiscoveryFilterGetArgs : global::Pulumi.ResourceArgs
     {
+        [Input("customExadataReleases")]
+        private InputList<string>? _customExadataReleases;
+
+        /// <summary>
+        /// Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when 'exadataReleases' contains CUSTOM. Specify values in the format EXA_OL_&lt;OracleLinux majorVersion&gt;_&lt;Exadata major release version&gt;_&lt;Exadata patch release version&gt;, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+        /// </summary>
+        public InputList<string> CustomExadataReleases
+        {
+            get => _customExadataReleases ?? (_customExadataReleases = new InputList<string>());
+            set => _customExadataReleases = value;
+        }
+
         /// <summary>
         /// Type of resource to match in the discovery.
         /// </summary>

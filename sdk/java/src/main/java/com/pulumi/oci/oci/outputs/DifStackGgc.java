@@ -25,6 +25,11 @@ public final class DifStackGgc {
      */
     private @Nullable List<DifStackGgcConnection> connections;
     /**
+     * @return The type of GGCS Deployment.
+     * 
+     */
+    private @Nullable String deploymentType;
+    /**
      * @return Id for the GGCS instance to provision.
      * 
      */
@@ -65,7 +70,7 @@ public final class DifStackGgc {
      */
     private @Nullable List<DifStackGgcTarget> targets;
     /**
-     * @return Ggcs user details to be created or updated.
+     * @return Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
      * 
      */
     private @Nullable List<DifStackGgcUser> users;
@@ -80,6 +85,13 @@ public final class DifStackGgc {
      */
     public List<DifStackGgcConnection> connections() {
         return this.connections == null ? List.of() : this.connections;
+    }
+    /**
+     * @return The type of GGCS Deployment.
+     * 
+     */
+    public Optional<String> deploymentType() {
+        return Optional.ofNullable(this.deploymentType);
     }
     /**
      * @return Id for the GGCS instance to provision.
@@ -138,7 +150,7 @@ public final class DifStackGgc {
         return this.targets == null ? List.of() : this.targets;
     }
     /**
-     * @return Ggcs user details to be created or updated.
+     * @return Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
      * 
      */
     public List<DifStackGgcUser> users() {
@@ -156,6 +168,7 @@ public final class DifStackGgc {
     public static final class Builder {
         private @Nullable String artifactObjectStoragePath;
         private @Nullable List<DifStackGgcConnection> connections;
+        private @Nullable String deploymentType;
         private String instanceId;
         private Integer ocpu;
         private @Nullable String oggVersion;
@@ -170,6 +183,7 @@ public final class DifStackGgc {
     	      Objects.requireNonNull(defaults);
     	      this.artifactObjectStoragePath = defaults.artifactObjectStoragePath;
     	      this.connections = defaults.connections;
+    	      this.deploymentType = defaults.deploymentType;
     	      this.instanceId = defaults.instanceId;
     	      this.ocpu = defaults.ocpu;
     	      this.oggVersion = defaults.oggVersion;
@@ -195,6 +209,12 @@ public final class DifStackGgc {
         }
         public Builder connections(DifStackGgcConnection... connections) {
             return connections(List.of(connections));
+        }
+        @CustomType.Setter
+        public Builder deploymentType(@Nullable String deploymentType) {
+
+            this.deploymentType = deploymentType;
+            return this;
         }
         @CustomType.Setter
         public Builder instanceId(String instanceId) {
@@ -271,6 +291,7 @@ public final class DifStackGgc {
             final var _resultValue = new DifStackGgc();
             _resultValue.artifactObjectStoragePath = artifactObjectStoragePath;
             _resultValue.connections = connections;
+            _resultValue.deploymentType = deploymentType;
             _resultValue.instanceId = instanceId;
             _resultValue.ocpu = ocpu;
             _resultValue.oggVersion = oggVersion;

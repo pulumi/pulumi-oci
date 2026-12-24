@@ -6,6 +6,8 @@ package com.pulumi.oci.oci.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.oci.outputs.GetDifStacksStackCollectionItemOkeComponentValueOverride;
+import com.pulumi.oci.oci.outputs.GetDifStacksStackCollectionItemOkeHelmChartDetail;
+import com.pulumi.oci.oci.outputs.GetDifStacksStackCollectionItemOkeNewOkeDetail;
 import com.pulumi.oci.oci.outputs.GetDifStacksStackCollectionItemOkeSecret;
 import java.lang.String;
 import java.util.List;
@@ -13,22 +15,36 @@ import java.util.Objects;
 
 @CustomType
 public final class GetDifStacksStackCollectionItemOke {
+    private String action;
     /**
      * @return OCID of cluster assigned to OMK cluster-namespace.
      * 
      */
     private String clusterId;
     private List<GetDifStacksStackCollectionItemOkeComponentValueOverride> componentValueOverrides;
+    private List<GetDifStacksStackCollectionItemOkeHelmChartDetail> helmChartDetails;
     /**
-     * @return ID for the service instance.
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     private String instanceId;
     private String manifestObjectStoragePath;
+    /**
+     * @return Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+     * 
+     */
     private String namespaceName;
+    /**
+     * @return Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+     * 
+     */
+    private List<GetDifStacksStackCollectionItemOkeNewOkeDetail> newOkeDetails;
     private List<GetDifStacksStackCollectionItemOkeSecret> secrets;
 
     private GetDifStacksStackCollectionItemOke() {}
+    public String action() {
+        return this.action;
+    }
     /**
      * @return OCID of cluster assigned to OMK cluster-namespace.
      * 
@@ -39,8 +55,11 @@ public final class GetDifStacksStackCollectionItemOke {
     public List<GetDifStacksStackCollectionItemOkeComponentValueOverride> componentValueOverrides() {
         return this.componentValueOverrides;
     }
+    public List<GetDifStacksStackCollectionItemOkeHelmChartDetail> helmChartDetails() {
+        return this.helmChartDetails;
+    }
     /**
-     * @return ID for the service instance.
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     public String instanceId() {
@@ -49,8 +68,19 @@ public final class GetDifStacksStackCollectionItemOke {
     public String manifestObjectStoragePath() {
         return this.manifestObjectStoragePath;
     }
+    /**
+     * @return Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+     * 
+     */
     public String namespaceName() {
         return this.namespaceName;
+    }
+    /**
+     * @return Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+     * 
+     */
+    public List<GetDifStacksStackCollectionItemOkeNewOkeDetail> newOkeDetails() {
+        return this.newOkeDetails;
     }
     public List<GetDifStacksStackCollectionItemOkeSecret> secrets() {
         return this.secrets;
@@ -65,23 +95,37 @@ public final class GetDifStacksStackCollectionItemOke {
     }
     @CustomType.Builder
     public static final class Builder {
+        private String action;
         private String clusterId;
         private List<GetDifStacksStackCollectionItemOkeComponentValueOverride> componentValueOverrides;
+        private List<GetDifStacksStackCollectionItemOkeHelmChartDetail> helmChartDetails;
         private String instanceId;
         private String manifestObjectStoragePath;
         private String namespaceName;
+        private List<GetDifStacksStackCollectionItemOkeNewOkeDetail> newOkeDetails;
         private List<GetDifStacksStackCollectionItemOkeSecret> secrets;
         public Builder() {}
         public Builder(GetDifStacksStackCollectionItemOke defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.action = defaults.action;
     	      this.clusterId = defaults.clusterId;
     	      this.componentValueOverrides = defaults.componentValueOverrides;
+    	      this.helmChartDetails = defaults.helmChartDetails;
     	      this.instanceId = defaults.instanceId;
     	      this.manifestObjectStoragePath = defaults.manifestObjectStoragePath;
     	      this.namespaceName = defaults.namespaceName;
+    	      this.newOkeDetails = defaults.newOkeDetails;
     	      this.secrets = defaults.secrets;
         }
 
+        @CustomType.Setter
+        public Builder action(String action) {
+            if (action == null) {
+              throw new MissingRequiredPropertyException("GetDifStacksStackCollectionItemOke", "action");
+            }
+            this.action = action;
+            return this;
+        }
         @CustomType.Setter
         public Builder clusterId(String clusterId) {
             if (clusterId == null) {
@@ -100,6 +144,17 @@ public final class GetDifStacksStackCollectionItemOke {
         }
         public Builder componentValueOverrides(GetDifStacksStackCollectionItemOkeComponentValueOverride... componentValueOverrides) {
             return componentValueOverrides(List.of(componentValueOverrides));
+        }
+        @CustomType.Setter
+        public Builder helmChartDetails(List<GetDifStacksStackCollectionItemOkeHelmChartDetail> helmChartDetails) {
+            if (helmChartDetails == null) {
+              throw new MissingRequiredPropertyException("GetDifStacksStackCollectionItemOke", "helmChartDetails");
+            }
+            this.helmChartDetails = helmChartDetails;
+            return this;
+        }
+        public Builder helmChartDetails(GetDifStacksStackCollectionItemOkeHelmChartDetail... helmChartDetails) {
+            return helmChartDetails(List.of(helmChartDetails));
         }
         @CustomType.Setter
         public Builder instanceId(String instanceId) {
@@ -126,6 +181,17 @@ public final class GetDifStacksStackCollectionItemOke {
             return this;
         }
         @CustomType.Setter
+        public Builder newOkeDetails(List<GetDifStacksStackCollectionItemOkeNewOkeDetail> newOkeDetails) {
+            if (newOkeDetails == null) {
+              throw new MissingRequiredPropertyException("GetDifStacksStackCollectionItemOke", "newOkeDetails");
+            }
+            this.newOkeDetails = newOkeDetails;
+            return this;
+        }
+        public Builder newOkeDetails(GetDifStacksStackCollectionItemOkeNewOkeDetail... newOkeDetails) {
+            return newOkeDetails(List.of(newOkeDetails));
+        }
+        @CustomType.Setter
         public Builder secrets(List<GetDifStacksStackCollectionItemOkeSecret> secrets) {
             if (secrets == null) {
               throw new MissingRequiredPropertyException("GetDifStacksStackCollectionItemOke", "secrets");
@@ -138,11 +204,14 @@ public final class GetDifStacksStackCollectionItemOke {
         }
         public GetDifStacksStackCollectionItemOke build() {
             final var _resultValue = new GetDifStacksStackCollectionItemOke();
+            _resultValue.action = action;
             _resultValue.clusterId = clusterId;
             _resultValue.componentValueOverrides = componentValueOverrides;
+            _resultValue.helmChartDetails = helmChartDetails;
             _resultValue.instanceId = instanceId;
             _resultValue.manifestObjectStoragePath = manifestObjectStoragePath;
             _resultValue.namespaceName = namespaceName;
+            _resultValue.newOkeDetails = newOkeDetails;
             _resultValue.secrets = secrets;
             return _resultValue;
         }

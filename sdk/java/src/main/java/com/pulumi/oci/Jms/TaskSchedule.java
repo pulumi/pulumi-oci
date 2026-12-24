@@ -40,6 +40,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.oci.Jms.inputs.TaskScheduleTaskDetailsCryptoTaskRequestTargetArgs;
  * import com.pulumi.oci.Jms.inputs.TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestArgs;
  * import com.pulumi.oci.Jms.inputs.TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTargetArgs;
+ * import com.pulumi.oci.Jms.inputs.TaskScheduleTaskDetailsExportDataTaskRequestArgs;
+ * import com.pulumi.oci.Jms.inputs.TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs;
  * import com.pulumi.oci.Jms.inputs.TaskScheduleTaskDetailsJavaMigrationTaskRequestArgs;
  * import com.pulumi.oci.Jms.inputs.TaskScheduleTaskDetailsJavaMigrationTaskRequestTargetArgs;
  * import com.pulumi.oci.Jms.inputs.TaskScheduleTaskDetailsJfrTaskRequestArgs;
@@ -98,6 +100,21 @@ import javax.annotation.Nullable;
  *                         .managedInstanceId("example-managed-instance-ocid")
  *                         .sourceJdkVersion("11")
  *                         .targetJdkVersion("21")
+ *                         .build())
+ *                     .build())
+ *                 .exportDataTaskRequest(TaskScheduleTaskDetailsExportDataTaskRequestArgs.builder()
+ *                     .displayName("Weekly fleet export")
+ *                     .exportDuration("LAST_30_DAYS")
+ *                     .exportResources("MANAGED_INSTANCE_JAVA_RUNTIME_APPLICATION_LIBRARY")
+ *                     .isCrossRegionAcknowledged(false)
+ *                     .targetBucketName(exportBucketName)
+ *                     .targetBucketNamespace(exportBucketNamespace)
+ *                     .targetBucketRegion(region)
+ *                     .exportDataFilters(TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs.builder()
+ *                         .applicationLabels("production")
+ *                         .libraryNameContains("logging")
+ *                         .cvssScoreGreaterThan(7.0)
+ *                         .vulnerabilityKeyContains("CVE-")
  *                         .build())
  *                     .build())
  *                 .javaMigrationTaskRequest(TaskScheduleTaskDetailsJavaMigrationTaskRequestArgs.builder()
@@ -160,11 +177,13 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * TaskSchedules can be imported using the `id`, e.g.
+ * TaskSchedules can be imported using the fleet ID and task schedule ID, e.g.
  * 
  * ```sh
- * $ pulumi import oci:Jms/taskSchedule:TaskSchedule test_task_schedule &#34;id&#34;
+ * $ pulumi import oci:Jms/taskSchedule:TaskSchedule test_task_schedule &#34;fleets/&lt;fleetId&gt;/taskSchedules/&lt;taskScheduleId&gt;&#34;
  * ```
+ * 
+ * The importer also accepts a task schedule ID alone for endpoints that support reads without a fleet ID.
  * 
  */
 @ResourceType(type="oci:Jms/taskSchedule:TaskSchedule")

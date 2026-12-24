@@ -26,6 +26,7 @@ class NetworkFirewallPolicySecurityRuleArgs:
                  network_firewall_policy_id: pulumi.Input[_builtins.str],
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  inspection: pulumi.Input[Optional[_builtins.str]] = None,
+                 inspection_profiles: pulumi.Input[Optional['NetworkFirewallPolicySecurityRuleInspectionProfilesArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  positions: pulumi.Input[Optional[Sequence[pulumi.Input['NetworkFirewallPolicySecurityRulePositionArgs']]]] = None,
                  priority_order: pulumi.Input[Optional[_builtins.str]] = None):
@@ -43,6 +44,7 @@ class NetworkFirewallPolicySecurityRuleArgs:
         :param pulumi.Input[_builtins.str] inspection: (Updatable) Type of inspection to affect the traffic flow.
                * INTRUSION_DETECTION - Intrusion detection.
                * INTRUSION_PREVENTION - Intrusion detection and prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
+        :param pulumi.Input['NetworkFirewallPolicySecurityRuleInspectionProfilesArgs'] inspection_profiles: (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
         :param pulumi.Input[_builtins.str] name: Name for the Security rule, must be unique within the policy.
         :param pulumi.Input[Sequence[pulumi.Input['NetworkFirewallPolicySecurityRulePositionArgs']]] positions: (Updatable) An object which defines the position of the rule. Only one of the following position references should be provided.
         """
@@ -53,6 +55,8 @@ class NetworkFirewallPolicySecurityRuleArgs:
             pulumi.set(__self__, "description", description)
         if inspection is not None:
             pulumi.set(__self__, "inspection", inspection)
+        if inspection_profiles is not None:
+            pulumi.set(__self__, "inspection_profiles", inspection_profiles)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if positions is not None:
@@ -127,6 +131,18 @@ class NetworkFirewallPolicySecurityRuleArgs:
         pulumi.set(self, "inspection", value)
 
     @_builtins.property
+    @pulumi.getter(name="inspectionProfiles")
+    def inspection_profiles(self) -> pulumi.Input[Optional['NetworkFirewallPolicySecurityRuleInspectionProfilesArgs']]:
+        """
+        (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+        """
+        return pulumi.get(self, "inspection_profiles")
+
+    @inspection_profiles.setter
+    def inspection_profiles(self, value: pulumi.Input[Optional['NetworkFirewallPolicySecurityRuleInspectionProfilesArgs']]):
+        pulumi.set(self, "inspection_profiles", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -167,6 +183,7 @@ class _NetworkFirewallPolicySecurityRuleState:
                  condition: pulumi.Input[Optional['NetworkFirewallPolicySecurityRuleConditionArgs']] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  inspection: pulumi.Input[Optional[_builtins.str]] = None,
+                 inspection_profiles: pulumi.Input[Optional['NetworkFirewallPolicySecurityRuleInspectionProfilesArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_firewall_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  parent_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -185,6 +202,7 @@ class _NetworkFirewallPolicySecurityRuleState:
         :param pulumi.Input[_builtins.str] inspection: (Updatable) Type of inspection to affect the traffic flow.
                * INTRUSION_DETECTION - Intrusion detection.
                * INTRUSION_PREVENTION - Intrusion detection and prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
+        :param pulumi.Input['NetworkFirewallPolicySecurityRuleInspectionProfilesArgs'] inspection_profiles: (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
         :param pulumi.Input[_builtins.str] name: Name for the Security rule, must be unique within the policy.
         :param pulumi.Input[_builtins.str] network_firewall_policy_id: Unique Network Firewall Policy identifier
         :param pulumi.Input[_builtins.str] parent_resource_id: OCID of the Network Firewall Policy this security rule belongs to.
@@ -198,6 +216,8 @@ class _NetworkFirewallPolicySecurityRuleState:
             pulumi.set(__self__, "description", description)
         if inspection is not None:
             pulumi.set(__self__, "inspection", inspection)
+        if inspection_profiles is not None:
+            pulumi.set(__self__, "inspection_profiles", inspection_profiles)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if network_firewall_policy_id is not None:
@@ -262,6 +282,18 @@ class _NetworkFirewallPolicySecurityRuleState:
     @inspection.setter
     def inspection(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "inspection", value)
+
+    @_builtins.property
+    @pulumi.getter(name="inspectionProfiles")
+    def inspection_profiles(self) -> pulumi.Input[Optional['NetworkFirewallPolicySecurityRuleInspectionProfilesArgs']]:
+        """
+        (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+        """
+        return pulumi.get(self, "inspection_profiles")
+
+    @inspection_profiles.setter
+    def inspection_profiles(self, value: pulumi.Input[Optional['NetworkFirewallPolicySecurityRuleInspectionProfilesArgs']]):
+        pulumi.set(self, "inspection_profiles", value)
 
     @_builtins.property
     @pulumi.getter
@@ -331,6 +363,7 @@ class NetworkFirewallPolicySecurityRule(pulumi.CustomResource):
                  condition: pulumi.Input[Optional[Union['NetworkFirewallPolicySecurityRuleConditionArgs', 'NetworkFirewallPolicySecurityRuleConditionArgsDict', 'outputs.NetworkFirewallPolicySecurityRuleCondition']]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  inspection: pulumi.Input[Optional[_builtins.str]] = None,
+                 inspection_profiles: pulumi.Input[Optional[Union['NetworkFirewallPolicySecurityRuleInspectionProfilesArgs', 'NetworkFirewallPolicySecurityRuleInspectionProfilesArgsDict', 'outputs.NetworkFirewallPolicySecurityRuleInspectionProfiles']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_firewall_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  positions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NetworkFirewallPolicySecurityRulePositionArgs', 'NetworkFirewallPolicySecurityRulePositionArgsDict', 'outputs.NetworkFirewallPolicySecurityRulePosition']]]]] = None,
@@ -363,6 +396,9 @@ class NetworkFirewallPolicySecurityRule(pulumi.CustomResource):
             network_firewall_policy_id=test_network_firewall_policy["id"],
             description=network_firewall_policy_security_rule_description,
             inspection=network_firewall_policy_security_rule_inspection,
+            inspection_profiles={
+                "url_filtering_profile_name": test_network_firewall_policy_profile_url_filtering["name"],
+            },
             positions=[{
                 "after_rule": network_firewall_policy_security_rule_position_after_rule,
                 "before_rule": network_firewall_policy_security_rule_position_before_rule,
@@ -390,6 +426,7 @@ class NetworkFirewallPolicySecurityRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] inspection: (Updatable) Type of inspection to affect the traffic flow.
                * INTRUSION_DETECTION - Intrusion detection.
                * INTRUSION_PREVENTION - Intrusion detection and prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
+        :param pulumi.Input[Union['NetworkFirewallPolicySecurityRuleInspectionProfilesArgs', 'NetworkFirewallPolicySecurityRuleInspectionProfilesArgsDict', 'outputs.NetworkFirewallPolicySecurityRuleInspectionProfiles']] inspection_profiles: (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
         :param pulumi.Input[_builtins.str] name: Name for the Security rule, must be unique within the policy.
         :param pulumi.Input[_builtins.str] network_firewall_policy_id: Unique Network Firewall Policy identifier
         :param pulumi.Input[Sequence[pulumi.Input[Union['NetworkFirewallPolicySecurityRulePositionArgs', 'NetworkFirewallPolicySecurityRulePositionArgsDict', 'outputs.NetworkFirewallPolicySecurityRulePosition']]]] positions: (Updatable) An object which defines the position of the rule. Only one of the following position references should be provided.
@@ -427,6 +464,9 @@ class NetworkFirewallPolicySecurityRule(pulumi.CustomResource):
             network_firewall_policy_id=test_network_firewall_policy["id"],
             description=network_firewall_policy_security_rule_description,
             inspection=network_firewall_policy_security_rule_inspection,
+            inspection_profiles={
+                "url_filtering_profile_name": test_network_firewall_policy_profile_url_filtering["name"],
+            },
             positions=[{
                 "after_rule": network_firewall_policy_security_rule_position_after_rule,
                 "before_rule": network_firewall_policy_security_rule_position_before_rule,
@@ -461,6 +501,7 @@ class NetworkFirewallPolicySecurityRule(pulumi.CustomResource):
                  condition: pulumi.Input[Optional[Union['NetworkFirewallPolicySecurityRuleConditionArgs', 'NetworkFirewallPolicySecurityRuleConditionArgsDict', 'outputs.NetworkFirewallPolicySecurityRuleCondition']]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  inspection: pulumi.Input[Optional[_builtins.str]] = None,
+                 inspection_profiles: pulumi.Input[Optional[Union['NetworkFirewallPolicySecurityRuleInspectionProfilesArgs', 'NetworkFirewallPolicySecurityRuleInspectionProfilesArgsDict', 'outputs.NetworkFirewallPolicySecurityRuleInspectionProfiles']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  network_firewall_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                  positions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NetworkFirewallPolicySecurityRulePositionArgs', 'NetworkFirewallPolicySecurityRulePositionArgsDict', 'outputs.NetworkFirewallPolicySecurityRulePosition']]]]] = None,
@@ -482,6 +523,7 @@ class NetworkFirewallPolicySecurityRule(pulumi.CustomResource):
             __props__.__dict__["condition"] = condition
             __props__.__dict__["description"] = description
             __props__.__dict__["inspection"] = inspection
+            __props__.__dict__["inspection_profiles"] = inspection_profiles
             __props__.__dict__["name"] = name
             if network_firewall_policy_id is None and not opts.urn:
                 raise TypeError("Missing required property 'network_firewall_policy_id'")
@@ -503,6 +545,7 @@ class NetworkFirewallPolicySecurityRule(pulumi.CustomResource):
             condition: pulumi.Input[Optional[Union['NetworkFirewallPolicySecurityRuleConditionArgs', 'NetworkFirewallPolicySecurityRuleConditionArgsDict', 'outputs.NetworkFirewallPolicySecurityRuleCondition']]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             inspection: pulumi.Input[Optional[_builtins.str]] = None,
+            inspection_profiles: pulumi.Input[Optional[Union['NetworkFirewallPolicySecurityRuleInspectionProfilesArgs', 'NetworkFirewallPolicySecurityRuleInspectionProfilesArgsDict', 'outputs.NetworkFirewallPolicySecurityRuleInspectionProfiles']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             network_firewall_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
             parent_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -525,6 +568,7 @@ class NetworkFirewallPolicySecurityRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] inspection: (Updatable) Type of inspection to affect the traffic flow.
                * INTRUSION_DETECTION - Intrusion detection.
                * INTRUSION_PREVENTION - Intrusion detection and prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
+        :param pulumi.Input[Union['NetworkFirewallPolicySecurityRuleInspectionProfilesArgs', 'NetworkFirewallPolicySecurityRuleInspectionProfilesArgsDict', 'outputs.NetworkFirewallPolicySecurityRuleInspectionProfiles']] inspection_profiles: (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
         :param pulumi.Input[_builtins.str] name: Name for the Security rule, must be unique within the policy.
         :param pulumi.Input[_builtins.str] network_firewall_policy_id: Unique Network Firewall Policy identifier
         :param pulumi.Input[_builtins.str] parent_resource_id: OCID of the Network Firewall Policy this security rule belongs to.
@@ -538,6 +582,7 @@ class NetworkFirewallPolicySecurityRule(pulumi.CustomResource):
         __props__.__dict__["condition"] = condition
         __props__.__dict__["description"] = description
         __props__.__dict__["inspection"] = inspection
+        __props__.__dict__["inspection_profiles"] = inspection_profiles
         __props__.__dict__["name"] = name
         __props__.__dict__["network_firewall_policy_id"] = network_firewall_policy_id
         __props__.__dict__["parent_resource_id"] = parent_resource_id
@@ -552,6 +597,7 @@ class NetworkFirewallPolicySecurityRule(pulumi.CustomResource):
             condition: pulumi.Input[Optional[Union['NetworkFirewallPolicySecurityRuleConditionArgs', 'NetworkFirewallPolicySecurityRuleConditionArgsDict', 'outputs.NetworkFirewallPolicySecurityRuleCondition']]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             inspection: pulumi.Input[Optional[_builtins.str]] = None,
+            inspection_profiles: pulumi.Input[Optional[Union['NetworkFirewallPolicySecurityRuleInspectionProfilesArgs', 'NetworkFirewallPolicySecurityRuleInspectionProfilesArgsDict', 'outputs.NetworkFirewallPolicySecurityRuleInspectionProfiles']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             network_firewall_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
             parent_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -562,6 +608,7 @@ class NetworkFirewallPolicySecurityRule(pulumi.CustomResource):
         __props__["condition"] = condition
         __props__["description"] = description
         __props__["inspection"] = inspection
+        __props__["inspectionProfiles"] = inspection_profiles
         __props__["name"] = name
         __props__["networkFirewallPolicyId"] = network_firewall_policy_id
         __props__["parentResourceId"] = parent_resource_id
@@ -606,6 +653,14 @@ class NetworkFirewallPolicySecurityRule(pulumi.CustomResource):
         * INTRUSION_PREVENTION - Intrusion detection and prevention. Traffic classified as potentially malicious will be rejected as described in `type`.
         """
         return pulumi.get(self, "inspection")
+
+    @_builtins.property
+    @pulumi.getter(name="inspectionProfiles")
+    def inspection_profiles(self) -> pulumi.Output['outputs.NetworkFirewallPolicySecurityRuleInspectionProfiles']:
+        """
+        (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+        """
+        return pulumi.get(self, "inspection_profiles")
 
     @_builtins.property
     @pulumi.getter

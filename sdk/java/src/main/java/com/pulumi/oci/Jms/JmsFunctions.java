@@ -43,6 +43,10 @@ import com.pulumi.oci.Jms.inputs.GetFleetJavaMigrationAnalysisResultArgs;
 import com.pulumi.oci.Jms.inputs.GetFleetJavaMigrationAnalysisResultPlainArgs;
 import com.pulumi.oci.Jms.inputs.GetFleetJavaMigrationAnalysisResultsArgs;
 import com.pulumi.oci.Jms.inputs.GetFleetJavaMigrationAnalysisResultsPlainArgs;
+import com.pulumi.oci.Jms.inputs.GetFleetLabelArgs;
+import com.pulumi.oci.Jms.inputs.GetFleetLabelPlainArgs;
+import com.pulumi.oci.Jms.inputs.GetFleetLabelsArgs;
+import com.pulumi.oci.Jms.inputs.GetFleetLabelsPlainArgs;
 import com.pulumi.oci.Jms.inputs.GetFleetLibraryApplicationsArgs;
 import com.pulumi.oci.Jms.inputs.GetFleetLibraryApplicationsPlainArgs;
 import com.pulumi.oci.Jms.inputs.GetFleetLibraryManagedInstancesArgs;
@@ -139,6 +143,8 @@ import com.pulumi.oci.Jms.outputs.GetFleetExportSettingResult;
 import com.pulumi.oci.Jms.outputs.GetFleetExportStatusResult;
 import com.pulumi.oci.Jms.outputs.GetFleetJavaMigrationAnalysisResultResult;
 import com.pulumi.oci.Jms.outputs.GetFleetJavaMigrationAnalysisResultsResult;
+import com.pulumi.oci.Jms.outputs.GetFleetLabelResult;
+import com.pulumi.oci.Jms.outputs.GetFleetLabelsResult;
 import com.pulumi.oci.Jms.outputs.GetFleetLibraryApplicationsResult;
 import com.pulumi.oci.Jms.outputs.GetFleetLibraryManagedInstancesResult;
 import com.pulumi.oci.Jms.outputs.GetFleetPerformanceTuningAnalysisResultResult;
@@ -2145,6 +2151,8 @@ public final class JmsFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var cryptoAnalysisWorkRequestId = config.get("cryptoAnalysisWorkRequestId").orElse(null);
      *         final var testFleetCryptoAnalysisResults = JmsFunctions.getFleetCryptoAnalysisResults(GetFleetCryptoAnalysisResultsArgs.builder()
      *             .fleetId(testFleet.get("id"))
      *             .aggregationMode(fleetCryptoAnalysisResultAggregationMode)
@@ -2156,6 +2164,7 @@ public final class JmsFunctions {
      *             .nonCompliantFindingCountGreaterThan(fleetCryptoAnalysisResultNonCompliantFindingCountGreaterThan)
      *             .timeEnd(fleetCryptoAnalysisResultTimeEnd)
      *             .timeStart(fleetCryptoAnalysisResultTimeStart)
+     *             .workRequestId(cryptoAnalysisWorkRequestId)
      *             .build());
      * 
      *     }
@@ -2196,6 +2205,8 @@ public final class JmsFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var cryptoAnalysisWorkRequestId = config.get("cryptoAnalysisWorkRequestId").orElse(null);
      *         final var testFleetCryptoAnalysisResults = JmsFunctions.getFleetCryptoAnalysisResults(GetFleetCryptoAnalysisResultsArgs.builder()
      *             .fleetId(testFleet.get("id"))
      *             .aggregationMode(fleetCryptoAnalysisResultAggregationMode)
@@ -2207,6 +2218,7 @@ public final class JmsFunctions {
      *             .nonCompliantFindingCountGreaterThan(fleetCryptoAnalysisResultNonCompliantFindingCountGreaterThan)
      *             .timeEnd(fleetCryptoAnalysisResultTimeEnd)
      *             .timeStart(fleetCryptoAnalysisResultTimeStart)
+     *             .workRequestId(cryptoAnalysisWorkRequestId)
      *             .build());
      * 
      *     }
@@ -2247,6 +2259,8 @@ public final class JmsFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var cryptoAnalysisWorkRequestId = config.get("cryptoAnalysisWorkRequestId").orElse(null);
      *         final var testFleetCryptoAnalysisResults = JmsFunctions.getFleetCryptoAnalysisResults(GetFleetCryptoAnalysisResultsArgs.builder()
      *             .fleetId(testFleet.get("id"))
      *             .aggregationMode(fleetCryptoAnalysisResultAggregationMode)
@@ -2258,6 +2272,7 @@ public final class JmsFunctions {
      *             .nonCompliantFindingCountGreaterThan(fleetCryptoAnalysisResultNonCompliantFindingCountGreaterThan)
      *             .timeEnd(fleetCryptoAnalysisResultTimeEnd)
      *             .timeStart(fleetCryptoAnalysisResultTimeStart)
+     *             .workRequestId(cryptoAnalysisWorkRequestId)
      *             .build());
      * 
      *     }
@@ -2298,6 +2313,8 @@ public final class JmsFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var cryptoAnalysisWorkRequestId = config.get("cryptoAnalysisWorkRequestId").orElse(null);
      *         final var testFleetCryptoAnalysisResults = JmsFunctions.getFleetCryptoAnalysisResults(GetFleetCryptoAnalysisResultsArgs.builder()
      *             .fleetId(testFleet.get("id"))
      *             .aggregationMode(fleetCryptoAnalysisResultAggregationMode)
@@ -2309,6 +2326,7 @@ public final class JmsFunctions {
      *             .nonCompliantFindingCountGreaterThan(fleetCryptoAnalysisResultNonCompliantFindingCountGreaterThan)
      *             .timeEnd(fleetCryptoAnalysisResultTimeEnd)
      *             .timeStart(fleetCryptoAnalysisResultTimeStart)
+     *             .workRequestId(cryptoAnalysisWorkRequestId)
      *             .build());
      * 
      *     }
@@ -2349,6 +2367,8 @@ public final class JmsFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var cryptoAnalysisWorkRequestId = config.get("cryptoAnalysisWorkRequestId").orElse(null);
      *         final var testFleetCryptoAnalysisResults = JmsFunctions.getFleetCryptoAnalysisResults(GetFleetCryptoAnalysisResultsArgs.builder()
      *             .fleetId(testFleet.get("id"))
      *             .aggregationMode(fleetCryptoAnalysisResultAggregationMode)
@@ -2360,6 +2380,7 @@ public final class JmsFunctions {
      *             .nonCompliantFindingCountGreaterThan(fleetCryptoAnalysisResultNonCompliantFindingCountGreaterThan)
      *             .timeEnd(fleetCryptoAnalysisResultTimeEnd)
      *             .timeStart(fleetCryptoAnalysisResultTimeStart)
+     *             .workRequestId(cryptoAnalysisWorkRequestId)
      *             .build());
      * 
      *     }
@@ -3646,7 +3667,7 @@ public final class JmsFunctions {
     /**
      * This data source provides details about a specific Fleet Export Setting resource in Oracle Cloud Infrastructure Jms service.
      * 
-     * Returns export setting for the specified fleet.
+     * Returns export setting for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
      * 
      * ## Example Usage
      * 
@@ -3688,7 +3709,7 @@ public final class JmsFunctions {
     /**
      * This data source provides details about a specific Fleet Export Setting resource in Oracle Cloud Infrastructure Jms service.
      * 
-     * Returns export setting for the specified fleet.
+     * Returns export setting for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
      * 
      * ## Example Usage
      * 
@@ -3730,7 +3751,7 @@ public final class JmsFunctions {
     /**
      * This data source provides details about a specific Fleet Export Setting resource in Oracle Cloud Infrastructure Jms service.
      * 
-     * Returns export setting for the specified fleet.
+     * Returns export setting for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
      * 
      * ## Example Usage
      * 
@@ -3772,7 +3793,7 @@ public final class JmsFunctions {
     /**
      * This data source provides details about a specific Fleet Export Setting resource in Oracle Cloud Infrastructure Jms service.
      * 
-     * Returns export setting for the specified fleet.
+     * Returns export setting for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
      * 
      * ## Example Usage
      * 
@@ -3814,7 +3835,7 @@ public final class JmsFunctions {
     /**
      * This data source provides details about a specific Fleet Export Setting resource in Oracle Cloud Infrastructure Jms service.
      * 
-     * Returns export setting for the specified fleet.
+     * Returns export setting for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
      * 
      * ## Example Usage
      * 
@@ -3856,7 +3877,7 @@ public final class JmsFunctions {
     /**
      * This data source provides details about a specific Fleet Export Status resource in Oracle Cloud Infrastructure Jms service.
      * 
-     * Returns last export status for the specified fleet.
+     * Returns last export status for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
      * 
      * ## Example Usage
      * 
@@ -3898,7 +3919,7 @@ public final class JmsFunctions {
     /**
      * This data source provides details about a specific Fleet Export Status resource in Oracle Cloud Infrastructure Jms service.
      * 
-     * Returns last export status for the specified fleet.
+     * Returns last export status for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
      * 
      * ## Example Usage
      * 
@@ -3940,7 +3961,7 @@ public final class JmsFunctions {
     /**
      * This data source provides details about a specific Fleet Export Status resource in Oracle Cloud Infrastructure Jms service.
      * 
-     * Returns last export status for the specified fleet.
+     * Returns last export status for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
      * 
      * ## Example Usage
      * 
@@ -3982,7 +4003,7 @@ public final class JmsFunctions {
     /**
      * This data source provides details about a specific Fleet Export Status resource in Oracle Cloud Infrastructure Jms service.
      * 
-     * Returns last export status for the specified fleet.
+     * Returns last export status for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
      * 
      * ## Example Usage
      * 
@@ -4024,7 +4045,7 @@ public final class JmsFunctions {
     /**
      * This data source provides details about a specific Fleet Export Status resource in Oracle Cloud Infrastructure Jms service.
      * 
-     * Returns last export status for the specified fleet.
+     * Returns last export status for the specified fleet. Deprecated Thu, 30 Sep 2027 08:00:00 GMT
      * 
      * ## Example Usage
      * 
@@ -4307,6 +4328,8 @@ public final class JmsFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var javaMigrationAnalysisWorkRequestId = config.get("javaMigrationAnalysisWorkRequestId").orElse(null);
      *         final var testFleetJavaMigrationAnalysisResults = JmsFunctions.getFleetJavaMigrationAnalysisResults(GetFleetJavaMigrationAnalysisResultsArgs.builder()
      *             .fleetId(testFleet.get("id"))
      *             .applicationName(fleetJavaMigrationAnalysisResultApplicationName)
@@ -4314,6 +4337,7 @@ public final class JmsFunctions {
      *             .managedInstanceId(fleetJavaMigrationAnalysisResultManagedInstanceId)
      *             .timeEnd(fleetJavaMigrationAnalysisResultTimeEnd)
      *             .timeStart(fleetJavaMigrationAnalysisResultTimeStart)
+     *             .workRequestId(javaMigrationAnalysisWorkRequestId)
      *             .build());
      * 
      *     }
@@ -4354,6 +4378,8 @@ public final class JmsFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var javaMigrationAnalysisWorkRequestId = config.get("javaMigrationAnalysisWorkRequestId").orElse(null);
      *         final var testFleetJavaMigrationAnalysisResults = JmsFunctions.getFleetJavaMigrationAnalysisResults(GetFleetJavaMigrationAnalysisResultsArgs.builder()
      *             .fleetId(testFleet.get("id"))
      *             .applicationName(fleetJavaMigrationAnalysisResultApplicationName)
@@ -4361,6 +4387,7 @@ public final class JmsFunctions {
      *             .managedInstanceId(fleetJavaMigrationAnalysisResultManagedInstanceId)
      *             .timeEnd(fleetJavaMigrationAnalysisResultTimeEnd)
      *             .timeStart(fleetJavaMigrationAnalysisResultTimeStart)
+     *             .workRequestId(javaMigrationAnalysisWorkRequestId)
      *             .build());
      * 
      *     }
@@ -4401,6 +4428,8 @@ public final class JmsFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var javaMigrationAnalysisWorkRequestId = config.get("javaMigrationAnalysisWorkRequestId").orElse(null);
      *         final var testFleetJavaMigrationAnalysisResults = JmsFunctions.getFleetJavaMigrationAnalysisResults(GetFleetJavaMigrationAnalysisResultsArgs.builder()
      *             .fleetId(testFleet.get("id"))
      *             .applicationName(fleetJavaMigrationAnalysisResultApplicationName)
@@ -4408,6 +4437,7 @@ public final class JmsFunctions {
      *             .managedInstanceId(fleetJavaMigrationAnalysisResultManagedInstanceId)
      *             .timeEnd(fleetJavaMigrationAnalysisResultTimeEnd)
      *             .timeStart(fleetJavaMigrationAnalysisResultTimeStart)
+     *             .workRequestId(javaMigrationAnalysisWorkRequestId)
      *             .build());
      * 
      *     }
@@ -4448,6 +4478,8 @@ public final class JmsFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var javaMigrationAnalysisWorkRequestId = config.get("javaMigrationAnalysisWorkRequestId").orElse(null);
      *         final var testFleetJavaMigrationAnalysisResults = JmsFunctions.getFleetJavaMigrationAnalysisResults(GetFleetJavaMigrationAnalysisResultsArgs.builder()
      *             .fleetId(testFleet.get("id"))
      *             .applicationName(fleetJavaMigrationAnalysisResultApplicationName)
@@ -4455,6 +4487,7 @@ public final class JmsFunctions {
      *             .managedInstanceId(fleetJavaMigrationAnalysisResultManagedInstanceId)
      *             .timeEnd(fleetJavaMigrationAnalysisResultTimeEnd)
      *             .timeStart(fleetJavaMigrationAnalysisResultTimeStart)
+     *             .workRequestId(javaMigrationAnalysisWorkRequestId)
      *             .build());
      * 
      *     }
@@ -4495,6 +4528,8 @@ public final class JmsFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var javaMigrationAnalysisWorkRequestId = config.get("javaMigrationAnalysisWorkRequestId").orElse(null);
      *         final var testFleetJavaMigrationAnalysisResults = JmsFunctions.getFleetJavaMigrationAnalysisResults(GetFleetJavaMigrationAnalysisResultsArgs.builder()
      *             .fleetId(testFleet.get("id"))
      *             .applicationName(fleetJavaMigrationAnalysisResultApplicationName)
@@ -4502,6 +4537,7 @@ public final class JmsFunctions {
      *             .managedInstanceId(fleetJavaMigrationAnalysisResultManagedInstanceId)
      *             .timeEnd(fleetJavaMigrationAnalysisResultTimeEnd)
      *             .timeStart(fleetJavaMigrationAnalysisResultTimeStart)
+     *             .workRequestId(javaMigrationAnalysisWorkRequestId)
      *             .build());
      * 
      *     }
@@ -4512,6 +4548,446 @@ public final class JmsFunctions {
      */
     public static CompletableFuture<GetFleetJavaMigrationAnalysisResultsResult> getFleetJavaMigrationAnalysisResultsPlain(GetFleetJavaMigrationAnalysisResultsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("oci:Jms/getFleetJavaMigrationAnalysisResults:getFleetJavaMigrationAnalysisResults", TypeShape.of(GetFleetJavaMigrationAnalysisResultsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Fleet Label resource in Oracle Cloud Infrastructure Jms service.
+     * 
+     * Retrieves a label with the specified identifier.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.Jms.JmsFunctions;
+     * import com.pulumi.oci.Jms.inputs.GetFleetLabelArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testFleetLabel = JmsFunctions.getFleetLabel(GetFleetLabelArgs.builder()
+     *             .fleetId(testFleet.get("id"))
+     *             .labelKey(fleetLabelLabelKey)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFleetLabelResult> getFleetLabel(GetFleetLabelArgs args) {
+        return getFleetLabel(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Fleet Label resource in Oracle Cloud Infrastructure Jms service.
+     * 
+     * Retrieves a label with the specified identifier.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.Jms.JmsFunctions;
+     * import com.pulumi.oci.Jms.inputs.GetFleetLabelArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testFleetLabel = JmsFunctions.getFleetLabel(GetFleetLabelArgs.builder()
+     *             .fleetId(testFleet.get("id"))
+     *             .labelKey(fleetLabelLabelKey)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFleetLabelResult> getFleetLabelPlain(GetFleetLabelPlainArgs args) {
+        return getFleetLabelPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Fleet Label resource in Oracle Cloud Infrastructure Jms service.
+     * 
+     * Retrieves a label with the specified identifier.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.Jms.JmsFunctions;
+     * import com.pulumi.oci.Jms.inputs.GetFleetLabelArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testFleetLabel = JmsFunctions.getFleetLabel(GetFleetLabelArgs.builder()
+     *             .fleetId(testFleet.get("id"))
+     *             .labelKey(fleetLabelLabelKey)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFleetLabelResult> getFleetLabel(GetFleetLabelArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:Jms/getFleetLabel:getFleetLabel", TypeShape.of(GetFleetLabelResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Fleet Label resource in Oracle Cloud Infrastructure Jms service.
+     * 
+     * Retrieves a label with the specified identifier.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.Jms.JmsFunctions;
+     * import com.pulumi.oci.Jms.inputs.GetFleetLabelArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testFleetLabel = JmsFunctions.getFleetLabel(GetFleetLabelArgs.builder()
+     *             .fleetId(testFleet.get("id"))
+     *             .labelKey(fleetLabelLabelKey)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFleetLabelResult> getFleetLabel(GetFleetLabelArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:Jms/getFleetLabel:getFleetLabel", TypeShape.of(GetFleetLabelResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Fleet Label resource in Oracle Cloud Infrastructure Jms service.
+     * 
+     * Retrieves a label with the specified identifier.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.Jms.JmsFunctions;
+     * import com.pulumi.oci.Jms.inputs.GetFleetLabelArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testFleetLabel = JmsFunctions.getFleetLabel(GetFleetLabelArgs.builder()
+     *             .fleetId(testFleet.get("id"))
+     *             .labelKey(fleetLabelLabelKey)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFleetLabelResult> getFleetLabelPlain(GetFleetLabelPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:Jms/getFleetLabel:getFleetLabel", TypeShape.of(GetFleetLabelResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Fleet Labels in Oracle Cloud Infrastructure Jms service.
+     * 
+     * Returns a list of labels contained by a fleet.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.Jms.JmsFunctions;
+     * import com.pulumi.oci.Jms.inputs.GetFleetLabelsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testFleetLabels = JmsFunctions.getFleetLabels(GetFleetLabelsArgs.builder()
+     *             .fleetId(testFleet.get("id"))
+     *             .compartmentId(compartmentId)
+     *             .displayName(fleetLabelDisplayName)
+     *             .displayNameContains(fleetLabelDisplayNameContains)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFleetLabelsResult> getFleetLabels(GetFleetLabelsArgs args) {
+        return getFleetLabels(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Fleet Labels in Oracle Cloud Infrastructure Jms service.
+     * 
+     * Returns a list of labels contained by a fleet.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.Jms.JmsFunctions;
+     * import com.pulumi.oci.Jms.inputs.GetFleetLabelsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testFleetLabels = JmsFunctions.getFleetLabels(GetFleetLabelsArgs.builder()
+     *             .fleetId(testFleet.get("id"))
+     *             .compartmentId(compartmentId)
+     *             .displayName(fleetLabelDisplayName)
+     *             .displayNameContains(fleetLabelDisplayNameContains)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFleetLabelsResult> getFleetLabelsPlain(GetFleetLabelsPlainArgs args) {
+        return getFleetLabelsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Fleet Labels in Oracle Cloud Infrastructure Jms service.
+     * 
+     * Returns a list of labels contained by a fleet.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.Jms.JmsFunctions;
+     * import com.pulumi.oci.Jms.inputs.GetFleetLabelsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testFleetLabels = JmsFunctions.getFleetLabels(GetFleetLabelsArgs.builder()
+     *             .fleetId(testFleet.get("id"))
+     *             .compartmentId(compartmentId)
+     *             .displayName(fleetLabelDisplayName)
+     *             .displayNameContains(fleetLabelDisplayNameContains)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFleetLabelsResult> getFleetLabels(GetFleetLabelsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:Jms/getFleetLabels:getFleetLabels", TypeShape.of(GetFleetLabelsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Fleet Labels in Oracle Cloud Infrastructure Jms service.
+     * 
+     * Returns a list of labels contained by a fleet.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.Jms.JmsFunctions;
+     * import com.pulumi.oci.Jms.inputs.GetFleetLabelsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testFleetLabels = JmsFunctions.getFleetLabels(GetFleetLabelsArgs.builder()
+     *             .fleetId(testFleet.get("id"))
+     *             .compartmentId(compartmentId)
+     *             .displayName(fleetLabelDisplayName)
+     *             .displayNameContains(fleetLabelDisplayNameContains)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetFleetLabelsResult> getFleetLabels(GetFleetLabelsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:Jms/getFleetLabels:getFleetLabels", TypeShape.of(GetFleetLabelsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Fleet Labels in Oracle Cloud Infrastructure Jms service.
+     * 
+     * Returns a list of labels contained by a fleet.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.Jms.JmsFunctions;
+     * import com.pulumi.oci.Jms.inputs.GetFleetLabelsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testFleetLabels = JmsFunctions.getFleetLabels(GetFleetLabelsArgs.builder()
+     *             .fleetId(testFleet.get("id"))
+     *             .compartmentId(compartmentId)
+     *             .displayName(fleetLabelDisplayName)
+     *             .displayNameContains(fleetLabelDisplayNameContains)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetFleetLabelsResult> getFleetLabelsPlain(GetFleetLabelsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:Jms/getFleetLabels:getFleetLabels", TypeShape.of(GetFleetLabelsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides the list of Fleet Library Applications in Oracle Cloud Infrastructure Jms service.
@@ -5247,6 +5723,8 @@ public final class JmsFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var performanceTuningAnalysisWorkRequestId = config.get("performanceTuningAnalysisWorkRequestId").orElse(null);
      *         final var testFleetPerformanceTuningAnalysisResults = JmsFunctions.getFleetPerformanceTuningAnalysisResults(GetFleetPerformanceTuningAnalysisResultsArgs.builder()
      *             .fleetId(testFleet.get("id"))
      *             .applicationId(fleetPerformanceTuningAnalysisResultApplicationId)
@@ -5255,6 +5733,7 @@ public final class JmsFunctions {
      *             .managedInstanceId(fleetPerformanceTuningAnalysisResultManagedInstanceId)
      *             .timeEnd(fleetPerformanceTuningAnalysisResultTimeEnd)
      *             .timeStart(fleetPerformanceTuningAnalysisResultTimeStart)
+     *             .workRequestId(performanceTuningAnalysisWorkRequestId)
      *             .build());
      * 
      *     }
@@ -5295,6 +5774,8 @@ public final class JmsFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var performanceTuningAnalysisWorkRequestId = config.get("performanceTuningAnalysisWorkRequestId").orElse(null);
      *         final var testFleetPerformanceTuningAnalysisResults = JmsFunctions.getFleetPerformanceTuningAnalysisResults(GetFleetPerformanceTuningAnalysisResultsArgs.builder()
      *             .fleetId(testFleet.get("id"))
      *             .applicationId(fleetPerformanceTuningAnalysisResultApplicationId)
@@ -5303,6 +5784,7 @@ public final class JmsFunctions {
      *             .managedInstanceId(fleetPerformanceTuningAnalysisResultManagedInstanceId)
      *             .timeEnd(fleetPerformanceTuningAnalysisResultTimeEnd)
      *             .timeStart(fleetPerformanceTuningAnalysisResultTimeStart)
+     *             .workRequestId(performanceTuningAnalysisWorkRequestId)
      *             .build());
      * 
      *     }
@@ -5343,6 +5825,8 @@ public final class JmsFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var performanceTuningAnalysisWorkRequestId = config.get("performanceTuningAnalysisWorkRequestId").orElse(null);
      *         final var testFleetPerformanceTuningAnalysisResults = JmsFunctions.getFleetPerformanceTuningAnalysisResults(GetFleetPerformanceTuningAnalysisResultsArgs.builder()
      *             .fleetId(testFleet.get("id"))
      *             .applicationId(fleetPerformanceTuningAnalysisResultApplicationId)
@@ -5351,6 +5835,7 @@ public final class JmsFunctions {
      *             .managedInstanceId(fleetPerformanceTuningAnalysisResultManagedInstanceId)
      *             .timeEnd(fleetPerformanceTuningAnalysisResultTimeEnd)
      *             .timeStart(fleetPerformanceTuningAnalysisResultTimeStart)
+     *             .workRequestId(performanceTuningAnalysisWorkRequestId)
      *             .build());
      * 
      *     }
@@ -5391,6 +5876,8 @@ public final class JmsFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var performanceTuningAnalysisWorkRequestId = config.get("performanceTuningAnalysisWorkRequestId").orElse(null);
      *         final var testFleetPerformanceTuningAnalysisResults = JmsFunctions.getFleetPerformanceTuningAnalysisResults(GetFleetPerformanceTuningAnalysisResultsArgs.builder()
      *             .fleetId(testFleet.get("id"))
      *             .applicationId(fleetPerformanceTuningAnalysisResultApplicationId)
@@ -5399,6 +5886,7 @@ public final class JmsFunctions {
      *             .managedInstanceId(fleetPerformanceTuningAnalysisResultManagedInstanceId)
      *             .timeEnd(fleetPerformanceTuningAnalysisResultTimeEnd)
      *             .timeStart(fleetPerformanceTuningAnalysisResultTimeStart)
+     *             .workRequestId(performanceTuningAnalysisWorkRequestId)
      *             .build());
      * 
      *     }
@@ -5439,6 +5927,8 @@ public final class JmsFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var performanceTuningAnalysisWorkRequestId = config.get("performanceTuningAnalysisWorkRequestId").orElse(null);
      *         final var testFleetPerformanceTuningAnalysisResults = JmsFunctions.getFleetPerformanceTuningAnalysisResults(GetFleetPerformanceTuningAnalysisResultsArgs.builder()
      *             .fleetId(testFleet.get("id"))
      *             .applicationId(fleetPerformanceTuningAnalysisResultApplicationId)
@@ -5447,6 +5937,7 @@ public final class JmsFunctions {
      *             .managedInstanceId(fleetPerformanceTuningAnalysisResultManagedInstanceId)
      *             .timeEnd(fleetPerformanceTuningAnalysisResultTimeEnd)
      *             .timeStart(fleetPerformanceTuningAnalysisResultTimeStart)
+     *             .workRequestId(performanceTuningAnalysisWorkRequestId)
      *             .build());
      * 
      *     }

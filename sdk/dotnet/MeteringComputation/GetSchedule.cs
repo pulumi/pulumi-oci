@@ -140,9 +140,13 @@ namespace Pulumi.Oci.MeteringComputation
         /// </summary>
         public readonly ImmutableDictionary<string, string> FreeformTags;
         /// <summary>
-        /// The OCID representing a unique shedule.
+        /// The OCID representing a unique schedule.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// The OCID of the billing invoice associated with this schedule. Populated only for INVOICE_RECONCILIATION schedules with ONETIME recurrence.
+        /// </summary>
+        public readonly string InvoiceId;
         /// <summary>
         /// The unique name of the schedule created by the user.
         /// </summary>
@@ -152,20 +156,28 @@ namespace Pulumi.Oci.MeteringComputation
         /// </summary>
         public readonly string OutputFileFormat;
         /// <summary>
+        /// Optional output settings, scoped to the selected output file format.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetScheduleOutputOptionResult> OutputOptions;
+        /// <summary>
         /// The query properties.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetScheduleQueryPropertyResult> QueryProperties;
         /// <summary>
-        /// The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+        /// The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+        /// </summary>
+        public readonly string ReportType;
+        /// <summary>
+        /// The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetScheduleResultLocationResult> ResultLocations;
         /// <summary>
-        /// The saved report ID which can also be used to generate a query.
+        /// The identifier of the saved Cost Analysis report used by this schedule. Populated only for schedules created using a saved report.
         /// </summary>
         public readonly string SavedReportId;
         public readonly string ScheduleId;
         /// <summary>
-        /// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+        /// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
         /// </summary>
         public readonly string ScheduleRecurrences;
         /// <summary>
@@ -185,6 +197,10 @@ namespace Pulumi.Oci.MeteringComputation
         /// </summary>
         public readonly string TimeNextRun;
         /// <summary>
+        /// The date and time after which no new scheduled runs are created. Defaults to one year after timeScheduled when omitted.
+        /// </summary>
+        public readonly string TimeScheduleEnded;
+        /// <summary>
         /// The date and time of the first time job execution.
         /// </summary>
         public readonly string TimeScheduled;
@@ -201,11 +217,17 @@ namespace Pulumi.Oci.MeteringComputation
 
             string id,
 
+            string invoiceId,
+
             string name,
 
             string outputFileFormat,
 
+            ImmutableArray<Outputs.GetScheduleOutputOptionResult> outputOptions,
+
             ImmutableArray<Outputs.GetScheduleQueryPropertyResult> queryProperties,
+
+            string reportType,
 
             ImmutableArray<Outputs.GetScheduleResultLocationResult> resultLocations,
 
@@ -223,6 +245,8 @@ namespace Pulumi.Oci.MeteringComputation
 
             string timeNextRun,
 
+            string timeScheduleEnded,
+
             string timeScheduled)
         {
             CompartmentId = compartmentId;
@@ -230,9 +254,12 @@ namespace Pulumi.Oci.MeteringComputation
             Description = description;
             FreeformTags = freeformTags;
             Id = id;
+            InvoiceId = invoiceId;
             Name = name;
             OutputFileFormat = outputFileFormat;
+            OutputOptions = outputOptions;
             QueryProperties = queryProperties;
+            ReportType = reportType;
             ResultLocations = resultLocations;
             SavedReportId = savedReportId;
             ScheduleId = scheduleId;
@@ -241,6 +268,7 @@ namespace Pulumi.Oci.MeteringComputation
             SystemTags = systemTags;
             TimeCreated = timeCreated;
             TimeNextRun = timeNextRun;
+            TimeScheduleEnded = timeScheduleEnded;
             TimeScheduled = timeScheduled;
         }
     }

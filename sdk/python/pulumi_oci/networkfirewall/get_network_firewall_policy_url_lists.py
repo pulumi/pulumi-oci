@@ -28,7 +28,7 @@ class GetNetworkFirewallPolicyUrlListsResult:
     """
     A collection of values returned by getNetworkFirewallPolicyUrlLists.
     """
-    def __init__(__self__, display_name=None, filters=None, id=None, network_firewall_policy_id=None, url_list_summary_collections=None):
+    def __init__(__self__, display_name=None, filters=None, id=None, network_firewall_policy_id=None, url_list_summary_collections=None, url_list_type=None):
         if display_name and not isinstance(display_name, str):
             raise TypeError("Expected argument 'display_name' to be a str")
         pulumi.set(__self__, "display_name", display_name)
@@ -44,6 +44,9 @@ class GetNetworkFirewallPolicyUrlListsResult:
         if url_list_summary_collections and not isinstance(url_list_summary_collections, list):
             raise TypeError("Expected argument 'url_list_summary_collections' to be a list")
         pulumi.set(__self__, "url_list_summary_collections", url_list_summary_collections)
+        if url_list_type and not isinstance(url_list_type, str):
+            raise TypeError("Expected argument 'url_list_type' to be a str")
+        pulumi.set(__self__, "url_list_type", url_list_type)
 
     @_builtins.property
     @pulumi.getter(name="displayName")
@@ -76,6 +79,11 @@ class GetNetworkFirewallPolicyUrlListsResult:
         """
         return pulumi.get(self, "url_list_summary_collections")
 
+    @_builtins.property
+    @pulumi.getter(name="urlListType")
+    def url_list_type(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "url_list_type")
+
 
 class AwaitableGetNetworkFirewallPolicyUrlListsResult(GetNetworkFirewallPolicyUrlListsResult):
     # pylint: disable=using-constant-test
@@ -87,17 +95,27 @@ class AwaitableGetNetworkFirewallPolicyUrlListsResult(GetNetworkFirewallPolicyUr
             filters=self.filters,
             id=self.id,
             network_firewall_policy_id=self.network_firewall_policy_id,
-            url_list_summary_collections=self.url_list_summary_collections)
+            url_list_summary_collections=self.url_list_summary_collections,
+            url_list_type=self.url_list_type)
 
 
 def get_network_firewall_policy_url_lists(display_name: Optional[_builtins.str] = None,
                                           filters: Optional[Sequence[Union['GetNetworkFirewallPolicyUrlListsFilterArgs', 'GetNetworkFirewallPolicyUrlListsFilterArgsDict', 'outputs.GetNetworkFirewallPolicyUrlListsFilterResult']]] = None,
                                           network_firewall_policy_id: Optional[_builtins.str] = None,
+                                          url_list_type: Optional[_builtins.str] = None,
                                           opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetNetworkFirewallPolicyUrlListsResult:
     """
     This data source provides the list of Network Firewall Policy Url Lists in Oracle Cloud Infrastructure Network Firewall service.
 
     Returns a list of URL lists for the Network Firewall Policy.
+    Omitting urlListType is identical to CUSTOM: existing response fields, custom-list counts, filtering and pagination behavior are unchanged.
+    Set urlListType to PREDEFINED to return active predefined URL categories instead of customer-managed lists.
+    Predefined entries are read-only catalog entries, not policy-owned URL lists, and do not consume URL list quotas.
+    For PREDEFINED, displayName matches a category name exactly (2 to 128 characters), and sortBy supports only displayName.
+    Category names are dynamic and are not represented by a fixed public API enum.
+    PREDEFINED page tokens must be used with the same list type, filters and sort order that produced them.
+    This discovery mode does not change rule or profile references: predefined category names continue to use PRE_DEFINED_CATEGORY in profile actions.
+    Create, get-by-name, update, delete and bulk URL List operations continue to operate on custom URL lists only.
 
     ## Example Usage
 
@@ -106,17 +124,20 @@ def get_network_firewall_policy_url_lists(display_name: Optional[_builtins.str] 
     import pulumi_oci as oci
 
     test_network_firewall_policy_url_lists = oci.networkfirewall.get_network_firewall_policy_url_lists(network_firewall_policy_id=test_network_firewall_policy["id"],
-        display_name=network_firewall_policy_url_list_display_name)
+        display_name=network_firewall_policy_url_list_display_name,
+        url_list_type=network_firewall_policy_url_list_url_list_type)
     ```
 
 
     :param _builtins.str display_name: A filter to return only resources that match the entire display name given.
     :param _builtins.str network_firewall_policy_id: Unique Network Firewall Policy identifier
+    :param _builtins.str url_list_type: The type of entries to return. CUSTOM returns customer-managed URL lists in the policy. PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy. Omitting this parameter retains the existing custom URL list behavior.
     """
     __args__ = dict()
     __args__['displayName'] = display_name
     __args__['filters'] = filters
     __args__['networkFirewallPolicyId'] = network_firewall_policy_id
+    __args__['urlListType'] = url_list_type
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('oci:NetworkFirewall/getNetworkFirewallPolicyUrlLists:getNetworkFirewallPolicyUrlLists', __args__, opts=opts, typ=GetNetworkFirewallPolicyUrlListsResult).value
 
@@ -125,15 +146,25 @@ def get_network_firewall_policy_url_lists(display_name: Optional[_builtins.str] 
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         network_firewall_policy_id=pulumi.get(__ret__, 'network_firewall_policy_id'),
-        url_list_summary_collections=pulumi.get(__ret__, 'url_list_summary_collections'))
+        url_list_summary_collections=pulumi.get(__ret__, 'url_list_summary_collections'),
+        url_list_type=pulumi.get(__ret__, 'url_list_type'))
 def get_network_firewall_policy_url_lists_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNetworkFirewallPolicyUrlListsFilterArgs', 'GetNetworkFirewallPolicyUrlListsFilterArgsDict', 'outputs.GetNetworkFirewallPolicyUrlListsFilterResult']]]]] = None,
                                                  network_firewall_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 url_list_type: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkFirewallPolicyUrlListsResult]:
     """
     This data source provides the list of Network Firewall Policy Url Lists in Oracle Cloud Infrastructure Network Firewall service.
 
     Returns a list of URL lists for the Network Firewall Policy.
+    Omitting urlListType is identical to CUSTOM: existing response fields, custom-list counts, filtering and pagination behavior are unchanged.
+    Set urlListType to PREDEFINED to return active predefined URL categories instead of customer-managed lists.
+    Predefined entries are read-only catalog entries, not policy-owned URL lists, and do not consume URL list quotas.
+    For PREDEFINED, displayName matches a category name exactly (2 to 128 characters), and sortBy supports only displayName.
+    Category names are dynamic and are not represented by a fixed public API enum.
+    PREDEFINED page tokens must be used with the same list type, filters and sort order that produced them.
+    This discovery mode does not change rule or profile references: predefined category names continue to use PRE_DEFINED_CATEGORY in profile actions.
+    Create, get-by-name, update, delete and bulk URL List operations continue to operate on custom URL lists only.
 
     ## Example Usage
 
@@ -142,17 +173,20 @@ def get_network_firewall_policy_url_lists_output(display_name: pulumi.Input[Opti
     import pulumi_oci as oci
 
     test_network_firewall_policy_url_lists = oci.networkfirewall.get_network_firewall_policy_url_lists(network_firewall_policy_id=test_network_firewall_policy["id"],
-        display_name=network_firewall_policy_url_list_display_name)
+        display_name=network_firewall_policy_url_list_display_name,
+        url_list_type=network_firewall_policy_url_list_url_list_type)
     ```
 
 
     :param _builtins.str display_name: A filter to return only resources that match the entire display name given.
     :param _builtins.str network_firewall_policy_id: Unique Network Firewall Policy identifier
+    :param _builtins.str url_list_type: The type of entries to return. CUSTOM returns customer-managed URL lists in the policy. PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy. Omitting this parameter retains the existing custom URL list behavior.
     """
     __args__ = dict()
     __args__['displayName'] = display_name
     __args__['filters'] = filters
     __args__['networkFirewallPolicyId'] = network_firewall_policy_id
+    __args__['urlListType'] = url_list_type
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('oci:NetworkFirewall/getNetworkFirewallPolicyUrlLists:getNetworkFirewallPolicyUrlLists', __args__, opts=opts, typ=GetNetworkFirewallPolicyUrlListsResult)
     return __ret__.apply(lambda __response__: GetNetworkFirewallPolicyUrlListsResult(
@@ -160,4 +194,5 @@ def get_network_firewall_policy_url_lists_output(display_name: pulumi.Input[Opti
         filters=pulumi.get(__response__, 'filters'),
         id=pulumi.get(__response__, 'id'),
         network_firewall_policy_id=pulumi.get(__response__, 'network_firewall_policy_id'),
-        url_list_summary_collections=pulumi.get(__response__, 'url_list_summary_collections')))
+        url_list_summary_collections=pulumi.get(__response__, 'url_list_summary_collections'),
+        url_list_type=pulumi.get(__response__, 'url_list_type')))

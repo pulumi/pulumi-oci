@@ -96,31 +96,31 @@ export class Fleet extends pulumi.CustomResource {
     }
 
     /**
-     * The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     declare public /*out*/ readonly approximateApplicationCount: pulumi.Output<number>;
     /**
-     * The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     declare public /*out*/ readonly approximateInstallationCount: pulumi.Output<number>;
     /**
-     * The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     declare public /*out*/ readonly approximateJavaServerCount: pulumi.Output<number>;
     /**
-     * The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     declare public /*out*/ readonly approximateJreCount: pulumi.Output<number>;
     /**
-     * The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     declare public /*out*/ readonly approximateLibraryCount: pulumi.Output<number>;
     /**
-     * The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     declare public /*out*/ readonly approximateLibraryVulnerabilityCount: pulumi.Output<number>;
     /**
-     * The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     declare public /*out*/ readonly approximateManagedInstanceCount: pulumi.Output<number>;
     /**
@@ -152,7 +152,7 @@ export class Fleet extends pulumi.CustomResource {
      */
     declare public readonly isAdvancedFeaturesEnabled: pulumi.Output<boolean>;
     /**
-     * Whether or not export setting is enabled in this Fleet.
+     * Deprecated Whether or not export setting is enabled in this Fleet.
      */
     declare public /*out*/ readonly isExportSettingEnabled: pulumi.Output<boolean>;
     /**
@@ -245,31 +245,31 @@ export class Fleet extends pulumi.CustomResource {
  */
 export interface FleetState {
     /**
-     * The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     approximateApplicationCount?: pulumi.Input<number | undefined>;
     /**
-     * The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     approximateInstallationCount?: pulumi.Input<number | undefined>;
     /**
-     * The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     approximateJavaServerCount?: pulumi.Input<number | undefined>;
     /**
-     * The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     approximateJreCount?: pulumi.Input<number | undefined>;
     /**
-     * The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     approximateLibraryCount?: pulumi.Input<number | undefined>;
     /**
-     * The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     approximateLibraryVulnerabilityCount?: pulumi.Input<number | undefined>;
     /**
-     * The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+     * The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
      */
     approximateManagedInstanceCount?: pulumi.Input<number | undefined>;
     /**
@@ -301,7 +301,7 @@ export interface FleetState {
      */
     isAdvancedFeaturesEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether or not export setting is enabled in this Fleet.
+     * Deprecated Whether or not export setting is enabled in this Fleet.
      */
     isExportSettingEnabled?: pulumi.Input<boolean | undefined>;
     /**

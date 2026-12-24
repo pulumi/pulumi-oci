@@ -124,7 +124,7 @@ namespace Pulumi.Oci.Queue
     public sealed class GetQueueResult
     {
         /// <summary>
-        /// The list of capabilities enabled on the queue
+        /// The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetQueueCapabilityResult> Capabilities;
         /// <summary>
@@ -152,6 +152,10 @@ namespace Pulumi.Oci.Queue
         /// </summary>
         public readonly string DisplayName;
         /// <summary>
+        /// FIFO-specific configuration selected at creation and immutable after creation. This field is only applicable when `queueType` is `FIFO`.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetQueueFifoConfigResult> FifoConfigs;
+        /// <summary>
         /// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
         /// </summary>
         public readonly ImmutableDictionary<string, string> FreeformTags;
@@ -170,6 +174,10 @@ namespace Pulumi.Oci.Queue
         public readonly int PurgeTrigger;
         public readonly string PurgeType;
         public readonly string QueueId;
+        /// <summary>
+        /// The queue type. Queue type is immutable after creation.
+        /// </summary>
+        public readonly string QueueType;
         /// <summary>
         /// The retention period of the messages in the queue, in seconds.
         /// </summary>
@@ -215,6 +223,8 @@ namespace Pulumi.Oci.Queue
 
             string displayName,
 
+            ImmutableArray<Outputs.GetQueueFifoConfigResult> fifoConfigs,
+
             ImmutableDictionary<string, string> freeformTags,
 
             string id,
@@ -228,6 +238,8 @@ namespace Pulumi.Oci.Queue
             string purgeType,
 
             string queueId,
+
+            string queueType,
 
             int retentionInSeconds,
 
@@ -250,6 +262,7 @@ namespace Pulumi.Oci.Queue
             DeadLetterQueueDeliveryCount = deadLetterQueueDeliveryCount;
             DefinedTags = definedTags;
             DisplayName = displayName;
+            FifoConfigs = fifoConfigs;
             FreeformTags = freeformTags;
             Id = id;
             LifecycleDetails = lifecycleDetails;
@@ -257,6 +270,7 @@ namespace Pulumi.Oci.Queue
             PurgeTrigger = purgeTrigger;
             PurgeType = purgeType;
             QueueId = queueId;
+            QueueType = queueType;
             RetentionInSeconds = retentionInSeconds;
             State = state;
             SystemTags = systemTags;

@@ -13,9 +13,6 @@ namespace Pulumi.Oci.Oci.Outputs
     [OutputType]
     public sealed class DifStackGgcTarget
     {
-        /// <summary>
-        /// Action to be done over the user. Allowed values are "CREATE" or "UPDATE".
-        /// </summary>
         public readonly string Action;
         /// <summary>
         /// Boolean value that determines target operations should start or not.

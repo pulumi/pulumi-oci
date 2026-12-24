@@ -145,6 +145,9 @@ __all__ = [
     'NotebookSessionNotebookSessionConfigDetailsNotebookSessionShapeConfigDetails',
     'NotebookSessionNotebookSessionConfigurationDetails',
     'NotebookSessionNotebookSessionConfigurationDetailsNotebookSessionShapeConfigDetails',
+    'NotebookSessionNotebookSessionIngressConfigDetails',
+    'NotebookSessionNotebookSessionIngressConfigDetailsPortMapping',
+    'NotebookSessionNotebookSessionIngressConfigDetailsSshUser',
     'NotebookSessionNotebookSessionRuntimeConfigDetails',
     'NotebookSessionNotebookSessionRuntimeConfigDetailsNotebookSessionGitConfigDetails',
     'NotebookSessionNotebookSessionRuntimeConfigDetailsNotebookSessionGitConfigDetailsNotebookSessionGitRepoConfigCollection',
@@ -508,6 +511,9 @@ __all__ = [
     'GetNotebookSessionNotebookSessionConfigDetailNotebookSessionShapeConfigDetailResult',
     'GetNotebookSessionNotebookSessionConfigurationDetailResult',
     'GetNotebookSessionNotebookSessionConfigurationDetailNotebookSessionShapeConfigDetailResult',
+    'GetNotebookSessionNotebookSessionIngressConfigDetailResult',
+    'GetNotebookSessionNotebookSessionIngressConfigDetailPortMappingResult',
+    'GetNotebookSessionNotebookSessionIngressConfigDetailSshUserResult',
     'GetNotebookSessionNotebookSessionRuntimeConfigDetailResult',
     'GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailResult',
     'GetNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionResult',
@@ -520,6 +526,9 @@ __all__ = [
     'GetNotebookSessionsNotebookSessionNotebookSessionConfigDetailNotebookSessionShapeConfigDetailResult',
     'GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailResult',
     'GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailNotebookSessionShapeConfigDetailResult',
+    'GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailResult',
+    'GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingResult',
+    'GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserResult',
     'GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailResult',
     'GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailResult',
     'GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailNotebookSessionGitConfigDetailNotebookSessionGitRepoConfigCollectionResult',
@@ -10384,6 +10393,128 @@ class NotebookSessionNotebookSessionConfigurationDetailsNotebookSessionShapeConf
         (Updatable) The total number of OCPUs available to the notebook session instance.
         """
         return pulumi.get(self, "ocpus")
+
+
+@pulumi.output_type
+class NotebookSessionNotebookSessionIngressConfigDetails(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "portMappings":
+            suggest = "port_mappings"
+        elif key == "sshUsers":
+            suggest = "ssh_users"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NotebookSessionNotebookSessionIngressConfigDetails. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NotebookSessionNotebookSessionIngressConfigDetails.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NotebookSessionNotebookSessionIngressConfigDetails.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 port_mappings: Optional[Sequence['outputs.NotebookSessionNotebookSessionIngressConfigDetailsPortMapping']] = None,
+                 ssh_users: Optional[Sequence['outputs.NotebookSessionNotebookSessionIngressConfigDetailsSshUser']] = None):
+        """
+        :param Sequence['NotebookSessionNotebookSessionIngressConfigDetailsPortMappingArgs'] port_mappings: (Updatable) This is a collection of port mapping pairs, where the route represents a URI path prefix, and the port specifies the corresponding port. For example, a PortMapping entity like, { "route": "/exampleRoute", "port": 9999 }  If a customer attempts to access /exampleRoute/{xyz}, the traffic will be routed to port 9999, equivalent to request host:9999/{xyz}. Constraints: Key: Must be a valid URI path and cannot exceed 128 characters in length. Value: Must be within the valid port range. Maximum accepted key-value pairs is 5.
+        :param Sequence['NotebookSessionNotebookSessionIngressConfigDetailsSshUserArgs'] ssh_users: (Updatable) This is a list of SSH users allowed to access the Notebook session. Each entry includes the user's OCID and their full public key in OpenSSH format. For example, an object like, { "userId": "ocid1.user.oc1..exampleuniqueID", "pubKey": "ssh-rsa AAAAB3NzaC1yc2EA...== user"}  Constraints:
+               * userId: Must be a string of a valid user ocid.
+               * pubKey : Must be a full public key in OpenSSH format
+               * userTenancy: Optional value supplied if the user belongs to a tenancy other than the notebook. Must be a string of a valid tenancy ocid.
+               * Maximum accepted entities is 10.
+        """
+        if port_mappings is not None:
+            pulumi.set(__self__, "port_mappings", port_mappings)
+        if ssh_users is not None:
+            pulumi.set(__self__, "ssh_users", ssh_users)
+
+    @_builtins.property
+    @pulumi.getter(name="portMappings")
+    def port_mappings(self) -> Optional[Sequence['outputs.NotebookSessionNotebookSessionIngressConfigDetailsPortMapping']]:
+        """
+        (Updatable) This is a collection of port mapping pairs, where the route represents a URI path prefix, and the port specifies the corresponding port. For example, a PortMapping entity like, { "route": "/exampleRoute", "port": 9999 }  If a customer attempts to access /exampleRoute/{xyz}, the traffic will be routed to port 9999, equivalent to request host:9999/{xyz}. Constraints: Key: Must be a valid URI path and cannot exceed 128 characters in length. Value: Must be within the valid port range. Maximum accepted key-value pairs is 5.
+        """
+        return pulumi.get(self, "port_mappings")
+
+    @_builtins.property
+    @pulumi.getter(name="sshUsers")
+    def ssh_users(self) -> Optional[Sequence['outputs.NotebookSessionNotebookSessionIngressConfigDetailsSshUser']]:
+        """
+        (Updatable) This is a list of SSH users allowed to access the Notebook session. Each entry includes the user's OCID and their full public key in OpenSSH format. For example, an object like, { "userId": "ocid1.user.oc1..exampleuniqueID", "pubKey": "ssh-rsa AAAAB3NzaC1yc2EA...== user"}  Constraints:
+        * userId: Must be a string of a valid user ocid.
+        * pubKey : Must be a full public key in OpenSSH format
+        * userTenancy: Optional value supplied if the user belongs to a tenancy other than the notebook. Must be a string of a valid tenancy ocid.
+        * Maximum accepted entities is 10.
+        """
+        return pulumi.get(self, "ssh_users")
+
+
+@pulumi.output_type
+class NotebookSessionNotebookSessionIngressConfigDetailsPortMapping(dict):
+    def __init__(__self__, *,
+                 port: _builtins.int,
+                 route: _builtins.str):
+        """
+        :param _builtins.int port: (Updatable) Port to be exposed on the Notebook container. Should be an integer value between 1024-65535.
+        :param _builtins.str route: (Updatable) The URI path prefix. Must be a valid URI path and cannot exceed 128 characters in length.
+        """
+        pulumi.set(__self__, "port", port)
+        pulumi.set(__self__, "route", route)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.int:
+        """
+        (Updatable) Port to be exposed on the Notebook container. Should be an integer value between 1024-65535.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def route(self) -> _builtins.str:
+        """
+        (Updatable) The URI path prefix. Must be a valid URI path and cannot exceed 128 characters in length.
+        """
+        return pulumi.get(self, "route")
+
+
+@pulumi.output_type
+class NotebookSessionNotebookSessionIngressConfigDetailsSshUser(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "pubKey":
+            suggest = "pub_key"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NotebookSessionNotebookSessionIngressConfigDetailsSshUser. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NotebookSessionNotebookSessionIngressConfigDetailsSshUser.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NotebookSessionNotebookSessionIngressConfigDetailsSshUser.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 pub_key: _builtins.str):
+        """
+        :param _builtins.str pub_key: (Updatable) The full public key associated with the user. Must be a full public key in OpenSSH format
+        """
+        pulumi.set(__self__, "pub_key", pub_key)
+
+    @_builtins.property
+    @pulumi.getter(name="pubKey")
+    def pub_key(self) -> _builtins.str:
+        """
+        (Updatable) The full public key associated with the user. Must be a full public key in OpenSSH format
+        """
+        return pulumi.get(self, "pub_key")
 
 
 @pulumi.output_type
@@ -32841,6 +32972,90 @@ class GetNotebookSessionNotebookSessionConfigurationDetailNotebookSessionShapeCo
 
 
 @pulumi.output_type
+class GetNotebookSessionNotebookSessionIngressConfigDetailResult(dict):
+    def __init__(__self__, *,
+                 port_mappings: Sequence['outputs.GetNotebookSessionNotebookSessionIngressConfigDetailPortMappingResult'],
+                 ssh_users: Sequence['outputs.GetNotebookSessionNotebookSessionIngressConfigDetailSshUserResult']):
+        """
+        :param Sequence['GetNotebookSessionNotebookSessionIngressConfigDetailPortMappingArgs'] port_mappings: This is a collection of port mapping pairs, where the route represents a URI path prefix, and the port specifies the corresponding port. For example, a PortMapping entity like, { "route": "/exampleRoute", "port": 9999 }  If a customer attempts to access /exampleRoute/{xyz}, the traffic will be routed to port 9999, equivalent to request host:9999/{xyz}. Constraints: Key: Must be a valid URI path and cannot exceed 128 characters in length. Value: Must be within the valid port range. Maximum accepted key-value pairs is 5.
+        :param Sequence['GetNotebookSessionNotebookSessionIngressConfigDetailSshUserArgs'] ssh_users: This is a list of SSH users allowed to access the Notebook session. Each entry includes the user's OCID and their full public key in OpenSSH format. For example, an object like, { "userId": "ocid1.user.oc1..exampleuniqueID", "pubKey": "ssh-rsa AAAAB3NzaC1yc2EA...== user"}  Constraints:
+               * userId: Must be a string of a valid user ocid.
+               * pubKey : Must be a full public key in OpenSSH format
+               * userTenancy: Optional value supplied if the user belongs to a tenancy other than the notebook. Must be a string of a valid tenancy ocid.
+               * Maximum accepted entities is 10.
+        """
+        pulumi.set(__self__, "port_mappings", port_mappings)
+        pulumi.set(__self__, "ssh_users", ssh_users)
+
+    @_builtins.property
+    @pulumi.getter(name="portMappings")
+    def port_mappings(self) -> Sequence['outputs.GetNotebookSessionNotebookSessionIngressConfigDetailPortMappingResult']:
+        """
+        This is a collection of port mapping pairs, where the route represents a URI path prefix, and the port specifies the corresponding port. For example, a PortMapping entity like, { "route": "/exampleRoute", "port": 9999 }  If a customer attempts to access /exampleRoute/{xyz}, the traffic will be routed to port 9999, equivalent to request host:9999/{xyz}. Constraints: Key: Must be a valid URI path and cannot exceed 128 characters in length. Value: Must be within the valid port range. Maximum accepted key-value pairs is 5.
+        """
+        return pulumi.get(self, "port_mappings")
+
+    @_builtins.property
+    @pulumi.getter(name="sshUsers")
+    def ssh_users(self) -> Sequence['outputs.GetNotebookSessionNotebookSessionIngressConfigDetailSshUserResult']:
+        """
+        This is a list of SSH users allowed to access the Notebook session. Each entry includes the user's OCID and their full public key in OpenSSH format. For example, an object like, { "userId": "ocid1.user.oc1..exampleuniqueID", "pubKey": "ssh-rsa AAAAB3NzaC1yc2EA...== user"}  Constraints:
+        * userId: Must be a string of a valid user ocid.
+        * pubKey : Must be a full public key in OpenSSH format
+        * userTenancy: Optional value supplied if the user belongs to a tenancy other than the notebook. Must be a string of a valid tenancy ocid.
+        * Maximum accepted entities is 10.
+        """
+        return pulumi.get(self, "ssh_users")
+
+
+@pulumi.output_type
+class GetNotebookSessionNotebookSessionIngressConfigDetailPortMappingResult(dict):
+    def __init__(__self__, *,
+                 port: _builtins.int,
+                 route: _builtins.str):
+        """
+        :param _builtins.int port: Port to be exposed on the Notebook container. Should be an integer value between 1024-65535.
+        :param _builtins.str route: The URI path prefix. Must be a valid URI path and cannot exceed 128 characters in length.
+        """
+        pulumi.set(__self__, "port", port)
+        pulumi.set(__self__, "route", route)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.int:
+        """
+        Port to be exposed on the Notebook container. Should be an integer value between 1024-65535.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def route(self) -> _builtins.str:
+        """
+        The URI path prefix. Must be a valid URI path and cannot exceed 128 characters in length.
+        """
+        return pulumi.get(self, "route")
+
+
+@pulumi.output_type
+class GetNotebookSessionNotebookSessionIngressConfigDetailSshUserResult(dict):
+    def __init__(__self__, *,
+                 pub_key: _builtins.str):
+        """
+        :param _builtins.str pub_key: The full public key associated with the user. Must be a full public key in OpenSSH format
+        """
+        pulumi.set(__self__, "pub_key", pub_key)
+
+    @_builtins.property
+    @pulumi.getter(name="pubKey")
+    def pub_key(self) -> _builtins.str:
+        """
+        The full public key associated with the user. Must be a full public key in OpenSSH format
+        """
+        return pulumi.get(self, "pub_key")
+
+
+@pulumi.output_type
 class GetNotebookSessionNotebookSessionRuntimeConfigDetailResult(dict):
     def __init__(__self__, *,
                  custom_environment_variables: Mapping[str, _builtins.str],
@@ -33123,6 +33338,7 @@ class GetNotebookSessionsNotebookSessionResult(dict):
                  lifecycle_details: _builtins.str,
                  notebook_session_config_details: Sequence['outputs.GetNotebookSessionsNotebookSessionNotebookSessionConfigDetailResult'],
                  notebook_session_configuration_details: Sequence['outputs.GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailResult'],
+                 notebook_session_ingress_config_details: Sequence['outputs.GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailResult'],
                  notebook_session_runtime_config_details: Sequence['outputs.GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailResult'],
                  notebook_session_storage_mount_configuration_details_lists: Sequence['outputs.GetNotebookSessionsNotebookSessionNotebookSessionStorageMountConfigurationDetailsListResult'],
                  notebook_session_url: _builtins.str,
@@ -33139,6 +33355,7 @@ class GetNotebookSessionsNotebookSessionResult(dict):
         :param _builtins.str lifecycle_details: Details about the state of the notebook session.
         :param Sequence['GetNotebookSessionsNotebookSessionNotebookSessionConfigDetailArgs'] notebook_session_config_details: Details for the notebook session configuration.
         :param Sequence['GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailArgs'] notebook_session_configuration_details: Details for the notebook session configuration.
+        :param Sequence['GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailArgs'] notebook_session_ingress_config_details: Notebook Session Ingress configuration details.
         :param Sequence['GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailArgs'] notebook_session_runtime_config_details: Notebook Session runtime configuration details.
         :param Sequence['GetNotebookSessionsNotebookSessionNotebookSessionStorageMountConfigurationDetailsListArgs'] notebook_session_storage_mount_configuration_details_lists: Collection of NotebookSessionStorageMountConfigurationDetails.
         :param _builtins.str notebook_session_url: The URL to interact with the notebook session.
@@ -33155,6 +33372,7 @@ class GetNotebookSessionsNotebookSessionResult(dict):
         pulumi.set(__self__, "lifecycle_details", lifecycle_details)
         pulumi.set(__self__, "notebook_session_config_details", notebook_session_config_details)
         pulumi.set(__self__, "notebook_session_configuration_details", notebook_session_configuration_details)
+        pulumi.set(__self__, "notebook_session_ingress_config_details", notebook_session_ingress_config_details)
         pulumi.set(__self__, "notebook_session_runtime_config_details", notebook_session_runtime_config_details)
         pulumi.set(__self__, "notebook_session_storage_mount_configuration_details_lists", notebook_session_storage_mount_configuration_details_lists)
         pulumi.set(__self__, "notebook_session_url", notebook_session_url)
@@ -33233,6 +33451,14 @@ class GetNotebookSessionsNotebookSessionResult(dict):
         Details for the notebook session configuration.
         """
         return pulumi.get(self, "notebook_session_configuration_details")
+
+    @_builtins.property
+    @pulumi.getter(name="notebookSessionIngressConfigDetails")
+    def notebook_session_ingress_config_details(self) -> Sequence['outputs.GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailResult']:
+        """
+        Notebook Session Ingress configuration details.
+        """
+        return pulumi.get(self, "notebook_session_ingress_config_details")
 
     @_builtins.property
     @pulumi.getter(name="notebookSessionRuntimeConfigDetails")
@@ -33507,6 +33733,90 @@ class GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailNotebo
         The total number of OCPUs available to the notebook session instance.
         """
         return pulumi.get(self, "ocpus")
+
+
+@pulumi.output_type
+class GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailResult(dict):
+    def __init__(__self__, *,
+                 port_mappings: Sequence['outputs.GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingResult'],
+                 ssh_users: Sequence['outputs.GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserResult']):
+        """
+        :param Sequence['GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingArgs'] port_mappings: This is a collection of port mapping pairs, where the route represents a URI path prefix, and the port specifies the corresponding port. For example, a PortMapping entity like, { "route": "/exampleRoute", "port": 9999 }  If a customer attempts to access /exampleRoute/{xyz}, the traffic will be routed to port 9999, equivalent to request host:9999/{xyz}. Constraints: Key: Must be a valid URI path and cannot exceed 128 characters in length. Value: Must be within the valid port range. Maximum accepted key-value pairs is 5.
+        :param Sequence['GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserArgs'] ssh_users: This is a list of SSH users allowed to access the Notebook session. Each entry includes the user's OCID and their full public key in OpenSSH format. For example, an object like, { "userId": "ocid1.user.oc1..exampleuniqueID", "pubKey": "ssh-rsa AAAAB3NzaC1yc2EA...== user"}  Constraints:
+               * userId: Must be a string of a valid user ocid.
+               * pubKey : Must be a full public key in OpenSSH format
+               * userTenancy: Optional value supplied if the user belongs to a tenancy other than the notebook. Must be a string of a valid tenancy ocid.
+               * Maximum accepted entities is 10.
+        """
+        pulumi.set(__self__, "port_mappings", port_mappings)
+        pulumi.set(__self__, "ssh_users", ssh_users)
+
+    @_builtins.property
+    @pulumi.getter(name="portMappings")
+    def port_mappings(self) -> Sequence['outputs.GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingResult']:
+        """
+        This is a collection of port mapping pairs, where the route represents a URI path prefix, and the port specifies the corresponding port. For example, a PortMapping entity like, { "route": "/exampleRoute", "port": 9999 }  If a customer attempts to access /exampleRoute/{xyz}, the traffic will be routed to port 9999, equivalent to request host:9999/{xyz}. Constraints: Key: Must be a valid URI path and cannot exceed 128 characters in length. Value: Must be within the valid port range. Maximum accepted key-value pairs is 5.
+        """
+        return pulumi.get(self, "port_mappings")
+
+    @_builtins.property
+    @pulumi.getter(name="sshUsers")
+    def ssh_users(self) -> Sequence['outputs.GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserResult']:
+        """
+        This is a list of SSH users allowed to access the Notebook session. Each entry includes the user's OCID and their full public key in OpenSSH format. For example, an object like, { "userId": "ocid1.user.oc1..exampleuniqueID", "pubKey": "ssh-rsa AAAAB3NzaC1yc2EA...== user"}  Constraints:
+        * userId: Must be a string of a valid user ocid.
+        * pubKey : Must be a full public key in OpenSSH format
+        * userTenancy: Optional value supplied if the user belongs to a tenancy other than the notebook. Must be a string of a valid tenancy ocid.
+        * Maximum accepted entities is 10.
+        """
+        return pulumi.get(self, "ssh_users")
+
+
+@pulumi.output_type
+class GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailPortMappingResult(dict):
+    def __init__(__self__, *,
+                 port: _builtins.int,
+                 route: _builtins.str):
+        """
+        :param _builtins.int port: Port to be exposed on the Notebook container. Should be an integer value between 1024-65535.
+        :param _builtins.str route: The URI path prefix. Must be a valid URI path and cannot exceed 128 characters in length.
+        """
+        pulumi.set(__self__, "port", port)
+        pulumi.set(__self__, "route", route)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.int:
+        """
+        Port to be exposed on the Notebook container. Should be an integer value between 1024-65535.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def route(self) -> _builtins.str:
+        """
+        The URI path prefix. Must be a valid URI path and cannot exceed 128 characters in length.
+        """
+        return pulumi.get(self, "route")
+
+
+@pulumi.output_type
+class GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailSshUserResult(dict):
+    def __init__(__self__, *,
+                 pub_key: _builtins.str):
+        """
+        :param _builtins.str pub_key: The full public key associated with the user. Must be a full public key in OpenSSH format
+        """
+        pulumi.set(__self__, "pub_key", pub_key)
+
+    @_builtins.property
+    @pulumi.getter(name="pubKey")
+    def pub_key(self) -> _builtins.str:
+        """
+        The full public key associated with the user. Must be a full public key in OpenSSH format
+        """
+        return pulumi.get(self, "pub_key")
 
 
 @pulumi.output_type

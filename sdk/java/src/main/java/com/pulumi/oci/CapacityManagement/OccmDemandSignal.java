@@ -85,6 +85,20 @@ public class OccmDemandSignal extends com.pulumi.resources.CustomResource {
         return this.compartmentId;
     }
     /**
+     * The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+     * 
+     */
+    @Export(name="creationSource", refs={String.class}, tree="[0]")
+    private Output<String> creationSource;
+
+    /**
+     * @return The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+     * 
+     */
+    public Output<String> creationSource() {
+        return this.creationSource;
+    }
+    /**
      * (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{&#34;foo-namespace.bar-key&#34;: &#34;value&#34;}`
      * 
      */
@@ -159,6 +173,20 @@ public class OccmDemandSignal extends com.pulumi.resources.CustomResource {
      */
     public Output<String> lifecycleDetails() {
         return this.lifecycleDetails;
+    }
+    /**
+     * Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+     * 
+     */
+    @Export(name="serialNumber", refs={String.class}, tree="[0]")
+    private Output<String> serialNumber;
+
+    /**
+     * @return Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+     * 
+     */
+    public Output<String> serialNumber() {
+        return this.serialNumber;
     }
     /**
      * The current lifecycle state of the resource.

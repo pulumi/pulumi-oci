@@ -14,22 +14,41 @@ namespace Pulumi.Oci.Oci.Outputs
     public sealed class GetDifStacksStackCollectionItemAidataplatformResult
     {
         /// <summary>
+        /// Lakehouse Configuration for enabling AI features in AIDP instance.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemAidataplatformAlhConfigurationResult> AlhConfigurations;
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemAidataplatformCatalogResult> Catalogs;
+        /// <summary>
         /// A default workspace will be created with this name.
         /// </summary>
         public readonly string DefaultWorkspaceName;
         /// <summary>
-        /// ID for the service instance.
+        /// Logical identifier of the PostgreSql DB System within the stack.
         /// </summary>
         public readonly string InstanceId;
+        public readonly string ManifestObjectStoragePath;
+        public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemAidataplatformWorkspaceResult> Workspaces;
 
         [OutputConstructor]
         private GetDifStacksStackCollectionItemAidataplatformResult(
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemAidataplatformAlhConfigurationResult> alhConfigurations,
+
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemAidataplatformCatalogResult> catalogs,
+
             string defaultWorkspaceName,
 
-            string instanceId)
+            string instanceId,
+
+            string manifestObjectStoragePath,
+
+            ImmutableArray<Outputs.GetDifStacksStackCollectionItemAidataplatformWorkspaceResult> workspaces)
         {
+            AlhConfigurations = alhConfigurations;
+            Catalogs = catalogs;
             DefaultWorkspaceName = defaultWorkspaceName;
             InstanceId = instanceId;
+            ManifestObjectStoragePath = manifestObjectStoragePath;
+            Workspaces = workspaces;
         }
     }
 }

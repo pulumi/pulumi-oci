@@ -128,6 +128,21 @@ public final class RedisClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The private IPv6 address of the API endpoint for sharded cluster discovery.
+     * 
+     */
+    @Import(name="discoveryEndpointIpv6address")
+    private @Nullable Output<String> discoveryEndpointIpv6address;
+
+    /**
+     * @return The private IPv6 address of the API endpoint for sharded cluster discovery.
+     * 
+     */
+    public Optional<Output<String>> discoveryEndpointIpv6address() {
+        return Optional.ofNullable(this.discoveryEndpointIpv6address);
+    }
+
+    /**
      * The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
      * 
      */
@@ -308,6 +323,21 @@ public final class RedisClusterState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The private IPv6 address of the API endpoint for the cluster&#39;s primary node.
+     * 
+     */
+    @Import(name="primaryEndpointIpv6address")
+    private @Nullable Output<String> primaryEndpointIpv6address;
+
+    /**
+     * @return The private IPv6 address of the API endpoint for the cluster&#39;s primary node.
+     * 
+     */
+    public Optional<Output<String>> primaryEndpointIpv6address() {
+        return Optional.ofNullable(this.primaryEndpointIpv6address);
+    }
+
+    /**
      * The fully qualified domain name (FQDN) of the API endpoint for the cluster&#39;s primary node.
      * 
      */
@@ -335,6 +365,21 @@ public final class RedisClusterState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> replicasEndpointIpAddress() {
         return Optional.ofNullable(this.replicasEndpointIpAddress);
+    }
+
+    /**
+     * The private IPv6 address of the API endpoint for the cluster&#39;s replica nodes.
+     * 
+     */
+    @Import(name="replicasEndpointIpv6address")
+    private @Nullable Output<String> replicasEndpointIpv6address;
+
+    /**
+     * @return The private IPv6 address of the API endpoint for the cluster&#39;s replica nodes.
+     * 
+     */
+    public Optional<Output<String>> replicasEndpointIpv6address() {
+        return Optional.ofNullable(this.replicasEndpointIpv6address);
     }
 
     /**
@@ -488,6 +533,7 @@ public final class RedisClusterState extends com.pulumi.resources.ResourceArgs {
         this.compartmentId = $.compartmentId;
         this.definedTags = $.definedTags;
         this.discoveryEndpointIpAddress = $.discoveryEndpointIpAddress;
+        this.discoveryEndpointIpv6address = $.discoveryEndpointIpv6address;
         this.discoveryFqdn = $.discoveryFqdn;
         this.displayName = $.displayName;
         this.freeformTags = $.freeformTags;
@@ -500,8 +546,10 @@ public final class RedisClusterState extends com.pulumi.resources.ResourceArgs {
         this.ociCacheConfigSetId = $.ociCacheConfigSetId;
         this.primaryClusterId = $.primaryClusterId;
         this.primaryEndpointIpAddress = $.primaryEndpointIpAddress;
+        this.primaryEndpointIpv6address = $.primaryEndpointIpv6address;
         this.primaryFqdn = $.primaryFqdn;
         this.replicasEndpointIpAddress = $.replicasEndpointIpAddress;
+        this.replicasEndpointIpv6address = $.replicasEndpointIpv6address;
         this.replicasFqdn = $.replicasFqdn;
         this.securityAttributes = $.securityAttributes;
         this.shardCount = $.shardCount;
@@ -686,6 +734,27 @@ public final class RedisClusterState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder discoveryEndpointIpAddress(String discoveryEndpointIpAddress) {
             return discoveryEndpointIpAddress(Output.of(discoveryEndpointIpAddress));
+        }
+
+        /**
+         * @param discoveryEndpointIpv6address The private IPv6 address of the API endpoint for sharded cluster discovery.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder discoveryEndpointIpv6address(@Nullable Output<String> discoveryEndpointIpv6address) {
+            $.discoveryEndpointIpv6address = discoveryEndpointIpv6address;
+            return this;
+        }
+
+        /**
+         * @param discoveryEndpointIpv6address The private IPv6 address of the API endpoint for sharded cluster discovery.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder discoveryEndpointIpv6address(String discoveryEndpointIpv6address) {
+            return discoveryEndpointIpv6address(Output.of(discoveryEndpointIpv6address));
         }
 
         /**
@@ -961,6 +1030,27 @@ public final class RedisClusterState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param primaryEndpointIpv6address The private IPv6 address of the API endpoint for the cluster&#39;s primary node.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder primaryEndpointIpv6address(@Nullable Output<String> primaryEndpointIpv6address) {
+            $.primaryEndpointIpv6address = primaryEndpointIpv6address;
+            return this;
+        }
+
+        /**
+         * @param primaryEndpointIpv6address The private IPv6 address of the API endpoint for the cluster&#39;s primary node.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder primaryEndpointIpv6address(String primaryEndpointIpv6address) {
+            return primaryEndpointIpv6address(Output.of(primaryEndpointIpv6address));
+        }
+
+        /**
          * @param primaryFqdn The fully qualified domain name (FQDN) of the API endpoint for the cluster&#39;s primary node.
          * 
          * @return builder
@@ -1000,6 +1090,27 @@ public final class RedisClusterState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder replicasEndpointIpAddress(String replicasEndpointIpAddress) {
             return replicasEndpointIpAddress(Output.of(replicasEndpointIpAddress));
+        }
+
+        /**
+         * @param replicasEndpointIpv6address The private IPv6 address of the API endpoint for the cluster&#39;s replica nodes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder replicasEndpointIpv6address(@Nullable Output<String> replicasEndpointIpv6address) {
+            $.replicasEndpointIpv6address = replicasEndpointIpv6address;
+            return this;
+        }
+
+        /**
+         * @param replicasEndpointIpv6address The private IPv6 address of the API endpoint for the cluster&#39;s replica nodes.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder replicasEndpointIpv6address(String replicasEndpointIpv6address) {
+            return replicasEndpointIpv6address(Output.of(replicasEndpointIpv6address));
         }
 
         /**

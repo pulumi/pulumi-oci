@@ -74,43 +74,43 @@ namespace Pulumi.Oci.Jms
     public partial class Fleet : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         [Output("approximateApplicationCount")]
         public Output<int> ApproximateApplicationCount { get; private set; } = null!;
 
         /// <summary>
-        /// The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         [Output("approximateInstallationCount")]
         public Output<int> ApproximateInstallationCount { get; private set; } = null!;
 
         /// <summary>
-        /// The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         [Output("approximateJavaServerCount")]
         public Output<int> ApproximateJavaServerCount { get; private set; } = null!;
 
         /// <summary>
-        /// The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         [Output("approximateJreCount")]
         public Output<int> ApproximateJreCount { get; private set; } = null!;
 
         /// <summary>
-        /// The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         [Output("approximateLibraryCount")]
         public Output<int> ApproximateLibraryCount { get; private set; } = null!;
 
         /// <summary>
-        /// The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         [Output("approximateLibraryVulnerabilityCount")]
         public Output<int> ApproximateLibraryVulnerabilityCount { get; private set; } = null!;
 
         /// <summary>
-        /// The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         [Output("approximateManagedInstanceCount")]
         public Output<int> ApproximateManagedInstanceCount { get; private set; } = null!;
@@ -158,7 +158,7 @@ namespace Pulumi.Oci.Jms
         public Output<bool> IsAdvancedFeaturesEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// Whether or not export setting is enabled in this Fleet.
+        /// Deprecated Whether or not export setting is enabled in this Fleet.
         /// </summary>
         [Output("isExportSettingEnabled")]
         public Output<bool> IsExportSettingEnabled { get; private set; } = null!;
@@ -302,43 +302,43 @@ namespace Pulumi.Oci.Jms
     public sealed class FleetState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         [Input("approximateApplicationCount")]
         public Input<int>? ApproximateApplicationCount { get; set; }
 
         /// <summary>
-        /// The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         [Input("approximateInstallationCount")]
         public Input<int>? ApproximateInstallationCount { get; set; }
 
         /// <summary>
-        /// The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         [Input("approximateJavaServerCount")]
         public Input<int>? ApproximateJavaServerCount { get; set; }
 
         /// <summary>
-        /// The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         [Input("approximateJreCount")]
         public Input<int>? ApproximateJreCount { get; set; }
 
         /// <summary>
-        /// The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         [Input("approximateLibraryCount")]
         public Input<int>? ApproximateLibraryCount { get; set; }
 
         /// <summary>
-        /// The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         [Input("approximateLibraryVulnerabilityCount")]
         public Input<int>? ApproximateLibraryVulnerabilityCount { get; set; }
 
         /// <summary>
-        /// The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         [Input("approximateManagedInstanceCount")]
         public Input<int>? ApproximateManagedInstanceCount { get; set; }
@@ -398,7 +398,7 @@ namespace Pulumi.Oci.Jms
         public Input<bool>? IsAdvancedFeaturesEnabled { get; set; }
 
         /// <summary>
-        /// Whether or not export setting is enabled in this Fleet.
+        /// Deprecated Whether or not export setting is enabled in this Fleet.
         /// </summary>
         [Input("isExportSettingEnabled")]
         public Input<bool>? IsExportSettingEnabled { get; set; }

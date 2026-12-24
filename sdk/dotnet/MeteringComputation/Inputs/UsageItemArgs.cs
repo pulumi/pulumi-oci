@@ -73,6 +73,12 @@ namespace Pulumi.Oci.MeteringComputation.Inputs
         public Input<double>? Discount { get; set; }
 
         /// <summary>
+        /// The OCID of the billing invoice when the usage is associated with an invoice.
+        /// </summary>
+        [Input("invoiceId")]
+        public Input<string>? InvoiceId { get; set; }
+
+        /// <summary>
         /// The forecasted data.
         /// </summary>
         [Input("isForecast")]

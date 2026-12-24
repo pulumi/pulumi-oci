@@ -153,6 +153,20 @@ public class RedisCluster extends com.pulumi.resources.CustomResource {
         return this.discoveryEndpointIpAddress;
     }
     /**
+     * The private IPv6 address of the API endpoint for sharded cluster discovery.
+     * 
+     */
+    @Export(name="discoveryEndpointIpv6address", refs={String.class}, tree="[0]")
+    private Output<String> discoveryEndpointIpv6address;
+
+    /**
+     * @return The private IPv6 address of the API endpoint for sharded cluster discovery.
+     * 
+     */
+    public Output<String> discoveryEndpointIpv6address() {
+        return this.discoveryEndpointIpv6address;
+    }
+    /**
      * The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
      * 
      */
@@ -321,6 +335,20 @@ public class RedisCluster extends com.pulumi.resources.CustomResource {
         return this.primaryEndpointIpAddress;
     }
     /**
+     * The private IPv6 address of the API endpoint for the cluster&#39;s primary node.
+     * 
+     */
+    @Export(name="primaryEndpointIpv6address", refs={String.class}, tree="[0]")
+    private Output<String> primaryEndpointIpv6address;
+
+    /**
+     * @return The private IPv6 address of the API endpoint for the cluster&#39;s primary node.
+     * 
+     */
+    public Output<String> primaryEndpointIpv6address() {
+        return this.primaryEndpointIpv6address;
+    }
+    /**
      * The fully qualified domain name (FQDN) of the API endpoint for the cluster&#39;s primary node.
      * 
      */
@@ -347,6 +375,20 @@ public class RedisCluster extends com.pulumi.resources.CustomResource {
      */
     public Output<String> replicasEndpointIpAddress() {
         return this.replicasEndpointIpAddress;
+    }
+    /**
+     * The private IPv6 address of the API endpoint for the cluster&#39;s replica nodes.
+     * 
+     */
+    @Export(name="replicasEndpointIpv6address", refs={String.class}, tree="[0]")
+    private Output<String> replicasEndpointIpv6address;
+
+    /**
+     * @return The private IPv6 address of the API endpoint for the cluster&#39;s replica nodes.
+     * 
+     */
+    public Output<String> replicasEndpointIpv6address() {
+        return this.replicasEndpointIpv6address;
     }
     /**
      * The fully qualified domain name (FQDN) of the API endpoint for the cluster&#39;s replica nodes.

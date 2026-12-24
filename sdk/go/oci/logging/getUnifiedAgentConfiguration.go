@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/logging"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/logging"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -80,6 +80,8 @@ type LookupUnifiedAgentConfigurationResult struct {
 	ServiceConfigurations []GetUnifiedAgentConfigurationServiceConfiguration `pulumi:"serviceConfigurations"`
 	// The pipeline state.
 	State string `pulumi:"state"`
+	// Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags map[string]string `pulumi:"systemTags"`
 	// Time the resource was created.
 	TimeCreated string `pulumi:"timeCreated"`
 	// Time the resource was last modified.
@@ -174,6 +176,11 @@ func (o LookupUnifiedAgentConfigurationResultOutput) ServiceConfigurations() Get
 // The pipeline state.
 func (o LookupUnifiedAgentConfigurationResultOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupUnifiedAgentConfigurationResult) string { return v.State }).(pulumi.StringOutput)
+}
+
+// Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+func (o LookupUnifiedAgentConfigurationResultOutput) SystemTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupUnifiedAgentConfigurationResult) map[string]string { return v.SystemTags }).(pulumi.StringMapOutput)
 }
 
 // Time the resource was created.

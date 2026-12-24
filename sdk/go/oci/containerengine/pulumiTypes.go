@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -1106,7 +1106,7 @@ type ClusterOptions struct {
 	PersistentVolumeConfig *ClusterOptionsPersistentVolumeConfig `pulumi:"persistentVolumeConfig"`
 	// (Updatable) Configuration to be applied to load balancers created by Kubernetes services
 	ServiceLbConfig *ClusterOptionsServiceLbConfig `pulumi:"serviceLbConfig"`
-	// The OCIDs of the subnets used for Kubernetes services load balancers.
+	// The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
 	ServiceLbSubnetIds []string `pulumi:"serviceLbSubnetIds"`
 }
 
@@ -1138,7 +1138,7 @@ type ClusterOptionsArgs struct {
 	PersistentVolumeConfig ClusterOptionsPersistentVolumeConfigPtrInput `pulumi:"persistentVolumeConfig"`
 	// (Updatable) Configuration to be applied to load balancers created by Kubernetes services
 	ServiceLbConfig ClusterOptionsServiceLbConfigPtrInput `pulumi:"serviceLbConfig"`
-	// The OCIDs of the subnets used for Kubernetes services load balancers.
+	// The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
 	ServiceLbSubnetIds pulumi.StringArrayInput `pulumi:"serviceLbSubnetIds"`
 }
 
@@ -1261,7 +1261,7 @@ func (o ClusterOptionsOutput) ServiceLbConfig() ClusterOptionsServiceLbConfigPtr
 	return o.ApplyT(func(v ClusterOptions) *ClusterOptionsServiceLbConfig { return v.ServiceLbConfig }).(ClusterOptionsServiceLbConfigPtrOutput)
 }
 
-// The OCIDs of the subnets used for Kubernetes services load balancers.
+// The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
 func (o ClusterOptionsOutput) ServiceLbSubnetIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ClusterOptions) []string { return v.ServiceLbSubnetIds }).(pulumi.StringArrayOutput)
 }
@@ -1370,7 +1370,7 @@ func (o ClusterOptionsPtrOutput) ServiceLbConfig() ClusterOptionsServiceLbConfig
 	}).(ClusterOptionsServiceLbConfigPtrOutput)
 }
 
-// The OCIDs of the subnets used for Kubernetes services load balancers.
+// The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
 func (o ClusterOptionsPtrOutput) ServiceLbSubnetIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ClusterOptions) []string {
 		if v == nil {
@@ -2564,6 +2564,8 @@ type ClusterOptionsServiceLbConfig struct {
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
+	// (Updatable) Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+	LoadBalancerSubnetSets []ClusterOptionsServiceLbConfigLoadBalancerSubnetSet `pulumi:"loadBalancerSubnetSets"`
 }
 
 // ClusterOptionsServiceLbConfigInput is an input type that accepts ClusterOptionsServiceLbConfigArgs and ClusterOptionsServiceLbConfigOutput values.
@@ -2584,6 +2586,8 @@ type ClusterOptionsServiceLbConfigArgs struct {
 	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
 	// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
+	// (Updatable) Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+	LoadBalancerSubnetSets ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayInput `pulumi:"loadBalancerSubnetSets"`
 }
 
 func (ClusterOptionsServiceLbConfigArgs) ElementType() reflect.Type {
@@ -2678,6 +2682,13 @@ func (o ClusterOptionsServiceLbConfigOutput) FreeformTags() pulumi.StringMapOutp
 	return o.ApplyT(func(v ClusterOptionsServiceLbConfig) map[string]string { return v.FreeformTags }).(pulumi.StringMapOutput)
 }
 
+// (Updatable) Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+func (o ClusterOptionsServiceLbConfigOutput) LoadBalancerSubnetSets() ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return o.ApplyT(func(v ClusterOptionsServiceLbConfig) []ClusterOptionsServiceLbConfigLoadBalancerSubnetSet {
+		return v.LoadBalancerSubnetSets
+	}).(ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput)
+}
+
 type ClusterOptionsServiceLbConfigPtrOutput struct{ *pulumi.OutputState }
 
 func (ClusterOptionsServiceLbConfigPtrOutput) ElementType() reflect.Type {
@@ -2730,6 +2741,122 @@ func (o ClusterOptionsServiceLbConfigPtrOutput) FreeformTags() pulumi.StringMapO
 		}
 		return v.FreeformTags
 	}).(pulumi.StringMapOutput)
+}
+
+// (Updatable) Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+func (o ClusterOptionsServiceLbConfigPtrOutput) LoadBalancerSubnetSets() ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return o.ApplyT(func(v *ClusterOptionsServiceLbConfig) []ClusterOptionsServiceLbConfigLoadBalancerSubnetSet {
+		if v == nil {
+			return nil
+		}
+		return v.LoadBalancerSubnetSets
+	}).(ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput)
+}
+
+type ClusterOptionsServiceLbConfigLoadBalancerSubnetSet struct {
+	// (Updatable) The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+	SubnetIds []string `pulumi:"subnetIds"`
+	// (Updatable) The frontend visibility for Services that use this subnet selection.
+	Visibility string `pulumi:"visibility"`
+}
+
+// ClusterOptionsServiceLbConfigLoadBalancerSubnetSetInput is an input type that accepts ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs and ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput values.
+// You can construct a concrete instance of `ClusterOptionsServiceLbConfigLoadBalancerSubnetSetInput` via:
+//
+//	ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs{...}
+type ClusterOptionsServiceLbConfigLoadBalancerSubnetSetInput interface {
+	pulumi.Input
+
+	ToClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput() ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput
+	ToClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutputWithContext(context.Context) ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput
+}
+
+type ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs struct {
+	// (Updatable) The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+	SubnetIds pulumi.StringArrayInput `pulumi:"subnetIds"`
+	// (Updatable) The frontend visibility for Services that use this subnet selection.
+	Visibility pulumi.StringInput `pulumi:"visibility"`
+}
+
+func (ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterOptionsServiceLbConfigLoadBalancerSubnetSet)(nil)).Elem()
+}
+
+func (i ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs) ToClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput() ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput {
+	return i.ToClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutputWithContext(context.Background())
+}
+
+func (i ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs) ToClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutputWithContext(ctx context.Context) ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput)
+}
+
+// ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayInput is an input type that accepts ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArray and ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput values.
+// You can construct a concrete instance of `ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayInput` via:
+//
+//	ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArray{ ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs{...} }
+type ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayInput interface {
+	pulumi.Input
+
+	ToClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput() ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput
+	ToClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutputWithContext(context.Context) ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput
+}
+
+type ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArray []ClusterOptionsServiceLbConfigLoadBalancerSubnetSetInput
+
+func (ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClusterOptionsServiceLbConfigLoadBalancerSubnetSet)(nil)).Elem()
+}
+
+func (i ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArray) ToClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput() ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return i.ToClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutputWithContext(context.Background())
+}
+
+func (i ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArray) ToClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutputWithContext(ctx context.Context) ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput)
+}
+
+type ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput struct{ *pulumi.OutputState }
+
+func (ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterOptionsServiceLbConfigLoadBalancerSubnetSet)(nil)).Elem()
+}
+
+func (o ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput) ToClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput() ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput {
+	return o
+}
+
+func (o ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput) ToClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutputWithContext(ctx context.Context) ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput {
+	return o
+}
+
+// (Updatable) The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+func (o ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput) SubnetIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ClusterOptionsServiceLbConfigLoadBalancerSubnetSet) []string { return v.SubnetIds }).(pulumi.StringArrayOutput)
+}
+
+// (Updatable) The frontend visibility for Services that use this subnet selection.
+func (o ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput) Visibility() pulumi.StringOutput {
+	return o.ApplyT(func(v ClusterOptionsServiceLbConfigLoadBalancerSubnetSet) string { return v.Visibility }).(pulumi.StringOutput)
+}
+
+type ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput struct{ *pulumi.OutputState }
+
+func (ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClusterOptionsServiceLbConfigLoadBalancerSubnetSet)(nil)).Elem()
+}
+
+func (o ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput) ToClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput() ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return o
+}
+
+func (o ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput) ToClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutputWithContext(ctx context.Context) ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return o
+}
+
+func (o ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput) Index(i pulumi.IntInput) ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClusterOptionsServiceLbConfigLoadBalancerSubnetSet {
+		return vs[0].([]ClusterOptionsServiceLbConfigLoadBalancerSubnetSet)[vs[1].(int)]
+	}).(ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput)
 }
 
 type ContainerInstanceContainer struct {
@@ -11674,7 +11801,7 @@ type GetClusterOption struct {
 	PersistentVolumeConfigs []GetClusterOptionPersistentVolumeConfig `pulumi:"persistentVolumeConfigs"`
 	// Configuration to be applied to load balancers created by Kubernetes services
 	ServiceLbConfigs []GetClusterOptionServiceLbConfig `pulumi:"serviceLbConfigs"`
-	// The OCIDs of the subnets used for Kubernetes services load balancers.
+	// The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
 	ServiceLbSubnetIds []string `pulumi:"serviceLbSubnetIds"`
 }
 
@@ -11706,7 +11833,7 @@ type GetClusterOptionArgs struct {
 	PersistentVolumeConfigs GetClusterOptionPersistentVolumeConfigArrayInput `pulumi:"persistentVolumeConfigs"`
 	// Configuration to be applied to load balancers created by Kubernetes services
 	ServiceLbConfigs GetClusterOptionServiceLbConfigArrayInput `pulumi:"serviceLbConfigs"`
-	// The OCIDs of the subnets used for Kubernetes services load balancers.
+	// The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
 	ServiceLbSubnetIds pulumi.StringArrayInput `pulumi:"serviceLbSubnetIds"`
 }
 
@@ -11805,7 +11932,7 @@ func (o GetClusterOptionOutput) ServiceLbConfigs() GetClusterOptionServiceLbConf
 	return o.ApplyT(func(v GetClusterOption) []GetClusterOptionServiceLbConfig { return v.ServiceLbConfigs }).(GetClusterOptionServiceLbConfigArrayOutput)
 }
 
-// The OCIDs of the subnets used for Kubernetes services load balancers.
+// The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated, use `serviceLbConfig.loadBalancerSubnetSets` instead. Only one of the serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
 func (o GetClusterOptionOutput) ServiceLbSubnetIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetClusterOption) []string { return v.ServiceLbSubnetIds }).(pulumi.StringArrayOutput)
 }
@@ -12743,6 +12870,8 @@ type GetClusterOptionServiceLbConfig struct {
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
+	// Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+	LoadBalancerSubnetSets []GetClusterOptionServiceLbConfigLoadBalancerSubnetSet `pulumi:"loadBalancerSubnetSets"`
 }
 
 // GetClusterOptionServiceLbConfigInput is an input type that accepts GetClusterOptionServiceLbConfigArgs and GetClusterOptionServiceLbConfigOutput values.
@@ -12763,6 +12892,8 @@ type GetClusterOptionServiceLbConfigArgs struct {
 	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
 	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
+	// Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+	LoadBalancerSubnetSets GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayInput `pulumi:"loadBalancerSubnetSets"`
 }
 
 func (GetClusterOptionServiceLbConfigArgs) ElementType() reflect.Type {
@@ -12831,6 +12962,13 @@ func (o GetClusterOptionServiceLbConfigOutput) FreeformTags() pulumi.StringMapOu
 	return o.ApplyT(func(v GetClusterOptionServiceLbConfig) map[string]string { return v.FreeformTags }).(pulumi.StringMapOutput)
 }
 
+// Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+func (o GetClusterOptionServiceLbConfigOutput) LoadBalancerSubnetSets() GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return o.ApplyT(func(v GetClusterOptionServiceLbConfig) []GetClusterOptionServiceLbConfigLoadBalancerSubnetSet {
+		return v.LoadBalancerSubnetSets
+	}).(GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput)
+}
+
 type GetClusterOptionServiceLbConfigArrayOutput struct{ *pulumi.OutputState }
 
 func (GetClusterOptionServiceLbConfigArrayOutput) ElementType() reflect.Type {
@@ -12849,6 +12987,112 @@ func (o GetClusterOptionServiceLbConfigArrayOutput) Index(i pulumi.IntInput) Get
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClusterOptionServiceLbConfig {
 		return vs[0].([]GetClusterOptionServiceLbConfig)[vs[1].(int)]
 	}).(GetClusterOptionServiceLbConfigOutput)
+}
+
+type GetClusterOptionServiceLbConfigLoadBalancerSubnetSet struct {
+	// The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+	SubnetIds []string `pulumi:"subnetIds"`
+	// The frontend visibility for Services that use this subnet selection.
+	Visibility string `pulumi:"visibility"`
+}
+
+// GetClusterOptionServiceLbConfigLoadBalancerSubnetSetInput is an input type that accepts GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs and GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput values.
+// You can construct a concrete instance of `GetClusterOptionServiceLbConfigLoadBalancerSubnetSetInput` via:
+//
+//	GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs{...}
+type GetClusterOptionServiceLbConfigLoadBalancerSubnetSetInput interface {
+	pulumi.Input
+
+	ToGetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput() GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput
+	ToGetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutputWithContext(context.Context) GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput
+}
+
+type GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs struct {
+	// The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+	SubnetIds pulumi.StringArrayInput `pulumi:"subnetIds"`
+	// The frontend visibility for Services that use this subnet selection.
+	Visibility pulumi.StringInput `pulumi:"visibility"`
+}
+
+func (GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterOptionServiceLbConfigLoadBalancerSubnetSet)(nil)).Elem()
+}
+
+func (i GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs) ToGetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput() GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput {
+	return i.ToGetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutputWithContext(context.Background())
+}
+
+func (i GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs) ToGetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutputWithContext(ctx context.Context) GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput)
+}
+
+// GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayInput is an input type that accepts GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArray and GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput values.
+// You can construct a concrete instance of `GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayInput` via:
+//
+//	GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArray{ GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs{...} }
+type GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayInput interface {
+	pulumi.Input
+
+	ToGetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput() GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput
+	ToGetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutputWithContext(context.Context) GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput
+}
+
+type GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArray []GetClusterOptionServiceLbConfigLoadBalancerSubnetSetInput
+
+func (GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClusterOptionServiceLbConfigLoadBalancerSubnetSet)(nil)).Elem()
+}
+
+func (i GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArray) ToGetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput() GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return i.ToGetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArray) ToGetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutputWithContext(ctx context.Context) GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput)
+}
+
+type GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput struct{ *pulumi.OutputState }
+
+func (GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClusterOptionServiceLbConfigLoadBalancerSubnetSet)(nil)).Elem()
+}
+
+func (o GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput) ToGetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput() GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput {
+	return o
+}
+
+func (o GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput) ToGetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutputWithContext(ctx context.Context) GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput {
+	return o
+}
+
+// The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+func (o GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput) SubnetIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetClusterOptionServiceLbConfigLoadBalancerSubnetSet) []string { return v.SubnetIds }).(pulumi.StringArrayOutput)
+}
+
+// The frontend visibility for Services that use this subnet selection.
+func (o GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput) Visibility() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClusterOptionServiceLbConfigLoadBalancerSubnetSet) string { return v.Visibility }).(pulumi.StringOutput)
+}
+
+type GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClusterOptionServiceLbConfigLoadBalancerSubnetSet)(nil)).Elem()
+}
+
+func (o GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput) ToGetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput() GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return o
+}
+
+func (o GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput) ToGetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutputWithContext(ctx context.Context) GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return o
+}
+
+func (o GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput) Index(i pulumi.IntInput) GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClusterOptionServiceLbConfigLoadBalancerSubnetSet {
+		return vs[0].([]GetClusterOptionServiceLbConfigLoadBalancerSubnetSet)[vs[1].(int)]
+	}).(GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput)
 }
 
 type GetClusterWorkloadMappingsFilter struct {
@@ -15145,6 +15389,8 @@ type GetClustersClusterOptionServiceLbConfig struct {
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
+	// Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+	LoadBalancerSubnetSets []GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSet `pulumi:"loadBalancerSubnetSets"`
 }
 
 // GetClustersClusterOptionServiceLbConfigInput is an input type that accepts GetClustersClusterOptionServiceLbConfigArgs and GetClustersClusterOptionServiceLbConfigOutput values.
@@ -15165,6 +15411,8 @@ type GetClustersClusterOptionServiceLbConfigArgs struct {
 	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
 	// Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"Department": "Finance"}`
 	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
+	// Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+	LoadBalancerSubnetSets GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayInput `pulumi:"loadBalancerSubnetSets"`
 }
 
 func (GetClustersClusterOptionServiceLbConfigArgs) ElementType() reflect.Type {
@@ -15233,6 +15481,13 @@ func (o GetClustersClusterOptionServiceLbConfigOutput) FreeformTags() pulumi.Str
 	return o.ApplyT(func(v GetClustersClusterOptionServiceLbConfig) map[string]string { return v.FreeformTags }).(pulumi.StringMapOutput)
 }
 
+// Ordered default subnet selections for Kubernetes Service load balancers. Allows at most one `PUBLIC` item and one `PRIVATE` item. Each item contains one regional subnet or an ordered pair of AD-local subnets; the first subnet is used by Network Load Balancers.
+func (o GetClustersClusterOptionServiceLbConfigOutput) LoadBalancerSubnetSets() GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return o.ApplyT(func(v GetClustersClusterOptionServiceLbConfig) []GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSet {
+		return v.LoadBalancerSubnetSets
+	}).(GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput)
+}
+
 type GetClustersClusterOptionServiceLbConfigArrayOutput struct{ *pulumi.OutputState }
 
 func (GetClustersClusterOptionServiceLbConfigArrayOutput) ElementType() reflect.Type {
@@ -15251,6 +15506,112 @@ func (o GetClustersClusterOptionServiceLbConfigArrayOutput) Index(i pulumi.IntIn
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClustersClusterOptionServiceLbConfig {
 		return vs[0].([]GetClustersClusterOptionServiceLbConfig)[vs[1].(int)]
 	}).(GetClustersClusterOptionServiceLbConfigOutput)
+}
+
+type GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSet struct {
+	// The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+	SubnetIds []string `pulumi:"subnetIds"`
+	// The frontend visibility for Services that use this subnet selection.
+	Visibility string `pulumi:"visibility"`
+}
+
+// GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetInput is an input type that accepts GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs and GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput values.
+// You can construct a concrete instance of `GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetInput` via:
+//
+//	GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs{...}
+type GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetInput interface {
+	pulumi.Input
+
+	ToGetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput() GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput
+	ToGetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutputWithContext(context.Context) GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput
+}
+
+type GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs struct {
+	// The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+	SubnetIds pulumi.StringArrayInput `pulumi:"subnetIds"`
+	// The frontend visibility for Services that use this subnet selection.
+	Visibility pulumi.StringInput `pulumi:"visibility"`
+}
+
+func (GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSet)(nil)).Elem()
+}
+
+func (i GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs) ToGetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput() GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput {
+	return i.ToGetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutputWithContext(context.Background())
+}
+
+func (i GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs) ToGetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutputWithContext(ctx context.Context) GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput)
+}
+
+// GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayInput is an input type that accepts GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArray and GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput values.
+// You can construct a concrete instance of `GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayInput` via:
+//
+//	GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArray{ GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs{...} }
+type GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayInput interface {
+	pulumi.Input
+
+	ToGetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput() GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput
+	ToGetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutputWithContext(context.Context) GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput
+}
+
+type GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArray []GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetInput
+
+func (GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSet)(nil)).Elem()
+}
+
+func (i GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArray) ToGetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput() GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return i.ToGetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArray) ToGetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutputWithContext(ctx context.Context) GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput)
+}
+
+type GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput struct{ *pulumi.OutputState }
+
+func (GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSet)(nil)).Elem()
+}
+
+func (o GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput) ToGetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput() GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput {
+	return o
+}
+
+func (o GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput) ToGetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutputWithContext(ctx context.Context) GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput {
+	return o
+}
+
+// The OCIDs of the selected subnets in order. Provide one regional subnet or two AD-local subnets. Network Load Balancers use the first subnet.
+func (o GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput) SubnetIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSet) []string { return v.SubnetIds }).(pulumi.StringArrayOutput)
+}
+
+// The frontend visibility for Services that use this subnet selection.
+func (o GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput) Visibility() pulumi.StringOutput {
+	return o.ApplyT(func(v GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSet) string { return v.Visibility }).(pulumi.StringOutput)
+}
+
+type GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSet)(nil)).Elem()
+}
+
+func (o GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput) ToGetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput() GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return o
+}
+
+func (o GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput) ToGetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutputWithContext(ctx context.Context) GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput {
+	return o
+}
+
+func (o GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput) Index(i pulumi.IntInput) GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSet {
+		return vs[0].([]GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSet)[vs[1].(int)]
+	}).(GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput)
 }
 
 type GetClustersFilter struct {
@@ -23505,6 +23866,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterOptionsPersistentVolumeConfigPtrInput)(nil)).Elem(), ClusterOptionsPersistentVolumeConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterOptionsServiceLbConfigInput)(nil)).Elem(), ClusterOptionsServiceLbConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterOptionsServiceLbConfigPtrInput)(nil)).Elem(), ClusterOptionsServiceLbConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterOptionsServiceLbConfigLoadBalancerSubnetSetInput)(nil)).Elem(), ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayInput)(nil)).Elem(), ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ContainerInstanceContainerInput)(nil)).Elem(), ContainerInstanceContainerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ContainerInstanceContainerArrayInput)(nil)).Elem(), ContainerInstanceContainerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ContainerInstanceContainerHealthCheckInput)(nil)).Elem(), ContainerInstanceContainerHealthCheckArgs{})
@@ -23642,6 +24005,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterOptionPersistentVolumeConfigArrayInput)(nil)).Elem(), GetClusterOptionPersistentVolumeConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterOptionServiceLbConfigInput)(nil)).Elem(), GetClusterOptionServiceLbConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterOptionServiceLbConfigArrayInput)(nil)).Elem(), GetClusterOptionServiceLbConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterOptionServiceLbConfigLoadBalancerSubnetSetInput)(nil)).Elem(), GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayInput)(nil)).Elem(), GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterWorkloadMappingsFilterInput)(nil)).Elem(), GetClusterWorkloadMappingsFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterWorkloadMappingsFilterArrayInput)(nil)).Elem(), GetClusterWorkloadMappingsFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClusterWorkloadMappingsWorkloadMappingInput)(nil)).Elem(), GetClusterWorkloadMappingsWorkloadMappingArgs{})
@@ -23678,6 +24043,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterOptionPersistentVolumeConfigArrayInput)(nil)).Elem(), GetClustersClusterOptionPersistentVolumeConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterOptionServiceLbConfigInput)(nil)).Elem(), GetClustersClusterOptionServiceLbConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterOptionServiceLbConfigArrayInput)(nil)).Elem(), GetClustersClusterOptionServiceLbConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetInput)(nil)).Elem(), GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayInput)(nil)).Elem(), GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersFilterInput)(nil)).Elem(), GetClustersFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetClustersFilterArrayInput)(nil)).Elem(), GetClustersFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetNodePoolInitialNodeLabelInput)(nil)).Elem(), GetNodePoolInitialNodeLabelArgs{})
@@ -23840,6 +24207,8 @@ func init() {
 	pulumi.RegisterOutputType(ClusterOptionsPersistentVolumeConfigPtrOutput{})
 	pulumi.RegisterOutputType(ClusterOptionsServiceLbConfigOutput{})
 	pulumi.RegisterOutputType(ClusterOptionsServiceLbConfigPtrOutput{})
+	pulumi.RegisterOutputType(ClusterOptionsServiceLbConfigLoadBalancerSubnetSetOutput{})
+	pulumi.RegisterOutputType(ClusterOptionsServiceLbConfigLoadBalancerSubnetSetArrayOutput{})
 	pulumi.RegisterOutputType(ContainerInstanceContainerOutput{})
 	pulumi.RegisterOutputType(ContainerInstanceContainerArrayOutput{})
 	pulumi.RegisterOutputType(ContainerInstanceContainerHealthCheckOutput{})
@@ -23977,6 +24346,8 @@ func init() {
 	pulumi.RegisterOutputType(GetClusterOptionPersistentVolumeConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetClusterOptionServiceLbConfigOutput{})
 	pulumi.RegisterOutputType(GetClusterOptionServiceLbConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput{})
+	pulumi.RegisterOutputType(GetClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput{})
 	pulumi.RegisterOutputType(GetClusterWorkloadMappingsFilterOutput{})
 	pulumi.RegisterOutputType(GetClusterWorkloadMappingsFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetClusterWorkloadMappingsWorkloadMappingOutput{})
@@ -24013,6 +24384,8 @@ func init() {
 	pulumi.RegisterOutputType(GetClustersClusterOptionPersistentVolumeConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterOptionServiceLbConfigOutput{})
 	pulumi.RegisterOutputType(GetClustersClusterOptionServiceLbConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetOutput{})
+	pulumi.RegisterOutputType(GetClustersClusterOptionServiceLbConfigLoadBalancerSubnetSetArrayOutput{})
 	pulumi.RegisterOutputType(GetClustersFilterOutput{})
 	pulumi.RegisterOutputType(GetClustersFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetNodePoolInitialNodeLabelOutput{})

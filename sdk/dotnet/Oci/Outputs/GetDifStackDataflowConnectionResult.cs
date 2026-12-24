@@ -18,7 +18,7 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDifStackDataflowConnectionConnectionDetailResult> ConnectionDetails;
         /// <summary>
-        /// The OCID of the subnet of the GGCS deployment's private endpoint.
+        /// OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         /// </summary>
         public readonly string SubnetId;
 

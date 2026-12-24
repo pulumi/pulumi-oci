@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.oci.inputs.DifStackOmkComponentValueOverrideArgs;
+import com.pulumi.oci.oci.inputs.DifStackOmkNewOmkDetailsArgs;
 import com.pulumi.oci.oci.inputs.DifStackOmkSecretArgs;
 import java.lang.String;
 import java.util.List;
@@ -20,33 +21,33 @@ public final class DifStackOmkArgs extends com.pulumi.resources.ResourceArgs {
     public static final DifStackOmkArgs Empty = new DifStackOmkArgs();
 
     /**
-     * OCID of cluster assigned to OMK cluster-namespace.
+     * OCID of cluster assigned to OMK cluster-namespace. Required when newOmkDetails is not provided.
      * 
      */
-    @Import(name="clusterId", required=true)
-    private Output<String> clusterId;
+    @Import(name="clusterId")
+    private @Nullable Output<String> clusterId;
 
     /**
-     * @return OCID of cluster assigned to OMK cluster-namespace.
+     * @return OCID of cluster assigned to OMK cluster-namespace. Required when newOmkDetails is not provided.
      * 
      */
-    public Output<String> clusterId() {
-        return this.clusterId;
+    public Optional<Output<String>> clusterId() {
+        return Optional.ofNullable(this.clusterId);
     }
 
     /**
-     * OCID of existing OMK cluster-namespace.
+     * OCID of existing OMK cluster-namespace. Required when newOmkDetails is not provided.
      * 
      */
-    @Import(name="clusterNamespaceId", required=true)
-    private Output<String> clusterNamespaceId;
+    @Import(name="clusterNamespaceId")
+    private @Nullable Output<String> clusterNamespaceId;
 
     /**
-     * @return OCID of existing OMK cluster-namespace.
+     * @return OCID of existing OMK cluster-namespace. Required when newOmkDetails is not provided.
      * 
      */
-    public Output<String> clusterNamespaceId() {
-        return this.clusterNamespaceId;
+    public Optional<Output<String>> clusterNamespaceId() {
+        return Optional.ofNullable(this.clusterNamespaceId);
     }
 
     /**
@@ -95,18 +96,33 @@ public final class DifStackOmkArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Kubernetes namespace-name of OMK cluster-namespace.
+     * Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
      * 
      */
-    @Import(name="namespaceName", required=true)
-    private Output<String> namespaceName;
+    @Import(name="namespaceName")
+    private @Nullable Output<String> namespaceName;
 
     /**
-     * @return Kubernetes namespace-name of OMK cluster-namespace.
+     * @return Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
      * 
      */
-    public Output<String> namespaceName() {
-        return this.namespaceName;
+    public Optional<Output<String>> namespaceName() {
+        return Optional.ofNullable(this.namespaceName);
+    }
+
+    /**
+     * (Updatable) Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+     * 
+     */
+    @Import(name="newOmkDetails")
+    private @Nullable Output<DifStackOmkNewOmkDetailsArgs> newOmkDetails;
+
+    /**
+     * @return (Updatable) Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+     * 
+     */
+    public Optional<Output<DifStackOmkNewOmkDetailsArgs>> newOmkDetails() {
+        return Optional.ofNullable(this.newOmkDetails);
     }
 
     /**
@@ -133,6 +149,7 @@ public final class DifStackOmkArgs extends com.pulumi.resources.ResourceArgs {
         this.instanceId = $.instanceId;
         this.manifestObjectStoragePath = $.manifestObjectStoragePath;
         this.namespaceName = $.namespaceName;
+        this.newOmkDetails = $.newOmkDetails;
         this.secrets = $.secrets;
     }
 
@@ -155,18 +172,18 @@ public final class DifStackOmkArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterId OCID of cluster assigned to OMK cluster-namespace.
+         * @param clusterId OCID of cluster assigned to OMK cluster-namespace. Required when newOmkDetails is not provided.
          * 
          * @return builder
          * 
          */
-        public Builder clusterId(Output<String> clusterId) {
+        public Builder clusterId(@Nullable Output<String> clusterId) {
             $.clusterId = clusterId;
             return this;
         }
 
         /**
-         * @param clusterId OCID of cluster assigned to OMK cluster-namespace.
+         * @param clusterId OCID of cluster assigned to OMK cluster-namespace. Required when newOmkDetails is not provided.
          * 
          * @return builder
          * 
@@ -176,18 +193,18 @@ public final class DifStackOmkArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterNamespaceId OCID of existing OMK cluster-namespace.
+         * @param clusterNamespaceId OCID of existing OMK cluster-namespace. Required when newOmkDetails is not provided.
          * 
          * @return builder
          * 
          */
-        public Builder clusterNamespaceId(Output<String> clusterNamespaceId) {
+        public Builder clusterNamespaceId(@Nullable Output<String> clusterNamespaceId) {
             $.clusterNamespaceId = clusterNamespaceId;
             return this;
         }
 
         /**
-         * @param clusterNamespaceId OCID of existing OMK cluster-namespace.
+         * @param clusterNamespaceId OCID of existing OMK cluster-namespace. Required when newOmkDetails is not provided.
          * 
          * @return builder
          * 
@@ -270,24 +287,45 @@ public final class DifStackOmkArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param namespaceName Kubernetes namespace-name of OMK cluster-namespace.
+         * @param namespaceName Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
          * 
          * @return builder
          * 
          */
-        public Builder namespaceName(Output<String> namespaceName) {
+        public Builder namespaceName(@Nullable Output<String> namespaceName) {
             $.namespaceName = namespaceName;
             return this;
         }
 
         /**
-         * @param namespaceName Kubernetes namespace-name of OMK cluster-namespace.
+         * @param namespaceName Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
          * 
          * @return builder
          * 
          */
         public Builder namespaceName(String namespaceName) {
             return namespaceName(Output.of(namespaceName));
+        }
+
+        /**
+         * @param newOmkDetails (Updatable) Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder newOmkDetails(@Nullable Output<DifStackOmkNewOmkDetailsArgs> newOmkDetails) {
+            $.newOmkDetails = newOmkDetails;
+            return this;
+        }
+
+        /**
+         * @param newOmkDetails (Updatable) Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder newOmkDetails(DifStackOmkNewOmkDetailsArgs newOmkDetails) {
+            return newOmkDetails(Output.of(newOmkDetails));
         }
 
         /**
@@ -322,17 +360,8 @@ public final class DifStackOmkArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         public DifStackOmkArgs build() {
-            if ($.clusterId == null) {
-                throw new MissingRequiredPropertyException("DifStackOmkArgs", "clusterId");
-            }
-            if ($.clusterNamespaceId == null) {
-                throw new MissingRequiredPropertyException("DifStackOmkArgs", "clusterNamespaceId");
-            }
             if ($.instanceId == null) {
                 throw new MissingRequiredPropertyException("DifStackOmkArgs", "instanceId");
-            }
-            if ($.namespaceName == null) {
-                throw new MissingRequiredPropertyException("DifStackOmkArgs", "namespaceName");
             }
             return $;
         }

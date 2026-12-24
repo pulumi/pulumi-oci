@@ -20,7 +20,7 @@ namespace Pulumi.Oci.Oci.Outputs
         /// <summary>
         /// Billing details associated with the subscription plan and its usage dimensions.
         /// </summary>
-        public readonly Outputs.SelfSubscriptionSubscriptionDetailsBillingDetails BillingDetails;
+        public readonly ImmutableArray<Outputs.SelfSubscriptionSubscriptionDetailsBillingDetail> BillingDetails;
         /// <summary>
         /// The currency supported, in the format specified by ISO-4217
         /// </summary>
@@ -42,7 +42,7 @@ namespace Pulumi.Oci.Oci.Outputs
         private SelfSubscriptionSubscriptionDetails(
             double? amount,
 
-            Outputs.SelfSubscriptionSubscriptionDetailsBillingDetails billingDetails,
+            ImmutableArray<Outputs.SelfSubscriptionSubscriptionDetailsBillingDetail> billingDetails,
 
             string? currency,
 

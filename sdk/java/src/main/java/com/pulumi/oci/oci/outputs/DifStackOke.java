@@ -6,6 +6,8 @@ package com.pulumi.oci.oci.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.oci.outputs.DifStackOkeComponentValueOverride;
+import com.pulumi.oci.oci.outputs.DifStackOkeHelmChartDetail;
+import com.pulumi.oci.oci.outputs.DifStackOkeNewOkeDetails;
 import com.pulumi.oci.oci.outputs.DifStackOkeSecret;
 import java.lang.String;
 import java.util.List;
@@ -16,15 +18,25 @@ import javax.annotation.Nullable;
 @CustomType
 public final class DifStackOke {
     /**
-     * @return OCID of existing OKE cluster.
+     * @return Helm deployment action (`CREATE` or `DELETE`). Required when `helmChartDetails` is provided; omit both for a non-Helm deployment.
      * 
      */
-    private String clusterId;
+    private @Nullable String action;
+    /**
+     * @return OCID of existing OKE cluster. Required when newOkeDetails is not provided.
+     * 
+     */
+    private @Nullable String clusterId;
     /**
      * @return Component overrides for stack specific parameters applied during artifact template rendering.
      * 
      */
     private @Nullable List<DifStackOkeComponentValueOverride> componentValueOverrides;
+    /**
+     * @return Independent Helm releases. Required when `action` is provided. Release names must be unique.
+     * 
+     */
+    private @Nullable List<DifStackOkeHelmChartDetail> helmChartDetails;
     /**
      * @return Unique identifier for an oke instance.
      * 
@@ -41,6 +53,11 @@ public final class DifStackOke {
      */
     private String namespaceName;
     /**
+     * @return (Updatable) Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+     * 
+     */
+    private @Nullable DifStackOkeNewOkeDetails newOkeDetails;
+    /**
      * @return List of kubernetes secrets to create or update in the namespace-name of the target cluster. Each entry source secret values from OCI vault.
      * 
      */
@@ -48,11 +65,18 @@ public final class DifStackOke {
 
     private DifStackOke() {}
     /**
-     * @return OCID of existing OKE cluster.
+     * @return Helm deployment action (`CREATE` or `DELETE`). Required when `helmChartDetails` is provided; omit both for a non-Helm deployment.
      * 
      */
-    public String clusterId() {
-        return this.clusterId;
+    public Optional<String> action() {
+        return Optional.ofNullable(this.action);
+    }
+    /**
+     * @return OCID of existing OKE cluster. Required when newOkeDetails is not provided.
+     * 
+     */
+    public Optional<String> clusterId() {
+        return Optional.ofNullable(this.clusterId);
     }
     /**
      * @return Component overrides for stack specific parameters applied during artifact template rendering.
@@ -60,6 +84,13 @@ public final class DifStackOke {
      */
     public List<DifStackOkeComponentValueOverride> componentValueOverrides() {
         return this.componentValueOverrides == null ? List.of() : this.componentValueOverrides;
+    }
+    /**
+     * @return Independent Helm releases. Required when `action` is provided. Release names must be unique.
+     * 
+     */
+    public List<DifStackOkeHelmChartDetail> helmChartDetails() {
+        return this.helmChartDetails == null ? List.of() : this.helmChartDetails;
     }
     /**
      * @return Unique identifier for an oke instance.
@@ -83,6 +114,13 @@ public final class DifStackOke {
         return this.namespaceName;
     }
     /**
+     * @return (Updatable) Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+     * 
+     */
+    public Optional<DifStackOkeNewOkeDetails> newOkeDetails() {
+        return Optional.ofNullable(this.newOkeDetails);
+    }
+    /**
      * @return List of kubernetes secrets to create or update in the namespace-name of the target cluster. Each entry source secret values from OCI vault.
      * 
      */
@@ -99,28 +137,38 @@ public final class DifStackOke {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String clusterId;
+        private @Nullable String action;
+        private @Nullable String clusterId;
         private @Nullable List<DifStackOkeComponentValueOverride> componentValueOverrides;
+        private @Nullable List<DifStackOkeHelmChartDetail> helmChartDetails;
         private String instanceId;
         private @Nullable String manifestObjectStoragePath;
         private String namespaceName;
+        private @Nullable DifStackOkeNewOkeDetails newOkeDetails;
         private @Nullable List<DifStackOkeSecret> secrets;
         public Builder() {}
         public Builder(DifStackOke defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.action = defaults.action;
     	      this.clusterId = defaults.clusterId;
     	      this.componentValueOverrides = defaults.componentValueOverrides;
+    	      this.helmChartDetails = defaults.helmChartDetails;
     	      this.instanceId = defaults.instanceId;
     	      this.manifestObjectStoragePath = defaults.manifestObjectStoragePath;
     	      this.namespaceName = defaults.namespaceName;
+    	      this.newOkeDetails = defaults.newOkeDetails;
     	      this.secrets = defaults.secrets;
         }
 
         @CustomType.Setter
-        public Builder clusterId(String clusterId) {
-            if (clusterId == null) {
-              throw new MissingRequiredPropertyException("DifStackOke", "clusterId");
-            }
+        public Builder action(@Nullable String action) {
+
+            this.action = action;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder clusterId(@Nullable String clusterId) {
+
             this.clusterId = clusterId;
             return this;
         }
@@ -132,6 +180,15 @@ public final class DifStackOke {
         }
         public Builder componentValueOverrides(DifStackOkeComponentValueOverride... componentValueOverrides) {
             return componentValueOverrides(List.of(componentValueOverrides));
+        }
+        @CustomType.Setter
+        public Builder helmChartDetails(@Nullable List<DifStackOkeHelmChartDetail> helmChartDetails) {
+
+            this.helmChartDetails = helmChartDetails;
+            return this;
+        }
+        public Builder helmChartDetails(DifStackOkeHelmChartDetail... helmChartDetails) {
+            return helmChartDetails(List.of(helmChartDetails));
         }
         @CustomType.Setter
         public Builder instanceId(String instanceId) {
@@ -156,6 +213,12 @@ public final class DifStackOke {
             return this;
         }
         @CustomType.Setter
+        public Builder newOkeDetails(@Nullable DifStackOkeNewOkeDetails newOkeDetails) {
+
+            this.newOkeDetails = newOkeDetails;
+            return this;
+        }
+        @CustomType.Setter
         public Builder secrets(@Nullable List<DifStackOkeSecret> secrets) {
 
             this.secrets = secrets;
@@ -166,11 +229,14 @@ public final class DifStackOke {
         }
         public DifStackOke build() {
             final var _resultValue = new DifStackOke();
+            _resultValue.action = action;
             _resultValue.clusterId = clusterId;
             _resultValue.componentValueOverrides = componentValueOverrides;
+            _resultValue.helmChartDetails = helmChartDetails;
             _resultValue.instanceId = instanceId;
             _resultValue.manifestObjectStoragePath = manifestObjectStoragePath;
             _resultValue.namespaceName = namespaceName;
+            _resultValue.newOkeDetails = newOkeDetails;
             _resultValue.secrets = secrets;
             return _resultValue;
         }

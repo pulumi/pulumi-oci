@@ -15,14 +15,14 @@ public final class ScheduleResultLocationArgs extends com.pulumi.resources.Resou
     public static final ScheduleResultLocationArgs Empty = new ScheduleResultLocationArgs();
 
     /**
-     * (Updatable) The bucket name where usage or cost CSVs will be uploaded.
+     * (Updatable) The name of the bucket where generated report files are uploaded.
      * 
      */
     @Import(name="bucket", required=true)
     private Output<String> bucket;
 
     /**
-     * @return (Updatable) The bucket name where usage or cost CSVs will be uploaded.
+     * @return (Updatable) The name of the bucket where generated report files are uploaded.
      * 
      */
     public Output<String> bucket() {
@@ -30,14 +30,14 @@ public final class ScheduleResultLocationArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * (Updatable) Defines the type of location where the usage or cost CSVs will be stored.
+     * (Updatable) The type of destination where generated report files are stored.
      * 
      */
     @Import(name="locationType", required=true)
     private Output<String> locationType;
 
     /**
-     * @return (Updatable) Defines the type of location where the usage or cost CSVs will be stored.
+     * @return (Updatable) The type of destination where generated report files are stored.
      * 
      */
     public Output<String> locationType() {
@@ -102,7 +102,7 @@ public final class ScheduleResultLocationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param bucket (Updatable) The bucket name where usage or cost CSVs will be uploaded.
+         * @param bucket (Updatable) The name of the bucket where generated report files are uploaded.
          * 
          * @return builder
          * 
@@ -113,7 +113,7 @@ public final class ScheduleResultLocationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param bucket (Updatable) The bucket name where usage or cost CSVs will be uploaded.
+         * @param bucket (Updatable) The name of the bucket where generated report files are uploaded.
          * 
          * @return builder
          * 
@@ -123,7 +123,7 @@ public final class ScheduleResultLocationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param locationType (Updatable) Defines the type of location where the usage or cost CSVs will be stored.
+         * @param locationType (Updatable) The type of destination where generated report files are stored.
          * 
          * @return builder
          * 
@@ -134,7 +134,7 @@ public final class ScheduleResultLocationArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param locationType (Updatable) Defines the type of location where the usage or cost CSVs will be stored.
+         * @param locationType (Updatable) The type of destination where generated report files are stored.
          * 
          * @return builder
          * 

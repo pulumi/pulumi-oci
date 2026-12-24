@@ -44,6 +44,16 @@ namespace Pulumi.Oci.Opensearch
     ///         {
     ///             { "bar-key", "value" },
     ///         },
+    ///         LoggingConfig = new Oci.Opensearch.Inputs.OpensearchClusterPipelineLoggingConfigArgs
+    ///         {
+    ///             OpenSearchLoggingConfigs = new[]
+    ///             {
+    ///                 new Oci.Opensearch.Inputs.OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs
+    ///                 {
+    ///                     LogRetentionDays = opensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigLogRetentionDays,
+    ///                 },
+    ///             },
+    ///         },
     ///         NodeShape = opensearchClusterPipelineNodeShape,
     ///         NsgId = testNsg.Id,
     ///         OpcDryRun = opensearchClusterPipelineOpcDryRun,
@@ -104,6 +114,12 @@ namespace Pulumi.Oci.Opensearch
         /// </summary>
         [Output("freeformTags")]
         public Output<ImmutableDictionary<string, string>> FreeformTags { get; private set; } = null!;
+
+        /// <summary>
+        /// (Updatable) Specifies logging configuration for the given cluster or pipeline
+        /// </summary>
+        [Output("loggingConfig")]
+        public Output<Outputs.OpensearchClusterPipelineLoggingConfig> LoggingConfig { get; private set; } = null!;
 
         /// <summary>
         /// (Updatable) The amount of memory in GB, for each pipeline node.
@@ -311,6 +327,12 @@ namespace Pulumi.Oci.Opensearch
         }
 
         /// <summary>
+        /// (Updatable) Specifies logging configuration for the given cluster or pipeline
+        /// </summary>
+        [Input("loggingConfig")]
+        public Input<Inputs.OpensearchClusterPipelineLoggingConfigArgs>? LoggingConfig { get; set; }
+
+        /// <summary>
         /// (Updatable) The amount of memory in GB, for each pipeline node.
         /// </summary>
         [Input("memoryGb", required: true)]
@@ -440,6 +462,12 @@ namespace Pulumi.Oci.Opensearch
             get => _freeformTags ?? (_freeformTags = new InputMap<string>());
             set => _freeformTags = value;
         }
+
+        /// <summary>
+        /// (Updatable) Specifies logging configuration for the given cluster or pipeline
+        /// </summary>
+        [Input("loggingConfig")]
+        public Input<Inputs.OpensearchClusterPipelineLoggingConfigGetArgs>? LoggingConfig { get; set; }
 
         /// <summary>
         /// (Updatable) The amount of memory in GB, for each pipeline node.

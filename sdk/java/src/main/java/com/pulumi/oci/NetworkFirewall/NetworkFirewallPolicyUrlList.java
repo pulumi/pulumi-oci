@@ -147,6 +147,22 @@ public class NetworkFirewallPolicyUrlList extends com.pulumi.resources.CustomRes
         return this.totalUrls;
     }
     /**
+     * The type of pattern.
+     * * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+     * 
+     */
+    @Export(name="type", refs={String.class}, tree="[0]")
+    private Output<String> type;
+
+    /**
+     * @return The type of pattern.
+     * * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+     * 
+     */
+    public Output<String> type() {
+        return this.type;
+    }
+    /**
      * (Updatable) List of urls.
      * 
      */

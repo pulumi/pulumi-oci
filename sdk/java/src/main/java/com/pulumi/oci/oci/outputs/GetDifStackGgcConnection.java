@@ -23,7 +23,7 @@ public final class GetDifStackGgcConnection {
      */
     private String connectionName;
     /**
-     * @return List of Service Dependency Details for connection creation.
+     * @return Cache users to attach to this Cluster.
      * 
      */
     private List<GetDifStackGgcConnectionDifDependency> difDependencies;
@@ -49,7 +49,7 @@ public final class GetDifStackGgcConnection {
         return this.connectionName;
     }
     /**
-     * @return List of Service Dependency Details for connection creation.
+     * @return Cache users to attach to this Cluster.
      * 
      */
     public List<GetDifStackGgcConnectionDifDependency> difDependencies() {

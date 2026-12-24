@@ -11,9 +11,9 @@ namespace Pulumi.Oci.Tenantmanagercontrolplane
 {
     /// <summary>
     /// This resource provides the Child Tenancy resource in Oracle Cloud Infrastructure Tenantmanagercontrolplane service.
-    /// Api doc link for the resource: https://docs.oracle.com/iaas/api/#/en/organizations/latest/ChildTenancy
+    /// API reference: [CreateChildTenancy](https://docs.oracle.com/en-us/iaas/api/#/en/organizations/20230401/methods/CreateChildTenancy).
     /// 
-    /// Example terraform configs related to the resource : https://github.com/oracle/terraform-provider-oci/tree/master/examples/tenantmanagercontrolplane
+    /// See the runnable child tenancy example for prerequisites and setup.
     /// 
     /// Creates a child tenancy asynchronously.
     /// 
@@ -27,15 +27,12 @@ namespace Pulumi.Oci.Tenantmanagercontrolplane
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var testChildTenancy = new Oci.Tenantmanagercontrolplane.ChildTenancy("test_child_tenancy", new()
+    ///     var example = new Oci.Tenantmanagercontrolplane.ChildTenancy("example", new()
     ///     {
-    ///         AdminEmail = childTenancyAdminEmail,
-    ///         CompartmentId = compartmentId,
-    ///         HomeRegion = childTenancyHomeRegion,
-    ///         TenancyName = testTenancy.Name,
-    ///         Features = childTenancyFeatures,
-    ///         GovernanceStatus = childTenancyGovernanceStatus,
-    ///         PolicyName = testPolicy.Name,
+    ///         AdminEmail = childAdminEmail,
+    ///         CompartmentId = parentTenancyOcid,
+    ///         HomeRegion = childHomeRegion,
+    ///         TenancyName = childTenancyName,
     ///     });
     /// 
     /// });
@@ -91,8 +88,8 @@ namespace Pulumi.Oci.Tenantmanagercontrolplane
         /// <summary>
         /// The tenancy name to use for the child tenancy.
         /// 
-        /// ** IMPORTANT **
-        /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        /// **IMPORTANT**
+        /// Changing a creation argument can cause Terraform to create another child tenancy. Terraform destroy removes the resource from state. To delete the child tenancy in OCI, follow [Delete a Created Child Tenancy of an Organization](https://docs.oracle.com/en-us/iaas/Content/General/Tasks/deleting_tenancy.htm).
         /// </summary>
         [Output("tenancyName")]
         public Output<string> TenancyName { get; private set; } = null!;
@@ -188,8 +185,8 @@ namespace Pulumi.Oci.Tenantmanagercontrolplane
         /// <summary>
         /// The tenancy name to use for the child tenancy.
         /// 
-        /// ** IMPORTANT **
-        /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        /// **IMPORTANT**
+        /// Changing a creation argument can cause Terraform to create another child tenancy. Terraform destroy removes the resource from state. To delete the child tenancy in OCI, follow [Delete a Created Child Tenancy of an Organization](https://docs.oracle.com/en-us/iaas/Content/General/Tasks/deleting_tenancy.htm).
         /// </summary>
         [Input("tenancyName", required: true)]
         public Input<string> TenancyName { get; set; } = null!;
@@ -247,8 +244,8 @@ namespace Pulumi.Oci.Tenantmanagercontrolplane
         /// <summary>
         /// The tenancy name to use for the child tenancy.
         /// 
-        /// ** IMPORTANT **
-        /// Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        /// **IMPORTANT**
+        /// Changing a creation argument can cause Terraform to create another child tenancy. Terraform destroy removes the resource from state. To delete the child tenancy in OCI, follow [Delete a Created Child Tenancy of an Organization](https://docs.oracle.com/en-us/iaas/Content/General/Tasks/deleting_tenancy.htm).
         /// </summary>
         [Input("tenancyName")]
         public Input<string>? TenancyName { get; set; }

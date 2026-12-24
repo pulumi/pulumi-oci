@@ -63,6 +63,12 @@ namespace Pulumi.Oci.CapacityManagement
         public Output<string> CompartmentId { get; private set; } = null!;
 
         /// <summary>
+        /// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+        /// </summary>
+        [Output("creationSource")]
+        public Output<string> CreationSource { get; private set; } = null!;
+
+        /// <summary>
         /// (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         /// </summary>
         [Output("definedTags")]
@@ -94,6 +100,12 @@ namespace Pulumi.Oci.CapacityManagement
         /// </summary>
         [Output("lifecycleDetails")]
         public Output<string> LifecycleDetails { get; private set; } = null!;
+
+        /// <summary>
+        /// Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+        /// </summary>
+        [Output("serialNumber")]
+        public Output<string> SerialNumber { get; private set; } = null!;
 
         /// <summary>
         /// The current lifecycle state of the resource.
@@ -230,6 +242,12 @@ namespace Pulumi.Oci.CapacityManagement
         [Input("compartmentId")]
         public Input<string>? CompartmentId { get; set; }
 
+        /// <summary>
+        /// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+        /// </summary>
+        [Input("creationSource")]
+        public Input<string>? CreationSource { get; set; }
+
         [Input("definedTags")]
         private InputMap<string>? _definedTags;
 
@@ -274,6 +292,12 @@ namespace Pulumi.Oci.CapacityManagement
         /// </summary>
         [Input("lifecycleDetails")]
         public Input<string>? LifecycleDetails { get; set; }
+
+        /// <summary>
+        /// Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+        /// </summary>
+        [Input("serialNumber")]
+        public Input<string>? SerialNumber { get; set; }
 
         /// <summary>
         /// The current lifecycle state of the resource.

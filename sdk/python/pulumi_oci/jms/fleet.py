@@ -177,13 +177,13 @@ class _FleetState:
         """
         Input properties used for looking up and filtering Fleet resources.
 
-        :param pulumi.Input[_builtins.int] approximate_application_count: The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param pulumi.Input[_builtins.int] approximate_installation_count: The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param pulumi.Input[_builtins.int] approximate_java_server_count: The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param pulumi.Input[_builtins.int] approximate_jre_count: The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param pulumi.Input[_builtins.int] approximate_library_count: The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param pulumi.Input[_builtins.int] approximate_library_vulnerability_count: The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param pulumi.Input[_builtins.int] approximate_managed_instance_count: The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param pulumi.Input[_builtins.int] approximate_application_count: The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param pulumi.Input[_builtins.int] approximate_installation_count: The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param pulumi.Input[_builtins.int] approximate_java_server_count: The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param pulumi.Input[_builtins.int] approximate_jre_count: The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param pulumi.Input[_builtins.int] approximate_library_count: The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param pulumi.Input[_builtins.int] approximate_library_vulnerability_count: The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param pulumi.Input[_builtins.int] approximate_managed_instance_count: The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment of the Fleet.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`. (See [Understanding Free-form Tags](https://docs.cloud.oracle.com/iaas/Content/Tagging/Tasks/managingtagsandtagnamespaces.htm)).
         :param pulumi.Input[_builtins.str] description: (Updatable) The Fleet's description. If nothing is provided, the Fleet description will be null.
@@ -191,7 +191,7 @@ class _FleetState:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type, or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`. (See [Managing Tags and Tag Namespaces](https://docs.cloud.oracle.com/iaas/Content/Tagging/Concepts/understandingfreeformtags.htm).)
         :param pulumi.Input['FleetInventoryLogArgs'] inventory_log: (Updatable) Custom Log for inventory or operation log.
         :param pulumi.Input[_builtins.bool] is_advanced_features_enabled: (Updatable) Whether or not advanced features are enabled in this Fleet. Deprecated, use `/fleets/{fleetId}/advanceFeatureConfiguration` API instead.
-        :param pulumi.Input[_builtins.bool] is_export_setting_enabled: Whether or not export setting is enabled in this Fleet.
+        :param pulumi.Input[_builtins.bool] is_export_setting_enabled: Deprecated Whether or not export setting is enabled in this Fleet.
         :param pulumi.Input['FleetOperationLogArgs'] operation_log: (Updatable) Custom Log for inventory or operation log.
         :param pulumi.Input[_builtins.str] state: The lifecycle state of the Fleet.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). System tags can be viewed by users, but can only be created by the system.  Example: `{"orcl-cloud.free-tier-retained": "true"}`
@@ -240,7 +240,7 @@ class _FleetState:
     @pulumi.getter(name="approximateApplicationCount")
     def approximate_application_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_application_count")
 
@@ -252,7 +252,7 @@ class _FleetState:
     @pulumi.getter(name="approximateInstallationCount")
     def approximate_installation_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_installation_count")
 
@@ -264,7 +264,7 @@ class _FleetState:
     @pulumi.getter(name="approximateJavaServerCount")
     def approximate_java_server_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_java_server_count")
 
@@ -276,7 +276,7 @@ class _FleetState:
     @pulumi.getter(name="approximateJreCount")
     def approximate_jre_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_jre_count")
 
@@ -288,7 +288,7 @@ class _FleetState:
     @pulumi.getter(name="approximateLibraryCount")
     def approximate_library_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_library_count")
 
@@ -300,7 +300,7 @@ class _FleetState:
     @pulumi.getter(name="approximateLibraryVulnerabilityCount")
     def approximate_library_vulnerability_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_library_vulnerability_count")
 
@@ -312,7 +312,7 @@ class _FleetState:
     @pulumi.getter(name="approximateManagedInstanceCount")
     def approximate_managed_instance_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_managed_instance_count")
 
@@ -408,7 +408,7 @@ class _FleetState:
     @pulumi.getter(name="isExportSettingEnabled")
     def is_export_setting_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether or not export setting is enabled in this Fleet.
+        Deprecated Whether or not export setting is enabled in this Fleet.
         """
         return pulumi.get(self, "is_export_setting_enabled")
 
@@ -690,13 +690,13 @@ class Fleet(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] approximate_application_count: The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param pulumi.Input[_builtins.int] approximate_installation_count: The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param pulumi.Input[_builtins.int] approximate_java_server_count: The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param pulumi.Input[_builtins.int] approximate_jre_count: The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param pulumi.Input[_builtins.int] approximate_library_count: The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param pulumi.Input[_builtins.int] approximate_library_vulnerability_count: The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
-        :param pulumi.Input[_builtins.int] approximate_managed_instance_count: The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param pulumi.Input[_builtins.int] approximate_application_count: The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param pulumi.Input[_builtins.int] approximate_installation_count: The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param pulumi.Input[_builtins.int] approximate_java_server_count: The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param pulumi.Input[_builtins.int] approximate_jre_count: The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param pulumi.Input[_builtins.int] approximate_library_count: The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param pulumi.Input[_builtins.int] approximate_library_vulnerability_count: The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        :param pulumi.Input[_builtins.int] approximate_managed_instance_count: The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         :param pulumi.Input[_builtins.str] compartment_id: (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment of the Fleet.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] defined_tags: (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`. (See [Understanding Free-form Tags](https://docs.cloud.oracle.com/iaas/Content/Tagging/Tasks/managingtagsandtagnamespaces.htm)).
         :param pulumi.Input[_builtins.str] description: (Updatable) The Fleet's description. If nothing is provided, the Fleet description will be null.
@@ -704,7 +704,7 @@ class Fleet(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] freeform_tags: (Updatable) Simple key-value pair that is applied without any predefined name, type, or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`. (See [Managing Tags and Tag Namespaces](https://docs.cloud.oracle.com/iaas/Content/Tagging/Concepts/understandingfreeformtags.htm).)
         :param pulumi.Input[Union['FleetInventoryLogArgs', 'FleetInventoryLogArgsDict', 'outputs.FleetInventoryLog']] inventory_log: (Updatable) Custom Log for inventory or operation log.
         :param pulumi.Input[_builtins.bool] is_advanced_features_enabled: (Updatable) Whether or not advanced features are enabled in this Fleet. Deprecated, use `/fleets/{fleetId}/advanceFeatureConfiguration` API instead.
-        :param pulumi.Input[_builtins.bool] is_export_setting_enabled: Whether or not export setting is enabled in this Fleet.
+        :param pulumi.Input[_builtins.bool] is_export_setting_enabled: Deprecated Whether or not export setting is enabled in this Fleet.
         :param pulumi.Input[Union['FleetOperationLogArgs', 'FleetOperationLogArgsDict', 'outputs.FleetOperationLog']] operation_log: (Updatable) Custom Log for inventory or operation log.
         :param pulumi.Input[_builtins.str] state: The lifecycle state of the Fleet.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). System tags can be viewed by users, but can only be created by the system.  Example: `{"orcl-cloud.free-tier-retained": "true"}`
@@ -783,7 +783,7 @@ class Fleet(pulumi.CustomResource):
     @pulumi.getter(name="approximateApplicationCount")
     def approximate_application_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_application_count")
 
@@ -791,7 +791,7 @@ class Fleet(pulumi.CustomResource):
     @pulumi.getter(name="approximateInstallationCount")
     def approximate_installation_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_installation_count")
 
@@ -799,7 +799,7 @@ class Fleet(pulumi.CustomResource):
     @pulumi.getter(name="approximateJavaServerCount")
     def approximate_java_server_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_java_server_count")
 
@@ -807,7 +807,7 @@ class Fleet(pulumi.CustomResource):
     @pulumi.getter(name="approximateJreCount")
     def approximate_jre_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_jre_count")
 
@@ -815,7 +815,7 @@ class Fleet(pulumi.CustomResource):
     @pulumi.getter(name="approximateLibraryCount")
     def approximate_library_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_library_count")
 
@@ -823,7 +823,7 @@ class Fleet(pulumi.CustomResource):
     @pulumi.getter(name="approximateLibraryVulnerabilityCount")
     def approximate_library_vulnerability_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_library_vulnerability_count")
 
@@ -831,7 +831,7 @@ class Fleet(pulumi.CustomResource):
     @pulumi.getter(name="approximateManagedInstanceCount")
     def approximate_managed_instance_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_managed_instance_count")
 
@@ -895,7 +895,7 @@ class Fleet(pulumi.CustomResource):
     @pulumi.getter(name="isExportSettingEnabled")
     def is_export_setting_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether or not export setting is enabled in this Fleet.
+        Deprecated Whether or not export setting is enabled in this Fleet.
         """
         return pulumi.get(self, "is_export_setting_enabled")
 

@@ -10,6 +10,7 @@ import com.pulumi.core.internal.Codegen;
 import com.pulumi.oci.NetworkFirewall.NetworkFirewallPolicySecurityRuleArgs;
 import com.pulumi.oci.NetworkFirewall.inputs.NetworkFirewallPolicySecurityRuleState;
 import com.pulumi.oci.NetworkFirewall.outputs.NetworkFirewallPolicySecurityRuleCondition;
+import com.pulumi.oci.NetworkFirewall.outputs.NetworkFirewallPolicySecurityRuleInspectionProfiles;
 import com.pulumi.oci.NetworkFirewall.outputs.NetworkFirewallPolicySecurityRulePosition;
 import com.pulumi.oci.Utilities;
 import java.lang.String;
@@ -37,6 +38,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.oci.NetworkFirewall.NetworkFirewallPolicySecurityRule;
  * import com.pulumi.oci.NetworkFirewall.NetworkFirewallPolicySecurityRuleArgs;
  * import com.pulumi.oci.NetworkFirewall.inputs.NetworkFirewallPolicySecurityRuleConditionArgs;
+ * import com.pulumi.oci.NetworkFirewall.inputs.NetworkFirewallPolicySecurityRuleInspectionProfilesArgs;
  * import com.pulumi.oci.NetworkFirewall.inputs.NetworkFirewallPolicySecurityRulePositionArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
@@ -64,6 +66,9 @@ import javax.annotation.Nullable;
  *             .networkFirewallPolicyId(testNetworkFirewallPolicy.get("id"))
  *             .description(networkFirewallPolicySecurityRuleDescription)
  *             .inspection(networkFirewallPolicySecurityRuleInspection)
+ *             .inspectionProfiles(NetworkFirewallPolicySecurityRuleInspectionProfilesArgs.builder()
+ *                 .urlFilteringProfileName(testNetworkFirewallPolicyProfileUrlFiltering.get("name"))
+ *                 .build())
  *             .positions(NetworkFirewallPolicySecurityRulePositionArgs.builder()
  *                 .afterRule(networkFirewallPolicySecurityRulePositionAfterRule)
  *                 .beforeRule(networkFirewallPolicySecurityRulePositionBeforeRule)
@@ -153,6 +158,20 @@ public class NetworkFirewallPolicySecurityRule extends com.pulumi.resources.Cust
      */
     public Output<Optional<String>> inspection() {
         return Codegen.optional(this.inspection);
+    }
+    /**
+     * (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+     * 
+     */
+    @Export(name="inspectionProfiles", refs={NetworkFirewallPolicySecurityRuleInspectionProfiles.class}, tree="[0]")
+    private Output<NetworkFirewallPolicySecurityRuleInspectionProfiles> inspectionProfiles;
+
+    /**
+     * @return (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+     * 
+     */
+    public Output<NetworkFirewallPolicySecurityRuleInspectionProfiles> inspectionProfiles() {
+        return this.inspectionProfiles;
     }
     /**
      * Name for the Security rule, must be unique within the policy.

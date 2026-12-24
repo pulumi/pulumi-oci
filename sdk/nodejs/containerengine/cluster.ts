@@ -95,6 +95,10 @@ import * as utilities from "../utilities";
  *             freeformTags: {
  *                 Department: "Finance",
  *             },
+ *             loadBalancerSubnetSets: [{
+ *                 subnetIds: clusterOptionsServiceLbConfigLoadBalancerSubnetSetsSubnetIds,
+ *                 visibility: clusterOptionsServiceLbConfigLoadBalancerSubnetSetsVisibility,
+ *             }],
  *         },
  *         serviceLbSubnetIds: clusterOptionsServiceLbSubnetIds,
  *     },

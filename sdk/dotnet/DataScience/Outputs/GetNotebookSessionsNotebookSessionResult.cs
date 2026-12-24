@@ -50,6 +50,10 @@ namespace Pulumi.Oci.DataScience.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailResult> NotebookSessionConfigurationDetails;
         /// <summary>
+        /// Notebook Session Ingress configuration details.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailResult> NotebookSessionIngressConfigDetails;
+        /// <summary>
         /// Notebook Session runtime configuration details.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailResult> NotebookSessionRuntimeConfigDetails;
@@ -94,6 +98,8 @@ namespace Pulumi.Oci.DataScience.Outputs
 
             ImmutableArray<Outputs.GetNotebookSessionsNotebookSessionNotebookSessionConfigurationDetailResult> notebookSessionConfigurationDetails,
 
+            ImmutableArray<Outputs.GetNotebookSessionsNotebookSessionNotebookSessionIngressConfigDetailResult> notebookSessionIngressConfigDetails,
+
             ImmutableArray<Outputs.GetNotebookSessionsNotebookSessionNotebookSessionRuntimeConfigDetailResult> notebookSessionRuntimeConfigDetails,
 
             ImmutableArray<Outputs.GetNotebookSessionsNotebookSessionNotebookSessionStorageMountConfigurationDetailsListResult> notebookSessionStorageMountConfigurationDetailsLists,
@@ -115,6 +121,7 @@ namespace Pulumi.Oci.DataScience.Outputs
             LifecycleDetails = lifecycleDetails;
             NotebookSessionConfigDetails = notebookSessionConfigDetails;
             NotebookSessionConfigurationDetails = notebookSessionConfigurationDetails;
+            NotebookSessionIngressConfigDetails = notebookSessionIngressConfigDetails;
             NotebookSessionRuntimeConfigDetails = notebookSessionRuntimeConfigDetails;
             NotebookSessionStorageMountConfigurationDetailsLists = notebookSessionStorageMountConfigurationDetailsLists;
             NotebookSessionUrl = notebookSessionUrl;

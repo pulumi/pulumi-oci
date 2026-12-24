@@ -8,7 +8,7 @@ import (
 	"reflect"
 
 	"errors"
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -26,7 +26,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/fleetsoftwareupdate"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/fleetsoftwareupdate"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -45,12 +45,13 @@ import (
 //							Strategy: pulumi.Any(fsuCollectionComponentsFleetDiscoveryStrategy),
 //							Filters: fleetsoftwareupdate.FsuCollectionComponentFleetDiscoveryFilterArray{
 //								&fleetsoftwareupdate.FsuCollectionComponentFleetDiscoveryFilterArgs{
-//									Type:            pulumi.Any(fsuCollectionComponentsFleetDiscoveryFiltersType),
-//									EntityType:      pulumi.Any(fsuCollectionComponentsFleetDiscoveryFiltersEntityType),
-//									ExadataReleases: pulumi.Any(fsuCollectionComponentsFleetDiscoveryFiltersExadataReleases),
-//									Identifiers:     pulumi.Any(fsuCollectionComponentsFleetDiscoveryFiltersIdentifiers),
-//									Mode:            pulumi.Any(fsuCollectionComponentsFleetDiscoveryFiltersMode),
-//									Operator:        pulumi.Any(fsuCollectionComponentsFleetDiscoveryFiltersOperator),
+//									Type:                  pulumi.Any(fsuCollectionComponentsFleetDiscoveryFiltersType),
+//									CustomExadataReleases: pulumi.Any(fsuCollectionComponentsFleetDiscoveryFiltersCustomExadataReleases),
+//									EntityType:            pulumi.Any(fsuCollectionComponentsFleetDiscoveryFiltersEntityType),
+//									ExadataReleases:       pulumi.Any(fsuCollectionComponentsFleetDiscoveryFiltersExadataReleases),
+//									Identifiers:           pulumi.Any(fsuCollectionComponentsFleetDiscoveryFiltersIdentifiers),
+//									Mode:                  pulumi.Any(fsuCollectionComponentsFleetDiscoveryFiltersMode),
+//									Operator:              pulumi.Any(fsuCollectionComponentsFleetDiscoveryFiltersOperator),
 //									Tags: fleetsoftwareupdate.FsuCollectionComponentFleetDiscoveryFilterTagArray{
 //										&fleetsoftwareupdate.FsuCollectionComponentFleetDiscoveryFilterTagArgs{
 //											Key:       pulumi.Any(fsuCollectionComponentsFleetDiscoveryFiltersTagsKey),
@@ -75,13 +76,14 @@ import (
 //					Strategy: pulumi.Any(fsuCollectionFleetDiscoveryStrategy),
 //					Filters: fleetsoftwareupdate.FsuCollectionFleetDiscoveryFilterArray{
 //						&fleetsoftwareupdate.FsuCollectionFleetDiscoveryFilterArgs{
-//							Type:            pulumi.Any(fsuCollectionFleetDiscoveryFiltersType),
-//							EntityType:      pulumi.Any(fsuCollectionFleetDiscoveryFiltersEntityType),
-//							ExadataReleases: pulumi.Any(fsuCollectionFleetDiscoveryFiltersExadataReleases),
-//							Identifiers:     pulumi.Any(fsuCollectionFleetDiscoveryFiltersIdentifiers),
-//							Mode:            pulumi.Any(fsuCollectionFleetDiscoveryFiltersMode),
-//							Names:           pulumi.Any(fsuCollectionFleetDiscoveryFiltersNames),
-//							Operator:        pulumi.Any(fsuCollectionFleetDiscoveryFiltersOperator),
+//							Type:                  pulumi.Any(fsuCollectionFleetDiscoveryFiltersType),
+//							CustomExadataReleases: pulumi.Any(fsuCollectionFleetDiscoveryFiltersCustomExadataReleases),
+//							EntityType:            pulumi.Any(fsuCollectionFleetDiscoveryFiltersEntityType),
+//							ExadataReleases:       pulumi.Any(fsuCollectionFleetDiscoveryFiltersExadataReleases),
+//							Identifiers:           pulumi.Any(fsuCollectionFleetDiscoveryFiltersIdentifiers),
+//							Mode:                  pulumi.Any(fsuCollectionFleetDiscoveryFiltersMode),
+//							Names:                 pulumi.Any(fsuCollectionFleetDiscoveryFiltersNames),
+//							Operator:              pulumi.Any(fsuCollectionFleetDiscoveryFiltersOperator),
 //							Tags: fleetsoftwareupdate.FsuCollectionFleetDiscoveryFilterTagArray{
 //								&fleetsoftwareupdate.FsuCollectionFleetDiscoveryFilterTagArgs{
 //									Key:       pulumi.Any(fsuCollectionFleetDiscoveryFiltersTagsKey),

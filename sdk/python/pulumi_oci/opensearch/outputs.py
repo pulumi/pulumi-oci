@@ -18,6 +18,8 @@ from . import outputs
 __all__ = [
     'ClusterCertificateConfig',
     'ClusterLoadBalancerConfig',
+    'ClusterLoggingConfig',
+    'ClusterLoggingConfigOpenSearchLoggingConfig',
     'ClusterMaintenanceDetails',
     'ClusterOutboundClusterConfig',
     'ClusterOutboundClusterConfigOutboundCluster',
@@ -28,16 +30,24 @@ __all__ = [
     'ClusterSecurityMasterUserAuthDetailsUserDetails',
     'ClusterSecurityMasterUserAuthDetailsUserDetailsPasswordDetails',
     'ClusterSecuritySamlConfig',
+    'OpensearchClusterPipelineLoggingConfig',
+    'OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig',
     'OpensearchClusterPipelineReverseConnectionEndpoint',
     'GetOpensearchClusterCertificateConfigResult',
     'GetOpensearchClusterLoadBalancerConfigResult',
+    'GetOpensearchClusterLoggingConfigResult',
+    'GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigResult',
     'GetOpensearchClusterMaintenanceDetailResult',
     'GetOpensearchClusterOutboundClusterConfigResult',
     'GetOpensearchClusterOutboundClusterConfigOutboundClusterResult',
+    'GetOpensearchClusterPipelineLoggingConfigResult',
+    'GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigResult',
     'GetOpensearchClusterPipelineReverseConnectionEndpointResult',
     'GetOpensearchClusterPipelinesFilterResult',
     'GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionResult',
     'GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemResult',
+    'GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigResult',
+    'GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigResult',
     'GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemReverseConnectionEndpointResult',
     'GetOpensearchClusterRemoteReindexTrustConfigResult',
     'GetOpensearchClusterRemoteReindexTrustConfigRemoteSourceResult',
@@ -51,6 +61,8 @@ __all__ = [
     'GetOpensearchClustersOpensearchClusterCollectionItemResult',
     'GetOpensearchClustersOpensearchClusterCollectionItemCertificateConfigResult',
     'GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigResult',
+    'GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigResult',
+    'GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigResult',
     'GetOpensearchClustersOpensearchClusterCollectionItemMaintenanceDetailResult',
     'GetOpensearchClustersOpensearchClusterCollectionItemOutboundClusterConfigResult',
     'GetOpensearchClustersOpensearchClusterCollectionItemOutboundClusterConfigOutboundClusterResult',
@@ -206,6 +218,77 @@ class ClusterLoadBalancerConfig(dict):
         (Updatable) Minimum bandwidth (Mbps) of OpenSearch load balancer. Not applicable for network load balancer service.
         """
         return pulumi.get(self, "load_balancer_min_bandwidth_in_mbps")
+
+
+@pulumi.output_type
+class ClusterLoggingConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "openSearchLoggingConfigs":
+            suggest = "open_search_logging_configs"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ClusterLoggingConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ClusterLoggingConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ClusterLoggingConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 open_search_logging_configs: Optional[Sequence['outputs.ClusterLoggingConfigOpenSearchLoggingConfig']] = None):
+        """
+        :param Sequence['ClusterLoggingConfigOpenSearchLoggingConfigArgs'] open_search_logging_configs: (Updatable) Specifies configured sink clusters for logs
+        """
+        if open_search_logging_configs is not None:
+            pulumi.set(__self__, "open_search_logging_configs", open_search_logging_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="openSearchLoggingConfigs")
+    def open_search_logging_configs(self) -> Optional[Sequence['outputs.ClusterLoggingConfigOpenSearchLoggingConfig']]:
+        """
+        (Updatable) Specifies configured sink clusters for logs
+        """
+        return pulumi.get(self, "open_search_logging_configs")
+
+
+@pulumi.output_type
+class ClusterLoggingConfigOpenSearchLoggingConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "logRetentionDays":
+            suggest = "log_retention_days"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ClusterLoggingConfigOpenSearchLoggingConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ClusterLoggingConfigOpenSearchLoggingConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ClusterLoggingConfigOpenSearchLoggingConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 log_retention_days: _builtins.int):
+        """
+        :param _builtins.int log_retention_days: (Updatable) the age of an index after which the index will get deleted by ISM policy
+        """
+        pulumi.set(__self__, "log_retention_days", log_retention_days)
+
+    @_builtins.property
+    @pulumi.getter(name="logRetentionDays")
+    def log_retention_days(self) -> _builtins.int:
+        """
+        (Updatable) the age of an index after which the index will get deleted by ISM policy
+        """
+        return pulumi.get(self, "log_retention_days")
 
 
 @pulumi.output_type
@@ -843,6 +926,77 @@ class ClusterSecuritySamlConfig(dict):
 
 
 @pulumi.output_type
+class OpensearchClusterPipelineLoggingConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "openSearchLoggingConfigs":
+            suggest = "open_search_logging_configs"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OpensearchClusterPipelineLoggingConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OpensearchClusterPipelineLoggingConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OpensearchClusterPipelineLoggingConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 open_search_logging_configs: Optional[Sequence['outputs.OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig']] = None):
+        """
+        :param Sequence['OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs'] open_search_logging_configs: (Updatable) Specifies configured sink clusters for logs
+        """
+        if open_search_logging_configs is not None:
+            pulumi.set(__self__, "open_search_logging_configs", open_search_logging_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="openSearchLoggingConfigs")
+    def open_search_logging_configs(self) -> Optional[Sequence['outputs.OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig']]:
+        """
+        (Updatable) Specifies configured sink clusters for logs
+        """
+        return pulumi.get(self, "open_search_logging_configs")
+
+
+@pulumi.output_type
+class OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "logRetentionDays":
+            suggest = "log_retention_days"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 log_retention_days: _builtins.int):
+        """
+        :param _builtins.int log_retention_days: (Updatable) the age of an index after which the index will get deleted by ISM policy
+        """
+        pulumi.set(__self__, "log_retention_days", log_retention_days)
+
+    @_builtins.property
+    @pulumi.getter(name="logRetentionDays")
+    def log_retention_days(self) -> _builtins.int:
+        """
+        (Updatable) the age of an index after which the index will get deleted by ISM policy
+        """
+        return pulumi.get(self, "log_retention_days")
+
+
+@pulumi.output_type
 class OpensearchClusterPipelineReverseConnectionEndpoint(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -979,6 +1133,42 @@ class GetOpensearchClusterLoadBalancerConfigResult(dict):
         Load balancer service for OpenSearch and OpenDashboard load balancer. Default value is LOAD_BALANCER.
         """
         return pulumi.get(self, "load_balancer_service_type")
+
+
+@pulumi.output_type
+class GetOpensearchClusterLoggingConfigResult(dict):
+    def __init__(__self__, *,
+                 open_search_logging_configs: Sequence['outputs.GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigResult']):
+        """
+        :param Sequence['GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigArgs'] open_search_logging_configs: Specifies configured sink clusters for logs
+        """
+        pulumi.set(__self__, "open_search_logging_configs", open_search_logging_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="openSearchLoggingConfigs")
+    def open_search_logging_configs(self) -> Sequence['outputs.GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigResult']:
+        """
+        Specifies configured sink clusters for logs
+        """
+        return pulumi.get(self, "open_search_logging_configs")
+
+
+@pulumi.output_type
+class GetOpensearchClusterLoggingConfigOpenSearchLoggingConfigResult(dict):
+    def __init__(__self__, *,
+                 log_retention_days: _builtins.int):
+        """
+        :param _builtins.int log_retention_days: the age of an index after which the index will get deleted by ISM policy
+        """
+        pulumi.set(__self__, "log_retention_days", log_retention_days)
+
+    @_builtins.property
+    @pulumi.getter(name="logRetentionDays")
+    def log_retention_days(self) -> _builtins.int:
+        """
+        the age of an index after which the index will get deleted by ISM policy
+        """
+        return pulumi.get(self, "log_retention_days")
 
 
 @pulumi.output_type
@@ -1124,6 +1314,42 @@ class GetOpensearchClusterOutboundClusterConfigOutboundClusterResult(dict):
 
 
 @pulumi.output_type
+class GetOpensearchClusterPipelineLoggingConfigResult(dict):
+    def __init__(__self__, *,
+                 open_search_logging_configs: Sequence['outputs.GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigResult']):
+        """
+        :param Sequence['GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigArgs'] open_search_logging_configs: Specifies configured sink clusters for logs
+        """
+        pulumi.set(__self__, "open_search_logging_configs", open_search_logging_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="openSearchLoggingConfigs")
+    def open_search_logging_configs(self) -> Sequence['outputs.GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigResult']:
+        """
+        Specifies configured sink clusters for logs
+        """
+        return pulumi.get(self, "open_search_logging_configs")
+
+
+@pulumi.output_type
+class GetOpensearchClusterPipelineLoggingConfigOpenSearchLoggingConfigResult(dict):
+    def __init__(__self__, *,
+                 log_retention_days: _builtins.int):
+        """
+        :param _builtins.int log_retention_days: the age of an index after which the index will get deleted by ISM policy
+        """
+        pulumi.set(__self__, "log_retention_days", log_retention_days)
+
+    @_builtins.property
+    @pulumi.getter(name="logRetentionDays")
+    def log_retention_days(self) -> _builtins.int:
+        """
+        the age of an index after which the index will get deleted by ISM policy
+        """
+        return pulumi.get(self, "log_retention_days")
+
+
+@pulumi.output_type
 class GetOpensearchClusterPipelineReverseConnectionEndpointResult(dict):
     def __init__(__self__, *,
                  customer_fqdn: _builtins.str,
@@ -1200,6 +1426,7 @@ class GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemResult
                  display_name: _builtins.str,
                  freeform_tags: Mapping[str, _builtins.str],
                  id: _builtins.str,
+                 logging_configs: Sequence['outputs.GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigResult'],
                  memory_gb: _builtins.int,
                  node_count: _builtins.int,
                  node_shape: _builtins.str,
@@ -1226,6 +1453,7 @@ class GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemResult
         :param _builtins.str display_name: A filter to return only resources that match the entire display name given.
         :param Mapping[str, _builtins.str] freeform_tags: Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
         :param _builtins.str id: unique OpensearchClusterPipeline identifier
+        :param Sequence['GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigArgs'] logging_configs: Specifies logging configuration for the given cluster or pipeline
         :param _builtins.int memory_gb: The amount of memory in GB, for each pipeline node.
         :param _builtins.int node_count: The number of nodes configured for the pipeline.
         :param _builtins.str node_shape: The pipeline node shape.
@@ -1251,6 +1479,7 @@ class GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemResult
         pulumi.set(__self__, "display_name", display_name)
         pulumi.set(__self__, "freeform_tags", freeform_tags)
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "logging_configs", logging_configs)
         pulumi.set(__self__, "memory_gb", memory_gb)
         pulumi.set(__self__, "node_count", node_count)
         pulumi.set(__self__, "node_shape", node_shape)
@@ -1318,6 +1547,14 @@ class GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemResult
         unique OpensearchClusterPipeline identifier
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="loggingConfigs")
+    def logging_configs(self) -> Sequence['outputs.GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigResult']:
+        """
+        Specifies logging configuration for the given cluster or pipeline
+        """
+        return pulumi.get(self, "logging_configs")
 
     @_builtins.property
     @pulumi.getter(name="memoryGb")
@@ -1467,6 +1704,42 @@ class GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemResult
         The OCID of the pipeline's VCN.
         """
         return pulumi.get(self, "vcn_id")
+
+
+@pulumi.output_type
+class GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigResult(dict):
+    def __init__(__self__, *,
+                 open_search_logging_configs: Sequence['outputs.GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigResult']):
+        """
+        :param Sequence['GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigArgs'] open_search_logging_configs: Specifies configured sink clusters for logs
+        """
+        pulumi.set(__self__, "open_search_logging_configs", open_search_logging_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="openSearchLoggingConfigs")
+    def open_search_logging_configs(self) -> Sequence['outputs.GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigResult']:
+        """
+        Specifies configured sink clusters for logs
+        """
+        return pulumi.get(self, "open_search_logging_configs")
+
+
+@pulumi.output_type
+class GetOpensearchClusterPipelinesOpensearchClusterPipelineCollectionItemLoggingConfigOpenSearchLoggingConfigResult(dict):
+    def __init__(__self__, *,
+                 log_retention_days: _builtins.int):
+        """
+        :param _builtins.int log_retention_days: the age of an index after which the index will get deleted by ISM policy
+        """
+        pulumi.set(__self__, "log_retention_days", log_retention_days)
+
+    @_builtins.property
+    @pulumi.getter(name="logRetentionDays")
+    def log_retention_days(self) -> _builtins.int:
+        """
+        the age of an index after which the index will get deleted by ISM policy
+        """
+        return pulumi.get(self, "log_retention_days")
 
 
 @pulumi.output_type
@@ -1780,6 +2053,7 @@ class GetOpensearchClustersOpensearchClusterCollectionItemResult(dict):
                  inbound_cluster_ids: Sequence[_builtins.str],
                  lifecycle_details: _builtins.str,
                  load_balancer_configs: Sequence['outputs.GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigResult'],
+                 logging_configs: Sequence['outputs.GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigResult'],
                  maintenance_details: Sequence['outputs.GetOpensearchClustersOpensearchClusterCollectionItemMaintenanceDetailResult'],
                  master_node_count: _builtins.int,
                  master_node_host_bare_metal_shape: _builtins.str,
@@ -1854,6 +2128,7 @@ class GetOpensearchClustersOpensearchClusterCollectionItemResult(dict):
         :param Sequence[_builtins.str] inbound_cluster_ids: List of inbound clusters for which this cluster is an outbound cluster
         :param _builtins.str lifecycle_details: Additional information about the current lifecycle state of the cluster.
         :param Sequence['GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigArgs'] load_balancer_configs: This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
+        :param Sequence['GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigArgs'] logging_configs: Specifies logging configuration for the given cluster or pipeline
         :param Sequence['GetOpensearchClustersOpensearchClusterCollectionItemMaintenanceDetailArgs'] maintenance_details: Details for the maintenance activity.
         :param _builtins.int master_node_count: The number of master nodes configured for the cluster.
         :param _builtins.str master_node_host_bare_metal_shape: The bare metal shape for the cluster's master nodes.
@@ -1926,6 +2201,7 @@ class GetOpensearchClustersOpensearchClusterCollectionItemResult(dict):
         pulumi.set(__self__, "inbound_cluster_ids", inbound_cluster_ids)
         pulumi.set(__self__, "lifecycle_details", lifecycle_details)
         pulumi.set(__self__, "load_balancer_configs", load_balancer_configs)
+        pulumi.set(__self__, "logging_configs", logging_configs)
         pulumi.set(__self__, "maintenance_details", maintenance_details)
         pulumi.set(__self__, "master_node_count", master_node_count)
         pulumi.set(__self__, "master_node_host_bare_metal_shape", master_node_host_bare_metal_shape)
@@ -2165,6 +2441,14 @@ class GetOpensearchClustersOpensearchClusterCollectionItemResult(dict):
         This config is used to choose the load balancer service and bandwidth for OpenSearch and OpenDashboard load balancers.
         """
         return pulumi.get(self, "load_balancer_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="loggingConfigs")
+    def logging_configs(self) -> Sequence['outputs.GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigResult']:
+        """
+        Specifies logging configuration for the given cluster or pipeline
+        """
+        return pulumi.get(self, "logging_configs")
 
     @_builtins.property
     @pulumi.getter(name="maintenanceDetails")
@@ -2647,6 +2931,42 @@ class GetOpensearchClustersOpensearchClusterCollectionItemLoadBalancerConfigResu
         Load balancer service for OpenSearch and OpenDashboard load balancer. Default value is LOAD_BALANCER.
         """
         return pulumi.get(self, "load_balancer_service_type")
+
+
+@pulumi.output_type
+class GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigResult(dict):
+    def __init__(__self__, *,
+                 open_search_logging_configs: Sequence['outputs.GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigResult']):
+        """
+        :param Sequence['GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigArgs'] open_search_logging_configs: Specifies configured sink clusters for logs
+        """
+        pulumi.set(__self__, "open_search_logging_configs", open_search_logging_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="openSearchLoggingConfigs")
+    def open_search_logging_configs(self) -> Sequence['outputs.GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigResult']:
+        """
+        Specifies configured sink clusters for logs
+        """
+        return pulumi.get(self, "open_search_logging_configs")
+
+
+@pulumi.output_type
+class GetOpensearchClustersOpensearchClusterCollectionItemLoggingConfigOpenSearchLoggingConfigResult(dict):
+    def __init__(__self__, *,
+                 log_retention_days: _builtins.int):
+        """
+        :param _builtins.int log_retention_days: the age of an index after which the index will get deleted by ISM policy
+        """
+        pulumi.set(__self__, "log_retention_days", log_retention_days)
+
+    @_builtins.property
+    @pulumi.getter(name="logRetentionDays")
+    def log_retention_days(self) -> _builtins.int:
+        """
+        the age of an index after which the index will get deleted by ISM policy
+        """
+        return pulumi.get(self, "log_retention_days")
 
 
 @pulumi.output_type

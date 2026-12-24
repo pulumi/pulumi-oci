@@ -14,6 +14,10 @@ namespace Pulumi.Oci.Jms.Outputs
     public sealed class GetFleetExportSettingExportDataFilterResult
     {
         /// <summary>
+        /// List of application labels to filter by exact match
+        /// </summary>
+        public readonly ImmutableArray<string> ApplicationLabels;
+        /// <summary>
         /// List of application names to filter by partial match
         /// </summary>
         public readonly ImmutableArray<string> ApplicationNameContains;
@@ -21,6 +25,14 @@ namespace Pulumi.Oci.Jms.Outputs
         /// List of application names to filter by exact match
         /// </summary>
         public readonly ImmutableArray<string> ApplicationNameEqualTos;
+        /// <summary>
+        /// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        /// </summary>
+        public readonly double CvssScoreGreaterThan;
+        /// <summary>
+        /// Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        /// </summary>
+        public readonly double CvssScoreLessThan;
         /// <summary>
         /// List of Java major versions to filter by
         /// </summary>
@@ -34,15 +46,37 @@ namespace Pulumi.Oci.Jms.Outputs
         /// </summary>
         public readonly ImmutableArray<string> JavaVersions;
         /// <summary>
+        /// List of library names to filter by partial match
+        /// </summary>
+        public readonly ImmutableArray<string> LibraryNameContains;
+        /// <summary>
+        /// List of library names to filter by exact match
+        /// </summary>
+        public readonly ImmutableArray<string> LibraryNameEqualTos;
+        /// <summary>
         /// The security statuses of the Java Runtime
         /// </summary>
         public readonly ImmutableArray<string> SecurityStatuses;
+        /// <summary>
+        /// List of vulnerability keys to filter by partial match
+        /// </summary>
+        public readonly ImmutableArray<string> VulnerabilityKeyContains;
+        /// <summary>
+        /// List of vulnerability keys to filter by exact match
+        /// </summary>
+        public readonly ImmutableArray<string> VulnerabilityKeyEqualTos;
 
         [OutputConstructor]
         private GetFleetExportSettingExportDataFilterResult(
+            ImmutableArray<string> applicationLabels,
+
             ImmutableArray<string> applicationNameContains,
 
             ImmutableArray<string> applicationNameEqualTos,
+
+            double cvssScoreGreaterThan,
+
+            double cvssScoreLessThan,
 
             ImmutableArray<string> javaMajorVersions,
 
@@ -50,14 +84,29 @@ namespace Pulumi.Oci.Jms.Outputs
 
             ImmutableArray<string> javaVersions,
 
-            ImmutableArray<string> securityStatuses)
+            ImmutableArray<string> libraryNameContains,
+
+            ImmutableArray<string> libraryNameEqualTos,
+
+            ImmutableArray<string> securityStatuses,
+
+            ImmutableArray<string> vulnerabilityKeyContains,
+
+            ImmutableArray<string> vulnerabilityKeyEqualTos)
         {
+            ApplicationLabels = applicationLabels;
             ApplicationNameContains = applicationNameContains;
             ApplicationNameEqualTos = applicationNameEqualTos;
+            CvssScoreGreaterThan = cvssScoreGreaterThan;
+            CvssScoreLessThan = cvssScoreLessThan;
             JavaMajorVersions = javaMajorVersions;
             JavaVendors = javaVendors;
             JavaVersions = javaVersions;
+            LibraryNameContains = libraryNameContains;
+            LibraryNameEqualTos = libraryNameEqualTos;
             SecurityStatuses = securityStatuses;
+            VulnerabilityKeyContains = vulnerabilityKeyContains;
+            VulnerabilityKeyEqualTos = vulnerabilityKeyEqualTos;
         }
     }
 }

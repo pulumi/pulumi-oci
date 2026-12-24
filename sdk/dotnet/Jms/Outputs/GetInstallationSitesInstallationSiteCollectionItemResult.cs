@@ -14,7 +14,7 @@ namespace Pulumi.Oci.Jms.Outputs
     public sealed class GetInstallationSitesInstallationSiteCollectionItemResult
     {
         /// <summary>
-        /// The approximate count of applications running on this installation
+        /// The approximate count of applications running on this installation in the last 24 hours.
         /// </summary>
         public readonly int ApproximateApplicationCount;
         /// <summary>

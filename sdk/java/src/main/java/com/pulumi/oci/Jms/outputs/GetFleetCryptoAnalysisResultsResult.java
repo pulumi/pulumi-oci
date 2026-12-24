@@ -61,6 +61,11 @@ public final class GetFleetCryptoAnalysisResultsResult {
     private @Nullable Integer nonCompliantFindingCountGreaterThan;
     private @Nullable String timeEnd;
     private @Nullable String timeStart;
+    /**
+     * @return The OCID of the work request to start the analysis.
+     * 
+     */
+    private @Nullable String workRequestId;
 
     private GetFleetCryptoAnalysisResultsResult() {}
     /**
@@ -134,6 +139,13 @@ public final class GetFleetCryptoAnalysisResultsResult {
     public Optional<String> timeStart() {
         return Optional.ofNullable(this.timeStart);
     }
+    /**
+     * @return The OCID of the work request to start the analysis.
+     * 
+     */
+    public Optional<String> workRequestId() {
+        return Optional.ofNullable(this.workRequestId);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -157,6 +169,7 @@ public final class GetFleetCryptoAnalysisResultsResult {
         private @Nullable Integer nonCompliantFindingCountGreaterThan;
         private @Nullable String timeEnd;
         private @Nullable String timeStart;
+        private @Nullable String workRequestId;
         public Builder() {}
         public Builder(GetFleetCryptoAnalysisResultsResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -173,6 +186,7 @@ public final class GetFleetCryptoAnalysisResultsResult {
     	      this.nonCompliantFindingCountGreaterThan = defaults.nonCompliantFindingCountGreaterThan;
     	      this.timeEnd = defaults.timeEnd;
     	      this.timeStart = defaults.timeStart;
+    	      this.workRequestId = defaults.workRequestId;
         }
 
         @CustomType.Setter
@@ -265,6 +279,12 @@ public final class GetFleetCryptoAnalysisResultsResult {
             this.timeStart = timeStart;
             return this;
         }
+        @CustomType.Setter
+        public Builder workRequestId(@Nullable String workRequestId) {
+
+            this.workRequestId = workRequestId;
+            return this;
+        }
         public GetFleetCryptoAnalysisResultsResult build() {
             final var _resultValue = new GetFleetCryptoAnalysisResultsResult();
             _resultValue.aggregationMode = aggregationMode;
@@ -280,6 +300,7 @@ public final class GetFleetCryptoAnalysisResultsResult {
             _resultValue.nonCompliantFindingCountGreaterThan = nonCompliantFindingCountGreaterThan;
             _resultValue.timeEnd = timeEnd;
             _resultValue.timeStart = timeStart;
+            _resultValue.workRequestId = workRequestId;
             return _resultValue;
         }
     }

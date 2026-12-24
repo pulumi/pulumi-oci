@@ -92,7 +92,7 @@ public final class GetFleetPerformanceTuningAnalysisResultsPerformanceTuningAnal
      */
     private Integer warningCount;
     /**
-     * @return The OCID of the work request to start the analysis.
+     * @return Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
      * 
      */
     private String workRequestId;
@@ -211,7 +211,7 @@ public final class GetFleetPerformanceTuningAnalysisResultsPerformanceTuningAnal
         return this.warningCount;
     }
     /**
-     * @return The OCID of the work request to start the analysis.
+     * @return Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the performance tuning analysis.
      * 
      */
     public String workRequestId() {

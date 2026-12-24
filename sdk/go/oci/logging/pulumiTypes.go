@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -14227,6 +14227,8 @@ type GetUnifiedAgentConfigurationsUnifiedAgentConfigurationCollectionItem struct
 	IsEnabled bool `pulumi:"isEnabled"`
 	// Lifecycle state of the log object
 	State string `pulumi:"state"`
+	// Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags map[string]string `pulumi:"systemTags"`
 	// Time the resource was created.
 	TimeCreated string `pulumi:"timeCreated"`
 	// Time the resource was last modified.
@@ -14265,6 +14267,8 @@ type GetUnifiedAgentConfigurationsUnifiedAgentConfigurationCollectionItemArgs st
 	IsEnabled pulumi.BoolInput `pulumi:"isEnabled"`
 	// Lifecycle state of the log object
 	State pulumi.StringInput `pulumi:"state"`
+	// Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+	SystemTags pulumi.StringMapInput `pulumi:"systemTags"`
 	// Time the resource was created.
 	TimeCreated pulumi.StringInput `pulumi:"timeCreated"`
 	// Time the resource was last modified.
@@ -14384,6 +14388,13 @@ func (o GetUnifiedAgentConfigurationsUnifiedAgentConfigurationCollectionItemOutp
 // Lifecycle state of the log object
 func (o GetUnifiedAgentConfigurationsUnifiedAgentConfigurationCollectionItemOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUnifiedAgentConfigurationsUnifiedAgentConfigurationCollectionItem) string { return v.State }).(pulumi.StringOutput)
+}
+
+// Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+func (o GetUnifiedAgentConfigurationsUnifiedAgentConfigurationCollectionItemOutput) SystemTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetUnifiedAgentConfigurationsUnifiedAgentConfigurationCollectionItem) map[string]string {
+		return v.SystemTags
+	}).(pulumi.StringMapOutput)
 }
 
 // Time the resource was created.

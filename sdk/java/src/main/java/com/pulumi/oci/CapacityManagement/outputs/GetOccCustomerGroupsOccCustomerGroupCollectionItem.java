@@ -19,6 +19,11 @@ public final class GetOccCustomerGroupsOccCustomerGroupCollectionItem {
      */
     private String compartmentId;
     /**
+     * @return Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+     * 
+     */
+    private Map<String,String> config;
+    /**
      * @return A list containing all the customers that belong to this customer group
      * 
      */
@@ -86,6 +91,13 @@ public final class GetOccCustomerGroupsOccCustomerGroupCollectionItem {
      */
     public String compartmentId() {
         return this.compartmentId;
+    }
+    /**
+     * @return Configuration values associated with the customer group. Each map value is a JSON-encoded object; use `jsonencode` when setting values.
+     * 
+     */
+    public Map<String,String> config() {
+        return this.config;
     }
     /**
      * @return A list containing all the customers that belong to this customer group
@@ -182,6 +194,7 @@ public final class GetOccCustomerGroupsOccCustomerGroupCollectionItem {
     @CustomType.Builder
     public static final class Builder {
         private String compartmentId;
+        private Map<String,String> config;
         private List<GetOccCustomerGroupsOccCustomerGroupCollectionItemCustomersList> customersLists;
         private Map<String,String> definedTags;
         private String description;
@@ -198,6 +211,7 @@ public final class GetOccCustomerGroupsOccCustomerGroupCollectionItem {
         public Builder(GetOccCustomerGroupsOccCustomerGroupCollectionItem defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.compartmentId = defaults.compartmentId;
+    	      this.config = defaults.config;
     	      this.customersLists = defaults.customersLists;
     	      this.definedTags = defaults.definedTags;
     	      this.description = defaults.description;
@@ -218,6 +232,14 @@ public final class GetOccCustomerGroupsOccCustomerGroupCollectionItem {
               throw new MissingRequiredPropertyException("GetOccCustomerGroupsOccCustomerGroupCollectionItem", "compartmentId");
             }
             this.compartmentId = compartmentId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder config(Map<String,String> config) {
+            if (config == null) {
+              throw new MissingRequiredPropertyException("GetOccCustomerGroupsOccCustomerGroupCollectionItem", "config");
+            }
+            this.config = config;
             return this;
         }
         @CustomType.Setter
@@ -322,6 +344,7 @@ public final class GetOccCustomerGroupsOccCustomerGroupCollectionItem {
         public GetOccCustomerGroupsOccCustomerGroupCollectionItem build() {
             final var _resultValue = new GetOccCustomerGroupsOccCustomerGroupCollectionItem();
             _resultValue.compartmentId = compartmentId;
+            _resultValue.config = config;
             _resultValue.customersLists = customersLists;
             _resultValue.definedTags = definedTags;
             _resultValue.description = description;

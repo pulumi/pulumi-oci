@@ -39,6 +39,10 @@ namespace Pulumi.Oci.Oci.Outputs
         /// </summary>
         public readonly int Ecpu;
         /// <summary>
+        /// Details of the bring your own ADB instance.
+        /// </summary>
+        public readonly Outputs.DifStackAdbExternalDataLake? ExternalDataLake;
+        /// <summary>
         /// Id for the adw instance.
         /// </summary>
         public readonly string InstanceId;
@@ -75,6 +79,8 @@ namespace Pulumi.Oci.Oci.Outputs
 
             int ecpu,
 
+            Outputs.DifStackAdbExternalDataLake? externalDataLake,
+
             string instanceId,
 
             bool? isMtlsConnectionRequired,
@@ -92,6 +98,7 @@ namespace Pulumi.Oci.Oci.Outputs
             DbVersion = dbVersion;
             DbWorkload = dbWorkload;
             Ecpu = ecpu;
+            ExternalDataLake = externalDataLake;
             InstanceId = instanceId;
             IsMtlsConnectionRequired = isMtlsConnectionRequired;
             IsPublic = isPublic;

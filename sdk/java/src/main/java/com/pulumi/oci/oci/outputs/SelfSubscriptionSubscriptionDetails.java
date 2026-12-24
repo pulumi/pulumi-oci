@@ -5,11 +5,12 @@ package com.pulumi.oci.oci.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import com.pulumi.oci.oci.outputs.SelfSubscriptionSubscriptionDetailsBillingDetails;
+import com.pulumi.oci.oci.outputs.SelfSubscriptionSubscriptionDetailsBillingDetail;
 import com.pulumi.oci.oci.outputs.SelfSubscriptionSubscriptionDetailsPricingPlan;
 import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -25,7 +26,7 @@ public final class SelfSubscriptionSubscriptionDetails {
      * @return Billing details associated with the subscription plan and its usage dimensions.
      * 
      */
-    private SelfSubscriptionSubscriptionDetailsBillingDetails billingDetails;
+    private List<SelfSubscriptionSubscriptionDetailsBillingDetail> billingDetails;
     /**
      * @return The currency supported, in the format specified by ISO-4217
      * 
@@ -59,7 +60,7 @@ public final class SelfSubscriptionSubscriptionDetails {
      * @return Billing details associated with the subscription plan and its usage dimensions.
      * 
      */
-    public SelfSubscriptionSubscriptionDetailsBillingDetails billingDetails() {
+    public List<SelfSubscriptionSubscriptionDetailsBillingDetail> billingDetails() {
         return this.billingDetails;
     }
     /**
@@ -101,7 +102,7 @@ public final class SelfSubscriptionSubscriptionDetails {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable Double amount;
-        private SelfSubscriptionSubscriptionDetailsBillingDetails billingDetails;
+        private List<SelfSubscriptionSubscriptionDetailsBillingDetail> billingDetails;
         private @Nullable String currency;
         private @Nullable Boolean isAutoRenew;
         private String partnerRegistrationUrl;
@@ -124,12 +125,15 @@ public final class SelfSubscriptionSubscriptionDetails {
             return this;
         }
         @CustomType.Setter
-        public Builder billingDetails(SelfSubscriptionSubscriptionDetailsBillingDetails billingDetails) {
+        public Builder billingDetails(List<SelfSubscriptionSubscriptionDetailsBillingDetail> billingDetails) {
             if (billingDetails == null) {
               throw new MissingRequiredPropertyException("SelfSubscriptionSubscriptionDetails", "billingDetails");
             }
             this.billingDetails = billingDetails;
             return this;
+        }
+        public Builder billingDetails(SelfSubscriptionSubscriptionDetailsBillingDetail... billingDetails) {
+            return billingDetails(List.of(billingDetails));
         }
         @CustomType.Setter
         public Builder currency(@Nullable String currency) {

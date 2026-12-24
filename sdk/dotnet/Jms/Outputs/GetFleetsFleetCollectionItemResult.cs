@@ -14,31 +14,31 @@ namespace Pulumi.Oci.Jms.Outputs
     public sealed class GetFleetsFleetCollectionItemResult
     {
         /// <summary>
-        /// The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         public readonly int ApproximateApplicationCount;
         /// <summary>
-        /// The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         public readonly int ApproximateInstallationCount;
         /// <summary>
-        /// The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         public readonly int ApproximateJavaServerCount;
         /// <summary>
-        /// The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         public readonly int ApproximateJreCount;
         /// <summary>
-        /// The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         public readonly int ApproximateLibraryCount;
         /// <summary>
-        /// The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         public readonly int ApproximateLibraryVulnerabilityCount;
         /// <summary>
-        /// The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        /// The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         /// </summary>
         public readonly int ApproximateManagedInstanceCount;
         /// <summary>
@@ -74,7 +74,7 @@ namespace Pulumi.Oci.Jms.Outputs
         /// </summary>
         public readonly bool IsAdvancedFeaturesEnabled;
         /// <summary>
-        /// Whether or not export setting is enabled in this Fleet.
+        /// Deprecated Whether or not export setting is enabled in this Fleet.
         /// </summary>
         public readonly bool IsExportSettingEnabled;
         /// <summary>

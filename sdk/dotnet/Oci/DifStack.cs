@@ -30,11 +30,240 @@ namespace Pulumi.Oci.Oci
     ///         DisplayName = stackDisplayName,
     ///         Services = stackServices,
     ///         StackTemplates = stackStackTemplates,
+    ///         Caches = new[]
+    ///         {
+    ///             new Oci.Oci.Inputs.DifStackCacheArgs
+    ///             {
+    ///                 Clusters = new[]
+    ///                 {
+    ///                     new Oci.Oci.Inputs.DifStackCacheClusterArgs
+    ///                     {
+    ///                         ClusterMode = stackCacheClustersClusterMode,
+    ///                         InstanceId = testInstance.Id,
+    ///                         NodeCount = stackCacheClustersNodeCount,
+    ///                         NodeMemoryInGbs = stackCacheClustersNodeMemoryInGbs,
+    ///                         SoftwareVersion = stackCacheClustersSoftwareVersion,
+    ///                         SubnetId = testSubnet.Id,
+    ///                         ConfigSetDetails = new[]
+    ///                         {
+    ///                             new Oci.Oci.Inputs.DifStackCacheClusterConfigSetDetailArgs
+    ///                             {
+    ///                                 ConfigKey = stackCacheClustersConfigSetDetailConfigKey,
+    ///                                 ConfigValue = stackCacheClustersConfigSetDetailConfigValue,
+    ///                             },
+    ///                         },
+    ///                         ConfigSetId = stackCacheConfigSetId,
+    ///                         DifDependencies = new[]
+    ///                         {
+    ///                             new Oci.Oci.Inputs.DifStackCacheClusterDifDependencyArgs
+    ///                             {
+    ///                                 ServiceInstanceId = testInstance.Id,
+    ///                                 ServiceType = stackCacheClustersDifDependenciesServiceType,
+    ///                             },
+    ///                         },
+    ///                         NsgIds = stackCacheClustersNsgIds,
+    ///                         ShardCount = stackCacheClustersShardCount,
+    ///                     },
+    ///                 },
+    ///                 Users = new[]
+    ///                 {
+    ///                     new Oci.Oci.Inputs.DifStackCacheUserArgs
+    ///                     {
+    ///                         AclString = stackCacheUsersAclString,
+    ///                         AuthenticationMode = new Oci.Oci.Inputs.DifStackCacheUserAuthenticationModeArgs
+    ///                         {
+    ///                             Type = stackCacheUsersAuthenticationModeType,
+    ///                             SecretId = testSecret.Id,
+    ///                         },
+    ///                         InstanceId = testInstance.Id,
+    ///                         Status = stackCacheUsersStatus,
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///         Dataintegrations = new[]
+    ///         {
+    ///             new Oci.Oci.Inputs.DifStackDataintegrationArgs
+    ///             {
+    ///                 InstanceId = testInstance.Id,
+    ///                 IsPrivateNetworkEnabled = stackDataintegrationIsPrivateNetworkEnabled,
+    ///                 SubnetId = testSubnet.Id,
+    ///             },
+    ///         },
+    ///         Enterpriseais = new[]
+    ///         {
+    ///             new Oci.Oci.Inputs.DifStackEnterpriseaiArgs
+    ///             {
+    ///                 InstanceId = testInstance.Id,
+    ///                 Application = new Oci.Oci.Inputs.DifStackEnterpriseaiApplicationArgs
+    ///                 {
+    ///                     InboundAuthConfig = new Oci.Oci.Inputs.DifStackEnterpriseaiApplicationInboundAuthConfigArgs
+    ///                     {
+    ///                         DomainUrl = stackEnterpriseaiApplicationInboundAuthConfigDomainUrl,
+    ///                         Scope = stackEnterpriseaiApplicationInboundAuthConfigScope,
+    ///                         Audience = stackEnterpriseaiApplicationInboundAuthConfigAudience,
+    ///                     },
+    ///                     InboundNetworkingConfig = new Oci.Oci.Inputs.DifStackEnterpriseaiApplicationInboundNetworkingConfigArgs
+    ///                     {
+    ///                         EndpointMode = stackEnterpriseaiApplicationInboundNetworkingConfigEndpointMode,
+    ///                         PrivateEndpointId = testPrivateEndpoint.Id,
+    ///                     },
+    ///                     OutboundNetworkingConfig = new Oci.Oci.Inputs.DifStackEnterpriseaiApplicationOutboundNetworkingConfigArgs
+    ///                     {
+    ///                         NetworkMode = stackEnterpriseaiApplicationOutboundNetworkingConfigNetworkMode,
+    ///                         CustomSubnetId = testSubnet.Id,
+    ///                         NsgIds = stackEnterpriseaiApplicationOutboundNetworkingConfigNsgIds,
+    ///                     },
+    ///                     EnvironmentVariables = new[]
+    ///                     {
+    ///                         new Oci.Oci.Inputs.DifStackEnterpriseaiApplicationEnvironmentVariableArgs
+    ///                         {
+    ///                             Name = stackEnterpriseaiApplicationEnvironmentVariablesName,
+    ///                             Type = stackEnterpriseaiApplicationEnvironmentVariablesType,
+    ///                             Value = stackEnterpriseaiApplicationEnvironmentVariablesValue,
+    ///                         },
+    ///                     },
+    ///                     ScalingConfig = new Oci.Oci.Inputs.DifStackEnterpriseaiApplicationScalingConfigArgs
+    ///                     {
+    ///                         MaxReplica = stackEnterpriseaiApplicationScalingConfigMaxReplica,
+    ///                         MinReplica = stackEnterpriseaiApplicationScalingConfigMinReplica,
+    ///                         ScalingType = stackEnterpriseaiApplicationScalingConfigScalingType,
+    ///                         TargetConcurrencyThreshold = stackEnterpriseaiApplicationScalingConfigTargetConcurrencyThreshold,
+    ///                         TargetCpuThreshold = stackEnterpriseaiApplicationScalingConfigTargetCpuThreshold,
+    ///                         TargetMemoryThreshold = stackEnterpriseaiApplicationScalingConfigTargetMemoryThreshold,
+    ///                         TargetRpsThreshold = stackEnterpriseaiApplicationScalingConfigTargetRpsThreshold,
+    ///                     },
+    ///                     StorageConfigs = new[]
+    ///                     {
+    ///                         new Oci.Oci.Inputs.DifStackEnterpriseaiApplicationStorageConfigArgs
+    ///                         {
+    ///                             EnvironmentVariableKey = stackEnterpriseaiApplicationStorageConfigsEnvironmentVariableKey,
+    ///                             StorageId = enterpriseaiStorageId,
+    ///                         },
+    ///                     },
+    ///                 },
+    ///                 PrivateEndpoint = new Oci.Oci.Inputs.DifStackEnterpriseaiPrivateEndpointArgs
+    ///                 {
+    ///                     DnsPrefix = stackEnterpriseaiPrivateEndpointDnsPrefix,
+    ///                     SubnetId = testSubnet.Id,
+    ///                     IsAllowOnDemand = stackEnterpriseaiPrivateEndpointIsAllowOnDemand,
+    ///                     NsgIds = stackEnterpriseaiPrivateEndpointNsgIds,
+    ///                     ResourceType = stackEnterpriseaiPrivateEndpointResourceType,
+    ///                 },
+    ///                 Project = new Oci.Oci.Inputs.DifStackEnterpriseaiProjectArgs
+    ///                 {
+    ///                     ConversationConfig = new Oci.Oci.Inputs.DifStackEnterpriseaiProjectConversationConfigArgs
+    ///                     {
+    ///                         ConversationsRetentionInHours = stackEnterpriseaiProjectConversationConfigConversationsRetentionInHours,
+    ///                         ResponsesRetentionInHours = stackEnterpriseaiProjectConversationConfigResponsesRetentionInHours,
+    ///                     },
+    ///                     LongTermMemoryConfig = new Oci.Oci.Inputs.DifStackEnterpriseaiProjectLongTermMemoryConfigArgs
+    ///                     {
+    ///                         EmbeddingModelId = testModel.Id,
+    ///                         ExtractionModelId = testModel.Id,
+    ///                     },
+    ///                     ShortTermMemoryOptimizationConfig = new Oci.Oci.Inputs.DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfigArgs
+    ///                     {
+    ///                         CondenserConfigModelId = testModel.Id,
+    ///                     },
+    ///                 },
+    ///                 VectorStore = new Oci.Oci.Inputs.DifStackEnterpriseaiVectorStoreArgs
+    ///                 {
+    ///                     DataSourceType = stackEnterpriseaiVectorStoreDataSourceType,
+    ///                     EnrichmentConnectionId = testConnection.Id,
+    ///                     QueryingConnectionId = testConnection.Id,
+    ///                     RefreshSchedule = stackEnterpriseaiVectorStoreRefreshSchedule,
+    ///                     Schemas = stackEnterpriseaiVectorStoreSchemas,
+    ///                 },
+    ///             },
+    ///         },
+    ///         Managedkafkas = new[]
+    ///         {
+    ///             new Oci.Oci.Inputs.DifStackManagedkafkaArgs
+    ///             {
+    ///                 AccessSubnets = stackManagedkafkaAccessSubnets,
+    ///                 BrokerShape = new Oci.Oci.Inputs.DifStackManagedkafkaBrokerShapeArgs
+    ///                 {
+    ///                     NodeCount = stackManagedkafkaBrokerShapeNodeCount,
+    ///                     OcpuCount = stackManagedkafkaBrokerShapeOcpuCount,
+    ///                     NodeShape = stackManagedkafkaBrokerShapeNodeShape,
+    ///                     StorageSizeInGbs = stackManagedkafkaBrokerShapeStorageSizeInGbs,
+    ///                 },
+    ///                 CoordinationType = stackManagedkafkaCoordinationType,
+    ///                 InstanceId = testInstance.Id,
+    ///                 KafkaVersion = stackManagedkafkaKafkaVersion,
+    ///                 SuperUserSecretId = testSecret.Id,
+    ///             },
+    ///         },
+    ///         Opensearches = new[]
+    ///         {
+    ///             new Oci.Oci.Inputs.DifStackOpensearchArgs
+    ///             {
+    ///                 DashboardNode = new Oci.Oci.Inputs.DifStackOpensearchDashboardNodeArgs
+    ///                 {
+    ///                     OpendashboardNodeCount = stackOpensearchDashboardNodeOpendashboardNodeCount,
+    ///                     OpendashboardNodeHostMemoryGb = stackOpensearchDashboardNodeOpendashboardNodeHostMemoryGb,
+    ///                     OpendashboardNodeHostOcpuCount = stackOpensearchDashboardNodeOpendashboardNodeHostOcpuCount,
+    ///                 },
+    ///                 DataNode = new Oci.Oci.Inputs.DifStackOpensearchDataNodeArgs
+    ///                 {
+    ///                     DataNodeCount = stackOpensearchDataNodeDataNodeCount,
+    ///                     DataNodeHostMemoryGb = stackOpensearchDataNodeDataNodeHostMemoryGb,
+    ///                     DataNodeHostOcpuCount = stackOpensearchDataNodeDataNodeHostOcpuCount,
+    ///                     DataNodeStorageGb = stackOpensearchDataNodeDataNodeStorageGb,
+    ///                 },
+    ///                 InstanceId = testInstance.Id,
+    ///                 MasterNode = new Oci.Oci.Inputs.DifStackOpensearchMasterNodeArgs
+    ///                 {
+    ///                     MasterNodeCount = stackOpensearchMasterNodeMasterNodeCount,
+    ///                     MasterNodeHostMemoryGb = stackOpensearchMasterNodeMasterNodeHostMemoryGb,
+    ///                     MasterNodeHostOcpuCount = stackOpensearchMasterNodeMasterNodeHostOcpuCount,
+    ///                 },
+    ///                 MasterSecretId = testSecret.Id,
+    ///                 SubnetId = testSubnet.Id,
+    ///                 Version = stackOpensearchVersion,
+    ///             },
+    ///         },
+    ///         Postgresqls = new[]
+    ///         {
+    ///             new Oci.Oci.Inputs.DifStackPostgresqlArgs
+    ///             {
+    ///                 Credentials = new Oci.Oci.Inputs.DifStackPostgresqlCredentialsArgs
+    ///                 {
+    ///                     SecretId = testSecret.Id,
+    ///                     Username = stackPostgresqlCredentialsUsername,
+    ///                     SecretVersion = stackPostgresqlCredentialsSecretVersion,
+    ///                 },
+    ///                 DbVersion = stackPostgresqlDbVersion,
+    ///                 InstanceId = testInstance.Id,
+    ///                 Iops = stackPostgresqlIops,
+    ///                 NetworkDetails = new Oci.Oci.Inputs.DifStackPostgresqlNetworkDetailsArgs
+    ///                 {
+    ///                     SubnetId = testSubnet.Id,
+    ///                     IsReaderEndpointEnabled = stackPostgresqlNetworkDetailsIsReaderEndpointEnabled,
+    ///                     NsgIds = stackPostgresqlNetworkDetailsNsgIds,
+    ///                     PrimaryDbEndpointPrivateIp = stackPostgresqlNetworkDetailsPrimaryDbEndpointPrivateIp,
+    ///                 },
+    ///                 Shape = stackPostgresqlShape,
+    ///                 ConfigId = testConfig.Id,
+    ///                 InstanceMemorySizeInGbs = stackPostgresqlInstanceMemorySizeInGbs,
+    ///                 InstanceOcpuCount = stackPostgresqlInstanceOcpuCount,
+    ///                 NodeCount = stackPostgresqlNodeCount,
+    ///                 NodeDetails = new[]
+    ///                 {
+    ///                     new Oci.Oci.Inputs.DifStackPostgresqlNodeDetailArgs
+    ///                     {
+    ///                         DisplayName = stackPostgresqlNodeDetailsDisplayName,
+    ///                         PrivateIp = stackPostgresqlNodeDetailsPrivateIp,
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
     ///         Adbs = new[]
     ///         {
     ///             new Oci.Oci.Inputs.DifStackAdbArgs
     ///             {
-    ///                 AdminPasswordId = testAdminPassword.Id,
+    ///                 AdminPasswordId = stackAdminPasswordId,
     ///                 DataStorageSizeInTbs = stackAdbDataStorageSizeInTbs,
     ///                 DbVersion = stackAdbDbVersion,
     ///                 DbWorkload = stackAdbDbWorkload,
@@ -145,8 +374,8 @@ namespace Pulumi.Oci.Oci
     ///                 {
     ///                     new Oci.Oci.Inputs.DifStackGgcConnectionArgs
     ///                     {
-    ///                         ConnectionName = testConnection.Name,
-    ///                         ConnectionId = testConnection.Id,
+    ///                         ConnectionName = testConnectionOciGoldenGateConnection.Name,
+    ///                         ConnectionId = testConnectionOciGoldenGateConnection.Id,
     ///                         DifDependencies = new[]
     ///                         {
     ///                             new Oci.Oci.Inputs.DifStackGgcConnectionDifDependencyArgs
@@ -303,6 +532,20 @@ namespace Pulumi.Oci.Oci
         public Output<ImmutableArray<Outputs.DifStackAidataplatform>> Aidataplatforms { get; private set; } = null!;
 
         /// <summary>
+        /// DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+        /// 
+        /// Artifact fields are submitted when `DeployArtifactsTrigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+        /// </summary>
+        [Output("archiveBucketInstanceId")]
+        public Output<string?> ArchiveBucketInstanceId { get; private set; } = null!;
+
+        /// <summary>
+        /// Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+        /// </summary>
+        [Output("caches")]
+        public Output<ImmutableArray<Outputs.DifStackCache>> Caches { get; private set; } = null!;
+
+        /// <summary>
         /// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment to create the Stack in.
         /// </summary>
         [Output("compartmentId")]
@@ -313,6 +556,12 @@ namespace Pulumi.Oci.Oci
         /// </summary>
         [Output("dataflows")]
         public Output<ImmutableArray<Outputs.DifStackDataflow>> Dataflows { get; private set; } = null!;
+
+        /// <summary>
+        /// DataIntegration Details if DataIntegration is included in services.
+        /// </summary>
+        [Output("dataintegrations")]
+        public Output<ImmutableArray<Outputs.DifStackDataintegration>> Dataintegrations { get; private set; } = null!;
 
         /// <summary>
         /// (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
@@ -331,7 +580,7 @@ namespace Pulumi.Oci.Oci
         /// - Change compartment (update compartment_id)
         /// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
         ///   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-        /// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+        /// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `Cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
         /// </summary>
         [Output("deployArtifactsTrigger")]
         public Output<int?> DeployArtifactsTrigger { get; private set; } = null!;
@@ -341,6 +590,12 @@ namespace Pulumi.Oci.Oci
         /// </summary>
         [Output("displayName")]
         public Output<string> DisplayName { get; private set; } = null!;
+
+        /// <summary>
+        /// (Updatable) Enterprise AI details if enterpriseai is included in services.
+        /// </summary>
+        [Output("enterpriseais")]
+        public Output<ImmutableArray<Outputs.DifStackEnterpriseai>> Enterpriseais { get; private set; } = null!;
 
         /// <summary>
         /// (Updatable) Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
@@ -367,6 +622,12 @@ namespace Pulumi.Oci.Oci
         public Output<string> LifecycleDetails { get; private set; } = null!;
 
         /// <summary>
+        /// (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+        /// </summary>
+        [Output("managedkafkas")]
+        public Output<ImmutableArray<Outputs.DifStackManagedkafka>> Managedkafkas { get; private set; } = null!;
+
+        /// <summary>
         /// email id to which the stack notifications would be sent.
         /// </summary>
         [Output("notificationEmail")]
@@ -389,6 +650,34 @@ namespace Pulumi.Oci.Oci
         /// </summary>
         [Output("omks")]
         public Output<ImmutableArray<Outputs.DifStackOmk>> Omks { get; private set; } = null!;
+
+        /// <summary>
+        /// (Updatable) OpenSearch details if opensearch is included in services.
+        /// </summary>
+        [Output("opensearches")]
+        public Output<ImmutableArray<Outputs.DifStackOpensearch>> Opensearches { get; private set; } = null!;
+
+        /// <summary>
+        /// (Updatable) PostgreSql DB System details if postgresql is included in the services.
+        /// </summary>
+        [Output("postgresqls")]
+        public Output<ImmutableArray<Outputs.DifStackPostgresql>> Postgresqls { get; private set; } = null!;
+
+        /// <summary>
+        /// (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+        /// 
+        /// ** IMPORTANT **
+        /// - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+        /// - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+        /// - Add service (increase add_service_trigger)
+        /// - Deploy artifacts (increase deploy_artifacts_trigger)
+        /// - Change compartment (update compartment_id)
+        /// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+        ///   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+        /// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+        /// </summary>
+        [Output("retryTrigger")]
+        public Output<int?> RetryTrigger { get; private set; } = null!;
 
         /// <summary>
         /// Details of the service onboarded for the data intelligence stack.
@@ -515,6 +804,26 @@ namespace Pulumi.Oci.Oci
         }
 
         /// <summary>
+        /// DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+        /// 
+        /// Artifact fields are submitted when `DeployArtifactsTrigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+        /// </summary>
+        [Input("archiveBucketInstanceId")]
+        public Input<string>? ArchiveBucketInstanceId { get; set; }
+
+        [Input("caches")]
+        private InputList<Inputs.DifStackCacheArgs>? _caches;
+
+        /// <summary>
+        /// Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+        /// </summary>
+        public InputList<Inputs.DifStackCacheArgs> Caches
+        {
+            get => _caches ?? (_caches = new InputList<Inputs.DifStackCacheArgs>());
+            set => _caches = value;
+        }
+
+        /// <summary>
         /// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment to create the Stack in.
         /// </summary>
         [Input("compartmentId", required: true)]
@@ -530,6 +839,18 @@ namespace Pulumi.Oci.Oci
         {
             get => _dataflows ?? (_dataflows = new InputList<Inputs.DifStackDataflowArgs>());
             set => _dataflows = value;
+        }
+
+        [Input("dataintegrations")]
+        private InputList<Inputs.DifStackDataintegrationArgs>? _dataintegrations;
+
+        /// <summary>
+        /// DataIntegration Details if DataIntegration is included in services.
+        /// </summary>
+        public InputList<Inputs.DifStackDataintegrationArgs> Dataintegrations
+        {
+            get => _dataintegrations ?? (_dataintegrations = new InputList<Inputs.DifStackDataintegrationArgs>());
+            set => _dataintegrations = value;
         }
 
         [Input("definedTags")]
@@ -555,7 +876,7 @@ namespace Pulumi.Oci.Oci
         /// - Change compartment (update compartment_id)
         /// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
         ///   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-        /// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+        /// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `Cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
         /// </summary>
         [Input("deployArtifactsTrigger")]
         public Input<int>? DeployArtifactsTrigger { get; set; }
@@ -565,6 +886,18 @@ namespace Pulumi.Oci.Oci
         /// </summary>
         [Input("displayName", required: true)]
         public Input<string> DisplayName { get; set; } = null!;
+
+        [Input("enterpriseais")]
+        private InputList<Inputs.DifStackEnterpriseaiArgs>? _enterpriseais;
+
+        /// <summary>
+        /// (Updatable) Enterprise AI details if enterpriseai is included in services.
+        /// </summary>
+        public InputList<Inputs.DifStackEnterpriseaiArgs> Enterpriseais
+        {
+            get => _enterpriseais ?? (_enterpriseais = new InputList<Inputs.DifStackEnterpriseaiArgs>());
+            set => _enterpriseais = value;
+        }
 
         [Input("freeformTags")]
         private InputMap<string>? _freeformTags;
@@ -600,6 +933,18 @@ namespace Pulumi.Oci.Oci
         {
             get => _ggcs ?? (_ggcs = new InputList<Inputs.DifStackGgcArgs>());
             set => _ggcs = value;
+        }
+
+        [Input("managedkafkas")]
+        private InputList<Inputs.DifStackManagedkafkaArgs>? _managedkafkas;
+
+        /// <summary>
+        /// (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+        /// </summary>
+        public InputList<Inputs.DifStackManagedkafkaArgs> Managedkafkas
+        {
+            get => _managedkafkas ?? (_managedkafkas = new InputList<Inputs.DifStackManagedkafkaArgs>());
+            set => _managedkafkas = value;
         }
 
         /// <summary>
@@ -643,6 +988,46 @@ namespace Pulumi.Oci.Oci
             get => _omks ?? (_omks = new InputList<Inputs.DifStackOmkArgs>());
             set => _omks = value;
         }
+
+        [Input("opensearches")]
+        private InputList<Inputs.DifStackOpensearchArgs>? _opensearches;
+
+        /// <summary>
+        /// (Updatable) OpenSearch details if opensearch is included in services.
+        /// </summary>
+        public InputList<Inputs.DifStackOpensearchArgs> Opensearches
+        {
+            get => _opensearches ?? (_opensearches = new InputList<Inputs.DifStackOpensearchArgs>());
+            set => _opensearches = value;
+        }
+
+        [Input("postgresqls")]
+        private InputList<Inputs.DifStackPostgresqlArgs>? _postgresqls;
+
+        /// <summary>
+        /// (Updatable) PostgreSql DB System details if postgresql is included in the services.
+        /// </summary>
+        public InputList<Inputs.DifStackPostgresqlArgs> Postgresqls
+        {
+            get => _postgresqls ?? (_postgresqls = new InputList<Inputs.DifStackPostgresqlArgs>());
+            set => _postgresqls = value;
+        }
+
+        /// <summary>
+        /// (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+        /// 
+        /// ** IMPORTANT **
+        /// - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+        /// - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+        /// - Add service (increase add_service_trigger)
+        /// - Deploy artifacts (increase deploy_artifacts_trigger)
+        /// - Change compartment (update compartment_id)
+        /// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+        ///   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+        /// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+        /// </summary>
+        [Input("retryTrigger")]
+        public Input<int>? RetryTrigger { get; set; }
 
         [Input("services", required: true)]
         private InputList<string>? _services;
@@ -713,6 +1098,26 @@ namespace Pulumi.Oci.Oci
         }
 
         /// <summary>
+        /// DIF Object Storage bucket instance identifier for archiving AIDP artifacts.
+        /// 
+        /// Artifact fields are submitted when `DeployArtifactsTrigger` increases. Keep existing create configuration in the same service block. Services without artifact fields are excluded from that deployment request. Cache and OpenSearch do not expose artifact deployment models in this SDK.
+        /// </summary>
+        [Input("archiveBucketInstanceId")]
+        public Input<string>? ArchiveBucketInstanceId { get; set; }
+
+        [Input("caches")]
+        private InputList<Inputs.DifStackCacheGetArgs>? _caches;
+
+        /// <summary>
+        /// Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+        /// </summary>
+        public InputList<Inputs.DifStackCacheGetArgs> Caches
+        {
+            get => _caches ?? (_caches = new InputList<Inputs.DifStackCacheGetArgs>());
+            set => _caches = value;
+        }
+
+        /// <summary>
         /// (Updatable) The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment to create the Stack in.
         /// </summary>
         [Input("compartmentId")]
@@ -728,6 +1133,18 @@ namespace Pulumi.Oci.Oci
         {
             get => _dataflows ?? (_dataflows = new InputList<Inputs.DifStackDataflowGetArgs>());
             set => _dataflows = value;
+        }
+
+        [Input("dataintegrations")]
+        private InputList<Inputs.DifStackDataintegrationGetArgs>? _dataintegrations;
+
+        /// <summary>
+        /// DataIntegration Details if DataIntegration is included in services.
+        /// </summary>
+        public InputList<Inputs.DifStackDataintegrationGetArgs> Dataintegrations
+        {
+            get => _dataintegrations ?? (_dataintegrations = new InputList<Inputs.DifStackDataintegrationGetArgs>());
+            set => _dataintegrations = value;
         }
 
         [Input("definedTags")]
@@ -753,7 +1170,7 @@ namespace Pulumi.Oci.Oci
         /// - Change compartment (update compartment_id)
         /// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
         ///   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
-        /// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+        /// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.* `Cache` - (Optional) (Updatable) Oracle Cloud Infrastructure Cache details if CACHE is included in services.
         /// </summary>
         [Input("deployArtifactsTrigger")]
         public Input<int>? DeployArtifactsTrigger { get; set; }
@@ -763,6 +1180,18 @@ namespace Pulumi.Oci.Oci
         /// </summary>
         [Input("displayName")]
         public Input<string>? DisplayName { get; set; }
+
+        [Input("enterpriseais")]
+        private InputList<Inputs.DifStackEnterpriseaiGetArgs>? _enterpriseais;
+
+        /// <summary>
+        /// (Updatable) Enterprise AI details if enterpriseai is included in services.
+        /// </summary>
+        public InputList<Inputs.DifStackEnterpriseaiGetArgs> Enterpriseais
+        {
+            get => _enterpriseais ?? (_enterpriseais = new InputList<Inputs.DifStackEnterpriseaiGetArgs>());
+            set => _enterpriseais = value;
+        }
 
         [Input("freeformTags")]
         private InputMap<string>? _freeformTags;
@@ -806,6 +1235,18 @@ namespace Pulumi.Oci.Oci
         [Input("lifecycleDetails")]
         public Input<string>? LifecycleDetails { get; set; }
 
+        [Input("managedkafkas")]
+        private InputList<Inputs.DifStackManagedkafkaGetArgs>? _managedkafkas;
+
+        /// <summary>
+        /// (Updatable) Managed Kafka cluster details if managedkafka is included in the services.
+        /// </summary>
+        public InputList<Inputs.DifStackManagedkafkaGetArgs> Managedkafkas
+        {
+            get => _managedkafkas ?? (_managedkafkas = new InputList<Inputs.DifStackManagedkafkaGetArgs>());
+            set => _managedkafkas = value;
+        }
+
         /// <summary>
         /// email id to which the stack notifications would be sent.
         /// </summary>
@@ -847,6 +1288,46 @@ namespace Pulumi.Oci.Oci
             get => _omks ?? (_omks = new InputList<Inputs.DifStackOmkGetArgs>());
             set => _omks = value;
         }
+
+        [Input("opensearches")]
+        private InputList<Inputs.DifStackOpensearchGetArgs>? _opensearches;
+
+        /// <summary>
+        /// (Updatable) OpenSearch details if opensearch is included in services.
+        /// </summary>
+        public InputList<Inputs.DifStackOpensearchGetArgs> Opensearches
+        {
+            get => _opensearches ?? (_opensearches = new InputList<Inputs.DifStackOpensearchGetArgs>());
+            set => _opensearches = value;
+        }
+
+        [Input("postgresqls")]
+        private InputList<Inputs.DifStackPostgresqlGetArgs>? _postgresqls;
+
+        /// <summary>
+        /// (Updatable) PostgreSql DB System details if postgresql is included in the services.
+        /// </summary>
+        public InputList<Inputs.DifStackPostgresqlGetArgs> Postgresqls
+        {
+            get => _postgresqls ?? (_postgresqls = new InputList<Inputs.DifStackPostgresqlGetArgs>());
+            set => _postgresqls = value;
+        }
+
+        /// <summary>
+        /// (Updatable) An optional property when incremented triggers Retry. Could be set to any integer value.
+        /// 
+        /// ** IMPORTANT **
+        /// - Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values.
+        /// - Single-operation per apply: exactly one of the following is allowed in a single pulumi up:
+        /// - Add service (increase add_service_trigger)
+        /// - Deploy artifacts (increase deploy_artifacts_trigger)
+        /// - Change compartment (update compartment_id)
+        /// - Standard update (all other updatable fields such as tags, service block parameters, etc.)
+        ///   Mixing any two or more in the same plan/apply is not allowed and will result in a provider error. Split your changes across separate applies.
+        /// - Additions to services/templates or service blocks require increasing add_service_trigger. Deletions are not permitted.
+        /// </summary>
+        [Input("retryTrigger")]
+        public Input<int>? RetryTrigger { get; set; }
 
         [Input("serviceDetails")]
         private InputList<Inputs.DifStackServiceDetailGetArgs>? _serviceDetails;

@@ -14,24 +14,24 @@ public final class DifStackGgcUserArgs extends com.pulumi.resources.ResourceArgs
 
     public static final DifStackGgcUserArgs Empty = new DifStackGgcUserArgs();
 
-    /**
-     * Action to be done over the user. Allowed values are &#34;CREATE&#34; or &#34;UPDATE&#34;.
-     * 
-     */
     @Import(name="action", required=true)
     private Output<String> action;
 
-    /**
-     * @return Action to be done over the user. Allowed values are &#34;CREATE&#34; or &#34;UPDATE&#34;.
-     * 
-     */
     public Output<String> action() {
         return this.action;
     }
 
+    /**
+     * OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+     * 
+     */
     @Import(name="secretId", required=true)
     private Output<String> secretId;
 
+    /**
+     * @return OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+     * 
+     */
     public Output<String> secretId() {
         return this.secretId;
     }
@@ -77,32 +77,32 @@ public final class DifStackGgcUserArgs extends com.pulumi.resources.ResourceArgs
             $ = new DifStackGgcUserArgs(Objects.requireNonNull(defaults));
         }
 
-        /**
-         * @param action Action to be done over the user. Allowed values are &#34;CREATE&#34; or &#34;UPDATE&#34;.
-         * 
-         * @return builder
-         * 
-         */
         public Builder action(Output<String> action) {
             $.action = action;
             return this;
         }
 
-        /**
-         * @param action Action to be done over the user. Allowed values are &#34;CREATE&#34; or &#34;UPDATE&#34;.
-         * 
-         * @return builder
-         * 
-         */
         public Builder action(String action) {
             return action(Output.of(action));
         }
 
+        /**
+         * @param secretId OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         * 
+         * @return builder
+         * 
+         */
         public Builder secretId(Output<String> secretId) {
             $.secretId = secretId;
             return this;
         }
 
+        /**
+         * @param secretId OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+         * 
+         * @return builder
+         * 
+         */
         public Builder secretId(String secretId) {
             return secretId(Output.of(secretId));
         }

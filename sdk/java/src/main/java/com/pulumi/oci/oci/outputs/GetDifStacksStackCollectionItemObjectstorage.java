@@ -5,7 +5,9 @@ package com.pulumi.oci.oci.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import com.pulumi.oci.oci.outputs.GetDifStacksStackCollectionItemObjectstorageExternalDataLake;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -16,7 +18,12 @@ public final class GetDifStacksStackCollectionItemObjectstorage {
      */
     private String autoTiering;
     /**
-     * @return ID for the service instance.
+     * @return Details of the bring your own object-storage bucket.
+     * 
+     */
+    private List<GetDifStacksStackCollectionItemObjectstorageExternalDataLake> externalDataLakes;
+    /**
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     private String instanceId;
@@ -40,7 +47,14 @@ public final class GetDifStacksStackCollectionItemObjectstorage {
         return this.autoTiering;
     }
     /**
-     * @return ID for the service instance.
+     * @return Details of the bring your own object-storage bucket.
+     * 
+     */
+    public List<GetDifStacksStackCollectionItemObjectstorageExternalDataLake> externalDataLakes() {
+        return this.externalDataLakes;
+    }
+    /**
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     public String instanceId() {
@@ -71,6 +85,7 @@ public final class GetDifStacksStackCollectionItemObjectstorage {
     @CustomType.Builder
     public static final class Builder {
         private String autoTiering;
+        private List<GetDifStacksStackCollectionItemObjectstorageExternalDataLake> externalDataLakes;
         private String instanceId;
         private String objectVersioning;
         private String storageTier;
@@ -78,6 +93,7 @@ public final class GetDifStacksStackCollectionItemObjectstorage {
         public Builder(GetDifStacksStackCollectionItemObjectstorage defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.autoTiering = defaults.autoTiering;
+    	      this.externalDataLakes = defaults.externalDataLakes;
     	      this.instanceId = defaults.instanceId;
     	      this.objectVersioning = defaults.objectVersioning;
     	      this.storageTier = defaults.storageTier;
@@ -90,6 +106,17 @@ public final class GetDifStacksStackCollectionItemObjectstorage {
             }
             this.autoTiering = autoTiering;
             return this;
+        }
+        @CustomType.Setter
+        public Builder externalDataLakes(List<GetDifStacksStackCollectionItemObjectstorageExternalDataLake> externalDataLakes) {
+            if (externalDataLakes == null) {
+              throw new MissingRequiredPropertyException("GetDifStacksStackCollectionItemObjectstorage", "externalDataLakes");
+            }
+            this.externalDataLakes = externalDataLakes;
+            return this;
+        }
+        public Builder externalDataLakes(GetDifStacksStackCollectionItemObjectstorageExternalDataLake... externalDataLakes) {
+            return externalDataLakes(List.of(externalDataLakes));
         }
         @CustomType.Setter
         public Builder instanceId(String instanceId) {
@@ -118,6 +145,7 @@ public final class GetDifStacksStackCollectionItemObjectstorage {
         public GetDifStacksStackCollectionItemObjectstorage build() {
             final var _resultValue = new GetDifStacksStackCollectionItemObjectstorage();
             _resultValue.autoTiering = autoTiering;
+            _resultValue.externalDataLakes = externalDataLakes;
             _resultValue.instanceId = instanceId;
             _resultValue.objectVersioning = objectVersioning;
             _resultValue.storageTier = storageTier;

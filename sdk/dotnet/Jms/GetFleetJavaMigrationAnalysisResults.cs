@@ -26,6 +26,9 @@ namespace Pulumi.Oci.Jms
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var config = new Config();
+        ///     // The JMS work-request OCID returned when starting the Java migration analysis.
+        ///     var javaMigrationAnalysisWorkRequestId = config.Get("javaMigrationAnalysisWorkRequestId");
         ///     var testFleetJavaMigrationAnalysisResults = Oci.Jms.GetFleetJavaMigrationAnalysisResults.Invoke(new()
         ///     {
         ///         FleetId = testFleet.Id,
@@ -34,6 +37,7 @@ namespace Pulumi.Oci.Jms
         ///         ManagedInstanceId = fleetJavaMigrationAnalysisResultManagedInstanceId,
         ///         TimeEnd = fleetJavaMigrationAnalysisResultTimeEnd,
         ///         TimeStart = fleetJavaMigrationAnalysisResultTimeStart,
+        ///         WorkRequestId = javaMigrationAnalysisWorkRequestId,
         ///     });
         /// 
         /// });
@@ -57,6 +61,9 @@ namespace Pulumi.Oci.Jms
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var config = new Config();
+        ///     // The JMS work-request OCID returned when starting the Java migration analysis.
+        ///     var javaMigrationAnalysisWorkRequestId = config.Get("javaMigrationAnalysisWorkRequestId");
         ///     var testFleetJavaMigrationAnalysisResults = Oci.Jms.GetFleetJavaMigrationAnalysisResults.Invoke(new()
         ///     {
         ///         FleetId = testFleet.Id,
@@ -65,6 +72,7 @@ namespace Pulumi.Oci.Jms
         ///         ManagedInstanceId = fleetJavaMigrationAnalysisResultManagedInstanceId,
         ///         TimeEnd = fleetJavaMigrationAnalysisResultTimeEnd,
         ///         TimeStart = fleetJavaMigrationAnalysisResultTimeStart,
+        ///         WorkRequestId = javaMigrationAnalysisWorkRequestId,
         ///     });
         /// 
         /// });
@@ -88,6 +96,9 @@ namespace Pulumi.Oci.Jms
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
+        ///     var config = new Config();
+        ///     // The JMS work-request OCID returned when starting the Java migration analysis.
+        ///     var javaMigrationAnalysisWorkRequestId = config.Get("javaMigrationAnalysisWorkRequestId");
         ///     var testFleetJavaMigrationAnalysisResults = Oci.Jms.GetFleetJavaMigrationAnalysisResults.Invoke(new()
         ///     {
         ///         FleetId = testFleet.Id,
@@ -96,6 +107,7 @@ namespace Pulumi.Oci.Jms
         ///         ManagedInstanceId = fleetJavaMigrationAnalysisResultManagedInstanceId,
         ///         TimeEnd = fleetJavaMigrationAnalysisResultTimeEnd,
         ///         TimeStart = fleetJavaMigrationAnalysisResultTimeStart,
+        ///         WorkRequestId = javaMigrationAnalysisWorkRequestId,
         ///     });
         /// 
         /// });
@@ -152,6 +164,12 @@ namespace Pulumi.Oci.Jms
         [Input("timeStart")]
         public string? TimeStart { get; set; }
 
+        /// <summary>
+        /// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
+        /// </summary>
+        [Input("workRequestId")]
+        public string? WorkRequestId { get; set; }
+
         public GetFleetJavaMigrationAnalysisResultsArgs()
         {
         }
@@ -204,6 +222,12 @@ namespace Pulumi.Oci.Jms
         [Input("timeStart")]
         public Input<string>? TimeStart { get; set; }
 
+        /// <summary>
+        /// Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the Java migration analysis.
+        /// </summary>
+        [Input("workRequestId")]
+        public Input<string>? WorkRequestId { get; set; }
+
         public GetFleetJavaMigrationAnalysisResultsInvokeArgs()
         {
         }
@@ -241,6 +265,10 @@ namespace Pulumi.Oci.Jms
         public readonly string? ManagedInstanceId;
         public readonly string? TimeEnd;
         public readonly string? TimeStart;
+        /// <summary>
+        /// The OCID of the work request of this analysis.
+        /// </summary>
+        public readonly string? WorkRequestId;
 
         [OutputConstructor]
         private GetFleetJavaMigrationAnalysisResultsResult(
@@ -260,7 +288,9 @@ namespace Pulumi.Oci.Jms
 
             string? timeEnd,
 
-            string? timeStart)
+            string? timeStart,
+
+            string? workRequestId)
         {
             ApplicationName = applicationName;
             Filters = filters;
@@ -271,6 +301,7 @@ namespace Pulumi.Oci.Jms
             ManagedInstanceId = managedInstanceId;
             TimeEnd = timeEnd;
             TimeStart = timeStart;
+            WorkRequestId = workRequestId;
         }
     }
 }

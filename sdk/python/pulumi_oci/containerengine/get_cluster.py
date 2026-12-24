@@ -248,7 +248,7 @@ class GetClusterResult:
     @pulumi.getter
     def state(self) -> _builtins.str:
         """
-        The state of the cluster masters.
+        The state of the cluster masters. For more information, see [Monitoring Clusters](https://docs.cloud.oracle.com/iaas/Content/ContEng/Tasks/contengmonitoringclusters.htm)
         """
         return pulumi.get(self, "state")
 

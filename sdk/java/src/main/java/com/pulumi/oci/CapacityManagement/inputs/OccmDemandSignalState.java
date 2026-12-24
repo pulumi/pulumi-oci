@@ -32,6 +32,21 @@ public final class OccmDemandSignalState extends com.pulumi.resources.ResourceAr
     }
 
     /**
+     * The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+     * 
+     */
+    @Import(name="creationSource")
+    private @Nullable Output<String> creationSource;
+
+    /**
+     * @return The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+     * 
+     */
+    public Optional<Output<String>> creationSource() {
+        return Optional.ofNullable(this.creationSource);
+    }
+
+    /**
      * (Updatable) Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{&#34;foo-namespace.bar-key&#34;: &#34;value&#34;}`
      * 
      */
@@ -113,6 +128,21 @@ public final class OccmDemandSignalState extends com.pulumi.resources.ResourceAr
     }
 
     /**
+     * Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+     * 
+     */
+    @Import(name="serialNumber")
+    private @Nullable Output<String> serialNumber;
+
+    /**
+     * @return Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+     * 
+     */
+    public Optional<Output<String>> serialNumber() {
+        return Optional.ofNullable(this.serialNumber);
+    }
+
+    /**
      * The current lifecycle state of the resource.
      * 
      */
@@ -176,11 +206,13 @@ public final class OccmDemandSignalState extends com.pulumi.resources.ResourceAr
 
     private OccmDemandSignalState(OccmDemandSignalState $) {
         this.compartmentId = $.compartmentId;
+        this.creationSource = $.creationSource;
         this.definedTags = $.definedTags;
         this.description = $.description;
         this.displayName = $.displayName;
         this.freeformTags = $.freeformTags;
         this.lifecycleDetails = $.lifecycleDetails;
+        this.serialNumber = $.serialNumber;
         this.state = $.state;
         this.systemTags = $.systemTags;
         this.timeCreated = $.timeCreated;
@@ -224,6 +256,27 @@ public final class OccmDemandSignalState extends com.pulumi.resources.ResourceAr
          */
         public Builder compartmentId(String compartmentId) {
             return compartmentId(Output.of(compartmentId));
+        }
+
+        /**
+         * @param creationSource The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder creationSource(@Nullable Output<String> creationSource) {
+            $.creationSource = creationSource;
+            return this;
+        }
+
+        /**
+         * @param creationSource The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder creationSource(String creationSource) {
+            return creationSource(Output.of(creationSource));
         }
 
         /**
@@ -335,6 +388,27 @@ public final class OccmDemandSignalState extends com.pulumi.resources.ResourceAr
          */
         public Builder lifecycleDetails(String lifecycleDetails) {
             return lifecycleDetails(Output.of(lifecycleDetails));
+        }
+
+        /**
+         * @param serialNumber Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder serialNumber(@Nullable Output<String> serialNumber) {
+            $.serialNumber = serialNumber;
+            return this;
+        }
+
+        /**
+         * @param serialNumber Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder serialNumber(String serialNumber) {
+            return serialNumber(Output.of(serialNumber));
         }
 
         /**

@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -1380,6 +1380,299 @@ func (o QueryQueryDefinitionReportQueryGroupByTagArrayOutput) Index(i pulumi.Int
 	}).(QueryQueryDefinitionReportQueryGroupByTagOutput)
 }
 
+type ScheduleOutputOptions struct {
+	// (Updatable) Optional settings that apply when outputFileFormat is CSV.
+	Csv *ScheduleOutputOptionsCsv `pulumi:"csv"`
+}
+
+// ScheduleOutputOptionsInput is an input type that accepts ScheduleOutputOptionsArgs and ScheduleOutputOptionsOutput values.
+// You can construct a concrete instance of `ScheduleOutputOptionsInput` via:
+//
+//	ScheduleOutputOptionsArgs{...}
+type ScheduleOutputOptionsInput interface {
+	pulumi.Input
+
+	ToScheduleOutputOptionsOutput() ScheduleOutputOptionsOutput
+	ToScheduleOutputOptionsOutputWithContext(context.Context) ScheduleOutputOptionsOutput
+}
+
+type ScheduleOutputOptionsArgs struct {
+	// (Updatable) Optional settings that apply when outputFileFormat is CSV.
+	Csv ScheduleOutputOptionsCsvPtrInput `pulumi:"csv"`
+}
+
+func (ScheduleOutputOptionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScheduleOutputOptions)(nil)).Elem()
+}
+
+func (i ScheduleOutputOptionsArgs) ToScheduleOutputOptionsOutput() ScheduleOutputOptionsOutput {
+	return i.ToScheduleOutputOptionsOutputWithContext(context.Background())
+}
+
+func (i ScheduleOutputOptionsArgs) ToScheduleOutputOptionsOutputWithContext(ctx context.Context) ScheduleOutputOptionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScheduleOutputOptionsOutput)
+}
+
+func (i ScheduleOutputOptionsArgs) ToScheduleOutputOptionsPtrOutput() ScheduleOutputOptionsPtrOutput {
+	return i.ToScheduleOutputOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i ScheduleOutputOptionsArgs) ToScheduleOutputOptionsPtrOutputWithContext(ctx context.Context) ScheduleOutputOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScheduleOutputOptionsOutput).ToScheduleOutputOptionsPtrOutputWithContext(ctx)
+}
+
+// ScheduleOutputOptionsPtrInput is an input type that accepts ScheduleOutputOptionsArgs, ScheduleOutputOptionsPtr and ScheduleOutputOptionsPtrOutput values.
+// You can construct a concrete instance of `ScheduleOutputOptionsPtrInput` via:
+//
+//	        ScheduleOutputOptionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ScheduleOutputOptionsPtrInput interface {
+	pulumi.Input
+
+	ToScheduleOutputOptionsPtrOutput() ScheduleOutputOptionsPtrOutput
+	ToScheduleOutputOptionsPtrOutputWithContext(context.Context) ScheduleOutputOptionsPtrOutput
+}
+
+type scheduleOutputOptionsPtrType ScheduleOutputOptionsArgs
+
+func ScheduleOutputOptionsPtr(v *ScheduleOutputOptionsArgs) ScheduleOutputOptionsPtrInput {
+	return (*scheduleOutputOptionsPtrType)(v)
+}
+
+func (*scheduleOutputOptionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScheduleOutputOptions)(nil)).Elem()
+}
+
+func (i *scheduleOutputOptionsPtrType) ToScheduleOutputOptionsPtrOutput() ScheduleOutputOptionsPtrOutput {
+	return i.ToScheduleOutputOptionsPtrOutputWithContext(context.Background())
+}
+
+func (i *scheduleOutputOptionsPtrType) ToScheduleOutputOptionsPtrOutputWithContext(ctx context.Context) ScheduleOutputOptionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScheduleOutputOptionsPtrOutput)
+}
+
+type ScheduleOutputOptionsOutput struct{ *pulumi.OutputState }
+
+func (ScheduleOutputOptionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScheduleOutputOptions)(nil)).Elem()
+}
+
+func (o ScheduleOutputOptionsOutput) ToScheduleOutputOptionsOutput() ScheduleOutputOptionsOutput {
+	return o
+}
+
+func (o ScheduleOutputOptionsOutput) ToScheduleOutputOptionsOutputWithContext(ctx context.Context) ScheduleOutputOptionsOutput {
+	return o
+}
+
+func (o ScheduleOutputOptionsOutput) ToScheduleOutputOptionsPtrOutput() ScheduleOutputOptionsPtrOutput {
+	return o.ToScheduleOutputOptionsPtrOutputWithContext(context.Background())
+}
+
+func (o ScheduleOutputOptionsOutput) ToScheduleOutputOptionsPtrOutputWithContext(ctx context.Context) ScheduleOutputOptionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScheduleOutputOptions) *ScheduleOutputOptions {
+		return &v
+	}).(ScheduleOutputOptionsPtrOutput)
+}
+
+// (Updatable) Optional settings that apply when outputFileFormat is CSV.
+func (o ScheduleOutputOptionsOutput) Csv() ScheduleOutputOptionsCsvPtrOutput {
+	return o.ApplyT(func(v ScheduleOutputOptions) *ScheduleOutputOptionsCsv { return v.Csv }).(ScheduleOutputOptionsCsvPtrOutput)
+}
+
+type ScheduleOutputOptionsPtrOutput struct{ *pulumi.OutputState }
+
+func (ScheduleOutputOptionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScheduleOutputOptions)(nil)).Elem()
+}
+
+func (o ScheduleOutputOptionsPtrOutput) ToScheduleOutputOptionsPtrOutput() ScheduleOutputOptionsPtrOutput {
+	return o
+}
+
+func (o ScheduleOutputOptionsPtrOutput) ToScheduleOutputOptionsPtrOutputWithContext(ctx context.Context) ScheduleOutputOptionsPtrOutput {
+	return o
+}
+
+func (o ScheduleOutputOptionsPtrOutput) Elem() ScheduleOutputOptionsOutput {
+	return o.ApplyT(func(v *ScheduleOutputOptions) ScheduleOutputOptions {
+		if v != nil {
+			return *v
+		}
+		var ret ScheduleOutputOptions
+		return ret
+	}).(ScheduleOutputOptionsOutput)
+}
+
+// (Updatable) Optional settings that apply when outputFileFormat is CSV.
+func (o ScheduleOutputOptionsPtrOutput) Csv() ScheduleOutputOptionsCsvPtrOutput {
+	return o.ApplyT(func(v *ScheduleOutputOptions) *ScheduleOutputOptionsCsv {
+		if v == nil {
+			return nil
+		}
+		return v.Csv
+	}).(ScheduleOutputOptionsCsvPtrOutput)
+}
+
+type ScheduleOutputOptionsCsv struct {
+	// (Updatable) Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+	RowCount *int `pulumi:"rowCount"`
+	// (Updatable) Whether the CSV output is split into multiple files.
+	ShouldSplitFiles *bool `pulumi:"shouldSplitFiles"`
+}
+
+// ScheduleOutputOptionsCsvInput is an input type that accepts ScheduleOutputOptionsCsvArgs and ScheduleOutputOptionsCsvOutput values.
+// You can construct a concrete instance of `ScheduleOutputOptionsCsvInput` via:
+//
+//	ScheduleOutputOptionsCsvArgs{...}
+type ScheduleOutputOptionsCsvInput interface {
+	pulumi.Input
+
+	ToScheduleOutputOptionsCsvOutput() ScheduleOutputOptionsCsvOutput
+	ToScheduleOutputOptionsCsvOutputWithContext(context.Context) ScheduleOutputOptionsCsvOutput
+}
+
+type ScheduleOutputOptionsCsvArgs struct {
+	// (Updatable) Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+	RowCount pulumi.IntPtrInput `pulumi:"rowCount"`
+	// (Updatable) Whether the CSV output is split into multiple files.
+	ShouldSplitFiles pulumi.BoolPtrInput `pulumi:"shouldSplitFiles"`
+}
+
+func (ScheduleOutputOptionsCsvArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScheduleOutputOptionsCsv)(nil)).Elem()
+}
+
+func (i ScheduleOutputOptionsCsvArgs) ToScheduleOutputOptionsCsvOutput() ScheduleOutputOptionsCsvOutput {
+	return i.ToScheduleOutputOptionsCsvOutputWithContext(context.Background())
+}
+
+func (i ScheduleOutputOptionsCsvArgs) ToScheduleOutputOptionsCsvOutputWithContext(ctx context.Context) ScheduleOutputOptionsCsvOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScheduleOutputOptionsCsvOutput)
+}
+
+func (i ScheduleOutputOptionsCsvArgs) ToScheduleOutputOptionsCsvPtrOutput() ScheduleOutputOptionsCsvPtrOutput {
+	return i.ToScheduleOutputOptionsCsvPtrOutputWithContext(context.Background())
+}
+
+func (i ScheduleOutputOptionsCsvArgs) ToScheduleOutputOptionsCsvPtrOutputWithContext(ctx context.Context) ScheduleOutputOptionsCsvPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScheduleOutputOptionsCsvOutput).ToScheduleOutputOptionsCsvPtrOutputWithContext(ctx)
+}
+
+// ScheduleOutputOptionsCsvPtrInput is an input type that accepts ScheduleOutputOptionsCsvArgs, ScheduleOutputOptionsCsvPtr and ScheduleOutputOptionsCsvPtrOutput values.
+// You can construct a concrete instance of `ScheduleOutputOptionsCsvPtrInput` via:
+//
+//	        ScheduleOutputOptionsCsvArgs{...}
+//
+//	or:
+//
+//	        nil
+type ScheduleOutputOptionsCsvPtrInput interface {
+	pulumi.Input
+
+	ToScheduleOutputOptionsCsvPtrOutput() ScheduleOutputOptionsCsvPtrOutput
+	ToScheduleOutputOptionsCsvPtrOutputWithContext(context.Context) ScheduleOutputOptionsCsvPtrOutput
+}
+
+type scheduleOutputOptionsCsvPtrType ScheduleOutputOptionsCsvArgs
+
+func ScheduleOutputOptionsCsvPtr(v *ScheduleOutputOptionsCsvArgs) ScheduleOutputOptionsCsvPtrInput {
+	return (*scheduleOutputOptionsCsvPtrType)(v)
+}
+
+func (*scheduleOutputOptionsCsvPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScheduleOutputOptionsCsv)(nil)).Elem()
+}
+
+func (i *scheduleOutputOptionsCsvPtrType) ToScheduleOutputOptionsCsvPtrOutput() ScheduleOutputOptionsCsvPtrOutput {
+	return i.ToScheduleOutputOptionsCsvPtrOutputWithContext(context.Background())
+}
+
+func (i *scheduleOutputOptionsCsvPtrType) ToScheduleOutputOptionsCsvPtrOutputWithContext(ctx context.Context) ScheduleOutputOptionsCsvPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ScheduleOutputOptionsCsvPtrOutput)
+}
+
+type ScheduleOutputOptionsCsvOutput struct{ *pulumi.OutputState }
+
+func (ScheduleOutputOptionsCsvOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScheduleOutputOptionsCsv)(nil)).Elem()
+}
+
+func (o ScheduleOutputOptionsCsvOutput) ToScheduleOutputOptionsCsvOutput() ScheduleOutputOptionsCsvOutput {
+	return o
+}
+
+func (o ScheduleOutputOptionsCsvOutput) ToScheduleOutputOptionsCsvOutputWithContext(ctx context.Context) ScheduleOutputOptionsCsvOutput {
+	return o
+}
+
+func (o ScheduleOutputOptionsCsvOutput) ToScheduleOutputOptionsCsvPtrOutput() ScheduleOutputOptionsCsvPtrOutput {
+	return o.ToScheduleOutputOptionsCsvPtrOutputWithContext(context.Background())
+}
+
+func (o ScheduleOutputOptionsCsvOutput) ToScheduleOutputOptionsCsvPtrOutputWithContext(ctx context.Context) ScheduleOutputOptionsCsvPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScheduleOutputOptionsCsv) *ScheduleOutputOptionsCsv {
+		return &v
+	}).(ScheduleOutputOptionsCsvPtrOutput)
+}
+
+// (Updatable) Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+func (o ScheduleOutputOptionsCsvOutput) RowCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ScheduleOutputOptionsCsv) *int { return v.RowCount }).(pulumi.IntPtrOutput)
+}
+
+// (Updatable) Whether the CSV output is split into multiple files.
+func (o ScheduleOutputOptionsCsvOutput) ShouldSplitFiles() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ScheduleOutputOptionsCsv) *bool { return v.ShouldSplitFiles }).(pulumi.BoolPtrOutput)
+}
+
+type ScheduleOutputOptionsCsvPtrOutput struct{ *pulumi.OutputState }
+
+func (ScheduleOutputOptionsCsvPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScheduleOutputOptionsCsv)(nil)).Elem()
+}
+
+func (o ScheduleOutputOptionsCsvPtrOutput) ToScheduleOutputOptionsCsvPtrOutput() ScheduleOutputOptionsCsvPtrOutput {
+	return o
+}
+
+func (o ScheduleOutputOptionsCsvPtrOutput) ToScheduleOutputOptionsCsvPtrOutputWithContext(ctx context.Context) ScheduleOutputOptionsCsvPtrOutput {
+	return o
+}
+
+func (o ScheduleOutputOptionsCsvPtrOutput) Elem() ScheduleOutputOptionsCsvOutput {
+	return o.ApplyT(func(v *ScheduleOutputOptionsCsv) ScheduleOutputOptionsCsv {
+		if v != nil {
+			return *v
+		}
+		var ret ScheduleOutputOptionsCsv
+		return ret
+	}).(ScheduleOutputOptionsCsvOutput)
+}
+
+// (Updatable) Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+func (o ScheduleOutputOptionsCsvPtrOutput) RowCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ScheduleOutputOptionsCsv) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RowCount
+	}).(pulumi.IntPtrOutput)
+}
+
+// (Updatable) Whether the CSV output is split into multiple files.
+func (o ScheduleOutputOptionsCsvPtrOutput) ShouldSplitFiles() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ScheduleOutputOptionsCsv) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ShouldSplitFiles
+	}).(pulumi.BoolPtrOutput)
+}
+
 type ScheduleQueryProperties struct {
 	// The depth level of the compartment.
 	CompartmentDepth *float64 `pulumi:"compartmentDepth"`
@@ -1389,7 +1682,7 @@ type ScheduleQueryProperties struct {
 	Filter *string `pulumi:"filter"`
 	// The usage granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation. Allowed values are: DAILY MONTHLY
 	Granularity string `pulumi:"granularity"`
-	// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+	// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
 	GroupBies []string `pulumi:"groupBies"`
 	// GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: [ { "namespace": "oracle", "key": "createdBy" ]
 	GroupByTags []ScheduleQueryPropertiesGroupByTag `pulumi:"groupByTags"`
@@ -1419,7 +1712,7 @@ type ScheduleQueryPropertiesArgs struct {
 	Filter pulumi.StringPtrInput `pulumi:"filter"`
 	// The usage granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation. Allowed values are: DAILY MONTHLY
 	Granularity pulumi.StringInput `pulumi:"granularity"`
-	// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+	// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
 	GroupBies pulumi.StringArrayInput `pulumi:"groupBies"`
 	// GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: [ { "namespace": "oracle", "key": "createdBy" ]
 	GroupByTags ScheduleQueryPropertiesGroupByTagArrayInput `pulumi:"groupByTags"`
@@ -1526,7 +1819,7 @@ func (o ScheduleQueryPropertiesOutput) Granularity() pulumi.StringOutput {
 	return o.ApplyT(func(v ScheduleQueryProperties) string { return v.Granularity }).(pulumi.StringOutput)
 }
 
-// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
 func (o ScheduleQueryPropertiesOutput) GroupBies() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ScheduleQueryProperties) []string { return v.GroupBies }).(pulumi.StringArrayOutput)
 }
@@ -1610,7 +1903,7 @@ func (o ScheduleQueryPropertiesPtrOutput) Granularity() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
 func (o ScheduleQueryPropertiesPtrOutput) GroupBies() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ScheduleQueryProperties) []string {
 		if v == nil {
@@ -1956,9 +2249,9 @@ func (o ScheduleQueryPropertiesGroupByTagArrayOutput) Index(i pulumi.IntInput) S
 }
 
 type ScheduleResultLocation struct {
-	// (Updatable) The bucket name where usage or cost CSVs will be uploaded.
+	// (Updatable) The name of the bucket where generated report files are uploaded.
 	Bucket string `pulumi:"bucket"`
-	// (Updatable) Defines the type of location where the usage or cost CSVs will be stored.
+	// (Updatable) The type of destination where generated report files are stored.
 	LocationType string `pulumi:"locationType"`
 	// (Updatable) The namespace needed to determine the object storage bucket.
 	Namespace string `pulumi:"namespace"`
@@ -1978,9 +2271,9 @@ type ScheduleResultLocationInput interface {
 }
 
 type ScheduleResultLocationArgs struct {
-	// (Updatable) The bucket name where usage or cost CSVs will be uploaded.
+	// (Updatable) The name of the bucket where generated report files are uploaded.
 	Bucket pulumi.StringInput `pulumi:"bucket"`
-	// (Updatable) Defines the type of location where the usage or cost CSVs will be stored.
+	// (Updatable) The type of destination where generated report files are stored.
 	LocationType pulumi.StringInput `pulumi:"locationType"`
 	// (Updatable) The namespace needed to determine the object storage bucket.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
@@ -2065,12 +2358,12 @@ func (o ScheduleResultLocationOutput) ToScheduleResultLocationPtrOutputWithConte
 	}).(ScheduleResultLocationPtrOutput)
 }
 
-// (Updatable) The bucket name where usage or cost CSVs will be uploaded.
+// (Updatable) The name of the bucket where generated report files are uploaded.
 func (o ScheduleResultLocationOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v ScheduleResultLocation) string { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// (Updatable) Defines the type of location where the usage or cost CSVs will be stored.
+// (Updatable) The type of destination where generated report files are stored.
 func (o ScheduleResultLocationOutput) LocationType() pulumi.StringOutput {
 	return o.ApplyT(func(v ScheduleResultLocation) string { return v.LocationType }).(pulumi.StringOutput)
 }
@@ -2109,7 +2402,7 @@ func (o ScheduleResultLocationPtrOutput) Elem() ScheduleResultLocationOutput {
 	}).(ScheduleResultLocationOutput)
 }
 
-// (Updatable) The bucket name where usage or cost CSVs will be uploaded.
+// (Updatable) The name of the bucket where generated report files are uploaded.
 func (o ScheduleResultLocationPtrOutput) Bucket() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScheduleResultLocation) *string {
 		if v == nil {
@@ -2119,7 +2412,7 @@ func (o ScheduleResultLocationPtrOutput) Bucket() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// (Updatable) Defines the type of location where the usage or cost CSVs will be stored.
+// (Updatable) The type of destination where generated report files are stored.
 func (o ScheduleResultLocationPtrOutput) LocationType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScheduleResultLocation) *string {
 		if v == nil {
@@ -3024,7 +3317,7 @@ type UsageCarbonEmissionsQueryQueryDefinitionReportQuery struct {
 	EmissionType *string `pulumi:"emissionType"`
 	// (Updatable) The carbon emission granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation.
 	Granularity *string `pulumi:"granularity"`
-	// (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+	// (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
 	GroupBies []string `pulumi:"groupBies"`
 	// (Updatable) GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: `[{"namespace":"oracle", "key":"createdBy"]`
 	GroupByTags []UsageCarbonEmissionsQueryQueryDefinitionReportQueryGroupByTag `pulumi:"groupByTags"`
@@ -3062,7 +3355,7 @@ type UsageCarbonEmissionsQueryQueryDefinitionReportQueryArgs struct {
 	EmissionType pulumi.StringPtrInput `pulumi:"emissionType"`
 	// (Updatable) The carbon emission granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation.
 	Granularity pulumi.StringPtrInput `pulumi:"granularity"`
-	// (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+	// (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
 	GroupBies pulumi.StringArrayInput `pulumi:"groupBies"`
 	// (Updatable) GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: `[{"namespace":"oracle", "key":"createdBy"]`
 	GroupByTags UsageCarbonEmissionsQueryQueryDefinitionReportQueryGroupByTagArrayInput `pulumi:"groupByTags"`
@@ -3182,7 +3475,7 @@ func (o UsageCarbonEmissionsQueryQueryDefinitionReportQueryOutput) Granularity()
 	return o.ApplyT(func(v UsageCarbonEmissionsQueryQueryDefinitionReportQuery) *string { return v.Granularity }).(pulumi.StringPtrOutput)
 }
 
-// (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+// (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
 func (o UsageCarbonEmissionsQueryQueryDefinitionReportQueryOutput) GroupBies() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v UsageCarbonEmissionsQueryQueryDefinitionReportQuery) []string { return v.GroupBies }).(pulumi.StringArrayOutput)
 }
@@ -3295,7 +3588,7 @@ func (o UsageCarbonEmissionsQueryQueryDefinitionReportQueryPtrOutput) Granularit
 	}).(pulumi.StringPtrOutput)
 }
 
-// (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+// (Updatable) Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
 func (o UsageCarbonEmissionsQueryQueryDefinitionReportQueryPtrOutput) GroupBies() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *UsageCarbonEmissionsQueryQueryDefinitionReportQuery) []string {
 		if v == nil {
@@ -3791,6 +4084,8 @@ type UsageItem struct {
 	Currency *string `pulumi:"currency"`
 	// The discretionary discount applied to the SKU.
 	Discount *float64 `pulumi:"discount"`
+	// The OCID of the billing invoice when the usage is associated with an invoice.
+	InvoiceId *string `pulumi:"invoiceId"`
 	// The forecasted data.
 	IsForecast *bool `pulumi:"isForecast"`
 	// The SKU list rate (not discount).
@@ -3870,6 +4165,8 @@ type UsageItemArgs struct {
 	Currency pulumi.StringPtrInput `pulumi:"currency"`
 	// The discretionary discount applied to the SKU.
 	Discount pulumi.Float64PtrInput `pulumi:"discount"`
+	// The OCID of the billing invoice when the usage is associated with an invoice.
+	InvoiceId pulumi.StringPtrInput `pulumi:"invoiceId"`
 	// The forecasted data.
 	IsForecast pulumi.BoolPtrInput `pulumi:"isForecast"`
 	// The SKU list rate (not discount).
@@ -4016,6 +4313,11 @@ func (o UsageItemOutput) Currency() pulumi.StringPtrOutput {
 // The discretionary discount applied to the SKU.
 func (o UsageItemOutput) Discount() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v UsageItem) *float64 { return v.Discount }).(pulumi.Float64PtrOutput)
+}
+
+// The OCID of the billing invoice when the usage is associated with an invoice.
+func (o UsageItemOutput) InvoiceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UsageItem) *string { return v.InvoiceId }).(pulumi.StringPtrOutput)
 }
 
 // The forecasted data.
@@ -7012,6 +7314,209 @@ func (o GetQueryQueryDefinitionReportQueryGroupByTagArrayOutput) Index(i pulumi.
 	}).(GetQueryQueryDefinitionReportQueryGroupByTagOutput)
 }
 
+type GetScheduleOutputOption struct {
+	// Optional settings that apply when outputFileFormat is CSV.
+	Csvs []GetScheduleOutputOptionCsv `pulumi:"csvs"`
+}
+
+// GetScheduleOutputOptionInput is an input type that accepts GetScheduleOutputOptionArgs and GetScheduleOutputOptionOutput values.
+// You can construct a concrete instance of `GetScheduleOutputOptionInput` via:
+//
+//	GetScheduleOutputOptionArgs{...}
+type GetScheduleOutputOptionInput interface {
+	pulumi.Input
+
+	ToGetScheduleOutputOptionOutput() GetScheduleOutputOptionOutput
+	ToGetScheduleOutputOptionOutputWithContext(context.Context) GetScheduleOutputOptionOutput
+}
+
+type GetScheduleOutputOptionArgs struct {
+	// Optional settings that apply when outputFileFormat is CSV.
+	Csvs GetScheduleOutputOptionCsvArrayInput `pulumi:"csvs"`
+}
+
+func (GetScheduleOutputOptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScheduleOutputOption)(nil)).Elem()
+}
+
+func (i GetScheduleOutputOptionArgs) ToGetScheduleOutputOptionOutput() GetScheduleOutputOptionOutput {
+	return i.ToGetScheduleOutputOptionOutputWithContext(context.Background())
+}
+
+func (i GetScheduleOutputOptionArgs) ToGetScheduleOutputOptionOutputWithContext(ctx context.Context) GetScheduleOutputOptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScheduleOutputOptionOutput)
+}
+
+// GetScheduleOutputOptionArrayInput is an input type that accepts GetScheduleOutputOptionArray and GetScheduleOutputOptionArrayOutput values.
+// You can construct a concrete instance of `GetScheduleOutputOptionArrayInput` via:
+//
+//	GetScheduleOutputOptionArray{ GetScheduleOutputOptionArgs{...} }
+type GetScheduleOutputOptionArrayInput interface {
+	pulumi.Input
+
+	ToGetScheduleOutputOptionArrayOutput() GetScheduleOutputOptionArrayOutput
+	ToGetScheduleOutputOptionArrayOutputWithContext(context.Context) GetScheduleOutputOptionArrayOutput
+}
+
+type GetScheduleOutputOptionArray []GetScheduleOutputOptionInput
+
+func (GetScheduleOutputOptionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScheduleOutputOption)(nil)).Elem()
+}
+
+func (i GetScheduleOutputOptionArray) ToGetScheduleOutputOptionArrayOutput() GetScheduleOutputOptionArrayOutput {
+	return i.ToGetScheduleOutputOptionArrayOutputWithContext(context.Background())
+}
+
+func (i GetScheduleOutputOptionArray) ToGetScheduleOutputOptionArrayOutputWithContext(ctx context.Context) GetScheduleOutputOptionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScheduleOutputOptionArrayOutput)
+}
+
+type GetScheduleOutputOptionOutput struct{ *pulumi.OutputState }
+
+func (GetScheduleOutputOptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScheduleOutputOption)(nil)).Elem()
+}
+
+func (o GetScheduleOutputOptionOutput) ToGetScheduleOutputOptionOutput() GetScheduleOutputOptionOutput {
+	return o
+}
+
+func (o GetScheduleOutputOptionOutput) ToGetScheduleOutputOptionOutputWithContext(ctx context.Context) GetScheduleOutputOptionOutput {
+	return o
+}
+
+// Optional settings that apply when outputFileFormat is CSV.
+func (o GetScheduleOutputOptionOutput) Csvs() GetScheduleOutputOptionCsvArrayOutput {
+	return o.ApplyT(func(v GetScheduleOutputOption) []GetScheduleOutputOptionCsv { return v.Csvs }).(GetScheduleOutputOptionCsvArrayOutput)
+}
+
+type GetScheduleOutputOptionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetScheduleOutputOptionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScheduleOutputOption)(nil)).Elem()
+}
+
+func (o GetScheduleOutputOptionArrayOutput) ToGetScheduleOutputOptionArrayOutput() GetScheduleOutputOptionArrayOutput {
+	return o
+}
+
+func (o GetScheduleOutputOptionArrayOutput) ToGetScheduleOutputOptionArrayOutputWithContext(ctx context.Context) GetScheduleOutputOptionArrayOutput {
+	return o
+}
+
+func (o GetScheduleOutputOptionArrayOutput) Index(i pulumi.IntInput) GetScheduleOutputOptionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetScheduleOutputOption {
+		return vs[0].([]GetScheduleOutputOption)[vs[1].(int)]
+	}).(GetScheduleOutputOptionOutput)
+}
+
+type GetScheduleOutputOptionCsv struct {
+	// Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+	RowCount int `pulumi:"rowCount"`
+	// Whether the CSV output is split into multiple files.
+	ShouldSplitFiles bool `pulumi:"shouldSplitFiles"`
+}
+
+// GetScheduleOutputOptionCsvInput is an input type that accepts GetScheduleOutputOptionCsvArgs and GetScheduleOutputOptionCsvOutput values.
+// You can construct a concrete instance of `GetScheduleOutputOptionCsvInput` via:
+//
+//	GetScheduleOutputOptionCsvArgs{...}
+type GetScheduleOutputOptionCsvInput interface {
+	pulumi.Input
+
+	ToGetScheduleOutputOptionCsvOutput() GetScheduleOutputOptionCsvOutput
+	ToGetScheduleOutputOptionCsvOutputWithContext(context.Context) GetScheduleOutputOptionCsvOutput
+}
+
+type GetScheduleOutputOptionCsvArgs struct {
+	// Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+	RowCount pulumi.IntInput `pulumi:"rowCount"`
+	// Whether the CSV output is split into multiple files.
+	ShouldSplitFiles pulumi.BoolInput `pulumi:"shouldSplitFiles"`
+}
+
+func (GetScheduleOutputOptionCsvArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScheduleOutputOptionCsv)(nil)).Elem()
+}
+
+func (i GetScheduleOutputOptionCsvArgs) ToGetScheduleOutputOptionCsvOutput() GetScheduleOutputOptionCsvOutput {
+	return i.ToGetScheduleOutputOptionCsvOutputWithContext(context.Background())
+}
+
+func (i GetScheduleOutputOptionCsvArgs) ToGetScheduleOutputOptionCsvOutputWithContext(ctx context.Context) GetScheduleOutputOptionCsvOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScheduleOutputOptionCsvOutput)
+}
+
+// GetScheduleOutputOptionCsvArrayInput is an input type that accepts GetScheduleOutputOptionCsvArray and GetScheduleOutputOptionCsvArrayOutput values.
+// You can construct a concrete instance of `GetScheduleOutputOptionCsvArrayInput` via:
+//
+//	GetScheduleOutputOptionCsvArray{ GetScheduleOutputOptionCsvArgs{...} }
+type GetScheduleOutputOptionCsvArrayInput interface {
+	pulumi.Input
+
+	ToGetScheduleOutputOptionCsvArrayOutput() GetScheduleOutputOptionCsvArrayOutput
+	ToGetScheduleOutputOptionCsvArrayOutputWithContext(context.Context) GetScheduleOutputOptionCsvArrayOutput
+}
+
+type GetScheduleOutputOptionCsvArray []GetScheduleOutputOptionCsvInput
+
+func (GetScheduleOutputOptionCsvArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScheduleOutputOptionCsv)(nil)).Elem()
+}
+
+func (i GetScheduleOutputOptionCsvArray) ToGetScheduleOutputOptionCsvArrayOutput() GetScheduleOutputOptionCsvArrayOutput {
+	return i.ToGetScheduleOutputOptionCsvArrayOutputWithContext(context.Background())
+}
+
+func (i GetScheduleOutputOptionCsvArray) ToGetScheduleOutputOptionCsvArrayOutputWithContext(ctx context.Context) GetScheduleOutputOptionCsvArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScheduleOutputOptionCsvArrayOutput)
+}
+
+type GetScheduleOutputOptionCsvOutput struct{ *pulumi.OutputState }
+
+func (GetScheduleOutputOptionCsvOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScheduleOutputOptionCsv)(nil)).Elem()
+}
+
+func (o GetScheduleOutputOptionCsvOutput) ToGetScheduleOutputOptionCsvOutput() GetScheduleOutputOptionCsvOutput {
+	return o
+}
+
+func (o GetScheduleOutputOptionCsvOutput) ToGetScheduleOutputOptionCsvOutputWithContext(ctx context.Context) GetScheduleOutputOptionCsvOutput {
+	return o
+}
+
+// Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+func (o GetScheduleOutputOptionCsvOutput) RowCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetScheduleOutputOptionCsv) int { return v.RowCount }).(pulumi.IntOutput)
+}
+
+// Whether the CSV output is split into multiple files.
+func (o GetScheduleOutputOptionCsvOutput) ShouldSplitFiles() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetScheduleOutputOptionCsv) bool { return v.ShouldSplitFiles }).(pulumi.BoolOutput)
+}
+
+type GetScheduleOutputOptionCsvArrayOutput struct{ *pulumi.OutputState }
+
+func (GetScheduleOutputOptionCsvArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScheduleOutputOptionCsv)(nil)).Elem()
+}
+
+func (o GetScheduleOutputOptionCsvArrayOutput) ToGetScheduleOutputOptionCsvArrayOutput() GetScheduleOutputOptionCsvArrayOutput {
+	return o
+}
+
+func (o GetScheduleOutputOptionCsvArrayOutput) ToGetScheduleOutputOptionCsvArrayOutputWithContext(ctx context.Context) GetScheduleOutputOptionCsvArrayOutput {
+	return o
+}
+
+func (o GetScheduleOutputOptionCsvArrayOutput) Index(i pulumi.IntInput) GetScheduleOutputOptionCsvOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetScheduleOutputOptionCsv {
+		return vs[0].([]GetScheduleOutputOptionCsv)[vs[1].(int)]
+	}).(GetScheduleOutputOptionCsvOutput)
+}
+
 type GetScheduleQueryProperty struct {
 	// The depth level of the compartment.
 	CompartmentDepth float64 `pulumi:"compartmentDepth"`
@@ -7021,7 +7526,7 @@ type GetScheduleQueryProperty struct {
 	Filter string `pulumi:"filter"`
 	// The usage granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation. Allowed values are: DAILY MONTHLY
 	Granularity string `pulumi:"granularity"`
-	// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+	// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
 	GroupBies []string `pulumi:"groupBies"`
 	// GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: [ { "namespace": "oracle", "key": "createdBy" ]
 	GroupByTags []GetScheduleQueryPropertyGroupByTag `pulumi:"groupByTags"`
@@ -7051,7 +7556,7 @@ type GetScheduleQueryPropertyArgs struct {
 	Filter pulumi.StringInput `pulumi:"filter"`
 	// The usage granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation. Allowed values are: DAILY MONTHLY
 	Granularity pulumi.StringInput `pulumi:"granularity"`
-	// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+	// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
 	GroupBies pulumi.StringArrayInput `pulumi:"groupBies"`
 	// GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: [ { "namespace": "oracle", "key": "createdBy" ]
 	GroupByTags GetScheduleQueryPropertyGroupByTagArrayInput `pulumi:"groupByTags"`
@@ -7132,7 +7637,7 @@ func (o GetScheduleQueryPropertyOutput) Granularity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScheduleQueryProperty) string { return v.Granularity }).(pulumi.StringOutput)
 }
 
-// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
 func (o GetScheduleQueryPropertyOutput) GroupBies() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScheduleQueryProperty) []string { return v.GroupBies }).(pulumi.StringArrayOutput)
 }
@@ -7409,9 +7914,9 @@ func (o GetScheduleQueryPropertyGroupByTagArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetScheduleResultLocation struct {
-	// The bucket name where usage or cost CSVs will be uploaded.
+	// The name of the bucket where generated report files are uploaded.
 	Bucket string `pulumi:"bucket"`
-	// Defines the type of location where the usage or cost CSVs will be stored.
+	// The type of destination where generated report files are stored.
 	LocationType string `pulumi:"locationType"`
 	// The namespace needed to determine the object storage bucket.
 	Namespace string `pulumi:"namespace"`
@@ -7431,9 +7936,9 @@ type GetScheduleResultLocationInput interface {
 }
 
 type GetScheduleResultLocationArgs struct {
-	// The bucket name where usage or cost CSVs will be uploaded.
+	// The name of the bucket where generated report files are uploaded.
 	Bucket pulumi.StringInput `pulumi:"bucket"`
-	// Defines the type of location where the usage or cost CSVs will be stored.
+	// The type of destination where generated report files are stored.
 	LocationType pulumi.StringInput `pulumi:"locationType"`
 	// The namespace needed to determine the object storage bucket.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
@@ -7492,12 +7997,12 @@ func (o GetScheduleResultLocationOutput) ToGetScheduleResultLocationOutputWithCo
 	return o
 }
 
-// The bucket name where usage or cost CSVs will be uploaded.
+// The name of the bucket where generated report files are uploaded.
 func (o GetScheduleResultLocationOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScheduleResultLocation) string { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// Defines the type of location where the usage or cost CSVs will be stored.
+// The type of destination where generated report files are stored.
 func (o GetScheduleResultLocationOutput) LocationType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScheduleResultLocation) string { return v.LocationType }).(pulumi.StringOutput)
 }
@@ -7530,6 +8035,121 @@ func (o GetScheduleResultLocationArrayOutput) Index(i pulumi.IntInput) GetSchedu
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetScheduleResultLocation {
 		return vs[0].([]GetScheduleResultLocation)[vs[1].(int)]
 	}).(GetScheduleResultLocationOutput)
+}
+
+type GetScheduledRunReportMetadata struct {
+	// The target report ID, such as an invoice ID.
+	TargetReportId string `pulumi:"targetReportId"`
+	// The end time of the report data.
+	TimeRangeEnd string `pulumi:"timeRangeEnd"`
+	// The start time of the report data.
+	TimeRangeStart string `pulumi:"timeRangeStart"`
+}
+
+// GetScheduledRunReportMetadataInput is an input type that accepts GetScheduledRunReportMetadataArgs and GetScheduledRunReportMetadataOutput values.
+// You can construct a concrete instance of `GetScheduledRunReportMetadataInput` via:
+//
+//	GetScheduledRunReportMetadataArgs{...}
+type GetScheduledRunReportMetadataInput interface {
+	pulumi.Input
+
+	ToGetScheduledRunReportMetadataOutput() GetScheduledRunReportMetadataOutput
+	ToGetScheduledRunReportMetadataOutputWithContext(context.Context) GetScheduledRunReportMetadataOutput
+}
+
+type GetScheduledRunReportMetadataArgs struct {
+	// The target report ID, such as an invoice ID.
+	TargetReportId pulumi.StringInput `pulumi:"targetReportId"`
+	// The end time of the report data.
+	TimeRangeEnd pulumi.StringInput `pulumi:"timeRangeEnd"`
+	// The start time of the report data.
+	TimeRangeStart pulumi.StringInput `pulumi:"timeRangeStart"`
+}
+
+func (GetScheduledRunReportMetadataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScheduledRunReportMetadata)(nil)).Elem()
+}
+
+func (i GetScheduledRunReportMetadataArgs) ToGetScheduledRunReportMetadataOutput() GetScheduledRunReportMetadataOutput {
+	return i.ToGetScheduledRunReportMetadataOutputWithContext(context.Background())
+}
+
+func (i GetScheduledRunReportMetadataArgs) ToGetScheduledRunReportMetadataOutputWithContext(ctx context.Context) GetScheduledRunReportMetadataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScheduledRunReportMetadataOutput)
+}
+
+// GetScheduledRunReportMetadataArrayInput is an input type that accepts GetScheduledRunReportMetadataArray and GetScheduledRunReportMetadataArrayOutput values.
+// You can construct a concrete instance of `GetScheduledRunReportMetadataArrayInput` via:
+//
+//	GetScheduledRunReportMetadataArray{ GetScheduledRunReportMetadataArgs{...} }
+type GetScheduledRunReportMetadataArrayInput interface {
+	pulumi.Input
+
+	ToGetScheduledRunReportMetadataArrayOutput() GetScheduledRunReportMetadataArrayOutput
+	ToGetScheduledRunReportMetadataArrayOutputWithContext(context.Context) GetScheduledRunReportMetadataArrayOutput
+}
+
+type GetScheduledRunReportMetadataArray []GetScheduledRunReportMetadataInput
+
+func (GetScheduledRunReportMetadataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScheduledRunReportMetadata)(nil)).Elem()
+}
+
+func (i GetScheduledRunReportMetadataArray) ToGetScheduledRunReportMetadataArrayOutput() GetScheduledRunReportMetadataArrayOutput {
+	return i.ToGetScheduledRunReportMetadataArrayOutputWithContext(context.Background())
+}
+
+func (i GetScheduledRunReportMetadataArray) ToGetScheduledRunReportMetadataArrayOutputWithContext(ctx context.Context) GetScheduledRunReportMetadataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScheduledRunReportMetadataArrayOutput)
+}
+
+type GetScheduledRunReportMetadataOutput struct{ *pulumi.OutputState }
+
+func (GetScheduledRunReportMetadataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScheduledRunReportMetadata)(nil)).Elem()
+}
+
+func (o GetScheduledRunReportMetadataOutput) ToGetScheduledRunReportMetadataOutput() GetScheduledRunReportMetadataOutput {
+	return o
+}
+
+func (o GetScheduledRunReportMetadataOutput) ToGetScheduledRunReportMetadataOutputWithContext(ctx context.Context) GetScheduledRunReportMetadataOutput {
+	return o
+}
+
+// The target report ID, such as an invoice ID.
+func (o GetScheduledRunReportMetadataOutput) TargetReportId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScheduledRunReportMetadata) string { return v.TargetReportId }).(pulumi.StringOutput)
+}
+
+// The end time of the report data.
+func (o GetScheduledRunReportMetadataOutput) TimeRangeEnd() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScheduledRunReportMetadata) string { return v.TimeRangeEnd }).(pulumi.StringOutput)
+}
+
+// The start time of the report data.
+func (o GetScheduledRunReportMetadataOutput) TimeRangeStart() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScheduledRunReportMetadata) string { return v.TimeRangeStart }).(pulumi.StringOutput)
+}
+
+type GetScheduledRunReportMetadataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetScheduledRunReportMetadataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScheduledRunReportMetadata)(nil)).Elem()
+}
+
+func (o GetScheduledRunReportMetadataArrayOutput) ToGetScheduledRunReportMetadataArrayOutput() GetScheduledRunReportMetadataArrayOutput {
+	return o
+}
+
+func (o GetScheduledRunReportMetadataArrayOutput) ToGetScheduledRunReportMetadataArrayOutputWithContext(ctx context.Context) GetScheduledRunReportMetadataArrayOutput {
+	return o
+}
+
+func (o GetScheduledRunReportMetadataArrayOutput) Index(i pulumi.IntInput) GetScheduledRunReportMetadataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetScheduledRunReportMetadata {
+		return vs[0].([]GetScheduledRunReportMetadata)[vs[1].(int)]
+	}).(GetScheduledRunReportMetadataOutput)
 }
 
 type GetScheduledRunsFilter struct {
@@ -7739,6 +8359,8 @@ type GetScheduledRunsScheduledRunCollectionItem struct {
 	Id string `pulumi:"id"`
 	// Additional details about the scheduled run.
 	LifecycleDetails string `pulumi:"lifecycleDetails"`
+	// Metadata for reports generated by this scheduled run.
+	ReportMetadatas []GetScheduledRunsScheduledRunCollectionItemReportMetadata `pulumi:"reportMetadatas"`
 	// The schedule unique ID.
 	ScheduleId string `pulumi:"scheduleId"`
 	// Specifies whether or not the schedule job was successfully run.
@@ -7765,6 +8387,8 @@ type GetScheduledRunsScheduledRunCollectionItemArgs struct {
 	Id pulumi.StringInput `pulumi:"id"`
 	// Additional details about the scheduled run.
 	LifecycleDetails pulumi.StringInput `pulumi:"lifecycleDetails"`
+	// Metadata for reports generated by this scheduled run.
+	ReportMetadatas GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayInput `pulumi:"reportMetadatas"`
 	// The schedule unique ID.
 	ScheduleId pulumi.StringInput `pulumi:"scheduleId"`
 	// Specifies whether or not the schedule job was successfully run.
@@ -7836,6 +8460,13 @@ func (o GetScheduledRunsScheduledRunCollectionItemOutput) LifecycleDetails() pul
 	return o.ApplyT(func(v GetScheduledRunsScheduledRunCollectionItem) string { return v.LifecycleDetails }).(pulumi.StringOutput)
 }
 
+// Metadata for reports generated by this scheduled run.
+func (o GetScheduledRunsScheduledRunCollectionItemOutput) ReportMetadatas() GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput {
+	return o.ApplyT(func(v GetScheduledRunsScheduledRunCollectionItem) []GetScheduledRunsScheduledRunCollectionItemReportMetadata {
+		return v.ReportMetadatas
+	}).(GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput)
+}
+
 // The schedule unique ID.
 func (o GetScheduledRunsScheduledRunCollectionItemOutput) ScheduleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScheduledRunsScheduledRunCollectionItem) string { return v.ScheduleId }).(pulumi.StringOutput)
@@ -7874,6 +8505,121 @@ func (o GetScheduledRunsScheduledRunCollectionItemArrayOutput) Index(i pulumi.In
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetScheduledRunsScheduledRunCollectionItem {
 		return vs[0].([]GetScheduledRunsScheduledRunCollectionItem)[vs[1].(int)]
 	}).(GetScheduledRunsScheduledRunCollectionItemOutput)
+}
+
+type GetScheduledRunsScheduledRunCollectionItemReportMetadata struct {
+	// The target report ID, such as an invoice ID.
+	TargetReportId string `pulumi:"targetReportId"`
+	// The end time of the report data.
+	TimeRangeEnd string `pulumi:"timeRangeEnd"`
+	// The start time of the report data.
+	TimeRangeStart string `pulumi:"timeRangeStart"`
+}
+
+// GetScheduledRunsScheduledRunCollectionItemReportMetadataInput is an input type that accepts GetScheduledRunsScheduledRunCollectionItemReportMetadataArgs and GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput values.
+// You can construct a concrete instance of `GetScheduledRunsScheduledRunCollectionItemReportMetadataInput` via:
+//
+//	GetScheduledRunsScheduledRunCollectionItemReportMetadataArgs{...}
+type GetScheduledRunsScheduledRunCollectionItemReportMetadataInput interface {
+	pulumi.Input
+
+	ToGetScheduledRunsScheduledRunCollectionItemReportMetadataOutput() GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput
+	ToGetScheduledRunsScheduledRunCollectionItemReportMetadataOutputWithContext(context.Context) GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput
+}
+
+type GetScheduledRunsScheduledRunCollectionItemReportMetadataArgs struct {
+	// The target report ID, such as an invoice ID.
+	TargetReportId pulumi.StringInput `pulumi:"targetReportId"`
+	// The end time of the report data.
+	TimeRangeEnd pulumi.StringInput `pulumi:"timeRangeEnd"`
+	// The start time of the report data.
+	TimeRangeStart pulumi.StringInput `pulumi:"timeRangeStart"`
+}
+
+func (GetScheduledRunsScheduledRunCollectionItemReportMetadataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScheduledRunsScheduledRunCollectionItemReportMetadata)(nil)).Elem()
+}
+
+func (i GetScheduledRunsScheduledRunCollectionItemReportMetadataArgs) ToGetScheduledRunsScheduledRunCollectionItemReportMetadataOutput() GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput {
+	return i.ToGetScheduledRunsScheduledRunCollectionItemReportMetadataOutputWithContext(context.Background())
+}
+
+func (i GetScheduledRunsScheduledRunCollectionItemReportMetadataArgs) ToGetScheduledRunsScheduledRunCollectionItemReportMetadataOutputWithContext(ctx context.Context) GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput)
+}
+
+// GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayInput is an input type that accepts GetScheduledRunsScheduledRunCollectionItemReportMetadataArray and GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput values.
+// You can construct a concrete instance of `GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayInput` via:
+//
+//	GetScheduledRunsScheduledRunCollectionItemReportMetadataArray{ GetScheduledRunsScheduledRunCollectionItemReportMetadataArgs{...} }
+type GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayInput interface {
+	pulumi.Input
+
+	ToGetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput() GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput
+	ToGetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutputWithContext(context.Context) GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput
+}
+
+type GetScheduledRunsScheduledRunCollectionItemReportMetadataArray []GetScheduledRunsScheduledRunCollectionItemReportMetadataInput
+
+func (GetScheduledRunsScheduledRunCollectionItemReportMetadataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScheduledRunsScheduledRunCollectionItemReportMetadata)(nil)).Elem()
+}
+
+func (i GetScheduledRunsScheduledRunCollectionItemReportMetadataArray) ToGetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput() GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput {
+	return i.ToGetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutputWithContext(context.Background())
+}
+
+func (i GetScheduledRunsScheduledRunCollectionItemReportMetadataArray) ToGetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutputWithContext(ctx context.Context) GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput)
+}
+
+type GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput struct{ *pulumi.OutputState }
+
+func (GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScheduledRunsScheduledRunCollectionItemReportMetadata)(nil)).Elem()
+}
+
+func (o GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput) ToGetScheduledRunsScheduledRunCollectionItemReportMetadataOutput() GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput {
+	return o
+}
+
+func (o GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput) ToGetScheduledRunsScheduledRunCollectionItemReportMetadataOutputWithContext(ctx context.Context) GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput {
+	return o
+}
+
+// The target report ID, such as an invoice ID.
+func (o GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput) TargetReportId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScheduledRunsScheduledRunCollectionItemReportMetadata) string { return v.TargetReportId }).(pulumi.StringOutput)
+}
+
+// The end time of the report data.
+func (o GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput) TimeRangeEnd() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScheduledRunsScheduledRunCollectionItemReportMetadata) string { return v.TimeRangeEnd }).(pulumi.StringOutput)
+}
+
+// The start time of the report data.
+func (o GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput) TimeRangeStart() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScheduledRunsScheduledRunCollectionItemReportMetadata) string { return v.TimeRangeStart }).(pulumi.StringOutput)
+}
+
+type GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScheduledRunsScheduledRunCollectionItemReportMetadata)(nil)).Elem()
+}
+
+func (o GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput) ToGetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput() GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput {
+	return o
+}
+
+func (o GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput) ToGetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutputWithContext(ctx context.Context) GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput {
+	return o
+}
+
+func (o GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput) Index(i pulumi.IntInput) GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetScheduledRunsScheduledRunCollectionItemReportMetadata {
+		return vs[0].([]GetScheduledRunsScheduledRunCollectionItemReportMetadata)[vs[1].(int)]
+	}).(GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput)
 }
 
 type GetSchedulesFilter struct {
@@ -8088,19 +8834,25 @@ type GetSchedulesScheduleCollectionItem struct {
 	Description string `pulumi:"description"`
 	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"bar-key": "value"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
-	// The OCID representing a unique shedule.
+	// The OCID representing a unique schedule.
 	Id string `pulumi:"id"`
+	// The billing invoice OCID. Not returned by this list data source; use `MeteringComputation.Schedule` to retrieve it.
+	InvoiceId string `pulumi:"invoiceId"`
 	// The query parameter for filtering by name.
 	Name string `pulumi:"name"`
 	// Specifies the supported output file format.
 	OutputFileFormat string `pulumi:"outputFileFormat"`
+	// Optional output settings, scoped to the selected output file format.
+	OutputOptions []GetSchedulesScheduleCollectionItemOutputOption `pulumi:"outputOptions"`
 	// The query properties.
 	QueryProperties []GetSchedulesScheduleCollectionItemQueryProperty `pulumi:"queryProperties"`
-	// The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+	// The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+	ReportType string `pulumi:"reportType"`
+	// The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
 	ResultLocations []GetSchedulesScheduleCollectionItemResultLocation `pulumi:"resultLocations"`
-	// The saved report ID which can also be used to generate a query.
+	// The identifier of the saved Cost Analysis report used by this schedule. Populated only for schedules created using a saved report.
 	SavedReportId string `pulumi:"savedReportId"`
-	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
 	ScheduleRecurrences string `pulumi:"scheduleRecurrences"`
 	// The schedule lifecycle state.
 	State string `pulumi:"state"`
@@ -8110,6 +8862,8 @@ type GetSchedulesScheduleCollectionItem struct {
 	TimeCreated string `pulumi:"timeCreated"`
 	// The date and time of the next job execution.
 	TimeNextRun string `pulumi:"timeNextRun"`
+	// The date and time after which no new scheduled runs are created. Defaults to one year after timeScheduled when omitted.
+	TimeScheduleEnded string `pulumi:"timeScheduleEnded"`
 	// The date and time of the first time job execution.
 	TimeScheduled string `pulumi:"timeScheduled"`
 }
@@ -8134,19 +8888,25 @@ type GetSchedulesScheduleCollectionItemArgs struct {
 	Description pulumi.StringInput `pulumi:"description"`
 	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. See [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm). Example: `{"bar-key": "value"}`
 	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
-	// The OCID representing a unique shedule.
+	// The OCID representing a unique schedule.
 	Id pulumi.StringInput `pulumi:"id"`
+	// The billing invoice OCID. Not returned by this list data source; use `MeteringComputation.Schedule` to retrieve it.
+	InvoiceId pulumi.StringInput `pulumi:"invoiceId"`
 	// The query parameter for filtering by name.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Specifies the supported output file format.
 	OutputFileFormat pulumi.StringInput `pulumi:"outputFileFormat"`
+	// Optional output settings, scoped to the selected output file format.
+	OutputOptions GetSchedulesScheduleCollectionItemOutputOptionArrayInput `pulumi:"outputOptions"`
 	// The query properties.
 	QueryProperties GetSchedulesScheduleCollectionItemQueryPropertyArrayInput `pulumi:"queryProperties"`
-	// The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+	// The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+	ReportType pulumi.StringInput `pulumi:"reportType"`
+	// The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
 	ResultLocations GetSchedulesScheduleCollectionItemResultLocationArrayInput `pulumi:"resultLocations"`
-	// The saved report ID which can also be used to generate a query.
+	// The identifier of the saved Cost Analysis report used by this schedule. Populated only for schedules created using a saved report.
 	SavedReportId pulumi.StringInput `pulumi:"savedReportId"`
-	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+	// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
 	ScheduleRecurrences pulumi.StringInput `pulumi:"scheduleRecurrences"`
 	// The schedule lifecycle state.
 	State pulumi.StringInput `pulumi:"state"`
@@ -8156,6 +8916,8 @@ type GetSchedulesScheduleCollectionItemArgs struct {
 	TimeCreated pulumi.StringInput `pulumi:"timeCreated"`
 	// The date and time of the next job execution.
 	TimeNextRun pulumi.StringInput `pulumi:"timeNextRun"`
+	// The date and time after which no new scheduled runs are created. Defaults to one year after timeScheduled when omitted.
+	TimeScheduleEnded pulumi.StringInput `pulumi:"timeScheduleEnded"`
 	// The date and time of the first time job execution.
 	TimeScheduled pulumi.StringInput `pulumi:"timeScheduled"`
 }
@@ -8231,9 +8993,14 @@ func (o GetSchedulesScheduleCollectionItemOutput) FreeformTags() pulumi.StringMa
 	return o.ApplyT(func(v GetSchedulesScheduleCollectionItem) map[string]string { return v.FreeformTags }).(pulumi.StringMapOutput)
 }
 
-// The OCID representing a unique shedule.
+// The OCID representing a unique schedule.
 func (o GetSchedulesScheduleCollectionItemOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSchedulesScheduleCollectionItem) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The billing invoice OCID. Not returned by this list data source; use `MeteringComputation.Schedule` to retrieve it.
+func (o GetSchedulesScheduleCollectionItemOutput) InvoiceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSchedulesScheduleCollectionItem) string { return v.InvoiceId }).(pulumi.StringOutput)
 }
 
 // The query parameter for filtering by name.
@@ -8246,6 +9013,13 @@ func (o GetSchedulesScheduleCollectionItemOutput) OutputFileFormat() pulumi.Stri
 	return o.ApplyT(func(v GetSchedulesScheduleCollectionItem) string { return v.OutputFileFormat }).(pulumi.StringOutput)
 }
 
+// Optional output settings, scoped to the selected output file format.
+func (o GetSchedulesScheduleCollectionItemOutput) OutputOptions() GetSchedulesScheduleCollectionItemOutputOptionArrayOutput {
+	return o.ApplyT(func(v GetSchedulesScheduleCollectionItem) []GetSchedulesScheduleCollectionItemOutputOption {
+		return v.OutputOptions
+	}).(GetSchedulesScheduleCollectionItemOutputOptionArrayOutput)
+}
+
 // The query properties.
 func (o GetSchedulesScheduleCollectionItemOutput) QueryProperties() GetSchedulesScheduleCollectionItemQueryPropertyArrayOutput {
 	return o.ApplyT(func(v GetSchedulesScheduleCollectionItem) []GetSchedulesScheduleCollectionItemQueryProperty {
@@ -8253,19 +9027,24 @@ func (o GetSchedulesScheduleCollectionItemOutput) QueryProperties() GetSchedules
 	}).(GetSchedulesScheduleCollectionItemQueryPropertyArrayOutput)
 }
 
-// The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+// The scheduled report type. COST_ANALYSIS generates reports from a saved Cost Analysis report or inline query properties. INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+func (o GetSchedulesScheduleCollectionItemOutput) ReportType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSchedulesScheduleCollectionItem) string { return v.ReportType }).(pulumi.StringOutput)
+}
+
+// The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
 func (o GetSchedulesScheduleCollectionItemOutput) ResultLocations() GetSchedulesScheduleCollectionItemResultLocationArrayOutput {
 	return o.ApplyT(func(v GetSchedulesScheduleCollectionItem) []GetSchedulesScheduleCollectionItemResultLocation {
 		return v.ResultLocations
 	}).(GetSchedulesScheduleCollectionItemResultLocationArrayOutput)
 }
 
-// The saved report ID which can also be used to generate a query.
+// The identifier of the saved Cost Analysis report used by this schedule. Populated only for schedules created using a saved report.
 func (o GetSchedulesScheduleCollectionItemOutput) SavedReportId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSchedulesScheduleCollectionItem) string { return v.SavedReportId }).(pulumi.StringOutput)
 }
 
-// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+// Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
 func (o GetSchedulesScheduleCollectionItemOutput) ScheduleRecurrences() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSchedulesScheduleCollectionItem) string { return v.ScheduleRecurrences }).(pulumi.StringOutput)
 }
@@ -8288,6 +9067,11 @@ func (o GetSchedulesScheduleCollectionItemOutput) TimeCreated() pulumi.StringOut
 // The date and time of the next job execution.
 func (o GetSchedulesScheduleCollectionItemOutput) TimeNextRun() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSchedulesScheduleCollectionItem) string { return v.TimeNextRun }).(pulumi.StringOutput)
+}
+
+// The date and time after which no new scheduled runs are created. Defaults to one year after timeScheduled when omitted.
+func (o GetSchedulesScheduleCollectionItemOutput) TimeScheduleEnded() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSchedulesScheduleCollectionItem) string { return v.TimeScheduleEnded }).(pulumi.StringOutput)
 }
 
 // The date and time of the first time job execution.
@@ -8315,6 +9099,211 @@ func (o GetSchedulesScheduleCollectionItemArrayOutput) Index(i pulumi.IntInput) 
 	}).(GetSchedulesScheduleCollectionItemOutput)
 }
 
+type GetSchedulesScheduleCollectionItemOutputOption struct {
+	// Optional settings that apply when outputFileFormat is CSV.
+	Csvs []GetSchedulesScheduleCollectionItemOutputOptionCsv `pulumi:"csvs"`
+}
+
+// GetSchedulesScheduleCollectionItemOutputOptionInput is an input type that accepts GetSchedulesScheduleCollectionItemOutputOptionArgs and GetSchedulesScheduleCollectionItemOutputOptionOutput values.
+// You can construct a concrete instance of `GetSchedulesScheduleCollectionItemOutputOptionInput` via:
+//
+//	GetSchedulesScheduleCollectionItemOutputOptionArgs{...}
+type GetSchedulesScheduleCollectionItemOutputOptionInput interface {
+	pulumi.Input
+
+	ToGetSchedulesScheduleCollectionItemOutputOptionOutput() GetSchedulesScheduleCollectionItemOutputOptionOutput
+	ToGetSchedulesScheduleCollectionItemOutputOptionOutputWithContext(context.Context) GetSchedulesScheduleCollectionItemOutputOptionOutput
+}
+
+type GetSchedulesScheduleCollectionItemOutputOptionArgs struct {
+	// Optional settings that apply when outputFileFormat is CSV.
+	Csvs GetSchedulesScheduleCollectionItemOutputOptionCsvArrayInput `pulumi:"csvs"`
+}
+
+func (GetSchedulesScheduleCollectionItemOutputOptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSchedulesScheduleCollectionItemOutputOption)(nil)).Elem()
+}
+
+func (i GetSchedulesScheduleCollectionItemOutputOptionArgs) ToGetSchedulesScheduleCollectionItemOutputOptionOutput() GetSchedulesScheduleCollectionItemOutputOptionOutput {
+	return i.ToGetSchedulesScheduleCollectionItemOutputOptionOutputWithContext(context.Background())
+}
+
+func (i GetSchedulesScheduleCollectionItemOutputOptionArgs) ToGetSchedulesScheduleCollectionItemOutputOptionOutputWithContext(ctx context.Context) GetSchedulesScheduleCollectionItemOutputOptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSchedulesScheduleCollectionItemOutputOptionOutput)
+}
+
+// GetSchedulesScheduleCollectionItemOutputOptionArrayInput is an input type that accepts GetSchedulesScheduleCollectionItemOutputOptionArray and GetSchedulesScheduleCollectionItemOutputOptionArrayOutput values.
+// You can construct a concrete instance of `GetSchedulesScheduleCollectionItemOutputOptionArrayInput` via:
+//
+//	GetSchedulesScheduleCollectionItemOutputOptionArray{ GetSchedulesScheduleCollectionItemOutputOptionArgs{...} }
+type GetSchedulesScheduleCollectionItemOutputOptionArrayInput interface {
+	pulumi.Input
+
+	ToGetSchedulesScheduleCollectionItemOutputOptionArrayOutput() GetSchedulesScheduleCollectionItemOutputOptionArrayOutput
+	ToGetSchedulesScheduleCollectionItemOutputOptionArrayOutputWithContext(context.Context) GetSchedulesScheduleCollectionItemOutputOptionArrayOutput
+}
+
+type GetSchedulesScheduleCollectionItemOutputOptionArray []GetSchedulesScheduleCollectionItemOutputOptionInput
+
+func (GetSchedulesScheduleCollectionItemOutputOptionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSchedulesScheduleCollectionItemOutputOption)(nil)).Elem()
+}
+
+func (i GetSchedulesScheduleCollectionItemOutputOptionArray) ToGetSchedulesScheduleCollectionItemOutputOptionArrayOutput() GetSchedulesScheduleCollectionItemOutputOptionArrayOutput {
+	return i.ToGetSchedulesScheduleCollectionItemOutputOptionArrayOutputWithContext(context.Background())
+}
+
+func (i GetSchedulesScheduleCollectionItemOutputOptionArray) ToGetSchedulesScheduleCollectionItemOutputOptionArrayOutputWithContext(ctx context.Context) GetSchedulesScheduleCollectionItemOutputOptionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSchedulesScheduleCollectionItemOutputOptionArrayOutput)
+}
+
+type GetSchedulesScheduleCollectionItemOutputOptionOutput struct{ *pulumi.OutputState }
+
+func (GetSchedulesScheduleCollectionItemOutputOptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSchedulesScheduleCollectionItemOutputOption)(nil)).Elem()
+}
+
+func (o GetSchedulesScheduleCollectionItemOutputOptionOutput) ToGetSchedulesScheduleCollectionItemOutputOptionOutput() GetSchedulesScheduleCollectionItemOutputOptionOutput {
+	return o
+}
+
+func (o GetSchedulesScheduleCollectionItemOutputOptionOutput) ToGetSchedulesScheduleCollectionItemOutputOptionOutputWithContext(ctx context.Context) GetSchedulesScheduleCollectionItemOutputOptionOutput {
+	return o
+}
+
+// Optional settings that apply when outputFileFormat is CSV.
+func (o GetSchedulesScheduleCollectionItemOutputOptionOutput) Csvs() GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput {
+	return o.ApplyT(func(v GetSchedulesScheduleCollectionItemOutputOption) []GetSchedulesScheduleCollectionItemOutputOptionCsv {
+		return v.Csvs
+	}).(GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput)
+}
+
+type GetSchedulesScheduleCollectionItemOutputOptionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSchedulesScheduleCollectionItemOutputOptionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSchedulesScheduleCollectionItemOutputOption)(nil)).Elem()
+}
+
+func (o GetSchedulesScheduleCollectionItemOutputOptionArrayOutput) ToGetSchedulesScheduleCollectionItemOutputOptionArrayOutput() GetSchedulesScheduleCollectionItemOutputOptionArrayOutput {
+	return o
+}
+
+func (o GetSchedulesScheduleCollectionItemOutputOptionArrayOutput) ToGetSchedulesScheduleCollectionItemOutputOptionArrayOutputWithContext(ctx context.Context) GetSchedulesScheduleCollectionItemOutputOptionArrayOutput {
+	return o
+}
+
+func (o GetSchedulesScheduleCollectionItemOutputOptionArrayOutput) Index(i pulumi.IntInput) GetSchedulesScheduleCollectionItemOutputOptionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSchedulesScheduleCollectionItemOutputOption {
+		return vs[0].([]GetSchedulesScheduleCollectionItemOutputOption)[vs[1].(int)]
+	}).(GetSchedulesScheduleCollectionItemOutputOptionOutput)
+}
+
+type GetSchedulesScheduleCollectionItemOutputOptionCsv struct {
+	// Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+	RowCount int `pulumi:"rowCount"`
+	// Whether the CSV output is split into multiple files.
+	ShouldSplitFiles bool `pulumi:"shouldSplitFiles"`
+}
+
+// GetSchedulesScheduleCollectionItemOutputOptionCsvInput is an input type that accepts GetSchedulesScheduleCollectionItemOutputOptionCsvArgs and GetSchedulesScheduleCollectionItemOutputOptionCsvOutput values.
+// You can construct a concrete instance of `GetSchedulesScheduleCollectionItemOutputOptionCsvInput` via:
+//
+//	GetSchedulesScheduleCollectionItemOutputOptionCsvArgs{...}
+type GetSchedulesScheduleCollectionItemOutputOptionCsvInput interface {
+	pulumi.Input
+
+	ToGetSchedulesScheduleCollectionItemOutputOptionCsvOutput() GetSchedulesScheduleCollectionItemOutputOptionCsvOutput
+	ToGetSchedulesScheduleCollectionItemOutputOptionCsvOutputWithContext(context.Context) GetSchedulesScheduleCollectionItemOutputOptionCsvOutput
+}
+
+type GetSchedulesScheduleCollectionItemOutputOptionCsvArgs struct {
+	// Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+	RowCount pulumi.IntInput `pulumi:"rowCount"`
+	// Whether the CSV output is split into multiple files.
+	ShouldSplitFiles pulumi.BoolInput `pulumi:"shouldSplitFiles"`
+}
+
+func (GetSchedulesScheduleCollectionItemOutputOptionCsvArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSchedulesScheduleCollectionItemOutputOptionCsv)(nil)).Elem()
+}
+
+func (i GetSchedulesScheduleCollectionItemOutputOptionCsvArgs) ToGetSchedulesScheduleCollectionItemOutputOptionCsvOutput() GetSchedulesScheduleCollectionItemOutputOptionCsvOutput {
+	return i.ToGetSchedulesScheduleCollectionItemOutputOptionCsvOutputWithContext(context.Background())
+}
+
+func (i GetSchedulesScheduleCollectionItemOutputOptionCsvArgs) ToGetSchedulesScheduleCollectionItemOutputOptionCsvOutputWithContext(ctx context.Context) GetSchedulesScheduleCollectionItemOutputOptionCsvOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSchedulesScheduleCollectionItemOutputOptionCsvOutput)
+}
+
+// GetSchedulesScheduleCollectionItemOutputOptionCsvArrayInput is an input type that accepts GetSchedulesScheduleCollectionItemOutputOptionCsvArray and GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput values.
+// You can construct a concrete instance of `GetSchedulesScheduleCollectionItemOutputOptionCsvArrayInput` via:
+//
+//	GetSchedulesScheduleCollectionItemOutputOptionCsvArray{ GetSchedulesScheduleCollectionItemOutputOptionCsvArgs{...} }
+type GetSchedulesScheduleCollectionItemOutputOptionCsvArrayInput interface {
+	pulumi.Input
+
+	ToGetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput() GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput
+	ToGetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutputWithContext(context.Context) GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput
+}
+
+type GetSchedulesScheduleCollectionItemOutputOptionCsvArray []GetSchedulesScheduleCollectionItemOutputOptionCsvInput
+
+func (GetSchedulesScheduleCollectionItemOutputOptionCsvArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSchedulesScheduleCollectionItemOutputOptionCsv)(nil)).Elem()
+}
+
+func (i GetSchedulesScheduleCollectionItemOutputOptionCsvArray) ToGetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput() GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput {
+	return i.ToGetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutputWithContext(context.Background())
+}
+
+func (i GetSchedulesScheduleCollectionItemOutputOptionCsvArray) ToGetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutputWithContext(ctx context.Context) GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput)
+}
+
+type GetSchedulesScheduleCollectionItemOutputOptionCsvOutput struct{ *pulumi.OutputState }
+
+func (GetSchedulesScheduleCollectionItemOutputOptionCsvOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSchedulesScheduleCollectionItemOutputOptionCsv)(nil)).Elem()
+}
+
+func (o GetSchedulesScheduleCollectionItemOutputOptionCsvOutput) ToGetSchedulesScheduleCollectionItemOutputOptionCsvOutput() GetSchedulesScheduleCollectionItemOutputOptionCsvOutput {
+	return o
+}
+
+func (o GetSchedulesScheduleCollectionItemOutputOptionCsvOutput) ToGetSchedulesScheduleCollectionItemOutputOptionCsvOutputWithContext(ctx context.Context) GetSchedulesScheduleCollectionItemOutputOptionCsvOutput {
+	return o
+}
+
+// Maximum data rows per CSV file. Required when shouldSplitFiles is true.
+func (o GetSchedulesScheduleCollectionItemOutputOptionCsvOutput) RowCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSchedulesScheduleCollectionItemOutputOptionCsv) int { return v.RowCount }).(pulumi.IntOutput)
+}
+
+// Whether the CSV output is split into multiple files.
+func (o GetSchedulesScheduleCollectionItemOutputOptionCsvOutput) ShouldSplitFiles() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSchedulesScheduleCollectionItemOutputOptionCsv) bool { return v.ShouldSplitFiles }).(pulumi.BoolOutput)
+}
+
+type GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSchedulesScheduleCollectionItemOutputOptionCsv)(nil)).Elem()
+}
+
+func (o GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput) ToGetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput() GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput {
+	return o
+}
+
+func (o GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput) ToGetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutputWithContext(ctx context.Context) GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput {
+	return o
+}
+
+func (o GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput) Index(i pulumi.IntInput) GetSchedulesScheduleCollectionItemOutputOptionCsvOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSchedulesScheduleCollectionItemOutputOptionCsv {
+		return vs[0].([]GetSchedulesScheduleCollectionItemOutputOptionCsv)[vs[1].(int)]
+	}).(GetSchedulesScheduleCollectionItemOutputOptionCsvOutput)
+}
+
 type GetSchedulesScheduleCollectionItemQueryProperty struct {
 	// The depth level of the compartment.
 	CompartmentDepth float64 `pulumi:"compartmentDepth"`
@@ -8324,7 +9313,7 @@ type GetSchedulesScheduleCollectionItemQueryProperty struct {
 	Filter string `pulumi:"filter"`
 	// The usage granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation. Allowed values are: DAILY MONTHLY
 	Granularity string `pulumi:"granularity"`
-	// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+	// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
 	GroupBies []string `pulumi:"groupBies"`
 	// GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: [ { "namespace": "oracle", "key": "createdBy" ]
 	GroupByTags []GetSchedulesScheduleCollectionItemQueryPropertyGroupByTag `pulumi:"groupByTags"`
@@ -8354,7 +9343,7 @@ type GetSchedulesScheduleCollectionItemQueryPropertyArgs struct {
 	Filter pulumi.StringInput `pulumi:"filter"`
 	// The usage granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation. Allowed values are: DAILY MONTHLY
 	Granularity pulumi.StringInput `pulumi:"granularity"`
-	// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+	// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
 	GroupBies pulumi.StringArrayInput `pulumi:"groupBies"`
 	// GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: [ { "namespace": "oracle", "key": "createdBy" ]
 	GroupByTags GetSchedulesScheduleCollectionItemQueryPropertyGroupByTagArrayInput `pulumi:"groupByTags"`
@@ -8437,7 +9426,7 @@ func (o GetSchedulesScheduleCollectionItemQueryPropertyOutput) Granularity() pul
 	return o.ApplyT(func(v GetSchedulesScheduleCollectionItemQueryProperty) string { return v.Granularity }).(pulumi.StringOutput)
 }
 
-// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName" ]
+// Aggregate the result by. For example: [ "tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId" ]
 func (o GetSchedulesScheduleCollectionItemQueryPropertyOutput) GroupBies() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSchedulesScheduleCollectionItemQueryProperty) []string { return v.GroupBies }).(pulumi.StringArrayOutput)
 }
@@ -8716,9 +9705,9 @@ func (o GetSchedulesScheduleCollectionItemQueryPropertyGroupByTagArrayOutput) In
 }
 
 type GetSchedulesScheduleCollectionItemResultLocation struct {
-	// The bucket name where usage or cost CSVs will be uploaded.
+	// The name of the bucket where generated report files are uploaded.
 	Bucket string `pulumi:"bucket"`
-	// Defines the type of location where the usage or cost CSVs will be stored.
+	// The type of destination where generated report files are stored.
 	LocationType string `pulumi:"locationType"`
 	// The namespace needed to determine the object storage bucket.
 	Namespace string `pulumi:"namespace"`
@@ -8738,9 +9727,9 @@ type GetSchedulesScheduleCollectionItemResultLocationInput interface {
 }
 
 type GetSchedulesScheduleCollectionItemResultLocationArgs struct {
-	// The bucket name where usage or cost CSVs will be uploaded.
+	// The name of the bucket where generated report files are uploaded.
 	Bucket pulumi.StringInput `pulumi:"bucket"`
-	// Defines the type of location where the usage or cost CSVs will be stored.
+	// The type of destination where generated report files are stored.
 	LocationType pulumi.StringInput `pulumi:"locationType"`
 	// The namespace needed to determine the object storage bucket.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
@@ -8799,12 +9788,12 @@ func (o GetSchedulesScheduleCollectionItemResultLocationOutput) ToGetSchedulesSc
 	return o
 }
 
-// The bucket name where usage or cost CSVs will be uploaded.
+// The name of the bucket where generated report files are uploaded.
 func (o GetSchedulesScheduleCollectionItemResultLocationOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSchedulesScheduleCollectionItemResultLocation) string { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// Defines the type of location where the usage or cost CSVs will be stored.
+// The type of destination where generated report files are stored.
 func (o GetSchedulesScheduleCollectionItemResultLocationOutput) LocationType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSchedulesScheduleCollectionItemResultLocation) string { return v.LocationType }).(pulumi.StringOutput)
 }
@@ -9519,7 +10508,7 @@ type GetUsageCarbonEmissionsQueriesUsageCarbonEmissionsQueryCollectionItemQueryD
 	EmissionType string `pulumi:"emissionType"`
 	// The carbon emission granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation.
 	Granularity string `pulumi:"granularity"`
-	// Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+	// Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
 	GroupBies []string `pulumi:"groupBies"`
 	// GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: `[{"namespace":"oracle", "key":"createdBy"]`
 	GroupByTags []GetUsageCarbonEmissionsQueriesUsageCarbonEmissionsQueryCollectionItemQueryDefinitionReportQueryGroupByTag `pulumi:"groupByTags"`
@@ -9557,7 +10546,7 @@ type GetUsageCarbonEmissionsQueriesUsageCarbonEmissionsQueryCollectionItemQueryD
 	EmissionType pulumi.StringInput `pulumi:"emissionType"`
 	// The carbon emission granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation.
 	Granularity pulumi.StringInput `pulumi:"granularity"`
-	// Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+	// Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
 	GroupBies pulumi.StringArrayInput `pulumi:"groupBies"`
 	// GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: `[{"namespace":"oracle", "key":"createdBy"]`
 	GroupByTags GetUsageCarbonEmissionsQueriesUsageCarbonEmissionsQueryCollectionItemQueryDefinitionReportQueryGroupByTagArrayInput `pulumi:"groupByTags"`
@@ -9659,7 +10648,7 @@ func (o GetUsageCarbonEmissionsQueriesUsageCarbonEmissionsQueryCollectionItemQue
 	}).(pulumi.StringOutput)
 }
 
-// Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+// Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
 func (o GetUsageCarbonEmissionsQueriesUsageCarbonEmissionsQueryCollectionItemQueryDefinitionReportQueryOutput) GroupBies() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetUsageCarbonEmissionsQueriesUsageCarbonEmissionsQueryCollectionItemQueryDefinitionReportQuery) []string {
 		return v.GroupBies
@@ -10094,7 +11083,7 @@ type GetUsageCarbonEmissionsQueryQueryDefinitionReportQuery struct {
 	EmissionType string `pulumi:"emissionType"`
 	// The carbon emission granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation.
 	Granularity string `pulumi:"granularity"`
-	// Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+	// Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
 	GroupBies []string `pulumi:"groupBies"`
 	// GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: `[{"namespace":"oracle", "key":"createdBy"]`
 	GroupByTags []GetUsageCarbonEmissionsQueryQueryDefinitionReportQueryGroupByTag `pulumi:"groupByTags"`
@@ -10132,7 +11121,7 @@ type GetUsageCarbonEmissionsQueryQueryDefinitionReportQueryArgs struct {
 	EmissionType pulumi.StringInput `pulumi:"emissionType"`
 	// The carbon emission granularity. DAILY - Daily data aggregation. MONTHLY - Monthly data aggregation.
 	Granularity pulumi.StringInput `pulumi:"granularity"`
-	// Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+	// Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
 	GroupBies pulumi.StringArrayInput `pulumi:"groupBies"`
 	// GroupBy a specific tagKey. Provide the tagNamespace and tagKey in the tag object. Only supports one tag in the list. For example: `[{"namespace":"oracle", "key":"createdBy"]`
 	GroupByTags GetUsageCarbonEmissionsQueryQueryDefinitionReportQueryGroupByTagArrayInput `pulumi:"groupByTags"`
@@ -10226,7 +11215,7 @@ func (o GetUsageCarbonEmissionsQueryQueryDefinitionReportQueryOutput) Granularit
 	return o.ApplyT(func(v GetUsageCarbonEmissionsQueryQueryDefinitionReportQuery) string { return v.Granularity }).(pulumi.StringOutput)
 }
 
-// Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName"]`
+// Specifies what to aggregate the result by. For example: `["tagNamespace", "tagKey", "tagValue", "service", "skuName", "skuPartNumber", "unit", "compartmentName", "compartmentPath", "compartmentId", "platform", "region", "logicalAd", "resourceId", "tenantId", "tenantName", "invoiceId"]`
 func (o GetUsageCarbonEmissionsQueryQueryDefinitionReportQueryOutput) GroupBies() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetUsageCarbonEmissionsQueryQueryDefinitionReportQuery) []string { return v.GroupBies }).(pulumi.StringArrayOutput)
 }
@@ -11022,6 +12011,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*QueryQueryDefinitionReportQueryForecastPtrInput)(nil)).Elem(), QueryQueryDefinitionReportQueryForecastArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueryQueryDefinitionReportQueryGroupByTagInput)(nil)).Elem(), QueryQueryDefinitionReportQueryGroupByTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueryQueryDefinitionReportQueryGroupByTagArrayInput)(nil)).Elem(), QueryQueryDefinitionReportQueryGroupByTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScheduleOutputOptionsInput)(nil)).Elem(), ScheduleOutputOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScheduleOutputOptionsPtrInput)(nil)).Elem(), ScheduleOutputOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScheduleOutputOptionsCsvInput)(nil)).Elem(), ScheduleOutputOptionsCsvArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ScheduleOutputOptionsCsvPtrInput)(nil)).Elem(), ScheduleOutputOptionsCsvArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ScheduleQueryPropertiesInput)(nil)).Elem(), ScheduleQueryPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ScheduleQueryPropertiesPtrInput)(nil)).Elem(), ScheduleQueryPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ScheduleQueryPropertiesDateRangeInput)(nil)).Elem(), ScheduleQueryPropertiesDateRangeArgs{})
@@ -11096,6 +12089,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQueryQueryDefinitionReportQueryForecastArrayInput)(nil)).Elem(), GetQueryQueryDefinitionReportQueryForecastArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQueryQueryDefinitionReportQueryGroupByTagInput)(nil)).Elem(), GetQueryQueryDefinitionReportQueryGroupByTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQueryQueryDefinitionReportQueryGroupByTagArrayInput)(nil)).Elem(), GetQueryQueryDefinitionReportQueryGroupByTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduleOutputOptionInput)(nil)).Elem(), GetScheduleOutputOptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduleOutputOptionArrayInput)(nil)).Elem(), GetScheduleOutputOptionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduleOutputOptionCsvInput)(nil)).Elem(), GetScheduleOutputOptionCsvArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduleOutputOptionCsvArrayInput)(nil)).Elem(), GetScheduleOutputOptionCsvArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduleQueryPropertyInput)(nil)).Elem(), GetScheduleQueryPropertyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduleQueryPropertyArrayInput)(nil)).Elem(), GetScheduleQueryPropertyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduleQueryPropertyDateRangeInput)(nil)).Elem(), GetScheduleQueryPropertyDateRangeArgs{})
@@ -11104,18 +12101,26 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduleQueryPropertyGroupByTagArrayInput)(nil)).Elem(), GetScheduleQueryPropertyGroupByTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduleResultLocationInput)(nil)).Elem(), GetScheduleResultLocationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduleResultLocationArrayInput)(nil)).Elem(), GetScheduleResultLocationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduledRunReportMetadataInput)(nil)).Elem(), GetScheduledRunReportMetadataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduledRunReportMetadataArrayInput)(nil)).Elem(), GetScheduledRunReportMetadataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduledRunsFilterInput)(nil)).Elem(), GetScheduledRunsFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduledRunsFilterArrayInput)(nil)).Elem(), GetScheduledRunsFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduledRunsScheduledRunCollectionInput)(nil)).Elem(), GetScheduledRunsScheduledRunCollectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduledRunsScheduledRunCollectionArrayInput)(nil)).Elem(), GetScheduledRunsScheduledRunCollectionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduledRunsScheduledRunCollectionItemInput)(nil)).Elem(), GetScheduledRunsScheduledRunCollectionItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduledRunsScheduledRunCollectionItemArrayInput)(nil)).Elem(), GetScheduledRunsScheduledRunCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduledRunsScheduledRunCollectionItemReportMetadataInput)(nil)).Elem(), GetScheduledRunsScheduledRunCollectionItemReportMetadataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayInput)(nil)).Elem(), GetScheduledRunsScheduledRunCollectionItemReportMetadataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesFilterInput)(nil)).Elem(), GetSchedulesFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesFilterArrayInput)(nil)).Elem(), GetSchedulesFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesScheduleCollectionInput)(nil)).Elem(), GetSchedulesScheduleCollectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesScheduleCollectionArrayInput)(nil)).Elem(), GetSchedulesScheduleCollectionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesScheduleCollectionItemInput)(nil)).Elem(), GetSchedulesScheduleCollectionItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesScheduleCollectionItemArrayInput)(nil)).Elem(), GetSchedulesScheduleCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesScheduleCollectionItemOutputOptionInput)(nil)).Elem(), GetSchedulesScheduleCollectionItemOutputOptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesScheduleCollectionItemOutputOptionArrayInput)(nil)).Elem(), GetSchedulesScheduleCollectionItemOutputOptionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesScheduleCollectionItemOutputOptionCsvInput)(nil)).Elem(), GetSchedulesScheduleCollectionItemOutputOptionCsvArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesScheduleCollectionItemOutputOptionCsvArrayInput)(nil)).Elem(), GetSchedulesScheduleCollectionItemOutputOptionCsvArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesScheduleCollectionItemQueryPropertyInput)(nil)).Elem(), GetSchedulesScheduleCollectionItemQueryPropertyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesScheduleCollectionItemQueryPropertyArrayInput)(nil)).Elem(), GetSchedulesScheduleCollectionItemQueryPropertyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSchedulesScheduleCollectionItemQueryPropertyDateRangeInput)(nil)).Elem(), GetSchedulesScheduleCollectionItemQueryPropertyDateRangeArgs{})
@@ -11172,6 +12177,10 @@ func init() {
 	pulumi.RegisterOutputType(QueryQueryDefinitionReportQueryForecastPtrOutput{})
 	pulumi.RegisterOutputType(QueryQueryDefinitionReportQueryGroupByTagOutput{})
 	pulumi.RegisterOutputType(QueryQueryDefinitionReportQueryGroupByTagArrayOutput{})
+	pulumi.RegisterOutputType(ScheduleOutputOptionsOutput{})
+	pulumi.RegisterOutputType(ScheduleOutputOptionsPtrOutput{})
+	pulumi.RegisterOutputType(ScheduleOutputOptionsCsvOutput{})
+	pulumi.RegisterOutputType(ScheduleOutputOptionsCsvPtrOutput{})
 	pulumi.RegisterOutputType(ScheduleQueryPropertiesOutput{})
 	pulumi.RegisterOutputType(ScheduleQueryPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(ScheduleQueryPropertiesDateRangeOutput{})
@@ -11246,6 +12255,10 @@ func init() {
 	pulumi.RegisterOutputType(GetQueryQueryDefinitionReportQueryForecastArrayOutput{})
 	pulumi.RegisterOutputType(GetQueryQueryDefinitionReportQueryGroupByTagOutput{})
 	pulumi.RegisterOutputType(GetQueryQueryDefinitionReportQueryGroupByTagArrayOutput{})
+	pulumi.RegisterOutputType(GetScheduleOutputOptionOutput{})
+	pulumi.RegisterOutputType(GetScheduleOutputOptionArrayOutput{})
+	pulumi.RegisterOutputType(GetScheduleOutputOptionCsvOutput{})
+	pulumi.RegisterOutputType(GetScheduleOutputOptionCsvArrayOutput{})
 	pulumi.RegisterOutputType(GetScheduleQueryPropertyOutput{})
 	pulumi.RegisterOutputType(GetScheduleQueryPropertyArrayOutput{})
 	pulumi.RegisterOutputType(GetScheduleQueryPropertyDateRangeOutput{})
@@ -11254,18 +12267,26 @@ func init() {
 	pulumi.RegisterOutputType(GetScheduleQueryPropertyGroupByTagArrayOutput{})
 	pulumi.RegisterOutputType(GetScheduleResultLocationOutput{})
 	pulumi.RegisterOutputType(GetScheduleResultLocationArrayOutput{})
+	pulumi.RegisterOutputType(GetScheduledRunReportMetadataOutput{})
+	pulumi.RegisterOutputType(GetScheduledRunReportMetadataArrayOutput{})
 	pulumi.RegisterOutputType(GetScheduledRunsFilterOutput{})
 	pulumi.RegisterOutputType(GetScheduledRunsFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetScheduledRunsScheduledRunCollectionOutput{})
 	pulumi.RegisterOutputType(GetScheduledRunsScheduledRunCollectionArrayOutput{})
 	pulumi.RegisterOutputType(GetScheduledRunsScheduledRunCollectionItemOutput{})
 	pulumi.RegisterOutputType(GetScheduledRunsScheduledRunCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetScheduledRunsScheduledRunCollectionItemReportMetadataOutput{})
+	pulumi.RegisterOutputType(GetScheduledRunsScheduledRunCollectionItemReportMetadataArrayOutput{})
 	pulumi.RegisterOutputType(GetSchedulesFilterOutput{})
 	pulumi.RegisterOutputType(GetSchedulesFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetSchedulesScheduleCollectionOutput{})
 	pulumi.RegisterOutputType(GetSchedulesScheduleCollectionArrayOutput{})
 	pulumi.RegisterOutputType(GetSchedulesScheduleCollectionItemOutput{})
 	pulumi.RegisterOutputType(GetSchedulesScheduleCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetSchedulesScheduleCollectionItemOutputOptionOutput{})
+	pulumi.RegisterOutputType(GetSchedulesScheduleCollectionItemOutputOptionArrayOutput{})
+	pulumi.RegisterOutputType(GetSchedulesScheduleCollectionItemOutputOptionCsvOutput{})
+	pulumi.RegisterOutputType(GetSchedulesScheduleCollectionItemOutputOptionCsvArrayOutput{})
 	pulumi.RegisterOutputType(GetSchedulesScheduleCollectionItemQueryPropertyOutput{})
 	pulumi.RegisterOutputType(GetSchedulesScheduleCollectionItemQueryPropertyArrayOutput{})
 	pulumi.RegisterOutputType(GetSchedulesScheduleCollectionItemQueryPropertyDateRangeOutput{})

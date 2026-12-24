@@ -53,6 +53,11 @@ public final class GetRedisClustersRedisClusterCollectionItem {
      */
     private String discoveryEndpointIpAddress;
     /**
+     * @return The private IPv6 address of the API endpoint for sharded cluster discovery.
+     * 
+     */
+    private String discoveryEndpointIpv6address;
+    /**
      * @return The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
      * 
      */
@@ -118,6 +123,11 @@ public final class GetRedisClustersRedisClusterCollectionItem {
      */
     private String primaryEndpointIpAddress;
     /**
+     * @return The private IPv6 address of the API endpoint for the cluster&#39;s primary node.
+     * 
+     */
+    private String primaryEndpointIpv6address;
+    /**
      * @return The fully qualified domain name (FQDN) of the API endpoint for the cluster&#39;s primary node.
      * 
      */
@@ -127,6 +137,11 @@ public final class GetRedisClustersRedisClusterCollectionItem {
      * 
      */
     private String replicasEndpointIpAddress;
+    /**
+     * @return The private IPv6 address of the API endpoint for the cluster&#39;s replica nodes.
+     * 
+     */
+    private String replicasEndpointIpv6address;
     /**
      * @return The fully qualified domain name (FQDN) of the API endpoint for the cluster&#39;s replica nodes.
      * 
@@ -224,6 +239,13 @@ public final class GetRedisClustersRedisClusterCollectionItem {
         return this.discoveryEndpointIpAddress;
     }
     /**
+     * @return The private IPv6 address of the API endpoint for sharded cluster discovery.
+     * 
+     */
+    public String discoveryEndpointIpv6address() {
+        return this.discoveryEndpointIpv6address;
+    }
+    /**
      * @return The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
      * 
      */
@@ -315,6 +337,13 @@ public final class GetRedisClustersRedisClusterCollectionItem {
         return this.primaryEndpointIpAddress;
     }
     /**
+     * @return The private IPv6 address of the API endpoint for the cluster&#39;s primary node.
+     * 
+     */
+    public String primaryEndpointIpv6address() {
+        return this.primaryEndpointIpv6address;
+    }
+    /**
      * @return The fully qualified domain name (FQDN) of the API endpoint for the cluster&#39;s primary node.
      * 
      */
@@ -327,6 +356,13 @@ public final class GetRedisClustersRedisClusterCollectionItem {
      */
     public String replicasEndpointIpAddress() {
         return this.replicasEndpointIpAddress;
+    }
+    /**
+     * @return The private IPv6 address of the API endpoint for the cluster&#39;s replica nodes.
+     * 
+     */
+    public String replicasEndpointIpv6address() {
+        return this.replicasEndpointIpv6address;
     }
     /**
      * @return The fully qualified domain name (FQDN) of the API endpoint for the cluster&#39;s replica nodes.
@@ -408,6 +444,7 @@ public final class GetRedisClustersRedisClusterCollectionItem {
         private String compartmentId;
         private Map<String,String> definedTags;
         private String discoveryEndpointIpAddress;
+        private String discoveryEndpointIpv6address;
         private String discoveryFqdn;
         private String displayName;
         private Map<String,String> freeformTags;
@@ -421,8 +458,10 @@ public final class GetRedisClustersRedisClusterCollectionItem {
         private String ociCacheConfigSetId;
         private String primaryClusterId;
         private String primaryEndpointIpAddress;
+        private String primaryEndpointIpv6address;
         private String primaryFqdn;
         private String replicasEndpointIpAddress;
+        private String replicasEndpointIpv6address;
         private String replicasFqdn;
         private Map<String,String> securityAttributes;
         private Integer shardCount;
@@ -442,6 +481,7 @@ public final class GetRedisClustersRedisClusterCollectionItem {
     	      this.compartmentId = defaults.compartmentId;
     	      this.definedTags = defaults.definedTags;
     	      this.discoveryEndpointIpAddress = defaults.discoveryEndpointIpAddress;
+    	      this.discoveryEndpointIpv6address = defaults.discoveryEndpointIpv6address;
     	      this.discoveryFqdn = defaults.discoveryFqdn;
     	      this.displayName = defaults.displayName;
     	      this.freeformTags = defaults.freeformTags;
@@ -455,8 +495,10 @@ public final class GetRedisClustersRedisClusterCollectionItem {
     	      this.ociCacheConfigSetId = defaults.ociCacheConfigSetId;
     	      this.primaryClusterId = defaults.primaryClusterId;
     	      this.primaryEndpointIpAddress = defaults.primaryEndpointIpAddress;
+    	      this.primaryEndpointIpv6address = defaults.primaryEndpointIpv6address;
     	      this.primaryFqdn = defaults.primaryFqdn;
     	      this.replicasEndpointIpAddress = defaults.replicasEndpointIpAddress;
+    	      this.replicasEndpointIpv6address = defaults.replicasEndpointIpv6address;
     	      this.replicasFqdn = defaults.replicasFqdn;
     	      this.securityAttributes = defaults.securityAttributes;
     	      this.shardCount = defaults.shardCount;
@@ -525,6 +567,14 @@ public final class GetRedisClustersRedisClusterCollectionItem {
               throw new MissingRequiredPropertyException("GetRedisClustersRedisClusterCollectionItem", "discoveryEndpointIpAddress");
             }
             this.discoveryEndpointIpAddress = discoveryEndpointIpAddress;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder discoveryEndpointIpv6address(String discoveryEndpointIpv6address) {
+            if (discoveryEndpointIpv6address == null) {
+              throw new MissingRequiredPropertyException("GetRedisClustersRedisClusterCollectionItem", "discoveryEndpointIpv6address");
+            }
+            this.discoveryEndpointIpv6address = discoveryEndpointIpv6address;
             return this;
         }
         @CustomType.Setter
@@ -641,6 +691,14 @@ public final class GetRedisClustersRedisClusterCollectionItem {
             return this;
         }
         @CustomType.Setter
+        public Builder primaryEndpointIpv6address(String primaryEndpointIpv6address) {
+            if (primaryEndpointIpv6address == null) {
+              throw new MissingRequiredPropertyException("GetRedisClustersRedisClusterCollectionItem", "primaryEndpointIpv6address");
+            }
+            this.primaryEndpointIpv6address = primaryEndpointIpv6address;
+            return this;
+        }
+        @CustomType.Setter
         public Builder primaryFqdn(String primaryFqdn) {
             if (primaryFqdn == null) {
               throw new MissingRequiredPropertyException("GetRedisClustersRedisClusterCollectionItem", "primaryFqdn");
@@ -654,6 +712,14 @@ public final class GetRedisClustersRedisClusterCollectionItem {
               throw new MissingRequiredPropertyException("GetRedisClustersRedisClusterCollectionItem", "replicasEndpointIpAddress");
             }
             this.replicasEndpointIpAddress = replicasEndpointIpAddress;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder replicasEndpointIpv6address(String replicasEndpointIpv6address) {
+            if (replicasEndpointIpv6address == null) {
+              throw new MissingRequiredPropertyException("GetRedisClustersRedisClusterCollectionItem", "replicasEndpointIpv6address");
+            }
+            this.replicasEndpointIpv6address = replicasEndpointIpv6address;
             return this;
         }
         @CustomType.Setter
@@ -737,6 +803,7 @@ public final class GetRedisClustersRedisClusterCollectionItem {
             _resultValue.compartmentId = compartmentId;
             _resultValue.definedTags = definedTags;
             _resultValue.discoveryEndpointIpAddress = discoveryEndpointIpAddress;
+            _resultValue.discoveryEndpointIpv6address = discoveryEndpointIpv6address;
             _resultValue.discoveryFqdn = discoveryFqdn;
             _resultValue.displayName = displayName;
             _resultValue.freeformTags = freeformTags;
@@ -750,8 +817,10 @@ public final class GetRedisClustersRedisClusterCollectionItem {
             _resultValue.ociCacheConfigSetId = ociCacheConfigSetId;
             _resultValue.primaryClusterId = primaryClusterId;
             _resultValue.primaryEndpointIpAddress = primaryEndpointIpAddress;
+            _resultValue.primaryEndpointIpv6address = primaryEndpointIpv6address;
             _resultValue.primaryFqdn = primaryFqdn;
             _resultValue.replicasEndpointIpAddress = replicasEndpointIpAddress;
+            _resultValue.replicasEndpointIpv6address = replicasEndpointIpv6address;
             _resultValue.replicasFqdn = replicasFqdn;
             _resultValue.securityAttributes = securityAttributes;
             _resultValue.shardCount = shardCount;

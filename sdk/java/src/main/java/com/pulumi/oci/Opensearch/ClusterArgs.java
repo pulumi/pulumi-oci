@@ -8,6 +8,7 @@ import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.Opensearch.inputs.ClusterCertificateConfigArgs;
 import com.pulumi.oci.Opensearch.inputs.ClusterLoadBalancerConfigArgs;
+import com.pulumi.oci.Opensearch.inputs.ClusterLoggingConfigArgs;
 import com.pulumi.oci.Opensearch.inputs.ClusterMaintenanceDetailsArgs;
 import com.pulumi.oci.Opensearch.inputs.ClusterOutboundClusterConfigArgs;
 import com.pulumi.oci.Opensearch.inputs.ClusterRemoteReindexTrustConfigArgs;
@@ -324,6 +325,21 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<ClusterLoadBalancerConfigArgs>> loadBalancerConfig() {
         return Optional.ofNullable(this.loadBalancerConfig);
+    }
+
+    /**
+     * (Updatable) Specifies logging configuration for the given cluster or pipeline
+     * 
+     */
+    @Import(name="loggingConfig")
+    private @Nullable Output<ClusterLoggingConfigArgs> loggingConfig;
+
+    /**
+     * @return (Updatable) Specifies logging configuration for the given cluster or pipeline
+     * 
+     */
+    public Optional<Output<ClusterLoggingConfigArgs>> loggingConfig() {
+        return Optional.ofNullable(this.loggingConfig);
     }
 
     /**
@@ -955,6 +971,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         this.freeformTags = $.freeformTags;
         this.inboundClusterIds = $.inboundClusterIds;
         this.loadBalancerConfig = $.loadBalancerConfig;
+        this.loggingConfig = $.loggingConfig;
         this.maintenanceDetails = $.maintenanceDetails;
         this.masterNodeCount = $.masterNodeCount;
         this.masterNodeHostBareMetalShape = $.masterNodeHostBareMetalShape;
@@ -1443,6 +1460,27 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder loadBalancerConfig(ClusterLoadBalancerConfigArgs loadBalancerConfig) {
             return loadBalancerConfig(Output.of(loadBalancerConfig));
+        }
+
+        /**
+         * @param loggingConfig (Updatable) Specifies logging configuration for the given cluster or pipeline
+         * 
+         * @return builder
+         * 
+         */
+        public Builder loggingConfig(@Nullable Output<ClusterLoggingConfigArgs> loggingConfig) {
+            $.loggingConfig = loggingConfig;
+            return this;
+        }
+
+        /**
+         * @param loggingConfig (Updatable) Specifies logging configuration for the given cluster or pipeline
+         * 
+         * @return builder
+         * 
+         */
+        public Builder loggingConfig(ClusterLoggingConfigArgs loggingConfig) {
+            return loggingConfig(Output.of(loggingConfig));
         }
 
         /**

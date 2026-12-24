@@ -13,6 +13,11 @@ import java.util.Objects;
 @CustomType
 public final class GetFsuCollectionFleetDiscoveryFilter {
     /**
+     * @return Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when &#39;exadataReleases&#39; contains CUSTOM. Specify values in the format EXA_OL_&lt;OracleLinux majorVersion&gt;_&lt;Exadata major release version&gt;_&lt;Exadata patch release version&gt;, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+     * 
+     */
+    private List<String> customExadataReleases;
+    /**
      * @return Type of resource to match in the discovery.
      * 
      */
@@ -59,6 +64,13 @@ public final class GetFsuCollectionFleetDiscoveryFilter {
     private List<String> versions;
 
     private GetFsuCollectionFleetDiscoveryFilter() {}
+    /**
+     * @return Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates. Applicable only when &#39;exadataReleases&#39; contains CUSTOM. Specify values in the format EXA_OL_&lt;OracleLinux majorVersion&gt;_&lt;Exadata major release version&gt;_&lt;Exadata patch release version&gt;, for example EXA_OL_8_26_1. Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+     * 
+     */
+    public List<String> customExadataReleases() {
+        return this.customExadataReleases;
+    }
     /**
      * @return Type of resource to match in the discovery.
      * 
@@ -132,6 +144,7 @@ public final class GetFsuCollectionFleetDiscoveryFilter {
     }
     @CustomType.Builder
     public static final class Builder {
+        private List<String> customExadataReleases;
         private String entityType;
         private List<String> exadataReleases;
         private List<String> identifiers;
@@ -144,6 +157,7 @@ public final class GetFsuCollectionFleetDiscoveryFilter {
         public Builder() {}
         public Builder(GetFsuCollectionFleetDiscoveryFilter defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.customExadataReleases = defaults.customExadataReleases;
     	      this.entityType = defaults.entityType;
     	      this.exadataReleases = defaults.exadataReleases;
     	      this.identifiers = defaults.identifiers;
@@ -155,6 +169,17 @@ public final class GetFsuCollectionFleetDiscoveryFilter {
     	      this.versions = defaults.versions;
         }
 
+        @CustomType.Setter
+        public Builder customExadataReleases(List<String> customExadataReleases) {
+            if (customExadataReleases == null) {
+              throw new MissingRequiredPropertyException("GetFsuCollectionFleetDiscoveryFilter", "customExadataReleases");
+            }
+            this.customExadataReleases = customExadataReleases;
+            return this;
+        }
+        public Builder customExadataReleases(String... customExadataReleases) {
+            return customExadataReleases(List.of(customExadataReleases));
+        }
         @CustomType.Setter
         public Builder entityType(String entityType) {
             if (entityType == null) {
@@ -244,6 +269,7 @@ public final class GetFsuCollectionFleetDiscoveryFilter {
         }
         public GetFsuCollectionFleetDiscoveryFilter build() {
             final var _resultValue = new GetFsuCollectionFleetDiscoveryFilter();
+            _resultValue.customExadataReleases = customExadataReleases;
             _resultValue.entityType = entityType;
             _resultValue.exadataReleases = exadataReleases;
             _resultValue.identifiers = identifiers;

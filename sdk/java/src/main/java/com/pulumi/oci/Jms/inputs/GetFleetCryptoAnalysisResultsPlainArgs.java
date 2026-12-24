@@ -175,6 +175,21 @@ public final class GetFleetCryptoAnalysisResultsPlainArgs extends com.pulumi.res
         return Optional.ofNullable(this.timeStart);
     }
 
+    /**
+     * Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
+     * 
+     */
+    @Import(name="workRequestId")
+    private @Nullable String workRequestId;
+
+    /**
+     * @return Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
+     * 
+     */
+    public Optional<String> workRequestId() {
+        return Optional.ofNullable(this.workRequestId);
+    }
+
     private GetFleetCryptoAnalysisResultsPlainArgs() {}
 
     private GetFleetCryptoAnalysisResultsPlainArgs(GetFleetCryptoAnalysisResultsPlainArgs $) {
@@ -189,6 +204,7 @@ public final class GetFleetCryptoAnalysisResultsPlainArgs extends com.pulumi.res
         this.nonCompliantFindingCountGreaterThan = $.nonCompliantFindingCountGreaterThan;
         this.timeEnd = $.timeEnd;
         this.timeStart = $.timeStart;
+        this.workRequestId = $.workRequestId;
     }
 
     public static Builder builder() {
@@ -325,6 +341,17 @@ public final class GetFleetCryptoAnalysisResultsPlainArgs extends com.pulumi.res
          */
         public Builder timeStart(@Nullable String timeStart) {
             $.timeStart = timeStart;
+            return this;
+        }
+
+        /**
+         * @param workRequestId Filter results by the [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the JMS work request that started the crypto analysis.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder workRequestId(@Nullable String workRequestId) {
+            $.workRequestId = workRequestId;
             return this;
         }
 

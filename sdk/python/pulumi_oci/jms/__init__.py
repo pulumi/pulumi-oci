@@ -9,6 +9,7 @@ import typing
 from .fleet import *
 from .fleet_advanced_feature_configuration import *
 from .fleet_agent_configuration import *
+from .fleet_label import *
 from .get_agent_installers import *
 from .get_announcements import *
 from .get_fleet import *
@@ -27,6 +28,8 @@ from .get_fleet_export_setting import *
 from .get_fleet_export_status import *
 from .get_fleet_java_migration_analysis_result import *
 from .get_fleet_java_migration_analysis_results import *
+from .get_fleet_label import *
+from .get_fleet_labels import *
 from .get_fleet_library_applications import *
 from .get_fleet_library_managed_instances import *
 from .get_fleet_performance_tuning_analysis_result import *

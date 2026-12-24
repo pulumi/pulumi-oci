@@ -96,7 +96,7 @@ class GetFleetResult:
     @pulumi.getter(name="approximateApplicationCount")
     def approximate_application_count(self) -> _builtins.int:
         """
-        The approximate count of all unique applications in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique applications in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_application_count")
 
@@ -104,7 +104,7 @@ class GetFleetResult:
     @pulumi.getter(name="approximateInstallationCount")
     def approximate_installation_count(self) -> _builtins.int:
         """
-        The approximate count of all unique Java installations in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique Java installations in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_installation_count")
 
@@ -112,7 +112,7 @@ class GetFleetResult:
     @pulumi.getter(name="approximateJavaServerCount")
     def approximate_java_server_count(self) -> _builtins.int:
         """
-        The approximate count of all unique Java servers in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique Java servers in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_java_server_count")
 
@@ -120,7 +120,7 @@ class GetFleetResult:
     @pulumi.getter(name="approximateJreCount")
     def approximate_jre_count(self) -> _builtins.int:
         """
-        The approximate count of all unique Java Runtimes in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique Java Runtimes in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_jre_count")
 
@@ -128,7 +128,7 @@ class GetFleetResult:
     @pulumi.getter(name="approximateLibraryCount")
     def approximate_library_count(self) -> _builtins.int:
         """
-        The approximate count of all unique libraries in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique libraries in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_library_count")
 
@@ -136,7 +136,7 @@ class GetFleetResult:
     @pulumi.getter(name="approximateLibraryVulnerabilityCount")
     def approximate_library_vulnerability_count(self) -> _builtins.int:
         """
-        The approximate count of all unique library vulnerabilities in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique library vulnerabilities in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_library_vulnerability_count")
 
@@ -144,7 +144,7 @@ class GetFleetResult:
     @pulumi.getter(name="approximateManagedInstanceCount")
     def approximate_managed_instance_count(self) -> _builtins.int:
         """
-        The approximate count of all unique managed instances in the Fleet in the past seven days. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
+        The approximate count of all unique managed instances in the Fleet in the last 24 hours. This metric is provided on a best-effort manner, and isn't taken into account when computing the resource ETag.
         """
         return pulumi.get(self, "approximate_managed_instance_count")
 
@@ -221,7 +221,7 @@ class GetFleetResult:
     @pulumi.getter(name="isExportSettingEnabled")
     def is_export_setting_enabled(self) -> _builtins.bool:
         """
-        Whether or not export setting is enabled in this Fleet.
+        Deprecated Whether or not export setting is enabled in this Fleet.
         """
         return pulumi.get(self, "is_export_setting_enabled")
 

@@ -6,6 +6,7 @@ package com.pulumi.oci.NetworkFirewall.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.oci.NetworkFirewall.inputs.NetworkFirewallPolicySecurityRuleConditionArgs;
+import com.pulumi.oci.NetworkFirewall.inputs.NetworkFirewallPolicySecurityRuleInspectionProfilesArgs;
 import com.pulumi.oci.NetworkFirewall.inputs.NetworkFirewallPolicySecurityRulePositionArgs;
 import java.lang.String;
 import java.util.List;
@@ -91,6 +92,21 @@ public final class NetworkFirewallPolicySecurityRuleState extends com.pulumi.res
     }
 
     /**
+     * (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+     * 
+     */
+    @Import(name="inspectionProfiles")
+    private @Nullable Output<NetworkFirewallPolicySecurityRuleInspectionProfilesArgs> inspectionProfiles;
+
+    /**
+     * @return (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+     * 
+     */
+    public Optional<Output<NetworkFirewallPolicySecurityRuleInspectionProfilesArgs>> inspectionProfiles() {
+        return Optional.ofNullable(this.inspectionProfiles);
+    }
+
+    /**
      * Name for the Security rule, must be unique within the policy.
      * 
      */
@@ -164,6 +180,7 @@ public final class NetworkFirewallPolicySecurityRuleState extends com.pulumi.res
         this.condition = $.condition;
         this.description = $.description;
         this.inspection = $.inspection;
+        this.inspectionProfiles = $.inspectionProfiles;
         this.name = $.name;
         this.networkFirewallPolicyId = $.networkFirewallPolicyId;
         this.parentResourceId = $.parentResourceId;
@@ -283,6 +300,27 @@ public final class NetworkFirewallPolicySecurityRuleState extends com.pulumi.res
          */
         public Builder inspection(String inspection) {
             return inspection(Output.of(inspection));
+        }
+
+        /**
+         * @param inspectionProfiles (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder inspectionProfiles(@Nullable Output<NetworkFirewallPolicySecurityRuleInspectionProfilesArgs> inspectionProfiles) {
+            $.inspectionProfiles = inspectionProfiles;
+            return this;
+        }
+
+        /**
+         * @param inspectionProfiles (Updatable) Inspection profiles to apply after a Security Rule matches traffic. Inspection profiles are supported only when the rule `action` is ALLOW, or when the rule `action` is INSPECT and `inspection` is INTRUSION_DETECTION or INTRUSION_PREVENTION. The service rejects inspection profiles for DROP, REJECT, or incompatible inspection settings.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder inspectionProfiles(NetworkFirewallPolicySecurityRuleInspectionProfilesArgs inspectionProfiles) {
+            return inspectionProfiles(Output.of(inspectionProfiles));
         }
 
         /**

@@ -6,6 +6,7 @@ package com.pulumi.oci.oci.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.oci.outputs.GetDifStacksStackCollectionItemOmkComponentValueOverride;
+import com.pulumi.oci.oci.outputs.GetDifStacksStackCollectionItemOmkNewOmkDetail;
 import com.pulumi.oci.oci.outputs.GetDifStacksStackCollectionItemOmkSecret;
 import java.lang.String;
 import java.util.List;
@@ -25,12 +26,21 @@ public final class GetDifStacksStackCollectionItemOmk {
     private String clusterNamespaceId;
     private List<GetDifStacksStackCollectionItemOmkComponentValueOverride> componentValueOverrides;
     /**
-     * @return ID for the service instance.
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     private String instanceId;
     private String manifestObjectStoragePath;
+    /**
+     * @return Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+     * 
+     */
     private String namespaceName;
+    /**
+     * @return Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+     * 
+     */
+    private List<GetDifStacksStackCollectionItemOmkNewOmkDetail> newOmkDetails;
     private List<GetDifStacksStackCollectionItemOmkSecret> secrets;
 
     private GetDifStacksStackCollectionItemOmk() {}
@@ -52,7 +62,7 @@ public final class GetDifStacksStackCollectionItemOmk {
         return this.componentValueOverrides;
     }
     /**
-     * @return ID for the service instance.
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     public String instanceId() {
@@ -61,8 +71,19 @@ public final class GetDifStacksStackCollectionItemOmk {
     public String manifestObjectStoragePath() {
         return this.manifestObjectStoragePath;
     }
+    /**
+     * @return Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+     * 
+     */
     public String namespaceName() {
         return this.namespaceName;
+    }
+    /**
+     * @return Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+     * 
+     */
+    public List<GetDifStacksStackCollectionItemOmkNewOmkDetail> newOmkDetails() {
+        return this.newOmkDetails;
     }
     public List<GetDifStacksStackCollectionItemOmkSecret> secrets() {
         return this.secrets;
@@ -83,6 +104,7 @@ public final class GetDifStacksStackCollectionItemOmk {
         private String instanceId;
         private String manifestObjectStoragePath;
         private String namespaceName;
+        private List<GetDifStacksStackCollectionItemOmkNewOmkDetail> newOmkDetails;
         private List<GetDifStacksStackCollectionItemOmkSecret> secrets;
         public Builder() {}
         public Builder(GetDifStacksStackCollectionItemOmk defaults) {
@@ -93,6 +115,7 @@ public final class GetDifStacksStackCollectionItemOmk {
     	      this.instanceId = defaults.instanceId;
     	      this.manifestObjectStoragePath = defaults.manifestObjectStoragePath;
     	      this.namespaceName = defaults.namespaceName;
+    	      this.newOmkDetails = defaults.newOmkDetails;
     	      this.secrets = defaults.secrets;
         }
 
@@ -148,6 +171,17 @@ public final class GetDifStacksStackCollectionItemOmk {
             return this;
         }
         @CustomType.Setter
+        public Builder newOmkDetails(List<GetDifStacksStackCollectionItemOmkNewOmkDetail> newOmkDetails) {
+            if (newOmkDetails == null) {
+              throw new MissingRequiredPropertyException("GetDifStacksStackCollectionItemOmk", "newOmkDetails");
+            }
+            this.newOmkDetails = newOmkDetails;
+            return this;
+        }
+        public Builder newOmkDetails(GetDifStacksStackCollectionItemOmkNewOmkDetail... newOmkDetails) {
+            return newOmkDetails(List.of(newOmkDetails));
+        }
+        @CustomType.Setter
         public Builder secrets(List<GetDifStacksStackCollectionItemOmkSecret> secrets) {
             if (secrets == null) {
               throw new MissingRequiredPropertyException("GetDifStacksStackCollectionItemOmk", "secrets");
@@ -166,6 +200,7 @@ public final class GetDifStacksStackCollectionItemOmk {
             _resultValue.instanceId = instanceId;
             _resultValue.manifestObjectStoragePath = manifestObjectStoragePath;
             _resultValue.namespaceName = namespaceName;
+            _resultValue.newOmkDetails = newOmkDetails;
             _resultValue.secrets = secrets;
             return _resultValue;
         }

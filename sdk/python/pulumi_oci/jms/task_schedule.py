@@ -302,6 +302,21 @@ class TaskSchedule(pulumi.CustomResource):
                         "target_jdk_version": "21",
                     }],
                 },
+                "export_data_task_request": {
+                    "display_name": "Weekly fleet export",
+                    "export_duration": "LAST_30_DAYS",
+                    "export_resources": "MANAGED_INSTANCE_JAVA_RUNTIME_APPLICATION_LIBRARY",
+                    "is_cross_region_acknowledged": False,
+                    "target_bucket_name": export_bucket_name,
+                    "target_bucket_namespace": export_bucket_namespace,
+                    "target_bucket_region": region,
+                    "export_data_filters": {
+                        "application_labels": ["production"],
+                        "library_name_contains": ["logging"],
+                        "cvss_score_greater_than": float(7),
+                        "vulnerability_key_contains": ["CVE-"],
+                    },
+                },
                 "java_migration_task_request": {
                     "targets": [{
                         "application_installation_key": "example-application-installation-key",
@@ -357,11 +372,13 @@ class TaskSchedule(pulumi.CustomResource):
 
         ## Import
 
-        TaskSchedules can be imported using the `id`, e.g.
+        TaskSchedules can be imported using the fleet ID and task schedule ID, e.g.
 
         ```sh
-        $ pulumi import oci:Jms/taskSchedule:TaskSchedule test_task_schedule "id"
+        $ pulumi import oci:Jms/taskSchedule:TaskSchedule test_task_schedule "fleets/<fleetId>/taskSchedules/<taskScheduleId>"
         ```
+
+        The importer also accepts a task schedule ID alone for endpoints that support reads without a fleet ID.
 
 
         :param str resource_name: The name of the resource.
@@ -427,6 +444,21 @@ class TaskSchedule(pulumi.CustomResource):
                         "target_jdk_version": "21",
                     }],
                 },
+                "export_data_task_request": {
+                    "display_name": "Weekly fleet export",
+                    "export_duration": "LAST_30_DAYS",
+                    "export_resources": "MANAGED_INSTANCE_JAVA_RUNTIME_APPLICATION_LIBRARY",
+                    "is_cross_region_acknowledged": False,
+                    "target_bucket_name": export_bucket_name,
+                    "target_bucket_namespace": export_bucket_namespace,
+                    "target_bucket_region": region,
+                    "export_data_filters": {
+                        "application_labels": ["production"],
+                        "library_name_contains": ["logging"],
+                        "cvss_score_greater_than": float(7),
+                        "vulnerability_key_contains": ["CVE-"],
+                    },
+                },
                 "java_migration_task_request": {
                     "targets": [{
                         "application_installation_key": "example-application-installation-key",
@@ -482,11 +514,13 @@ class TaskSchedule(pulumi.CustomResource):
 
         ## Import
 
-        TaskSchedules can be imported using the `id`, e.g.
+        TaskSchedules can be imported using the fleet ID and task schedule ID, e.g.
 
         ```sh
-        $ pulumi import oci:Jms/taskSchedule:TaskSchedule test_task_schedule "id"
+        $ pulumi import oci:Jms/taskSchedule:TaskSchedule test_task_schedule "fleets/<fleetId>/taskSchedules/<taskScheduleId>"
         ```
+
+        The importer also accepts a task schedule ID alone for endpoints that support reads without a fleet ID.
 
 
         :param str resource_name: The name of the resource.

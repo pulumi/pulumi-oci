@@ -128,6 +128,10 @@ namespace Pulumi.Oci.CapacityManagement
         /// </summary>
         public readonly string CompartmentId;
         /// <summary>
+        /// The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+        /// </summary>
+        public readonly string CreationSource;
+        /// <summary>
         /// Defined tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"foo-namespace.bar-key": "value"}`
         /// </summary>
         public readonly ImmutableDictionary<string, string> DefinedTags;
@@ -153,6 +157,10 @@ namespace Pulumi.Oci.CapacityManagement
         public readonly string LifecycleDetails;
         public readonly string OccmDemandSignalId;
         /// <summary>
+        /// Unique serial number assigned to the demand signal. Demand signals created for canary/demo customer groups always use serial number 0.
+        /// </summary>
+        public readonly string SerialNumber;
+        /// <summary>
         /// The current lifecycle state of the resource.
         /// </summary>
         public readonly string State;
@@ -173,6 +181,8 @@ namespace Pulumi.Oci.CapacityManagement
         private GetOccmDemandSignalResult(
             string compartmentId,
 
+            string creationSource,
+
             ImmutableDictionary<string, string> definedTags,
 
             string description,
@@ -187,6 +197,8 @@ namespace Pulumi.Oci.CapacityManagement
 
             string occmDemandSignalId,
 
+            string serialNumber,
+
             string state,
 
             ImmutableDictionary<string, string> systemTags,
@@ -196,6 +208,7 @@ namespace Pulumi.Oci.CapacityManagement
             string timeUpdated)
         {
             CompartmentId = compartmentId;
+            CreationSource = creationSource;
             DefinedTags = definedTags;
             Description = description;
             DisplayName = displayName;
@@ -203,6 +216,7 @@ namespace Pulumi.Oci.CapacityManagement
             Id = id;
             LifecycleDetails = lifecycleDetails;
             OccmDemandSignalId = occmDemandSignalId;
+            SerialNumber = serialNumber;
             State = state;
             SystemTags = systemTags;
             TimeCreated = timeCreated;

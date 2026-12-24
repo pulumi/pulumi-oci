@@ -10,13 +10,29 @@ import java.util.Objects;
 
 @CustomType
 public final class GetDifStacksStackCollectionItemOmkSecretSecretData {
+    /**
+     * @return Metadata key.
+     * 
+     */
     private String key;
+    /**
+     * @return OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+     * 
+     */
     private String secretId;
 
     private GetDifStacksStackCollectionItemOmkSecretSecretData() {}
+    /**
+     * @return Metadata key.
+     * 
+     */
     public String key() {
         return this.key;
     }
+    /**
+     * @return OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+     * 
+     */
     public String secretId() {
         return this.secretId;
     }

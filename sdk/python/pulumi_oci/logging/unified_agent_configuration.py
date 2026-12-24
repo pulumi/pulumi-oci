@@ -163,6 +163,7 @@ class _UnifiedAgentConfigurationState:
                  is_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  service_configuration: pulumi.Input[Optional['UnifiedAgentConfigurationServiceConfigurationArgs']] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
+                 system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  time_created: pulumi.Input[Optional[_builtins.str]] = None,
                  time_last_modified: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -178,6 +179,7 @@ class _UnifiedAgentConfigurationState:
         :param pulumi.Input[_builtins.bool] is_enabled: (Updatable) Whether or not this resource is currently enabled.
         :param pulumi.Input['UnifiedAgentConfigurationServiceConfigurationArgs'] service_configuration: (Updatable) Top level Unified Agent service configuration object.
         :param pulumi.Input[_builtins.str] state: The pipeline state.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param pulumi.Input[_builtins.str] time_created: Time the resource was created.
         :param pulumi.Input[_builtins.str] time_last_modified: Time the resource was last modified.
         """
@@ -201,6 +203,8 @@ class _UnifiedAgentConfigurationState:
             pulumi.set(__self__, "service_configuration", service_configuration)
         if state is not None:
             pulumi.set(__self__, "state", state)
+        if system_tags is not None:
+            pulumi.set(__self__, "system_tags", system_tags)
         if time_created is not None:
             pulumi.set(__self__, "time_created", time_created)
         if time_last_modified is not None:
@@ -325,6 +329,18 @@ class _UnifiedAgentConfigurationState:
     @state.setter
     def state(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "state", value)
+
+    @_builtins.property
+    @pulumi.getter(name="systemTags")
+    def system_tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        """
+        return pulumi.get(self, "system_tags")
+
+    @system_tags.setter
+    def system_tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "system_tags", value)
 
     @_builtins.property
     @pulumi.getter(name="timeCreated")
@@ -469,6 +485,7 @@ class UnifiedAgentConfiguration(pulumi.CustomResource):
             __props__.__dict__["service_configuration"] = service_configuration
             __props__.__dict__["configuration_state"] = None
             __props__.__dict__["state"] = None
+            __props__.__dict__["system_tags"] = None
             __props__.__dict__["time_created"] = None
             __props__.__dict__["time_last_modified"] = None
         super(UnifiedAgentConfiguration, __self__).__init__(
@@ -491,6 +508,7 @@ class UnifiedAgentConfiguration(pulumi.CustomResource):
             is_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             service_configuration: pulumi.Input[Optional[Union['UnifiedAgentConfigurationServiceConfigurationArgs', 'UnifiedAgentConfigurationServiceConfigurationArgsDict', 'outputs.UnifiedAgentConfigurationServiceConfiguration']]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
+            system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             time_created: pulumi.Input[Optional[_builtins.str]] = None,
             time_last_modified: pulumi.Input[Optional[_builtins.str]] = None) -> 'UnifiedAgentConfiguration':
         """
@@ -510,6 +528,7 @@ class UnifiedAgentConfiguration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] is_enabled: (Updatable) Whether or not this resource is currently enabled.
         :param pulumi.Input[Union['UnifiedAgentConfigurationServiceConfigurationArgs', 'UnifiedAgentConfigurationServiceConfigurationArgsDict', 'outputs.UnifiedAgentConfigurationServiceConfiguration']] service_configuration: (Updatable) Top level Unified Agent service configuration object.
         :param pulumi.Input[_builtins.str] state: The pipeline state.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] system_tags: Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param pulumi.Input[_builtins.str] time_created: Time the resource was created.
         :param pulumi.Input[_builtins.str] time_last_modified: Time the resource was last modified.
         """
@@ -527,6 +546,7 @@ class UnifiedAgentConfiguration(pulumi.CustomResource):
         __props__.__dict__["is_enabled"] = is_enabled
         __props__.__dict__["service_configuration"] = service_configuration
         __props__.__dict__["state"] = state
+        __props__.__dict__["system_tags"] = system_tags
         __props__.__dict__["time_created"] = time_created
         __props__.__dict__["time_last_modified"] = time_last_modified
         return UnifiedAgentConfiguration(resource_name, opts=opts, __props__=__props__)
@@ -544,6 +564,7 @@ class UnifiedAgentConfiguration(pulumi.CustomResource):
             is_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             service_configuration: pulumi.Input[Optional[Union['UnifiedAgentConfigurationServiceConfigurationArgs', 'UnifiedAgentConfigurationServiceConfigurationArgsDict', 'outputs.UnifiedAgentConfigurationServiceConfiguration']]] = None,
             state: pulumi.Input[Optional[_builtins.str]] = None,
+            system_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             time_created: pulumi.Input[Optional[_builtins.str]] = None,
             time_last_modified: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -557,6 +578,7 @@ class UnifiedAgentConfiguration(pulumi.CustomResource):
         __props__["isEnabled"] = is_enabled
         __props__["serviceConfiguration"] = service_configuration
         __props__["state"] = state
+        __props__["systemTags"] = system_tags
         __props__["timeCreated"] = time_created
         __props__["timeLastModified"] = time_last_modified
         return pulumi.runtime.exists_resource(None, 'oci:Logging/unifiedAgentConfiguration:UnifiedAgentConfiguration', id, __props__, opts or pulumi.ResourceOptions())
@@ -640,6 +662,14 @@ class UnifiedAgentConfiguration(pulumi.CustomResource):
         The pipeline state.
         """
         return pulumi.get(self, "state")
+
+    @_builtins.property
+    @pulumi.getter(name="systemTags")
+    def system_tags(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
+        """
+        Usage of system tag keys. These predefined keys are scoped to namespaces. Example: `{"orcl-cloud.free-tier-retained": "true"}`
+        """
+        return pulumi.get(self, "system_tags")
 
     @_builtins.property
     @pulumi.getter(name="timeCreated")

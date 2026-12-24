@@ -34,7 +34,7 @@ public final class GetAgentInstallersResult {
      */
     private @Nullable String osFamily;
     /**
-     * @return The target operating system architecture for the installer.
+     * @return The target operating system architecture for the installer. Deprecated, X86 enum value.
      * 
      */
     private @Nullable String platformArchitecture;
@@ -71,7 +71,7 @@ public final class GetAgentInstallersResult {
         return Optional.ofNullable(this.osFamily);
     }
     /**
-     * @return The target operating system architecture for the installer.
+     * @return The target operating system architecture for the installer. Deprecated, X86 enum value.
      * 
      */
     public Optional<String> platformArchitecture() {

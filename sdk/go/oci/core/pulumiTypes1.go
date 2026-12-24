@@ -7,11 +7,130 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
 var _ = internal.GetEnvOrDefault
+
+type GetInstanceConfigurationInstanceDetailBlockVolume struct {
+	// Volume attachmentDetails. Please see [AttachVolumeDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/AttachVolumeDetails/)
+	AttachDetails []GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetail `pulumi:"attachDetails"`
+	// Creates a new block volume. Please see [CreateVolumeDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVolumeDetails/)
+	CreateDetails []GetInstanceConfigurationInstanceDetailBlockVolumeCreateDetail `pulumi:"createDetails"`
+	// The OCID of the volume.
+	VolumeId string `pulumi:"volumeId"`
+}
+
+// GetInstanceConfigurationInstanceDetailBlockVolumeInput is an input type that accepts GetInstanceConfigurationInstanceDetailBlockVolumeArgs and GetInstanceConfigurationInstanceDetailBlockVolumeOutput values.
+// You can construct a concrete instance of `GetInstanceConfigurationInstanceDetailBlockVolumeInput` via:
+//
+//	GetInstanceConfigurationInstanceDetailBlockVolumeArgs{...}
+type GetInstanceConfigurationInstanceDetailBlockVolumeInput interface {
+	pulumi.Input
+
+	ToGetInstanceConfigurationInstanceDetailBlockVolumeOutput() GetInstanceConfigurationInstanceDetailBlockVolumeOutput
+	ToGetInstanceConfigurationInstanceDetailBlockVolumeOutputWithContext(context.Context) GetInstanceConfigurationInstanceDetailBlockVolumeOutput
+}
+
+type GetInstanceConfigurationInstanceDetailBlockVolumeArgs struct {
+	// Volume attachmentDetails. Please see [AttachVolumeDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/AttachVolumeDetails/)
+	AttachDetails GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetailArrayInput `pulumi:"attachDetails"`
+	// Creates a new block volume. Please see [CreateVolumeDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVolumeDetails/)
+	CreateDetails GetInstanceConfigurationInstanceDetailBlockVolumeCreateDetailArrayInput `pulumi:"createDetails"`
+	// The OCID of the volume.
+	VolumeId pulumi.StringInput `pulumi:"volumeId"`
+}
+
+func (GetInstanceConfigurationInstanceDetailBlockVolumeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceConfigurationInstanceDetailBlockVolume)(nil)).Elem()
+}
+
+func (i GetInstanceConfigurationInstanceDetailBlockVolumeArgs) ToGetInstanceConfigurationInstanceDetailBlockVolumeOutput() GetInstanceConfigurationInstanceDetailBlockVolumeOutput {
+	return i.ToGetInstanceConfigurationInstanceDetailBlockVolumeOutputWithContext(context.Background())
+}
+
+func (i GetInstanceConfigurationInstanceDetailBlockVolumeArgs) ToGetInstanceConfigurationInstanceDetailBlockVolumeOutputWithContext(ctx context.Context) GetInstanceConfigurationInstanceDetailBlockVolumeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceConfigurationInstanceDetailBlockVolumeOutput)
+}
+
+// GetInstanceConfigurationInstanceDetailBlockVolumeArrayInput is an input type that accepts GetInstanceConfigurationInstanceDetailBlockVolumeArray and GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput values.
+// You can construct a concrete instance of `GetInstanceConfigurationInstanceDetailBlockVolumeArrayInput` via:
+//
+//	GetInstanceConfigurationInstanceDetailBlockVolumeArray{ GetInstanceConfigurationInstanceDetailBlockVolumeArgs{...} }
+type GetInstanceConfigurationInstanceDetailBlockVolumeArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput() GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput
+	ToGetInstanceConfigurationInstanceDetailBlockVolumeArrayOutputWithContext(context.Context) GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput
+}
+
+type GetInstanceConfigurationInstanceDetailBlockVolumeArray []GetInstanceConfigurationInstanceDetailBlockVolumeInput
+
+func (GetInstanceConfigurationInstanceDetailBlockVolumeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceConfigurationInstanceDetailBlockVolume)(nil)).Elem()
+}
+
+func (i GetInstanceConfigurationInstanceDetailBlockVolumeArray) ToGetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput() GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput {
+	return i.ToGetInstanceConfigurationInstanceDetailBlockVolumeArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceConfigurationInstanceDetailBlockVolumeArray) ToGetInstanceConfigurationInstanceDetailBlockVolumeArrayOutputWithContext(ctx context.Context) GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput)
+}
+
+type GetInstanceConfigurationInstanceDetailBlockVolumeOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceConfigurationInstanceDetailBlockVolumeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceConfigurationInstanceDetailBlockVolume)(nil)).Elem()
+}
+
+func (o GetInstanceConfigurationInstanceDetailBlockVolumeOutput) ToGetInstanceConfigurationInstanceDetailBlockVolumeOutput() GetInstanceConfigurationInstanceDetailBlockVolumeOutput {
+	return o
+}
+
+func (o GetInstanceConfigurationInstanceDetailBlockVolumeOutput) ToGetInstanceConfigurationInstanceDetailBlockVolumeOutputWithContext(ctx context.Context) GetInstanceConfigurationInstanceDetailBlockVolumeOutput {
+	return o
+}
+
+// Volume attachmentDetails. Please see [AttachVolumeDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/AttachVolumeDetails/)
+func (o GetInstanceConfigurationInstanceDetailBlockVolumeOutput) AttachDetails() GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetailArrayOutput {
+	return o.ApplyT(func(v GetInstanceConfigurationInstanceDetailBlockVolume) []GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetail {
+		return v.AttachDetails
+	}).(GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetailArrayOutput)
+}
+
+// Creates a new block volume. Please see [CreateVolumeDetails](https://docs.cloud.oracle.com/iaas/api/#/en/iaas/latest/CreateVolumeDetails/)
+func (o GetInstanceConfigurationInstanceDetailBlockVolumeOutput) CreateDetails() GetInstanceConfigurationInstanceDetailBlockVolumeCreateDetailArrayOutput {
+	return o.ApplyT(func(v GetInstanceConfigurationInstanceDetailBlockVolume) []GetInstanceConfigurationInstanceDetailBlockVolumeCreateDetail {
+		return v.CreateDetails
+	}).(GetInstanceConfigurationInstanceDetailBlockVolumeCreateDetailArrayOutput)
+}
+
+// The OCID of the volume.
+func (o GetInstanceConfigurationInstanceDetailBlockVolumeOutput) VolumeId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceConfigurationInstanceDetailBlockVolume) string { return v.VolumeId }).(pulumi.StringOutput)
+}
+
+type GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceConfigurationInstanceDetailBlockVolume)(nil)).Elem()
+}
+
+func (o GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput) ToGetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput() GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput {
+	return o
+}
+
+func (o GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput) ToGetInstanceConfigurationInstanceDetailBlockVolumeArrayOutputWithContext(ctx context.Context) GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput {
+	return o
+}
+
+func (o GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput) Index(i pulumi.IntInput) GetInstanceConfigurationInstanceDetailBlockVolumeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceConfigurationInstanceDetailBlockVolume {
+		return vs[0].([]GetInstanceConfigurationInstanceDetailBlockVolume)[vs[1].(int)]
+	}).(GetInstanceConfigurationInstanceDetailBlockVolumeOutput)
+}
 
 type GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetail struct {
 	// The device name.
@@ -54212,6 +54331,8 @@ func (o GetVtapsVtapArrayOutput) Index(i pulumi.IntInput) GetVtapsVtapOutput {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceConfigurationInstanceDetailBlockVolumeInput)(nil)).Elem(), GetInstanceConfigurationInstanceDetailBlockVolumeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceConfigurationInstanceDetailBlockVolumeArrayInput)(nil)).Elem(), GetInstanceConfigurationInstanceDetailBlockVolumeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetailInput)(nil)).Elem(), GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetailArrayInput)(nil)).Elem(), GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceConfigurationInstanceDetailBlockVolumeCreateDetailInput)(nil)).Elem(), GetInstanceConfigurationInstanceDetailBlockVolumeCreateDetailArgs{})
@@ -54970,6 +55091,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVtapsFilterArrayInput)(nil)).Elem(), GetVtapsFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVtapsVtapInput)(nil)).Elem(), GetVtapsVtapArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVtapsVtapArrayInput)(nil)).Elem(), GetVtapsVtapArray{})
+	pulumi.RegisterOutputType(GetInstanceConfigurationInstanceDetailBlockVolumeOutput{})
+	pulumi.RegisterOutputType(GetInstanceConfigurationInstanceDetailBlockVolumeArrayOutput{})
 	pulumi.RegisterOutputType(GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetailOutput{})
 	pulumi.RegisterOutputType(GetInstanceConfigurationInstanceDetailBlockVolumeAttachDetailArrayOutput{})
 	pulumi.RegisterOutputType(GetInstanceConfigurationInstanceDetailBlockVolumeCreateDetailOutput{})

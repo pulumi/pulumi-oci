@@ -32,7 +32,7 @@ public final class FleetAdvancedFeatureConfigurationLcmPostInstallationActions {
      */
     private @Nullable String globalLoggingLevel;
     /**
-     * @return (Updatable) test
+     * @return (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
      * 
      */
     private @Nullable FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettings minimumKeySizeSettings;
@@ -72,7 +72,7 @@ public final class FleetAdvancedFeatureConfigurationLcmPostInstallationActions {
         return Optional.ofNullable(this.globalLoggingLevel);
     }
     /**
-     * @return (Updatable) test
+     * @return (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
      * 
      */
     public Optional<FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettings> minimumKeySizeSettings() {

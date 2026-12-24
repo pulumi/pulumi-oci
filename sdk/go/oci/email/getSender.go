@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -22,7 +22,7 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/email"
+//	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/email"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
@@ -64,7 +64,7 @@ type LookupSenderResult struct {
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// The email address of the sender.
 	EmailAddress string `pulumi:"emailAddress"`
-	// The email domain used to assert responsibility for emails sent from this sender.
+	// The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
 	EmailDomainId string `pulumi:"emailDomainId"`
 	// The IpPool [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) used to submit an email by Email Delivery when sent from this sender.
 	EmailIpPoolId string `pulumi:"emailIpPoolId"`
@@ -130,7 +130,7 @@ func (o LookupSenderResultOutput) EmailAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSenderResult) string { return v.EmailAddress }).(pulumi.StringOutput)
 }
 
-// The email domain used to assert responsibility for emails sent from this sender.
+// The email domain [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
 func (o LookupSenderResultOutput) EmailDomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupSenderResult) string { return v.EmailDomainId }).(pulumi.StringOutput)
 }

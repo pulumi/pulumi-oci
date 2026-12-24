@@ -60,13 +60,56 @@ __all__ = [
     'DbmulticloudOracleDbGcpKeyRingReplicationMetadataReplicationDetail',
     'DifStackAdb',
     'DifStackAdbDbCredential',
+    'DifStackAdbExternalDataLake',
     'DifStackAidataplatform',
+    'DifStackAidataplatformAlhConfiguration',
+    'DifStackAidataplatformAlhConfigurationDifDependency',
+    'DifStackAidataplatformCatalog',
+    'DifStackAidataplatformCatalogConnectionDetails',
+    'DifStackAidataplatformCatalogConnectionDetailsConnectionProperties',
+    'DifStackAidataplatformCatalogConnectionDetailsDifDependency',
+    'DifStackAidataplatformWorkspace',
+    'DifStackAidataplatformWorkspaceWorkspaceDetails',
+    'DifStackAidataplatformWorkspaceWorkspaceDetailsNetwork',
+    'DifStackAidataplatformWorkspaceWorkspaceDetailsNetworkScanDetail',
+    'DifStackCache',
+    'DifStackCacheCluster',
+    'DifStackCacheClusterConfigSetDetail',
+    'DifStackCacheClusterDifDependency',
+    'DifStackCacheUser',
+    'DifStackCacheUserAuthenticationMode',
     'DifStackDataflow',
     'DifStackDataflowConnections',
     'DifStackDataflowConnectionsConnectionDetails',
     'DifStackDataflowConnectionsConnectionDetailsDifDependency',
     'DifStackDataflowDriverShapeConfig',
     'DifStackDataflowExecutorShapeConfig',
+    'DifStackDataintegration',
+    'DifStackDataintegrationDataAssets',
+    'DifStackDataintegrationDataAssetsAdb',
+    'DifStackDataintegrationDataAssetsAdbConnection',
+    'DifStackDataintegrationDataAssetsAdbDifDependency',
+    'DifStackDataintegrationDataAssetsObjectstorage',
+    'DifStackDataintegrationImportRequest',
+    'DifStackDataintegrationImportRequestImportConflictResolution',
+    'DifStackDataintegrationUpdateTaskSchedule',
+    'DifStackDataintegrationUpdateTaskScheduleParam',
+    'DifStackDataintegrationUpdateTaskScheduleParamDifDependency',
+    'DifStackEnterpriseai',
+    'DifStackEnterpriseaiApplication',
+    'DifStackEnterpriseaiApplicationEnvironmentVariable',
+    'DifStackEnterpriseaiApplicationInboundAuthConfig',
+    'DifStackEnterpriseaiApplicationInboundNetworkingConfig',
+    'DifStackEnterpriseaiApplicationOutboundNetworkingConfig',
+    'DifStackEnterpriseaiApplicationScalingConfig',
+    'DifStackEnterpriseaiApplicationStorageConfig',
+    'DifStackEnterpriseaiArtifactApplication',
+    'DifStackEnterpriseaiPrivateEndpoint',
+    'DifStackEnterpriseaiProject',
+    'DifStackEnterpriseaiProjectConversationConfig',
+    'DifStackEnterpriseaiProjectLongTermMemoryConfig',
+    'DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfig',
+    'DifStackEnterpriseaiVectorStore',
     'DifStackGenai',
     'DifStackGenaiEndpoint',
     'DifStackGgc',
@@ -75,19 +118,44 @@ __all__ = [
     'DifStackGgcSource',
     'DifStackGgcTarget',
     'DifStackGgcUser',
+    'DifStackManagedkafka',
+    'DifStackManagedkafkaBrokerShape',
     'DifStackObjectstorage',
+    'DifStackObjectstorageExternalDataLake',
     'DifStackOke',
     'DifStackOkeComponentValueOverride',
+    'DifStackOkeHelmChartDetail',
+    'DifStackOkeNewOkeDetails',
+    'DifStackOkeNewOkeDetailsNodePool',
+    'DifStackOkeNewOkeDetailsNodePoolInitialVirtualNodeLabel',
+    'DifStackOkeNewOkeDetailsNodePoolPlacementConfig',
+    'DifStackOkeNewOkeDetailsNodePoolTaint',
     'DifStackOkeSecret',
     'DifStackOkeSecretSecretData',
     'DifStackOmk',
     'DifStackOmkComponentValueOverride',
+    'DifStackOmkNewOmkDetails',
+    'DifStackOmkNewOmkDetailsNamespaceAnnotation',
+    'DifStackOmkNewOmkDetailsNamespaceLabel',
     'DifStackOmkSecret',
     'DifStackOmkSecretSecretData',
+    'DifStackOpensearch',
+    'DifStackOpensearchDashboardNode',
+    'DifStackOpensearchDataNode',
+    'DifStackOpensearchMasterNode',
+    'DifStackPostgresql',
+    'DifStackPostgresqlCredentials',
+    'DifStackPostgresqlDbCredential',
+    'DifStackPostgresqlNetworkDetails',
+    'DifStackPostgresqlNodeDetail',
     'DifStackServiceDetail',
     'DifStackServiceDetailAdditionalDetail',
     'DifStackServiceDetailAdditionalDetailAssignedConnection',
+    'DifStackServiceDetailAdditionalDetailConfigSet',
     'DifStackServiceDetailAdditionalDetailEndpointDetail',
+    'DifStackServiceDetailAdditionalDetailHelmRelease',
+    'DifStackServiceDetailAdditionalDetailNodePool',
+    'DifStackServiceDetailAdditionalDetailUsersAttached',
     'DistributedDatabaseDistributedAutonomousDatabaseAutoResourceManagementConfig',
     'DistributedDatabaseDistributedAutonomousDatabaseCatalogDetail',
     'DistributedDatabaseDistributedAutonomousDatabaseCatalogDetailDataGuardReplica',
@@ -337,9 +405,9 @@ __all__ = [
     'ResourceAnalyticsTenancyAttachmentMonitoredRegionDataPopulation',
     'SelfSubscriptionAdditionalDetail',
     'SelfSubscriptionSubscriptionDetails',
-    'SelfSubscriptionSubscriptionDetailsBillingDetails',
-    'SelfSubscriptionSubscriptionDetailsBillingDetailsMeter',
-    'SelfSubscriptionSubscriptionDetailsBillingDetailsMeterExtendedMetadata',
+    'SelfSubscriptionSubscriptionDetailsBillingDetail',
+    'SelfSubscriptionSubscriptionDetailsBillingDetailMeter',
+    'SelfSubscriptionSubscriptionDetailsBillingDetailMeterExtendedMetadata',
     'SelfSubscriptionSubscriptionDetailsPricingPlan',
     'SelfSubscriptionSubscriptionDetailsPricingPlanDimension',
     'SelfSubscriptionSubscriptionDetailsPricingPlanDimensionRate',
@@ -536,13 +604,56 @@ __all__ = [
     'GetDdfsInstancesInstanceCollectionItemResult',
     'GetDifStackAdbResult',
     'GetDifStackAdbDbCredentialResult',
+    'GetDifStackAdbExternalDataLakeResult',
     'GetDifStackAidataplatformResult',
+    'GetDifStackAidataplatformAlhConfigurationResult',
+    'GetDifStackAidataplatformAlhConfigurationDifDependencyResult',
+    'GetDifStackAidataplatformCatalogResult',
+    'GetDifStackAidataplatformCatalogConnectionDetailResult',
+    'GetDifStackAidataplatformCatalogConnectionDetailConnectionPropertyResult',
+    'GetDifStackAidataplatformCatalogConnectionDetailDifDependencyResult',
+    'GetDifStackAidataplatformWorkspaceResult',
+    'GetDifStackAidataplatformWorkspaceWorkspaceDetailResult',
+    'GetDifStackAidataplatformWorkspaceWorkspaceDetailNetworkResult',
+    'GetDifStackAidataplatformWorkspaceWorkspaceDetailNetworkScanDetailResult',
+    'GetDifStackCacheResult',
+    'GetDifStackCacheClusterResult',
+    'GetDifStackCacheClusterConfigSetDetailResult',
+    'GetDifStackCacheClusterDifDependencyResult',
+    'GetDifStackCacheUserResult',
+    'GetDifStackCacheUserAuthenticationModeResult',
     'GetDifStackDataflowResult',
     'GetDifStackDataflowConnectionResult',
     'GetDifStackDataflowConnectionConnectionDetailResult',
     'GetDifStackDataflowConnectionConnectionDetailDifDependencyResult',
     'GetDifStackDataflowDriverShapeConfigResult',
     'GetDifStackDataflowExecutorShapeConfigResult',
+    'GetDifStackDataintegrationResult',
+    'GetDifStackDataintegrationDataAssetResult',
+    'GetDifStackDataintegrationDataAssetAdbResult',
+    'GetDifStackDataintegrationDataAssetAdbConnectionResult',
+    'GetDifStackDataintegrationDataAssetAdbDifDependencyResult',
+    'GetDifStackDataintegrationDataAssetObjectstorageResult',
+    'GetDifStackDataintegrationImportRequestResult',
+    'GetDifStackDataintegrationImportRequestImportConflictResolutionResult',
+    'GetDifStackDataintegrationUpdateTaskScheduleResult',
+    'GetDifStackDataintegrationUpdateTaskScheduleParamResult',
+    'GetDifStackDataintegrationUpdateTaskScheduleParamDifDependencyResult',
+    'GetDifStackEnterpriseaiResult',
+    'GetDifStackEnterpriseaiApplicationResult',
+    'GetDifStackEnterpriseaiApplicationEnvironmentVariableResult',
+    'GetDifStackEnterpriseaiApplicationInboundAuthConfigResult',
+    'GetDifStackEnterpriseaiApplicationInboundNetworkingConfigResult',
+    'GetDifStackEnterpriseaiApplicationOutboundNetworkingConfigResult',
+    'GetDifStackEnterpriseaiApplicationScalingConfigResult',
+    'GetDifStackEnterpriseaiApplicationStorageConfigResult',
+    'GetDifStackEnterpriseaiArtifactApplicationResult',
+    'GetDifStackEnterpriseaiPrivateEndpointResult',
+    'GetDifStackEnterpriseaiProjectResult',
+    'GetDifStackEnterpriseaiProjectConversationConfigResult',
+    'GetDifStackEnterpriseaiProjectLongTermMemoryConfigResult',
+    'GetDifStackEnterpriseaiProjectShortTermMemoryOptimizationConfigResult',
+    'GetDifStackEnterpriseaiVectorStoreResult',
     'GetDifStackGenaiResult',
     'GetDifStackGenaiEndpointResult',
     'GetDifStackGgcResult',
@@ -551,31 +662,99 @@ __all__ = [
     'GetDifStackGgcSourceResult',
     'GetDifStackGgcTargetResult',
     'GetDifStackGgcUserResult',
+    'GetDifStackManagedkafkaResult',
+    'GetDifStackManagedkafkaBrokerShapeResult',
     'GetDifStackObjectstorageResult',
+    'GetDifStackObjectstorageExternalDataLakeResult',
     'GetDifStackOkeResult',
     'GetDifStackOkeComponentValueOverrideResult',
+    'GetDifStackOkeHelmChartDetailResult',
+    'GetDifStackOkeNewOkeDetailResult',
+    'GetDifStackOkeNewOkeDetailNodePoolResult',
+    'GetDifStackOkeNewOkeDetailNodePoolInitialVirtualNodeLabelResult',
+    'GetDifStackOkeNewOkeDetailNodePoolPlacementConfigResult',
+    'GetDifStackOkeNewOkeDetailNodePoolTaintResult',
     'GetDifStackOkeSecretResult',
     'GetDifStackOkeSecretSecretDataResult',
     'GetDifStackOmkResult',
     'GetDifStackOmkComponentValueOverrideResult',
+    'GetDifStackOmkNewOmkDetailResult',
+    'GetDifStackOmkNewOmkDetailNamespaceAnnotationResult',
+    'GetDifStackOmkNewOmkDetailNamespaceLabelResult',
     'GetDifStackOmkSecretResult',
     'GetDifStackOmkSecretSecretDataResult',
+    'GetDifStackOpensearchResult',
+    'GetDifStackOpensearchDashboardNodeResult',
+    'GetDifStackOpensearchDataNodeResult',
+    'GetDifStackOpensearchMasterNodeResult',
+    'GetDifStackPostgresqlResult',
+    'GetDifStackPostgresqlCredentialResult',
+    'GetDifStackPostgresqlDbCredentialResult',
+    'GetDifStackPostgresqlNetworkDetailResult',
+    'GetDifStackPostgresqlNodeDetailResult',
     'GetDifStackServiceDetailResult',
     'GetDifStackServiceDetailAdditionalDetailResult',
     'GetDifStackServiceDetailAdditionalDetailAssignedConnectionResult',
+    'GetDifStackServiceDetailAdditionalDetailConfigSetResult',
     'GetDifStackServiceDetailAdditionalDetailEndpointDetailResult',
+    'GetDifStackServiceDetailAdditionalDetailHelmReleaseResult',
+    'GetDifStackServiceDetailAdditionalDetailNodePoolResult',
+    'GetDifStackServiceDetailAdditionalDetailUsersAttachedResult',
     'GetDifStacksFilterResult',
     'GetDifStacksStackCollectionResult',
     'GetDifStacksStackCollectionItemResult',
     'GetDifStacksStackCollectionItemAdbResult',
     'GetDifStacksStackCollectionItemAdbDbCredentialResult',
+    'GetDifStacksStackCollectionItemAdbExternalDataLakeResult',
     'GetDifStacksStackCollectionItemAidataplatformResult',
+    'GetDifStacksStackCollectionItemAidataplatformAlhConfigurationResult',
+    'GetDifStacksStackCollectionItemAidataplatformAlhConfigurationDifDependencyResult',
+    'GetDifStacksStackCollectionItemAidataplatformCatalogResult',
+    'GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailResult',
+    'GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailConnectionPropertyResult',
+    'GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailDifDependencyResult',
+    'GetDifStacksStackCollectionItemAidataplatformWorkspaceResult',
+    'GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailResult',
+    'GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailNetworkResult',
+    'GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailNetworkScanDetailResult',
+    'GetDifStacksStackCollectionItemCacheResult',
+    'GetDifStacksStackCollectionItemCacheClusterResult',
+    'GetDifStacksStackCollectionItemCacheClusterConfigSetDetailResult',
+    'GetDifStacksStackCollectionItemCacheClusterDifDependencyResult',
+    'GetDifStacksStackCollectionItemCacheUserResult',
+    'GetDifStacksStackCollectionItemCacheUserAuthenticationModeResult',
     'GetDifStacksStackCollectionItemDataflowResult',
     'GetDifStacksStackCollectionItemDataflowConnectionResult',
     'GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailResult',
     'GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailDifDependencyResult',
     'GetDifStacksStackCollectionItemDataflowDriverShapeConfigResult',
     'GetDifStacksStackCollectionItemDataflowExecutorShapeConfigResult',
+    'GetDifStacksStackCollectionItemDataintegrationResult',
+    'GetDifStacksStackCollectionItemDataintegrationDataAssetResult',
+    'GetDifStacksStackCollectionItemDataintegrationDataAssetAdbResult',
+    'GetDifStacksStackCollectionItemDataintegrationDataAssetAdbConnectionResult',
+    'GetDifStacksStackCollectionItemDataintegrationDataAssetAdbDifDependencyResult',
+    'GetDifStacksStackCollectionItemDataintegrationDataAssetObjectstorageResult',
+    'GetDifStacksStackCollectionItemDataintegrationImportRequestResult',
+    'GetDifStacksStackCollectionItemDataintegrationImportRequestImportConflictResolutionResult',
+    'GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleResult',
+    'GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleParamResult',
+    'GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleParamDifDependencyResult',
+    'GetDifStacksStackCollectionItemEnterpriseaiResult',
+    'GetDifStacksStackCollectionItemEnterpriseaiApplicationResult',
+    'GetDifStacksStackCollectionItemEnterpriseaiApplicationEnvironmentVariableResult',
+    'GetDifStacksStackCollectionItemEnterpriseaiApplicationInboundAuthConfigResult',
+    'GetDifStacksStackCollectionItemEnterpriseaiApplicationInboundNetworkingConfigResult',
+    'GetDifStacksStackCollectionItemEnterpriseaiApplicationOutboundNetworkingConfigResult',
+    'GetDifStacksStackCollectionItemEnterpriseaiApplicationScalingConfigResult',
+    'GetDifStacksStackCollectionItemEnterpriseaiApplicationStorageConfigResult',
+    'GetDifStacksStackCollectionItemEnterpriseaiArtifactApplicationResult',
+    'GetDifStacksStackCollectionItemEnterpriseaiPrivateEndpointResult',
+    'GetDifStacksStackCollectionItemEnterpriseaiProjectResult',
+    'GetDifStacksStackCollectionItemEnterpriseaiProjectConversationConfigResult',
+    'GetDifStacksStackCollectionItemEnterpriseaiProjectLongTermMemoryConfigResult',
+    'GetDifStacksStackCollectionItemEnterpriseaiProjectShortTermMemoryOptimizationConfigResult',
+    'GetDifStacksStackCollectionItemEnterpriseaiVectorStoreResult',
     'GetDifStacksStackCollectionItemGenaiResult',
     'GetDifStacksStackCollectionItemGenaiEndpointResult',
     'GetDifStacksStackCollectionItemGgcResult',
@@ -584,19 +763,44 @@ __all__ = [
     'GetDifStacksStackCollectionItemGgcSourceResult',
     'GetDifStacksStackCollectionItemGgcTargetResult',
     'GetDifStacksStackCollectionItemGgcUserResult',
+    'GetDifStacksStackCollectionItemManagedkafkaResult',
+    'GetDifStacksStackCollectionItemManagedkafkaBrokerShapeResult',
     'GetDifStacksStackCollectionItemObjectstorageResult',
+    'GetDifStacksStackCollectionItemObjectstorageExternalDataLakeResult',
     'GetDifStacksStackCollectionItemOkeResult',
     'GetDifStacksStackCollectionItemOkeComponentValueOverrideResult',
+    'GetDifStacksStackCollectionItemOkeHelmChartDetailResult',
+    'GetDifStacksStackCollectionItemOkeNewOkeDetailResult',
+    'GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolResult',
+    'GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolInitialVirtualNodeLabelResult',
+    'GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolPlacementConfigResult',
+    'GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolTaintResult',
     'GetDifStacksStackCollectionItemOkeSecretResult',
     'GetDifStacksStackCollectionItemOkeSecretSecretDataResult',
     'GetDifStacksStackCollectionItemOmkResult',
     'GetDifStacksStackCollectionItemOmkComponentValueOverrideResult',
+    'GetDifStacksStackCollectionItemOmkNewOmkDetailResult',
+    'GetDifStacksStackCollectionItemOmkNewOmkDetailNamespaceAnnotationResult',
+    'GetDifStacksStackCollectionItemOmkNewOmkDetailNamespaceLabelResult',
     'GetDifStacksStackCollectionItemOmkSecretResult',
     'GetDifStacksStackCollectionItemOmkSecretSecretDataResult',
+    'GetDifStacksStackCollectionItemOpensearchResult',
+    'GetDifStacksStackCollectionItemOpensearchDashboardNodeResult',
+    'GetDifStacksStackCollectionItemOpensearchDataNodeResult',
+    'GetDifStacksStackCollectionItemOpensearchMasterNodeResult',
+    'GetDifStacksStackCollectionItemPostgresqlResult',
+    'GetDifStacksStackCollectionItemPostgresqlCredentialResult',
+    'GetDifStacksStackCollectionItemPostgresqlDbCredentialResult',
+    'GetDifStacksStackCollectionItemPostgresqlNetworkDetailResult',
+    'GetDifStacksStackCollectionItemPostgresqlNodeDetailResult',
     'GetDifStacksStackCollectionItemServiceDetailResult',
     'GetDifStacksStackCollectionItemServiceDetailAdditionalDetailResult',
     'GetDifStacksStackCollectionItemServiceDetailAdditionalDetailAssignedConnectionResult',
+    'GetDifStacksStackCollectionItemServiceDetailAdditionalDetailConfigSetResult',
     'GetDifStacksStackCollectionItemServiceDetailAdditionalDetailEndpointDetailResult',
+    'GetDifStacksStackCollectionItemServiceDetailAdditionalDetailHelmReleaseResult',
+    'GetDifStacksStackCollectionItemServiceDetailAdditionalDetailNodePoolResult',
+    'GetDifStacksStackCollectionItemServiceDetailAdditionalDetailUsersAttachedResult',
     'GetDistributedDatabaseDistributedAutonomousDatabaseAutoResourceManagementConfigResult',
     'GetDistributedDatabaseDistributedAutonomousDatabaseCatalogDetailResult',
     'GetDistributedDatabaseDistributedAutonomousDatabaseCatalogDetailDataGuardReplicaResult',
@@ -4387,6 +4591,8 @@ class DifStackAdb(dict):
             suggest = "artifact_object_storage_path"
         elif key == "dbCredentials":
             suggest = "db_credentials"
+        elif key == "externalDataLake":
+            suggest = "external_data_lake"
         elif key == "isMtlsConnectionRequired":
             suggest = "is_mtls_connection_required"
         elif key == "isPublic":
@@ -4416,6 +4622,7 @@ class DifStackAdb(dict):
                  instance_id: _builtins.str,
                  artifact_object_storage_path: Optional[_builtins.str] = None,
                  db_credentials: Optional[Sequence['outputs.DifStackAdbDbCredential']] = None,
+                 external_data_lake: Optional['outputs.DifStackAdbExternalDataLake'] = None,
                  is_mtls_connection_required: Optional[_builtins.bool] = None,
                  is_public: Optional[_builtins.bool] = None,
                  subnet_id: Optional[_builtins.str] = None,
@@ -4428,6 +4635,7 @@ class DifStackAdb(dict):
         :param _builtins.int ecpu: (Updatable) The compute amount (ECPUs) available to the database.
         :param _builtins.str instance_id: Id for the adw instance.
         :param Sequence['DifStackAdbDbCredentialArgs'] db_credentials: DB credential details.
+        :param 'DifStackAdbExternalDataLakeArgs' external_data_lake: Details of the bring your own ADB instance.
         :param _builtins.bool is_mtls_connection_required: (Updatable) Specifies if the Autonomous Database requires mTLS connections.
         :param _builtins.bool is_public: If true then subnetId should not be provided.
         :param _builtins.str subnet_id: The OCID of the subnet the Autonomous Database is associated with.
@@ -4443,6 +4651,8 @@ class DifStackAdb(dict):
             pulumi.set(__self__, "artifact_object_storage_path", artifact_object_storage_path)
         if db_credentials is not None:
             pulumi.set(__self__, "db_credentials", db_credentials)
+        if external_data_lake is not None:
+            pulumi.set(__self__, "external_data_lake", external_data_lake)
         if is_mtls_connection_required is not None:
             pulumi.set(__self__, "is_mtls_connection_required", is_mtls_connection_required)
         if is_public is not None:
@@ -4512,6 +4722,14 @@ class DifStackAdb(dict):
         DB credential details.
         """
         return pulumi.get(self, "db_credentials")
+
+    @_builtins.property
+    @pulumi.getter(name="externalDataLake")
+    def external_data_lake(self) -> Optional['outputs.DifStackAdbExternalDataLake']:
+        """
+        Details of the bring your own ADB instance.
+        """
+        return pulumi.get(self, "external_data_lake")
 
     @_builtins.property
     @pulumi.getter(name="isMtlsConnectionRequired")
@@ -4608,6 +4826,41 @@ class DifStackAdbDbCredential(dict):
 
 
 @pulumi.output_type
+class DifStackAdbExternalDataLake(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "adbId":
+            suggest = "adb_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackAdbExternalDataLake. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackAdbExternalDataLake.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackAdbExternalDataLake.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 adb_id: _builtins.str):
+        """
+        :param _builtins.str adb_id: OCID of the bring your own ADB instance.
+        """
+        pulumi.set(__self__, "adb_id", adb_id)
+
+    @_builtins.property
+    @pulumi.getter(name="adbId")
+    def adb_id(self) -> _builtins.str:
+        """
+        OCID of the bring your own ADB instance.
+        """
+        return pulumi.get(self, "adb_id")
+
+
+@pulumi.output_type
 class DifStackAidataplatform(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -4616,6 +4869,10 @@ class DifStackAidataplatform(dict):
             suggest = "default_workspace_name"
         elif key == "instanceId":
             suggest = "instance_id"
+        elif key == "alhConfiguration":
+            suggest = "alh_configuration"
+        elif key == "manifestObjectStoragePath":
+            suggest = "manifest_object_storage_path"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in DifStackAidataplatform. Access the value via the '{suggest}' property getter instead.")
@@ -4630,13 +4887,29 @@ class DifStackAidataplatform(dict):
 
     def __init__(__self__, *,
                  default_workspace_name: _builtins.str,
-                 instance_id: _builtins.str):
+                 instance_id: _builtins.str,
+                 alh_configuration: Optional['outputs.DifStackAidataplatformAlhConfiguration'] = None,
+                 catalogs: Optional[Sequence['outputs.DifStackAidataplatformCatalog']] = None,
+                 manifest_object_storage_path: Optional[_builtins.str] = None,
+                 workspaces: Optional[Sequence['outputs.DifStackAidataplatformWorkspace']] = None):
         """
         :param _builtins.str default_workspace_name: A default workspace will be created with this name.
         :param _builtins.str instance_id: Identifier for AIDP instance to be provisioned.
+        :param 'DifStackAidataplatformAlhConfigurationArgs' alh_configuration: Lakehouse Configuration for enabling AI features in AIDP instance.
+        :param Sequence['DifStackAidataplatformCatalogArgs'] catalogs: Catalogs to configure during artifact deployment.
+        :param _builtins.str manifest_object_storage_path: Object Storage path to the AIDP deployment manifest.
+        :param Sequence['DifStackAidataplatformWorkspaceArgs'] workspaces: Workspaces to create or update during artifact deployment.
         """
         pulumi.set(__self__, "default_workspace_name", default_workspace_name)
         pulumi.set(__self__, "instance_id", instance_id)
+        if alh_configuration is not None:
+            pulumi.set(__self__, "alh_configuration", alh_configuration)
+        if catalogs is not None:
+            pulumi.set(__self__, "catalogs", catalogs)
+        if manifest_object_storage_path is not None:
+            pulumi.set(__self__, "manifest_object_storage_path", manifest_object_storage_path)
+        if workspaces is not None:
+            pulumi.set(__self__, "workspaces", workspaces)
 
     @_builtins.property
     @pulumi.getter(name="defaultWorkspaceName")
@@ -4653,6 +4926,1027 @@ class DifStackAidataplatform(dict):
         Identifier for AIDP instance to be provisioned.
         """
         return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="alhConfiguration")
+    def alh_configuration(self) -> Optional['outputs.DifStackAidataplatformAlhConfiguration']:
+        """
+        Lakehouse Configuration for enabling AI features in AIDP instance.
+        """
+        return pulumi.get(self, "alh_configuration")
+
+    @_builtins.property
+    @pulumi.getter
+    def catalogs(self) -> Optional[Sequence['outputs.DifStackAidataplatformCatalog']]:
+        """
+        Catalogs to configure during artifact deployment.
+        """
+        return pulumi.get(self, "catalogs")
+
+    @_builtins.property
+    @pulumi.getter(name="manifestObjectStoragePath")
+    def manifest_object_storage_path(self) -> Optional[_builtins.str]:
+        """
+        Object Storage path to the AIDP deployment manifest.
+        """
+        return pulumi.get(self, "manifest_object_storage_path")
+
+    @_builtins.property
+    @pulumi.getter
+    def workspaces(self) -> Optional[Sequence['outputs.DifStackAidataplatformWorkspace']]:
+        """
+        Workspaces to create or update during artifact deployment.
+        """
+        return pulumi.get(self, "workspaces")
+
+
+@pulumi.output_type
+class DifStackAidataplatformAlhConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "adminPasswordId":
+            suggest = "admin_password_id"
+        elif key == "difDependency":
+            suggest = "dif_dependency"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackAidataplatformAlhConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackAidataplatformAlhConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackAidataplatformAlhConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 admin_password_id: _builtins.str,
+                 dif_dependency: Optional['outputs.DifStackAidataplatformAlhConfigurationDifDependency'] = None):
+        """
+        :param _builtins.str admin_password_id: The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
+        :param 'DifStackAidataplatformAlhConfigurationDifDependencyArgs' dif_dependency: DIF Service Dependency Details.
+        """
+        pulumi.set(__self__, "admin_password_id", admin_password_id)
+        if dif_dependency is not None:
+            pulumi.set(__self__, "dif_dependency", dif_dependency)
+
+    @_builtins.property
+    @pulumi.getter(name="adminPasswordId")
+    def admin_password_id(self) -> _builtins.str:
+        """
+        The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
+        """
+        return pulumi.get(self, "admin_password_id")
+
+    @_builtins.property
+    @pulumi.getter(name="difDependency")
+    def dif_dependency(self) -> Optional['outputs.DifStackAidataplatformAlhConfigurationDifDependency']:
+        """
+        DIF Service Dependency Details.
+        """
+        return pulumi.get(self, "dif_dependency")
+
+
+@pulumi.output_type
+class DifStackAidataplatformAlhConfigurationDifDependency(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceInstanceId":
+            suggest = "service_instance_id"
+        elif key == "serviceType":
+            suggest = "service_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackAidataplatformAlhConfigurationDifDependency. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackAidataplatformAlhConfigurationDifDependency.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackAidataplatformAlhConfigurationDifDependency.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 service_instance_id: _builtins.str,
+                 service_type: _builtins.str):
+        """
+        :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
+        :param _builtins.str service_type: Supported service name.
+        """
+        pulumi.set(__self__, "service_instance_id", service_instance_id)
+        pulumi.set(__self__, "service_type", service_type)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceInstanceId")
+    def service_instance_id(self) -> _builtins.str:
+        """
+        InstanceId of service which is part of the Stack.
+        """
+        return pulumi.get(self, "service_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        Supported service name.
+        """
+        return pulumi.get(self, "service_type")
+
+
+@pulumi.output_type
+class DifStackAidataplatformCatalog(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "catalogName":
+            suggest = "catalog_name"
+        elif key == "catalogType":
+            suggest = "catalog_type"
+        elif key == "connectionDetails":
+            suggest = "connection_details"
+        elif key == "sourceType":
+            suggest = "source_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackAidataplatformCatalog. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackAidataplatformCatalog.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackAidataplatformCatalog.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 action: _builtins.str,
+                 catalog_name: _builtins.str,
+                 catalog_type: Optional[_builtins.str] = None,
+                 connection_details: Optional['outputs.DifStackAidataplatformCatalogConnectionDetails'] = None,
+                 source_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str action: action.
+        :param _builtins.str catalog_name: catalog name.
+        :param _builtins.str catalog_type: catalog type.
+        :param 'DifStackAidataplatformCatalogConnectionDetailsArgs' connection_details: connection details.
+        :param _builtins.str source_type: source type.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "catalog_name", catalog_name)
+        if catalog_type is not None:
+            pulumi.set(__self__, "catalog_type", catalog_type)
+        if connection_details is not None:
+            pulumi.set(__self__, "connection_details", connection_details)
+        if source_type is not None:
+            pulumi.set(__self__, "source_type", source_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> _builtins.str:
+        """
+        action.
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter(name="catalogName")
+    def catalog_name(self) -> _builtins.str:
+        """
+        catalog name.
+        """
+        return pulumi.get(self, "catalog_name")
+
+    @_builtins.property
+    @pulumi.getter(name="catalogType")
+    def catalog_type(self) -> Optional[_builtins.str]:
+        """
+        catalog type.
+        """
+        return pulumi.get(self, "catalog_type")
+
+    @_builtins.property
+    @pulumi.getter(name="connectionDetails")
+    def connection_details(self) -> Optional['outputs.DifStackAidataplatformCatalogConnectionDetails']:
+        """
+        connection details.
+        """
+        return pulumi.get(self, "connection_details")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceType")
+    def source_type(self) -> Optional[_builtins.str]:
+        """
+        source type.
+        """
+        return pulumi.get(self, "source_type")
+
+
+@pulumi.output_type
+class DifStackAidataplatformCatalogConnectionDetails(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "connectionProperties":
+            suggest = "connection_properties"
+        elif key == "difDependency":
+            suggest = "dif_dependency"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackAidataplatformCatalogConnectionDetails. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackAidataplatformCatalogConnectionDetails.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackAidataplatformCatalogConnectionDetails.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 connection_properties: 'outputs.DifStackAidataplatformCatalogConnectionDetailsConnectionProperties',
+                 dif_dependency: Optional['outputs.DifStackAidataplatformCatalogConnectionDetailsDifDependency'] = None):
+        """
+        :param 'DifStackAidataplatformCatalogConnectionDetailsConnectionPropertiesArgs' connection_properties: connection properties.
+        :param 'DifStackAidataplatformCatalogConnectionDetailsDifDependencyArgs' dif_dependency: dif dependency.
+        """
+        pulumi.set(__self__, "connection_properties", connection_properties)
+        if dif_dependency is not None:
+            pulumi.set(__self__, "dif_dependency", dif_dependency)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionProperties")
+    def connection_properties(self) -> 'outputs.DifStackAidataplatformCatalogConnectionDetailsConnectionProperties':
+        """
+        connection properties.
+        """
+        return pulumi.get(self, "connection_properties")
+
+    @_builtins.property
+    @pulumi.getter(name="difDependency")
+    def dif_dependency(self) -> Optional['outputs.DifStackAidataplatformCatalogConnectionDetailsDifDependency']:
+        """
+        dif dependency.
+        """
+        return pulumi.get(self, "dif_dependency")
+
+
+@pulumi.output_type
+class DifStackAidataplatformCatalogConnectionDetailsConnectionProperties(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dbConnectionProfile":
+            suggest = "db_connection_profile"
+        elif key == "dbPasswordSecretId":
+            suggest = "db_password_secret_id"
+        elif key == "dbUserName":
+            suggest = "db_user_name"
+        elif key == "privateWorkspaceName":
+            suggest = "private_workspace_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackAidataplatformCatalogConnectionDetailsConnectionProperties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackAidataplatformCatalogConnectionDetailsConnectionProperties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackAidataplatformCatalogConnectionDetailsConnectionProperties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 db_connection_profile: Optional[_builtins.str] = None,
+                 db_password_secret_id: Optional[_builtins.str] = None,
+                 db_user_name: Optional[_builtins.str] = None,
+                 private_workspace_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str db_connection_profile: db connection profile.
+        :param _builtins.str db_password_secret_id: db password secret id. Sensitive value.
+        :param _builtins.str db_user_name: db user name.
+        :param _builtins.str private_workspace_name: private workspace name.
+        """
+        if db_connection_profile is not None:
+            pulumi.set(__self__, "db_connection_profile", db_connection_profile)
+        if db_password_secret_id is not None:
+            pulumi.set(__self__, "db_password_secret_id", db_password_secret_id)
+        if db_user_name is not None:
+            pulumi.set(__self__, "db_user_name", db_user_name)
+        if private_workspace_name is not None:
+            pulumi.set(__self__, "private_workspace_name", private_workspace_name)
+
+    @_builtins.property
+    @pulumi.getter(name="dbConnectionProfile")
+    def db_connection_profile(self) -> Optional[_builtins.str]:
+        """
+        db connection profile.
+        """
+        return pulumi.get(self, "db_connection_profile")
+
+    @_builtins.property
+    @pulumi.getter(name="dbPasswordSecretId")
+    def db_password_secret_id(self) -> Optional[_builtins.str]:
+        """
+        db password secret id. Sensitive value.
+        """
+        return pulumi.get(self, "db_password_secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="dbUserName")
+    def db_user_name(self) -> Optional[_builtins.str]:
+        """
+        db user name.
+        """
+        return pulumi.get(self, "db_user_name")
+
+    @_builtins.property
+    @pulumi.getter(name="privateWorkspaceName")
+    def private_workspace_name(self) -> Optional[_builtins.str]:
+        """
+        private workspace name.
+        """
+        return pulumi.get(self, "private_workspace_name")
+
+
+@pulumi.output_type
+class DifStackAidataplatformCatalogConnectionDetailsDifDependency(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceInstanceId":
+            suggest = "service_instance_id"
+        elif key == "serviceType":
+            suggest = "service_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackAidataplatformCatalogConnectionDetailsDifDependency. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackAidataplatformCatalogConnectionDetailsDifDependency.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackAidataplatformCatalogConnectionDetailsDifDependency.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 service_instance_id: _builtins.str,
+                 service_type: _builtins.str):
+        """
+        :param _builtins.str service_instance_id: service instance id.
+        :param _builtins.str service_type: service type.
+        """
+        pulumi.set(__self__, "service_instance_id", service_instance_id)
+        pulumi.set(__self__, "service_type", service_type)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceInstanceId")
+    def service_instance_id(self) -> _builtins.str:
+        """
+        service instance id.
+        """
+        return pulumi.get(self, "service_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        service type.
+        """
+        return pulumi.get(self, "service_type")
+
+
+@pulumi.output_type
+class DifStackAidataplatformWorkspace(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "envConfigsObjectStoragePath":
+            suggest = "env_configs_object_storage_path"
+        elif key == "workspaceDetails":
+            suggest = "workspace_details"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackAidataplatformWorkspace. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackAidataplatformWorkspace.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackAidataplatformWorkspace.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 action: _builtins.str,
+                 name: _builtins.str,
+                 env_configs_object_storage_path: Optional[_builtins.str] = None,
+                 workspace_details: Optional['outputs.DifStackAidataplatformWorkspaceWorkspaceDetails'] = None):
+        """
+        :param _builtins.str action: action.
+        :param _builtins.str name: name.
+        :param _builtins.str env_configs_object_storage_path: env configs object storage path.
+        :param 'DifStackAidataplatformWorkspaceWorkspaceDetailsArgs' workspace_details: workspace details.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "name", name)
+        if env_configs_object_storage_path is not None:
+            pulumi.set(__self__, "env_configs_object_storage_path", env_configs_object_storage_path)
+        if workspace_details is not None:
+            pulumi.set(__self__, "workspace_details", workspace_details)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> _builtins.str:
+        """
+        action.
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="envConfigsObjectStoragePath")
+    def env_configs_object_storage_path(self) -> Optional[_builtins.str]:
+        """
+        env configs object storage path.
+        """
+        return pulumi.get(self, "env_configs_object_storage_path")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceDetails")
+    def workspace_details(self) -> Optional['outputs.DifStackAidataplatformWorkspaceWorkspaceDetails']:
+        """
+        workspace details.
+        """
+        return pulumi.get(self, "workspace_details")
+
+
+@pulumi.output_type
+class DifStackAidataplatformWorkspaceWorkspaceDetails(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "defaultCatalogName":
+            suggest = "default_catalog_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackAidataplatformWorkspaceWorkspaceDetails. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackAidataplatformWorkspaceWorkspaceDetails.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackAidataplatformWorkspaceWorkspaceDetails.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 default_catalog_name: Optional[_builtins.str] = None,
+                 network: Optional['outputs.DifStackAidataplatformWorkspaceWorkspaceDetailsNetwork'] = None):
+        """
+        :param _builtins.str default_catalog_name: default catalog name.
+        :param 'DifStackAidataplatformWorkspaceWorkspaceDetailsNetworkArgs' network: network.
+        """
+        if default_catalog_name is not None:
+            pulumi.set(__self__, "default_catalog_name", default_catalog_name)
+        if network is not None:
+            pulumi.set(__self__, "network", network)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultCatalogName")
+    def default_catalog_name(self) -> Optional[_builtins.str]:
+        """
+        default catalog name.
+        """
+        return pulumi.get(self, "default_catalog_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def network(self) -> Optional['outputs.DifStackAidataplatformWorkspaceWorkspaceDetailsNetwork']:
+        """
+        network.
+        """
+        return pulumi.get(self, "network")
+
+
+@pulumi.output_type
+class DifStackAidataplatformWorkspaceWorkspaceDetailsNetwork(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nsgIds":
+            suggest = "nsg_ids"
+        elif key == "scanDetails":
+            suggest = "scan_details"
+        elif key == "subnetId":
+            suggest = "subnet_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackAidataplatformWorkspaceWorkspaceDetailsNetwork. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackAidataplatformWorkspaceWorkspaceDetailsNetwork.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackAidataplatformWorkspaceWorkspaceDetailsNetwork.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 nsg_ids: Optional[Sequence[_builtins.str]] = None,
+                 scan_details: Optional[Sequence['outputs.DifStackAidataplatformWorkspaceWorkspaceDetailsNetworkScanDetail']] = None,
+                 subnet_id: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] nsg_ids: nsg ids.
+        :param Sequence['DifStackAidataplatformWorkspaceWorkspaceDetailsNetworkScanDetailArgs'] scan_details: scan details.
+        :param _builtins.str subnet_id: subnet id.
+        """
+        if nsg_ids is not None:
+            pulumi.set(__self__, "nsg_ids", nsg_ids)
+        if scan_details is not None:
+            pulumi.set(__self__, "scan_details", scan_details)
+        if subnet_id is not None:
+            pulumi.set(__self__, "subnet_id", subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="nsgIds")
+    def nsg_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        nsg ids.
+        """
+        return pulumi.get(self, "nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="scanDetails")
+    def scan_details(self) -> Optional[Sequence['outputs.DifStackAidataplatformWorkspaceWorkspaceDetailsNetworkScanDetail']]:
+        """
+        scan details.
+        """
+        return pulumi.get(self, "scan_details")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> Optional[_builtins.str]:
+        """
+        subnet id.
+        """
+        return pulumi.get(self, "subnet_id")
+
+
+@pulumi.output_type
+class DifStackAidataplatformWorkspaceWorkspaceDetailsNetworkScanDetail(dict):
+    def __init__(__self__, *,
+                 fqdn: _builtins.str,
+                 port: _builtins.str):
+        """
+        :param _builtins.str fqdn: fqdn.
+        :param _builtins.str port: port.
+        """
+        pulumi.set(__self__, "fqdn", fqdn)
+        pulumi.set(__self__, "port", port)
+
+    @_builtins.property
+    @pulumi.getter
+    def fqdn(self) -> _builtins.str:
+        """
+        fqdn.
+        """
+        return pulumi.get(self, "fqdn")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.str:
+        """
+        port.
+        """
+        return pulumi.get(self, "port")
+
+
+@pulumi.output_type
+class DifStackCache(dict):
+    def __init__(__self__, *,
+                 clusters: Sequence['outputs.DifStackCacheCluster'],
+                 users: Optional[Sequence['outputs.DifStackCacheUser']] = None):
+        """
+        :param Sequence['DifStackCacheClusterArgs'] clusters: Oracle Cloud Infrastructure Cache Cluster definitions.
+        :param Sequence['DifStackCacheUserArgs'] users: Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+        """
+        pulumi.set(__self__, "clusters", clusters)
+        if users is not None:
+            pulumi.set(__self__, "users", users)
+
+    @_builtins.property
+    @pulumi.getter
+    def clusters(self) -> Sequence['outputs.DifStackCacheCluster']:
+        """
+        Oracle Cloud Infrastructure Cache Cluster definitions.
+        """
+        return pulumi.get(self, "clusters")
+
+    @_builtins.property
+    @pulumi.getter
+    def users(self) -> Optional[Sequence['outputs.DifStackCacheUser']]:
+        """
+        Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+        """
+        return pulumi.get(self, "users")
+
+
+@pulumi.output_type
+class DifStackCacheCluster(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clusterMode":
+            suggest = "cluster_mode"
+        elif key == "instanceId":
+            suggest = "instance_id"
+        elif key == "nodeCount":
+            suggest = "node_count"
+        elif key == "nodeMemoryInGbs":
+            suggest = "node_memory_in_gbs"
+        elif key == "softwareVersion":
+            suggest = "software_version"
+        elif key == "subnetId":
+            suggest = "subnet_id"
+        elif key == "configSetDetails":
+            suggest = "config_set_details"
+        elif key == "configSetId":
+            suggest = "config_set_id"
+        elif key == "difDependencies":
+            suggest = "dif_dependencies"
+        elif key == "nsgIds":
+            suggest = "nsg_ids"
+        elif key == "shardCount":
+            suggest = "shard_count"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackCacheCluster. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackCacheCluster.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackCacheCluster.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cluster_mode: _builtins.str,
+                 instance_id: _builtins.str,
+                 node_count: _builtins.int,
+                 node_memory_in_gbs: _builtins.float,
+                 software_version: _builtins.str,
+                 subnet_id: _builtins.str,
+                 config_set_details: Optional[Sequence['outputs.DifStackCacheClusterConfigSetDetail']] = None,
+                 config_set_id: Optional[_builtins.str] = None,
+                 dif_dependencies: Optional[Sequence['outputs.DifStackCacheClusterDifDependency']] = None,
+                 nsg_ids: Optional[Sequence[_builtins.str]] = None,
+                 shard_count: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str cluster_mode: Oracle Cloud Infrastructure Cache cluster topology mode.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.int node_count: Number of database nodes. One node is primary and additional nodes are read replicas.
+        :param _builtins.float node_memory_in_gbs: Memory in GB available to each node.
+        :param _builtins.str software_version: Oracle Cloud Infrastructure Cache software version.
+        :param _builtins.str subnet_id: (Updatable) Subnet id for the Private Endpoint creation for artifact deployment.
+        :param Sequence['DifStackCacheClusterConfigSetDetailArgs'] config_set_details: Inline Config Set parameter values. Only one of configSetId and configSetDetail can be provided.
+        :param _builtins.str config_set_id: Existing Oracle Cloud Infrastructure Cache Config Set OCID. Only one of configSetId and configSetDetail can be provided.
+        :param Sequence['DifStackCacheClusterDifDependencyArgs'] dif_dependencies: Cache users to attach to this Cluster.
+        :param Sequence[_builtins.str] nsg_ids: Network Security Group OCIDs associated with the DB System.
+        :param _builtins.int shard_count: Required for SHARDED Cluster mode and not allowed for NONSHARDED Cluster mode.
+        """
+        pulumi.set(__self__, "cluster_mode", cluster_mode)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "node_count", node_count)
+        pulumi.set(__self__, "node_memory_in_gbs", node_memory_in_gbs)
+        pulumi.set(__self__, "software_version", software_version)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        if config_set_details is not None:
+            pulumi.set(__self__, "config_set_details", config_set_details)
+        if config_set_id is not None:
+            pulumi.set(__self__, "config_set_id", config_set_id)
+        if dif_dependencies is not None:
+            pulumi.set(__self__, "dif_dependencies", dif_dependencies)
+        if nsg_ids is not None:
+            pulumi.set(__self__, "nsg_ids", nsg_ids)
+        if shard_count is not None:
+            pulumi.set(__self__, "shard_count", shard_count)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterMode")
+    def cluster_mode(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure Cache cluster topology mode.
+        """
+        return pulumi.get(self, "cluster_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeCount")
+    def node_count(self) -> _builtins.int:
+        """
+        Number of database nodes. One node is primary and additional nodes are read replicas.
+        """
+        return pulumi.get(self, "node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeMemoryInGbs")
+    def node_memory_in_gbs(self) -> _builtins.float:
+        """
+        Memory in GB available to each node.
+        """
+        return pulumi.get(self, "node_memory_in_gbs")
+
+    @_builtins.property
+    @pulumi.getter(name="softwareVersion")
+    def software_version(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure Cache software version.
+        """
+        return pulumi.get(self, "software_version")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        (Updatable) Subnet id for the Private Endpoint creation for artifact deployment.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="configSetDetails")
+    def config_set_details(self) -> Optional[Sequence['outputs.DifStackCacheClusterConfigSetDetail']]:
+        """
+        Inline Config Set parameter values. Only one of configSetId and configSetDetail can be provided.
+        """
+        return pulumi.get(self, "config_set_details")
+
+    @_builtins.property
+    @pulumi.getter(name="configSetId")
+    def config_set_id(self) -> Optional[_builtins.str]:
+        """
+        Existing Oracle Cloud Infrastructure Cache Config Set OCID. Only one of configSetId and configSetDetail can be provided.
+        """
+        return pulumi.get(self, "config_set_id")
+
+    @_builtins.property
+    @pulumi.getter(name="difDependencies")
+    def dif_dependencies(self) -> Optional[Sequence['outputs.DifStackCacheClusterDifDependency']]:
+        """
+        Cache users to attach to this Cluster.
+        """
+        return pulumi.get(self, "dif_dependencies")
+
+    @_builtins.property
+    @pulumi.getter(name="nsgIds")
+    def nsg_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Network Security Group OCIDs associated with the DB System.
+        """
+        return pulumi.get(self, "nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="shardCount")
+    def shard_count(self) -> Optional[_builtins.int]:
+        """
+        Required for SHARDED Cluster mode and not allowed for NONSHARDED Cluster mode.
+        """
+        return pulumi.get(self, "shard_count")
+
+
+@pulumi.output_type
+class DifStackCacheClusterConfigSetDetail(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "configKey":
+            suggest = "config_key"
+        elif key == "configValue":
+            suggest = "config_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackCacheClusterConfigSetDetail. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackCacheClusterConfigSetDetail.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackCacheClusterConfigSetDetail.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 config_key: _builtins.str,
+                 config_value: _builtins.str):
+        """
+        :param _builtins.str config_key: Oracle Cloud Infrastructure Cache configuration parameter name.
+        :param _builtins.str config_value: Oracle Cloud Infrastructure Cache configuration parameter value.
+        """
+        pulumi.set(__self__, "config_key", config_key)
+        pulumi.set(__self__, "config_value", config_value)
+
+    @_builtins.property
+    @pulumi.getter(name="configKey")
+    def config_key(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure Cache configuration parameter name.
+        """
+        return pulumi.get(self, "config_key")
+
+    @_builtins.property
+    @pulumi.getter(name="configValue")
+    def config_value(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure Cache configuration parameter value.
+        """
+        return pulumi.get(self, "config_value")
+
+
+@pulumi.output_type
+class DifStackCacheClusterDifDependency(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceInstanceId":
+            suggest = "service_instance_id"
+        elif key == "serviceType":
+            suggest = "service_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackCacheClusterDifDependency. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackCacheClusterDifDependency.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackCacheClusterDifDependency.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 service_instance_id: _builtins.str,
+                 service_type: _builtins.str):
+        """
+        :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
+        :param _builtins.str service_type: Supported service name.
+        """
+        pulumi.set(__self__, "service_instance_id", service_instance_id)
+        pulumi.set(__self__, "service_type", service_type)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceInstanceId")
+    def service_instance_id(self) -> _builtins.str:
+        """
+        InstanceId of service which is part of the Stack.
+        """
+        return pulumi.get(self, "service_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        Supported service name.
+        """
+        return pulumi.get(self, "service_type")
+
+
+@pulumi.output_type
+class DifStackCacheUser(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "aclString":
+            suggest = "acl_string"
+        elif key == "authenticationMode":
+            suggest = "authentication_mode"
+        elif key == "instanceId":
+            suggest = "instance_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackCacheUser. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackCacheUser.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackCacheUser.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 acl_string: _builtins.str,
+                 authentication_mode: 'outputs.DifStackCacheUserAuthenticationMode',
+                 instance_id: _builtins.str,
+                 status: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str acl_string: Redis ACL rules applied to the Cache user.
+        :param 'DifStackCacheUserAuthenticationModeArgs' authentication_mode: Oracle Cloud Infrastructure Cache user authentication details.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.str status: Oracle Cloud Infrastructure Cache user status.
+        """
+        pulumi.set(__self__, "acl_string", acl_string)
+        pulumi.set(__self__, "authentication_mode", authentication_mode)
+        pulumi.set(__self__, "instance_id", instance_id)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="aclString")
+    def acl_string(self) -> _builtins.str:
+        """
+        Redis ACL rules applied to the Cache user.
+        """
+        return pulumi.get(self, "acl_string")
+
+    @_builtins.property
+    @pulumi.getter(name="authenticationMode")
+    def authentication_mode(self) -> 'outputs.DifStackCacheUserAuthenticationMode':
+        """
+        Oracle Cloud Infrastructure Cache user authentication details.
+        """
+        return pulumi.get(self, "authentication_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.str]:
+        """
+        Oracle Cloud Infrastructure Cache user status.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class DifStackCacheUserAuthenticationMode(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "secretId":
+            suggest = "secret_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackCacheUserAuthenticationMode. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackCacheUserAuthenticationMode.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackCacheUserAuthenticationMode.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 type: _builtins.str,
+                 secret_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str type: Type of the environment variable.
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
+        pulumi.set(__self__, "type", type)
+        if secret_id is not None:
+            pulumi.set(__self__, "secret_id", secret_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of the environment variable.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="secretId")
+    def secret_id(self) -> Optional[_builtins.str]:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
+        return pulumi.get(self, "secret_id")
 
 
 @pulumi.output_type
@@ -5088,6 +6382,1791 @@ class DifStackDataflowExecutorShapeConfig(dict):
 
 
 @pulumi.output_type
+class DifStackDataintegration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "instanceId":
+            suggest = "instance_id"
+        elif key == "isPrivateNetworkEnabled":
+            suggest = "is_private_network_enabled"
+        elif key == "dataAssets":
+            suggest = "data_assets"
+        elif key == "importRequests":
+            suggest = "import_requests"
+        elif key == "subnetId":
+            suggest = "subnet_id"
+        elif key == "updateTaskSchedules":
+            suggest = "update_task_schedules"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackDataintegration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackDataintegration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackDataintegration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 instance_id: _builtins.str,
+                 is_private_network_enabled: _builtins.bool,
+                 data_assets: Optional['outputs.DifStackDataintegrationDataAssets'] = None,
+                 import_requests: Optional[Sequence['outputs.DifStackDataintegrationImportRequest']] = None,
+                 subnet_id: Optional[_builtins.str] = None,
+                 update_task_schedules: Optional[Sequence['outputs.DifStackDataintegrationUpdateTaskSchedule']] = None):
+        """
+        :param _builtins.str instance_id: Id for the DataIntegration instance to be provisioned. Keep this identifier unchanged for an existing instance.
+        :param _builtins.bool is_private_network_enabled: Specifies whether the private network connection is enabled or disabled.
+        :param 'DifStackDataintegrationDataAssetsArgs' data_assets: Data assets and their connections to configure.
+        :param Sequence['DifStackDataintegrationImportRequestArgs'] import_requests: Data Integration applications or projects to import.
+        :param _builtins.str subnet_id: The OCID of the private subnet.
+        :param Sequence['DifStackDataintegrationUpdateTaskScheduleArgs'] update_task_schedules: Schedule updates for imported applications.
+        """
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "is_private_network_enabled", is_private_network_enabled)
+        if data_assets is not None:
+            pulumi.set(__self__, "data_assets", data_assets)
+        if import_requests is not None:
+            pulumi.set(__self__, "import_requests", import_requests)
+        if subnet_id is not None:
+            pulumi.set(__self__, "subnet_id", subnet_id)
+        if update_task_schedules is not None:
+            pulumi.set(__self__, "update_task_schedules", update_task_schedules)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Id for the DataIntegration instance to be provisioned. Keep this identifier unchanged for an existing instance.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="isPrivateNetworkEnabled")
+    def is_private_network_enabled(self) -> _builtins.bool:
+        """
+        Specifies whether the private network connection is enabled or disabled.
+        """
+        return pulumi.get(self, "is_private_network_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="dataAssets")
+    def data_assets(self) -> Optional['outputs.DifStackDataintegrationDataAssets']:
+        """
+        Data assets and their connections to configure.
+        """
+        return pulumi.get(self, "data_assets")
+
+    @_builtins.property
+    @pulumi.getter(name="importRequests")
+    def import_requests(self) -> Optional[Sequence['outputs.DifStackDataintegrationImportRequest']]:
+        """
+        Data Integration applications or projects to import.
+        """
+        return pulumi.get(self, "import_requests")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> Optional[_builtins.str]:
+        """
+        The OCID of the private subnet.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTaskSchedules")
+    def update_task_schedules(self) -> Optional[Sequence['outputs.DifStackDataintegrationUpdateTaskSchedule']]:
+        """
+        Schedule updates for imported applications.
+        """
+        return pulumi.get(self, "update_task_schedules")
+
+
+@pulumi.output_type
+class DifStackDataintegrationDataAssets(dict):
+    def __init__(__self__, *,
+                 adbs: Optional[Sequence['outputs.DifStackDataintegrationDataAssetsAdb']] = None,
+                 objectstorages: Optional[Sequence['outputs.DifStackDataintegrationDataAssetsObjectstorage']] = None):
+        """
+        :param Sequence['DifStackDataintegrationDataAssetsAdbArgs'] adbs: adb.
+        :param Sequence['DifStackDataintegrationDataAssetsObjectstorageArgs'] objectstorages: objectstorage.
+        """
+        if adbs is not None:
+            pulumi.set(__self__, "adbs", adbs)
+        if objectstorages is not None:
+            pulumi.set(__self__, "objectstorages", objectstorages)
+
+    @_builtins.property
+    @pulumi.getter
+    def adbs(self) -> Optional[Sequence['outputs.DifStackDataintegrationDataAssetsAdb']]:
+        """
+        adb.
+        """
+        return pulumi.get(self, "adbs")
+
+    @_builtins.property
+    @pulumi.getter
+    def objectstorages(self) -> Optional[Sequence['outputs.DifStackDataintegrationDataAssetsObjectstorage']]:
+        """
+        objectstorage.
+        """
+        return pulumi.get(self, "objectstorages")
+
+
+@pulumi.output_type
+class DifStackDataintegrationDataAssetsAdb(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "defaultConnection":
+            suggest = "default_connection"
+        elif key == "difDependencies":
+            suggest = "dif_dependencies"
+        elif key == "walletId":
+            suggest = "wallet_id"
+        elif key == "walletPasswordId":
+            suggest = "wallet_password_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackDataintegrationDataAssetsAdb. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackDataintegrationDataAssetsAdb.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackDataintegrationDataAssetsAdb.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 connections: Optional[Sequence['outputs.DifStackDataintegrationDataAssetsAdbConnection']] = None,
+                 default_connection: Optional[_builtins.str] = None,
+                 dif_dependencies: Optional[Sequence['outputs.DifStackDataintegrationDataAssetsAdbDifDependency']] = None,
+                 identifier: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None,
+                 wallet_id: Optional[_builtins.str] = None,
+                 wallet_password_id: Optional[_builtins.str] = None):
+        """
+        :param Sequence['DifStackDataintegrationDataAssetsAdbConnectionArgs'] connections: connections.
+        :param _builtins.str default_connection: default connection.
+        :param Sequence['DifStackDataintegrationDataAssetsAdbDifDependencyArgs'] dif_dependencies: dif dependencies.
+        :param _builtins.str identifier: identifier.
+        :param _builtins.str type: type.
+        :param _builtins.str wallet_id: wallet id.
+        :param _builtins.str wallet_password_id: wallet password id. Sensitive value.
+        """
+        if connections is not None:
+            pulumi.set(__self__, "connections", connections)
+        if default_connection is not None:
+            pulumi.set(__self__, "default_connection", default_connection)
+        if dif_dependencies is not None:
+            pulumi.set(__self__, "dif_dependencies", dif_dependencies)
+        if identifier is not None:
+            pulumi.set(__self__, "identifier", identifier)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if wallet_id is not None:
+            pulumi.set(__self__, "wallet_id", wallet_id)
+        if wallet_password_id is not None:
+            pulumi.set(__self__, "wallet_password_id", wallet_password_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def connections(self) -> Optional[Sequence['outputs.DifStackDataintegrationDataAssetsAdbConnection']]:
+        """
+        connections.
+        """
+        return pulumi.get(self, "connections")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultConnection")
+    def default_connection(self) -> Optional[_builtins.str]:
+        """
+        default connection.
+        """
+        return pulumi.get(self, "default_connection")
+
+    @_builtins.property
+    @pulumi.getter(name="difDependencies")
+    def dif_dependencies(self) -> Optional[Sequence['outputs.DifStackDataintegrationDataAssetsAdbDifDependency']]:
+        """
+        dif dependencies.
+        """
+        return pulumi.get(self, "dif_dependencies")
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> Optional[_builtins.str]:
+        """
+        identifier.
+        """
+        return pulumi.get(self, "identifier")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        type.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="walletId")
+    def wallet_id(self) -> Optional[_builtins.str]:
+        """
+        wallet id.
+        """
+        return pulumi.get(self, "wallet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="walletPasswordId")
+    def wallet_password_id(self) -> Optional[_builtins.str]:
+        """
+        wallet password id. Sensitive value.
+        """
+        return pulumi.get(self, "wallet_password_id")
+
+
+@pulumi.output_type
+class DifStackDataintegrationDataAssetsAdbConnection(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "connectionIdentifier":
+            suggest = "connection_identifier"
+        elif key == "passwordId":
+            suggest = "password_id"
+        elif key == "tnsAlias":
+            suggest = "tns_alias"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackDataintegrationDataAssetsAdbConnection. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackDataintegrationDataAssetsAdbConnection.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackDataintegrationDataAssetsAdbConnection.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 connection_identifier: Optional[_builtins.str] = None,
+                 password_id: Optional[_builtins.str] = None,
+                 tns_alias: Optional[_builtins.str] = None,
+                 username: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str connection_identifier: connection identifier.
+        :param _builtins.str password_id: password id. Sensitive value.
+        :param _builtins.str tns_alias: tns alias.
+        :param _builtins.str username: username.
+        """
+        if connection_identifier is not None:
+            pulumi.set(__self__, "connection_identifier", connection_identifier)
+        if password_id is not None:
+            pulumi.set(__self__, "password_id", password_id)
+        if tns_alias is not None:
+            pulumi.set(__self__, "tns_alias", tns_alias)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionIdentifier")
+    def connection_identifier(self) -> Optional[_builtins.str]:
+        """
+        connection identifier.
+        """
+        return pulumi.get(self, "connection_identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordId")
+    def password_id(self) -> Optional[_builtins.str]:
+        """
+        password id. Sensitive value.
+        """
+        return pulumi.get(self, "password_id")
+
+    @_builtins.property
+    @pulumi.getter(name="tnsAlias")
+    def tns_alias(self) -> Optional[_builtins.str]:
+        """
+        tns alias.
+        """
+        return pulumi.get(self, "tns_alias")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> Optional[_builtins.str]:
+        """
+        username.
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class DifStackDataintegrationDataAssetsAdbDifDependency(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceType":
+            suggest = "service_type"
+        elif key == "serviceId":
+            suggest = "service_id"
+        elif key == "serviceInstanceId":
+            suggest = "service_instance_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackDataintegrationDataAssetsAdbDifDependency. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackDataintegrationDataAssetsAdbDifDependency.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackDataintegrationDataAssetsAdbDifDependency.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 service_type: _builtins.str,
+                 service_id: Optional[_builtins.str] = None,
+                 service_instance_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str service_type: service type.
+        :param _builtins.str service_id: service id.
+        :param _builtins.str service_instance_id: service instance id.
+        """
+        pulumi.set(__self__, "service_type", service_type)
+        if service_id is not None:
+            pulumi.set(__self__, "service_id", service_id)
+        if service_instance_id is not None:
+            pulumi.set(__self__, "service_instance_id", service_instance_id)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        service type.
+        """
+        return pulumi.get(self, "service_type")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceId")
+    def service_id(self) -> Optional[_builtins.str]:
+        """
+        service id.
+        """
+        return pulumi.get(self, "service_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceInstanceId")
+    def service_instance_id(self) -> Optional[_builtins.str]:
+        """
+        service instance id.
+        """
+        return pulumi.get(self, "service_instance_id")
+
+
+@pulumi.output_type
+class DifStackDataintegrationDataAssetsObjectstorage(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "connectionIdentifier":
+            suggest = "connection_identifier"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackDataintegrationDataAssetsObjectstorage. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackDataintegrationDataAssetsObjectstorage.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackDataintegrationDataAssetsObjectstorage.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 connection_identifier: Optional[_builtins.str] = None,
+                 identifier: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str connection_identifier: connection identifier.
+        :param _builtins.str identifier: identifier.
+        """
+        if connection_identifier is not None:
+            pulumi.set(__self__, "connection_identifier", connection_identifier)
+        if identifier is not None:
+            pulumi.set(__self__, "identifier", identifier)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionIdentifier")
+    def connection_identifier(self) -> Optional[_builtins.str]:
+        """
+        connection identifier.
+        """
+        return pulumi.get(self, "connection_identifier")
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> Optional[_builtins.str]:
+        """
+        identifier.
+        """
+        return pulumi.get(self, "identifier")
+
+
+@pulumi.output_type
+class DifStackDataintegrationImportRequest(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "bucketName":
+            suggest = "bucket_name"
+        elif key == "fileName":
+            suggest = "file_name"
+        elif key == "objectType":
+            suggest = "object_type"
+        elif key == "areDataAssetReferencesIncluded":
+            suggest = "are_data_asset_references_included"
+        elif key == "backupBucketId":
+            suggest = "backup_bucket_id"
+        elif key == "importConflictResolution":
+            suggest = "import_conflict_resolution"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackDataintegrationImportRequest. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackDataintegrationImportRequest.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackDataintegrationImportRequest.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bucket_name: _builtins.str,
+                 file_name: _builtins.str,
+                 identifier: _builtins.str,
+                 object_type: _builtins.str,
+                 are_data_asset_references_included: Optional[_builtins.bool] = None,
+                 backup_bucket_id: Optional[_builtins.str] = None,
+                 import_conflict_resolution: Optional['outputs.DifStackDataintegrationImportRequestImportConflictResolution'] = None):
+        """
+        :param _builtins.str bucket_name: bucket name.
+        :param _builtins.str file_name: file name.
+        :param _builtins.str identifier: identifier.
+        :param _builtins.str object_type: object type.
+        :param _builtins.bool are_data_asset_references_included: are data asset references included.
+        :param _builtins.str backup_bucket_id: backup bucket id.
+        :param 'DifStackDataintegrationImportRequestImportConflictResolutionArgs' import_conflict_resolution: import conflict resolution.
+        """
+        pulumi.set(__self__, "bucket_name", bucket_name)
+        pulumi.set(__self__, "file_name", file_name)
+        pulumi.set(__self__, "identifier", identifier)
+        pulumi.set(__self__, "object_type", object_type)
+        if are_data_asset_references_included is not None:
+            pulumi.set(__self__, "are_data_asset_references_included", are_data_asset_references_included)
+        if backup_bucket_id is not None:
+            pulumi.set(__self__, "backup_bucket_id", backup_bucket_id)
+        if import_conflict_resolution is not None:
+            pulumi.set(__self__, "import_conflict_resolution", import_conflict_resolution)
+
+    @_builtins.property
+    @pulumi.getter(name="bucketName")
+    def bucket_name(self) -> _builtins.str:
+        """
+        bucket name.
+        """
+        return pulumi.get(self, "bucket_name")
+
+    @_builtins.property
+    @pulumi.getter(name="fileName")
+    def file_name(self) -> _builtins.str:
+        """
+        file name.
+        """
+        return pulumi.get(self, "file_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> _builtins.str:
+        """
+        identifier.
+        """
+        return pulumi.get(self, "identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="objectType")
+    def object_type(self) -> _builtins.str:
+        """
+        object type.
+        """
+        return pulumi.get(self, "object_type")
+
+    @_builtins.property
+    @pulumi.getter(name="areDataAssetReferencesIncluded")
+    def are_data_asset_references_included(self) -> Optional[_builtins.bool]:
+        """
+        are data asset references included.
+        """
+        return pulumi.get(self, "are_data_asset_references_included")
+
+    @_builtins.property
+    @pulumi.getter(name="backupBucketId")
+    def backup_bucket_id(self) -> Optional[_builtins.str]:
+        """
+        backup bucket id.
+        """
+        return pulumi.get(self, "backup_bucket_id")
+
+    @_builtins.property
+    @pulumi.getter(name="importConflictResolution")
+    def import_conflict_resolution(self) -> Optional['outputs.DifStackDataintegrationImportRequestImportConflictResolution']:
+        """
+        import conflict resolution.
+        """
+        return pulumi.get(self, "import_conflict_resolution")
+
+
+@pulumi.output_type
+class DifStackDataintegrationImportRequestImportConflictResolution(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "importConflictResolutionType":
+            suggest = "import_conflict_resolution_type"
+        elif key == "duplicatePrefix":
+            suggest = "duplicate_prefix"
+        elif key == "duplicateSuffix":
+            suggest = "duplicate_suffix"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackDataintegrationImportRequestImportConflictResolution. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackDataintegrationImportRequestImportConflictResolution.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackDataintegrationImportRequestImportConflictResolution.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 import_conflict_resolution_type: _builtins.str,
+                 duplicate_prefix: Optional[_builtins.str] = None,
+                 duplicate_suffix: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str import_conflict_resolution_type: import conflict resolution type.
+        :param _builtins.str duplicate_prefix: duplicate prefix.
+        :param _builtins.str duplicate_suffix: duplicate suffix.
+        """
+        pulumi.set(__self__, "import_conflict_resolution_type", import_conflict_resolution_type)
+        if duplicate_prefix is not None:
+            pulumi.set(__self__, "duplicate_prefix", duplicate_prefix)
+        if duplicate_suffix is not None:
+            pulumi.set(__self__, "duplicate_suffix", duplicate_suffix)
+
+    @_builtins.property
+    @pulumi.getter(name="importConflictResolutionType")
+    def import_conflict_resolution_type(self) -> _builtins.str:
+        """
+        import conflict resolution type.
+        """
+        return pulumi.get(self, "import_conflict_resolution_type")
+
+    @_builtins.property
+    @pulumi.getter(name="duplicatePrefix")
+    def duplicate_prefix(self) -> Optional[_builtins.str]:
+        """
+        duplicate prefix.
+        """
+        return pulumi.get(self, "duplicate_prefix")
+
+    @_builtins.property
+    @pulumi.getter(name="duplicateSuffix")
+    def duplicate_suffix(self) -> Optional[_builtins.str]:
+        """
+        duplicate suffix.
+        """
+        return pulumi.get(self, "duplicate_suffix")
+
+
+@pulumi.output_type
+class DifStackDataintegrationUpdateTaskSchedule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "taskScheduleIdentifier":
+            suggest = "task_schedule_identifier"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackDataintegrationUpdateTaskSchedule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackDataintegrationUpdateTaskSchedule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackDataintegrationUpdateTaskSchedule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 identifier: _builtins.str,
+                 params: Sequence['outputs.DifStackDataintegrationUpdateTaskScheduleParam'],
+                 task_schedule_identifier: _builtins.str):
+        """
+        :param _builtins.str identifier: identifier.
+        :param Sequence['DifStackDataintegrationUpdateTaskScheduleParamArgs'] params: params.
+        :param _builtins.str task_schedule_identifier: task schedule identifier.
+        """
+        pulumi.set(__self__, "identifier", identifier)
+        pulumi.set(__self__, "params", params)
+        pulumi.set(__self__, "task_schedule_identifier", task_schedule_identifier)
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> _builtins.str:
+        """
+        identifier.
+        """
+        return pulumi.get(self, "identifier")
+
+    @_builtins.property
+    @pulumi.getter
+    def params(self) -> Sequence['outputs.DifStackDataintegrationUpdateTaskScheduleParam']:
+        """
+        params.
+        """
+        return pulumi.get(self, "params")
+
+    @_builtins.property
+    @pulumi.getter(name="taskScheduleIdentifier")
+    def task_schedule_identifier(self) -> _builtins.str:
+        """
+        task schedule identifier.
+        """
+        return pulumi.get(self, "task_schedule_identifier")
+
+
+@pulumi.output_type
+class DifStackDataintegrationUpdateTaskScheduleParam(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "paramName":
+            suggest = "param_name"
+        elif key == "difDependency":
+            suggest = "dif_dependency"
+        elif key == "paramValue":
+            suggest = "param_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackDataintegrationUpdateTaskScheduleParam. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackDataintegrationUpdateTaskScheduleParam.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackDataintegrationUpdateTaskScheduleParam.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 param_name: _builtins.str,
+                 dif_dependency: Optional['outputs.DifStackDataintegrationUpdateTaskScheduleParamDifDependency'] = None,
+                 param_value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str param_name: param name.
+        :param 'DifStackDataintegrationUpdateTaskScheduleParamDifDependencyArgs' dif_dependency: dif dependency.
+        :param _builtins.str param_value: param value.
+        """
+        pulumi.set(__self__, "param_name", param_name)
+        if dif_dependency is not None:
+            pulumi.set(__self__, "dif_dependency", dif_dependency)
+        if param_value is not None:
+            pulumi.set(__self__, "param_value", param_value)
+
+    @_builtins.property
+    @pulumi.getter(name="paramName")
+    def param_name(self) -> _builtins.str:
+        """
+        param name.
+        """
+        return pulumi.get(self, "param_name")
+
+    @_builtins.property
+    @pulumi.getter(name="difDependency")
+    def dif_dependency(self) -> Optional['outputs.DifStackDataintegrationUpdateTaskScheduleParamDifDependency']:
+        """
+        dif dependency.
+        """
+        return pulumi.get(self, "dif_dependency")
+
+    @_builtins.property
+    @pulumi.getter(name="paramValue")
+    def param_value(self) -> Optional[_builtins.str]:
+        """
+        param value.
+        """
+        return pulumi.get(self, "param_value")
+
+
+@pulumi.output_type
+class DifStackDataintegrationUpdateTaskScheduleParamDifDependency(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceInstanceId":
+            suggest = "service_instance_id"
+        elif key == "serviceType":
+            suggest = "service_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackDataintegrationUpdateTaskScheduleParamDifDependency. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackDataintegrationUpdateTaskScheduleParamDifDependency.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackDataintegrationUpdateTaskScheduleParamDifDependency.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 service_instance_id: _builtins.str,
+                 service_type: _builtins.str):
+        """
+        :param _builtins.str service_instance_id: service instance id.
+        :param _builtins.str service_type: service type.
+        """
+        pulumi.set(__self__, "service_instance_id", service_instance_id)
+        pulumi.set(__self__, "service_type", service_type)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceInstanceId")
+    def service_instance_id(self) -> _builtins.str:
+        """
+        service instance id.
+        """
+        return pulumi.get(self, "service_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        service type.
+        """
+        return pulumi.get(self, "service_type")
+
+
+@pulumi.output_type
+class DifStackEnterpriseai(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "instanceId":
+            suggest = "instance_id"
+        elif key == "artifactApplication":
+            suggest = "artifact_application"
+        elif key == "privateEndpoint":
+            suggest = "private_endpoint"
+        elif key == "vectorStore":
+            suggest = "vector_store"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackEnterpriseai. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackEnterpriseai.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackEnterpriseai.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 instance_id: _builtins.str,
+                 application: Optional['outputs.DifStackEnterpriseaiApplication'] = None,
+                 artifact_application: Optional['outputs.DifStackEnterpriseaiArtifactApplication'] = None,
+                 private_endpoint: Optional['outputs.DifStackEnterpriseaiPrivateEndpoint'] = None,
+                 project: Optional['outputs.DifStackEnterpriseaiProject'] = None,
+                 vector_store: Optional['outputs.DifStackEnterpriseaiVectorStore'] = None):
+        """
+        :param _builtins.str instance_id: Identifier for the Enterprise AI application instance to be provisioned. Keep this identifier unchanged for an existing instance.
+        :param 'DifStackEnterpriseaiApplicationArgs' application: (Updatable) Enterprise AI hosted application configuration.
+        :param 'DifStackEnterpriseaiArtifactApplicationArgs' artifact_application: Container image and tag for deploying an existing Enterprise AI application.
+        :param 'DifStackEnterpriseaiPrivateEndpointArgs' private_endpoint: (Updatable) Private endpoint settings for the hosted application.
+        :param 'DifStackEnterpriseaiProjectArgs' project: (Updatable) Configuration for Enterprise AI Project.
+        :param 'DifStackEnterpriseaiVectorStoreArgs' vector_store: (Updatable) Vector store configuration for Enterprise AI projects.
+        """
+        pulumi.set(__self__, "instance_id", instance_id)
+        if application is not None:
+            pulumi.set(__self__, "application", application)
+        if artifact_application is not None:
+            pulumi.set(__self__, "artifact_application", artifact_application)
+        if private_endpoint is not None:
+            pulumi.set(__self__, "private_endpoint", private_endpoint)
+        if project is not None:
+            pulumi.set(__self__, "project", project)
+        if vector_store is not None:
+            pulumi.set(__self__, "vector_store", vector_store)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Identifier for the Enterprise AI application instance to be provisioned. Keep this identifier unchanged for an existing instance.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def application(self) -> Optional['outputs.DifStackEnterpriseaiApplication']:
+        """
+        (Updatable) Enterprise AI hosted application configuration.
+        """
+        return pulumi.get(self, "application")
+
+    @_builtins.property
+    @pulumi.getter(name="artifactApplication")
+    def artifact_application(self) -> Optional['outputs.DifStackEnterpriseaiArtifactApplication']:
+        """
+        Container image and tag for deploying an existing Enterprise AI application.
+        """
+        return pulumi.get(self, "artifact_application")
+
+    @_builtins.property
+    @pulumi.getter(name="privateEndpoint")
+    def private_endpoint(self) -> Optional['outputs.DifStackEnterpriseaiPrivateEndpoint']:
+        """
+        (Updatable) Private endpoint settings for the hosted application.
+        """
+        return pulumi.get(self, "private_endpoint")
+
+    @_builtins.property
+    @pulumi.getter
+    def project(self) -> Optional['outputs.DifStackEnterpriseaiProject']:
+        """
+        (Updatable) Configuration for Enterprise AI Project.
+        """
+        return pulumi.get(self, "project")
+
+    @_builtins.property
+    @pulumi.getter(name="vectorStore")
+    def vector_store(self) -> Optional['outputs.DifStackEnterpriseaiVectorStore']:
+        """
+        (Updatable) Vector store configuration for Enterprise AI projects.
+        """
+        return pulumi.get(self, "vector_store")
+
+
+@pulumi.output_type
+class DifStackEnterpriseaiApplication(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "inboundAuthConfig":
+            suggest = "inbound_auth_config"
+        elif key == "inboundNetworkingConfig":
+            suggest = "inbound_networking_config"
+        elif key == "outboundNetworkingConfig":
+            suggest = "outbound_networking_config"
+        elif key == "environmentVariables":
+            suggest = "environment_variables"
+        elif key == "scalingConfig":
+            suggest = "scaling_config"
+        elif key == "storageConfigs":
+            suggest = "storage_configs"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackEnterpriseaiApplication. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackEnterpriseaiApplication.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackEnterpriseaiApplication.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 inbound_auth_config: 'outputs.DifStackEnterpriseaiApplicationInboundAuthConfig',
+                 inbound_networking_config: 'outputs.DifStackEnterpriseaiApplicationInboundNetworkingConfig',
+                 outbound_networking_config: 'outputs.DifStackEnterpriseaiApplicationOutboundNetworkingConfig',
+                 environment_variables: Optional[Sequence['outputs.DifStackEnterpriseaiApplicationEnvironmentVariable']] = None,
+                 scaling_config: Optional['outputs.DifStackEnterpriseaiApplicationScalingConfig'] = None,
+                 storage_configs: Optional[Sequence['outputs.DifStackEnterpriseaiApplicationStorageConfig']] = None):
+        """
+        :param 'DifStackEnterpriseaiApplicationInboundAuthConfigArgs' inbound_auth_config: (Updatable) The client-side inbound authentication configuration for the Hosted Application.
+        :param 'DifStackEnterpriseaiApplicationInboundNetworkingConfigArgs' inbound_networking_config: (Updatable) The client-side inbound networking configuration for the Hosted Application.
+        :param 'DifStackEnterpriseaiApplicationOutboundNetworkingConfigArgs' outbound_networking_config: (Updatable) Outbound networking configuration. customSubnetId and nsgIds are required when networkMode is CUSTOM.
+        :param Sequence['DifStackEnterpriseaiApplicationEnvironmentVariableArgs'] environment_variables: (Updatable) Environment variables for the application runtime.
+        :param 'DifStackEnterpriseaiApplicationScalingConfigArgs' scaling_config: (Updatable) The auto scaling configuration for the Hosted Application.
+        :param Sequence['DifStackEnterpriseaiApplicationStorageConfigArgs'] storage_configs: (Updatable) Storage bindings to be injected into the application through environment variables.
+        """
+        pulumi.set(__self__, "inbound_auth_config", inbound_auth_config)
+        pulumi.set(__self__, "inbound_networking_config", inbound_networking_config)
+        pulumi.set(__self__, "outbound_networking_config", outbound_networking_config)
+        if environment_variables is not None:
+            pulumi.set(__self__, "environment_variables", environment_variables)
+        if scaling_config is not None:
+            pulumi.set(__self__, "scaling_config", scaling_config)
+        if storage_configs is not None:
+            pulumi.set(__self__, "storage_configs", storage_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="inboundAuthConfig")
+    def inbound_auth_config(self) -> 'outputs.DifStackEnterpriseaiApplicationInboundAuthConfig':
+        """
+        (Updatable) The client-side inbound authentication configuration for the Hosted Application.
+        """
+        return pulumi.get(self, "inbound_auth_config")
+
+    @_builtins.property
+    @pulumi.getter(name="inboundNetworkingConfig")
+    def inbound_networking_config(self) -> 'outputs.DifStackEnterpriseaiApplicationInboundNetworkingConfig':
+        """
+        (Updatable) The client-side inbound networking configuration for the Hosted Application.
+        """
+        return pulumi.get(self, "inbound_networking_config")
+
+    @_builtins.property
+    @pulumi.getter(name="outboundNetworkingConfig")
+    def outbound_networking_config(self) -> 'outputs.DifStackEnterpriseaiApplicationOutboundNetworkingConfig':
+        """
+        (Updatable) Outbound networking configuration. customSubnetId and nsgIds are required when networkMode is CUSTOM.
+        """
+        return pulumi.get(self, "outbound_networking_config")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentVariables")
+    def environment_variables(self) -> Optional[Sequence['outputs.DifStackEnterpriseaiApplicationEnvironmentVariable']]:
+        """
+        (Updatable) Environment variables for the application runtime.
+        """
+        return pulumi.get(self, "environment_variables")
+
+    @_builtins.property
+    @pulumi.getter(name="scalingConfig")
+    def scaling_config(self) -> Optional['outputs.DifStackEnterpriseaiApplicationScalingConfig']:
+        """
+        (Updatable) The auto scaling configuration for the Hosted Application.
+        """
+        return pulumi.get(self, "scaling_config")
+
+    @_builtins.property
+    @pulumi.getter(name="storageConfigs")
+    def storage_configs(self) -> Optional[Sequence['outputs.DifStackEnterpriseaiApplicationStorageConfig']]:
+        """
+        (Updatable) Storage bindings to be injected into the application through environment variables.
+        """
+        return pulumi.get(self, "storage_configs")
+
+
+@pulumi.output_type
+class DifStackEnterpriseaiApplicationEnvironmentVariable(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 type: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str name: (Updatable) Name of the environment variable.
+        :param _builtins.str type: (Updatable) Type of the environment variable.
+        :param _builtins.str value: (Updatable) Value of the environment variable.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (Updatable) Name of the environment variable.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        (Updatable) Type of the environment variable.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        (Updatable) Value of the environment variable.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class DifStackEnterpriseaiApplicationInboundAuthConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "domainUrl":
+            suggest = "domain_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackEnterpriseaiApplicationInboundAuthConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackEnterpriseaiApplicationInboundAuthConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackEnterpriseaiApplicationInboundAuthConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 domain_url: _builtins.str,
+                 scope: _builtins.str,
+                 audience: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str domain_url: (Updatable) Domain URL for IDCS.
+        :param _builtins.str scope: (Updatable) Scope for IDCS.
+        :param _builtins.str audience: (Updatable) Audience for IDCS.
+        """
+        pulumi.set(__self__, "domain_url", domain_url)
+        pulumi.set(__self__, "scope", scope)
+        if audience is not None:
+            pulumi.set(__self__, "audience", audience)
+
+    @_builtins.property
+    @pulumi.getter(name="domainUrl")
+    def domain_url(self) -> _builtins.str:
+        """
+        (Updatable) Domain URL for IDCS.
+        """
+        return pulumi.get(self, "domain_url")
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> _builtins.str:
+        """
+        (Updatable) Scope for IDCS.
+        """
+        return pulumi.get(self, "scope")
+
+    @_builtins.property
+    @pulumi.getter
+    def audience(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Audience for IDCS.
+        """
+        return pulumi.get(self, "audience")
+
+
+@pulumi.output_type
+class DifStackEnterpriseaiApplicationInboundNetworkingConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "endpointMode":
+            suggest = "endpoint_mode"
+        elif key == "privateEndpointId":
+            suggest = "private_endpoint_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackEnterpriseaiApplicationInboundNetworkingConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackEnterpriseaiApplicationInboundNetworkingConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackEnterpriseaiApplicationInboundNetworkingConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 endpoint_mode: _builtins.str,
+                 private_endpoint_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str endpoint_mode: (Updatable) Inbounding from public or private endpoint.
+        :param _builtins.str private_endpoint_id: (Updatable) The OCID of Private Endpoint when endpointMode=Private.
+        """
+        pulumi.set(__self__, "endpoint_mode", endpoint_mode)
+        if private_endpoint_id is not None:
+            pulumi.set(__self__, "private_endpoint_id", private_endpoint_id)
+
+    @_builtins.property
+    @pulumi.getter(name="endpointMode")
+    def endpoint_mode(self) -> _builtins.str:
+        """
+        (Updatable) Inbounding from public or private endpoint.
+        """
+        return pulumi.get(self, "endpoint_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="privateEndpointId")
+    def private_endpoint_id(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) The OCID of Private Endpoint when endpointMode=Private.
+        """
+        return pulumi.get(self, "private_endpoint_id")
+
+
+@pulumi.output_type
+class DifStackEnterpriseaiApplicationOutboundNetworkingConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "networkMode":
+            suggest = "network_mode"
+        elif key == "customSubnetId":
+            suggest = "custom_subnet_id"
+        elif key == "nsgIds":
+            suggest = "nsg_ids"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackEnterpriseaiApplicationOutboundNetworkingConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackEnterpriseaiApplicationOutboundNetworkingConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackEnterpriseaiApplicationOutboundNetworkingConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 network_mode: _builtins.str,
+                 custom_subnet_id: Optional[_builtins.str] = None,
+                 nsg_ids: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str network_mode: (Updatable) Outbounding to managed internet or customer network.
+        :param _builtins.str custom_subnet_id: (Updatable) OCID of customer subnet when networkMode=Custom.
+        :param Sequence[_builtins.str] nsg_ids: (Updatable) A list of the OCIDs of the network security groups that the private endpoint's VNIC belongs to.
+        """
+        pulumi.set(__self__, "network_mode", network_mode)
+        if custom_subnet_id is not None:
+            pulumi.set(__self__, "custom_subnet_id", custom_subnet_id)
+        if nsg_ids is not None:
+            pulumi.set(__self__, "nsg_ids", nsg_ids)
+
+    @_builtins.property
+    @pulumi.getter(name="networkMode")
+    def network_mode(self) -> _builtins.str:
+        """
+        (Updatable) Outbounding to managed internet or customer network.
+        """
+        return pulumi.get(self, "network_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="customSubnetId")
+    def custom_subnet_id(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) OCID of customer subnet when networkMode=Custom.
+        """
+        return pulumi.get(self, "custom_subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="nsgIds")
+    def nsg_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) A list of the OCIDs of the network security groups that the private endpoint's VNIC belongs to.
+        """
+        return pulumi.get(self, "nsg_ids")
+
+
+@pulumi.output_type
+class DifStackEnterpriseaiApplicationScalingConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "maxReplica":
+            suggest = "max_replica"
+        elif key == "minReplica":
+            suggest = "min_replica"
+        elif key == "scalingType":
+            suggest = "scaling_type"
+        elif key == "targetConcurrencyThreshold":
+            suggest = "target_concurrency_threshold"
+        elif key == "targetCpuThreshold":
+            suggest = "target_cpu_threshold"
+        elif key == "targetMemoryThreshold":
+            suggest = "target_memory_threshold"
+        elif key == "targetRpsThreshold":
+            suggest = "target_rps_threshold"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackEnterpriseaiApplicationScalingConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackEnterpriseaiApplicationScalingConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackEnterpriseaiApplicationScalingConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 max_replica: Optional[_builtins.int] = None,
+                 min_replica: Optional[_builtins.int] = None,
+                 scaling_type: Optional[_builtins.str] = None,
+                 target_concurrency_threshold: Optional[_builtins.int] = None,
+                 target_cpu_threshold: Optional[_builtins.int] = None,
+                 target_memory_threshold: Optional[_builtins.int] = None,
+                 target_rps_threshold: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int max_replica: (Updatable) Maximum number of replicas allowed. Must be greater than or equal to minReplica.
+        :param _builtins.int min_replica: (Updatable) Minimum number of replicas to keep running. Must be less than or equal to maxReplica.
+        :param _builtins.str scaling_type: (Updatable) Scaling type for application.
+        :param _builtins.int target_concurrency_threshold: (Updatable) Number of simultaneous requests that can be processed by each replica.
+        :param _builtins.int target_cpu_threshold: (Updatable) Scale up if average CPU utilization exceeds this threshold.
+        :param _builtins.int target_memory_threshold: (Updatable) Scale up if average memory utilization exceeds this threshold.
+        :param _builtins.int target_rps_threshold: (Updatable) Requests-per-second per replica of an application.
+        """
+        if max_replica is not None:
+            pulumi.set(__self__, "max_replica", max_replica)
+        if min_replica is not None:
+            pulumi.set(__self__, "min_replica", min_replica)
+        if scaling_type is not None:
+            pulumi.set(__self__, "scaling_type", scaling_type)
+        if target_concurrency_threshold is not None:
+            pulumi.set(__self__, "target_concurrency_threshold", target_concurrency_threshold)
+        if target_cpu_threshold is not None:
+            pulumi.set(__self__, "target_cpu_threshold", target_cpu_threshold)
+        if target_memory_threshold is not None:
+            pulumi.set(__self__, "target_memory_threshold", target_memory_threshold)
+        if target_rps_threshold is not None:
+            pulumi.set(__self__, "target_rps_threshold", target_rps_threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="maxReplica")
+    def max_replica(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) Maximum number of replicas allowed. Must be greater than or equal to minReplica.
+        """
+        return pulumi.get(self, "max_replica")
+
+    @_builtins.property
+    @pulumi.getter(name="minReplica")
+    def min_replica(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) Minimum number of replicas to keep running. Must be less than or equal to maxReplica.
+        """
+        return pulumi.get(self, "min_replica")
+
+    @_builtins.property
+    @pulumi.getter(name="scalingType")
+    def scaling_type(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Scaling type for application.
+        """
+        return pulumi.get(self, "scaling_type")
+
+    @_builtins.property
+    @pulumi.getter(name="targetConcurrencyThreshold")
+    def target_concurrency_threshold(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) Number of simultaneous requests that can be processed by each replica.
+        """
+        return pulumi.get(self, "target_concurrency_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="targetCpuThreshold")
+    def target_cpu_threshold(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) Scale up if average CPU utilization exceeds this threshold.
+        """
+        return pulumi.get(self, "target_cpu_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="targetMemoryThreshold")
+    def target_memory_threshold(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) Scale up if average memory utilization exceeds this threshold.
+        """
+        return pulumi.get(self, "target_memory_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="targetRpsThreshold")
+    def target_rps_threshold(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) Requests-per-second per replica of an application.
+        """
+        return pulumi.get(self, "target_rps_threshold")
+
+
+@pulumi.output_type
+class DifStackEnterpriseaiApplicationStorageConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "environmentVariableKey":
+            suggest = "environment_variable_key"
+        elif key == "storageId":
+            suggest = "storage_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackEnterpriseaiApplicationStorageConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackEnterpriseaiApplicationStorageConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackEnterpriseaiApplicationStorageConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 environment_variable_key: _builtins.str,
+                 storage_id: _builtins.str):
+        """
+        :param _builtins.str environment_variable_key: (Updatable) The key of environment variable to store the database connection.
+        :param _builtins.str storage_id: (Updatable) The OCID of ApplicationStorage.
+        """
+        pulumi.set(__self__, "environment_variable_key", environment_variable_key)
+        pulumi.set(__self__, "storage_id", storage_id)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentVariableKey")
+    def environment_variable_key(self) -> _builtins.str:
+        """
+        (Updatable) The key of environment variable to store the database connection.
+        """
+        return pulumi.get(self, "environment_variable_key")
+
+    @_builtins.property
+    @pulumi.getter(name="storageId")
+    def storage_id(self) -> _builtins.str:
+        """
+        (Updatable) The OCID of ApplicationStorage.
+        """
+        return pulumi.get(self, "storage_id")
+
+
+@pulumi.output_type
+class DifStackEnterpriseaiArtifactApplication(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "containerUri":
+            suggest = "container_uri"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackEnterpriseaiArtifactApplication. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackEnterpriseaiArtifactApplication.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackEnterpriseaiArtifactApplication.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 container_uri: _builtins.str,
+                 tag: _builtins.str):
+        """
+        :param _builtins.str container_uri: container uri.
+        :param _builtins.str tag: tag.
+        """
+        pulumi.set(__self__, "container_uri", container_uri)
+        pulumi.set(__self__, "tag", tag)
+
+    @_builtins.property
+    @pulumi.getter(name="containerUri")
+    def container_uri(self) -> _builtins.str:
+        """
+        container uri.
+        """
+        return pulumi.get(self, "container_uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def tag(self) -> _builtins.str:
+        """
+        tag.
+        """
+        return pulumi.get(self, "tag")
+
+
+@pulumi.output_type
+class DifStackEnterpriseaiPrivateEndpoint(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dnsPrefix":
+            suggest = "dns_prefix"
+        elif key == "subnetId":
+            suggest = "subnet_id"
+        elif key == "isAllowOnDemand":
+            suggest = "is_allow_on_demand"
+        elif key == "nsgIds":
+            suggest = "nsg_ids"
+        elif key == "resourceType":
+            suggest = "resource_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackEnterpriseaiPrivateEndpoint. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackEnterpriseaiPrivateEndpoint.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackEnterpriseaiPrivateEndpoint.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 dns_prefix: _builtins.str,
+                 subnet_id: _builtins.str,
+                 is_allow_on_demand: Optional[_builtins.bool] = None,
+                 nsg_ids: Optional[Sequence[_builtins.str]] = None,
+                 resource_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str dns_prefix: (Updatable) DNS Prefix of the private endpoint FQDN.
+        :param _builtins.str subnet_id: OCID of the customer's subnet where the private endpoint VNIC resides. Immutable after the private endpoint exists.
+        :param _builtins.bool is_allow_on_demand: (Updatable) Flag that allows access to on-demand models using this private endpoint.
+        :param Sequence[_builtins.str] nsg_ids: (Updatable) A list of the OCIDs of the network security groups (NSGs) to add the private endpoint's VNIC to.
+        :param _builtins.str resource_type: The resource type for the Generative AI private endpoint. Immutable after the private endpoint exists.
+        """
+        pulumi.set(__self__, "dns_prefix", dns_prefix)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        if is_allow_on_demand is not None:
+            pulumi.set(__self__, "is_allow_on_demand", is_allow_on_demand)
+        if nsg_ids is not None:
+            pulumi.set(__self__, "nsg_ids", nsg_ids)
+        if resource_type is not None:
+            pulumi.set(__self__, "resource_type", resource_type)
+
+    @_builtins.property
+    @pulumi.getter(name="dnsPrefix")
+    def dns_prefix(self) -> _builtins.str:
+        """
+        (Updatable) DNS Prefix of the private endpoint FQDN.
+        """
+        return pulumi.get(self, "dns_prefix")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the customer's subnet where the private endpoint VNIC resides. Immutable after the private endpoint exists.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="isAllowOnDemand")
+    def is_allow_on_demand(self) -> Optional[_builtins.bool]:
+        """
+        (Updatable) Flag that allows access to on-demand models using this private endpoint.
+        """
+        return pulumi.get(self, "is_allow_on_demand")
+
+    @_builtins.property
+    @pulumi.getter(name="nsgIds")
+    def nsg_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) A list of the OCIDs of the network security groups (NSGs) to add the private endpoint's VNIC to.
+        """
+        return pulumi.get(self, "nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> Optional[_builtins.str]:
+        """
+        The resource type for the Generative AI private endpoint. Immutable after the private endpoint exists.
+        """
+        return pulumi.get(self, "resource_type")
+
+
+@pulumi.output_type
+class DifStackEnterpriseaiProject(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "conversationConfig":
+            suggest = "conversation_config"
+        elif key == "longTermMemoryConfig":
+            suggest = "long_term_memory_config"
+        elif key == "shortTermMemoryOptimizationConfig":
+            suggest = "short_term_memory_optimization_config"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackEnterpriseaiProject. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackEnterpriseaiProject.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackEnterpriseaiProject.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 conversation_config: Optional['outputs.DifStackEnterpriseaiProjectConversationConfig'] = None,
+                 long_term_memory_config: Optional['outputs.DifStackEnterpriseaiProjectLongTermMemoryConfig'] = None,
+                 short_term_memory_optimization_config: Optional['outputs.DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfig'] = None):
+        """
+        :param 'DifStackEnterpriseaiProjectConversationConfigArgs' conversation_config: (Updatable) Holds configuration related to conversation retention
+        :param 'DifStackEnterpriseaiProjectLongTermMemoryConfigArgs' long_term_memory_config: (Updatable) Configuration settings for long-term memory behavior.
+        :param 'DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfigArgs' short_term_memory_optimization_config: (Updatable) Configuration settings for short-term memory optimization.
+        """
+        if conversation_config is not None:
+            pulumi.set(__self__, "conversation_config", conversation_config)
+        if long_term_memory_config is not None:
+            pulumi.set(__self__, "long_term_memory_config", long_term_memory_config)
+        if short_term_memory_optimization_config is not None:
+            pulumi.set(__self__, "short_term_memory_optimization_config", short_term_memory_optimization_config)
+
+    @_builtins.property
+    @pulumi.getter(name="conversationConfig")
+    def conversation_config(self) -> Optional['outputs.DifStackEnterpriseaiProjectConversationConfig']:
+        """
+        (Updatable) Holds configuration related to conversation retention
+        """
+        return pulumi.get(self, "conversation_config")
+
+    @_builtins.property
+    @pulumi.getter(name="longTermMemoryConfig")
+    def long_term_memory_config(self) -> Optional['outputs.DifStackEnterpriseaiProjectLongTermMemoryConfig']:
+        """
+        (Updatable) Configuration settings for long-term memory behavior.
+        """
+        return pulumi.get(self, "long_term_memory_config")
+
+    @_builtins.property
+    @pulumi.getter(name="shortTermMemoryOptimizationConfig")
+    def short_term_memory_optimization_config(self) -> Optional['outputs.DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfig']:
+        """
+        (Updatable) Configuration settings for short-term memory optimization.
+        """
+        return pulumi.get(self, "short_term_memory_optimization_config")
+
+
+@pulumi.output_type
+class DifStackEnterpriseaiProjectConversationConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "conversationsRetentionInHours":
+            suggest = "conversations_retention_in_hours"
+        elif key == "responsesRetentionInHours":
+            suggest = "responses_retention_in_hours"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackEnterpriseaiProjectConversationConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackEnterpriseaiProjectConversationConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackEnterpriseaiProjectConversationConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 conversations_retention_in_hours: Optional[_builtins.int] = None,
+                 responses_retention_in_hours: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int conversations_retention_in_hours: (Updatable) Retention period (in hours) for conversations.
+        :param _builtins.int responses_retention_in_hours: (Updatable) Retention period (in hours) for responses.
+        """
+        if conversations_retention_in_hours is not None:
+            pulumi.set(__self__, "conversations_retention_in_hours", conversations_retention_in_hours)
+        if responses_retention_in_hours is not None:
+            pulumi.set(__self__, "responses_retention_in_hours", responses_retention_in_hours)
+
+    @_builtins.property
+    @pulumi.getter(name="conversationsRetentionInHours")
+    def conversations_retention_in_hours(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) Retention period (in hours) for conversations.
+        """
+        return pulumi.get(self, "conversations_retention_in_hours")
+
+    @_builtins.property
+    @pulumi.getter(name="responsesRetentionInHours")
+    def responses_retention_in_hours(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) Retention period (in hours) for responses.
+        """
+        return pulumi.get(self, "responses_retention_in_hours")
+
+
+@pulumi.output_type
+class DifStackEnterpriseaiProjectLongTermMemoryConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "embeddingModelId":
+            suggest = "embedding_model_id"
+        elif key == "extractionModelId":
+            suggest = "extraction_model_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackEnterpriseaiProjectLongTermMemoryConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackEnterpriseaiProjectLongTermMemoryConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackEnterpriseaiProjectLongTermMemoryConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 embedding_model_id: _builtins.str,
+                 extraction_model_id: _builtins.str):
+        """
+        :param _builtins.str embedding_model_id: (Updatable) Identifier for the embedding model to use for long-term memory behavior.
+        :param _builtins.str extraction_model_id: (Updatable) Identifier for the extraction model to use for long-term memory behavior.
+        """
+        pulumi.set(__self__, "embedding_model_id", embedding_model_id)
+        pulumi.set(__self__, "extraction_model_id", extraction_model_id)
+
+    @_builtins.property
+    @pulumi.getter(name="embeddingModelId")
+    def embedding_model_id(self) -> _builtins.str:
+        """
+        (Updatable) Identifier for the embedding model to use for long-term memory behavior.
+        """
+        return pulumi.get(self, "embedding_model_id")
+
+    @_builtins.property
+    @pulumi.getter(name="extractionModelId")
+    def extraction_model_id(self) -> _builtins.str:
+        """
+        (Updatable) Identifier for the extraction model to use for long-term memory behavior.
+        """
+        return pulumi.get(self, "extraction_model_id")
+
+
+@pulumi.output_type
+class DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "condenserConfigModelId":
+            suggest = "condenser_config_model_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackEnterpriseaiProjectShortTermMemoryOptimizationConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 condenser_config_model_id: _builtins.str):
+        """
+        :param _builtins.str condenser_config_model_id: (Updatable) Identifier for the condenser model.
+        """
+        pulumi.set(__self__, "condenser_config_model_id", condenser_config_model_id)
+
+    @_builtins.property
+    @pulumi.getter(name="condenserConfigModelId")
+    def condenser_config_model_id(self) -> _builtins.str:
+        """
+        (Updatable) Identifier for the condenser model.
+        """
+        return pulumi.get(self, "condenser_config_model_id")
+
+
+@pulumi.output_type
+class DifStackEnterpriseaiVectorStore(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dataSourceType":
+            suggest = "data_source_type"
+        elif key == "enrichmentConnectionId":
+            suggest = "enrichment_connection_id"
+        elif key == "queryingConnectionId":
+            suggest = "querying_connection_id"
+        elif key == "refreshSchedule":
+            suggest = "refresh_schedule"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackEnterpriseaiVectorStore. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackEnterpriseaiVectorStore.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackEnterpriseaiVectorStore.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 data_source_type: _builtins.str,
+                 enrichment_connection_id: Optional[_builtins.str] = None,
+                 querying_connection_id: Optional[_builtins.str] = None,
+                 refresh_schedule: Optional[_builtins.str] = None,
+                 schemas: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str data_source_type: (Updatable) Defines the data source that the semantic model connects to.
+        :param _builtins.str enrichment_connection_id: (Updatable) Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        :param _builtins.str querying_connection_id: (Updatable) Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        :param _builtins.str refresh_schedule: (Updatable) Optional when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        :param Sequence[_builtins.str] schemas: (Updatable) Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        """
+        pulumi.set(__self__, "data_source_type", data_source_type)
+        if enrichment_connection_id is not None:
+            pulumi.set(__self__, "enrichment_connection_id", enrichment_connection_id)
+        if querying_connection_id is not None:
+            pulumi.set(__self__, "querying_connection_id", querying_connection_id)
+        if refresh_schedule is not None:
+            pulumi.set(__self__, "refresh_schedule", refresh_schedule)
+        if schemas is not None:
+            pulumi.set(__self__, "schemas", schemas)
+
+    @_builtins.property
+    @pulumi.getter(name="dataSourceType")
+    def data_source_type(self) -> _builtins.str:
+        """
+        (Updatable) Defines the data source that the semantic model connects to.
+        """
+        return pulumi.get(self, "data_source_type")
+
+    @_builtins.property
+    @pulumi.getter(name="enrichmentConnectionId")
+    def enrichment_connection_id(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        """
+        return pulumi.get(self, "enrichment_connection_id")
+
+    @_builtins.property
+    @pulumi.getter(name="queryingConnectionId")
+    def querying_connection_id(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        """
+        return pulumi.get(self, "querying_connection_id")
+
+    @_builtins.property
+    @pulumi.getter(name="refreshSchedule")
+    def refresh_schedule(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Optional when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        """
+        return pulumi.get(self, "refresh_schedule")
+
+    @_builtins.property
+    @pulumi.getter
+    def schemas(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        """
+        return pulumi.get(self, "schemas")
+
+
+@pulumi.output_type
 class DifStackGenai(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -5247,6 +8326,8 @@ class DifStackGgc(dict):
             suggest = "subnet_id"
         elif key == "artifactObjectStoragePath":
             suggest = "artifact_object_storage_path"
+        elif key == "deploymentType":
+            suggest = "deployment_type"
         elif key == "oggVersion":
             suggest = "ogg_version"
         elif key == "publicSubnetId":
@@ -5270,6 +8351,7 @@ class DifStackGgc(dict):
                  subnet_id: _builtins.str,
                  artifact_object_storage_path: Optional[_builtins.str] = None,
                  connections: Optional[Sequence['outputs.DifStackGgcConnection']] = None,
+                 deployment_type: Optional[_builtins.str] = None,
                  ogg_version: Optional[_builtins.str] = None,
                  public_subnet_id: Optional[_builtins.str] = None,
                  sources: Optional[Sequence['outputs.DifStackGgcSource']] = None,
@@ -5281,11 +8363,12 @@ class DifStackGgc(dict):
         :param _builtins.str password_secret_id: The OCID of the Secret where the deployment password is stored.
         :param _builtins.str subnet_id: The OCID of the subnet of the GGCS deployment's private endpoint.
         :param Sequence['DifStackGgcConnectionArgs'] connections: (Updatable) Connection details to be associated with the Goldengate deployment.
+        :param _builtins.str deployment_type: The type of GGCS Deployment.
         :param _builtins.str ogg_version: Version of OGG.
         :param _builtins.str public_subnet_id: (Updatable) The OCID of a public subnet in the customer tenancy. Can be provided only for public GGCS deployments.
         :param Sequence['DifStackGgcSourceArgs'] sources: Source Detail to configure existing or new datasource.
         :param Sequence['DifStackGgcTargetArgs'] targets: Target Detail to configure existing or new datasource.
-        :param Sequence['DifStackGgcUserArgs'] users: Ggcs user details to be created or updated.
+        :param Sequence['DifStackGgcUserArgs'] users: Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
         """
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "ocpu", ocpu)
@@ -5295,6 +8378,8 @@ class DifStackGgc(dict):
             pulumi.set(__self__, "artifact_object_storage_path", artifact_object_storage_path)
         if connections is not None:
             pulumi.set(__self__, "connections", connections)
+        if deployment_type is not None:
+            pulumi.set(__self__, "deployment_type", deployment_type)
         if ogg_version is not None:
             pulumi.set(__self__, "ogg_version", ogg_version)
         if public_subnet_id is not None:
@@ -5352,6 +8437,14 @@ class DifStackGgc(dict):
         return pulumi.get(self, "connections")
 
     @_builtins.property
+    @pulumi.getter(name="deploymentType")
+    def deployment_type(self) -> Optional[_builtins.str]:
+        """
+        The type of GGCS Deployment.
+        """
+        return pulumi.get(self, "deployment_type")
+
+    @_builtins.property
     @pulumi.getter(name="oggVersion")
     def ogg_version(self) -> Optional[_builtins.str]:
         """
@@ -5387,7 +8480,7 @@ class DifStackGgc(dict):
     @pulumi.getter
     def users(self) -> Optional[Sequence['outputs.DifStackGgcUser']]:
         """
-        Ggcs user details to be created or updated.
+        Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
         """
         return pulumi.get(self, "users")
 
@@ -5549,7 +8642,6 @@ class DifStackGgcSource(dict):
                  target_connection_name: Optional[_builtins.str] = None,
                  target_uri: Optional[_builtins.str] = None):
         """
-        :param _builtins.str action: Action to be done over the user. Allowed values are "CREATE" or "UPDATE".
         :param _builtins.bool should_start_source_operations: Boolean value that determines source operations should start or not.
         :param _builtins.str source_id: Ggcs source artifact id.
         :param _builtins.str target_connection_name: Name of assigned connection for the source.
@@ -5566,9 +8658,6 @@ class DifStackGgcSource(dict):
     @_builtins.property
     @pulumi.getter
     def action(self) -> _builtins.str:
-        """
-        Action to be done over the user. Allowed values are "CREATE" or "UPDATE".
-        """
         return pulumi.get(self, "action")
 
     @_builtins.property
@@ -5636,7 +8725,6 @@ class DifStackGgcTarget(dict):
                  source_connection_name: Optional[_builtins.str] = None,
                  source_uri: Optional[_builtins.str] = None):
         """
-        :param _builtins.str action: Action to be done over the user. Allowed values are "CREATE" or "UPDATE".
         :param _builtins.bool should_start_target_operations: Boolean value that determines target operations should start or not.
         :param _builtins.str target_id: GGCS target artifact id.
         :param _builtins.str source_connection_name: Name of assigned connection for the target.
@@ -5653,9 +8741,6 @@ class DifStackGgcTarget(dict):
     @_builtins.property
     @pulumi.getter
     def action(self) -> _builtins.str:
-        """
-        Action to be done over the user. Allowed values are "CREATE" or "UPDATE".
-        """
         return pulumi.get(self, "action")
 
     @_builtins.property
@@ -5720,7 +8805,7 @@ class DifStackGgcUser(dict):
                  user_name: _builtins.str,
                  user_type: _builtins.str):
         """
-        :param _builtins.str action: Action to be done over the user. Allowed values are "CREATE" or "UPDATE".
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "secret_id", secret_id)
@@ -5730,14 +8815,14 @@ class DifStackGgcUser(dict):
     @_builtins.property
     @pulumi.getter
     def action(self) -> _builtins.str:
-        """
-        Action to be done over the user. Allowed values are "CREATE" or "UPDATE".
-        """
         return pulumi.get(self, "action")
 
     @_builtins.property
     @pulumi.getter(name="secretId")
     def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         return pulumi.get(self, "secret_id")
 
     @_builtins.property
@@ -5749,6 +8834,196 @@ class DifStackGgcUser(dict):
     @pulumi.getter(name="userType")
     def user_type(self) -> _builtins.str:
         return pulumi.get(self, "user_type")
+
+
+@pulumi.output_type
+class DifStackManagedkafka(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "accessSubnets":
+            suggest = "access_subnets"
+        elif key == "brokerShape":
+            suggest = "broker_shape"
+        elif key == "coordinationType":
+            suggest = "coordination_type"
+        elif key == "instanceId":
+            suggest = "instance_id"
+        elif key == "kafkaVersion":
+            suggest = "kafka_version"
+        elif key == "superUserSecretId":
+            suggest = "super_user_secret_id"
+        elif key == "artifactObjectStoragePath":
+            suggest = "artifact_object_storage_path"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackManagedkafka. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackManagedkafka.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackManagedkafka.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 access_subnets: Sequence[_builtins.str],
+                 broker_shape: 'outputs.DifStackManagedkafkaBrokerShape',
+                 coordination_type: _builtins.str,
+                 instance_id: _builtins.str,
+                 kafka_version: _builtins.str,
+                 super_user_secret_id: _builtins.str,
+                 artifact_object_storage_path: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] access_subnets: (Updatable) Subnets where broker/coordinator VNICs will be created.
+        :param 'DifStackManagedkafkaBrokerShapeArgs' broker_shape: (Updatable) Broker shape definition for a Kafka cluster.
+        :param _builtins.str coordination_type: (Updatable) The Kafka metadata management mode (coordinationType).
+        :param _builtins.str instance_id: Identifier for the Kafka cluster to be provisioned. Should be alphanumeric, ≤20 characters, unique per stack. Keep this identifier unchanged for an existing instance.
+        :param _builtins.str kafka_version: Kafka version for the cluster.
+        :param _builtins.str super_user_secret_id: (Updatable) OCID of the secret where the generated superuser password will be stored.
+        :param _builtins.str artifact_object_storage_path: Object Storage ZIP path containing Kafka artifact definitions.
+        """
+        pulumi.set(__self__, "access_subnets", access_subnets)
+        pulumi.set(__self__, "broker_shape", broker_shape)
+        pulumi.set(__self__, "coordination_type", coordination_type)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "kafka_version", kafka_version)
+        pulumi.set(__self__, "super_user_secret_id", super_user_secret_id)
+        if artifact_object_storage_path is not None:
+            pulumi.set(__self__, "artifact_object_storage_path", artifact_object_storage_path)
+
+    @_builtins.property
+    @pulumi.getter(name="accessSubnets")
+    def access_subnets(self) -> Sequence[_builtins.str]:
+        """
+        (Updatable) Subnets where broker/coordinator VNICs will be created.
+        """
+        return pulumi.get(self, "access_subnets")
+
+    @_builtins.property
+    @pulumi.getter(name="brokerShape")
+    def broker_shape(self) -> 'outputs.DifStackManagedkafkaBrokerShape':
+        """
+        (Updatable) Broker shape definition for a Kafka cluster.
+        """
+        return pulumi.get(self, "broker_shape")
+
+    @_builtins.property
+    @pulumi.getter(name="coordinationType")
+    def coordination_type(self) -> _builtins.str:
+        """
+        (Updatable) The Kafka metadata management mode (coordinationType).
+        """
+        return pulumi.get(self, "coordination_type")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Identifier for the Kafka cluster to be provisioned. Should be alphanumeric, ≤20 characters, unique per stack. Keep this identifier unchanged for an existing instance.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="kafkaVersion")
+    def kafka_version(self) -> _builtins.str:
+        """
+        Kafka version for the cluster.
+        """
+        return pulumi.get(self, "kafka_version")
+
+    @_builtins.property
+    @pulumi.getter(name="superUserSecretId")
+    def super_user_secret_id(self) -> _builtins.str:
+        """
+        (Updatable) OCID of the secret where the generated superuser password will be stored.
+        """
+        return pulumi.get(self, "super_user_secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="artifactObjectStoragePath")
+    def artifact_object_storage_path(self) -> Optional[_builtins.str]:
+        """
+        Object Storage ZIP path containing Kafka artifact definitions.
+        """
+        return pulumi.get(self, "artifact_object_storage_path")
+
+
+@pulumi.output_type
+class DifStackManagedkafkaBrokerShape(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nodeCount":
+            suggest = "node_count"
+        elif key == "ocpuCount":
+            suggest = "ocpu_count"
+        elif key == "nodeShape":
+            suggest = "node_shape"
+        elif key == "storageSizeInGbs":
+            suggest = "storage_size_in_gbs"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackManagedkafkaBrokerShape. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackManagedkafkaBrokerShape.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackManagedkafkaBrokerShape.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 node_count: _builtins.int,
+                 ocpu_count: _builtins.int,
+                 node_shape: Optional[_builtins.str] = None,
+                 storage_size_in_gbs: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int node_count: (Updatable) Number of Kafka broker nodes.
+        :param _builtins.int ocpu_count: (Updatable) Number of OCPUs per node.
+        :param _builtins.str node_shape: (Updatable) Node(VM) Shape for the Kafka Cluster.
+        :param _builtins.int storage_size_in_gbs: (Updatable) Storage size per node (in GB). Optional; default is 50.
+        """
+        pulumi.set(__self__, "node_count", node_count)
+        pulumi.set(__self__, "ocpu_count", ocpu_count)
+        if node_shape is not None:
+            pulumi.set(__self__, "node_shape", node_shape)
+        if storage_size_in_gbs is not None:
+            pulumi.set(__self__, "storage_size_in_gbs", storage_size_in_gbs)
+
+    @_builtins.property
+    @pulumi.getter(name="nodeCount")
+    def node_count(self) -> _builtins.int:
+        """
+        (Updatable) Number of Kafka broker nodes.
+        """
+        return pulumi.get(self, "node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="ocpuCount")
+    def ocpu_count(self) -> _builtins.int:
+        """
+        (Updatable) Number of OCPUs per node.
+        """
+        return pulumi.get(self, "ocpu_count")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeShape")
+    def node_shape(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Node(VM) Shape for the Kafka Cluster.
+        """
+        return pulumi.get(self, "node_shape")
+
+    @_builtins.property
+    @pulumi.getter(name="storageSizeInGbs")
+    def storage_size_in_gbs(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) Storage size per node (in GB). Optional; default is 50.
+        """
+        return pulumi.get(self, "storage_size_in_gbs")
 
 
 @pulumi.output_type
@@ -5764,6 +9039,8 @@ class DifStackObjectstorage(dict):
             suggest = "storage_tier"
         elif key == "autoTiering":
             suggest = "auto_tiering"
+        elif key == "externalDataLake":
+            suggest = "external_data_lake"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in DifStackObjectstorage. Access the value via the '{suggest}' property getter instead.")
@@ -5780,18 +9057,22 @@ class DifStackObjectstorage(dict):
                  instance_id: _builtins.str,
                  object_versioning: _builtins.str,
                  storage_tier: _builtins.str,
-                 auto_tiering: Optional[_builtins.str] = None):
+                 auto_tiering: Optional[_builtins.str] = None,
+                 external_data_lake: Optional['outputs.DifStackObjectstorageExternalDataLake'] = None):
         """
         :param _builtins.str instance_id: (Updatable) Id for Object Storage instance to be provisioned.
         :param _builtins.str object_versioning: (Updatable) Mentions whether the object versioning to be enabled or not,Allowed values are "ENABLED" / "DISABLED"/"SUSPENDED"
         :param _builtins.str storage_tier: Mentions which storage tier to use for the bucket,Allowed values are "STANDARD" / "ARCHIVE"
         :param _builtins.str auto_tiering: (Updatable) It sets the auto-tiering status on the bucket.Allowed values are "DISABLED" / "INFREQUENTACCESS"
+        :param 'DifStackObjectstorageExternalDataLakeArgs' external_data_lake: Details of the bring your own object-storage bucket.
         """
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "object_versioning", object_versioning)
         pulumi.set(__self__, "storage_tier", storage_tier)
         if auto_tiering is not None:
             pulumi.set(__self__, "auto_tiering", auto_tiering)
+        if external_data_lake is not None:
+            pulumi.set(__self__, "external_data_lake", external_data_lake)
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
@@ -5825,22 +9106,80 @@ class DifStackObjectstorage(dict):
         """
         return pulumi.get(self, "auto_tiering")
 
+    @_builtins.property
+    @pulumi.getter(name="externalDataLake")
+    def external_data_lake(self) -> Optional['outputs.DifStackObjectstorageExternalDataLake']:
+        """
+        Details of the bring your own object-storage bucket.
+        """
+        return pulumi.get(self, "external_data_lake")
+
+
+@pulumi.output_type
+class DifStackObjectstorageExternalDataLake(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "bucketId":
+            suggest = "bucket_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackObjectstorageExternalDataLake. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackObjectstorageExternalDataLake.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackObjectstorageExternalDataLake.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bucket: _builtins.str,
+                 bucket_id: _builtins.str):
+        """
+        :param _builtins.str bucket: Name of the bring your own object-storage bucket.
+        :param _builtins.str bucket_id: OCID of the bring your own object-storage bucket.
+        """
+        pulumi.set(__self__, "bucket", bucket)
+        pulumi.set(__self__, "bucket_id", bucket_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> _builtins.str:
+        """
+        Name of the bring your own object-storage bucket.
+        """
+        return pulumi.get(self, "bucket")
+
+    @_builtins.property
+    @pulumi.getter(name="bucketId")
+    def bucket_id(self) -> _builtins.str:
+        """
+        OCID of the bring your own object-storage bucket.
+        """
+        return pulumi.get(self, "bucket_id")
+
 
 @pulumi.output_type
 class DifStackOke(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "clusterId":
-            suggest = "cluster_id"
-        elif key == "instanceId":
+        if key == "instanceId":
             suggest = "instance_id"
         elif key == "namespaceName":
             suggest = "namespace_name"
+        elif key == "clusterId":
+            suggest = "cluster_id"
         elif key == "componentValueOverrides":
             suggest = "component_value_overrides"
+        elif key == "helmChartDetails":
+            suggest = "helm_chart_details"
         elif key == "manifestObjectStoragePath":
             suggest = "manifest_object_storage_path"
+        elif key == "newOkeDetails":
+            suggest = "new_oke_details"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in DifStackOke. Access the value via the '{suggest}' property getter instead.")
@@ -5854,37 +9193,42 @@ class DifStackOke(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 cluster_id: _builtins.str,
                  instance_id: _builtins.str,
                  namespace_name: _builtins.str,
+                 action: Optional[_builtins.str] = None,
+                 cluster_id: Optional[_builtins.str] = None,
                  component_value_overrides: Optional[Sequence['outputs.DifStackOkeComponentValueOverride']] = None,
+                 helm_chart_details: Optional[Sequence['outputs.DifStackOkeHelmChartDetail']] = None,
                  manifest_object_storage_path: Optional[_builtins.str] = None,
+                 new_oke_details: Optional['outputs.DifStackOkeNewOkeDetails'] = None,
                  secrets: Optional[Sequence['outputs.DifStackOkeSecret']] = None):
         """
-        :param _builtins.str cluster_id: OCID of existing OKE cluster.
         :param _builtins.str instance_id: Unique identifier for an oke instance.
         :param _builtins.str namespace_name: Kubernetes namespace-name of OKE cluster.
+        :param _builtins.str action: Helm deployment action (`CREATE` or `DELETE`). Required when `helm_chart_details` is provided; omit both for a non-Helm deployment.
+        :param _builtins.str cluster_id: OCID of existing OKE cluster. Required when new_oke_details is not provided.
         :param Sequence['DifStackOkeComponentValueOverrideArgs'] component_value_overrides: Component overrides for stack specific parameters applied during artifact template rendering.
+        :param Sequence['DifStackOkeHelmChartDetailArgs'] helm_chart_details: Independent Helm releases. Required when `action` is provided. Release names must be unique.
         :param _builtins.str manifest_object_storage_path: Object storage path for the deployment manifest.
+        :param 'DifStackOkeNewOkeDetailsArgs' new_oke_details: (Updatable) Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
         :param Sequence['DifStackOkeSecretArgs'] secrets: List of kubernetes secrets to create or update in the namespace-name of the target cluster. Each entry source secret values from OCI vault.
         """
-        pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "namespace_name", namespace_name)
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if cluster_id is not None:
+            pulumi.set(__self__, "cluster_id", cluster_id)
         if component_value_overrides is not None:
             pulumi.set(__self__, "component_value_overrides", component_value_overrides)
+        if helm_chart_details is not None:
+            pulumi.set(__self__, "helm_chart_details", helm_chart_details)
         if manifest_object_storage_path is not None:
             pulumi.set(__self__, "manifest_object_storage_path", manifest_object_storage_path)
+        if new_oke_details is not None:
+            pulumi.set(__self__, "new_oke_details", new_oke_details)
         if secrets is not None:
             pulumi.set(__self__, "secrets", secrets)
-
-    @_builtins.property
-    @pulumi.getter(name="clusterId")
-    def cluster_id(self) -> _builtins.str:
-        """
-        OCID of existing OKE cluster.
-        """
-        return pulumi.get(self, "cluster_id")
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
@@ -5903,6 +9247,22 @@ class DifStackOke(dict):
         return pulumi.get(self, "namespace_name")
 
     @_builtins.property
+    @pulumi.getter
+    def action(self) -> Optional[_builtins.str]:
+        """
+        Helm deployment action (`CREATE` or `DELETE`). Required when `helm_chart_details` is provided; omit both for a non-Helm deployment.
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterId")
+    def cluster_id(self) -> Optional[_builtins.str]:
+        """
+        OCID of existing OKE cluster. Required when new_oke_details is not provided.
+        """
+        return pulumi.get(self, "cluster_id")
+
+    @_builtins.property
     @pulumi.getter(name="componentValueOverrides")
     def component_value_overrides(self) -> Optional[Sequence['outputs.DifStackOkeComponentValueOverride']]:
         """
@@ -5911,12 +9271,28 @@ class DifStackOke(dict):
         return pulumi.get(self, "component_value_overrides")
 
     @_builtins.property
+    @pulumi.getter(name="helmChartDetails")
+    def helm_chart_details(self) -> Optional[Sequence['outputs.DifStackOkeHelmChartDetail']]:
+        """
+        Independent Helm releases. Required when `action` is provided. Release names must be unique.
+        """
+        return pulumi.get(self, "helm_chart_details")
+
+    @_builtins.property
     @pulumi.getter(name="manifestObjectStoragePath")
     def manifest_object_storage_path(self) -> Optional[_builtins.str]:
         """
         Object storage path for the deployment manifest.
         """
         return pulumi.get(self, "manifest_object_storage_path")
+
+    @_builtins.property
+    @pulumi.getter(name="newOkeDetails")
+    def new_oke_details(self) -> Optional['outputs.DifStackOkeNewOkeDetails']:
+        """
+        (Updatable) Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+        """
+        return pulumi.get(self, "new_oke_details")
 
     @_builtins.property
     @pulumi.getter
@@ -5977,6 +9353,641 @@ class DifStackOkeComponentValueOverride(dict):
         Example: `{"WORKER_THREADS": "8"}`
         """
         return pulumi.get(self, "value_overrides")
+
+
+@pulumi.output_type
+class DifStackOkeHelmChartDetail(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "releaseName":
+            suggest = "release_name"
+        elif key == "imageUrl":
+            suggest = "image_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackOkeHelmChartDetail. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackOkeHelmChartDetail.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackOkeHelmChartDetail.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 release_name: _builtins.str,
+                 image_url: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str release_name: Helm release name; matches `component_value_overrides.component_name` when overrides are used.
+        :param _builtins.str image_url: Version-pinned OCI Registry chart reference. Required for `CREATE`, for example `oci://phx.ocir.io/namespace/repository/chart:1.0.0`.
+        """
+        pulumi.set(__self__, "release_name", release_name)
+        if image_url is not None:
+            pulumi.set(__self__, "image_url", image_url)
+
+    @_builtins.property
+    @pulumi.getter(name="releaseName")
+    def release_name(self) -> _builtins.str:
+        """
+        Helm release name; matches `component_value_overrides.component_name` when overrides are used.
+        """
+        return pulumi.get(self, "release_name")
+
+    @_builtins.property
+    @pulumi.getter(name="imageUrl")
+    def image_url(self) -> Optional[_builtins.str]:
+        """
+        Version-pinned OCI Registry chart reference. Required for `CREATE`, for example `oci://phx.ocir.io/namespace/repository/chart:1.0.0`.
+        """
+        return pulumi.get(self, "image_url")
+
+
+@pulumi.output_type
+class DifStackOkeNewOkeDetails(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "kubernetesVersion":
+            suggest = "kubernetes_version"
+        elif key == "vcnId":
+            suggest = "vcn_id"
+        elif key == "cniType":
+            suggest = "cni_type"
+        elif key == "endpointNsgIds":
+            suggest = "endpoint_nsg_ids"
+        elif key == "endpointSubnetId":
+            suggest = "endpoint_subnet_id"
+        elif key == "ipFamilies":
+            suggest = "ip_families"
+        elif key == "isEndpointPublicIpEnabled":
+            suggest = "is_endpoint_public_ip_enabled"
+        elif key == "nodePools":
+            suggest = "node_pools"
+        elif key == "podsCidr":
+            suggest = "pods_cidr"
+        elif key == "serviceLbSubnetIds":
+            suggest = "service_lb_subnet_ids"
+        elif key == "servicesCidr":
+            suggest = "services_cidr"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackOkeNewOkeDetails. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackOkeNewOkeDetails.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackOkeNewOkeDetails.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 kubernetes_version: _builtins.str,
+                 vcn_id: _builtins.str,
+                 cni_type: Optional[_builtins.str] = None,
+                 endpoint_nsg_ids: Optional[Sequence[_builtins.str]] = None,
+                 endpoint_subnet_id: Optional[_builtins.str] = None,
+                 ip_families: Optional[Sequence[_builtins.str]] = None,
+                 is_endpoint_public_ip_enabled: Optional[_builtins.bool] = None,
+                 node_pools: Optional[Sequence['outputs.DifStackOkeNewOkeDetailsNodePool']] = None,
+                 pods_cidr: Optional[_builtins.str] = None,
+                 service_lb_subnet_ids: Optional[Sequence[_builtins.str]] = None,
+                 services_cidr: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str kubernetes_version: (Updatable) Kubernetes version for the OKE cluster.
+        :param _builtins.str vcn_id: OCID of the VCN used for the OKE cluster endpoint, load balancer subnets, worker subnets, and pod subnets.
+        :param _builtins.str cni_type: CNI type for the OKE cluster.
+        :param Sequence[_builtins.str] endpoint_nsg_ids: (Updatable) NSG OCIDs to associate with the Kubernetes API endpoint.
+        :param _builtins.str endpoint_subnet_id: OCID of the subnet used for the Kubernetes API endpoint. Required when type is ENHANCED_CLUSTER.
+        :param Sequence[_builtins.str] ip_families: IP families for the OKE cluster.
+        :param _builtins.bool is_endpoint_public_ip_enabled: (Updatable) Whether a public IP should be enabled for the Kubernetes API endpoint.
+        :param Sequence['DifStackOkeNewOkeDetailsNodePoolArgs'] node_pools: (Updatable) Node pools to create for the OKE cluster.
+        :param _builtins.str pods_cidr: CIDR block used for pod IP addresses when applicable.
+        :param Sequence[_builtins.str] service_lb_subnet_ids: Subnet OCIDs used for Kubernetes service load balancers.
+        :param _builtins.str services_cidr: CIDR block used for Kubernetes service IP addresses.
+        :param _builtins.str type: OKE cluster type. If omitted, OKE service defaults may apply.
+        """
+        pulumi.set(__self__, "kubernetes_version", kubernetes_version)
+        pulumi.set(__self__, "vcn_id", vcn_id)
+        if cni_type is not None:
+            pulumi.set(__self__, "cni_type", cni_type)
+        if endpoint_nsg_ids is not None:
+            pulumi.set(__self__, "endpoint_nsg_ids", endpoint_nsg_ids)
+        if endpoint_subnet_id is not None:
+            pulumi.set(__self__, "endpoint_subnet_id", endpoint_subnet_id)
+        if ip_families is not None:
+            pulumi.set(__self__, "ip_families", ip_families)
+        if is_endpoint_public_ip_enabled is not None:
+            pulumi.set(__self__, "is_endpoint_public_ip_enabled", is_endpoint_public_ip_enabled)
+        if node_pools is not None:
+            pulumi.set(__self__, "node_pools", node_pools)
+        if pods_cidr is not None:
+            pulumi.set(__self__, "pods_cidr", pods_cidr)
+        if service_lb_subnet_ids is not None:
+            pulumi.set(__self__, "service_lb_subnet_ids", service_lb_subnet_ids)
+        if services_cidr is not None:
+            pulumi.set(__self__, "services_cidr", services_cidr)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="kubernetesVersion")
+    def kubernetes_version(self) -> _builtins.str:
+        """
+        (Updatable) Kubernetes version for the OKE cluster.
+        """
+        return pulumi.get(self, "kubernetes_version")
+
+    @_builtins.property
+    @pulumi.getter(name="vcnId")
+    def vcn_id(self) -> _builtins.str:
+        """
+        OCID of the VCN used for the OKE cluster endpoint, load balancer subnets, worker subnets, and pod subnets.
+        """
+        return pulumi.get(self, "vcn_id")
+
+    @_builtins.property
+    @pulumi.getter(name="cniType")
+    def cni_type(self) -> Optional[_builtins.str]:
+        """
+        CNI type for the OKE cluster.
+        """
+        return pulumi.get(self, "cni_type")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointNsgIds")
+    def endpoint_nsg_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) NSG OCIDs to associate with the Kubernetes API endpoint.
+        """
+        return pulumi.get(self, "endpoint_nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointSubnetId")
+    def endpoint_subnet_id(self) -> Optional[_builtins.str]:
+        """
+        OCID of the subnet used for the Kubernetes API endpoint. Required when type is ENHANCED_CLUSTER.
+        """
+        return pulumi.get(self, "endpoint_subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ipFamilies")
+    def ip_families(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        IP families for the OKE cluster.
+        """
+        return pulumi.get(self, "ip_families")
+
+    @_builtins.property
+    @pulumi.getter(name="isEndpointPublicIpEnabled")
+    def is_endpoint_public_ip_enabled(self) -> Optional[_builtins.bool]:
+        """
+        (Updatable) Whether a public IP should be enabled for the Kubernetes API endpoint.
+        """
+        return pulumi.get(self, "is_endpoint_public_ip_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="nodePools")
+    def node_pools(self) -> Optional[Sequence['outputs.DifStackOkeNewOkeDetailsNodePool']]:
+        """
+        (Updatable) Node pools to create for the OKE cluster.
+        """
+        return pulumi.get(self, "node_pools")
+
+    @_builtins.property
+    @pulumi.getter(name="podsCidr")
+    def pods_cidr(self) -> Optional[_builtins.str]:
+        """
+        CIDR block used for pod IP addresses when applicable.
+        """
+        return pulumi.get(self, "pods_cidr")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceLbSubnetIds")
+    def service_lb_subnet_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Subnet OCIDs used for Kubernetes service load balancers.
+        """
+        return pulumi.get(self, "service_lb_subnet_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="servicesCidr")
+    def services_cidr(self) -> Optional[_builtins.str]:
+        """
+        CIDR block used for Kubernetes service IP addresses.
+        """
+        return pulumi.get(self, "services_cidr")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        OKE cluster type. If omitted, OKE service defaults may apply.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class DifStackOkeNewOkeDetailsNodePool(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isVirtualNode":
+            suggest = "is_virtual_node"
+        elif key == "nodePoolName":
+            suggest = "node_pool_name"
+        elif key == "placementConfigs":
+            suggest = "placement_configs"
+        elif key == "bootVolumeSizeInGbs":
+            suggest = "boot_volume_size_in_gbs"
+        elif key == "imageId":
+            suggest = "image_id"
+        elif key == "initialVirtualNodeLabels":
+            suggest = "initial_virtual_node_labels"
+        elif key == "kubernetesVersion":
+            suggest = "kubernetes_version"
+        elif key == "maxPodsPerNode":
+            suggest = "max_pods_per_node"
+        elif key == "memoryInGbs":
+            suggest = "memory_in_gbs"
+        elif key == "nodeMetadata":
+            suggest = "node_metadata"
+        elif key == "nodeNsgIds":
+            suggest = "node_nsg_ids"
+        elif key == "nodeShape":
+            suggest = "node_shape"
+        elif key == "podNsgIds":
+            suggest = "pod_nsg_ids"
+        elif key == "podShape":
+            suggest = "pod_shape"
+        elif key == "podSubnetIds":
+            suggest = "pod_subnet_ids"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackOkeNewOkeDetailsNodePool. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackOkeNewOkeDetailsNodePool.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackOkeNewOkeDetailsNodePool.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 is_virtual_node: _builtins.bool,
+                 node_pool_name: _builtins.str,
+                 placement_configs: Sequence['outputs.DifStackOkeNewOkeDetailsNodePoolPlacementConfig'],
+                 size: _builtins.int,
+                 boot_volume_size_in_gbs: Optional[_builtins.str] = None,
+                 image_id: Optional[_builtins.str] = None,
+                 initial_virtual_node_labels: Optional[Sequence['outputs.DifStackOkeNewOkeDetailsNodePoolInitialVirtualNodeLabel']] = None,
+                 kubernetes_version: Optional[_builtins.str] = None,
+                 max_pods_per_node: Optional[_builtins.int] = None,
+                 memory_in_gbs: Optional[_builtins.float] = None,
+                 node_metadata: Optional[Mapping[str, _builtins.str]] = None,
+                 node_nsg_ids: Optional[Sequence[_builtins.str]] = None,
+                 node_shape: Optional[_builtins.str] = None,
+                 ocpus: Optional[_builtins.float] = None,
+                 pod_nsg_ids: Optional[Sequence[_builtins.str]] = None,
+                 pod_shape: Optional[_builtins.str] = None,
+                 pod_subnet_ids: Optional[Sequence[_builtins.str]] = None,
+                 taints: Optional[Sequence['outputs.DifStackOkeNewOkeDetailsNodePoolTaint']] = None):
+        """
+        :param _builtins.bool is_virtual_node: (Updatable) Flag to determine the nodePool Type
+        :param _builtins.str node_pool_name: (Updatable) Name of the OKE node pool. Must not exceed 32 characters.
+        :param Sequence['DifStackOkeNewOkeDetailsNodePoolPlacementConfigArgs'] placement_configs: (Updatable) Placement configuration for worker nodes.
+        :param _builtins.int size: (Updatable) Number of worker nodes in the node pool.
+        :param _builtins.str boot_volume_size_in_gbs: (Updatable) Boot volume size in GBs for worker nodes.
+        :param _builtins.str image_id: (Updatable) OCID of the image to use for node pool workers.
+        :param Sequence['DifStackOkeNewOkeDetailsNodePoolInitialVirtualNodeLabelArgs'] initial_virtual_node_labels: (Updatable) Initial labels that will be added to the Kubernetes Virtual Node object when it registers
+        :param _builtins.str kubernetes_version: (Updatable) Kubernetes version for the OKE node pool.
+        :param _builtins.int max_pods_per_node: (Updatable) Maximum number of pods allowed per worker node.
+        :param _builtins.float memory_in_gbs: (Updatable) Memory in GBs for flexible node shapes.
+        :param Mapping[str, _builtins.str] node_metadata: (Updatable) Metadata to apply to worker nodes.
+        :param Sequence[_builtins.str] node_nsg_ids: (Updatable) NSG OCIDs to associate with worker nodes.
+        :param _builtins.str node_shape: (Updatable) Shape to use for worker nodes in the node pool.
+        :param _builtins.float ocpus: (Updatable) Number of OCPUs for flexible node shapes.
+        :param Sequence[_builtins.str] pod_nsg_ids: (Updatable) NSG OCIDs to associate with pods.
+        :param _builtins.str pod_shape: (Updatable) Shape of the pods for Virtual Node Pools
+        :param Sequence[_builtins.str] pod_subnet_ids: (Updatable) Pod subnet OCIDs used when the cluster uses VCN-native pod networking.
+        :param Sequence['DifStackOkeNewOkeDetailsNodePoolTaintArgs'] taints: (Updatable) Taints will be applied to the Virtual Nodes of this Virtual Node Pool for Kubernetes scheduling.
+        """
+        pulumi.set(__self__, "is_virtual_node", is_virtual_node)
+        pulumi.set(__self__, "node_pool_name", node_pool_name)
+        pulumi.set(__self__, "placement_configs", placement_configs)
+        pulumi.set(__self__, "size", size)
+        if boot_volume_size_in_gbs is not None:
+            pulumi.set(__self__, "boot_volume_size_in_gbs", boot_volume_size_in_gbs)
+        if image_id is not None:
+            pulumi.set(__self__, "image_id", image_id)
+        if initial_virtual_node_labels is not None:
+            pulumi.set(__self__, "initial_virtual_node_labels", initial_virtual_node_labels)
+        if kubernetes_version is not None:
+            pulumi.set(__self__, "kubernetes_version", kubernetes_version)
+        if max_pods_per_node is not None:
+            pulumi.set(__self__, "max_pods_per_node", max_pods_per_node)
+        if memory_in_gbs is not None:
+            pulumi.set(__self__, "memory_in_gbs", memory_in_gbs)
+        if node_metadata is not None:
+            pulumi.set(__self__, "node_metadata", node_metadata)
+        if node_nsg_ids is not None:
+            pulumi.set(__self__, "node_nsg_ids", node_nsg_ids)
+        if node_shape is not None:
+            pulumi.set(__self__, "node_shape", node_shape)
+        if ocpus is not None:
+            pulumi.set(__self__, "ocpus", ocpus)
+        if pod_nsg_ids is not None:
+            pulumi.set(__self__, "pod_nsg_ids", pod_nsg_ids)
+        if pod_shape is not None:
+            pulumi.set(__self__, "pod_shape", pod_shape)
+        if pod_subnet_ids is not None:
+            pulumi.set(__self__, "pod_subnet_ids", pod_subnet_ids)
+        if taints is not None:
+            pulumi.set(__self__, "taints", taints)
+
+    @_builtins.property
+    @pulumi.getter(name="isVirtualNode")
+    def is_virtual_node(self) -> _builtins.bool:
+        """
+        (Updatable) Flag to determine the nodePool Type
+        """
+        return pulumi.get(self, "is_virtual_node")
+
+    @_builtins.property
+    @pulumi.getter(name="nodePoolName")
+    def node_pool_name(self) -> _builtins.str:
+        """
+        (Updatable) Name of the OKE node pool. Must not exceed 32 characters.
+        """
+        return pulumi.get(self, "node_pool_name")
+
+    @_builtins.property
+    @pulumi.getter(name="placementConfigs")
+    def placement_configs(self) -> Sequence['outputs.DifStackOkeNewOkeDetailsNodePoolPlacementConfig']:
+        """
+        (Updatable) Placement configuration for worker nodes.
+        """
+        return pulumi.get(self, "placement_configs")
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> _builtins.int:
+        """
+        (Updatable) Number of worker nodes in the node pool.
+        """
+        return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter(name="bootVolumeSizeInGbs")
+    def boot_volume_size_in_gbs(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Boot volume size in GBs for worker nodes.
+        """
+        return pulumi.get(self, "boot_volume_size_in_gbs")
+
+    @_builtins.property
+    @pulumi.getter(name="imageId")
+    def image_id(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) OCID of the image to use for node pool workers.
+        """
+        return pulumi.get(self, "image_id")
+
+    @_builtins.property
+    @pulumi.getter(name="initialVirtualNodeLabels")
+    def initial_virtual_node_labels(self) -> Optional[Sequence['outputs.DifStackOkeNewOkeDetailsNodePoolInitialVirtualNodeLabel']]:
+        """
+        (Updatable) Initial labels that will be added to the Kubernetes Virtual Node object when it registers
+        """
+        return pulumi.get(self, "initial_virtual_node_labels")
+
+    @_builtins.property
+    @pulumi.getter(name="kubernetesVersion")
+    def kubernetes_version(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Kubernetes version for the OKE node pool.
+        """
+        return pulumi.get(self, "kubernetes_version")
+
+    @_builtins.property
+    @pulumi.getter(name="maxPodsPerNode")
+    def max_pods_per_node(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) Maximum number of pods allowed per worker node.
+        """
+        return pulumi.get(self, "max_pods_per_node")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryInGbs")
+    def memory_in_gbs(self) -> Optional[_builtins.float]:
+        """
+        (Updatable) Memory in GBs for flexible node shapes.
+        """
+        return pulumi.get(self, "memory_in_gbs")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeMetadata")
+    def node_metadata(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        (Updatable) Metadata to apply to worker nodes.
+        """
+        return pulumi.get(self, "node_metadata")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeNsgIds")
+    def node_nsg_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) NSG OCIDs to associate with worker nodes.
+        """
+        return pulumi.get(self, "node_nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeShape")
+    def node_shape(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Shape to use for worker nodes in the node pool.
+        """
+        return pulumi.get(self, "node_shape")
+
+    @_builtins.property
+    @pulumi.getter
+    def ocpus(self) -> Optional[_builtins.float]:
+        """
+        (Updatable) Number of OCPUs for flexible node shapes.
+        """
+        return pulumi.get(self, "ocpus")
+
+    @_builtins.property
+    @pulumi.getter(name="podNsgIds")
+    def pod_nsg_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) NSG OCIDs to associate with pods.
+        """
+        return pulumi.get(self, "pod_nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="podShape")
+    def pod_shape(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Shape of the pods for Virtual Node Pools
+        """
+        return pulumi.get(self, "pod_shape")
+
+    @_builtins.property
+    @pulumi.getter(name="podSubnetIds")
+    def pod_subnet_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) Pod subnet OCIDs used when the cluster uses VCN-native pod networking.
+        """
+        return pulumi.get(self, "pod_subnet_ids")
+
+    @_builtins.property
+    @pulumi.getter
+    def taints(self) -> Optional[Sequence['outputs.DifStackOkeNewOkeDetailsNodePoolTaint']]:
+        """
+        (Updatable) Taints will be applied to the Virtual Nodes of this Virtual Node Pool for Kubernetes scheduling.
+        """
+        return pulumi.get(self, "taints")
+
+
+@pulumi.output_type
+class DifStackOkeNewOkeDetailsNodePoolInitialVirtualNodeLabel(dict):
+    def __init__(__self__, *,
+                 key: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str key: (Updatable) Key of InitialVirtualNodeLabel
+        :param _builtins.str value: (Updatable) Value of InitialVirtualNodeLabel
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Key of InitialVirtualNodeLabel
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Value of InitialVirtualNodeLabel
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class DifStackOkeNewOkeDetailsNodePoolPlacementConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "availabilityDomain":
+            suggest = "availability_domain"
+        elif key == "subnetId":
+            suggest = "subnet_id"
+        elif key == "faultDomains":
+            suggest = "fault_domains"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackOkeNewOkeDetailsNodePoolPlacementConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackOkeNewOkeDetailsNodePoolPlacementConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackOkeNewOkeDetailsNodePoolPlacementConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 availability_domain: _builtins.str,
+                 subnet_id: _builtins.str,
+                 fault_domains: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str availability_domain: (Updatable) Availability domain where worker nodes should be placed.
+        :param _builtins.str subnet_id: (Updatable) Worker subnet OCID for this placement.
+        :param Sequence[_builtins.str] fault_domains: (Updatable) Fault domains where worker nodes should be placed.
+        """
+        pulumi.set(__self__, "availability_domain", availability_domain)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        if fault_domains is not None:
+            pulumi.set(__self__, "fault_domains", fault_domains)
+
+    @_builtins.property
+    @pulumi.getter(name="availabilityDomain")
+    def availability_domain(self) -> _builtins.str:
+        """
+        (Updatable) Availability domain where worker nodes should be placed.
+        """
+        return pulumi.get(self, "availability_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        (Updatable) Worker subnet OCID for this placement.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="faultDomains")
+    def fault_domains(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) Fault domains where worker nodes should be placed.
+        """
+        return pulumi.get(self, "fault_domains")
+
+
+@pulumi.output_type
+class DifStackOkeNewOkeDetailsNodePoolTaint(dict):
+    def __init__(__self__, *,
+                 effect: Optional[_builtins.str] = None,
+                 key: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str effect: (Updatable) Effect of Taint
+        :param _builtins.str key: (Updatable) Key of Taint
+        :param _builtins.str value: (Updatable) Value of Taint
+        """
+        if effect is not None:
+            pulumi.set(__self__, "effect", effect)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def effect(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Effect of Taint
+        """
+        return pulumi.get(self, "effect")
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Key of Taint
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        (Updatable) Value of Taint
+        """
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type
@@ -6092,18 +10103,20 @@ class DifStackOmk(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "clusterId":
+        if key == "instanceId":
+            suggest = "instance_id"
+        elif key == "clusterId":
             suggest = "cluster_id"
         elif key == "clusterNamespaceId":
             suggest = "cluster_namespace_id"
-        elif key == "instanceId":
-            suggest = "instance_id"
-        elif key == "namespaceName":
-            suggest = "namespace_name"
         elif key == "componentValueOverrides":
             suggest = "component_value_overrides"
         elif key == "manifestObjectStoragePath":
             suggest = "manifest_object_storage_path"
+        elif key == "namespaceName":
+            suggest = "namespace_name"
+        elif key == "newOmkDetails":
+            suggest = "new_omk_details"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in DifStackOmk. Access the value via the '{suggest}' property getter instead.")
@@ -6117,48 +10130,39 @@ class DifStackOmk(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 cluster_id: _builtins.str,
-                 cluster_namespace_id: _builtins.str,
                  instance_id: _builtins.str,
-                 namespace_name: _builtins.str,
+                 cluster_id: Optional[_builtins.str] = None,
+                 cluster_namespace_id: Optional[_builtins.str] = None,
                  component_value_overrides: Optional[Sequence['outputs.DifStackOmkComponentValueOverride']] = None,
                  manifest_object_storage_path: Optional[_builtins.str] = None,
+                 namespace_name: Optional[_builtins.str] = None,
+                 new_omk_details: Optional['outputs.DifStackOmkNewOmkDetails'] = None,
                  secrets: Optional[Sequence['outputs.DifStackOmkSecret']] = None):
         """
-        :param _builtins.str cluster_id: OCID of cluster assigned to OMK cluster-namespace.
-        :param _builtins.str cluster_namespace_id: OCID of existing OMK cluster-namespace.
         :param _builtins.str instance_id: Unique identifier for an omk instance.
-        :param _builtins.str namespace_name: Kubernetes namespace-name of OMK cluster-namespace.
+        :param _builtins.str cluster_id: OCID of cluster assigned to OMK cluster-namespace. Required when new_omk_details is not provided.
+        :param _builtins.str cluster_namespace_id: OCID of existing OMK cluster-namespace. Required when new_omk_details is not provided.
         :param Sequence['DifStackOmkComponentValueOverrideArgs'] component_value_overrides: Component overrides for stack specific parameters applied during artifact template rendering.
         :param _builtins.str manifest_object_storage_path: Object storage path for the deployment manifest.
+        :param _builtins.str namespace_name: Kubernetes namespace-name of OMK cluster-namespace. Required when new_omk_details is not provided.
+        :param 'DifStackOmkNewOmkDetailsArgs' new_omk_details: (Updatable) Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
         :param Sequence['DifStackOmkSecretArgs'] secrets: List of kubernetes secrets to create or update in the namespace-name of target cluster-namespace. Each entry source secret values from OCI vault.
         """
-        pulumi.set(__self__, "cluster_id", cluster_id)
-        pulumi.set(__self__, "cluster_namespace_id", cluster_namespace_id)
         pulumi.set(__self__, "instance_id", instance_id)
-        pulumi.set(__self__, "namespace_name", namespace_name)
+        if cluster_id is not None:
+            pulumi.set(__self__, "cluster_id", cluster_id)
+        if cluster_namespace_id is not None:
+            pulumi.set(__self__, "cluster_namespace_id", cluster_namespace_id)
         if component_value_overrides is not None:
             pulumi.set(__self__, "component_value_overrides", component_value_overrides)
         if manifest_object_storage_path is not None:
             pulumi.set(__self__, "manifest_object_storage_path", manifest_object_storage_path)
+        if namespace_name is not None:
+            pulumi.set(__self__, "namespace_name", namespace_name)
+        if new_omk_details is not None:
+            pulumi.set(__self__, "new_omk_details", new_omk_details)
         if secrets is not None:
             pulumi.set(__self__, "secrets", secrets)
-
-    @_builtins.property
-    @pulumi.getter(name="clusterId")
-    def cluster_id(self) -> _builtins.str:
-        """
-        OCID of cluster assigned to OMK cluster-namespace.
-        """
-        return pulumi.get(self, "cluster_id")
-
-    @_builtins.property
-    @pulumi.getter(name="clusterNamespaceId")
-    def cluster_namespace_id(self) -> _builtins.str:
-        """
-        OCID of existing OMK cluster-namespace.
-        """
-        return pulumi.get(self, "cluster_namespace_id")
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
@@ -6169,12 +10173,20 @@ class DifStackOmk(dict):
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
-    @pulumi.getter(name="namespaceName")
-    def namespace_name(self) -> _builtins.str:
+    @pulumi.getter(name="clusterId")
+    def cluster_id(self) -> Optional[_builtins.str]:
         """
-        Kubernetes namespace-name of OMK cluster-namespace.
+        OCID of cluster assigned to OMK cluster-namespace. Required when new_omk_details is not provided.
         """
-        return pulumi.get(self, "namespace_name")
+        return pulumi.get(self, "cluster_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterNamespaceId")
+    def cluster_namespace_id(self) -> Optional[_builtins.str]:
+        """
+        OCID of existing OMK cluster-namespace. Required when new_omk_details is not provided.
+        """
+        return pulumi.get(self, "cluster_namespace_id")
 
     @_builtins.property
     @pulumi.getter(name="componentValueOverrides")
@@ -6191,6 +10203,22 @@ class DifStackOmk(dict):
         Object storage path for the deployment manifest.
         """
         return pulumi.get(self, "manifest_object_storage_path")
+
+    @_builtins.property
+    @pulumi.getter(name="namespaceName")
+    def namespace_name(self) -> Optional[_builtins.str]:
+        """
+        Kubernetes namespace-name of OMK cluster-namespace. Required when new_omk_details is not provided.
+        """
+        return pulumi.get(self, "namespace_name")
+
+    @_builtins.property
+    @pulumi.getter(name="newOmkDetails")
+    def new_omk_details(self) -> Optional['outputs.DifStackOmkNewOmkDetails']:
+        """
+        (Updatable) Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+        """
+        return pulumi.get(self, "new_omk_details")
 
     @_builtins.property
     @pulumi.getter
@@ -6251,6 +10279,126 @@ class DifStackOmkComponentValueOverride(dict):
         Example: `{"WORKER_THREADS": "8"}`
         """
         return pulumi.get(self, "value_overrides")
+
+
+@pulumi.output_type
+class DifStackOmkNewOmkDetails(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clusterNamespaceProfileVersionId":
+            suggest = "cluster_namespace_profile_version_id"
+        elif key == "namespaceAnnotations":
+            suggest = "namespace_annotations"
+        elif key == "namespaceLabels":
+            suggest = "namespace_labels"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackOmkNewOmkDetails. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackOmkNewOmkDetails.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackOmkNewOmkDetails.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cluster_namespace_profile_version_id: _builtins.str,
+                 namespace_annotations: Sequence['outputs.DifStackOmkNewOmkDetailsNamespaceAnnotation'],
+                 namespace_labels: Optional[Sequence['outputs.DifStackOmkNewOmkDetailsNamespaceLabel']] = None):
+        """
+        :param _builtins.str cluster_namespace_profile_version_id: (Updatable) OCID of the cluster namespace profile version to use for creating the OMK cluster namespace.
+        :param Sequence['DifStackOmkNewOmkDetailsNamespaceAnnotationArgs'] namespace_annotations: (Updatable) Namespace annotations to apply when creating the OMK cluster namespace. Annotation keys must be unique.
+        :param Sequence['DifStackOmkNewOmkDetailsNamespaceLabelArgs'] namespace_labels: (Updatable) Namespace labels to apply when creating the OMK cluster namespace. Label keys must be unique.
+        """
+        pulumi.set(__self__, "cluster_namespace_profile_version_id", cluster_namespace_profile_version_id)
+        pulumi.set(__self__, "namespace_annotations", namespace_annotations)
+        if namespace_labels is not None:
+            pulumi.set(__self__, "namespace_labels", namespace_labels)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterNamespaceProfileVersionId")
+    def cluster_namespace_profile_version_id(self) -> _builtins.str:
+        """
+        (Updatable) OCID of the cluster namespace profile version to use for creating the OMK cluster namespace.
+        """
+        return pulumi.get(self, "cluster_namespace_profile_version_id")
+
+    @_builtins.property
+    @pulumi.getter(name="namespaceAnnotations")
+    def namespace_annotations(self) -> Sequence['outputs.DifStackOmkNewOmkDetailsNamespaceAnnotation']:
+        """
+        (Updatable) Namespace annotations to apply when creating the OMK cluster namespace. Annotation keys must be unique.
+        """
+        return pulumi.get(self, "namespace_annotations")
+
+    @_builtins.property
+    @pulumi.getter(name="namespaceLabels")
+    def namespace_labels(self) -> Optional[Sequence['outputs.DifStackOmkNewOmkDetailsNamespaceLabel']]:
+        """
+        (Updatable) Namespace labels to apply when creating the OMK cluster namespace. Label keys must be unique.
+        """
+        return pulumi.get(self, "namespace_labels")
+
+
+@pulumi.output_type
+class DifStackOmkNewOmkDetailsNamespaceAnnotation(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: (Updatable) Metadata key.
+        :param _builtins.str value: (Updatable) Metadata value.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        (Updatable) Metadata key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        (Updatable) Metadata value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class DifStackOmkNewOmkDetailsNamespaceLabel(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: (Updatable) Metadata key.
+        :param _builtins.str value: (Updatable) Metadata value.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        (Updatable) Metadata key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        (Updatable) Metadata value.
+        """
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type
@@ -6362,6 +10510,752 @@ class DifStackOmkSecretSecretData(dict):
 
 
 @pulumi.output_type
+class DifStackOpensearch(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dashboardNode":
+            suggest = "dashboard_node"
+        elif key == "dataNode":
+            suggest = "data_node"
+        elif key == "instanceId":
+            suggest = "instance_id"
+        elif key == "masterNode":
+            suggest = "master_node"
+        elif key == "masterSecretId":
+            suggest = "master_secret_id"
+        elif key == "subnetId":
+            suggest = "subnet_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackOpensearch. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackOpensearch.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackOpensearch.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 dashboard_node: 'outputs.DifStackOpensearchDashboardNode',
+                 data_node: 'outputs.DifStackOpensearchDataNode',
+                 instance_id: _builtins.str,
+                 master_node: 'outputs.DifStackOpensearchMasterNode',
+                 master_secret_id: _builtins.str,
+                 subnet_id: _builtins.str,
+                 version: _builtins.str):
+        """
+        :param 'DifStackOpensearchDashboardNodeArgs' dashboard_node: (Updatable) OpenSearch Dashboard Node configuration.
+        :param 'DifStackOpensearchDataNodeArgs' data_node: (Updatable) OpenSearch Data Node configuration.
+        :param _builtins.str instance_id: Identifier for the OpenSearch cluster to be provisioned. Keep this identifier unchanged for an existing instance.
+        :param 'DifStackOpensearchMasterNodeArgs' master_node: (Updatable) OpenSearch Master Node configuration.
+        :param _builtins.str master_secret_id: (Updatable) OCID of the secret containing the OpenSearch master user credentials.
+        :param _builtins.str subnet_id: OCID of the subnet where the OpenSearch cluster will be deployed.
+        :param _builtins.str version: (Updatable) OpenSearch version to deploy.
+        """
+        pulumi.set(__self__, "dashboard_node", dashboard_node)
+        pulumi.set(__self__, "data_node", data_node)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "master_node", master_node)
+        pulumi.set(__self__, "master_secret_id", master_secret_id)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter(name="dashboardNode")
+    def dashboard_node(self) -> 'outputs.DifStackOpensearchDashboardNode':
+        """
+        (Updatable) OpenSearch Dashboard Node configuration.
+        """
+        return pulumi.get(self, "dashboard_node")
+
+    @_builtins.property
+    @pulumi.getter(name="dataNode")
+    def data_node(self) -> 'outputs.DifStackOpensearchDataNode':
+        """
+        (Updatable) OpenSearch Data Node configuration.
+        """
+        return pulumi.get(self, "data_node")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Identifier for the OpenSearch cluster to be provisioned. Keep this identifier unchanged for an existing instance.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="masterNode")
+    def master_node(self) -> 'outputs.DifStackOpensearchMasterNode':
+        """
+        (Updatable) OpenSearch Master Node configuration.
+        """
+        return pulumi.get(self, "master_node")
+
+    @_builtins.property
+    @pulumi.getter(name="masterSecretId")
+    def master_secret_id(self) -> _builtins.str:
+        """
+        (Updatable) OCID of the secret containing the OpenSearch master user credentials.
+        """
+        return pulumi.get(self, "master_secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the subnet where the OpenSearch cluster will be deployed.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.str:
+        """
+        (Updatable) OpenSearch version to deploy.
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class DifStackOpensearchDashboardNode(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "opendashboardNodeCount":
+            suggest = "opendashboard_node_count"
+        elif key == "opendashboardNodeHostMemoryGb":
+            suggest = "opendashboard_node_host_memory_gb"
+        elif key == "opendashboardNodeHostOcpuCount":
+            suggest = "opendashboard_node_host_ocpu_count"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackOpensearchDashboardNode. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackOpensearchDashboardNode.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackOpensearchDashboardNode.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 opendashboard_node_count: _builtins.int,
+                 opendashboard_node_host_memory_gb: _builtins.int,
+                 opendashboard_node_host_ocpu_count: _builtins.int):
+        """
+        :param _builtins.int opendashboard_node_count: (Updatable) The number of OpenSearch Dashboard nodes to configure for the cluster.
+        :param _builtins.int opendashboard_node_host_memory_gb: (Updatable) The amount of memory in GB, to configure for the cluster's OpenSearch Dashboard nodes.
+        :param _builtins.int opendashboard_node_host_ocpu_count: (Updatable) The number of OCPUs to configure for the cluster's OpenSearch Dashboard nodes.
+        """
+        pulumi.set(__self__, "opendashboard_node_count", opendashboard_node_count)
+        pulumi.set(__self__, "opendashboard_node_host_memory_gb", opendashboard_node_host_memory_gb)
+        pulumi.set(__self__, "opendashboard_node_host_ocpu_count", opendashboard_node_host_ocpu_count)
+
+    @_builtins.property
+    @pulumi.getter(name="opendashboardNodeCount")
+    def opendashboard_node_count(self) -> _builtins.int:
+        """
+        (Updatable) The number of OpenSearch Dashboard nodes to configure for the cluster.
+        """
+        return pulumi.get(self, "opendashboard_node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="opendashboardNodeHostMemoryGb")
+    def opendashboard_node_host_memory_gb(self) -> _builtins.int:
+        """
+        (Updatable) The amount of memory in GB, to configure for the cluster's OpenSearch Dashboard nodes.
+        """
+        return pulumi.get(self, "opendashboard_node_host_memory_gb")
+
+    @_builtins.property
+    @pulumi.getter(name="opendashboardNodeHostOcpuCount")
+    def opendashboard_node_host_ocpu_count(self) -> _builtins.int:
+        """
+        (Updatable) The number of OCPUs to configure for the cluster's OpenSearch Dashboard nodes.
+        """
+        return pulumi.get(self, "opendashboard_node_host_ocpu_count")
+
+
+@pulumi.output_type
+class DifStackOpensearchDataNode(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dataNodeCount":
+            suggest = "data_node_count"
+        elif key == "dataNodeHostMemoryGb":
+            suggest = "data_node_host_memory_gb"
+        elif key == "dataNodeHostOcpuCount":
+            suggest = "data_node_host_ocpu_count"
+        elif key == "dataNodeStorageGb":
+            suggest = "data_node_storage_gb"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackOpensearchDataNode. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackOpensearchDataNode.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackOpensearchDataNode.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 data_node_count: _builtins.int,
+                 data_node_host_memory_gb: _builtins.int,
+                 data_node_host_ocpu_count: _builtins.int,
+                 data_node_storage_gb: _builtins.int):
+        """
+        :param _builtins.int data_node_count: (Updatable) The number of data nodes to configure for the cluster.
+        :param _builtins.int data_node_host_memory_gb: (Updatable) The amount of memory in GB, to configure per node for the cluster's data nodes.
+        :param _builtins.int data_node_host_ocpu_count: (Updatable) The number of OCPUs to configure for the cluster's data nodes.
+        :param _builtins.int data_node_storage_gb: (Updatable) The amount of storage in GB, to configure per node for the cluster's data nodes.
+        """
+        pulumi.set(__self__, "data_node_count", data_node_count)
+        pulumi.set(__self__, "data_node_host_memory_gb", data_node_host_memory_gb)
+        pulumi.set(__self__, "data_node_host_ocpu_count", data_node_host_ocpu_count)
+        pulumi.set(__self__, "data_node_storage_gb", data_node_storage_gb)
+
+    @_builtins.property
+    @pulumi.getter(name="dataNodeCount")
+    def data_node_count(self) -> _builtins.int:
+        """
+        (Updatable) The number of data nodes to configure for the cluster.
+        """
+        return pulumi.get(self, "data_node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="dataNodeHostMemoryGb")
+    def data_node_host_memory_gb(self) -> _builtins.int:
+        """
+        (Updatable) The amount of memory in GB, to configure per node for the cluster's data nodes.
+        """
+        return pulumi.get(self, "data_node_host_memory_gb")
+
+    @_builtins.property
+    @pulumi.getter(name="dataNodeHostOcpuCount")
+    def data_node_host_ocpu_count(self) -> _builtins.int:
+        """
+        (Updatable) The number of OCPUs to configure for the cluster's data nodes.
+        """
+        return pulumi.get(self, "data_node_host_ocpu_count")
+
+    @_builtins.property
+    @pulumi.getter(name="dataNodeStorageGb")
+    def data_node_storage_gb(self) -> _builtins.int:
+        """
+        (Updatable) The amount of storage in GB, to configure per node for the cluster's data nodes.
+        """
+        return pulumi.get(self, "data_node_storage_gb")
+
+
+@pulumi.output_type
+class DifStackOpensearchMasterNode(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "masterNodeCount":
+            suggest = "master_node_count"
+        elif key == "masterNodeHostMemoryGb":
+            suggest = "master_node_host_memory_gb"
+        elif key == "masterNodeHostOcpuCount":
+            suggest = "master_node_host_ocpu_count"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackOpensearchMasterNode. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackOpensearchMasterNode.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackOpensearchMasterNode.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 master_node_count: _builtins.int,
+                 master_node_host_memory_gb: _builtins.int,
+                 master_node_host_ocpu_count: _builtins.int):
+        """
+        :param _builtins.int master_node_count: (Updatable) The number of master nodes to configure for the cluster.
+        :param _builtins.int master_node_host_memory_gb: (Updatable) The amount of memory in GB, to configure per node for the cluster's master nodes.
+        :param _builtins.int master_node_host_ocpu_count: (Updatable) The number of OCPUs to configure for the cluser's master nodes.
+        """
+        pulumi.set(__self__, "master_node_count", master_node_count)
+        pulumi.set(__self__, "master_node_host_memory_gb", master_node_host_memory_gb)
+        pulumi.set(__self__, "master_node_host_ocpu_count", master_node_host_ocpu_count)
+
+    @_builtins.property
+    @pulumi.getter(name="masterNodeCount")
+    def master_node_count(self) -> _builtins.int:
+        """
+        (Updatable) The number of master nodes to configure for the cluster.
+        """
+        return pulumi.get(self, "master_node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="masterNodeHostMemoryGb")
+    def master_node_host_memory_gb(self) -> _builtins.int:
+        """
+        (Updatable) The amount of memory in GB, to configure per node for the cluster's master nodes.
+        """
+        return pulumi.get(self, "master_node_host_memory_gb")
+
+    @_builtins.property
+    @pulumi.getter(name="masterNodeHostOcpuCount")
+    def master_node_host_ocpu_count(self) -> _builtins.int:
+        """
+        (Updatable) The number of OCPUs to configure for the cluser's master nodes.
+        """
+        return pulumi.get(self, "master_node_host_ocpu_count")
+
+
+@pulumi.output_type
+class DifStackPostgresql(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dbVersion":
+            suggest = "db_version"
+        elif key == "instanceId":
+            suggest = "instance_id"
+        elif key == "networkDetails":
+            suggest = "network_details"
+        elif key == "artifactObjectStoragePath":
+            suggest = "artifact_object_storage_path"
+        elif key == "configId":
+            suggest = "config_id"
+        elif key == "dbCredentials":
+            suggest = "db_credentials"
+        elif key == "instanceMemorySizeInGbs":
+            suggest = "instance_memory_size_in_gbs"
+        elif key == "instanceOcpuCount":
+            suggest = "instance_ocpu_count"
+        elif key == "nodeCount":
+            suggest = "node_count"
+        elif key == "nodeDetails":
+            suggest = "node_details"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackPostgresql. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackPostgresql.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackPostgresql.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 credentials: 'outputs.DifStackPostgresqlCredentials',
+                 db_version: _builtins.str,
+                 instance_id: _builtins.str,
+                 iops: _builtins.str,
+                 network_details: 'outputs.DifStackPostgresqlNetworkDetails',
+                 shape: _builtins.str,
+                 artifact_object_storage_path: Optional[_builtins.str] = None,
+                 config_id: Optional[_builtins.str] = None,
+                 db_credentials: Optional[Sequence['outputs.DifStackPostgresqlDbCredential']] = None,
+                 instance_memory_size_in_gbs: Optional[_builtins.int] = None,
+                 instance_ocpu_count: Optional[_builtins.int] = None,
+                 node_count: Optional[_builtins.int] = None,
+                 node_details: Optional[Sequence['outputs.DifStackPostgresqlNodeDetail']] = None):
+        """
+        :param 'DifStackPostgresqlCredentialsArgs' credentials: PostgreSql administrator credentials stored in Oracle Cloud Infrastructure Vault.
+        :param _builtins.str db_version: PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack. Keep this identifier unchanged for an existing instance.
+        :param _builtins.str iops: (Updatable) Storage performance in IOPS. Values of 375000 or greater require at least 16 OCPUs.
+        :param 'DifStackPostgresqlNetworkDetailsArgs' network_details: (Updatable) Network configuration for the PostgreSql DB System.
+        :param _builtins.str shape: (Updatable) Oracle Cloud Infrastructure PostgreSql shape returned by the ListShapes operation in the selected region.
+        :param _builtins.str artifact_object_storage_path: Object Storage ZIP path for PostgreSQL artifacts.
+        :param _builtins.str config_id: OCID of a compatible PostgreSql configuration. Oracle Cloud Infrastructure applies a compatible default configuration when omitted.
+        :param Sequence['DifStackPostgresqlDbCredentialArgs'] db_credentials: Vault-backed PostgreSQL credentials for artifact execution.
+        :param _builtins.int instance_memory_size_in_gbs: (Updatable) Memory in GB allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+        :param _builtins.int instance_ocpu_count: (Updatable) Number of OCPUs allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+        :param _builtins.int node_count: Number of database nodes. One node is primary and additional nodes are read replicas.
+        :param Sequence['DifStackPostgresqlNodeDetailArgs'] node_details: Optional node details. When provided, the number of entries must match nodeCount.
+        """
+        pulumi.set(__self__, "credentials", credentials)
+        pulumi.set(__self__, "db_version", db_version)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "iops", iops)
+        pulumi.set(__self__, "network_details", network_details)
+        pulumi.set(__self__, "shape", shape)
+        if artifact_object_storage_path is not None:
+            pulumi.set(__self__, "artifact_object_storage_path", artifact_object_storage_path)
+        if config_id is not None:
+            pulumi.set(__self__, "config_id", config_id)
+        if db_credentials is not None:
+            pulumi.set(__self__, "db_credentials", db_credentials)
+        if instance_memory_size_in_gbs is not None:
+            pulumi.set(__self__, "instance_memory_size_in_gbs", instance_memory_size_in_gbs)
+        if instance_ocpu_count is not None:
+            pulumi.set(__self__, "instance_ocpu_count", instance_ocpu_count)
+        if node_count is not None:
+            pulumi.set(__self__, "node_count", node_count)
+        if node_details is not None:
+            pulumi.set(__self__, "node_details", node_details)
+
+    @_builtins.property
+    @pulumi.getter
+    def credentials(self) -> 'outputs.DifStackPostgresqlCredentials':
+        """
+        PostgreSql administrator credentials stored in Oracle Cloud Infrastructure Vault.
+        """
+        return pulumi.get(self, "credentials")
+
+    @_builtins.property
+    @pulumi.getter(name="dbVersion")
+    def db_version(self) -> _builtins.str:
+        """
+        PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
+        """
+        return pulumi.get(self, "db_version")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack. Keep this identifier unchanged for an existing instance.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def iops(self) -> _builtins.str:
+        """
+        (Updatable) Storage performance in IOPS. Values of 375000 or greater require at least 16 OCPUs.
+        """
+        return pulumi.get(self, "iops")
+
+    @_builtins.property
+    @pulumi.getter(name="networkDetails")
+    def network_details(self) -> 'outputs.DifStackPostgresqlNetworkDetails':
+        """
+        (Updatable) Network configuration for the PostgreSql DB System.
+        """
+        return pulumi.get(self, "network_details")
+
+    @_builtins.property
+    @pulumi.getter
+    def shape(self) -> _builtins.str:
+        """
+        (Updatable) Oracle Cloud Infrastructure PostgreSql shape returned by the ListShapes operation in the selected region.
+        """
+        return pulumi.get(self, "shape")
+
+    @_builtins.property
+    @pulumi.getter(name="artifactObjectStoragePath")
+    def artifact_object_storage_path(self) -> Optional[_builtins.str]:
+        """
+        Object Storage ZIP path for PostgreSQL artifacts.
+        """
+        return pulumi.get(self, "artifact_object_storage_path")
+
+    @_builtins.property
+    @pulumi.getter(name="configId")
+    def config_id(self) -> Optional[_builtins.str]:
+        """
+        OCID of a compatible PostgreSql configuration. Oracle Cloud Infrastructure applies a compatible default configuration when omitted.
+        """
+        return pulumi.get(self, "config_id")
+
+    @_builtins.property
+    @pulumi.getter(name="dbCredentials")
+    def db_credentials(self) -> Optional[Sequence['outputs.DifStackPostgresqlDbCredential']]:
+        """
+        Vault-backed PostgreSQL credentials for artifact execution.
+        """
+        return pulumi.get(self, "db_credentials")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceMemorySizeInGbs")
+    def instance_memory_size_in_gbs(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) Memory in GB allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+        """
+        return pulumi.get(self, "instance_memory_size_in_gbs")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceOcpuCount")
+    def instance_ocpu_count(self) -> Optional[_builtins.int]:
+        """
+        (Updatable) Number of OCPUs allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+        """
+        return pulumi.get(self, "instance_ocpu_count")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeCount")
+    def node_count(self) -> Optional[_builtins.int]:
+        """
+        Number of database nodes. One node is primary and additional nodes are read replicas.
+        """
+        return pulumi.get(self, "node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeDetails")
+    def node_details(self) -> Optional[Sequence['outputs.DifStackPostgresqlNodeDetail']]:
+        """
+        Optional node details. When provided, the number of entries must match nodeCount.
+        """
+        return pulumi.get(self, "node_details")
+
+
+@pulumi.output_type
+class DifStackPostgresqlCredentials(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "secretId":
+            suggest = "secret_id"
+        elif key == "secretVersion":
+            suggest = "secret_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackPostgresqlCredentials. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackPostgresqlCredentials.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackPostgresqlCredentials.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 secret_id: _builtins.str,
+                 username: _builtins.str,
+                 secret_version: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        :param _builtins.str username: PostgreSql administrator username.
+        :param _builtins.str secret_version: Version of the specified Vault secret. The current secret version is used when omitted.
+        """
+        pulumi.set(__self__, "secret_id", secret_id)
+        pulumi.set(__self__, "username", username)
+        if secret_version is not None:
+            pulumi.set(__self__, "secret_version", secret_version)
+
+    @_builtins.property
+    @pulumi.getter(name="secretId")
+    def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
+        return pulumi.get(self, "secret_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> _builtins.str:
+        """
+        PostgreSql administrator username.
+        """
+        return pulumi.get(self, "username")
+
+    @_builtins.property
+    @pulumi.getter(name="secretVersion")
+    def secret_version(self) -> Optional[_builtins.str]:
+        """
+        Version of the specified Vault secret. The current secret version is used when omitted.
+        """
+        return pulumi.get(self, "secret_version")
+
+
+@pulumi.output_type
+class DifStackPostgresqlDbCredential(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "secretId":
+            suggest = "secret_id"
+        elif key == "userName":
+            suggest = "user_name"
+        elif key == "userType":
+            suggest = "user_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackPostgresqlDbCredential. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackPostgresqlDbCredential.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackPostgresqlDbCredential.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 secret_id: _builtins.str,
+                 user_name: _builtins.str,
+                 user_type: _builtins.str):
+        """
+        :param _builtins.str secret_id: Vault secret OCID containing the password. Sensitive value.
+        :param _builtins.str user_name: Database username referenced by the artifact.
+        :param _builtins.str user_type: Credential type, such as `ADMIN` or `CUSTOM`, matching the artifact context.
+        """
+        pulumi.set(__self__, "secret_id", secret_id)
+        pulumi.set(__self__, "user_name", user_name)
+        pulumi.set(__self__, "user_type", user_type)
+
+    @_builtins.property
+    @pulumi.getter(name="secretId")
+    def secret_id(self) -> _builtins.str:
+        """
+        Vault secret OCID containing the password. Sensitive value.
+        """
+        return pulumi.get(self, "secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="userName")
+    def user_name(self) -> _builtins.str:
+        """
+        Database username referenced by the artifact.
+        """
+        return pulumi.get(self, "user_name")
+
+    @_builtins.property
+    @pulumi.getter(name="userType")
+    def user_type(self) -> _builtins.str:
+        """
+        Credential type, such as `ADMIN` or `CUSTOM`, matching the artifact context.
+        """
+        return pulumi.get(self, "user_type")
+
+
+@pulumi.output_type
+class DifStackPostgresqlNetworkDetails(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "subnetId":
+            suggest = "subnet_id"
+        elif key == "isReaderEndpointEnabled":
+            suggest = "is_reader_endpoint_enabled"
+        elif key == "nsgIds":
+            suggest = "nsg_ids"
+        elif key == "primaryDbEndpointPrivateIp":
+            suggest = "primary_db_endpoint_private_ip"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackPostgresqlNetworkDetails. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackPostgresqlNetworkDetails.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackPostgresqlNetworkDetails.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 subnet_id: _builtins.str,
+                 is_reader_endpoint_enabled: Optional[_builtins.bool] = None,
+                 nsg_ids: Optional[Sequence[_builtins.str]] = None,
+                 primary_db_endpoint_private_ip: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        :param _builtins.bool is_reader_endpoint_enabled: (Updatable) Enables the reader endpoint. For a single-node DB System, connections are routed to the primary node.
+        :param Sequence[_builtins.str] nsg_ids: (Updatable) Network Security Group OCIDs associated with the DB System.
+        :param _builtins.str primary_db_endpoint_private_ip: Private IPv4 address for the primary read/write endpoint. Oracle Cloud Infrastructure assigns an available address when omitted.
+        """
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        if is_reader_endpoint_enabled is not None:
+            pulumi.set(__self__, "is_reader_endpoint_enabled", is_reader_endpoint_enabled)
+        if nsg_ids is not None:
+            pulumi.set(__self__, "nsg_ids", nsg_ids)
+        if primary_db_endpoint_private_ip is not None:
+            pulumi.set(__self__, "primary_db_endpoint_private_ip", primary_db_endpoint_private_ip)
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="isReaderEndpointEnabled")
+    def is_reader_endpoint_enabled(self) -> Optional[_builtins.bool]:
+        """
+        (Updatable) Enables the reader endpoint. For a single-node DB System, connections are routed to the primary node.
+        """
+        return pulumi.get(self, "is_reader_endpoint_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="nsgIds")
+    def nsg_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Updatable) Network Security Group OCIDs associated with the DB System.
+        """
+        return pulumi.get(self, "nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="primaryDbEndpointPrivateIp")
+    def primary_db_endpoint_private_ip(self) -> Optional[_builtins.str]:
+        """
+        Private IPv4 address for the primary read/write endpoint. Oracle Cloud Infrastructure assigns an available address when omitted.
+        """
+        return pulumi.get(self, "primary_db_endpoint_private_ip")
+
+
+@pulumi.output_type
+class DifStackPostgresqlNodeDetail(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "displayName":
+            suggest = "display_name"
+        elif key == "privateIp":
+            suggest = "private_ip"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackPostgresqlNodeDetail. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackPostgresqlNodeDetail.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackPostgresqlNodeDetail.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 display_name: _builtins.str,
+                 private_ip: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str display_name: Display name of the database node. It must be unique within the DB System.
+        :param _builtins.str private_ip: Private IPv4 address within the selected subnet. Oracle Cloud Infrastructure assigns an available address when omitted.
+        """
+        pulumi.set(__self__, "display_name", display_name)
+        if private_ip is not None:
+            pulumi.set(__self__, "private_ip", private_ip)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> _builtins.str:
+        """
+        Display name of the database node. It must be unique within the DB System.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="privateIp")
+    def private_ip(self) -> Optional[_builtins.str]:
+        """
+        Private IPv4 address within the selected subnet. Oracle Cloud Infrastructure assigns an available address when omitted.
+        """
+        return pulumi.get(self, "private_ip")
+
+
+@pulumi.output_type
 class DifStackServiceDetail(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -6405,11 +11299,11 @@ class DifStackServiceDetail(dict):
         :param Sequence['DifStackServiceDetailAdditionalDetailArgs'] additional_details: Additional details about the provisioned services
         :param _builtins.str current_artifact_path: name of the service
         :param _builtins.str display_name: A user-friendly name. Should be unique per compartment. Avoid entering confidential information.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
         :param _builtins.str service_id: ID for the service
-        :param _builtins.str service_type: name of the cloud service
+        :param _builtins.str service_type: Supported service name.
         :param _builtins.str service_url: url for the service
-        :param _builtins.str status: state of the service
+        :param _builtins.str status: Oracle Cloud Infrastructure Cache user status.
         """
         if additional_details is not None:
             pulumi.set(__self__, "additional_details", additional_details)
@@ -6456,7 +11350,7 @@ class DifStackServiceDetail(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -6472,7 +11366,7 @@ class DifStackServiceDetail(dict):
     @pulumi.getter(name="serviceType")
     def service_type(self) -> Optional[_builtins.str]:
         """
-        name of the cloud service
+        Supported service name.
         """
         return pulumi.get(self, "service_type")
 
@@ -6488,7 +11382,7 @@ class DifStackServiceDetail(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        state of the service
+        Oracle Cloud Infrastructure Cache user status.
         """
         return pulumi.get(self, "status")
 
@@ -6502,16 +11396,34 @@ class DifStackServiceDetailAdditionalDetail(dict):
             suggest = "assigned_connections"
         elif key == "clusterId":
             suggest = "cluster_id"
+        elif key == "configSets":
+            suggest = "config_sets"
         elif key == "endpointDetails":
             suggest = "endpoint_details"
+        elif key == "enterpriseAiPrivateEndpointId":
+            suggest = "enterprise_ai_private_endpoint_id"
+        elif key == "helmReleases":
+            suggest = "helm_releases"
+        elif key == "kafkaClusterConfigId":
+            suggest = "kafka_cluster_config_id"
+        elif key == "managedBy":
+            suggest = "managed_by"
         elif key == "modelId":
             suggest = "model_id"
         elif key == "modelVersion":
             suggest = "model_version"
+        elif key == "nodePools":
+            suggest = "node_pools"
         elif key == "ociRegion":
             suggest = "oci_region"
         elif key == "privateEndpointId":
             suggest = "private_endpoint_id"
+        elif key == "projectId":
+            suggest = "project_id"
+        elif key == "usersAttacheds":
+            suggest = "users_attacheds"
+        elif key == "vectorStoreId":
+            suggest = "vector_store_id"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in DifStackServiceDetailAdditionalDetail. Access the value via the '{suggest}' property getter instead.")
@@ -6527,38 +11439,74 @@ class DifStackServiceDetailAdditionalDetail(dict):
     def __init__(__self__, *,
                  assigned_connections: Optional[Sequence['outputs.DifStackServiceDetailAdditionalDetailAssignedConnection']] = None,
                  cluster_id: Optional[_builtins.str] = None,
+                 config_sets: Optional[Sequence['outputs.DifStackServiceDetailAdditionalDetailConfigSet']] = None,
                  endpoint_details: Optional[Sequence['outputs.DifStackServiceDetailAdditionalDetailEndpointDetail']] = None,
+                 enterprise_ai_private_endpoint_id: Optional[_builtins.str] = None,
+                 helm_releases: Optional[Sequence['outputs.DifStackServiceDetailAdditionalDetailHelmRelease']] = None,
+                 kafka_cluster_config_id: Optional[_builtins.str] = None,
+                 managed_by: Optional[_builtins.str] = None,
                  model_id: Optional[_builtins.str] = None,
                  model_version: Optional[_builtins.str] = None,
                  namespace: Optional[_builtins.str] = None,
+                 node_pools: Optional[Sequence['outputs.DifStackServiceDetailAdditionalDetailNodePool']] = None,
                  oci_region: Optional[_builtins.str] = None,
-                 private_endpoint_id: Optional[_builtins.str] = None):
+                 private_endpoint_id: Optional[_builtins.str] = None,
+                 project_id: Optional[_builtins.str] = None,
+                 users_attacheds: Optional[Sequence['outputs.DifStackServiceDetailAdditionalDetailUsersAttached']] = None,
+                 vector_store_id: Optional[_builtins.str] = None):
         """
         :param Sequence['DifStackServiceDetailAdditionalDetailAssignedConnectionArgs'] assigned_connections: connections assigned to Golden Gate deployment
         :param _builtins.str cluster_id: OCID of cluster assigned to OMK cluster-namespace.
+        :param Sequence['DifStackServiceDetailAdditionalDetailConfigSetArgs'] config_sets: Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
         :param Sequence['DifStackServiceDetailAdditionalDetailEndpointDetailArgs'] endpoint_details: details of all endpoints assigned to cluster
+        :param _builtins.str enterprise_ai_private_endpoint_id: OCID of Enterprise AI private endpoint.
+        :param Sequence['DifStackServiceDetailAdditionalDetailHelmReleaseArgs'] helm_releases: Helm releases deployed to the OKE cluster.
+        :param _builtins.str kafka_cluster_config_id: OCID of Cluster Config for the Kafka Cluster
+        :param _builtins.str managed_by: Owner of the lifecycle management.
         :param _builtins.str model_id: OCID of model
         :param _builtins.str model_version: version of model
         :param _builtins.str namespace: Kubernetes namespace-name of omk cluster-namespace.
+        :param Sequence['DifStackServiceDetailAdditionalDetailNodePoolArgs'] node_pools: OKE node pools created for the cluster.
         :param _builtins.str oci_region: region of cluster
-        :param _builtins.str private_endpoint_id: OCID of model
+        :param _builtins.str private_endpoint_id: The OCID of Private Endpoint when endpointMode=Private.
+        :param _builtins.str project_id: OCID of Enterprise AI project.
+        :param Sequence['DifStackServiceDetailAdditionalDetailUsersAttachedArgs'] users_attacheds: Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+        :param _builtins.str vector_store_id: Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
         """
         if assigned_connections is not None:
             pulumi.set(__self__, "assigned_connections", assigned_connections)
         if cluster_id is not None:
             pulumi.set(__self__, "cluster_id", cluster_id)
+        if config_sets is not None:
+            pulumi.set(__self__, "config_sets", config_sets)
         if endpoint_details is not None:
             pulumi.set(__self__, "endpoint_details", endpoint_details)
+        if enterprise_ai_private_endpoint_id is not None:
+            pulumi.set(__self__, "enterprise_ai_private_endpoint_id", enterprise_ai_private_endpoint_id)
+        if helm_releases is not None:
+            pulumi.set(__self__, "helm_releases", helm_releases)
+        if kafka_cluster_config_id is not None:
+            pulumi.set(__self__, "kafka_cluster_config_id", kafka_cluster_config_id)
+        if managed_by is not None:
+            pulumi.set(__self__, "managed_by", managed_by)
         if model_id is not None:
             pulumi.set(__self__, "model_id", model_id)
         if model_version is not None:
             pulumi.set(__self__, "model_version", model_version)
         if namespace is not None:
             pulumi.set(__self__, "namespace", namespace)
+        if node_pools is not None:
+            pulumi.set(__self__, "node_pools", node_pools)
         if oci_region is not None:
             pulumi.set(__self__, "oci_region", oci_region)
         if private_endpoint_id is not None:
             pulumi.set(__self__, "private_endpoint_id", private_endpoint_id)
+        if project_id is not None:
+            pulumi.set(__self__, "project_id", project_id)
+        if users_attacheds is not None:
+            pulumi.set(__self__, "users_attacheds", users_attacheds)
+        if vector_store_id is not None:
+            pulumi.set(__self__, "vector_store_id", vector_store_id)
 
     @_builtins.property
     @pulumi.getter(name="assignedConnections")
@@ -6577,12 +11525,52 @@ class DifStackServiceDetailAdditionalDetail(dict):
         return pulumi.get(self, "cluster_id")
 
     @_builtins.property
+    @pulumi.getter(name="configSets")
+    def config_sets(self) -> Optional[Sequence['outputs.DifStackServiceDetailAdditionalDetailConfigSet']]:
+        """
+        Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+        """
+        return pulumi.get(self, "config_sets")
+
+    @_builtins.property
     @pulumi.getter(name="endpointDetails")
     def endpoint_details(self) -> Optional[Sequence['outputs.DifStackServiceDetailAdditionalDetailEndpointDetail']]:
         """
         details of all endpoints assigned to cluster
         """
         return pulumi.get(self, "endpoint_details")
+
+    @_builtins.property
+    @pulumi.getter(name="enterpriseAiPrivateEndpointId")
+    def enterprise_ai_private_endpoint_id(self) -> Optional[_builtins.str]:
+        """
+        OCID of Enterprise AI private endpoint.
+        """
+        return pulumi.get(self, "enterprise_ai_private_endpoint_id")
+
+    @_builtins.property
+    @pulumi.getter(name="helmReleases")
+    def helm_releases(self) -> Optional[Sequence['outputs.DifStackServiceDetailAdditionalDetailHelmRelease']]:
+        """
+        Helm releases deployed to the OKE cluster.
+        """
+        return pulumi.get(self, "helm_releases")
+
+    @_builtins.property
+    @pulumi.getter(name="kafkaClusterConfigId")
+    def kafka_cluster_config_id(self) -> Optional[_builtins.str]:
+        """
+        OCID of Cluster Config for the Kafka Cluster
+        """
+        return pulumi.get(self, "kafka_cluster_config_id")
+
+    @_builtins.property
+    @pulumi.getter(name="managedBy")
+    def managed_by(self) -> Optional[_builtins.str]:
+        """
+        Owner of the lifecycle management.
+        """
+        return pulumi.get(self, "managed_by")
 
     @_builtins.property
     @pulumi.getter(name="modelId")
@@ -6609,6 +11597,14 @@ class DifStackServiceDetailAdditionalDetail(dict):
         return pulumi.get(self, "namespace")
 
     @_builtins.property
+    @pulumi.getter(name="nodePools")
+    def node_pools(self) -> Optional[Sequence['outputs.DifStackServiceDetailAdditionalDetailNodePool']]:
+        """
+        OKE node pools created for the cluster.
+        """
+        return pulumi.get(self, "node_pools")
+
+    @_builtins.property
     @pulumi.getter(name="ociRegion")
     def oci_region(self) -> Optional[_builtins.str]:
         """
@@ -6620,9 +11616,33 @@ class DifStackServiceDetailAdditionalDetail(dict):
     @pulumi.getter(name="privateEndpointId")
     def private_endpoint_id(self) -> Optional[_builtins.str]:
         """
-        OCID of model
+        The OCID of Private Endpoint when endpointMode=Private.
         """
         return pulumi.get(self, "private_endpoint_id")
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> Optional[_builtins.str]:
+        """
+        OCID of Enterprise AI project.
+        """
+        return pulumi.get(self, "project_id")
+
+    @_builtins.property
+    @pulumi.getter(name="usersAttacheds")
+    def users_attacheds(self) -> Optional[Sequence['outputs.DifStackServiceDetailAdditionalDetailUsersAttached']]:
+        """
+        Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+        """
+        return pulumi.get(self, "users_attacheds")
+
+    @_builtins.property
+    @pulumi.getter(name="vectorStoreId")
+    def vector_store_id(self) -> Optional[_builtins.str]:
+        """
+        Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+        """
+        return pulumi.get(self, "vector_store_id")
 
 
 @pulumi.output_type
@@ -6690,6 +11710,56 @@ class DifStackServiceDetailAdditionalDetailAssignedConnection(dict):
 
 
 @pulumi.output_type
+class DifStackServiceDetailAdditionalDetailConfigSet(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "managedBy":
+            suggest = "managed_by"
+        elif key == "ociCacheConfigSetId":
+            suggest = "oci_cache_config_set_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackServiceDetailAdditionalDetailConfigSet. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackServiceDetailAdditionalDetailConfigSet.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackServiceDetailAdditionalDetailConfigSet.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 managed_by: Optional[_builtins.str] = None,
+                 oci_cache_config_set_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str managed_by: Owner of the lifecycle management.
+        :param _builtins.str oci_cache_config_set_id: OCID of the associated Oracle Cloud Infrastructure Cache Config Set.
+        """
+        if managed_by is not None:
+            pulumi.set(__self__, "managed_by", managed_by)
+        if oci_cache_config_set_id is not None:
+            pulumi.set(__self__, "oci_cache_config_set_id", oci_cache_config_set_id)
+
+    @_builtins.property
+    @pulumi.getter(name="managedBy")
+    def managed_by(self) -> Optional[_builtins.str]:
+        """
+        Owner of the lifecycle management.
+        """
+        return pulumi.get(self, "managed_by")
+
+    @_builtins.property
+    @pulumi.getter(name="ociCacheConfigSetId")
+    def oci_cache_config_set_id(self) -> Optional[_builtins.str]:
+        """
+        OCID of the associated Oracle Cloud Infrastructure Cache Config Set.
+        """
+        return pulumi.get(self, "oci_cache_config_set_id")
+
+
+@pulumi.output_type
 class DifStackServiceDetailAdditionalDetailEndpointDetail(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -6737,6 +11807,168 @@ class DifStackServiceDetailAdditionalDetailEndpointDetail(dict):
         Identifier for each endpoint.
         """
         return pulumi.get(self, "endpoint_name")
+
+
+@pulumi.output_type
+class DifStackServiceDetailAdditionalDetailHelmRelease(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "helmChartVersion":
+            suggest = "helm_chart_version"
+        elif key == "releaseName":
+            suggest = "release_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackServiceDetailAdditionalDetailHelmRelease. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackServiceDetailAdditionalDetailHelmRelease.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackServiceDetailAdditionalDetailHelmRelease.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 helm_chart_version: Optional[_builtins.str] = None,
+                 release_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str helm_chart_version: Version of the deployed Helm chart.
+        :param _builtins.str release_name: Name of the Helm release.
+        """
+        if helm_chart_version is not None:
+            pulumi.set(__self__, "helm_chart_version", helm_chart_version)
+        if release_name is not None:
+            pulumi.set(__self__, "release_name", release_name)
+
+    @_builtins.property
+    @pulumi.getter(name="helmChartVersion")
+    def helm_chart_version(self) -> Optional[_builtins.str]:
+        """
+        Version of the deployed Helm chart.
+        """
+        return pulumi.get(self, "helm_chart_version")
+
+    @_builtins.property
+    @pulumi.getter(name="releaseName")
+    def release_name(self) -> Optional[_builtins.str]:
+        """
+        Name of the Helm release.
+        """
+        return pulumi.get(self, "release_name")
+
+
+@pulumi.output_type
+class DifStackServiceDetailAdditionalDetailNodePool(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nodePoolId":
+            suggest = "node_pool_id"
+        elif key == "nodePoolName":
+            suggest = "node_pool_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackServiceDetailAdditionalDetailNodePool. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackServiceDetailAdditionalDetailNodePool.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackServiceDetailAdditionalDetailNodePool.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 node_pool_id: Optional[_builtins.str] = None,
+                 node_pool_name: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str node_pool_id: OCID of the OKE node pool.
+        :param _builtins.str node_pool_name: Name of the OKE node pool.
+        :param _builtins.str type: Type of the environment variable.
+        """
+        if node_pool_id is not None:
+            pulumi.set(__self__, "node_pool_id", node_pool_id)
+        if node_pool_name is not None:
+            pulumi.set(__self__, "node_pool_name", node_pool_name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="nodePoolId")
+    def node_pool_id(self) -> Optional[_builtins.str]:
+        """
+        OCID of the OKE node pool.
+        """
+        return pulumi.get(self, "node_pool_id")
+
+    @_builtins.property
+    @pulumi.getter(name="nodePoolName")
+    def node_pool_name(self) -> Optional[_builtins.str]:
+        """
+        Name of the OKE node pool.
+        """
+        return pulumi.get(self, "node_pool_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Type of the environment variable.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class DifStackServiceDetailAdditionalDetailUsersAttached(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "instanceId":
+            suggest = "instance_id"
+        elif key == "ociCacheUserId":
+            suggest = "oci_cache_user_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DifStackServiceDetailAdditionalDetailUsersAttached. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DifStackServiceDetailAdditionalDetailUsersAttached.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DifStackServiceDetailAdditionalDetailUsersAttached.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 instance_id: Optional[_builtins.str] = None,
+                 oci_cache_user_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.str oci_cache_user_id: OCID of the attached Oracle Cloud Infrastructure Cache User.
+        """
+        if instance_id is not None:
+            pulumi.set(__self__, "instance_id", instance_id)
+        if oci_cache_user_id is not None:
+            pulumi.set(__self__, "oci_cache_user_id", oci_cache_user_id)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> Optional[_builtins.str]:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ociCacheUserId")
+    def oci_cache_user_id(self) -> Optional[_builtins.str]:
+        """
+        OCID of the attached Oracle Cloud Infrastructure Cache User.
+        """
+        return pulumi.get(self, "oci_cache_user_id")
 
 
 @pulumi.output_type
@@ -36702,14 +41934,14 @@ class SelfSubscriptionSubscriptionDetails(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 billing_details: 'outputs.SelfSubscriptionSubscriptionDetailsBillingDetails',
+                 billing_details: Sequence['outputs.SelfSubscriptionSubscriptionDetailsBillingDetail'],
                  partner_registration_url: _builtins.str,
                  pricing_plan: 'outputs.SelfSubscriptionSubscriptionDetailsPricingPlan',
                  amount: Optional[_builtins.float] = None,
                  currency: Optional[_builtins.str] = None,
                  is_auto_renew: Optional[_builtins.bool] = None):
         """
-        :param 'SelfSubscriptionSubscriptionDetailsBillingDetailsArgs' billing_details: Billing details associated with the subscription plan and its usage dimensions.
+        :param Sequence['SelfSubscriptionSubscriptionDetailsBillingDetailArgs'] billing_details: Billing details associated with the subscription plan and its usage dimensions.
         :param _builtins.str partner_registration_url: The activation link given by the partner.
         :param 'SelfSubscriptionSubscriptionDetailsPricingPlanArgs' pricing_plan: A pricing plan details provided by the Publisher.
         :param _builtins.float amount: Tha amount for the currency type.
@@ -36728,7 +41960,7 @@ class SelfSubscriptionSubscriptionDetails(dict):
 
     @_builtins.property
     @pulumi.getter(name="billingDetails")
-    def billing_details(self) -> 'outputs.SelfSubscriptionSubscriptionDetailsBillingDetails':
+    def billing_details(self) -> Sequence['outputs.SelfSubscriptionSubscriptionDetailsBillingDetail']:
         """
         Billing details associated with the subscription plan and its usage dimensions.
         """
@@ -36776,7 +42008,7 @@ class SelfSubscriptionSubscriptionDetails(dict):
 
 
 @pulumi.output_type
-class SelfSubscriptionSubscriptionDetailsBillingDetails(dict):
+class SelfSubscriptionSubscriptionDetailsBillingDetail(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
@@ -36792,19 +42024,19 @@ class SelfSubscriptionSubscriptionDetailsBillingDetails(dict):
             suggest = "has_gov_sku"
 
         if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SelfSubscriptionSubscriptionDetailsBillingDetails. Access the value via the '{suggest}' property getter instead.")
+            pulumi.log.warn(f"Key '{key}' not found in SelfSubscriptionSubscriptionDetailsBillingDetail. Access the value via the '{suggest}' property getter instead.")
 
     def __getitem__(self, key: str) -> Any:
-        SelfSubscriptionSubscriptionDetailsBillingDetails.__key_warning(key)
+        SelfSubscriptionSubscriptionDetailsBillingDetail.__key_warning(key)
         return super().__getitem__(key)
 
     def get(self, key: str, default = None) -> Any:
-        SelfSubscriptionSubscriptionDetailsBillingDetails.__key_warning(key)
+        SelfSubscriptionSubscriptionDetailsBillingDetail.__key_warning(key)
         return super().get(key, default)
 
     def __init__(__self__, *,
                  billing_model: _builtins.str,
-                 meters: Sequence['outputs.SelfSubscriptionSubscriptionDetailsBillingDetailsMeter'],
+                 meters: Sequence['outputs.SelfSubscriptionSubscriptionDetailsBillingDetailMeter'],
                  metric_type: _builtins.str,
                  pricing_plan_key: _builtins.str,
                  rate_allocation: _builtins.float,
@@ -36812,7 +42044,7 @@ class SelfSubscriptionSubscriptionDetailsBillingDetails(dict):
                  has_gov_sku: Optional[_builtins.bool] = None):
         """
         :param _builtins.str billing_model: The billing model this billing detail applies to.
-        :param Sequence['SelfSubscriptionSubscriptionDetailsBillingDetailsMeterArgs'] meters: The meters associated with sku.
+        :param Sequence['SelfSubscriptionSubscriptionDetailsBillingDetailMeterArgs'] meters: The meters associated with sku.
         :param _builtins.str metric_type: The part's metric.
         :param _builtins.str pricing_plan_key: Unique key used to map this SKU to the pricing plan.
         :param _builtins.float rate_allocation: Tha rate of this sku meter.
@@ -36838,7 +42070,7 @@ class SelfSubscriptionSubscriptionDetailsBillingDetails(dict):
 
     @_builtins.property
     @pulumi.getter
-    def meters(self) -> Sequence['outputs.SelfSubscriptionSubscriptionDetailsBillingDetailsMeter']:
+    def meters(self) -> Sequence['outputs.SelfSubscriptionSubscriptionDetailsBillingDetailMeter']:
         """
         The meters associated with sku.
         """
@@ -36886,7 +42118,7 @@ class SelfSubscriptionSubscriptionDetailsBillingDetails(dict):
 
 
 @pulumi.output_type
-class SelfSubscriptionSubscriptionDetailsBillingDetailsMeter(dict):
+class SelfSubscriptionSubscriptionDetailsBillingDetailMeter(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
@@ -36896,24 +42128,24 @@ class SelfSubscriptionSubscriptionDetailsBillingDetailsMeter(dict):
             suggest = "extended_metadatas"
 
         if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SelfSubscriptionSubscriptionDetailsBillingDetailsMeter. Access the value via the '{suggest}' property getter instead.")
+            pulumi.log.warn(f"Key '{key}' not found in SelfSubscriptionSubscriptionDetailsBillingDetailMeter. Access the value via the '{suggest}' property getter instead.")
 
     def __getitem__(self, key: str) -> Any:
-        SelfSubscriptionSubscriptionDetailsBillingDetailsMeter.__key_warning(key)
+        SelfSubscriptionSubscriptionDetailsBillingDetailMeter.__key_warning(key)
         return super().__getitem__(key)
 
     def get(self, key: str, default = None) -> Any:
-        SelfSubscriptionSubscriptionDetailsBillingDetailsMeter.__key_warning(key)
+        SelfSubscriptionSubscriptionDetailsBillingDetailMeter.__key_warning(key)
         return super().get(key, default)
 
     def __init__(__self__, *,
                  name: _builtins.str,
                  rate_allocation: _builtins.float,
-                 extended_metadatas: Optional[Sequence['outputs.SelfSubscriptionSubscriptionDetailsBillingDetailsMeterExtendedMetadata']] = None):
+                 extended_metadatas: Optional[Sequence['outputs.SelfSubscriptionSubscriptionDetailsBillingDetailMeterExtendedMetadata']] = None):
         """
         :param _builtins.str name: Name of meter.
         :param _builtins.float rate_allocation: Tha rate of this sku meter.
-        :param Sequence['SelfSubscriptionSubscriptionDetailsBillingDetailsMeterExtendedMetadataArgs'] extended_metadatas: Additional data give by sku.
+        :param Sequence['SelfSubscriptionSubscriptionDetailsBillingDetailMeterExtendedMetadataArgs'] extended_metadatas: Additional data give by sku.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "rate_allocation", rate_allocation)
@@ -36938,7 +42170,7 @@ class SelfSubscriptionSubscriptionDetailsBillingDetailsMeter(dict):
 
     @_builtins.property
     @pulumi.getter(name="extendedMetadatas")
-    def extended_metadatas(self) -> Optional[Sequence['outputs.SelfSubscriptionSubscriptionDetailsBillingDetailsMeterExtendedMetadata']]:
+    def extended_metadatas(self) -> Optional[Sequence['outputs.SelfSubscriptionSubscriptionDetailsBillingDetailMeterExtendedMetadata']]:
         """
         Additional data give by sku.
         """
@@ -36946,7 +42178,7 @@ class SelfSubscriptionSubscriptionDetailsBillingDetailsMeter(dict):
 
 
 @pulumi.output_type
-class SelfSubscriptionSubscriptionDetailsBillingDetailsMeterExtendedMetadata(dict):
+class SelfSubscriptionSubscriptionDetailsBillingDetailMeterExtendedMetadata(dict):
     def __init__(__self__, *,
                  key: _builtins.str,
                  value: _builtins.str):
@@ -49810,21 +55042,23 @@ class GetDifStackAdbResult(dict):
                  db_version: _builtins.str,
                  db_workload: _builtins.str,
                  ecpu: _builtins.int,
+                 external_data_lakes: Sequence['outputs.GetDifStackAdbExternalDataLakeResult'],
                  instance_id: _builtins.str,
                  is_mtls_connection_required: _builtins.bool,
                  is_public: _builtins.bool,
                  subnet_id: _builtins.str,
                  tools_public_access: _builtins.str):
         """
-        :param _builtins.str admin_password_id: The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for admin password.
+        :param _builtins.str admin_password_id: The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
         :param _builtins.int data_storage_size_in_tbs: The size, in terabytes, of the data volume that will be created and attached to the database.
-        :param _builtins.str db_version: A valid Oracle Database version for Autonomous Database.
+        :param _builtins.str db_version: PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
         :param _builtins.str db_workload: DB Workload to be used with ADB. Accepted values are OLTP, DW.
         :param _builtins.int ecpu: The compute amount (ECPUs) available to the database.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param Sequence['GetDifStackAdbExternalDataLakeArgs'] external_data_lakes: Details of the bring your own object-storage bucket.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
         :param _builtins.bool is_mtls_connection_required: Specifies if the Autonomous Database requires mTLS connections.
         :param _builtins.bool is_public: If true then subnetId should not be provided.
-        :param _builtins.str subnet_id: The OCID of the subnet of the GGCS deployment's private endpoint.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         :param _builtins.str tools_public_access: This is an array of CIDR (classless inter-domain routing) notations for a subnet or VCN OCID (virtual cloud network Oracle Cloud ID). Allowed only when subnetId is provided (private ADB).
         """
         pulumi.set(__self__, "admin_password_id", admin_password_id)
@@ -49834,6 +55068,7 @@ class GetDifStackAdbResult(dict):
         pulumi.set(__self__, "db_version", db_version)
         pulumi.set(__self__, "db_workload", db_workload)
         pulumi.set(__self__, "ecpu", ecpu)
+        pulumi.set(__self__, "external_data_lakes", external_data_lakes)
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "is_mtls_connection_required", is_mtls_connection_required)
         pulumi.set(__self__, "is_public", is_public)
@@ -49844,7 +55079,7 @@ class GetDifStackAdbResult(dict):
     @pulumi.getter(name="adminPasswordId")
     def admin_password_id(self) -> _builtins.str:
         """
-        The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for admin password.
+        The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
         """
         return pulumi.get(self, "admin_password_id")
 
@@ -49870,7 +55105,7 @@ class GetDifStackAdbResult(dict):
     @pulumi.getter(name="dbVersion")
     def db_version(self) -> _builtins.str:
         """
-        A valid Oracle Database version for Autonomous Database.
+        PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
         """
         return pulumi.get(self, "db_version")
 
@@ -49891,10 +55126,18 @@ class GetDifStackAdbResult(dict):
         return pulumi.get(self, "ecpu")
 
     @_builtins.property
+    @pulumi.getter(name="externalDataLakes")
+    def external_data_lakes(self) -> Sequence['outputs.GetDifStackAdbExternalDataLakeResult']:
+        """
+        Details of the bring your own object-storage bucket.
+        """
+        return pulumi.get(self, "external_data_lakes")
+
+    @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -49918,7 +55161,7 @@ class GetDifStackAdbResult(dict):
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> _builtins.str:
         """
-        The OCID of the subnet of the GGCS deployment's private endpoint.
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -49937,6 +55180,9 @@ class GetDifStackAdbDbCredentialResult(dict):
                  secret_id: _builtins.str,
                  user_name: _builtins.str,
                  user_type: _builtins.str):
+        """
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         pulumi.set(__self__, "secret_id", secret_id)
         pulumi.set(__self__, "user_name", user_name)
         pulumi.set(__self__, "user_type", user_type)
@@ -49944,6 +55190,9 @@ class GetDifStackAdbDbCredentialResult(dict):
     @_builtins.property
     @pulumi.getter(name="secretId")
     def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         return pulumi.get(self, "secret_id")
 
     @_builtins.property
@@ -49958,16 +55207,56 @@ class GetDifStackAdbDbCredentialResult(dict):
 
 
 @pulumi.output_type
+class GetDifStackAdbExternalDataLakeResult(dict):
+    def __init__(__self__, *,
+                 adb_id: _builtins.str):
+        """
+        :param _builtins.str adb_id: OCID of the bring your own ADB instance.
+        """
+        pulumi.set(__self__, "adb_id", adb_id)
+
+    @_builtins.property
+    @pulumi.getter(name="adbId")
+    def adb_id(self) -> _builtins.str:
+        """
+        OCID of the bring your own ADB instance.
+        """
+        return pulumi.get(self, "adb_id")
+
+
+@pulumi.output_type
 class GetDifStackAidataplatformResult(dict):
     def __init__(__self__, *,
+                 alh_configurations: Sequence['outputs.GetDifStackAidataplatformAlhConfigurationResult'],
+                 catalogs: Sequence['outputs.GetDifStackAidataplatformCatalogResult'],
                  default_workspace_name: _builtins.str,
-                 instance_id: _builtins.str):
+                 instance_id: _builtins.str,
+                 manifest_object_storage_path: _builtins.str,
+                 workspaces: Sequence['outputs.GetDifStackAidataplatformWorkspaceResult']):
         """
+        :param Sequence['GetDifStackAidataplatformAlhConfigurationArgs'] alh_configurations: Lakehouse Configuration for enabling AI features in AIDP instance.
         :param _builtins.str default_workspace_name: A default workspace will be created with this name.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
         """
+        pulumi.set(__self__, "alh_configurations", alh_configurations)
+        pulumi.set(__self__, "catalogs", catalogs)
         pulumi.set(__self__, "default_workspace_name", default_workspace_name)
         pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "manifest_object_storage_path", manifest_object_storage_path)
+        pulumi.set(__self__, "workspaces", workspaces)
+
+    @_builtins.property
+    @pulumi.getter(name="alhConfigurations")
+    def alh_configurations(self) -> Sequence['outputs.GetDifStackAidataplatformAlhConfigurationResult']:
+        """
+        Lakehouse Configuration for enabling AI features in AIDP instance.
+        """
+        return pulumi.get(self, "alh_configurations")
+
+    @_builtins.property
+    @pulumi.getter
+    def catalogs(self) -> Sequence['outputs.GetDifStackAidataplatformCatalogResult']:
+        return pulumi.get(self, "catalogs")
 
     @_builtins.property
     @pulumi.getter(name="defaultWorkspaceName")
@@ -49981,9 +55270,618 @@ class GetDifStackAidataplatformResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="manifestObjectStoragePath")
+    def manifest_object_storage_path(self) -> _builtins.str:
+        return pulumi.get(self, "manifest_object_storage_path")
+
+    @_builtins.property
+    @pulumi.getter
+    def workspaces(self) -> Sequence['outputs.GetDifStackAidataplatformWorkspaceResult']:
+        return pulumi.get(self, "workspaces")
+
+
+@pulumi.output_type
+class GetDifStackAidataplatformAlhConfigurationResult(dict):
+    def __init__(__self__, *,
+                 admin_password_id: _builtins.str,
+                 dif_dependencies: Sequence['outputs.GetDifStackAidataplatformAlhConfigurationDifDependencyResult']):
+        """
+        :param _builtins.str admin_password_id: The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
+        :param Sequence['GetDifStackAidataplatformAlhConfigurationDifDependencyArgs'] dif_dependencies: DIF Service Dependency Details.
+        """
+        pulumi.set(__self__, "admin_password_id", admin_password_id)
+        pulumi.set(__self__, "dif_dependencies", dif_dependencies)
+
+    @_builtins.property
+    @pulumi.getter(name="adminPasswordId")
+    def admin_password_id(self) -> _builtins.str:
+        """
+        The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
+        """
+        return pulumi.get(self, "admin_password_id")
+
+    @_builtins.property
+    @pulumi.getter(name="difDependencies")
+    def dif_dependencies(self) -> Sequence['outputs.GetDifStackAidataplatformAlhConfigurationDifDependencyResult']:
+        """
+        DIF Service Dependency Details.
+        """
+        return pulumi.get(self, "dif_dependencies")
+
+
+@pulumi.output_type
+class GetDifStackAidataplatformAlhConfigurationDifDependencyResult(dict):
+    def __init__(__self__, *,
+                 service_instance_id: _builtins.str,
+                 service_type: _builtins.str):
+        """
+        :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
+        :param _builtins.str service_type: Supported service name.
+        """
+        pulumi.set(__self__, "service_instance_id", service_instance_id)
+        pulumi.set(__self__, "service_type", service_type)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceInstanceId")
+    def service_instance_id(self) -> _builtins.str:
+        """
+        InstanceId of service which is part of the Stack.
+        """
+        return pulumi.get(self, "service_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        Supported service name.
+        """
+        return pulumi.get(self, "service_type")
+
+
+@pulumi.output_type
+class GetDifStackAidataplatformCatalogResult(dict):
+    def __init__(__self__, *,
+                 action: _builtins.str,
+                 catalog_name: _builtins.str,
+                 catalog_type: _builtins.str,
+                 connection_details: Sequence['outputs.GetDifStackAidataplatformCatalogConnectionDetailResult'],
+                 source_type: _builtins.str):
+        """
+        :param Sequence['GetDifStackAidataplatformCatalogConnectionDetailArgs'] connection_details: Details of services to create private endpoint.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "catalog_name", catalog_name)
+        pulumi.set(__self__, "catalog_type", catalog_type)
+        pulumi.set(__self__, "connection_details", connection_details)
+        pulumi.set(__self__, "source_type", source_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> _builtins.str:
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter(name="catalogName")
+    def catalog_name(self) -> _builtins.str:
+        return pulumi.get(self, "catalog_name")
+
+    @_builtins.property
+    @pulumi.getter(name="catalogType")
+    def catalog_type(self) -> _builtins.str:
+        return pulumi.get(self, "catalog_type")
+
+    @_builtins.property
+    @pulumi.getter(name="connectionDetails")
+    def connection_details(self) -> Sequence['outputs.GetDifStackAidataplatformCatalogConnectionDetailResult']:
+        """
+        Details of services to create private endpoint.
+        """
+        return pulumi.get(self, "connection_details")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceType")
+    def source_type(self) -> _builtins.str:
+        return pulumi.get(self, "source_type")
+
+
+@pulumi.output_type
+class GetDifStackAidataplatformCatalogConnectionDetailResult(dict):
+    def __init__(__self__, *,
+                 connection_properties: Sequence['outputs.GetDifStackAidataplatformCatalogConnectionDetailConnectionPropertyResult'],
+                 dif_dependencies: Sequence['outputs.GetDifStackAidataplatformCatalogConnectionDetailDifDependencyResult']):
+        """
+        :param Sequence['GetDifStackAidataplatformCatalogConnectionDetailDifDependencyArgs'] dif_dependencies: DIF Service Dependency Details.
+        """
+        pulumi.set(__self__, "connection_properties", connection_properties)
+        pulumi.set(__self__, "dif_dependencies", dif_dependencies)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionProperties")
+    def connection_properties(self) -> Sequence['outputs.GetDifStackAidataplatformCatalogConnectionDetailConnectionPropertyResult']:
+        return pulumi.get(self, "connection_properties")
+
+    @_builtins.property
+    @pulumi.getter(name="difDependencies")
+    def dif_dependencies(self) -> Sequence['outputs.GetDifStackAidataplatformCatalogConnectionDetailDifDependencyResult']:
+        """
+        DIF Service Dependency Details.
+        """
+        return pulumi.get(self, "dif_dependencies")
+
+
+@pulumi.output_type
+class GetDifStackAidataplatformCatalogConnectionDetailConnectionPropertyResult(dict):
+    def __init__(__self__, *,
+                 db_connection_profile: _builtins.str,
+                 db_password_secret_id: _builtins.str,
+                 db_user_name: _builtins.str,
+                 private_workspace_name: _builtins.str):
+        pulumi.set(__self__, "db_connection_profile", db_connection_profile)
+        pulumi.set(__self__, "db_password_secret_id", db_password_secret_id)
+        pulumi.set(__self__, "db_user_name", db_user_name)
+        pulumi.set(__self__, "private_workspace_name", private_workspace_name)
+
+    @_builtins.property
+    @pulumi.getter(name="dbConnectionProfile")
+    def db_connection_profile(self) -> _builtins.str:
+        return pulumi.get(self, "db_connection_profile")
+
+    @_builtins.property
+    @pulumi.getter(name="dbPasswordSecretId")
+    def db_password_secret_id(self) -> _builtins.str:
+        return pulumi.get(self, "db_password_secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="dbUserName")
+    def db_user_name(self) -> _builtins.str:
+        return pulumi.get(self, "db_user_name")
+
+    @_builtins.property
+    @pulumi.getter(name="privateWorkspaceName")
+    def private_workspace_name(self) -> _builtins.str:
+        return pulumi.get(self, "private_workspace_name")
+
+
+@pulumi.output_type
+class GetDifStackAidataplatformCatalogConnectionDetailDifDependencyResult(dict):
+    def __init__(__self__, *,
+                 service_instance_id: _builtins.str,
+                 service_type: _builtins.str):
+        """
+        :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
+        :param _builtins.str service_type: Supported service name.
+        """
+        pulumi.set(__self__, "service_instance_id", service_instance_id)
+        pulumi.set(__self__, "service_type", service_type)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceInstanceId")
+    def service_instance_id(self) -> _builtins.str:
+        """
+        InstanceId of service which is part of the Stack.
+        """
+        return pulumi.get(self, "service_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        Supported service name.
+        """
+        return pulumi.get(self, "service_type")
+
+
+@pulumi.output_type
+class GetDifStackAidataplatformWorkspaceResult(dict):
+    def __init__(__self__, *,
+                 action: _builtins.str,
+                 env_configs_object_storage_path: _builtins.str,
+                 name: _builtins.str,
+                 workspace_details: Sequence['outputs.GetDifStackAidataplatformWorkspaceWorkspaceDetailResult']):
+        """
+        :param _builtins.str name: Name of the environment variable.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "env_configs_object_storage_path", env_configs_object_storage_path)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "workspace_details", workspace_details)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> _builtins.str:
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter(name="envConfigsObjectStoragePath")
+    def env_configs_object_storage_path(self) -> _builtins.str:
+        return pulumi.get(self, "env_configs_object_storage_path")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the environment variable.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceDetails")
+    def workspace_details(self) -> Sequence['outputs.GetDifStackAidataplatformWorkspaceWorkspaceDetailResult']:
+        return pulumi.get(self, "workspace_details")
+
+
+@pulumi.output_type
+class GetDifStackAidataplatformWorkspaceWorkspaceDetailResult(dict):
+    def __init__(__self__, *,
+                 default_catalog_name: _builtins.str,
+                 networks: Sequence['outputs.GetDifStackAidataplatformWorkspaceWorkspaceDetailNetworkResult']):
+        pulumi.set(__self__, "default_catalog_name", default_catalog_name)
+        pulumi.set(__self__, "networks", networks)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultCatalogName")
+    def default_catalog_name(self) -> _builtins.str:
+        return pulumi.get(self, "default_catalog_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def networks(self) -> Sequence['outputs.GetDifStackAidataplatformWorkspaceWorkspaceDetailNetworkResult']:
+        return pulumi.get(self, "networks")
+
+
+@pulumi.output_type
+class GetDifStackAidataplatformWorkspaceWorkspaceDetailNetworkResult(dict):
+    def __init__(__self__, *,
+                 nsg_ids: Sequence[_builtins.str],
+                 scan_details: Sequence['outputs.GetDifStackAidataplatformWorkspaceWorkspaceDetailNetworkScanDetailResult'],
+                 subnet_id: _builtins.str):
+        """
+        :param Sequence[_builtins.str] nsg_ids: Network Security Group OCIDs associated with the DB System.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        pulumi.set(__self__, "nsg_ids", nsg_ids)
+        pulumi.set(__self__, "scan_details", scan_details)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="nsgIds")
+    def nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        Network Security Group OCIDs associated with the DB System.
+        """
+        return pulumi.get(self, "nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="scanDetails")
+    def scan_details(self) -> Sequence['outputs.GetDifStackAidataplatformWorkspaceWorkspaceDetailNetworkScanDetailResult']:
+        return pulumi.get(self, "scan_details")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        return pulumi.get(self, "subnet_id")
+
+
+@pulumi.output_type
+class GetDifStackAidataplatformWorkspaceWorkspaceDetailNetworkScanDetailResult(dict):
+    def __init__(__self__, *,
+                 fqdn: _builtins.str,
+                 port: _builtins.str):
+        pulumi.set(__self__, "fqdn", fqdn)
+        pulumi.set(__self__, "port", port)
+
+    @_builtins.property
+    @pulumi.getter
+    def fqdn(self) -> _builtins.str:
+        return pulumi.get(self, "fqdn")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.str:
+        return pulumi.get(self, "port")
+
+
+@pulumi.output_type
+class GetDifStackCacheResult(dict):
+    def __init__(__self__, *,
+                 clusters: Sequence['outputs.GetDifStackCacheClusterResult'],
+                 users: Sequence['outputs.GetDifStackCacheUserResult']):
+        """
+        :param Sequence['GetDifStackCacheClusterArgs'] clusters: Oracle Cloud Infrastructure Cache Cluster definitions.
+        :param Sequence['GetDifStackCacheUserArgs'] users: Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+        """
+        pulumi.set(__self__, "clusters", clusters)
+        pulumi.set(__self__, "users", users)
+
+    @_builtins.property
+    @pulumi.getter
+    def clusters(self) -> Sequence['outputs.GetDifStackCacheClusterResult']:
+        """
+        Oracle Cloud Infrastructure Cache Cluster definitions.
+        """
+        return pulumi.get(self, "clusters")
+
+    @_builtins.property
+    @pulumi.getter
+    def users(self) -> Sequence['outputs.GetDifStackCacheUserResult']:
+        """
+        Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+        """
+        return pulumi.get(self, "users")
+
+
+@pulumi.output_type
+class GetDifStackCacheClusterResult(dict):
+    def __init__(__self__, *,
+                 cluster_mode: _builtins.str,
+                 config_set_details: Sequence['outputs.GetDifStackCacheClusterConfigSetDetailResult'],
+                 config_set_id: _builtins.str,
+                 dif_dependencies: Sequence['outputs.GetDifStackCacheClusterDifDependencyResult'],
+                 instance_id: _builtins.str,
+                 node_count: _builtins.int,
+                 node_memory_in_gbs: _builtins.float,
+                 nsg_ids: Sequence[_builtins.str],
+                 shard_count: _builtins.int,
+                 software_version: _builtins.str,
+                 subnet_id: _builtins.str):
+        """
+        :param _builtins.str cluster_mode: Oracle Cloud Infrastructure Cache cluster topology mode.
+        :param Sequence['GetDifStackCacheClusterConfigSetDetailArgs'] config_set_details: Inline Config Set parameter values. Only one of configSetId and configSetDetail can be provided.
+        :param _builtins.str config_set_id: Existing Oracle Cloud Infrastructure Cache Config Set OCID. Only one of configSetId and configSetDetail can be provided.
+        :param Sequence['GetDifStackCacheClusterDifDependencyArgs'] dif_dependencies: Cache users to attach to this Cluster.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.int node_count: Number of database nodes. One node is primary and additional nodes are read replicas.
+        :param _builtins.float node_memory_in_gbs: Memory in GB available to each node.
+        :param Sequence[_builtins.str] nsg_ids: Network Security Group OCIDs associated with the DB System.
+        :param _builtins.int shard_count: Required for SHARDED Cluster mode and not allowed for NONSHARDED Cluster mode.
+        :param _builtins.str software_version: Oracle Cloud Infrastructure Cache software version.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        pulumi.set(__self__, "cluster_mode", cluster_mode)
+        pulumi.set(__self__, "config_set_details", config_set_details)
+        pulumi.set(__self__, "config_set_id", config_set_id)
+        pulumi.set(__self__, "dif_dependencies", dif_dependencies)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "node_count", node_count)
+        pulumi.set(__self__, "node_memory_in_gbs", node_memory_in_gbs)
+        pulumi.set(__self__, "nsg_ids", nsg_ids)
+        pulumi.set(__self__, "shard_count", shard_count)
+        pulumi.set(__self__, "software_version", software_version)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterMode")
+    def cluster_mode(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure Cache cluster topology mode.
+        """
+        return pulumi.get(self, "cluster_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="configSetDetails")
+    def config_set_details(self) -> Sequence['outputs.GetDifStackCacheClusterConfigSetDetailResult']:
+        """
+        Inline Config Set parameter values. Only one of configSetId and configSetDetail can be provided.
+        """
+        return pulumi.get(self, "config_set_details")
+
+    @_builtins.property
+    @pulumi.getter(name="configSetId")
+    def config_set_id(self) -> _builtins.str:
+        """
+        Existing Oracle Cloud Infrastructure Cache Config Set OCID. Only one of configSetId and configSetDetail can be provided.
+        """
+        return pulumi.get(self, "config_set_id")
+
+    @_builtins.property
+    @pulumi.getter(name="difDependencies")
+    def dif_dependencies(self) -> Sequence['outputs.GetDifStackCacheClusterDifDependencyResult']:
+        """
+        Cache users to attach to this Cluster.
+        """
+        return pulumi.get(self, "dif_dependencies")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeCount")
+    def node_count(self) -> _builtins.int:
+        """
+        Number of database nodes. One node is primary and additional nodes are read replicas.
+        """
+        return pulumi.get(self, "node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeMemoryInGbs")
+    def node_memory_in_gbs(self) -> _builtins.float:
+        """
+        Memory in GB available to each node.
+        """
+        return pulumi.get(self, "node_memory_in_gbs")
+
+    @_builtins.property
+    @pulumi.getter(name="nsgIds")
+    def nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        Network Security Group OCIDs associated with the DB System.
+        """
+        return pulumi.get(self, "nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="shardCount")
+    def shard_count(self) -> _builtins.int:
+        """
+        Required for SHARDED Cluster mode and not allowed for NONSHARDED Cluster mode.
+        """
+        return pulumi.get(self, "shard_count")
+
+    @_builtins.property
+    @pulumi.getter(name="softwareVersion")
+    def software_version(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure Cache software version.
+        """
+        return pulumi.get(self, "software_version")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        return pulumi.get(self, "subnet_id")
+
+
+@pulumi.output_type
+class GetDifStackCacheClusterConfigSetDetailResult(dict):
+    def __init__(__self__, *,
+                 config_key: _builtins.str,
+                 config_value: _builtins.str):
+        """
+        :param _builtins.str config_key: Oracle Cloud Infrastructure Cache configuration parameter name.
+        :param _builtins.str config_value: Oracle Cloud Infrastructure Cache configuration parameter value.
+        """
+        pulumi.set(__self__, "config_key", config_key)
+        pulumi.set(__self__, "config_value", config_value)
+
+    @_builtins.property
+    @pulumi.getter(name="configKey")
+    def config_key(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure Cache configuration parameter name.
+        """
+        return pulumi.get(self, "config_key")
+
+    @_builtins.property
+    @pulumi.getter(name="configValue")
+    def config_value(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure Cache configuration parameter value.
+        """
+        return pulumi.get(self, "config_value")
+
+
+@pulumi.output_type
+class GetDifStackCacheClusterDifDependencyResult(dict):
+    def __init__(__self__, *,
+                 service_instance_id: _builtins.str,
+                 service_type: _builtins.str):
+        """
+        :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
+        :param _builtins.str service_type: Supported service name.
+        """
+        pulumi.set(__self__, "service_instance_id", service_instance_id)
+        pulumi.set(__self__, "service_type", service_type)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceInstanceId")
+    def service_instance_id(self) -> _builtins.str:
+        """
+        InstanceId of service which is part of the Stack.
+        """
+        return pulumi.get(self, "service_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        Supported service name.
+        """
+        return pulumi.get(self, "service_type")
+
+
+@pulumi.output_type
+class GetDifStackCacheUserResult(dict):
+    def __init__(__self__, *,
+                 acl_string: _builtins.str,
+                 authentication_modes: Sequence['outputs.GetDifStackCacheUserAuthenticationModeResult'],
+                 instance_id: _builtins.str,
+                 status: _builtins.str):
+        """
+        :param _builtins.str acl_string: Redis ACL rules applied to the Cache user.
+        :param Sequence['GetDifStackCacheUserAuthenticationModeArgs'] authentication_modes: Oracle Cloud Infrastructure Cache user authentication details.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.str status: Oracle Cloud Infrastructure Cache user status.
+        """
+        pulumi.set(__self__, "acl_string", acl_string)
+        pulumi.set(__self__, "authentication_modes", authentication_modes)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="aclString")
+    def acl_string(self) -> _builtins.str:
+        """
+        Redis ACL rules applied to the Cache user.
+        """
+        return pulumi.get(self, "acl_string")
+
+    @_builtins.property
+    @pulumi.getter(name="authenticationModes")
+    def authentication_modes(self) -> Sequence['outputs.GetDifStackCacheUserAuthenticationModeResult']:
+        """
+        Oracle Cloud Infrastructure Cache user authentication details.
+        """
+        return pulumi.get(self, "authentication_modes")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure Cache user status.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class GetDifStackCacheUserAuthenticationModeResult(dict):
+    def __init__(__self__, *,
+                 secret_id: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        :param _builtins.str type: Type of the environment variable.
+        """
+        pulumi.set(__self__, "secret_id", secret_id)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="secretId")
+    def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
+        return pulumi.get(self, "secret_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of the environment variable.
+        """
+        return pulumi.get(self, "type")
 
 
 @pulumi.output_type
@@ -50008,10 +55906,10 @@ class GetDifStackDataflowResult(dict):
         :param Sequence['GetDifStackDataflowDriverShapeConfigArgs'] driver_shape_configs: This is used to configure the shape of the driver or executor if a flexible shape is used.
         :param _builtins.str executor_shape: The VM shape for the executors. Sets the executor cores and memory.
         :param Sequence['GetDifStackDataflowExecutorShapeConfigArgs'] executor_shape_configs: This is used to configure the shape of the driver or executor if a flexible shape is used.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
         :param _builtins.str log_bucket_instance_id: InstanceId of log bucket created as part of objectstorage service in stack. Used for storing application run logs.
         :param _builtins.int num_executors: The number of executor VMs requested.
-        :param _builtins.str private_endpoint_id: OCID of model
+        :param _builtins.str private_endpoint_id: The OCID of Private Endpoint when endpointMode=Private.
         :param _builtins.str spark_version: The Spark version utilized to run the application.
         :param _builtins.str warehouse_bucket_instance_id: InstanceId of warehouse bucket created as part of objectstorage service in stack. Mandatory for SQL applications.
         """
@@ -50083,7 +55981,7 @@ class GetDifStackDataflowResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -50107,7 +56005,7 @@ class GetDifStackDataflowResult(dict):
     @pulumi.getter(name="privateEndpointId")
     def private_endpoint_id(self) -> _builtins.str:
         """
-        OCID of model
+        The OCID of Private Endpoint when endpointMode=Private.
         """
         return pulumi.get(self, "private_endpoint_id")
 
@@ -50135,7 +56033,7 @@ class GetDifStackDataflowConnectionResult(dict):
                  subnet_id: _builtins.str):
         """
         :param Sequence['GetDifStackDataflowConnectionConnectionDetailArgs'] connection_details: Details of services to create private endpoint.
-        :param _builtins.str subnet_id: The OCID of the subnet of the GGCS deployment's private endpoint.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         """
         pulumi.set(__self__, "connection_details", connection_details)
         pulumi.set(__self__, "subnet_id", subnet_id)
@@ -50152,7 +56050,7 @@ class GetDifStackDataflowConnectionResult(dict):
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> _builtins.str:
         """
-        The OCID of the subnet of the GGCS deployment's private endpoint.
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -50163,7 +56061,7 @@ class GetDifStackDataflowConnectionConnectionDetailResult(dict):
                  dif_dependencies: Sequence['outputs.GetDifStackDataflowConnectionConnectionDetailDifDependencyResult'],
                  domain_names: Sequence[_builtins.str]):
         """
-        :param Sequence['GetDifStackDataflowConnectionConnectionDetailDifDependencyArgs'] dif_dependencies: List of Service Dependency Details for connection creation.
+        :param Sequence['GetDifStackDataflowConnectionConnectionDetailDifDependencyArgs'] dif_dependencies: Cache users to attach to this Cluster.
         :param Sequence[_builtins.str] domain_names: An array of DNS zone names.
         """
         pulumi.set(__self__, "dif_dependencies", dif_dependencies)
@@ -50173,7 +56071,7 @@ class GetDifStackDataflowConnectionConnectionDetailResult(dict):
     @pulumi.getter(name="difDependencies")
     def dif_dependencies(self) -> Sequence['outputs.GetDifStackDataflowConnectionConnectionDetailDifDependencyResult']:
         """
-        List of Service Dependency Details for connection creation.
+        Cache users to attach to this Cluster.
         """
         return pulumi.get(self, "dif_dependencies")
 
@@ -50193,7 +56091,7 @@ class GetDifStackDataflowConnectionConnectionDetailDifDependencyResult(dict):
                  service_type: _builtins.str):
         """
         :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
-        :param _builtins.str service_type: name of the cloud service
+        :param _builtins.str service_type: Supported service name.
         """
         pulumi.set(__self__, "service_instance_id", service_instance_id)
         pulumi.set(__self__, "service_type", service_type)
@@ -50210,7 +56108,7 @@ class GetDifStackDataflowConnectionConnectionDetailDifDependencyResult(dict):
     @pulumi.getter(name="serviceType")
     def service_type(self) -> _builtins.str:
         """
-        name of the cloud service
+        Supported service name.
         """
         return pulumi.get(self, "service_type")
 
@@ -50221,8 +56119,8 @@ class GetDifStackDataflowDriverShapeConfigResult(dict):
                  memory_in_gbs: _builtins.int,
                  ocpus: _builtins.int):
         """
-        :param _builtins.int memory_in_gbs: The amount of memory used for the driver or executors.
-        :param _builtins.int ocpus: The total number of OCPUs used for the driver or executors. See here for details.
+        :param _builtins.int memory_in_gbs: Memory in GBs for flexible node shapes.
+        :param _builtins.int ocpus: Number of OCPUs for flexible node shapes.
         """
         pulumi.set(__self__, "memory_in_gbs", memory_in_gbs)
         pulumi.set(__self__, "ocpus", ocpus)
@@ -50231,7 +56129,7 @@ class GetDifStackDataflowDriverShapeConfigResult(dict):
     @pulumi.getter(name="memoryInGbs")
     def memory_in_gbs(self) -> _builtins.int:
         """
-        The amount of memory used for the driver or executors.
+        Memory in GBs for flexible node shapes.
         """
         return pulumi.get(self, "memory_in_gbs")
 
@@ -50239,7 +56137,7 @@ class GetDifStackDataflowDriverShapeConfigResult(dict):
     @pulumi.getter
     def ocpus(self) -> _builtins.int:
         """
-        The total number of OCPUs used for the driver or executors. See here for details.
+        Number of OCPUs for flexible node shapes.
         """
         return pulumi.get(self, "ocpus")
 
@@ -50250,8 +56148,8 @@ class GetDifStackDataflowExecutorShapeConfigResult(dict):
                  memory_in_gbs: _builtins.int,
                  ocpus: _builtins.int):
         """
-        :param _builtins.int memory_in_gbs: The amount of memory used for the driver or executors.
-        :param _builtins.int ocpus: The total number of OCPUs used for the driver or executors. See here for details.
+        :param _builtins.int memory_in_gbs: Memory in GBs for flexible node shapes.
+        :param _builtins.int ocpus: Number of OCPUs for flexible node shapes.
         """
         pulumi.set(__self__, "memory_in_gbs", memory_in_gbs)
         pulumi.set(__self__, "ocpus", ocpus)
@@ -50260,7 +56158,7 @@ class GetDifStackDataflowExecutorShapeConfigResult(dict):
     @pulumi.getter(name="memoryInGbs")
     def memory_in_gbs(self) -> _builtins.int:
         """
-        The amount of memory used for the driver or executors.
+        Memory in GBs for flexible node shapes.
         """
         return pulumi.get(self, "memory_in_gbs")
 
@@ -50268,9 +56166,1095 @@ class GetDifStackDataflowExecutorShapeConfigResult(dict):
     @pulumi.getter
     def ocpus(self) -> _builtins.int:
         """
-        The total number of OCPUs used for the driver or executors. See here for details.
+        Number of OCPUs for flexible node shapes.
         """
         return pulumi.get(self, "ocpus")
+
+
+@pulumi.output_type
+class GetDifStackDataintegrationResult(dict):
+    def __init__(__self__, *,
+                 data_assets: Sequence['outputs.GetDifStackDataintegrationDataAssetResult'],
+                 import_requests: Sequence['outputs.GetDifStackDataintegrationImportRequestResult'],
+                 instance_id: _builtins.str,
+                 is_private_network_enabled: _builtins.bool,
+                 subnet_id: _builtins.str,
+                 update_task_schedules: Sequence['outputs.GetDifStackDataintegrationUpdateTaskScheduleResult']):
+        """
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.bool is_private_network_enabled: Specifies whether the private network connection is enabled or disabled.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        pulumi.set(__self__, "data_assets", data_assets)
+        pulumi.set(__self__, "import_requests", import_requests)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "is_private_network_enabled", is_private_network_enabled)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        pulumi.set(__self__, "update_task_schedules", update_task_schedules)
+
+    @_builtins.property
+    @pulumi.getter(name="dataAssets")
+    def data_assets(self) -> Sequence['outputs.GetDifStackDataintegrationDataAssetResult']:
+        return pulumi.get(self, "data_assets")
+
+    @_builtins.property
+    @pulumi.getter(name="importRequests")
+    def import_requests(self) -> Sequence['outputs.GetDifStackDataintegrationImportRequestResult']:
+        return pulumi.get(self, "import_requests")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="isPrivateNetworkEnabled")
+    def is_private_network_enabled(self) -> _builtins.bool:
+        """
+        Specifies whether the private network connection is enabled or disabled.
+        """
+        return pulumi.get(self, "is_private_network_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTaskSchedules")
+    def update_task_schedules(self) -> Sequence['outputs.GetDifStackDataintegrationUpdateTaskScheduleResult']:
+        return pulumi.get(self, "update_task_schedules")
+
+
+@pulumi.output_type
+class GetDifStackDataintegrationDataAssetResult(dict):
+    def __init__(__self__, *,
+                 adbs: Sequence['outputs.GetDifStackDataintegrationDataAssetAdbResult'],
+                 objectstorages: Sequence['outputs.GetDifStackDataintegrationDataAssetObjectstorageResult']):
+        """
+        :param Sequence['GetDifStackDataintegrationDataAssetAdbArgs'] adbs: ADB details if adb is included in the services.
+        :param Sequence['GetDifStackDataintegrationDataAssetObjectstorageArgs'] objectstorages: Object Storage Details if object storage is included in services.
+        """
+        pulumi.set(__self__, "adbs", adbs)
+        pulumi.set(__self__, "objectstorages", objectstorages)
+
+    @_builtins.property
+    @pulumi.getter
+    def adbs(self) -> Sequence['outputs.GetDifStackDataintegrationDataAssetAdbResult']:
+        """
+        ADB details if adb is included in the services.
+        """
+        return pulumi.get(self, "adbs")
+
+    @_builtins.property
+    @pulumi.getter
+    def objectstorages(self) -> Sequence['outputs.GetDifStackDataintegrationDataAssetObjectstorageResult']:
+        """
+        Object Storage Details if object storage is included in services.
+        """
+        return pulumi.get(self, "objectstorages")
+
+
+@pulumi.output_type
+class GetDifStackDataintegrationDataAssetAdbResult(dict):
+    def __init__(__self__, *,
+                 connections: Sequence['outputs.GetDifStackDataintegrationDataAssetAdbConnectionResult'],
+                 default_connection: _builtins.str,
+                 dif_dependencies: Sequence['outputs.GetDifStackDataintegrationDataAssetAdbDifDependencyResult'],
+                 identifier: _builtins.str,
+                 type: _builtins.str,
+                 wallet_id: _builtins.str,
+                 wallet_password_id: _builtins.str):
+        """
+        :param Sequence['GetDifStackDataintegrationDataAssetAdbConnectionArgs'] connections: Connection details to be associated with the Goldengate deployment.
+        :param Sequence['GetDifStackDataintegrationDataAssetAdbDifDependencyArgs'] dif_dependencies: Cache users to attach to this Cluster.
+        :param _builtins.str type: Type of the environment variable.
+        """
+        pulumi.set(__self__, "connections", connections)
+        pulumi.set(__self__, "default_connection", default_connection)
+        pulumi.set(__self__, "dif_dependencies", dif_dependencies)
+        pulumi.set(__self__, "identifier", identifier)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "wallet_id", wallet_id)
+        pulumi.set(__self__, "wallet_password_id", wallet_password_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def connections(self) -> Sequence['outputs.GetDifStackDataintegrationDataAssetAdbConnectionResult']:
+        """
+        Connection details to be associated with the Goldengate deployment.
+        """
+        return pulumi.get(self, "connections")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultConnection")
+    def default_connection(self) -> _builtins.str:
+        return pulumi.get(self, "default_connection")
+
+    @_builtins.property
+    @pulumi.getter(name="difDependencies")
+    def dif_dependencies(self) -> Sequence['outputs.GetDifStackDataintegrationDataAssetAdbDifDependencyResult']:
+        """
+        Cache users to attach to this Cluster.
+        """
+        return pulumi.get(self, "dif_dependencies")
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> _builtins.str:
+        return pulumi.get(self, "identifier")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of the environment variable.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="walletId")
+    def wallet_id(self) -> _builtins.str:
+        return pulumi.get(self, "wallet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="walletPasswordId")
+    def wallet_password_id(self) -> _builtins.str:
+        return pulumi.get(self, "wallet_password_id")
+
+
+@pulumi.output_type
+class GetDifStackDataintegrationDataAssetAdbConnectionResult(dict):
+    def __init__(__self__, *,
+                 connection_identifier: _builtins.str,
+                 password_id: _builtins.str,
+                 tns_alias: _builtins.str,
+                 username: _builtins.str):
+        """
+        :param _builtins.str username: PostgreSql administrator username.
+        """
+        pulumi.set(__self__, "connection_identifier", connection_identifier)
+        pulumi.set(__self__, "password_id", password_id)
+        pulumi.set(__self__, "tns_alias", tns_alias)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionIdentifier")
+    def connection_identifier(self) -> _builtins.str:
+        return pulumi.get(self, "connection_identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordId")
+    def password_id(self) -> _builtins.str:
+        return pulumi.get(self, "password_id")
+
+    @_builtins.property
+    @pulumi.getter(name="tnsAlias")
+    def tns_alias(self) -> _builtins.str:
+        return pulumi.get(self, "tns_alias")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> _builtins.str:
+        """
+        PostgreSql administrator username.
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class GetDifStackDataintegrationDataAssetAdbDifDependencyResult(dict):
+    def __init__(__self__, *,
+                 service_id: _builtins.str,
+                 service_instance_id: _builtins.str,
+                 service_type: _builtins.str):
+        """
+        :param _builtins.str service_id: ID for the service
+        :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
+        :param _builtins.str service_type: Supported service name.
+        """
+        pulumi.set(__self__, "service_id", service_id)
+        pulumi.set(__self__, "service_instance_id", service_instance_id)
+        pulumi.set(__self__, "service_type", service_type)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceId")
+    def service_id(self) -> _builtins.str:
+        """
+        ID for the service
+        """
+        return pulumi.get(self, "service_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceInstanceId")
+    def service_instance_id(self) -> _builtins.str:
+        """
+        InstanceId of service which is part of the Stack.
+        """
+        return pulumi.get(self, "service_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        Supported service name.
+        """
+        return pulumi.get(self, "service_type")
+
+
+@pulumi.output_type
+class GetDifStackDataintegrationDataAssetObjectstorageResult(dict):
+    def __init__(__self__, *,
+                 connection_identifier: _builtins.str,
+                 identifier: _builtins.str):
+        pulumi.set(__self__, "connection_identifier", connection_identifier)
+        pulumi.set(__self__, "identifier", identifier)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionIdentifier")
+    def connection_identifier(self) -> _builtins.str:
+        return pulumi.get(self, "connection_identifier")
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> _builtins.str:
+        return pulumi.get(self, "identifier")
+
+
+@pulumi.output_type
+class GetDifStackDataintegrationImportRequestResult(dict):
+    def __init__(__self__, *,
+                 are_data_asset_references_included: _builtins.bool,
+                 backup_bucket_id: _builtins.str,
+                 bucket_name: _builtins.str,
+                 file_name: _builtins.str,
+                 identifier: _builtins.str,
+                 import_conflict_resolutions: Sequence['outputs.GetDifStackDataintegrationImportRequestImportConflictResolutionResult'],
+                 object_type: _builtins.str):
+        pulumi.set(__self__, "are_data_asset_references_included", are_data_asset_references_included)
+        pulumi.set(__self__, "backup_bucket_id", backup_bucket_id)
+        pulumi.set(__self__, "bucket_name", bucket_name)
+        pulumi.set(__self__, "file_name", file_name)
+        pulumi.set(__self__, "identifier", identifier)
+        pulumi.set(__self__, "import_conflict_resolutions", import_conflict_resolutions)
+        pulumi.set(__self__, "object_type", object_type)
+
+    @_builtins.property
+    @pulumi.getter(name="areDataAssetReferencesIncluded")
+    def are_data_asset_references_included(self) -> _builtins.bool:
+        return pulumi.get(self, "are_data_asset_references_included")
+
+    @_builtins.property
+    @pulumi.getter(name="backupBucketId")
+    def backup_bucket_id(self) -> _builtins.str:
+        return pulumi.get(self, "backup_bucket_id")
+
+    @_builtins.property
+    @pulumi.getter(name="bucketName")
+    def bucket_name(self) -> _builtins.str:
+        return pulumi.get(self, "bucket_name")
+
+    @_builtins.property
+    @pulumi.getter(name="fileName")
+    def file_name(self) -> _builtins.str:
+        return pulumi.get(self, "file_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> _builtins.str:
+        return pulumi.get(self, "identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="importConflictResolutions")
+    def import_conflict_resolutions(self) -> Sequence['outputs.GetDifStackDataintegrationImportRequestImportConflictResolutionResult']:
+        return pulumi.get(self, "import_conflict_resolutions")
+
+    @_builtins.property
+    @pulumi.getter(name="objectType")
+    def object_type(self) -> _builtins.str:
+        return pulumi.get(self, "object_type")
+
+
+@pulumi.output_type
+class GetDifStackDataintegrationImportRequestImportConflictResolutionResult(dict):
+    def __init__(__self__, *,
+                 duplicate_prefix: _builtins.str,
+                 duplicate_suffix: _builtins.str,
+                 import_conflict_resolution_type: _builtins.str):
+        pulumi.set(__self__, "duplicate_prefix", duplicate_prefix)
+        pulumi.set(__self__, "duplicate_suffix", duplicate_suffix)
+        pulumi.set(__self__, "import_conflict_resolution_type", import_conflict_resolution_type)
+
+    @_builtins.property
+    @pulumi.getter(name="duplicatePrefix")
+    def duplicate_prefix(self) -> _builtins.str:
+        return pulumi.get(self, "duplicate_prefix")
+
+    @_builtins.property
+    @pulumi.getter(name="duplicateSuffix")
+    def duplicate_suffix(self) -> _builtins.str:
+        return pulumi.get(self, "duplicate_suffix")
+
+    @_builtins.property
+    @pulumi.getter(name="importConflictResolutionType")
+    def import_conflict_resolution_type(self) -> _builtins.str:
+        return pulumi.get(self, "import_conflict_resolution_type")
+
+
+@pulumi.output_type
+class GetDifStackDataintegrationUpdateTaskScheduleResult(dict):
+    def __init__(__self__, *,
+                 identifier: _builtins.str,
+                 params: Sequence['outputs.GetDifStackDataintegrationUpdateTaskScheduleParamResult'],
+                 task_schedule_identifier: _builtins.str):
+        pulumi.set(__self__, "identifier", identifier)
+        pulumi.set(__self__, "params", params)
+        pulumi.set(__self__, "task_schedule_identifier", task_schedule_identifier)
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> _builtins.str:
+        return pulumi.get(self, "identifier")
+
+    @_builtins.property
+    @pulumi.getter
+    def params(self) -> Sequence['outputs.GetDifStackDataintegrationUpdateTaskScheduleParamResult']:
+        return pulumi.get(self, "params")
+
+    @_builtins.property
+    @pulumi.getter(name="taskScheduleIdentifier")
+    def task_schedule_identifier(self) -> _builtins.str:
+        return pulumi.get(self, "task_schedule_identifier")
+
+
+@pulumi.output_type
+class GetDifStackDataintegrationUpdateTaskScheduleParamResult(dict):
+    def __init__(__self__, *,
+                 dif_dependencies: Sequence['outputs.GetDifStackDataintegrationUpdateTaskScheduleParamDifDependencyResult'],
+                 param_name: _builtins.str,
+                 param_value: _builtins.str):
+        """
+        :param Sequence['GetDifStackDataintegrationUpdateTaskScheduleParamDifDependencyArgs'] dif_dependencies: DIF Service Dependency Details.
+        """
+        pulumi.set(__self__, "dif_dependencies", dif_dependencies)
+        pulumi.set(__self__, "param_name", param_name)
+        pulumi.set(__self__, "param_value", param_value)
+
+    @_builtins.property
+    @pulumi.getter(name="difDependencies")
+    def dif_dependencies(self) -> Sequence['outputs.GetDifStackDataintegrationUpdateTaskScheduleParamDifDependencyResult']:
+        """
+        DIF Service Dependency Details.
+        """
+        return pulumi.get(self, "dif_dependencies")
+
+    @_builtins.property
+    @pulumi.getter(name="paramName")
+    def param_name(self) -> _builtins.str:
+        return pulumi.get(self, "param_name")
+
+    @_builtins.property
+    @pulumi.getter(name="paramValue")
+    def param_value(self) -> _builtins.str:
+        return pulumi.get(self, "param_value")
+
+
+@pulumi.output_type
+class GetDifStackDataintegrationUpdateTaskScheduleParamDifDependencyResult(dict):
+    def __init__(__self__, *,
+                 service_instance_id: _builtins.str,
+                 service_type: _builtins.str):
+        """
+        :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
+        :param _builtins.str service_type: Supported service name.
+        """
+        pulumi.set(__self__, "service_instance_id", service_instance_id)
+        pulumi.set(__self__, "service_type", service_type)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceInstanceId")
+    def service_instance_id(self) -> _builtins.str:
+        """
+        InstanceId of service which is part of the Stack.
+        """
+        return pulumi.get(self, "service_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        Supported service name.
+        """
+        return pulumi.get(self, "service_type")
+
+
+@pulumi.output_type
+class GetDifStackEnterpriseaiResult(dict):
+    def __init__(__self__, *,
+                 applications: Sequence['outputs.GetDifStackEnterpriseaiApplicationResult'],
+                 artifact_applications: Sequence['outputs.GetDifStackEnterpriseaiArtifactApplicationResult'],
+                 instance_id: _builtins.str,
+                 private_endpoints: Sequence['outputs.GetDifStackEnterpriseaiPrivateEndpointResult'],
+                 projects: Sequence['outputs.GetDifStackEnterpriseaiProjectResult'],
+                 vector_stores: Sequence['outputs.GetDifStackEnterpriseaiVectorStoreResult']):
+        """
+        :param Sequence['GetDifStackEnterpriseaiApplicationArgs'] applications: Enterprise AI hosted application configuration.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param Sequence['GetDifStackEnterpriseaiPrivateEndpointArgs'] private_endpoints: Private endpoint settings for the hosted application.
+        :param Sequence['GetDifStackEnterpriseaiProjectArgs'] projects: Configuration for Enterprise AI Project.
+        :param Sequence['GetDifStackEnterpriseaiVectorStoreArgs'] vector_stores: Vector store configuration for Enterprise AI projects.
+        """
+        pulumi.set(__self__, "applications", applications)
+        pulumi.set(__self__, "artifact_applications", artifact_applications)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "private_endpoints", private_endpoints)
+        pulumi.set(__self__, "projects", projects)
+        pulumi.set(__self__, "vector_stores", vector_stores)
+
+    @_builtins.property
+    @pulumi.getter
+    def applications(self) -> Sequence['outputs.GetDifStackEnterpriseaiApplicationResult']:
+        """
+        Enterprise AI hosted application configuration.
+        """
+        return pulumi.get(self, "applications")
+
+    @_builtins.property
+    @pulumi.getter(name="artifactApplications")
+    def artifact_applications(self) -> Sequence['outputs.GetDifStackEnterpriseaiArtifactApplicationResult']:
+        return pulumi.get(self, "artifact_applications")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="privateEndpoints")
+    def private_endpoints(self) -> Sequence['outputs.GetDifStackEnterpriseaiPrivateEndpointResult']:
+        """
+        Private endpoint settings for the hosted application.
+        """
+        return pulumi.get(self, "private_endpoints")
+
+    @_builtins.property
+    @pulumi.getter
+    def projects(self) -> Sequence['outputs.GetDifStackEnterpriseaiProjectResult']:
+        """
+        Configuration for Enterprise AI Project.
+        """
+        return pulumi.get(self, "projects")
+
+    @_builtins.property
+    @pulumi.getter(name="vectorStores")
+    def vector_stores(self) -> Sequence['outputs.GetDifStackEnterpriseaiVectorStoreResult']:
+        """
+        Vector store configuration for Enterprise AI projects.
+        """
+        return pulumi.get(self, "vector_stores")
+
+
+@pulumi.output_type
+class GetDifStackEnterpriseaiApplicationResult(dict):
+    def __init__(__self__, *,
+                 environment_variables: Sequence['outputs.GetDifStackEnterpriseaiApplicationEnvironmentVariableResult'],
+                 inbound_auth_configs: Sequence['outputs.GetDifStackEnterpriseaiApplicationInboundAuthConfigResult'],
+                 inbound_networking_configs: Sequence['outputs.GetDifStackEnterpriseaiApplicationInboundNetworkingConfigResult'],
+                 outbound_networking_configs: Sequence['outputs.GetDifStackEnterpriseaiApplicationOutboundNetworkingConfigResult'],
+                 scaling_configs: Sequence['outputs.GetDifStackEnterpriseaiApplicationScalingConfigResult'],
+                 storage_configs: Sequence['outputs.GetDifStackEnterpriseaiApplicationStorageConfigResult']):
+        """
+        :param Sequence['GetDifStackEnterpriseaiApplicationEnvironmentVariableArgs'] environment_variables: Environment variables for the application runtime.
+        :param Sequence['GetDifStackEnterpriseaiApplicationInboundAuthConfigArgs'] inbound_auth_configs: The client-side inbound authentication configuration for the Hosted Application.
+        :param Sequence['GetDifStackEnterpriseaiApplicationInboundNetworkingConfigArgs'] inbound_networking_configs: The client-side inbound networking configuration for the Hosted Application.
+        :param Sequence['GetDifStackEnterpriseaiApplicationOutboundNetworkingConfigArgs'] outbound_networking_configs: Outbound networking configuration. customSubnetId and nsgIds are required when networkMode is CUSTOM.
+        :param Sequence['GetDifStackEnterpriseaiApplicationScalingConfigArgs'] scaling_configs: The auto scaling configuration for the Hosted Application.
+        :param Sequence['GetDifStackEnterpriseaiApplicationStorageConfigArgs'] storage_configs: Storage bindings to be injected into the application through environment variables.
+        """
+        pulumi.set(__self__, "environment_variables", environment_variables)
+        pulumi.set(__self__, "inbound_auth_configs", inbound_auth_configs)
+        pulumi.set(__self__, "inbound_networking_configs", inbound_networking_configs)
+        pulumi.set(__self__, "outbound_networking_configs", outbound_networking_configs)
+        pulumi.set(__self__, "scaling_configs", scaling_configs)
+        pulumi.set(__self__, "storage_configs", storage_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentVariables")
+    def environment_variables(self) -> Sequence['outputs.GetDifStackEnterpriseaiApplicationEnvironmentVariableResult']:
+        """
+        Environment variables for the application runtime.
+        """
+        return pulumi.get(self, "environment_variables")
+
+    @_builtins.property
+    @pulumi.getter(name="inboundAuthConfigs")
+    def inbound_auth_configs(self) -> Sequence['outputs.GetDifStackEnterpriseaiApplicationInboundAuthConfigResult']:
+        """
+        The client-side inbound authentication configuration for the Hosted Application.
+        """
+        return pulumi.get(self, "inbound_auth_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="inboundNetworkingConfigs")
+    def inbound_networking_configs(self) -> Sequence['outputs.GetDifStackEnterpriseaiApplicationInboundNetworkingConfigResult']:
+        """
+        The client-side inbound networking configuration for the Hosted Application.
+        """
+        return pulumi.get(self, "inbound_networking_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="outboundNetworkingConfigs")
+    def outbound_networking_configs(self) -> Sequence['outputs.GetDifStackEnterpriseaiApplicationOutboundNetworkingConfigResult']:
+        """
+        Outbound networking configuration. customSubnetId and nsgIds are required when networkMode is CUSTOM.
+        """
+        return pulumi.get(self, "outbound_networking_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="scalingConfigs")
+    def scaling_configs(self) -> Sequence['outputs.GetDifStackEnterpriseaiApplicationScalingConfigResult']:
+        """
+        The auto scaling configuration for the Hosted Application.
+        """
+        return pulumi.get(self, "scaling_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="storageConfigs")
+    def storage_configs(self) -> Sequence['outputs.GetDifStackEnterpriseaiApplicationStorageConfigResult']:
+        """
+        Storage bindings to be injected into the application through environment variables.
+        """
+        return pulumi.get(self, "storage_configs")
+
+
+@pulumi.output_type
+class GetDifStackEnterpriseaiApplicationEnvironmentVariableResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 type: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str name: Name of the environment variable.
+        :param _builtins.str type: Type of the environment variable.
+        :param _builtins.str value: Value of the environment variable.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the environment variable.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of the environment variable.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value of the environment variable.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetDifStackEnterpriseaiApplicationInboundAuthConfigResult(dict):
+    def __init__(__self__, *,
+                 audience: _builtins.str,
+                 domain_url: _builtins.str,
+                 scope: _builtins.str):
+        """
+        :param _builtins.str audience: Audience for IDCS.
+        :param _builtins.str domain_url: Domain URL for IDCS.
+        :param _builtins.str scope: Scope for IDCS.
+        """
+        pulumi.set(__self__, "audience", audience)
+        pulumi.set(__self__, "domain_url", domain_url)
+        pulumi.set(__self__, "scope", scope)
+
+    @_builtins.property
+    @pulumi.getter
+    def audience(self) -> _builtins.str:
+        """
+        Audience for IDCS.
+        """
+        return pulumi.get(self, "audience")
+
+    @_builtins.property
+    @pulumi.getter(name="domainUrl")
+    def domain_url(self) -> _builtins.str:
+        """
+        Domain URL for IDCS.
+        """
+        return pulumi.get(self, "domain_url")
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> _builtins.str:
+        """
+        Scope for IDCS.
+        """
+        return pulumi.get(self, "scope")
+
+
+@pulumi.output_type
+class GetDifStackEnterpriseaiApplicationInboundNetworkingConfigResult(dict):
+    def __init__(__self__, *,
+                 endpoint_mode: _builtins.str,
+                 private_endpoint_id: _builtins.str):
+        """
+        :param _builtins.str endpoint_mode: Inbounding from public or private endpoint.
+        :param _builtins.str private_endpoint_id: The OCID of Private Endpoint when endpointMode=Private.
+        """
+        pulumi.set(__self__, "endpoint_mode", endpoint_mode)
+        pulumi.set(__self__, "private_endpoint_id", private_endpoint_id)
+
+    @_builtins.property
+    @pulumi.getter(name="endpointMode")
+    def endpoint_mode(self) -> _builtins.str:
+        """
+        Inbounding from public or private endpoint.
+        """
+        return pulumi.get(self, "endpoint_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="privateEndpointId")
+    def private_endpoint_id(self) -> _builtins.str:
+        """
+        The OCID of Private Endpoint when endpointMode=Private.
+        """
+        return pulumi.get(self, "private_endpoint_id")
+
+
+@pulumi.output_type
+class GetDifStackEnterpriseaiApplicationOutboundNetworkingConfigResult(dict):
+    def __init__(__self__, *,
+                 custom_subnet_id: _builtins.str,
+                 network_mode: _builtins.str,
+                 nsg_ids: Sequence[_builtins.str]):
+        """
+        :param _builtins.str custom_subnet_id: OCID of customer subnet when networkMode=Custom.
+        :param _builtins.str network_mode: Outbounding to managed internet or customer network.
+        :param Sequence[_builtins.str] nsg_ids: Network Security Group OCIDs associated with the DB System.
+        """
+        pulumi.set(__self__, "custom_subnet_id", custom_subnet_id)
+        pulumi.set(__self__, "network_mode", network_mode)
+        pulumi.set(__self__, "nsg_ids", nsg_ids)
+
+    @_builtins.property
+    @pulumi.getter(name="customSubnetId")
+    def custom_subnet_id(self) -> _builtins.str:
+        """
+        OCID of customer subnet when networkMode=Custom.
+        """
+        return pulumi.get(self, "custom_subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="networkMode")
+    def network_mode(self) -> _builtins.str:
+        """
+        Outbounding to managed internet or customer network.
+        """
+        return pulumi.get(self, "network_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="nsgIds")
+    def nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        Network Security Group OCIDs associated with the DB System.
+        """
+        return pulumi.get(self, "nsg_ids")
+
+
+@pulumi.output_type
+class GetDifStackEnterpriseaiApplicationScalingConfigResult(dict):
+    def __init__(__self__, *,
+                 max_replica: _builtins.int,
+                 min_replica: _builtins.int,
+                 scaling_type: _builtins.str,
+                 target_concurrency_threshold: _builtins.int,
+                 target_cpu_threshold: _builtins.int,
+                 target_memory_threshold: _builtins.int,
+                 target_rps_threshold: _builtins.int):
+        """
+        :param _builtins.int max_replica: Maximum number of replicas allowed. Must be greater than or equal to minReplica.
+        :param _builtins.int min_replica: Minimum number of replicas to keep running. Must be less than or equal to maxReplica.
+        :param _builtins.str scaling_type: Scaling type for application.
+        :param _builtins.int target_concurrency_threshold: Number of simultaneous requests that can be processed by each replica.
+        :param _builtins.int target_cpu_threshold: Scale up if average CPU utilization exceeds this threshold.
+        :param _builtins.int target_memory_threshold: Scale up if average memory utilization exceeds this threshold.
+        :param _builtins.int target_rps_threshold: Requests-per-second per replica of an application.
+        """
+        pulumi.set(__self__, "max_replica", max_replica)
+        pulumi.set(__self__, "min_replica", min_replica)
+        pulumi.set(__self__, "scaling_type", scaling_type)
+        pulumi.set(__self__, "target_concurrency_threshold", target_concurrency_threshold)
+        pulumi.set(__self__, "target_cpu_threshold", target_cpu_threshold)
+        pulumi.set(__self__, "target_memory_threshold", target_memory_threshold)
+        pulumi.set(__self__, "target_rps_threshold", target_rps_threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="maxReplica")
+    def max_replica(self) -> _builtins.int:
+        """
+        Maximum number of replicas allowed. Must be greater than or equal to minReplica.
+        """
+        return pulumi.get(self, "max_replica")
+
+    @_builtins.property
+    @pulumi.getter(name="minReplica")
+    def min_replica(self) -> _builtins.int:
+        """
+        Minimum number of replicas to keep running. Must be less than or equal to maxReplica.
+        """
+        return pulumi.get(self, "min_replica")
+
+    @_builtins.property
+    @pulumi.getter(name="scalingType")
+    def scaling_type(self) -> _builtins.str:
+        """
+        Scaling type for application.
+        """
+        return pulumi.get(self, "scaling_type")
+
+    @_builtins.property
+    @pulumi.getter(name="targetConcurrencyThreshold")
+    def target_concurrency_threshold(self) -> _builtins.int:
+        """
+        Number of simultaneous requests that can be processed by each replica.
+        """
+        return pulumi.get(self, "target_concurrency_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="targetCpuThreshold")
+    def target_cpu_threshold(self) -> _builtins.int:
+        """
+        Scale up if average CPU utilization exceeds this threshold.
+        """
+        return pulumi.get(self, "target_cpu_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="targetMemoryThreshold")
+    def target_memory_threshold(self) -> _builtins.int:
+        """
+        Scale up if average memory utilization exceeds this threshold.
+        """
+        return pulumi.get(self, "target_memory_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="targetRpsThreshold")
+    def target_rps_threshold(self) -> _builtins.int:
+        """
+        Requests-per-second per replica of an application.
+        """
+        return pulumi.get(self, "target_rps_threshold")
+
+
+@pulumi.output_type
+class GetDifStackEnterpriseaiApplicationStorageConfigResult(dict):
+    def __init__(__self__, *,
+                 environment_variable_key: _builtins.str,
+                 storage_id: _builtins.str):
+        """
+        :param _builtins.str environment_variable_key: The key of environment variable to store the database connection.
+        :param _builtins.str storage_id: The OCID of ApplicationStorage.
+        """
+        pulumi.set(__self__, "environment_variable_key", environment_variable_key)
+        pulumi.set(__self__, "storage_id", storage_id)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentVariableKey")
+    def environment_variable_key(self) -> _builtins.str:
+        """
+        The key of environment variable to store the database connection.
+        """
+        return pulumi.get(self, "environment_variable_key")
+
+    @_builtins.property
+    @pulumi.getter(name="storageId")
+    def storage_id(self) -> _builtins.str:
+        """
+        The OCID of ApplicationStorage.
+        """
+        return pulumi.get(self, "storage_id")
+
+
+@pulumi.output_type
+class GetDifStackEnterpriseaiArtifactApplicationResult(dict):
+    def __init__(__self__, *,
+                 container_uri: _builtins.str,
+                 tag: _builtins.str):
+        pulumi.set(__self__, "container_uri", container_uri)
+        pulumi.set(__self__, "tag", tag)
+
+    @_builtins.property
+    @pulumi.getter(name="containerUri")
+    def container_uri(self) -> _builtins.str:
+        return pulumi.get(self, "container_uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def tag(self) -> _builtins.str:
+        return pulumi.get(self, "tag")
+
+
+@pulumi.output_type
+class GetDifStackEnterpriseaiPrivateEndpointResult(dict):
+    def __init__(__self__, *,
+                 dns_prefix: _builtins.str,
+                 is_allow_on_demand: _builtins.bool,
+                 nsg_ids: Sequence[_builtins.str],
+                 resource_type: _builtins.str,
+                 subnet_id: _builtins.str):
+        """
+        :param _builtins.str dns_prefix: DNS Prefix of the private endpoint FQDN.
+        :param _builtins.bool is_allow_on_demand: Flag that allows access to on-demand models using this private endpoint.
+        :param Sequence[_builtins.str] nsg_ids: Network Security Group OCIDs associated with the DB System.
+        :param _builtins.str resource_type: The resource type that Generative AI private endpoint can be used for.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        pulumi.set(__self__, "dns_prefix", dns_prefix)
+        pulumi.set(__self__, "is_allow_on_demand", is_allow_on_demand)
+        pulumi.set(__self__, "nsg_ids", nsg_ids)
+        pulumi.set(__self__, "resource_type", resource_type)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="dnsPrefix")
+    def dns_prefix(self) -> _builtins.str:
+        """
+        DNS Prefix of the private endpoint FQDN.
+        """
+        return pulumi.get(self, "dns_prefix")
+
+    @_builtins.property
+    @pulumi.getter(name="isAllowOnDemand")
+    def is_allow_on_demand(self) -> _builtins.bool:
+        """
+        Flag that allows access to on-demand models using this private endpoint.
+        """
+        return pulumi.get(self, "is_allow_on_demand")
+
+    @_builtins.property
+    @pulumi.getter(name="nsgIds")
+    def nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        Network Security Group OCIDs associated with the DB System.
+        """
+        return pulumi.get(self, "nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> _builtins.str:
+        """
+        The resource type that Generative AI private endpoint can be used for.
+        """
+        return pulumi.get(self, "resource_type")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        return pulumi.get(self, "subnet_id")
+
+
+@pulumi.output_type
+class GetDifStackEnterpriseaiProjectResult(dict):
+    def __init__(__self__, *,
+                 conversation_configs: Sequence['outputs.GetDifStackEnterpriseaiProjectConversationConfigResult'],
+                 long_term_memory_configs: Sequence['outputs.GetDifStackEnterpriseaiProjectLongTermMemoryConfigResult'],
+                 short_term_memory_optimization_configs: Sequence['outputs.GetDifStackEnterpriseaiProjectShortTermMemoryOptimizationConfigResult']):
+        """
+        :param Sequence['GetDifStackEnterpriseaiProjectConversationConfigArgs'] conversation_configs: Holds configuration related to conversation retention
+        :param Sequence['GetDifStackEnterpriseaiProjectLongTermMemoryConfigArgs'] long_term_memory_configs: Configuration settings for long-term memory behavior.
+        :param Sequence['GetDifStackEnterpriseaiProjectShortTermMemoryOptimizationConfigArgs'] short_term_memory_optimization_configs: Configuration settings for short-term memory optimization.
+        """
+        pulumi.set(__self__, "conversation_configs", conversation_configs)
+        pulumi.set(__self__, "long_term_memory_configs", long_term_memory_configs)
+        pulumi.set(__self__, "short_term_memory_optimization_configs", short_term_memory_optimization_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="conversationConfigs")
+    def conversation_configs(self) -> Sequence['outputs.GetDifStackEnterpriseaiProjectConversationConfigResult']:
+        """
+        Holds configuration related to conversation retention
+        """
+        return pulumi.get(self, "conversation_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="longTermMemoryConfigs")
+    def long_term_memory_configs(self) -> Sequence['outputs.GetDifStackEnterpriseaiProjectLongTermMemoryConfigResult']:
+        """
+        Configuration settings for long-term memory behavior.
+        """
+        return pulumi.get(self, "long_term_memory_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="shortTermMemoryOptimizationConfigs")
+    def short_term_memory_optimization_configs(self) -> Sequence['outputs.GetDifStackEnterpriseaiProjectShortTermMemoryOptimizationConfigResult']:
+        """
+        Configuration settings for short-term memory optimization.
+        """
+        return pulumi.get(self, "short_term_memory_optimization_configs")
+
+
+@pulumi.output_type
+class GetDifStackEnterpriseaiProjectConversationConfigResult(dict):
+    def __init__(__self__, *,
+                 conversations_retention_in_hours: _builtins.int,
+                 responses_retention_in_hours: _builtins.int):
+        """
+        :param _builtins.int conversations_retention_in_hours: Retention period (in hours) for conversations.
+        :param _builtins.int responses_retention_in_hours: Retention period (in hours) for responses.
+        """
+        pulumi.set(__self__, "conversations_retention_in_hours", conversations_retention_in_hours)
+        pulumi.set(__self__, "responses_retention_in_hours", responses_retention_in_hours)
+
+    @_builtins.property
+    @pulumi.getter(name="conversationsRetentionInHours")
+    def conversations_retention_in_hours(self) -> _builtins.int:
+        """
+        Retention period (in hours) for conversations.
+        """
+        return pulumi.get(self, "conversations_retention_in_hours")
+
+    @_builtins.property
+    @pulumi.getter(name="responsesRetentionInHours")
+    def responses_retention_in_hours(self) -> _builtins.int:
+        """
+        Retention period (in hours) for responses.
+        """
+        return pulumi.get(self, "responses_retention_in_hours")
+
+
+@pulumi.output_type
+class GetDifStackEnterpriseaiProjectLongTermMemoryConfigResult(dict):
+    def __init__(__self__, *,
+                 embedding_model_id: _builtins.str,
+                 extraction_model_id: _builtins.str):
+        """
+        :param _builtins.str embedding_model_id: Identifier for the embedding model to use for long-term memory behavior.
+        :param _builtins.str extraction_model_id: Identifier for the extraction model to use for long-term memory behavior.
+        """
+        pulumi.set(__self__, "embedding_model_id", embedding_model_id)
+        pulumi.set(__self__, "extraction_model_id", extraction_model_id)
+
+    @_builtins.property
+    @pulumi.getter(name="embeddingModelId")
+    def embedding_model_id(self) -> _builtins.str:
+        """
+        Identifier for the embedding model to use for long-term memory behavior.
+        """
+        return pulumi.get(self, "embedding_model_id")
+
+    @_builtins.property
+    @pulumi.getter(name="extractionModelId")
+    def extraction_model_id(self) -> _builtins.str:
+        """
+        Identifier for the extraction model to use for long-term memory behavior.
+        """
+        return pulumi.get(self, "extraction_model_id")
+
+
+@pulumi.output_type
+class GetDifStackEnterpriseaiProjectShortTermMemoryOptimizationConfigResult(dict):
+    def __init__(__self__, *,
+                 condenser_config_model_id: _builtins.str):
+        """
+        :param _builtins.str condenser_config_model_id: Identifier for the condenser model.
+        """
+        pulumi.set(__self__, "condenser_config_model_id", condenser_config_model_id)
+
+    @_builtins.property
+    @pulumi.getter(name="condenserConfigModelId")
+    def condenser_config_model_id(self) -> _builtins.str:
+        """
+        Identifier for the condenser model.
+        """
+        return pulumi.get(self, "condenser_config_model_id")
+
+
+@pulumi.output_type
+class GetDifStackEnterpriseaiVectorStoreResult(dict):
+    def __init__(__self__, *,
+                 data_source_type: _builtins.str,
+                 enrichment_connection_id: _builtins.str,
+                 querying_connection_id: _builtins.str,
+                 refresh_schedule: _builtins.str,
+                 schemas: Sequence[_builtins.str]):
+        """
+        :param _builtins.str data_source_type: Defines the data source that the semantic model connects to.
+        :param _builtins.str enrichment_connection_id: Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        :param _builtins.str querying_connection_id: Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        :param _builtins.str refresh_schedule: Optional when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        :param Sequence[_builtins.str] schemas: Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        """
+        pulumi.set(__self__, "data_source_type", data_source_type)
+        pulumi.set(__self__, "enrichment_connection_id", enrichment_connection_id)
+        pulumi.set(__self__, "querying_connection_id", querying_connection_id)
+        pulumi.set(__self__, "refresh_schedule", refresh_schedule)
+        pulumi.set(__self__, "schemas", schemas)
+
+    @_builtins.property
+    @pulumi.getter(name="dataSourceType")
+    def data_source_type(self) -> _builtins.str:
+        """
+        Defines the data source that the semantic model connects to.
+        """
+        return pulumi.get(self, "data_source_type")
+
+    @_builtins.property
+    @pulumi.getter(name="enrichmentConnectionId")
+    def enrichment_connection_id(self) -> _builtins.str:
+        """
+        Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        """
+        return pulumi.get(self, "enrichment_connection_id")
+
+    @_builtins.property
+    @pulumi.getter(name="queryingConnectionId")
+    def querying_connection_id(self) -> _builtins.str:
+        """
+        Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        """
+        return pulumi.get(self, "querying_connection_id")
+
+    @_builtins.property
+    @pulumi.getter(name="refreshSchedule")
+    def refresh_schedule(self) -> _builtins.str:
+        """
+        Optional when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        """
+        return pulumi.get(self, "refresh_schedule")
+
+    @_builtins.property
+    @pulumi.getter
+    def schemas(self) -> Sequence[_builtins.str]:
+        """
+        Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        """
+        return pulumi.get(self, "schemas")
 
 
 @pulumi.output_type
@@ -50286,7 +57270,7 @@ class GetDifStackGenaiResult(dict):
         :param _builtins.str base_model: Name of the base model.
         :param _builtins.str cluster_type: The dedicated AI cluster type.
         :param Sequence['GetDifStackGenaiEndpointArgs'] endpoints: List of endpoints to provision for the GENAI cluster.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
         :param _builtins.str oci_region: region of cluster
         :param _builtins.int unit_count: No of replicas of base model to be used for hosting.
         """
@@ -50325,7 +57309,7 @@ class GetDifStackGenaiResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -50380,6 +57364,7 @@ class GetDifStackGgcResult(dict):
     def __init__(__self__, *,
                  artifact_object_storage_path: _builtins.str,
                  connections: Sequence['outputs.GetDifStackGgcConnectionResult'],
+                 deployment_type: _builtins.str,
                  instance_id: _builtins.str,
                  ocpu: _builtins.int,
                  ogg_version: _builtins.str,
@@ -50391,15 +57376,18 @@ class GetDifStackGgcResult(dict):
                  users: Sequence['outputs.GetDifStackGgcUserResult']):
         """
         :param Sequence['GetDifStackGgcConnectionArgs'] connections: Connection details to be associated with the Goldengate deployment.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param _builtins.str deployment_type: The type of GGCS Deployment.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
         :param _builtins.int ocpu: The Minimum number of OCPUs to be made available for this Deployment.
         :param _builtins.str ogg_version: Version of OGG.
         :param _builtins.str password_secret_id: The OCID of the Secret where the deployment password is stored.
         :param _builtins.str public_subnet_id: The OCID of a public subnet in the customer tenancy. Can be provided only for public GGCS deployments.
-        :param _builtins.str subnet_id: The OCID of the subnet of the GGCS deployment's private endpoint.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        :param Sequence['GetDifStackGgcUserArgs'] users: Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
         """
         pulumi.set(__self__, "artifact_object_storage_path", artifact_object_storage_path)
         pulumi.set(__self__, "connections", connections)
+        pulumi.set(__self__, "deployment_type", deployment_type)
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "ocpu", ocpu)
         pulumi.set(__self__, "ogg_version", ogg_version)
@@ -50424,10 +57412,18 @@ class GetDifStackGgcResult(dict):
         return pulumi.get(self, "connections")
 
     @_builtins.property
+    @pulumi.getter(name="deploymentType")
+    def deployment_type(self) -> _builtins.str:
+        """
+        The type of GGCS Deployment.
+        """
+        return pulumi.get(self, "deployment_type")
+
+    @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -50472,7 +57468,7 @@ class GetDifStackGgcResult(dict):
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> _builtins.str:
         """
-        The OCID of the subnet of the GGCS deployment's private endpoint.
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -50484,6 +57480,9 @@ class GetDifStackGgcResult(dict):
     @_builtins.property
     @pulumi.getter
     def users(self) -> Sequence['outputs.GetDifStackGgcUserResult']:
+        """
+        Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+        """
         return pulumi.get(self, "users")
 
 
@@ -50497,7 +57496,7 @@ class GetDifStackGgcConnectionResult(dict):
         """
         :param _builtins.str connection_id: OCID of the connection.
         :param _builtins.str connection_name: Name of the connection.
-        :param Sequence['GetDifStackGgcConnectionDifDependencyArgs'] dif_dependencies: List of Service Dependency Details for connection creation.
+        :param Sequence['GetDifStackGgcConnectionDifDependencyArgs'] dif_dependencies: Cache users to attach to this Cluster.
         :param _builtins.str gg_admin_secret_id: Vault secret OCID containing password that Oracle GoldenGate uses to connect the associated system of the given technology.
         """
         pulumi.set(__self__, "connection_id", connection_id)
@@ -50525,7 +57524,7 @@ class GetDifStackGgcConnectionResult(dict):
     @pulumi.getter(name="difDependencies")
     def dif_dependencies(self) -> Sequence['outputs.GetDifStackGgcConnectionDifDependencyResult']:
         """
-        List of Service Dependency Details for connection creation.
+        Cache users to attach to this Cluster.
         """
         return pulumi.get(self, "dif_dependencies")
 
@@ -50545,7 +57544,7 @@ class GetDifStackGgcConnectionDifDependencyResult(dict):
                  service_type: _builtins.str):
         """
         :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
-        :param _builtins.str service_type: name of the cloud service
+        :param _builtins.str service_type: Supported service name.
         """
         pulumi.set(__self__, "service_instance_id", service_instance_id)
         pulumi.set(__self__, "service_type", service_type)
@@ -50562,7 +57561,7 @@ class GetDifStackGgcConnectionDifDependencyResult(dict):
     @pulumi.getter(name="serviceType")
     def service_type(self) -> _builtins.str:
         """
-        name of the cloud service
+        Supported service name.
         """
         return pulumi.get(self, "service_type")
 
@@ -50654,6 +57653,9 @@ class GetDifStackGgcUserResult(dict):
                  secret_id: _builtins.str,
                  user_name: _builtins.str,
                  user_type: _builtins.str):
+        """
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "secret_id", secret_id)
         pulumi.set(__self__, "user_name", user_name)
@@ -50667,6 +57669,9 @@ class GetDifStackGgcUserResult(dict):
     @_builtins.property
     @pulumi.getter(name="secretId")
     def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         return pulumi.get(self, "secret_id")
 
     @_builtins.property
@@ -50681,19 +57686,153 @@ class GetDifStackGgcUserResult(dict):
 
 
 @pulumi.output_type
+class GetDifStackManagedkafkaResult(dict):
+    def __init__(__self__, *,
+                 access_subnets: Sequence[_builtins.str],
+                 artifact_object_storage_path: _builtins.str,
+                 broker_shapes: Sequence['outputs.GetDifStackManagedkafkaBrokerShapeResult'],
+                 coordination_type: _builtins.str,
+                 instance_id: _builtins.str,
+                 kafka_version: _builtins.str,
+                 super_user_secret_id: _builtins.str):
+        """
+        :param Sequence[_builtins.str] access_subnets: Subnets where broker/coordinator VNICs will be created.
+        :param Sequence['GetDifStackManagedkafkaBrokerShapeArgs'] broker_shapes: Broker shape definition for a Kafka cluster.
+        :param _builtins.str coordination_type: The Kafka metadata management mode (coordinationType).
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.str kafka_version: Kafka version for the cluster.
+        :param _builtins.str super_user_secret_id: OCID of the secret where the generated superuser password will be stored.
+        """
+        pulumi.set(__self__, "access_subnets", access_subnets)
+        pulumi.set(__self__, "artifact_object_storage_path", artifact_object_storage_path)
+        pulumi.set(__self__, "broker_shapes", broker_shapes)
+        pulumi.set(__self__, "coordination_type", coordination_type)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "kafka_version", kafka_version)
+        pulumi.set(__self__, "super_user_secret_id", super_user_secret_id)
+
+    @_builtins.property
+    @pulumi.getter(name="accessSubnets")
+    def access_subnets(self) -> Sequence[_builtins.str]:
+        """
+        Subnets where broker/coordinator VNICs will be created.
+        """
+        return pulumi.get(self, "access_subnets")
+
+    @_builtins.property
+    @pulumi.getter(name="artifactObjectStoragePath")
+    def artifact_object_storage_path(self) -> _builtins.str:
+        return pulumi.get(self, "artifact_object_storage_path")
+
+    @_builtins.property
+    @pulumi.getter(name="brokerShapes")
+    def broker_shapes(self) -> Sequence['outputs.GetDifStackManagedkafkaBrokerShapeResult']:
+        """
+        Broker shape definition for a Kafka cluster.
+        """
+        return pulumi.get(self, "broker_shapes")
+
+    @_builtins.property
+    @pulumi.getter(name="coordinationType")
+    def coordination_type(self) -> _builtins.str:
+        """
+        The Kafka metadata management mode (coordinationType).
+        """
+        return pulumi.get(self, "coordination_type")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="kafkaVersion")
+    def kafka_version(self) -> _builtins.str:
+        """
+        Kafka version for the cluster.
+        """
+        return pulumi.get(self, "kafka_version")
+
+    @_builtins.property
+    @pulumi.getter(name="superUserSecretId")
+    def super_user_secret_id(self) -> _builtins.str:
+        """
+        OCID of the secret where the generated superuser password will be stored.
+        """
+        return pulumi.get(self, "super_user_secret_id")
+
+
+@pulumi.output_type
+class GetDifStackManagedkafkaBrokerShapeResult(dict):
+    def __init__(__self__, *,
+                 node_count: _builtins.int,
+                 node_shape: _builtins.str,
+                 ocpu_count: _builtins.int,
+                 storage_size_in_gbs: _builtins.int):
+        """
+        :param _builtins.int node_count: Number of database nodes. One node is primary and additional nodes are read replicas.
+        :param _builtins.str node_shape: Node(VM) Shape for the Kafka Cluster.
+        :param _builtins.int ocpu_count: Number of OCPUs per node.
+        :param _builtins.int storage_size_in_gbs: Storage size per node (in GB). Optional; default is 50.
+        """
+        pulumi.set(__self__, "node_count", node_count)
+        pulumi.set(__self__, "node_shape", node_shape)
+        pulumi.set(__self__, "ocpu_count", ocpu_count)
+        pulumi.set(__self__, "storage_size_in_gbs", storage_size_in_gbs)
+
+    @_builtins.property
+    @pulumi.getter(name="nodeCount")
+    def node_count(self) -> _builtins.int:
+        """
+        Number of database nodes. One node is primary and additional nodes are read replicas.
+        """
+        return pulumi.get(self, "node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeShape")
+    def node_shape(self) -> _builtins.str:
+        """
+        Node(VM) Shape for the Kafka Cluster.
+        """
+        return pulumi.get(self, "node_shape")
+
+    @_builtins.property
+    @pulumi.getter(name="ocpuCount")
+    def ocpu_count(self) -> _builtins.int:
+        """
+        Number of OCPUs per node.
+        """
+        return pulumi.get(self, "ocpu_count")
+
+    @_builtins.property
+    @pulumi.getter(name="storageSizeInGbs")
+    def storage_size_in_gbs(self) -> _builtins.int:
+        """
+        Storage size per node (in GB). Optional; default is 50.
+        """
+        return pulumi.get(self, "storage_size_in_gbs")
+
+
+@pulumi.output_type
 class GetDifStackObjectstorageResult(dict):
     def __init__(__self__, *,
                  auto_tiering: _builtins.str,
+                 external_data_lakes: Sequence['outputs.GetDifStackObjectstorageExternalDataLakeResult'],
                  instance_id: _builtins.str,
                  object_versioning: _builtins.str,
                  storage_tier: _builtins.str):
         """
         :param _builtins.str auto_tiering: It sets the auto-tiering status on the bucket.Allowed values are "DISABLED" / "INFREQUENTACCESS"
-        :param _builtins.str instance_id: ID for the service instance.
+        :param Sequence['GetDifStackObjectstorageExternalDataLakeArgs'] external_data_lakes: Details of the bring your own object-storage bucket.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
         :param _builtins.str object_versioning: Mentions whether the object versioning to be enabled or not,Allowed values are "ENABLED" / "DISABLED"/"SUSPENDED"
         :param _builtins.str storage_tier: Mentions which storage tier to use for the bucket,Allowed values are "STANDARD" / "ARCHIVE"
         """
         pulumi.set(__self__, "auto_tiering", auto_tiering)
+        pulumi.set(__self__, "external_data_lakes", external_data_lakes)
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "object_versioning", object_versioning)
         pulumi.set(__self__, "storage_tier", storage_tier)
@@ -50707,10 +57846,18 @@ class GetDifStackObjectstorageResult(dict):
         return pulumi.get(self, "auto_tiering")
 
     @_builtins.property
+    @pulumi.getter(name="externalDataLakes")
+    def external_data_lakes(self) -> Sequence['outputs.GetDifStackObjectstorageExternalDataLakeResult']:
+        """
+        Details of the bring your own object-storage bucket.
+        """
+        return pulumi.get(self, "external_data_lakes")
+
+    @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -50732,24 +57879,66 @@ class GetDifStackObjectstorageResult(dict):
 
 
 @pulumi.output_type
+class GetDifStackObjectstorageExternalDataLakeResult(dict):
+    def __init__(__self__, *,
+                 bucket: _builtins.str,
+                 bucket_id: _builtins.str):
+        """
+        :param _builtins.str bucket: Name of the bring your own object-storage bucket.
+        :param _builtins.str bucket_id: OCID of the bring your own object-storage bucket.
+        """
+        pulumi.set(__self__, "bucket", bucket)
+        pulumi.set(__self__, "bucket_id", bucket_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> _builtins.str:
+        """
+        Name of the bring your own object-storage bucket.
+        """
+        return pulumi.get(self, "bucket")
+
+    @_builtins.property
+    @pulumi.getter(name="bucketId")
+    def bucket_id(self) -> _builtins.str:
+        """
+        OCID of the bring your own object-storage bucket.
+        """
+        return pulumi.get(self, "bucket_id")
+
+
+@pulumi.output_type
 class GetDifStackOkeResult(dict):
     def __init__(__self__, *,
+                 action: _builtins.str,
                  cluster_id: _builtins.str,
                  component_value_overrides: Sequence['outputs.GetDifStackOkeComponentValueOverrideResult'],
+                 helm_chart_details: Sequence['outputs.GetDifStackOkeHelmChartDetailResult'],
                  instance_id: _builtins.str,
                  manifest_object_storage_path: _builtins.str,
                  namespace_name: _builtins.str,
+                 new_oke_details: Sequence['outputs.GetDifStackOkeNewOkeDetailResult'],
                  secrets: Sequence['outputs.GetDifStackOkeSecretResult']):
         """
         :param _builtins.str cluster_id: OCID of cluster assigned to OMK cluster-namespace.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.str namespace_name: Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+        :param Sequence['GetDifStackOkeNewOkeDetailArgs'] new_oke_details: Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
         """
+        pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "component_value_overrides", component_value_overrides)
+        pulumi.set(__self__, "helm_chart_details", helm_chart_details)
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "manifest_object_storage_path", manifest_object_storage_path)
         pulumi.set(__self__, "namespace_name", namespace_name)
+        pulumi.set(__self__, "new_oke_details", new_oke_details)
         pulumi.set(__self__, "secrets", secrets)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> _builtins.str:
+        return pulumi.get(self, "action")
 
     @_builtins.property
     @pulumi.getter(name="clusterId")
@@ -50765,10 +57954,15 @@ class GetDifStackOkeResult(dict):
         return pulumi.get(self, "component_value_overrides")
 
     @_builtins.property
+    @pulumi.getter(name="helmChartDetails")
+    def helm_chart_details(self) -> Sequence['outputs.GetDifStackOkeHelmChartDetailResult']:
+        return pulumi.get(self, "helm_chart_details")
+
+    @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -50780,7 +57974,18 @@ class GetDifStackOkeResult(dict):
     @_builtins.property
     @pulumi.getter(name="namespaceName")
     def namespace_name(self) -> _builtins.str:
+        """
+        Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+        """
         return pulumi.get(self, "namespace_name")
+
+    @_builtins.property
+    @pulumi.getter(name="newOkeDetails")
+    def new_oke_details(self) -> Sequence['outputs.GetDifStackOkeNewOkeDetailResult']:
+        """
+        Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+        """
+        return pulumi.get(self, "new_oke_details")
 
     @_builtins.property
     @pulumi.getter
@@ -50805,6 +58010,484 @@ class GetDifStackOkeComponentValueOverrideResult(dict):
     @pulumi.getter(name="valueOverrides")
     def value_overrides(self) -> Mapping[str, _builtins.str]:
         return pulumi.get(self, "value_overrides")
+
+
+@pulumi.output_type
+class GetDifStackOkeHelmChartDetailResult(dict):
+    def __init__(__self__, *,
+                 image_url: _builtins.str,
+                 release_name: _builtins.str):
+        """
+        :param _builtins.str release_name: Name of the Helm release.
+        """
+        pulumi.set(__self__, "image_url", image_url)
+        pulumi.set(__self__, "release_name", release_name)
+
+    @_builtins.property
+    @pulumi.getter(name="imageUrl")
+    def image_url(self) -> _builtins.str:
+        return pulumi.get(self, "image_url")
+
+    @_builtins.property
+    @pulumi.getter(name="releaseName")
+    def release_name(self) -> _builtins.str:
+        """
+        Name of the Helm release.
+        """
+        return pulumi.get(self, "release_name")
+
+
+@pulumi.output_type
+class GetDifStackOkeNewOkeDetailResult(dict):
+    def __init__(__self__, *,
+                 cni_type: _builtins.str,
+                 endpoint_nsg_ids: Sequence[_builtins.str],
+                 endpoint_subnet_id: _builtins.str,
+                 ip_families: Sequence[_builtins.str],
+                 is_endpoint_public_ip_enabled: _builtins.bool,
+                 kubernetes_version: _builtins.str,
+                 node_pools: Sequence['outputs.GetDifStackOkeNewOkeDetailNodePoolResult'],
+                 pods_cidr: _builtins.str,
+                 service_lb_subnet_ids: Sequence[_builtins.str],
+                 services_cidr: _builtins.str,
+                 type: _builtins.str,
+                 vcn_id: _builtins.str):
+        """
+        :param _builtins.str cni_type: CNI type for the OKE cluster.
+        :param Sequence[_builtins.str] endpoint_nsg_ids: NSG OCIDs to associate with the Kubernetes API endpoint.
+        :param _builtins.str endpoint_subnet_id: OCID of the subnet used for the Kubernetes API endpoint. Required when type is ENHANCED_CLUSTER.
+        :param Sequence[_builtins.str] ip_families: IP families for the OKE cluster.
+        :param _builtins.bool is_endpoint_public_ip_enabled: Whether a public IP should be enabled for the Kubernetes API endpoint.
+        :param _builtins.str kubernetes_version: Kubernetes version for the OKE node pool.
+        :param Sequence['GetDifStackOkeNewOkeDetailNodePoolArgs'] node_pools: OKE node pools created for the cluster.
+        :param _builtins.str pods_cidr: CIDR block used for pod IP addresses when applicable.
+        :param Sequence[_builtins.str] service_lb_subnet_ids: Subnet OCIDs used for Kubernetes service load balancers.
+        :param _builtins.str services_cidr: CIDR block used for Kubernetes service IP addresses.
+        :param _builtins.str type: Type of the environment variable.
+        :param _builtins.str vcn_id: OCID of the VCN used for the OKE cluster endpoint, load balancer subnets, worker subnets, and pod subnets.
+        """
+        pulumi.set(__self__, "cni_type", cni_type)
+        pulumi.set(__self__, "endpoint_nsg_ids", endpoint_nsg_ids)
+        pulumi.set(__self__, "endpoint_subnet_id", endpoint_subnet_id)
+        pulumi.set(__self__, "ip_families", ip_families)
+        pulumi.set(__self__, "is_endpoint_public_ip_enabled", is_endpoint_public_ip_enabled)
+        pulumi.set(__self__, "kubernetes_version", kubernetes_version)
+        pulumi.set(__self__, "node_pools", node_pools)
+        pulumi.set(__self__, "pods_cidr", pods_cidr)
+        pulumi.set(__self__, "service_lb_subnet_ids", service_lb_subnet_ids)
+        pulumi.set(__self__, "services_cidr", services_cidr)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "vcn_id", vcn_id)
+
+    @_builtins.property
+    @pulumi.getter(name="cniType")
+    def cni_type(self) -> _builtins.str:
+        """
+        CNI type for the OKE cluster.
+        """
+        return pulumi.get(self, "cni_type")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointNsgIds")
+    def endpoint_nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        NSG OCIDs to associate with the Kubernetes API endpoint.
+        """
+        return pulumi.get(self, "endpoint_nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointSubnetId")
+    def endpoint_subnet_id(self) -> _builtins.str:
+        """
+        OCID of the subnet used for the Kubernetes API endpoint. Required when type is ENHANCED_CLUSTER.
+        """
+        return pulumi.get(self, "endpoint_subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ipFamilies")
+    def ip_families(self) -> Sequence[_builtins.str]:
+        """
+        IP families for the OKE cluster.
+        """
+        return pulumi.get(self, "ip_families")
+
+    @_builtins.property
+    @pulumi.getter(name="isEndpointPublicIpEnabled")
+    def is_endpoint_public_ip_enabled(self) -> _builtins.bool:
+        """
+        Whether a public IP should be enabled for the Kubernetes API endpoint.
+        """
+        return pulumi.get(self, "is_endpoint_public_ip_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="kubernetesVersion")
+    def kubernetes_version(self) -> _builtins.str:
+        """
+        Kubernetes version for the OKE node pool.
+        """
+        return pulumi.get(self, "kubernetes_version")
+
+    @_builtins.property
+    @pulumi.getter(name="nodePools")
+    def node_pools(self) -> Sequence['outputs.GetDifStackOkeNewOkeDetailNodePoolResult']:
+        """
+        OKE node pools created for the cluster.
+        """
+        return pulumi.get(self, "node_pools")
+
+    @_builtins.property
+    @pulumi.getter(name="podsCidr")
+    def pods_cidr(self) -> _builtins.str:
+        """
+        CIDR block used for pod IP addresses when applicable.
+        """
+        return pulumi.get(self, "pods_cidr")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceLbSubnetIds")
+    def service_lb_subnet_ids(self) -> Sequence[_builtins.str]:
+        """
+        Subnet OCIDs used for Kubernetes service load balancers.
+        """
+        return pulumi.get(self, "service_lb_subnet_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="servicesCidr")
+    def services_cidr(self) -> _builtins.str:
+        """
+        CIDR block used for Kubernetes service IP addresses.
+        """
+        return pulumi.get(self, "services_cidr")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of the environment variable.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="vcnId")
+    def vcn_id(self) -> _builtins.str:
+        """
+        OCID of the VCN used for the OKE cluster endpoint, load balancer subnets, worker subnets, and pod subnets.
+        """
+        return pulumi.get(self, "vcn_id")
+
+
+@pulumi.output_type
+class GetDifStackOkeNewOkeDetailNodePoolResult(dict):
+    def __init__(__self__, *,
+                 boot_volume_size_in_gbs: _builtins.str,
+                 image_id: _builtins.str,
+                 initial_virtual_node_labels: Sequence['outputs.GetDifStackOkeNewOkeDetailNodePoolInitialVirtualNodeLabelResult'],
+                 is_virtual_node: _builtins.bool,
+                 kubernetes_version: _builtins.str,
+                 max_pods_per_node: _builtins.int,
+                 memory_in_gbs: _builtins.float,
+                 node_metadata: Mapping[str, _builtins.str],
+                 node_nsg_ids: Sequence[_builtins.str],
+                 node_pool_name: _builtins.str,
+                 node_shape: _builtins.str,
+                 ocpus: _builtins.float,
+                 placement_configs: Sequence['outputs.GetDifStackOkeNewOkeDetailNodePoolPlacementConfigResult'],
+                 pod_nsg_ids: Sequence[_builtins.str],
+                 pod_shape: _builtins.str,
+                 pod_subnet_ids: Sequence[_builtins.str],
+                 size: _builtins.int,
+                 taints: Sequence['outputs.GetDifStackOkeNewOkeDetailNodePoolTaintResult']):
+        """
+        :param _builtins.str boot_volume_size_in_gbs: Boot volume size in GBs for worker nodes.
+        :param _builtins.str image_id: OCID of the image to use for node pool workers.
+        :param Sequence['GetDifStackOkeNewOkeDetailNodePoolInitialVirtualNodeLabelArgs'] initial_virtual_node_labels: Initial labels that will be added to the Kubernetes Virtual Node object when it registers
+        :param _builtins.bool is_virtual_node: Flag to determine the nodePool Type
+        :param _builtins.str kubernetes_version: Kubernetes version for the OKE node pool.
+        :param _builtins.int max_pods_per_node: Maximum number of pods allowed per worker node.
+        :param _builtins.float memory_in_gbs: Memory in GBs for flexible node shapes.
+        :param Mapping[str, _builtins.str] node_metadata: Metadata to apply to worker nodes.
+        :param Sequence[_builtins.str] node_nsg_ids: NSG OCIDs to associate with worker nodes.
+        :param _builtins.str node_pool_name: Name of the OKE node pool.
+        :param _builtins.str node_shape: Node(VM) Shape for the Kafka Cluster.
+        :param _builtins.float ocpus: Number of OCPUs for flexible node shapes.
+        :param Sequence['GetDifStackOkeNewOkeDetailNodePoolPlacementConfigArgs'] placement_configs: Placement configuration for worker nodes.
+        :param Sequence[_builtins.str] pod_nsg_ids: NSG OCIDs to associate with pods.
+        :param _builtins.str pod_shape: Shape of the pods for Virtual Node Pools
+        :param Sequence[_builtins.str] pod_subnet_ids: Pod subnet OCIDs used when the cluster uses VCN-native pod networking.
+        :param _builtins.int size: Number of worker nodes in the node pool.
+        :param Sequence['GetDifStackOkeNewOkeDetailNodePoolTaintArgs'] taints: Taints will be applied to the Virtual Nodes of this Virtual Node Pool for Kubernetes scheduling.
+        """
+        pulumi.set(__self__, "boot_volume_size_in_gbs", boot_volume_size_in_gbs)
+        pulumi.set(__self__, "image_id", image_id)
+        pulumi.set(__self__, "initial_virtual_node_labels", initial_virtual_node_labels)
+        pulumi.set(__self__, "is_virtual_node", is_virtual_node)
+        pulumi.set(__self__, "kubernetes_version", kubernetes_version)
+        pulumi.set(__self__, "max_pods_per_node", max_pods_per_node)
+        pulumi.set(__self__, "memory_in_gbs", memory_in_gbs)
+        pulumi.set(__self__, "node_metadata", node_metadata)
+        pulumi.set(__self__, "node_nsg_ids", node_nsg_ids)
+        pulumi.set(__self__, "node_pool_name", node_pool_name)
+        pulumi.set(__self__, "node_shape", node_shape)
+        pulumi.set(__self__, "ocpus", ocpus)
+        pulumi.set(__self__, "placement_configs", placement_configs)
+        pulumi.set(__self__, "pod_nsg_ids", pod_nsg_ids)
+        pulumi.set(__self__, "pod_shape", pod_shape)
+        pulumi.set(__self__, "pod_subnet_ids", pod_subnet_ids)
+        pulumi.set(__self__, "size", size)
+        pulumi.set(__self__, "taints", taints)
+
+    @_builtins.property
+    @pulumi.getter(name="bootVolumeSizeInGbs")
+    def boot_volume_size_in_gbs(self) -> _builtins.str:
+        """
+        Boot volume size in GBs for worker nodes.
+        """
+        return pulumi.get(self, "boot_volume_size_in_gbs")
+
+    @_builtins.property
+    @pulumi.getter(name="imageId")
+    def image_id(self) -> _builtins.str:
+        """
+        OCID of the image to use for node pool workers.
+        """
+        return pulumi.get(self, "image_id")
+
+    @_builtins.property
+    @pulumi.getter(name="initialVirtualNodeLabels")
+    def initial_virtual_node_labels(self) -> Sequence['outputs.GetDifStackOkeNewOkeDetailNodePoolInitialVirtualNodeLabelResult']:
+        """
+        Initial labels that will be added to the Kubernetes Virtual Node object when it registers
+        """
+        return pulumi.get(self, "initial_virtual_node_labels")
+
+    @_builtins.property
+    @pulumi.getter(name="isVirtualNode")
+    def is_virtual_node(self) -> _builtins.bool:
+        """
+        Flag to determine the nodePool Type
+        """
+        return pulumi.get(self, "is_virtual_node")
+
+    @_builtins.property
+    @pulumi.getter(name="kubernetesVersion")
+    def kubernetes_version(self) -> _builtins.str:
+        """
+        Kubernetes version for the OKE node pool.
+        """
+        return pulumi.get(self, "kubernetes_version")
+
+    @_builtins.property
+    @pulumi.getter(name="maxPodsPerNode")
+    def max_pods_per_node(self) -> _builtins.int:
+        """
+        Maximum number of pods allowed per worker node.
+        """
+        return pulumi.get(self, "max_pods_per_node")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryInGbs")
+    def memory_in_gbs(self) -> _builtins.float:
+        """
+        Memory in GBs for flexible node shapes.
+        """
+        return pulumi.get(self, "memory_in_gbs")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeMetadata")
+    def node_metadata(self) -> Mapping[str, _builtins.str]:
+        """
+        Metadata to apply to worker nodes.
+        """
+        return pulumi.get(self, "node_metadata")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeNsgIds")
+    def node_nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        NSG OCIDs to associate with worker nodes.
+        """
+        return pulumi.get(self, "node_nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="nodePoolName")
+    def node_pool_name(self) -> _builtins.str:
+        """
+        Name of the OKE node pool.
+        """
+        return pulumi.get(self, "node_pool_name")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeShape")
+    def node_shape(self) -> _builtins.str:
+        """
+        Node(VM) Shape for the Kafka Cluster.
+        """
+        return pulumi.get(self, "node_shape")
+
+    @_builtins.property
+    @pulumi.getter
+    def ocpus(self) -> _builtins.float:
+        """
+        Number of OCPUs for flexible node shapes.
+        """
+        return pulumi.get(self, "ocpus")
+
+    @_builtins.property
+    @pulumi.getter(name="placementConfigs")
+    def placement_configs(self) -> Sequence['outputs.GetDifStackOkeNewOkeDetailNodePoolPlacementConfigResult']:
+        """
+        Placement configuration for worker nodes.
+        """
+        return pulumi.get(self, "placement_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="podNsgIds")
+    def pod_nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        NSG OCIDs to associate with pods.
+        """
+        return pulumi.get(self, "pod_nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="podShape")
+    def pod_shape(self) -> _builtins.str:
+        """
+        Shape of the pods for Virtual Node Pools
+        """
+        return pulumi.get(self, "pod_shape")
+
+    @_builtins.property
+    @pulumi.getter(name="podSubnetIds")
+    def pod_subnet_ids(self) -> Sequence[_builtins.str]:
+        """
+        Pod subnet OCIDs used when the cluster uses VCN-native pod networking.
+        """
+        return pulumi.get(self, "pod_subnet_ids")
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> _builtins.int:
+        """
+        Number of worker nodes in the node pool.
+        """
+        return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter
+    def taints(self) -> Sequence['outputs.GetDifStackOkeNewOkeDetailNodePoolTaintResult']:
+        """
+        Taints will be applied to the Virtual Nodes of this Virtual Node Pool for Kubernetes scheduling.
+        """
+        return pulumi.get(self, "taints")
+
+
+@pulumi.output_type
+class GetDifStackOkeNewOkeDetailNodePoolInitialVirtualNodeLabelResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: Metadata key.
+        :param _builtins.str value: Value of the environment variable.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Metadata key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value of the environment variable.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetDifStackOkeNewOkeDetailNodePoolPlacementConfigResult(dict):
+    def __init__(__self__, *,
+                 availability_domain: _builtins.str,
+                 fault_domains: Sequence[_builtins.str],
+                 subnet_id: _builtins.str):
+        """
+        :param _builtins.str availability_domain: Availability domain where worker nodes should be placed.
+        :param Sequence[_builtins.str] fault_domains: Fault domains where worker nodes should be placed.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        pulumi.set(__self__, "availability_domain", availability_domain)
+        pulumi.set(__self__, "fault_domains", fault_domains)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="availabilityDomain")
+    def availability_domain(self) -> _builtins.str:
+        """
+        Availability domain where worker nodes should be placed.
+        """
+        return pulumi.get(self, "availability_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="faultDomains")
+    def fault_domains(self) -> Sequence[_builtins.str]:
+        """
+        Fault domains where worker nodes should be placed.
+        """
+        return pulumi.get(self, "fault_domains")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        return pulumi.get(self, "subnet_id")
+
+
+@pulumi.output_type
+class GetDifStackOkeNewOkeDetailNodePoolTaintResult(dict):
+    def __init__(__self__, *,
+                 effect: _builtins.str,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str effect: Effect of Taint
+        :param _builtins.str key: Metadata key.
+        :param _builtins.str value: Value of the environment variable.
+        """
+        pulumi.set(__self__, "effect", effect)
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def effect(self) -> _builtins.str:
+        """
+        Effect of Taint
+        """
+        return pulumi.get(self, "effect")
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Metadata key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value of the environment variable.
+        """
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type
@@ -50838,17 +58521,27 @@ class GetDifStackOkeSecretSecretDataResult(dict):
     def __init__(__self__, *,
                  key: _builtins.str,
                  secret_id: _builtins.str):
+        """
+        :param _builtins.str key: Metadata key.
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
 
     @_builtins.property
     @pulumi.getter
     def key(self) -> _builtins.str:
+        """
+        Metadata key.
+        """
         return pulumi.get(self, "key")
 
     @_builtins.property
     @pulumi.getter(name="secretId")
     def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         return pulumi.get(self, "secret_id")
 
 
@@ -50861,11 +58554,14 @@ class GetDifStackOmkResult(dict):
                  instance_id: _builtins.str,
                  manifest_object_storage_path: _builtins.str,
                  namespace_name: _builtins.str,
+                 new_omk_details: Sequence['outputs.GetDifStackOmkNewOmkDetailResult'],
                  secrets: Sequence['outputs.GetDifStackOmkSecretResult']):
         """
         :param _builtins.str cluster_id: OCID of cluster assigned to OMK cluster-namespace.
         :param _builtins.str cluster_namespace_id: OCID of existing OMK cluster-namespace.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.str namespace_name: Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+        :param Sequence['GetDifStackOmkNewOmkDetailArgs'] new_omk_details: Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "cluster_namespace_id", cluster_namespace_id)
@@ -50873,6 +58569,7 @@ class GetDifStackOmkResult(dict):
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "manifest_object_storage_path", manifest_object_storage_path)
         pulumi.set(__self__, "namespace_name", namespace_name)
+        pulumi.set(__self__, "new_omk_details", new_omk_details)
         pulumi.set(__self__, "secrets", secrets)
 
     @_builtins.property
@@ -50900,7 +58597,7 @@ class GetDifStackOmkResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -50912,7 +58609,18 @@ class GetDifStackOmkResult(dict):
     @_builtins.property
     @pulumi.getter(name="namespaceName")
     def namespace_name(self) -> _builtins.str:
+        """
+        Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+        """
         return pulumi.get(self, "namespace_name")
+
+    @_builtins.property
+    @pulumi.getter(name="newOmkDetails")
+    def new_omk_details(self) -> Sequence['outputs.GetDifStackOmkNewOmkDetailResult']:
+        """
+        Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+        """
+        return pulumi.get(self, "new_omk_details")
 
     @_builtins.property
     @pulumi.getter
@@ -50937,6 +58645,104 @@ class GetDifStackOmkComponentValueOverrideResult(dict):
     @pulumi.getter(name="valueOverrides")
     def value_overrides(self) -> Mapping[str, _builtins.str]:
         return pulumi.get(self, "value_overrides")
+
+
+@pulumi.output_type
+class GetDifStackOmkNewOmkDetailResult(dict):
+    def __init__(__self__, *,
+                 cluster_namespace_profile_version_id: _builtins.str,
+                 namespace_annotations: Sequence['outputs.GetDifStackOmkNewOmkDetailNamespaceAnnotationResult'],
+                 namespace_labels: Sequence['outputs.GetDifStackOmkNewOmkDetailNamespaceLabelResult']):
+        """
+        :param _builtins.str cluster_namespace_profile_version_id: OCID of the cluster namespace profile version to use for creating the OMK cluster namespace.
+        :param Sequence['GetDifStackOmkNewOmkDetailNamespaceAnnotationArgs'] namespace_annotations: Namespace annotations to apply when creating the OMK cluster namespace. Annotation keys must be unique.
+        :param Sequence['GetDifStackOmkNewOmkDetailNamespaceLabelArgs'] namespace_labels: Namespace labels to apply when creating the OMK cluster namespace. Label keys must be unique.
+        """
+        pulumi.set(__self__, "cluster_namespace_profile_version_id", cluster_namespace_profile_version_id)
+        pulumi.set(__self__, "namespace_annotations", namespace_annotations)
+        pulumi.set(__self__, "namespace_labels", namespace_labels)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterNamespaceProfileVersionId")
+    def cluster_namespace_profile_version_id(self) -> _builtins.str:
+        """
+        OCID of the cluster namespace profile version to use for creating the OMK cluster namespace.
+        """
+        return pulumi.get(self, "cluster_namespace_profile_version_id")
+
+    @_builtins.property
+    @pulumi.getter(name="namespaceAnnotations")
+    def namespace_annotations(self) -> Sequence['outputs.GetDifStackOmkNewOmkDetailNamespaceAnnotationResult']:
+        """
+        Namespace annotations to apply when creating the OMK cluster namespace. Annotation keys must be unique.
+        """
+        return pulumi.get(self, "namespace_annotations")
+
+    @_builtins.property
+    @pulumi.getter(name="namespaceLabels")
+    def namespace_labels(self) -> Sequence['outputs.GetDifStackOmkNewOmkDetailNamespaceLabelResult']:
+        """
+        Namespace labels to apply when creating the OMK cluster namespace. Label keys must be unique.
+        """
+        return pulumi.get(self, "namespace_labels")
+
+
+@pulumi.output_type
+class GetDifStackOmkNewOmkDetailNamespaceAnnotationResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: Metadata key.
+        :param _builtins.str value: Value of the environment variable.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Metadata key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value of the environment variable.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetDifStackOmkNewOmkDetailNamespaceLabelResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: Metadata key.
+        :param _builtins.str value: Value of the environment variable.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Metadata key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value of the environment variable.
+        """
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type
@@ -50970,18 +58776,537 @@ class GetDifStackOmkSecretSecretDataResult(dict):
     def __init__(__self__, *,
                  key: _builtins.str,
                  secret_id: _builtins.str):
+        """
+        :param _builtins.str key: Metadata key.
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
 
     @_builtins.property
     @pulumi.getter
     def key(self) -> _builtins.str:
+        """
+        Metadata key.
+        """
         return pulumi.get(self, "key")
 
     @_builtins.property
     @pulumi.getter(name="secretId")
     def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         return pulumi.get(self, "secret_id")
+
+
+@pulumi.output_type
+class GetDifStackOpensearchResult(dict):
+    def __init__(__self__, *,
+                 dashboard_nodes: Sequence['outputs.GetDifStackOpensearchDashboardNodeResult'],
+                 data_nodes: Sequence['outputs.GetDifStackOpensearchDataNodeResult'],
+                 instance_id: _builtins.str,
+                 master_nodes: Sequence['outputs.GetDifStackOpensearchMasterNodeResult'],
+                 master_secret_id: _builtins.str,
+                 subnet_id: _builtins.str,
+                 version: _builtins.str):
+        """
+        :param Sequence['GetDifStackOpensearchDashboardNodeArgs'] dashboard_nodes: OpenSearch Dashboard Node configuration.
+        :param Sequence['GetDifStackOpensearchDataNodeArgs'] data_nodes: OpenSearch Data Node configuration.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param Sequence['GetDifStackOpensearchMasterNodeArgs'] master_nodes: OpenSearch Master Node configuration.
+        :param _builtins.str master_secret_id: OCID of the secret containing the OpenSearch master user credentials.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        :param _builtins.str version: OpenSearch version to deploy.
+        """
+        pulumi.set(__self__, "dashboard_nodes", dashboard_nodes)
+        pulumi.set(__self__, "data_nodes", data_nodes)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "master_nodes", master_nodes)
+        pulumi.set(__self__, "master_secret_id", master_secret_id)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter(name="dashboardNodes")
+    def dashboard_nodes(self) -> Sequence['outputs.GetDifStackOpensearchDashboardNodeResult']:
+        """
+        OpenSearch Dashboard Node configuration.
+        """
+        return pulumi.get(self, "dashboard_nodes")
+
+    @_builtins.property
+    @pulumi.getter(name="dataNodes")
+    def data_nodes(self) -> Sequence['outputs.GetDifStackOpensearchDataNodeResult']:
+        """
+        OpenSearch Data Node configuration.
+        """
+        return pulumi.get(self, "data_nodes")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="masterNodes")
+    def master_nodes(self) -> Sequence['outputs.GetDifStackOpensearchMasterNodeResult']:
+        """
+        OpenSearch Master Node configuration.
+        """
+        return pulumi.get(self, "master_nodes")
+
+    @_builtins.property
+    @pulumi.getter(name="masterSecretId")
+    def master_secret_id(self) -> _builtins.str:
+        """
+        OCID of the secret containing the OpenSearch master user credentials.
+        """
+        return pulumi.get(self, "master_secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.str:
+        """
+        OpenSearch version to deploy.
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class GetDifStackOpensearchDashboardNodeResult(dict):
+    def __init__(__self__, *,
+                 opendashboard_node_count: _builtins.int,
+                 opendashboard_node_host_memory_gb: _builtins.int,
+                 opendashboard_node_host_ocpu_count: _builtins.int):
+        """
+        :param _builtins.int opendashboard_node_count: The number of OpenSearch Dashboard nodes to configure for the cluster.
+        :param _builtins.int opendashboard_node_host_memory_gb: The amount of memory in GB, to configure for the cluster's OpenSearch Dashboard nodes.
+        :param _builtins.int opendashboard_node_host_ocpu_count: The number of OCPUs to configure for the cluster's OpenSearch Dashboard nodes.
+        """
+        pulumi.set(__self__, "opendashboard_node_count", opendashboard_node_count)
+        pulumi.set(__self__, "opendashboard_node_host_memory_gb", opendashboard_node_host_memory_gb)
+        pulumi.set(__self__, "opendashboard_node_host_ocpu_count", opendashboard_node_host_ocpu_count)
+
+    @_builtins.property
+    @pulumi.getter(name="opendashboardNodeCount")
+    def opendashboard_node_count(self) -> _builtins.int:
+        """
+        The number of OpenSearch Dashboard nodes to configure for the cluster.
+        """
+        return pulumi.get(self, "opendashboard_node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="opendashboardNodeHostMemoryGb")
+    def opendashboard_node_host_memory_gb(self) -> _builtins.int:
+        """
+        The amount of memory in GB, to configure for the cluster's OpenSearch Dashboard nodes.
+        """
+        return pulumi.get(self, "opendashboard_node_host_memory_gb")
+
+    @_builtins.property
+    @pulumi.getter(name="opendashboardNodeHostOcpuCount")
+    def opendashboard_node_host_ocpu_count(self) -> _builtins.int:
+        """
+        The number of OCPUs to configure for the cluster's OpenSearch Dashboard nodes.
+        """
+        return pulumi.get(self, "opendashboard_node_host_ocpu_count")
+
+
+@pulumi.output_type
+class GetDifStackOpensearchDataNodeResult(dict):
+    def __init__(__self__, *,
+                 data_node_count: _builtins.int,
+                 data_node_host_memory_gb: _builtins.int,
+                 data_node_host_ocpu_count: _builtins.int,
+                 data_node_storage_gb: _builtins.int):
+        """
+        :param _builtins.int data_node_count: The number of data nodes to configure for the cluster.
+        :param _builtins.int data_node_host_memory_gb: The amount of memory in GB, to configure per node for the cluster's data nodes.
+        :param _builtins.int data_node_host_ocpu_count: The number of OCPUs to configure for the cluster's data nodes.
+        :param _builtins.int data_node_storage_gb: The amount of storage in GB, to configure per node for the cluster's data nodes.
+        """
+        pulumi.set(__self__, "data_node_count", data_node_count)
+        pulumi.set(__self__, "data_node_host_memory_gb", data_node_host_memory_gb)
+        pulumi.set(__self__, "data_node_host_ocpu_count", data_node_host_ocpu_count)
+        pulumi.set(__self__, "data_node_storage_gb", data_node_storage_gb)
+
+    @_builtins.property
+    @pulumi.getter(name="dataNodeCount")
+    def data_node_count(self) -> _builtins.int:
+        """
+        The number of data nodes to configure for the cluster.
+        """
+        return pulumi.get(self, "data_node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="dataNodeHostMemoryGb")
+    def data_node_host_memory_gb(self) -> _builtins.int:
+        """
+        The amount of memory in GB, to configure per node for the cluster's data nodes.
+        """
+        return pulumi.get(self, "data_node_host_memory_gb")
+
+    @_builtins.property
+    @pulumi.getter(name="dataNodeHostOcpuCount")
+    def data_node_host_ocpu_count(self) -> _builtins.int:
+        """
+        The number of OCPUs to configure for the cluster's data nodes.
+        """
+        return pulumi.get(self, "data_node_host_ocpu_count")
+
+    @_builtins.property
+    @pulumi.getter(name="dataNodeStorageGb")
+    def data_node_storage_gb(self) -> _builtins.int:
+        """
+        The amount of storage in GB, to configure per node for the cluster's data nodes.
+        """
+        return pulumi.get(self, "data_node_storage_gb")
+
+
+@pulumi.output_type
+class GetDifStackOpensearchMasterNodeResult(dict):
+    def __init__(__self__, *,
+                 master_node_count: _builtins.int,
+                 master_node_host_memory_gb: _builtins.int,
+                 master_node_host_ocpu_count: _builtins.int):
+        """
+        :param _builtins.int master_node_count: The number of master nodes to configure for the cluster.
+        :param _builtins.int master_node_host_memory_gb: The amount of memory in GB, to configure per node for the cluster's master nodes.
+        :param _builtins.int master_node_host_ocpu_count: The number of OCPUs to configure for the cluser's master nodes.
+        """
+        pulumi.set(__self__, "master_node_count", master_node_count)
+        pulumi.set(__self__, "master_node_host_memory_gb", master_node_host_memory_gb)
+        pulumi.set(__self__, "master_node_host_ocpu_count", master_node_host_ocpu_count)
+
+    @_builtins.property
+    @pulumi.getter(name="masterNodeCount")
+    def master_node_count(self) -> _builtins.int:
+        """
+        The number of master nodes to configure for the cluster.
+        """
+        return pulumi.get(self, "master_node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="masterNodeHostMemoryGb")
+    def master_node_host_memory_gb(self) -> _builtins.int:
+        """
+        The amount of memory in GB, to configure per node for the cluster's master nodes.
+        """
+        return pulumi.get(self, "master_node_host_memory_gb")
+
+    @_builtins.property
+    @pulumi.getter(name="masterNodeHostOcpuCount")
+    def master_node_host_ocpu_count(self) -> _builtins.int:
+        """
+        The number of OCPUs to configure for the cluser's master nodes.
+        """
+        return pulumi.get(self, "master_node_host_ocpu_count")
+
+
+@pulumi.output_type
+class GetDifStackPostgresqlResult(dict):
+    def __init__(__self__, *,
+                 artifact_object_storage_path: _builtins.str,
+                 config_id: _builtins.str,
+                 credentials: Sequence['outputs.GetDifStackPostgresqlCredentialResult'],
+                 db_credentials: Sequence['outputs.GetDifStackPostgresqlDbCredentialResult'],
+                 db_version: _builtins.str,
+                 instance_id: _builtins.str,
+                 instance_memory_size_in_gbs: _builtins.int,
+                 instance_ocpu_count: _builtins.int,
+                 iops: _builtins.str,
+                 network_details: Sequence['outputs.GetDifStackPostgresqlNetworkDetailResult'],
+                 node_count: _builtins.int,
+                 node_details: Sequence['outputs.GetDifStackPostgresqlNodeDetailResult'],
+                 shape: _builtins.str):
+        """
+        :param _builtins.str config_id: OCID of a compatible PostgreSql configuration. Oracle Cloud Infrastructure applies a compatible default configuration when omitted.
+        :param Sequence['GetDifStackPostgresqlCredentialArgs'] credentials: PostgreSql administrator credentials stored in Oracle Cloud Infrastructure Vault.
+        :param _builtins.str db_version: PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.int instance_memory_size_in_gbs: Memory in GB allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+        :param _builtins.int instance_ocpu_count: Number of OCPUs allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+        :param _builtins.str iops: Storage performance in IOPS. Values of 375000 or greater require at least 16 OCPUs.
+        :param Sequence['GetDifStackPostgresqlNetworkDetailArgs'] network_details: Network configuration for the PostgreSql DB System.
+        :param _builtins.int node_count: Number of database nodes. One node is primary and additional nodes are read replicas.
+        :param Sequence['GetDifStackPostgresqlNodeDetailArgs'] node_details: Optional node details. When provided, the number of entries must match nodeCount.
+        :param _builtins.str shape: Oracle Cloud Infrastructure PostgreSql shape returned by the ListShapes operation in the selected region.
+        """
+        pulumi.set(__self__, "artifact_object_storage_path", artifact_object_storage_path)
+        pulumi.set(__self__, "config_id", config_id)
+        pulumi.set(__self__, "credentials", credentials)
+        pulumi.set(__self__, "db_credentials", db_credentials)
+        pulumi.set(__self__, "db_version", db_version)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "instance_memory_size_in_gbs", instance_memory_size_in_gbs)
+        pulumi.set(__self__, "instance_ocpu_count", instance_ocpu_count)
+        pulumi.set(__self__, "iops", iops)
+        pulumi.set(__self__, "network_details", network_details)
+        pulumi.set(__self__, "node_count", node_count)
+        pulumi.set(__self__, "node_details", node_details)
+        pulumi.set(__self__, "shape", shape)
+
+    @_builtins.property
+    @pulumi.getter(name="artifactObjectStoragePath")
+    def artifact_object_storage_path(self) -> _builtins.str:
+        return pulumi.get(self, "artifact_object_storage_path")
+
+    @_builtins.property
+    @pulumi.getter(name="configId")
+    def config_id(self) -> _builtins.str:
+        """
+        OCID of a compatible PostgreSql configuration. Oracle Cloud Infrastructure applies a compatible default configuration when omitted.
+        """
+        return pulumi.get(self, "config_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def credentials(self) -> Sequence['outputs.GetDifStackPostgresqlCredentialResult']:
+        """
+        PostgreSql administrator credentials stored in Oracle Cloud Infrastructure Vault.
+        """
+        return pulumi.get(self, "credentials")
+
+    @_builtins.property
+    @pulumi.getter(name="dbCredentials")
+    def db_credentials(self) -> Sequence['outputs.GetDifStackPostgresqlDbCredentialResult']:
+        return pulumi.get(self, "db_credentials")
+
+    @_builtins.property
+    @pulumi.getter(name="dbVersion")
+    def db_version(self) -> _builtins.str:
+        """
+        PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
+        """
+        return pulumi.get(self, "db_version")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceMemorySizeInGbs")
+    def instance_memory_size_in_gbs(self) -> _builtins.int:
+        """
+        Memory in GB allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+        """
+        return pulumi.get(self, "instance_memory_size_in_gbs")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceOcpuCount")
+    def instance_ocpu_count(self) -> _builtins.int:
+        """
+        Number of OCPUs allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+        """
+        return pulumi.get(self, "instance_ocpu_count")
+
+    @_builtins.property
+    @pulumi.getter
+    def iops(self) -> _builtins.str:
+        """
+        Storage performance in IOPS. Values of 375000 or greater require at least 16 OCPUs.
+        """
+        return pulumi.get(self, "iops")
+
+    @_builtins.property
+    @pulumi.getter(name="networkDetails")
+    def network_details(self) -> Sequence['outputs.GetDifStackPostgresqlNetworkDetailResult']:
+        """
+        Network configuration for the PostgreSql DB System.
+        """
+        return pulumi.get(self, "network_details")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeCount")
+    def node_count(self) -> _builtins.int:
+        """
+        Number of database nodes. One node is primary and additional nodes are read replicas.
+        """
+        return pulumi.get(self, "node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeDetails")
+    def node_details(self) -> Sequence['outputs.GetDifStackPostgresqlNodeDetailResult']:
+        """
+        Optional node details. When provided, the number of entries must match nodeCount.
+        """
+        return pulumi.get(self, "node_details")
+
+    @_builtins.property
+    @pulumi.getter
+    def shape(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure PostgreSql shape returned by the ListShapes operation in the selected region.
+        """
+        return pulumi.get(self, "shape")
+
+
+@pulumi.output_type
+class GetDifStackPostgresqlCredentialResult(dict):
+    def __init__(__self__, *,
+                 secret_id: _builtins.str,
+                 secret_version: _builtins.str,
+                 username: _builtins.str):
+        """
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        :param _builtins.str secret_version: Version of the specified Vault secret. The current secret version is used when omitted.
+        :param _builtins.str username: PostgreSql administrator username.
+        """
+        pulumi.set(__self__, "secret_id", secret_id)
+        pulumi.set(__self__, "secret_version", secret_version)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="secretId")
+    def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
+        return pulumi.get(self, "secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="secretVersion")
+    def secret_version(self) -> _builtins.str:
+        """
+        Version of the specified Vault secret. The current secret version is used when omitted.
+        """
+        return pulumi.get(self, "secret_version")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> _builtins.str:
+        """
+        PostgreSql administrator username.
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class GetDifStackPostgresqlDbCredentialResult(dict):
+    def __init__(__self__, *,
+                 secret_id: _builtins.str,
+                 user_name: _builtins.str,
+                 user_type: _builtins.str):
+        """
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
+        pulumi.set(__self__, "secret_id", secret_id)
+        pulumi.set(__self__, "user_name", user_name)
+        pulumi.set(__self__, "user_type", user_type)
+
+    @_builtins.property
+    @pulumi.getter(name="secretId")
+    def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
+        return pulumi.get(self, "secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="userName")
+    def user_name(self) -> _builtins.str:
+        return pulumi.get(self, "user_name")
+
+    @_builtins.property
+    @pulumi.getter(name="userType")
+    def user_type(self) -> _builtins.str:
+        return pulumi.get(self, "user_type")
+
+
+@pulumi.output_type
+class GetDifStackPostgresqlNetworkDetailResult(dict):
+    def __init__(__self__, *,
+                 is_reader_endpoint_enabled: _builtins.bool,
+                 nsg_ids: Sequence[_builtins.str],
+                 primary_db_endpoint_private_ip: _builtins.str,
+                 subnet_id: _builtins.str):
+        """
+        :param _builtins.bool is_reader_endpoint_enabled: Enables the reader endpoint. For a single-node DB System, connections are routed to the primary node.
+        :param Sequence[_builtins.str] nsg_ids: Network Security Group OCIDs associated with the DB System.
+        :param _builtins.str primary_db_endpoint_private_ip: Private IPv4 address for the primary read/write endpoint. Oracle Cloud Infrastructure assigns an available address when omitted.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        pulumi.set(__self__, "is_reader_endpoint_enabled", is_reader_endpoint_enabled)
+        pulumi.set(__self__, "nsg_ids", nsg_ids)
+        pulumi.set(__self__, "primary_db_endpoint_private_ip", primary_db_endpoint_private_ip)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="isReaderEndpointEnabled")
+    def is_reader_endpoint_enabled(self) -> _builtins.bool:
+        """
+        Enables the reader endpoint. For a single-node DB System, connections are routed to the primary node.
+        """
+        return pulumi.get(self, "is_reader_endpoint_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="nsgIds")
+    def nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        Network Security Group OCIDs associated with the DB System.
+        """
+        return pulumi.get(self, "nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="primaryDbEndpointPrivateIp")
+    def primary_db_endpoint_private_ip(self) -> _builtins.str:
+        """
+        Private IPv4 address for the primary read/write endpoint. Oracle Cloud Infrastructure assigns an available address when omitted.
+        """
+        return pulumi.get(self, "primary_db_endpoint_private_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        return pulumi.get(self, "subnet_id")
+
+
+@pulumi.output_type
+class GetDifStackPostgresqlNodeDetailResult(dict):
+    def __init__(__self__, *,
+                 display_name: _builtins.str,
+                 private_ip: _builtins.str):
+        """
+        :param _builtins.str display_name: Display name of the database node. It must be unique within the DB System.
+        :param _builtins.str private_ip: Private IPv4 address within the selected subnet. Oracle Cloud Infrastructure assigns an available address when omitted.
+        """
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "private_ip", private_ip)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> _builtins.str:
+        """
+        Display name of the database node. It must be unique within the DB System.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="privateIp")
+    def private_ip(self) -> _builtins.str:
+        """
+        Private IPv4 address within the selected subnet. Oracle Cloud Infrastructure assigns an available address when omitted.
+        """
+        return pulumi.get(self, "private_ip")
 
 
 @pulumi.output_type
@@ -50998,12 +59323,12 @@ class GetDifStackServiceDetailResult(dict):
         """
         :param Sequence['GetDifStackServiceDetailAdditionalDetailArgs'] additional_details: Additional details about the provisioned services
         :param _builtins.str current_artifact_path: name of the service
-        :param _builtins.str display_name: name of the service
-        :param _builtins.str instance_id: ID for the service instance.
+        :param _builtins.str display_name: Display name of the database node. It must be unique within the DB System.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
         :param _builtins.str service_id: ID for the service
-        :param _builtins.str service_type: name of the cloud service
+        :param _builtins.str service_type: Supported service name.
         :param _builtins.str service_url: url for the service
-        :param _builtins.str status: state of the service
+        :param _builtins.str status: Oracle Cloud Infrastructure Cache user status.
         """
         pulumi.set(__self__, "additional_details", additional_details)
         pulumi.set(__self__, "current_artifact_path", current_artifact_path)
@@ -51034,7 +59359,7 @@ class GetDifStackServiceDetailResult(dict):
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        name of the service
+        Display name of the database node. It must be unique within the DB System.
         """
         return pulumi.get(self, "display_name")
 
@@ -51042,7 +59367,7 @@ class GetDifStackServiceDetailResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -51058,7 +59383,7 @@ class GetDifStackServiceDetailResult(dict):
     @pulumi.getter(name="serviceType")
     def service_type(self) -> _builtins.str:
         """
-        name of the cloud service
+        Supported service name.
         """
         return pulumi.get(self, "service_type")
 
@@ -51074,7 +59399,7 @@ class GetDifStackServiceDetailResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        state of the service
+        Oracle Cloud Infrastructure Cache user status.
         """
         return pulumi.get(self, "status")
 
@@ -51084,30 +59409,57 @@ class GetDifStackServiceDetailAdditionalDetailResult(dict):
     def __init__(__self__, *,
                  assigned_connections: Sequence['outputs.GetDifStackServiceDetailAdditionalDetailAssignedConnectionResult'],
                  cluster_id: _builtins.str,
+                 config_sets: Sequence['outputs.GetDifStackServiceDetailAdditionalDetailConfigSetResult'],
                  endpoint_details: Sequence['outputs.GetDifStackServiceDetailAdditionalDetailEndpointDetailResult'],
+                 enterprise_ai_private_endpoint_id: _builtins.str,
+                 helm_releases: Sequence['outputs.GetDifStackServiceDetailAdditionalDetailHelmReleaseResult'],
+                 kafka_cluster_config_id: _builtins.str,
+                 managed_by: _builtins.str,
                  model_id: _builtins.str,
                  model_version: _builtins.str,
                  namespace: _builtins.str,
+                 node_pools: Sequence['outputs.GetDifStackServiceDetailAdditionalDetailNodePoolResult'],
                  oci_region: _builtins.str,
-                 private_endpoint_id: _builtins.str):
+                 private_endpoint_id: _builtins.str,
+                 project_id: _builtins.str,
+                 users_attacheds: Sequence['outputs.GetDifStackServiceDetailAdditionalDetailUsersAttachedResult'],
+                 vector_store_id: _builtins.str):
         """
         :param Sequence['GetDifStackServiceDetailAdditionalDetailAssignedConnectionArgs'] assigned_connections: connections assigned to Golden Gate deployment
         :param _builtins.str cluster_id: OCID of cluster assigned to OMK cluster-namespace.
+        :param Sequence['GetDifStackServiceDetailAdditionalDetailConfigSetArgs'] config_sets: Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
         :param Sequence['GetDifStackServiceDetailAdditionalDetailEndpointDetailArgs'] endpoint_details: details of all endpoints assigned to cluster
+        :param _builtins.str enterprise_ai_private_endpoint_id: OCID of Enterprise AI private endpoint.
+        :param Sequence['GetDifStackServiceDetailAdditionalDetailHelmReleaseArgs'] helm_releases: Helm releases deployed to the OKE cluster.
+        :param _builtins.str kafka_cluster_config_id: OCID of Cluster Config for the Kafka Cluster
+        :param _builtins.str managed_by: Owner of the lifecycle management.
         :param _builtins.str model_id: OCID of model
         :param _builtins.str model_version: version of model
         :param _builtins.str namespace: Kubernetes namespace-name of omk cluster-namespace.
+        :param Sequence['GetDifStackServiceDetailAdditionalDetailNodePoolArgs'] node_pools: OKE node pools created for the cluster.
         :param _builtins.str oci_region: region of cluster
-        :param _builtins.str private_endpoint_id: OCID of model
+        :param _builtins.str private_endpoint_id: The OCID of Private Endpoint when endpointMode=Private.
+        :param _builtins.str project_id: OCID of Enterprise AI project.
+        :param Sequence['GetDifStackServiceDetailAdditionalDetailUsersAttachedArgs'] users_attacheds: Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+        :param _builtins.str vector_store_id: Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
         """
         pulumi.set(__self__, "assigned_connections", assigned_connections)
         pulumi.set(__self__, "cluster_id", cluster_id)
+        pulumi.set(__self__, "config_sets", config_sets)
         pulumi.set(__self__, "endpoint_details", endpoint_details)
+        pulumi.set(__self__, "enterprise_ai_private_endpoint_id", enterprise_ai_private_endpoint_id)
+        pulumi.set(__self__, "helm_releases", helm_releases)
+        pulumi.set(__self__, "kafka_cluster_config_id", kafka_cluster_config_id)
+        pulumi.set(__self__, "managed_by", managed_by)
         pulumi.set(__self__, "model_id", model_id)
         pulumi.set(__self__, "model_version", model_version)
         pulumi.set(__self__, "namespace", namespace)
+        pulumi.set(__self__, "node_pools", node_pools)
         pulumi.set(__self__, "oci_region", oci_region)
         pulumi.set(__self__, "private_endpoint_id", private_endpoint_id)
+        pulumi.set(__self__, "project_id", project_id)
+        pulumi.set(__self__, "users_attacheds", users_attacheds)
+        pulumi.set(__self__, "vector_store_id", vector_store_id)
 
     @_builtins.property
     @pulumi.getter(name="assignedConnections")
@@ -51126,12 +59478,52 @@ class GetDifStackServiceDetailAdditionalDetailResult(dict):
         return pulumi.get(self, "cluster_id")
 
     @_builtins.property
+    @pulumi.getter(name="configSets")
+    def config_sets(self) -> Sequence['outputs.GetDifStackServiceDetailAdditionalDetailConfigSetResult']:
+        """
+        Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+        """
+        return pulumi.get(self, "config_sets")
+
+    @_builtins.property
     @pulumi.getter(name="endpointDetails")
     def endpoint_details(self) -> Sequence['outputs.GetDifStackServiceDetailAdditionalDetailEndpointDetailResult']:
         """
         details of all endpoints assigned to cluster
         """
         return pulumi.get(self, "endpoint_details")
+
+    @_builtins.property
+    @pulumi.getter(name="enterpriseAiPrivateEndpointId")
+    def enterprise_ai_private_endpoint_id(self) -> _builtins.str:
+        """
+        OCID of Enterprise AI private endpoint.
+        """
+        return pulumi.get(self, "enterprise_ai_private_endpoint_id")
+
+    @_builtins.property
+    @pulumi.getter(name="helmReleases")
+    def helm_releases(self) -> Sequence['outputs.GetDifStackServiceDetailAdditionalDetailHelmReleaseResult']:
+        """
+        Helm releases deployed to the OKE cluster.
+        """
+        return pulumi.get(self, "helm_releases")
+
+    @_builtins.property
+    @pulumi.getter(name="kafkaClusterConfigId")
+    def kafka_cluster_config_id(self) -> _builtins.str:
+        """
+        OCID of Cluster Config for the Kafka Cluster
+        """
+        return pulumi.get(self, "kafka_cluster_config_id")
+
+    @_builtins.property
+    @pulumi.getter(name="managedBy")
+    def managed_by(self) -> _builtins.str:
+        """
+        Owner of the lifecycle management.
+        """
+        return pulumi.get(self, "managed_by")
 
     @_builtins.property
     @pulumi.getter(name="modelId")
@@ -51158,6 +59550,14 @@ class GetDifStackServiceDetailAdditionalDetailResult(dict):
         return pulumi.get(self, "namespace")
 
     @_builtins.property
+    @pulumi.getter(name="nodePools")
+    def node_pools(self) -> Sequence['outputs.GetDifStackServiceDetailAdditionalDetailNodePoolResult']:
+        """
+        OKE node pools created for the cluster.
+        """
+        return pulumi.get(self, "node_pools")
+
+    @_builtins.property
     @pulumi.getter(name="ociRegion")
     def oci_region(self) -> _builtins.str:
         """
@@ -51169,9 +59569,33 @@ class GetDifStackServiceDetailAdditionalDetailResult(dict):
     @pulumi.getter(name="privateEndpointId")
     def private_endpoint_id(self) -> _builtins.str:
         """
-        OCID of model
+        The OCID of Private Endpoint when endpointMode=Private.
         """
         return pulumi.get(self, "private_endpoint_id")
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> _builtins.str:
+        """
+        OCID of Enterprise AI project.
+        """
+        return pulumi.get(self, "project_id")
+
+    @_builtins.property
+    @pulumi.getter(name="usersAttacheds")
+    def users_attacheds(self) -> Sequence['outputs.GetDifStackServiceDetailAdditionalDetailUsersAttachedResult']:
+        """
+        Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+        """
+        return pulumi.get(self, "users_attacheds")
+
+    @_builtins.property
+    @pulumi.getter(name="vectorStoreId")
+    def vector_store_id(self) -> _builtins.str:
+        """
+        Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+        """
+        return pulumi.get(self, "vector_store_id")
 
 
 @pulumi.output_type
@@ -51215,6 +59639,35 @@ class GetDifStackServiceDetailAdditionalDetailAssignedConnectionResult(dict):
 
 
 @pulumi.output_type
+class GetDifStackServiceDetailAdditionalDetailConfigSetResult(dict):
+    def __init__(__self__, *,
+                 managed_by: _builtins.str,
+                 oci_cache_config_set_id: _builtins.str):
+        """
+        :param _builtins.str managed_by: Owner of the lifecycle management.
+        :param _builtins.str oci_cache_config_set_id: OCID of the associated Oracle Cloud Infrastructure Cache Config Set.
+        """
+        pulumi.set(__self__, "managed_by", managed_by)
+        pulumi.set(__self__, "oci_cache_config_set_id", oci_cache_config_set_id)
+
+    @_builtins.property
+    @pulumi.getter(name="managedBy")
+    def managed_by(self) -> _builtins.str:
+        """
+        Owner of the lifecycle management.
+        """
+        return pulumi.get(self, "managed_by")
+
+    @_builtins.property
+    @pulumi.getter(name="ociCacheConfigSetId")
+    def oci_cache_config_set_id(self) -> _builtins.str:
+        """
+        OCID of the associated Oracle Cloud Infrastructure Cache Config Set.
+        """
+        return pulumi.get(self, "oci_cache_config_set_id")
+
+
+@pulumi.output_type
 class GetDifStackServiceDetailAdditionalDetailEndpointDetailResult(dict):
     def __init__(__self__, *,
                  endpoint_id: _builtins.str,
@@ -51244,11 +59697,112 @@ class GetDifStackServiceDetailAdditionalDetailEndpointDetailResult(dict):
 
 
 @pulumi.output_type
+class GetDifStackServiceDetailAdditionalDetailHelmReleaseResult(dict):
+    def __init__(__self__, *,
+                 helm_chart_version: _builtins.str,
+                 release_name: _builtins.str):
+        """
+        :param _builtins.str helm_chart_version: Version of the deployed Helm chart.
+        :param _builtins.str release_name: Name of the Helm release.
+        """
+        pulumi.set(__self__, "helm_chart_version", helm_chart_version)
+        pulumi.set(__self__, "release_name", release_name)
+
+    @_builtins.property
+    @pulumi.getter(name="helmChartVersion")
+    def helm_chart_version(self) -> _builtins.str:
+        """
+        Version of the deployed Helm chart.
+        """
+        return pulumi.get(self, "helm_chart_version")
+
+    @_builtins.property
+    @pulumi.getter(name="releaseName")
+    def release_name(self) -> _builtins.str:
+        """
+        Name of the Helm release.
+        """
+        return pulumi.get(self, "release_name")
+
+
+@pulumi.output_type
+class GetDifStackServiceDetailAdditionalDetailNodePoolResult(dict):
+    def __init__(__self__, *,
+                 node_pool_id: _builtins.str,
+                 node_pool_name: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str node_pool_id: OCID of the OKE node pool.
+        :param _builtins.str node_pool_name: Name of the OKE node pool.
+        :param _builtins.str type: Type of the environment variable.
+        """
+        pulumi.set(__self__, "node_pool_id", node_pool_id)
+        pulumi.set(__self__, "node_pool_name", node_pool_name)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="nodePoolId")
+    def node_pool_id(self) -> _builtins.str:
+        """
+        OCID of the OKE node pool.
+        """
+        return pulumi.get(self, "node_pool_id")
+
+    @_builtins.property
+    @pulumi.getter(name="nodePoolName")
+    def node_pool_name(self) -> _builtins.str:
+        """
+        Name of the OKE node pool.
+        """
+        return pulumi.get(self, "node_pool_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of the environment variable.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetDifStackServiceDetailAdditionalDetailUsersAttachedResult(dict):
+    def __init__(__self__, *,
+                 instance_id: _builtins.str,
+                 oci_cache_user_id: _builtins.str):
+        """
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.str oci_cache_user_id: OCID of the attached Oracle Cloud Infrastructure Cache User.
+        """
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "oci_cache_user_id", oci_cache_user_id)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ociCacheUserId")
+    def oci_cache_user_id(self) -> _builtins.str:
+        """
+        OCID of the attached Oracle Cloud Infrastructure Cache User.
+        """
+        return pulumi.get(self, "oci_cache_user_id")
+
+
+@pulumi.output_type
 class GetDifStacksFilterResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
                  values: Sequence[_builtins.str],
                  regex: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str name: Name of the environment variable.
+        """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
         if regex is not None:
@@ -51257,6 +59811,9 @@ class GetDifStacksFilterResult(dict):
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        Name of the environment variable.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
@@ -51288,20 +59845,28 @@ class GetDifStacksStackCollectionItemResult(dict):
                  adbs: Sequence['outputs.GetDifStacksStackCollectionItemAdbResult'],
                  add_service_trigger: _builtins.int,
                  aidataplatforms: Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformResult'],
+                 archive_bucket_instance_id: _builtins.str,
+                 caches: Sequence['outputs.GetDifStacksStackCollectionItemCacheResult'],
                  compartment_id: _builtins.str,
                  dataflows: Sequence['outputs.GetDifStacksStackCollectionItemDataflowResult'],
+                 dataintegrations: Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationResult'],
                  defined_tags: Mapping[str, _builtins.str],
                  deploy_artifacts_trigger: _builtins.int,
                  display_name: _builtins.str,
+                 enterpriseais: Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiResult'],
                  freeform_tags: Mapping[str, _builtins.str],
                  genais: Sequence['outputs.GetDifStacksStackCollectionItemGenaiResult'],
                  ggcs: Sequence['outputs.GetDifStacksStackCollectionItemGgcResult'],
                  id: _builtins.str,
                  lifecycle_details: _builtins.str,
+                 managedkafkas: Sequence['outputs.GetDifStacksStackCollectionItemManagedkafkaResult'],
                  notification_email: _builtins.str,
                  objectstorages: Sequence['outputs.GetDifStacksStackCollectionItemObjectstorageResult'],
                  okes: Sequence['outputs.GetDifStacksStackCollectionItemOkeResult'],
                  omks: Sequence['outputs.GetDifStacksStackCollectionItemOmkResult'],
+                 opensearches: Sequence['outputs.GetDifStacksStackCollectionItemOpensearchResult'],
+                 postgresqls: Sequence['outputs.GetDifStacksStackCollectionItemPostgresqlResult'],
+                 retry_trigger: _builtins.int,
                  service_details: Sequence['outputs.GetDifStacksStackCollectionItemServiceDetailResult'],
                  services: Sequence[_builtins.str],
                  stack_templates: Sequence[_builtins.str],
@@ -51313,24 +59878,30 @@ class GetDifStacksStackCollectionItemResult(dict):
         """
         :param Sequence['GetDifStacksStackCollectionItemAdbArgs'] adbs: ADB details if adb is included in the services.
         :param Sequence['GetDifStacksStackCollectionItemAidataplatformArgs'] aidataplatforms: AI Data Platform Details if aidataplatform is included in services.
+        :param Sequence['GetDifStacksStackCollectionItemCacheArgs'] caches: Oracle Cloud Infrastructure Cache details if CACHE is included in services.
         :param _builtins.str compartment_id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compartment in which to list resources.
         :param Sequence['GetDifStacksStackCollectionItemDataflowArgs'] dataflows: DATAFLOW details if dataflow is included in the services.
+        :param Sequence['GetDifStacksStackCollectionItemDataintegrationArgs'] dataintegrations: DataIntegration Details if DataIntegration is included in services.
         :param Mapping[str, _builtins.str] defined_tags: Defined tags for this resource. Each key is predefined and scoped to a namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Operations.CostCenter": "42"}`
         :param _builtins.str display_name: A filter to return only resources that match the given display name exactly.
+        :param Sequence['GetDifStacksStackCollectionItemEnterpriseaiArgs'] enterpriseais: Enterprise AI application details if enterpriseai is included in services.
         :param Mapping[str, _builtins.str] freeform_tags: Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).  Example: `{"Department": "Finance"}`
         :param Sequence['GetDifStacksStackCollectionItemGenaiArgs'] genais: GenAI Details if genai is included in services.
         :param Sequence['GetDifStacksStackCollectionItemGgcArgs'] ggcs: GGCS details if ggcs is included in the services.
         :param _builtins.str id: The [OCID](https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the Stack.
         :param _builtins.str lifecycle_details: A message that describes the current state of the Stack in more detail. For example, can be used to provide actionable information for a resource in the Failed state.
+        :param Sequence['GetDifStacksStackCollectionItemManagedkafkaArgs'] managedkafkas: Managed Kafka cluster details if managedkafka is included in the services.
         :param _builtins.str notification_email: email id to which the stack notifications would be sent.
         :param Sequence['GetDifStacksStackCollectionItemObjectstorageArgs'] objectstorages: Object Storage Details if object storage is included in services.
         :param Sequence['GetDifStacksStackCollectionItemOkeArgs'] okes: OKE Details if oke is included in services.
         :param Sequence['GetDifStacksStackCollectionItemOmkArgs'] omks: OMK Details if omk is included in services.
+        :param Sequence['GetDifStacksStackCollectionItemOpensearchArgs'] opensearches: OpenSearch cluster details if opensearch is included in services.
+        :param Sequence['GetDifStacksStackCollectionItemPostgresqlArgs'] postgresqls: PostgreSql DB System details if postgresql is included in the services.
         :param Sequence['GetDifStacksStackCollectionItemServiceDetailArgs'] service_details: Details of the service onboarded for the data intelligence stack.
         :param Sequence[_builtins.str] services: List of services to be onboarded for the stack.
         :param Sequence[_builtins.str] stack_templates: List of templates to be onboarded for the stack.
         :param _builtins.str state: A filter to return only resources that match the given lifecycle state. The state value is case-insensitive.
-        :param _builtins.str subnet_id: The OCID of the subnet of the GGCS deployment's private endpoint.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         :param Mapping[str, _builtins.str] system_tags: System tags for this resource. Each key is predefined and scoped to a namespace.  Example: `{"orcl-cloud.free-tier-retained": "true"}`
         :param _builtins.str time_created: The date and time the Stack was created, in the format defined by [RFC 3339](https://tools.ietf.org/html/rfc3339).  Example: `2016-08-25T21:10:29.600Z`
         :param _builtins.str time_updated: The date and time the Stack was updated, in the format defined by [RFC 3339](https://tools.ietf.org/html/rfc3339).  Example: `2016-08-25T21:10:29.600Z`
@@ -51338,20 +59909,28 @@ class GetDifStacksStackCollectionItemResult(dict):
         pulumi.set(__self__, "adbs", adbs)
         pulumi.set(__self__, "add_service_trigger", add_service_trigger)
         pulumi.set(__self__, "aidataplatforms", aidataplatforms)
+        pulumi.set(__self__, "archive_bucket_instance_id", archive_bucket_instance_id)
+        pulumi.set(__self__, "caches", caches)
         pulumi.set(__self__, "compartment_id", compartment_id)
         pulumi.set(__self__, "dataflows", dataflows)
+        pulumi.set(__self__, "dataintegrations", dataintegrations)
         pulumi.set(__self__, "defined_tags", defined_tags)
         pulumi.set(__self__, "deploy_artifacts_trigger", deploy_artifacts_trigger)
         pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "enterpriseais", enterpriseais)
         pulumi.set(__self__, "freeform_tags", freeform_tags)
         pulumi.set(__self__, "genais", genais)
         pulumi.set(__self__, "ggcs", ggcs)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "lifecycle_details", lifecycle_details)
+        pulumi.set(__self__, "managedkafkas", managedkafkas)
         pulumi.set(__self__, "notification_email", notification_email)
         pulumi.set(__self__, "objectstorages", objectstorages)
         pulumi.set(__self__, "okes", okes)
         pulumi.set(__self__, "omks", omks)
+        pulumi.set(__self__, "opensearches", opensearches)
+        pulumi.set(__self__, "postgresqls", postgresqls)
+        pulumi.set(__self__, "retry_trigger", retry_trigger)
         pulumi.set(__self__, "service_details", service_details)
         pulumi.set(__self__, "services", services)
         pulumi.set(__self__, "stack_templates", stack_templates)
@@ -51383,6 +59962,19 @@ class GetDifStacksStackCollectionItemResult(dict):
         return pulumi.get(self, "aidataplatforms")
 
     @_builtins.property
+    @pulumi.getter(name="archiveBucketInstanceId")
+    def archive_bucket_instance_id(self) -> _builtins.str:
+        return pulumi.get(self, "archive_bucket_instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def caches(self) -> Sequence['outputs.GetDifStacksStackCollectionItemCacheResult']:
+        """
+        Oracle Cloud Infrastructure Cache details if CACHE is included in services.
+        """
+        return pulumi.get(self, "caches")
+
+    @_builtins.property
     @pulumi.getter(name="compartmentId")
     def compartment_id(self) -> _builtins.str:
         """
@@ -51397,6 +59989,14 @@ class GetDifStacksStackCollectionItemResult(dict):
         DATAFLOW details if dataflow is included in the services.
         """
         return pulumi.get(self, "dataflows")
+
+    @_builtins.property
+    @pulumi.getter
+    def dataintegrations(self) -> Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationResult']:
+        """
+        DataIntegration Details if DataIntegration is included in services.
+        """
+        return pulumi.get(self, "dataintegrations")
 
     @_builtins.property
     @pulumi.getter(name="definedTags")
@@ -51418,6 +60018,14 @@ class GetDifStacksStackCollectionItemResult(dict):
         A filter to return only resources that match the given display name exactly.
         """
         return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def enterpriseais(self) -> Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiResult']:
+        """
+        Enterprise AI application details if enterpriseai is included in services.
+        """
+        return pulumi.get(self, "enterpriseais")
 
     @_builtins.property
     @pulumi.getter(name="freeformTags")
@@ -51460,6 +60068,14 @@ class GetDifStacksStackCollectionItemResult(dict):
         return pulumi.get(self, "lifecycle_details")
 
     @_builtins.property
+    @pulumi.getter
+    def managedkafkas(self) -> Sequence['outputs.GetDifStacksStackCollectionItemManagedkafkaResult']:
+        """
+        Managed Kafka cluster details if managedkafka is included in the services.
+        """
+        return pulumi.get(self, "managedkafkas")
+
+    @_builtins.property
     @pulumi.getter(name="notificationEmail")
     def notification_email(self) -> _builtins.str:
         """
@@ -51490,6 +60106,27 @@ class GetDifStacksStackCollectionItemResult(dict):
         OMK Details if omk is included in services.
         """
         return pulumi.get(self, "omks")
+
+    @_builtins.property
+    @pulumi.getter
+    def opensearches(self) -> Sequence['outputs.GetDifStacksStackCollectionItemOpensearchResult']:
+        """
+        OpenSearch cluster details if opensearch is included in services.
+        """
+        return pulumi.get(self, "opensearches")
+
+    @_builtins.property
+    @pulumi.getter
+    def postgresqls(self) -> Sequence['outputs.GetDifStacksStackCollectionItemPostgresqlResult']:
+        """
+        PostgreSql DB System details if postgresql is included in the services.
+        """
+        return pulumi.get(self, "postgresqls")
+
+    @_builtins.property
+    @pulumi.getter(name="retryTrigger")
+    def retry_trigger(self) -> _builtins.int:
+        return pulumi.get(self, "retry_trigger")
 
     @_builtins.property
     @pulumi.getter(name="serviceDetails")
@@ -51527,7 +60164,7 @@ class GetDifStacksStackCollectionItemResult(dict):
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> _builtins.str:
         """
-        The OCID of the subnet of the GGCS deployment's private endpoint.
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -51566,21 +60203,23 @@ class GetDifStacksStackCollectionItemAdbResult(dict):
                  db_version: _builtins.str,
                  db_workload: _builtins.str,
                  ecpu: _builtins.int,
+                 external_data_lakes: Sequence['outputs.GetDifStacksStackCollectionItemAdbExternalDataLakeResult'],
                  instance_id: _builtins.str,
                  is_mtls_connection_required: _builtins.bool,
                  is_public: _builtins.bool,
                  subnet_id: _builtins.str,
                  tools_public_access: _builtins.str):
         """
-        :param _builtins.str admin_password_id: The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for admin password.
+        :param _builtins.str admin_password_id: The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
         :param _builtins.int data_storage_size_in_tbs: The size, in terabytes, of the data volume that will be created and attached to the database.
-        :param _builtins.str db_version: A valid Oracle Database version for Autonomous Database.
+        :param _builtins.str db_version: PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
         :param _builtins.str db_workload: DB Workload to be used with ADB. Accepted values are OLTP, DW.
         :param _builtins.int ecpu: The compute amount (ECPUs) available to the database.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param Sequence['GetDifStacksStackCollectionItemAdbExternalDataLakeArgs'] external_data_lakes: Details of the bring your own object-storage bucket.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
         :param _builtins.bool is_mtls_connection_required: Specifies if the Autonomous Database requires mTLS connections.
         :param _builtins.bool is_public: If true then subnetId should not be provided.
-        :param _builtins.str subnet_id: The OCID of the subnet of the GGCS deployment's private endpoint.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         :param _builtins.str tools_public_access: This is an array of CIDR (classless inter-domain routing) notations for a subnet or VCN OCID (virtual cloud network Oracle Cloud ID). Allowed only when subnetId is provided (private ADB).
         """
         pulumi.set(__self__, "admin_password_id", admin_password_id)
@@ -51590,6 +60229,7 @@ class GetDifStacksStackCollectionItemAdbResult(dict):
         pulumi.set(__self__, "db_version", db_version)
         pulumi.set(__self__, "db_workload", db_workload)
         pulumi.set(__self__, "ecpu", ecpu)
+        pulumi.set(__self__, "external_data_lakes", external_data_lakes)
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "is_mtls_connection_required", is_mtls_connection_required)
         pulumi.set(__self__, "is_public", is_public)
@@ -51600,7 +60240,7 @@ class GetDifStacksStackCollectionItemAdbResult(dict):
     @pulumi.getter(name="adminPasswordId")
     def admin_password_id(self) -> _builtins.str:
         """
-        The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for admin password.
+        The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
         """
         return pulumi.get(self, "admin_password_id")
 
@@ -51626,7 +60266,7 @@ class GetDifStacksStackCollectionItemAdbResult(dict):
     @pulumi.getter(name="dbVersion")
     def db_version(self) -> _builtins.str:
         """
-        A valid Oracle Database version for Autonomous Database.
+        PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
         """
         return pulumi.get(self, "db_version")
 
@@ -51647,10 +60287,18 @@ class GetDifStacksStackCollectionItemAdbResult(dict):
         return pulumi.get(self, "ecpu")
 
     @_builtins.property
+    @pulumi.getter(name="externalDataLakes")
+    def external_data_lakes(self) -> Sequence['outputs.GetDifStacksStackCollectionItemAdbExternalDataLakeResult']:
+        """
+        Details of the bring your own object-storage bucket.
+        """
+        return pulumi.get(self, "external_data_lakes")
+
+    @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -51674,7 +60322,7 @@ class GetDifStacksStackCollectionItemAdbResult(dict):
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> _builtins.str:
         """
-        The OCID of the subnet of the GGCS deployment's private endpoint.
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -51693,6 +60341,9 @@ class GetDifStacksStackCollectionItemAdbDbCredentialResult(dict):
                  secret_id: _builtins.str,
                  user_name: _builtins.str,
                  user_type: _builtins.str):
+        """
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         pulumi.set(__self__, "secret_id", secret_id)
         pulumi.set(__self__, "user_name", user_name)
         pulumi.set(__self__, "user_type", user_type)
@@ -51700,6 +60351,9 @@ class GetDifStacksStackCollectionItemAdbDbCredentialResult(dict):
     @_builtins.property
     @pulumi.getter(name="secretId")
     def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         return pulumi.get(self, "secret_id")
 
     @_builtins.property
@@ -51714,16 +60368,56 @@ class GetDifStacksStackCollectionItemAdbDbCredentialResult(dict):
 
 
 @pulumi.output_type
+class GetDifStacksStackCollectionItemAdbExternalDataLakeResult(dict):
+    def __init__(__self__, *,
+                 adb_id: _builtins.str):
+        """
+        :param _builtins.str adb_id: OCID of the bring your own ADB instance.
+        """
+        pulumi.set(__self__, "adb_id", adb_id)
+
+    @_builtins.property
+    @pulumi.getter(name="adbId")
+    def adb_id(self) -> _builtins.str:
+        """
+        OCID of the bring your own ADB instance.
+        """
+        return pulumi.get(self, "adb_id")
+
+
+@pulumi.output_type
 class GetDifStacksStackCollectionItemAidataplatformResult(dict):
     def __init__(__self__, *,
+                 alh_configurations: Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformAlhConfigurationResult'],
+                 catalogs: Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformCatalogResult'],
                  default_workspace_name: _builtins.str,
-                 instance_id: _builtins.str):
+                 instance_id: _builtins.str,
+                 manifest_object_storage_path: _builtins.str,
+                 workspaces: Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformWorkspaceResult']):
         """
+        :param Sequence['GetDifStacksStackCollectionItemAidataplatformAlhConfigurationArgs'] alh_configurations: Lakehouse Configuration for enabling AI features in AIDP instance.
         :param _builtins.str default_workspace_name: A default workspace will be created with this name.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
         """
+        pulumi.set(__self__, "alh_configurations", alh_configurations)
+        pulumi.set(__self__, "catalogs", catalogs)
         pulumi.set(__self__, "default_workspace_name", default_workspace_name)
         pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "manifest_object_storage_path", manifest_object_storage_path)
+        pulumi.set(__self__, "workspaces", workspaces)
+
+    @_builtins.property
+    @pulumi.getter(name="alhConfigurations")
+    def alh_configurations(self) -> Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformAlhConfigurationResult']:
+        """
+        Lakehouse Configuration for enabling AI features in AIDP instance.
+        """
+        return pulumi.get(self, "alh_configurations")
+
+    @_builtins.property
+    @pulumi.getter
+    def catalogs(self) -> Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformCatalogResult']:
+        return pulumi.get(self, "catalogs")
 
     @_builtins.property
     @pulumi.getter(name="defaultWorkspaceName")
@@ -51737,9 +60431,618 @@ class GetDifStacksStackCollectionItemAidataplatformResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="manifestObjectStoragePath")
+    def manifest_object_storage_path(self) -> _builtins.str:
+        return pulumi.get(self, "manifest_object_storage_path")
+
+    @_builtins.property
+    @pulumi.getter
+    def workspaces(self) -> Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformWorkspaceResult']:
+        return pulumi.get(self, "workspaces")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemAidataplatformAlhConfigurationResult(dict):
+    def __init__(__self__, *,
+                 admin_password_id: _builtins.str,
+                 dif_dependencies: Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformAlhConfigurationDifDependencyResult']):
+        """
+        :param _builtins.str admin_password_id: The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
+        :param Sequence['GetDifStacksStackCollectionItemAidataplatformAlhConfigurationDifDependencyArgs'] dif_dependencies: DIF Service Dependency Details.
+        """
+        pulumi.set(__self__, "admin_password_id", admin_password_id)
+        pulumi.set(__self__, "dif_dependencies", dif_dependencies)
+
+    @_builtins.property
+    @pulumi.getter(name="adminPasswordId")
+    def admin_password_id(self) -> _builtins.str:
+        """
+        The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
+        """
+        return pulumi.get(self, "admin_password_id")
+
+    @_builtins.property
+    @pulumi.getter(name="difDependencies")
+    def dif_dependencies(self) -> Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformAlhConfigurationDifDependencyResult']:
+        """
+        DIF Service Dependency Details.
+        """
+        return pulumi.get(self, "dif_dependencies")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemAidataplatformAlhConfigurationDifDependencyResult(dict):
+    def __init__(__self__, *,
+                 service_instance_id: _builtins.str,
+                 service_type: _builtins.str):
+        """
+        :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
+        :param _builtins.str service_type: Supported service name.
+        """
+        pulumi.set(__self__, "service_instance_id", service_instance_id)
+        pulumi.set(__self__, "service_type", service_type)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceInstanceId")
+    def service_instance_id(self) -> _builtins.str:
+        """
+        InstanceId of service which is part of the Stack.
+        """
+        return pulumi.get(self, "service_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        Supported service name.
+        """
+        return pulumi.get(self, "service_type")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemAidataplatformCatalogResult(dict):
+    def __init__(__self__, *,
+                 action: _builtins.str,
+                 catalog_name: _builtins.str,
+                 catalog_type: _builtins.str,
+                 connection_details: Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailResult'],
+                 source_type: _builtins.str):
+        """
+        :param Sequence['GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailArgs'] connection_details: Details of services to create private endpoint.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "catalog_name", catalog_name)
+        pulumi.set(__self__, "catalog_type", catalog_type)
+        pulumi.set(__self__, "connection_details", connection_details)
+        pulumi.set(__self__, "source_type", source_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> _builtins.str:
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter(name="catalogName")
+    def catalog_name(self) -> _builtins.str:
+        return pulumi.get(self, "catalog_name")
+
+    @_builtins.property
+    @pulumi.getter(name="catalogType")
+    def catalog_type(self) -> _builtins.str:
+        return pulumi.get(self, "catalog_type")
+
+    @_builtins.property
+    @pulumi.getter(name="connectionDetails")
+    def connection_details(self) -> Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailResult']:
+        """
+        Details of services to create private endpoint.
+        """
+        return pulumi.get(self, "connection_details")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceType")
+    def source_type(self) -> _builtins.str:
+        return pulumi.get(self, "source_type")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailResult(dict):
+    def __init__(__self__, *,
+                 connection_properties: Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailConnectionPropertyResult'],
+                 dif_dependencies: Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailDifDependencyResult']):
+        """
+        :param Sequence['GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailDifDependencyArgs'] dif_dependencies: DIF Service Dependency Details.
+        """
+        pulumi.set(__self__, "connection_properties", connection_properties)
+        pulumi.set(__self__, "dif_dependencies", dif_dependencies)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionProperties")
+    def connection_properties(self) -> Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailConnectionPropertyResult']:
+        return pulumi.get(self, "connection_properties")
+
+    @_builtins.property
+    @pulumi.getter(name="difDependencies")
+    def dif_dependencies(self) -> Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailDifDependencyResult']:
+        """
+        DIF Service Dependency Details.
+        """
+        return pulumi.get(self, "dif_dependencies")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailConnectionPropertyResult(dict):
+    def __init__(__self__, *,
+                 db_connection_profile: _builtins.str,
+                 db_password_secret_id: _builtins.str,
+                 db_user_name: _builtins.str,
+                 private_workspace_name: _builtins.str):
+        pulumi.set(__self__, "db_connection_profile", db_connection_profile)
+        pulumi.set(__self__, "db_password_secret_id", db_password_secret_id)
+        pulumi.set(__self__, "db_user_name", db_user_name)
+        pulumi.set(__self__, "private_workspace_name", private_workspace_name)
+
+    @_builtins.property
+    @pulumi.getter(name="dbConnectionProfile")
+    def db_connection_profile(self) -> _builtins.str:
+        return pulumi.get(self, "db_connection_profile")
+
+    @_builtins.property
+    @pulumi.getter(name="dbPasswordSecretId")
+    def db_password_secret_id(self) -> _builtins.str:
+        return pulumi.get(self, "db_password_secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="dbUserName")
+    def db_user_name(self) -> _builtins.str:
+        return pulumi.get(self, "db_user_name")
+
+    @_builtins.property
+    @pulumi.getter(name="privateWorkspaceName")
+    def private_workspace_name(self) -> _builtins.str:
+        return pulumi.get(self, "private_workspace_name")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemAidataplatformCatalogConnectionDetailDifDependencyResult(dict):
+    def __init__(__self__, *,
+                 service_instance_id: _builtins.str,
+                 service_type: _builtins.str):
+        """
+        :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
+        :param _builtins.str service_type: Supported service name.
+        """
+        pulumi.set(__self__, "service_instance_id", service_instance_id)
+        pulumi.set(__self__, "service_type", service_type)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceInstanceId")
+    def service_instance_id(self) -> _builtins.str:
+        """
+        InstanceId of service which is part of the Stack.
+        """
+        return pulumi.get(self, "service_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        Supported service name.
+        """
+        return pulumi.get(self, "service_type")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemAidataplatformWorkspaceResult(dict):
+    def __init__(__self__, *,
+                 action: _builtins.str,
+                 env_configs_object_storage_path: _builtins.str,
+                 name: _builtins.str,
+                 workspace_details: Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailResult']):
+        """
+        :param _builtins.str name: Name of the environment variable.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "env_configs_object_storage_path", env_configs_object_storage_path)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "workspace_details", workspace_details)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> _builtins.str:
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter(name="envConfigsObjectStoragePath")
+    def env_configs_object_storage_path(self) -> _builtins.str:
+        return pulumi.get(self, "env_configs_object_storage_path")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the environment variable.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceDetails")
+    def workspace_details(self) -> Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailResult']:
+        return pulumi.get(self, "workspace_details")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailResult(dict):
+    def __init__(__self__, *,
+                 default_catalog_name: _builtins.str,
+                 networks: Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailNetworkResult']):
+        pulumi.set(__self__, "default_catalog_name", default_catalog_name)
+        pulumi.set(__self__, "networks", networks)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultCatalogName")
+    def default_catalog_name(self) -> _builtins.str:
+        return pulumi.get(self, "default_catalog_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def networks(self) -> Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailNetworkResult']:
+        return pulumi.get(self, "networks")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailNetworkResult(dict):
+    def __init__(__self__, *,
+                 nsg_ids: Sequence[_builtins.str],
+                 scan_details: Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailNetworkScanDetailResult'],
+                 subnet_id: _builtins.str):
+        """
+        :param Sequence[_builtins.str] nsg_ids: Network Security Group OCIDs associated with the DB System.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        pulumi.set(__self__, "nsg_ids", nsg_ids)
+        pulumi.set(__self__, "scan_details", scan_details)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="nsgIds")
+    def nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        Network Security Group OCIDs associated with the DB System.
+        """
+        return pulumi.get(self, "nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="scanDetails")
+    def scan_details(self) -> Sequence['outputs.GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailNetworkScanDetailResult']:
+        return pulumi.get(self, "scan_details")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        return pulumi.get(self, "subnet_id")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemAidataplatformWorkspaceWorkspaceDetailNetworkScanDetailResult(dict):
+    def __init__(__self__, *,
+                 fqdn: _builtins.str,
+                 port: _builtins.str):
+        pulumi.set(__self__, "fqdn", fqdn)
+        pulumi.set(__self__, "port", port)
+
+    @_builtins.property
+    @pulumi.getter
+    def fqdn(self) -> _builtins.str:
+        return pulumi.get(self, "fqdn")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.str:
+        return pulumi.get(self, "port")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemCacheResult(dict):
+    def __init__(__self__, *,
+                 clusters: Sequence['outputs.GetDifStacksStackCollectionItemCacheClusterResult'],
+                 users: Sequence['outputs.GetDifStacksStackCollectionItemCacheUserResult']):
+        """
+        :param Sequence['GetDifStacksStackCollectionItemCacheClusterArgs'] clusters: Oracle Cloud Infrastructure Cache Cluster definitions.
+        :param Sequence['GetDifStacksStackCollectionItemCacheUserArgs'] users: Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+        """
+        pulumi.set(__self__, "clusters", clusters)
+        pulumi.set(__self__, "users", users)
+
+    @_builtins.property
+    @pulumi.getter
+    def clusters(self) -> Sequence['outputs.GetDifStacksStackCollectionItemCacheClusterResult']:
+        """
+        Oracle Cloud Infrastructure Cache Cluster definitions.
+        """
+        return pulumi.get(self, "clusters")
+
+    @_builtins.property
+    @pulumi.getter
+    def users(self) -> Sequence['outputs.GetDifStacksStackCollectionItemCacheUserResult']:
+        """
+        Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+        """
+        return pulumi.get(self, "users")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemCacheClusterResult(dict):
+    def __init__(__self__, *,
+                 cluster_mode: _builtins.str,
+                 config_set_details: Sequence['outputs.GetDifStacksStackCollectionItemCacheClusterConfigSetDetailResult'],
+                 config_set_id: _builtins.str,
+                 dif_dependencies: Sequence['outputs.GetDifStacksStackCollectionItemCacheClusterDifDependencyResult'],
+                 instance_id: _builtins.str,
+                 node_count: _builtins.int,
+                 node_memory_in_gbs: _builtins.float,
+                 nsg_ids: Sequence[_builtins.str],
+                 shard_count: _builtins.int,
+                 software_version: _builtins.str,
+                 subnet_id: _builtins.str):
+        """
+        :param _builtins.str cluster_mode: Oracle Cloud Infrastructure Cache cluster topology mode.
+        :param Sequence['GetDifStacksStackCollectionItemCacheClusterConfigSetDetailArgs'] config_set_details: Inline Config Set parameter values. Only one of configSetId and configSetDetail can be provided.
+        :param _builtins.str config_set_id: Existing Oracle Cloud Infrastructure Cache Config Set OCID. Only one of configSetId and configSetDetail can be provided.
+        :param Sequence['GetDifStacksStackCollectionItemCacheClusterDifDependencyArgs'] dif_dependencies: Cache users to attach to this Cluster.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.int node_count: Number of database nodes. One node is primary and additional nodes are read replicas.
+        :param _builtins.float node_memory_in_gbs: Memory in GB available to each node.
+        :param Sequence[_builtins.str] nsg_ids: Network Security Group OCIDs associated with the DB System.
+        :param _builtins.int shard_count: Required for SHARDED Cluster mode and not allowed for NONSHARDED Cluster mode.
+        :param _builtins.str software_version: Oracle Cloud Infrastructure Cache software version.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        pulumi.set(__self__, "cluster_mode", cluster_mode)
+        pulumi.set(__self__, "config_set_details", config_set_details)
+        pulumi.set(__self__, "config_set_id", config_set_id)
+        pulumi.set(__self__, "dif_dependencies", dif_dependencies)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "node_count", node_count)
+        pulumi.set(__self__, "node_memory_in_gbs", node_memory_in_gbs)
+        pulumi.set(__self__, "nsg_ids", nsg_ids)
+        pulumi.set(__self__, "shard_count", shard_count)
+        pulumi.set(__self__, "software_version", software_version)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterMode")
+    def cluster_mode(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure Cache cluster topology mode.
+        """
+        return pulumi.get(self, "cluster_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="configSetDetails")
+    def config_set_details(self) -> Sequence['outputs.GetDifStacksStackCollectionItemCacheClusterConfigSetDetailResult']:
+        """
+        Inline Config Set parameter values. Only one of configSetId and configSetDetail can be provided.
+        """
+        return pulumi.get(self, "config_set_details")
+
+    @_builtins.property
+    @pulumi.getter(name="configSetId")
+    def config_set_id(self) -> _builtins.str:
+        """
+        Existing Oracle Cloud Infrastructure Cache Config Set OCID. Only one of configSetId and configSetDetail can be provided.
+        """
+        return pulumi.get(self, "config_set_id")
+
+    @_builtins.property
+    @pulumi.getter(name="difDependencies")
+    def dif_dependencies(self) -> Sequence['outputs.GetDifStacksStackCollectionItemCacheClusterDifDependencyResult']:
+        """
+        Cache users to attach to this Cluster.
+        """
+        return pulumi.get(self, "dif_dependencies")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeCount")
+    def node_count(self) -> _builtins.int:
+        """
+        Number of database nodes. One node is primary and additional nodes are read replicas.
+        """
+        return pulumi.get(self, "node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeMemoryInGbs")
+    def node_memory_in_gbs(self) -> _builtins.float:
+        """
+        Memory in GB available to each node.
+        """
+        return pulumi.get(self, "node_memory_in_gbs")
+
+    @_builtins.property
+    @pulumi.getter(name="nsgIds")
+    def nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        Network Security Group OCIDs associated with the DB System.
+        """
+        return pulumi.get(self, "nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="shardCount")
+    def shard_count(self) -> _builtins.int:
+        """
+        Required for SHARDED Cluster mode and not allowed for NONSHARDED Cluster mode.
+        """
+        return pulumi.get(self, "shard_count")
+
+    @_builtins.property
+    @pulumi.getter(name="softwareVersion")
+    def software_version(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure Cache software version.
+        """
+        return pulumi.get(self, "software_version")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        return pulumi.get(self, "subnet_id")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemCacheClusterConfigSetDetailResult(dict):
+    def __init__(__self__, *,
+                 config_key: _builtins.str,
+                 config_value: _builtins.str):
+        """
+        :param _builtins.str config_key: Oracle Cloud Infrastructure Cache configuration parameter name.
+        :param _builtins.str config_value: Oracle Cloud Infrastructure Cache configuration parameter value.
+        """
+        pulumi.set(__self__, "config_key", config_key)
+        pulumi.set(__self__, "config_value", config_value)
+
+    @_builtins.property
+    @pulumi.getter(name="configKey")
+    def config_key(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure Cache configuration parameter name.
+        """
+        return pulumi.get(self, "config_key")
+
+    @_builtins.property
+    @pulumi.getter(name="configValue")
+    def config_value(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure Cache configuration parameter value.
+        """
+        return pulumi.get(self, "config_value")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemCacheClusterDifDependencyResult(dict):
+    def __init__(__self__, *,
+                 service_instance_id: _builtins.str,
+                 service_type: _builtins.str):
+        """
+        :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
+        :param _builtins.str service_type: Supported service name.
+        """
+        pulumi.set(__self__, "service_instance_id", service_instance_id)
+        pulumi.set(__self__, "service_type", service_type)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceInstanceId")
+    def service_instance_id(self) -> _builtins.str:
+        """
+        InstanceId of service which is part of the Stack.
+        """
+        return pulumi.get(self, "service_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        Supported service name.
+        """
+        return pulumi.get(self, "service_type")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemCacheUserResult(dict):
+    def __init__(__self__, *,
+                 acl_string: _builtins.str,
+                 authentication_modes: Sequence['outputs.GetDifStacksStackCollectionItemCacheUserAuthenticationModeResult'],
+                 instance_id: _builtins.str,
+                 status: _builtins.str):
+        """
+        :param _builtins.str acl_string: Redis ACL rules applied to the Cache user.
+        :param Sequence['GetDifStacksStackCollectionItemCacheUserAuthenticationModeArgs'] authentication_modes: Oracle Cloud Infrastructure Cache user authentication details.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.str status: Oracle Cloud Infrastructure Cache user status.
+        """
+        pulumi.set(__self__, "acl_string", acl_string)
+        pulumi.set(__self__, "authentication_modes", authentication_modes)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="aclString")
+    def acl_string(self) -> _builtins.str:
+        """
+        Redis ACL rules applied to the Cache user.
+        """
+        return pulumi.get(self, "acl_string")
+
+    @_builtins.property
+    @pulumi.getter(name="authenticationModes")
+    def authentication_modes(self) -> Sequence['outputs.GetDifStacksStackCollectionItemCacheUserAuthenticationModeResult']:
+        """
+        Oracle Cloud Infrastructure Cache user authentication details.
+        """
+        return pulumi.get(self, "authentication_modes")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure Cache user status.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemCacheUserAuthenticationModeResult(dict):
+    def __init__(__self__, *,
+                 secret_id: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        :param _builtins.str type: Type of the environment variable.
+        """
+        pulumi.set(__self__, "secret_id", secret_id)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="secretId")
+    def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
+        return pulumi.get(self, "secret_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of the environment variable.
+        """
+        return pulumi.get(self, "type")
 
 
 @pulumi.output_type
@@ -51764,10 +61067,10 @@ class GetDifStacksStackCollectionItemDataflowResult(dict):
         :param Sequence['GetDifStacksStackCollectionItemDataflowDriverShapeConfigArgs'] driver_shape_configs: This is used to configure the shape of the driver or executor if a flexible shape is used.
         :param _builtins.str executor_shape: The VM shape for the executors. Sets the executor cores and memory.
         :param Sequence['GetDifStacksStackCollectionItemDataflowExecutorShapeConfigArgs'] executor_shape_configs: This is used to configure the shape of the driver or executor if a flexible shape is used.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
         :param _builtins.str log_bucket_instance_id: InstanceId of log bucket created as part of objectstorage service in stack. Used for storing application run logs.
         :param _builtins.int num_executors: The number of executor VMs requested.
-        :param _builtins.str private_endpoint_id: OCID of model
+        :param _builtins.str private_endpoint_id: The OCID of Private Endpoint when endpointMode=Private.
         :param _builtins.str spark_version: The Spark version utilized to run the application.
         :param _builtins.str warehouse_bucket_instance_id: InstanceId of warehouse bucket created as part of objectstorage service in stack. Mandatory for SQL applications.
         """
@@ -51839,7 +61142,7 @@ class GetDifStacksStackCollectionItemDataflowResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -51863,7 +61166,7 @@ class GetDifStacksStackCollectionItemDataflowResult(dict):
     @pulumi.getter(name="privateEndpointId")
     def private_endpoint_id(self) -> _builtins.str:
         """
-        OCID of model
+        The OCID of Private Endpoint when endpointMode=Private.
         """
         return pulumi.get(self, "private_endpoint_id")
 
@@ -51891,7 +61194,7 @@ class GetDifStacksStackCollectionItemDataflowConnectionResult(dict):
                  subnet_id: _builtins.str):
         """
         :param Sequence['GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailArgs'] connection_details: Details of services to create private endpoint.
-        :param _builtins.str subnet_id: The OCID of the subnet of the GGCS deployment's private endpoint.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         """
         pulumi.set(__self__, "connection_details", connection_details)
         pulumi.set(__self__, "subnet_id", subnet_id)
@@ -51908,7 +61211,7 @@ class GetDifStacksStackCollectionItemDataflowConnectionResult(dict):
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> _builtins.str:
         """
-        The OCID of the subnet of the GGCS deployment's private endpoint.
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -51919,7 +61222,7 @@ class GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailResult(di
                  dif_dependencies: Sequence['outputs.GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailDifDependencyResult'],
                  domain_names: Sequence[_builtins.str]):
         """
-        :param Sequence['GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailDifDependencyArgs'] dif_dependencies: List of Service Dependency Details for connection creation.
+        :param Sequence['GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailDifDependencyArgs'] dif_dependencies: Cache users to attach to this Cluster.
         :param Sequence[_builtins.str] domain_names: An array of DNS zone names.
         """
         pulumi.set(__self__, "dif_dependencies", dif_dependencies)
@@ -51929,7 +61232,7 @@ class GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailResult(di
     @pulumi.getter(name="difDependencies")
     def dif_dependencies(self) -> Sequence['outputs.GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailDifDependencyResult']:
         """
-        List of Service Dependency Details for connection creation.
+        Cache users to attach to this Cluster.
         """
         return pulumi.get(self, "dif_dependencies")
 
@@ -51949,7 +61252,7 @@ class GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailDifDepend
                  service_type: _builtins.str):
         """
         :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
-        :param _builtins.str service_type: name of the cloud service
+        :param _builtins.str service_type: Supported service name.
         """
         pulumi.set(__self__, "service_instance_id", service_instance_id)
         pulumi.set(__self__, "service_type", service_type)
@@ -51966,7 +61269,7 @@ class GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailDifDepend
     @pulumi.getter(name="serviceType")
     def service_type(self) -> _builtins.str:
         """
-        name of the cloud service
+        Supported service name.
         """
         return pulumi.get(self, "service_type")
 
@@ -51977,8 +61280,8 @@ class GetDifStacksStackCollectionItemDataflowDriverShapeConfigResult(dict):
                  memory_in_gbs: _builtins.int,
                  ocpus: _builtins.int):
         """
-        :param _builtins.int memory_in_gbs: The amount of memory used for the driver or executors.
-        :param _builtins.int ocpus: The total number of OCPUs used for the driver or executors. See here for details.
+        :param _builtins.int memory_in_gbs: Memory in GBs for flexible node shapes.
+        :param _builtins.int ocpus: Number of OCPUs for flexible node shapes.
         """
         pulumi.set(__self__, "memory_in_gbs", memory_in_gbs)
         pulumi.set(__self__, "ocpus", ocpus)
@@ -51987,7 +61290,7 @@ class GetDifStacksStackCollectionItemDataflowDriverShapeConfigResult(dict):
     @pulumi.getter(name="memoryInGbs")
     def memory_in_gbs(self) -> _builtins.int:
         """
-        The amount of memory used for the driver or executors.
+        Memory in GBs for flexible node shapes.
         """
         return pulumi.get(self, "memory_in_gbs")
 
@@ -51995,7 +61298,7 @@ class GetDifStacksStackCollectionItemDataflowDriverShapeConfigResult(dict):
     @pulumi.getter
     def ocpus(self) -> _builtins.int:
         """
-        The total number of OCPUs used for the driver or executors. See here for details.
+        Number of OCPUs for flexible node shapes.
         """
         return pulumi.get(self, "ocpus")
 
@@ -52006,8 +61309,8 @@ class GetDifStacksStackCollectionItemDataflowExecutorShapeConfigResult(dict):
                  memory_in_gbs: _builtins.int,
                  ocpus: _builtins.int):
         """
-        :param _builtins.int memory_in_gbs: The amount of memory used for the driver or executors.
-        :param _builtins.int ocpus: The total number of OCPUs used for the driver or executors. See here for details.
+        :param _builtins.int memory_in_gbs: Memory in GBs for flexible node shapes.
+        :param _builtins.int ocpus: Number of OCPUs for flexible node shapes.
         """
         pulumi.set(__self__, "memory_in_gbs", memory_in_gbs)
         pulumi.set(__self__, "ocpus", ocpus)
@@ -52016,7 +61319,7 @@ class GetDifStacksStackCollectionItemDataflowExecutorShapeConfigResult(dict):
     @pulumi.getter(name="memoryInGbs")
     def memory_in_gbs(self) -> _builtins.int:
         """
-        The amount of memory used for the driver or executors.
+        Memory in GBs for flexible node shapes.
         """
         return pulumi.get(self, "memory_in_gbs")
 
@@ -52024,9 +61327,1095 @@ class GetDifStacksStackCollectionItemDataflowExecutorShapeConfigResult(dict):
     @pulumi.getter
     def ocpus(self) -> _builtins.int:
         """
-        The total number of OCPUs used for the driver or executors. See here for details.
+        Number of OCPUs for flexible node shapes.
         """
         return pulumi.get(self, "ocpus")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemDataintegrationResult(dict):
+    def __init__(__self__, *,
+                 data_assets: Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationDataAssetResult'],
+                 import_requests: Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationImportRequestResult'],
+                 instance_id: _builtins.str,
+                 is_private_network_enabled: _builtins.bool,
+                 subnet_id: _builtins.str,
+                 update_task_schedules: Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleResult']):
+        """
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.bool is_private_network_enabled: Specifies whether the private network connection is enabled or disabled.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        pulumi.set(__self__, "data_assets", data_assets)
+        pulumi.set(__self__, "import_requests", import_requests)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "is_private_network_enabled", is_private_network_enabled)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        pulumi.set(__self__, "update_task_schedules", update_task_schedules)
+
+    @_builtins.property
+    @pulumi.getter(name="dataAssets")
+    def data_assets(self) -> Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationDataAssetResult']:
+        return pulumi.get(self, "data_assets")
+
+    @_builtins.property
+    @pulumi.getter(name="importRequests")
+    def import_requests(self) -> Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationImportRequestResult']:
+        return pulumi.get(self, "import_requests")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="isPrivateNetworkEnabled")
+    def is_private_network_enabled(self) -> _builtins.bool:
+        """
+        Specifies whether the private network connection is enabled or disabled.
+        """
+        return pulumi.get(self, "is_private_network_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTaskSchedules")
+    def update_task_schedules(self) -> Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleResult']:
+        return pulumi.get(self, "update_task_schedules")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemDataintegrationDataAssetResult(dict):
+    def __init__(__self__, *,
+                 adbs: Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationDataAssetAdbResult'],
+                 objectstorages: Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationDataAssetObjectstorageResult']):
+        """
+        :param Sequence['GetDifStacksStackCollectionItemDataintegrationDataAssetAdbArgs'] adbs: ADB details if adb is included in the services.
+        :param Sequence['GetDifStacksStackCollectionItemDataintegrationDataAssetObjectstorageArgs'] objectstorages: Object Storage Details if object storage is included in services.
+        """
+        pulumi.set(__self__, "adbs", adbs)
+        pulumi.set(__self__, "objectstorages", objectstorages)
+
+    @_builtins.property
+    @pulumi.getter
+    def adbs(self) -> Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationDataAssetAdbResult']:
+        """
+        ADB details if adb is included in the services.
+        """
+        return pulumi.get(self, "adbs")
+
+    @_builtins.property
+    @pulumi.getter
+    def objectstorages(self) -> Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationDataAssetObjectstorageResult']:
+        """
+        Object Storage Details if object storage is included in services.
+        """
+        return pulumi.get(self, "objectstorages")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemDataintegrationDataAssetAdbResult(dict):
+    def __init__(__self__, *,
+                 connections: Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationDataAssetAdbConnectionResult'],
+                 default_connection: _builtins.str,
+                 dif_dependencies: Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationDataAssetAdbDifDependencyResult'],
+                 identifier: _builtins.str,
+                 type: _builtins.str,
+                 wallet_id: _builtins.str,
+                 wallet_password_id: _builtins.str):
+        """
+        :param Sequence['GetDifStacksStackCollectionItemDataintegrationDataAssetAdbConnectionArgs'] connections: Connection details to be associated with the Goldengate deployment.
+        :param Sequence['GetDifStacksStackCollectionItemDataintegrationDataAssetAdbDifDependencyArgs'] dif_dependencies: Cache users to attach to this Cluster.
+        :param _builtins.str type: Type of the environment variable.
+        """
+        pulumi.set(__self__, "connections", connections)
+        pulumi.set(__self__, "default_connection", default_connection)
+        pulumi.set(__self__, "dif_dependencies", dif_dependencies)
+        pulumi.set(__self__, "identifier", identifier)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "wallet_id", wallet_id)
+        pulumi.set(__self__, "wallet_password_id", wallet_password_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def connections(self) -> Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationDataAssetAdbConnectionResult']:
+        """
+        Connection details to be associated with the Goldengate deployment.
+        """
+        return pulumi.get(self, "connections")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultConnection")
+    def default_connection(self) -> _builtins.str:
+        return pulumi.get(self, "default_connection")
+
+    @_builtins.property
+    @pulumi.getter(name="difDependencies")
+    def dif_dependencies(self) -> Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationDataAssetAdbDifDependencyResult']:
+        """
+        Cache users to attach to this Cluster.
+        """
+        return pulumi.get(self, "dif_dependencies")
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> _builtins.str:
+        return pulumi.get(self, "identifier")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of the environment variable.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="walletId")
+    def wallet_id(self) -> _builtins.str:
+        return pulumi.get(self, "wallet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="walletPasswordId")
+    def wallet_password_id(self) -> _builtins.str:
+        return pulumi.get(self, "wallet_password_id")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemDataintegrationDataAssetAdbConnectionResult(dict):
+    def __init__(__self__, *,
+                 connection_identifier: _builtins.str,
+                 password_id: _builtins.str,
+                 tns_alias: _builtins.str,
+                 username: _builtins.str):
+        """
+        :param _builtins.str username: PostgreSql administrator username.
+        """
+        pulumi.set(__self__, "connection_identifier", connection_identifier)
+        pulumi.set(__self__, "password_id", password_id)
+        pulumi.set(__self__, "tns_alias", tns_alias)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionIdentifier")
+    def connection_identifier(self) -> _builtins.str:
+        return pulumi.get(self, "connection_identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="passwordId")
+    def password_id(self) -> _builtins.str:
+        return pulumi.get(self, "password_id")
+
+    @_builtins.property
+    @pulumi.getter(name="tnsAlias")
+    def tns_alias(self) -> _builtins.str:
+        return pulumi.get(self, "tns_alias")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> _builtins.str:
+        """
+        PostgreSql administrator username.
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemDataintegrationDataAssetAdbDifDependencyResult(dict):
+    def __init__(__self__, *,
+                 service_id: _builtins.str,
+                 service_instance_id: _builtins.str,
+                 service_type: _builtins.str):
+        """
+        :param _builtins.str service_id: ID for the service
+        :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
+        :param _builtins.str service_type: Supported service name.
+        """
+        pulumi.set(__self__, "service_id", service_id)
+        pulumi.set(__self__, "service_instance_id", service_instance_id)
+        pulumi.set(__self__, "service_type", service_type)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceId")
+    def service_id(self) -> _builtins.str:
+        """
+        ID for the service
+        """
+        return pulumi.get(self, "service_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceInstanceId")
+    def service_instance_id(self) -> _builtins.str:
+        """
+        InstanceId of service which is part of the Stack.
+        """
+        return pulumi.get(self, "service_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        Supported service name.
+        """
+        return pulumi.get(self, "service_type")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemDataintegrationDataAssetObjectstorageResult(dict):
+    def __init__(__self__, *,
+                 connection_identifier: _builtins.str,
+                 identifier: _builtins.str):
+        pulumi.set(__self__, "connection_identifier", connection_identifier)
+        pulumi.set(__self__, "identifier", identifier)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionIdentifier")
+    def connection_identifier(self) -> _builtins.str:
+        return pulumi.get(self, "connection_identifier")
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> _builtins.str:
+        return pulumi.get(self, "identifier")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemDataintegrationImportRequestResult(dict):
+    def __init__(__self__, *,
+                 are_data_asset_references_included: _builtins.bool,
+                 backup_bucket_id: _builtins.str,
+                 bucket_name: _builtins.str,
+                 file_name: _builtins.str,
+                 identifier: _builtins.str,
+                 import_conflict_resolutions: Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationImportRequestImportConflictResolutionResult'],
+                 object_type: _builtins.str):
+        pulumi.set(__self__, "are_data_asset_references_included", are_data_asset_references_included)
+        pulumi.set(__self__, "backup_bucket_id", backup_bucket_id)
+        pulumi.set(__self__, "bucket_name", bucket_name)
+        pulumi.set(__self__, "file_name", file_name)
+        pulumi.set(__self__, "identifier", identifier)
+        pulumi.set(__self__, "import_conflict_resolutions", import_conflict_resolutions)
+        pulumi.set(__self__, "object_type", object_type)
+
+    @_builtins.property
+    @pulumi.getter(name="areDataAssetReferencesIncluded")
+    def are_data_asset_references_included(self) -> _builtins.bool:
+        return pulumi.get(self, "are_data_asset_references_included")
+
+    @_builtins.property
+    @pulumi.getter(name="backupBucketId")
+    def backup_bucket_id(self) -> _builtins.str:
+        return pulumi.get(self, "backup_bucket_id")
+
+    @_builtins.property
+    @pulumi.getter(name="bucketName")
+    def bucket_name(self) -> _builtins.str:
+        return pulumi.get(self, "bucket_name")
+
+    @_builtins.property
+    @pulumi.getter(name="fileName")
+    def file_name(self) -> _builtins.str:
+        return pulumi.get(self, "file_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> _builtins.str:
+        return pulumi.get(self, "identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="importConflictResolutions")
+    def import_conflict_resolutions(self) -> Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationImportRequestImportConflictResolutionResult']:
+        return pulumi.get(self, "import_conflict_resolutions")
+
+    @_builtins.property
+    @pulumi.getter(name="objectType")
+    def object_type(self) -> _builtins.str:
+        return pulumi.get(self, "object_type")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemDataintegrationImportRequestImportConflictResolutionResult(dict):
+    def __init__(__self__, *,
+                 duplicate_prefix: _builtins.str,
+                 duplicate_suffix: _builtins.str,
+                 import_conflict_resolution_type: _builtins.str):
+        pulumi.set(__self__, "duplicate_prefix", duplicate_prefix)
+        pulumi.set(__self__, "duplicate_suffix", duplicate_suffix)
+        pulumi.set(__self__, "import_conflict_resolution_type", import_conflict_resolution_type)
+
+    @_builtins.property
+    @pulumi.getter(name="duplicatePrefix")
+    def duplicate_prefix(self) -> _builtins.str:
+        return pulumi.get(self, "duplicate_prefix")
+
+    @_builtins.property
+    @pulumi.getter(name="duplicateSuffix")
+    def duplicate_suffix(self) -> _builtins.str:
+        return pulumi.get(self, "duplicate_suffix")
+
+    @_builtins.property
+    @pulumi.getter(name="importConflictResolutionType")
+    def import_conflict_resolution_type(self) -> _builtins.str:
+        return pulumi.get(self, "import_conflict_resolution_type")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleResult(dict):
+    def __init__(__self__, *,
+                 identifier: _builtins.str,
+                 params: Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleParamResult'],
+                 task_schedule_identifier: _builtins.str):
+        pulumi.set(__self__, "identifier", identifier)
+        pulumi.set(__self__, "params", params)
+        pulumi.set(__self__, "task_schedule_identifier", task_schedule_identifier)
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> _builtins.str:
+        return pulumi.get(self, "identifier")
+
+    @_builtins.property
+    @pulumi.getter
+    def params(self) -> Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleParamResult']:
+        return pulumi.get(self, "params")
+
+    @_builtins.property
+    @pulumi.getter(name="taskScheduleIdentifier")
+    def task_schedule_identifier(self) -> _builtins.str:
+        return pulumi.get(self, "task_schedule_identifier")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleParamResult(dict):
+    def __init__(__self__, *,
+                 dif_dependencies: Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleParamDifDependencyResult'],
+                 param_name: _builtins.str,
+                 param_value: _builtins.str):
+        """
+        :param Sequence['GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleParamDifDependencyArgs'] dif_dependencies: DIF Service Dependency Details.
+        """
+        pulumi.set(__self__, "dif_dependencies", dif_dependencies)
+        pulumi.set(__self__, "param_name", param_name)
+        pulumi.set(__self__, "param_value", param_value)
+
+    @_builtins.property
+    @pulumi.getter(name="difDependencies")
+    def dif_dependencies(self) -> Sequence['outputs.GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleParamDifDependencyResult']:
+        """
+        DIF Service Dependency Details.
+        """
+        return pulumi.get(self, "dif_dependencies")
+
+    @_builtins.property
+    @pulumi.getter(name="paramName")
+    def param_name(self) -> _builtins.str:
+        return pulumi.get(self, "param_name")
+
+    @_builtins.property
+    @pulumi.getter(name="paramValue")
+    def param_value(self) -> _builtins.str:
+        return pulumi.get(self, "param_value")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemDataintegrationUpdateTaskScheduleParamDifDependencyResult(dict):
+    def __init__(__self__, *,
+                 service_instance_id: _builtins.str,
+                 service_type: _builtins.str):
+        """
+        :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
+        :param _builtins.str service_type: Supported service name.
+        """
+        pulumi.set(__self__, "service_instance_id", service_instance_id)
+        pulumi.set(__self__, "service_type", service_type)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceInstanceId")
+    def service_instance_id(self) -> _builtins.str:
+        """
+        InstanceId of service which is part of the Stack.
+        """
+        return pulumi.get(self, "service_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceType")
+    def service_type(self) -> _builtins.str:
+        """
+        Supported service name.
+        """
+        return pulumi.get(self, "service_type")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemEnterpriseaiResult(dict):
+    def __init__(__self__, *,
+                 applications: Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiApplicationResult'],
+                 artifact_applications: Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiArtifactApplicationResult'],
+                 instance_id: _builtins.str,
+                 private_endpoints: Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiPrivateEndpointResult'],
+                 projects: Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiProjectResult'],
+                 vector_stores: Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiVectorStoreResult']):
+        """
+        :param Sequence['GetDifStacksStackCollectionItemEnterpriseaiApplicationArgs'] applications: Enterprise AI hosted application configuration.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param Sequence['GetDifStacksStackCollectionItemEnterpriseaiPrivateEndpointArgs'] private_endpoints: Private endpoint settings for the hosted application.
+        :param Sequence['GetDifStacksStackCollectionItemEnterpriseaiProjectArgs'] projects: Configuration for Enterprise AI Project.
+        :param Sequence['GetDifStacksStackCollectionItemEnterpriseaiVectorStoreArgs'] vector_stores: Vector store configuration for Enterprise AI projects.
+        """
+        pulumi.set(__self__, "applications", applications)
+        pulumi.set(__self__, "artifact_applications", artifact_applications)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "private_endpoints", private_endpoints)
+        pulumi.set(__self__, "projects", projects)
+        pulumi.set(__self__, "vector_stores", vector_stores)
+
+    @_builtins.property
+    @pulumi.getter
+    def applications(self) -> Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiApplicationResult']:
+        """
+        Enterprise AI hosted application configuration.
+        """
+        return pulumi.get(self, "applications")
+
+    @_builtins.property
+    @pulumi.getter(name="artifactApplications")
+    def artifact_applications(self) -> Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiArtifactApplicationResult']:
+        return pulumi.get(self, "artifact_applications")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="privateEndpoints")
+    def private_endpoints(self) -> Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiPrivateEndpointResult']:
+        """
+        Private endpoint settings for the hosted application.
+        """
+        return pulumi.get(self, "private_endpoints")
+
+    @_builtins.property
+    @pulumi.getter
+    def projects(self) -> Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiProjectResult']:
+        """
+        Configuration for Enterprise AI Project.
+        """
+        return pulumi.get(self, "projects")
+
+    @_builtins.property
+    @pulumi.getter(name="vectorStores")
+    def vector_stores(self) -> Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiVectorStoreResult']:
+        """
+        Vector store configuration for Enterprise AI projects.
+        """
+        return pulumi.get(self, "vector_stores")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemEnterpriseaiApplicationResult(dict):
+    def __init__(__self__, *,
+                 environment_variables: Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiApplicationEnvironmentVariableResult'],
+                 inbound_auth_configs: Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiApplicationInboundAuthConfigResult'],
+                 inbound_networking_configs: Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiApplicationInboundNetworkingConfigResult'],
+                 outbound_networking_configs: Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiApplicationOutboundNetworkingConfigResult'],
+                 scaling_configs: Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiApplicationScalingConfigResult'],
+                 storage_configs: Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiApplicationStorageConfigResult']):
+        """
+        :param Sequence['GetDifStacksStackCollectionItemEnterpriseaiApplicationEnvironmentVariableArgs'] environment_variables: Environment variables for the application runtime.
+        :param Sequence['GetDifStacksStackCollectionItemEnterpriseaiApplicationInboundAuthConfigArgs'] inbound_auth_configs: The client-side inbound authentication configuration for the Hosted Application.
+        :param Sequence['GetDifStacksStackCollectionItemEnterpriseaiApplicationInboundNetworkingConfigArgs'] inbound_networking_configs: The client-side inbound networking configuration for the Hosted Application.
+        :param Sequence['GetDifStacksStackCollectionItemEnterpriseaiApplicationOutboundNetworkingConfigArgs'] outbound_networking_configs: Outbound networking configuration. customSubnetId and nsgIds are required when networkMode is CUSTOM.
+        :param Sequence['GetDifStacksStackCollectionItemEnterpriseaiApplicationScalingConfigArgs'] scaling_configs: The auto scaling configuration for the Hosted Application.
+        :param Sequence['GetDifStacksStackCollectionItemEnterpriseaiApplicationStorageConfigArgs'] storage_configs: Storage bindings to be injected into the application through environment variables.
+        """
+        pulumi.set(__self__, "environment_variables", environment_variables)
+        pulumi.set(__self__, "inbound_auth_configs", inbound_auth_configs)
+        pulumi.set(__self__, "inbound_networking_configs", inbound_networking_configs)
+        pulumi.set(__self__, "outbound_networking_configs", outbound_networking_configs)
+        pulumi.set(__self__, "scaling_configs", scaling_configs)
+        pulumi.set(__self__, "storage_configs", storage_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentVariables")
+    def environment_variables(self) -> Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiApplicationEnvironmentVariableResult']:
+        """
+        Environment variables for the application runtime.
+        """
+        return pulumi.get(self, "environment_variables")
+
+    @_builtins.property
+    @pulumi.getter(name="inboundAuthConfigs")
+    def inbound_auth_configs(self) -> Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiApplicationInboundAuthConfigResult']:
+        """
+        The client-side inbound authentication configuration for the Hosted Application.
+        """
+        return pulumi.get(self, "inbound_auth_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="inboundNetworkingConfigs")
+    def inbound_networking_configs(self) -> Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiApplicationInboundNetworkingConfigResult']:
+        """
+        The client-side inbound networking configuration for the Hosted Application.
+        """
+        return pulumi.get(self, "inbound_networking_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="outboundNetworkingConfigs")
+    def outbound_networking_configs(self) -> Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiApplicationOutboundNetworkingConfigResult']:
+        """
+        Outbound networking configuration. customSubnetId and nsgIds are required when networkMode is CUSTOM.
+        """
+        return pulumi.get(self, "outbound_networking_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="scalingConfigs")
+    def scaling_configs(self) -> Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiApplicationScalingConfigResult']:
+        """
+        The auto scaling configuration for the Hosted Application.
+        """
+        return pulumi.get(self, "scaling_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="storageConfigs")
+    def storage_configs(self) -> Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiApplicationStorageConfigResult']:
+        """
+        Storage bindings to be injected into the application through environment variables.
+        """
+        return pulumi.get(self, "storage_configs")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemEnterpriseaiApplicationEnvironmentVariableResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 type: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str name: Name of the environment variable.
+        :param _builtins.str type: Type of the environment variable.
+        :param _builtins.str value: Value of the environment variable.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the environment variable.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of the environment variable.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value of the environment variable.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemEnterpriseaiApplicationInboundAuthConfigResult(dict):
+    def __init__(__self__, *,
+                 audience: _builtins.str,
+                 domain_url: _builtins.str,
+                 scope: _builtins.str):
+        """
+        :param _builtins.str audience: Audience for IDCS.
+        :param _builtins.str domain_url: Domain URL for IDCS.
+        :param _builtins.str scope: Scope for IDCS.
+        """
+        pulumi.set(__self__, "audience", audience)
+        pulumi.set(__self__, "domain_url", domain_url)
+        pulumi.set(__self__, "scope", scope)
+
+    @_builtins.property
+    @pulumi.getter
+    def audience(self) -> _builtins.str:
+        """
+        Audience for IDCS.
+        """
+        return pulumi.get(self, "audience")
+
+    @_builtins.property
+    @pulumi.getter(name="domainUrl")
+    def domain_url(self) -> _builtins.str:
+        """
+        Domain URL for IDCS.
+        """
+        return pulumi.get(self, "domain_url")
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> _builtins.str:
+        """
+        Scope for IDCS.
+        """
+        return pulumi.get(self, "scope")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemEnterpriseaiApplicationInboundNetworkingConfigResult(dict):
+    def __init__(__self__, *,
+                 endpoint_mode: _builtins.str,
+                 private_endpoint_id: _builtins.str):
+        """
+        :param _builtins.str endpoint_mode: Inbounding from public or private endpoint.
+        :param _builtins.str private_endpoint_id: The OCID of Private Endpoint when endpointMode=Private.
+        """
+        pulumi.set(__self__, "endpoint_mode", endpoint_mode)
+        pulumi.set(__self__, "private_endpoint_id", private_endpoint_id)
+
+    @_builtins.property
+    @pulumi.getter(name="endpointMode")
+    def endpoint_mode(self) -> _builtins.str:
+        """
+        Inbounding from public or private endpoint.
+        """
+        return pulumi.get(self, "endpoint_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="privateEndpointId")
+    def private_endpoint_id(self) -> _builtins.str:
+        """
+        The OCID of Private Endpoint when endpointMode=Private.
+        """
+        return pulumi.get(self, "private_endpoint_id")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemEnterpriseaiApplicationOutboundNetworkingConfigResult(dict):
+    def __init__(__self__, *,
+                 custom_subnet_id: _builtins.str,
+                 network_mode: _builtins.str,
+                 nsg_ids: Sequence[_builtins.str]):
+        """
+        :param _builtins.str custom_subnet_id: OCID of customer subnet when networkMode=Custom.
+        :param _builtins.str network_mode: Outbounding to managed internet or customer network.
+        :param Sequence[_builtins.str] nsg_ids: Network Security Group OCIDs associated with the DB System.
+        """
+        pulumi.set(__self__, "custom_subnet_id", custom_subnet_id)
+        pulumi.set(__self__, "network_mode", network_mode)
+        pulumi.set(__self__, "nsg_ids", nsg_ids)
+
+    @_builtins.property
+    @pulumi.getter(name="customSubnetId")
+    def custom_subnet_id(self) -> _builtins.str:
+        """
+        OCID of customer subnet when networkMode=Custom.
+        """
+        return pulumi.get(self, "custom_subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="networkMode")
+    def network_mode(self) -> _builtins.str:
+        """
+        Outbounding to managed internet or customer network.
+        """
+        return pulumi.get(self, "network_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="nsgIds")
+    def nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        Network Security Group OCIDs associated with the DB System.
+        """
+        return pulumi.get(self, "nsg_ids")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemEnterpriseaiApplicationScalingConfigResult(dict):
+    def __init__(__self__, *,
+                 max_replica: _builtins.int,
+                 min_replica: _builtins.int,
+                 scaling_type: _builtins.str,
+                 target_concurrency_threshold: _builtins.int,
+                 target_cpu_threshold: _builtins.int,
+                 target_memory_threshold: _builtins.int,
+                 target_rps_threshold: _builtins.int):
+        """
+        :param _builtins.int max_replica: Maximum number of replicas allowed. Must be greater than or equal to minReplica.
+        :param _builtins.int min_replica: Minimum number of replicas to keep running. Must be less than or equal to maxReplica.
+        :param _builtins.str scaling_type: Scaling type for application.
+        :param _builtins.int target_concurrency_threshold: Number of simultaneous requests that can be processed by each replica.
+        :param _builtins.int target_cpu_threshold: Scale up if average CPU utilization exceeds this threshold.
+        :param _builtins.int target_memory_threshold: Scale up if average memory utilization exceeds this threshold.
+        :param _builtins.int target_rps_threshold: Requests-per-second per replica of an application.
+        """
+        pulumi.set(__self__, "max_replica", max_replica)
+        pulumi.set(__self__, "min_replica", min_replica)
+        pulumi.set(__self__, "scaling_type", scaling_type)
+        pulumi.set(__self__, "target_concurrency_threshold", target_concurrency_threshold)
+        pulumi.set(__self__, "target_cpu_threshold", target_cpu_threshold)
+        pulumi.set(__self__, "target_memory_threshold", target_memory_threshold)
+        pulumi.set(__self__, "target_rps_threshold", target_rps_threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="maxReplica")
+    def max_replica(self) -> _builtins.int:
+        """
+        Maximum number of replicas allowed. Must be greater than or equal to minReplica.
+        """
+        return pulumi.get(self, "max_replica")
+
+    @_builtins.property
+    @pulumi.getter(name="minReplica")
+    def min_replica(self) -> _builtins.int:
+        """
+        Minimum number of replicas to keep running. Must be less than or equal to maxReplica.
+        """
+        return pulumi.get(self, "min_replica")
+
+    @_builtins.property
+    @pulumi.getter(name="scalingType")
+    def scaling_type(self) -> _builtins.str:
+        """
+        Scaling type for application.
+        """
+        return pulumi.get(self, "scaling_type")
+
+    @_builtins.property
+    @pulumi.getter(name="targetConcurrencyThreshold")
+    def target_concurrency_threshold(self) -> _builtins.int:
+        """
+        Number of simultaneous requests that can be processed by each replica.
+        """
+        return pulumi.get(self, "target_concurrency_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="targetCpuThreshold")
+    def target_cpu_threshold(self) -> _builtins.int:
+        """
+        Scale up if average CPU utilization exceeds this threshold.
+        """
+        return pulumi.get(self, "target_cpu_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="targetMemoryThreshold")
+    def target_memory_threshold(self) -> _builtins.int:
+        """
+        Scale up if average memory utilization exceeds this threshold.
+        """
+        return pulumi.get(self, "target_memory_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="targetRpsThreshold")
+    def target_rps_threshold(self) -> _builtins.int:
+        """
+        Requests-per-second per replica of an application.
+        """
+        return pulumi.get(self, "target_rps_threshold")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemEnterpriseaiApplicationStorageConfigResult(dict):
+    def __init__(__self__, *,
+                 environment_variable_key: _builtins.str,
+                 storage_id: _builtins.str):
+        """
+        :param _builtins.str environment_variable_key: The key of environment variable to store the database connection.
+        :param _builtins.str storage_id: The OCID of ApplicationStorage.
+        """
+        pulumi.set(__self__, "environment_variable_key", environment_variable_key)
+        pulumi.set(__self__, "storage_id", storage_id)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentVariableKey")
+    def environment_variable_key(self) -> _builtins.str:
+        """
+        The key of environment variable to store the database connection.
+        """
+        return pulumi.get(self, "environment_variable_key")
+
+    @_builtins.property
+    @pulumi.getter(name="storageId")
+    def storage_id(self) -> _builtins.str:
+        """
+        The OCID of ApplicationStorage.
+        """
+        return pulumi.get(self, "storage_id")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemEnterpriseaiArtifactApplicationResult(dict):
+    def __init__(__self__, *,
+                 container_uri: _builtins.str,
+                 tag: _builtins.str):
+        pulumi.set(__self__, "container_uri", container_uri)
+        pulumi.set(__self__, "tag", tag)
+
+    @_builtins.property
+    @pulumi.getter(name="containerUri")
+    def container_uri(self) -> _builtins.str:
+        return pulumi.get(self, "container_uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def tag(self) -> _builtins.str:
+        return pulumi.get(self, "tag")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemEnterpriseaiPrivateEndpointResult(dict):
+    def __init__(__self__, *,
+                 dns_prefix: _builtins.str,
+                 is_allow_on_demand: _builtins.bool,
+                 nsg_ids: Sequence[_builtins.str],
+                 resource_type: _builtins.str,
+                 subnet_id: _builtins.str):
+        """
+        :param _builtins.str dns_prefix: DNS Prefix of the private endpoint FQDN.
+        :param _builtins.bool is_allow_on_demand: Flag that allows access to on-demand models using this private endpoint.
+        :param Sequence[_builtins.str] nsg_ids: Network Security Group OCIDs associated with the DB System.
+        :param _builtins.str resource_type: The resource type that Generative AI private endpoint can be used for.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        pulumi.set(__self__, "dns_prefix", dns_prefix)
+        pulumi.set(__self__, "is_allow_on_demand", is_allow_on_demand)
+        pulumi.set(__self__, "nsg_ids", nsg_ids)
+        pulumi.set(__self__, "resource_type", resource_type)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="dnsPrefix")
+    def dns_prefix(self) -> _builtins.str:
+        """
+        DNS Prefix of the private endpoint FQDN.
+        """
+        return pulumi.get(self, "dns_prefix")
+
+    @_builtins.property
+    @pulumi.getter(name="isAllowOnDemand")
+    def is_allow_on_demand(self) -> _builtins.bool:
+        """
+        Flag that allows access to on-demand models using this private endpoint.
+        """
+        return pulumi.get(self, "is_allow_on_demand")
+
+    @_builtins.property
+    @pulumi.getter(name="nsgIds")
+    def nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        Network Security Group OCIDs associated with the DB System.
+        """
+        return pulumi.get(self, "nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> _builtins.str:
+        """
+        The resource type that Generative AI private endpoint can be used for.
+        """
+        return pulumi.get(self, "resource_type")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        return pulumi.get(self, "subnet_id")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemEnterpriseaiProjectResult(dict):
+    def __init__(__self__, *,
+                 conversation_configs: Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiProjectConversationConfigResult'],
+                 long_term_memory_configs: Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiProjectLongTermMemoryConfigResult'],
+                 short_term_memory_optimization_configs: Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiProjectShortTermMemoryOptimizationConfigResult']):
+        """
+        :param Sequence['GetDifStacksStackCollectionItemEnterpriseaiProjectConversationConfigArgs'] conversation_configs: Holds configuration related to conversation retention
+        :param Sequence['GetDifStacksStackCollectionItemEnterpriseaiProjectLongTermMemoryConfigArgs'] long_term_memory_configs: Configuration settings for long-term memory behavior.
+        :param Sequence['GetDifStacksStackCollectionItemEnterpriseaiProjectShortTermMemoryOptimizationConfigArgs'] short_term_memory_optimization_configs: Configuration settings for short-term memory optimization.
+        """
+        pulumi.set(__self__, "conversation_configs", conversation_configs)
+        pulumi.set(__self__, "long_term_memory_configs", long_term_memory_configs)
+        pulumi.set(__self__, "short_term_memory_optimization_configs", short_term_memory_optimization_configs)
+
+    @_builtins.property
+    @pulumi.getter(name="conversationConfigs")
+    def conversation_configs(self) -> Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiProjectConversationConfigResult']:
+        """
+        Holds configuration related to conversation retention
+        """
+        return pulumi.get(self, "conversation_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="longTermMemoryConfigs")
+    def long_term_memory_configs(self) -> Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiProjectLongTermMemoryConfigResult']:
+        """
+        Configuration settings for long-term memory behavior.
+        """
+        return pulumi.get(self, "long_term_memory_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="shortTermMemoryOptimizationConfigs")
+    def short_term_memory_optimization_configs(self) -> Sequence['outputs.GetDifStacksStackCollectionItemEnterpriseaiProjectShortTermMemoryOptimizationConfigResult']:
+        """
+        Configuration settings for short-term memory optimization.
+        """
+        return pulumi.get(self, "short_term_memory_optimization_configs")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemEnterpriseaiProjectConversationConfigResult(dict):
+    def __init__(__self__, *,
+                 conversations_retention_in_hours: _builtins.int,
+                 responses_retention_in_hours: _builtins.int):
+        """
+        :param _builtins.int conversations_retention_in_hours: Retention period (in hours) for conversations.
+        :param _builtins.int responses_retention_in_hours: Retention period (in hours) for responses.
+        """
+        pulumi.set(__self__, "conversations_retention_in_hours", conversations_retention_in_hours)
+        pulumi.set(__self__, "responses_retention_in_hours", responses_retention_in_hours)
+
+    @_builtins.property
+    @pulumi.getter(name="conversationsRetentionInHours")
+    def conversations_retention_in_hours(self) -> _builtins.int:
+        """
+        Retention period (in hours) for conversations.
+        """
+        return pulumi.get(self, "conversations_retention_in_hours")
+
+    @_builtins.property
+    @pulumi.getter(name="responsesRetentionInHours")
+    def responses_retention_in_hours(self) -> _builtins.int:
+        """
+        Retention period (in hours) for responses.
+        """
+        return pulumi.get(self, "responses_retention_in_hours")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemEnterpriseaiProjectLongTermMemoryConfigResult(dict):
+    def __init__(__self__, *,
+                 embedding_model_id: _builtins.str,
+                 extraction_model_id: _builtins.str):
+        """
+        :param _builtins.str embedding_model_id: Identifier for the embedding model to use for long-term memory behavior.
+        :param _builtins.str extraction_model_id: Identifier for the extraction model to use for long-term memory behavior.
+        """
+        pulumi.set(__self__, "embedding_model_id", embedding_model_id)
+        pulumi.set(__self__, "extraction_model_id", extraction_model_id)
+
+    @_builtins.property
+    @pulumi.getter(name="embeddingModelId")
+    def embedding_model_id(self) -> _builtins.str:
+        """
+        Identifier for the embedding model to use for long-term memory behavior.
+        """
+        return pulumi.get(self, "embedding_model_id")
+
+    @_builtins.property
+    @pulumi.getter(name="extractionModelId")
+    def extraction_model_id(self) -> _builtins.str:
+        """
+        Identifier for the extraction model to use for long-term memory behavior.
+        """
+        return pulumi.get(self, "extraction_model_id")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemEnterpriseaiProjectShortTermMemoryOptimizationConfigResult(dict):
+    def __init__(__self__, *,
+                 condenser_config_model_id: _builtins.str):
+        """
+        :param _builtins.str condenser_config_model_id: Identifier for the condenser model.
+        """
+        pulumi.set(__self__, "condenser_config_model_id", condenser_config_model_id)
+
+    @_builtins.property
+    @pulumi.getter(name="condenserConfigModelId")
+    def condenser_config_model_id(self) -> _builtins.str:
+        """
+        Identifier for the condenser model.
+        """
+        return pulumi.get(self, "condenser_config_model_id")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemEnterpriseaiVectorStoreResult(dict):
+    def __init__(__self__, *,
+                 data_source_type: _builtins.str,
+                 enrichment_connection_id: _builtins.str,
+                 querying_connection_id: _builtins.str,
+                 refresh_schedule: _builtins.str,
+                 schemas: Sequence[_builtins.str]):
+        """
+        :param _builtins.str data_source_type: Defines the data source that the semantic model connects to.
+        :param _builtins.str enrichment_connection_id: Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        :param _builtins.str querying_connection_id: Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        :param _builtins.str refresh_schedule: Optional when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        :param Sequence[_builtins.str] schemas: Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        """
+        pulumi.set(__self__, "data_source_type", data_source_type)
+        pulumi.set(__self__, "enrichment_connection_id", enrichment_connection_id)
+        pulumi.set(__self__, "querying_connection_id", querying_connection_id)
+        pulumi.set(__self__, "refresh_schedule", refresh_schedule)
+        pulumi.set(__self__, "schemas", schemas)
+
+    @_builtins.property
+    @pulumi.getter(name="dataSourceType")
+    def data_source_type(self) -> _builtins.str:
+        """
+        Defines the data source that the semantic model connects to.
+        """
+        return pulumi.get(self, "data_source_type")
+
+    @_builtins.property
+    @pulumi.getter(name="enrichmentConnectionId")
+    def enrichment_connection_id(self) -> _builtins.str:
+        """
+        Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        """
+        return pulumi.get(self, "enrichment_connection_id")
+
+    @_builtins.property
+    @pulumi.getter(name="queryingConnectionId")
+    def querying_connection_id(self) -> _builtins.str:
+        """
+        Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        """
+        return pulumi.get(self, "querying_connection_id")
+
+    @_builtins.property
+    @pulumi.getter(name="refreshSchedule")
+    def refresh_schedule(self) -> _builtins.str:
+        """
+        Optional when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        """
+        return pulumi.get(self, "refresh_schedule")
+
+    @_builtins.property
+    @pulumi.getter
+    def schemas(self) -> Sequence[_builtins.str]:
+        """
+        Required when dataSourceType is STRUCTURED. Not allowed when dataSourceType is UNSTRUCTURED.
+        """
+        return pulumi.get(self, "schemas")
 
 
 @pulumi.output_type
@@ -52042,7 +62431,7 @@ class GetDifStacksStackCollectionItemGenaiResult(dict):
         :param _builtins.str base_model: Name of the base model.
         :param _builtins.str cluster_type: The dedicated AI cluster type.
         :param Sequence['GetDifStacksStackCollectionItemGenaiEndpointArgs'] endpoints: List of endpoints to provision for the GENAI cluster.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
         :param _builtins.str oci_region: region of cluster
         :param _builtins.int unit_count: No of replicas of base model to be used for hosting.
         """
@@ -52081,7 +62470,7 @@ class GetDifStacksStackCollectionItemGenaiResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -52136,6 +62525,7 @@ class GetDifStacksStackCollectionItemGgcResult(dict):
     def __init__(__self__, *,
                  artifact_object_storage_path: _builtins.str,
                  connections: Sequence['outputs.GetDifStacksStackCollectionItemGgcConnectionResult'],
+                 deployment_type: _builtins.str,
                  instance_id: _builtins.str,
                  ocpu: _builtins.int,
                  ogg_version: _builtins.str,
@@ -52147,15 +62537,18 @@ class GetDifStacksStackCollectionItemGgcResult(dict):
                  users: Sequence['outputs.GetDifStacksStackCollectionItemGgcUserResult']):
         """
         :param Sequence['GetDifStacksStackCollectionItemGgcConnectionArgs'] connections: Connection details to be associated with the Goldengate deployment.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param _builtins.str deployment_type: The type of GGCS Deployment.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
         :param _builtins.int ocpu: The Minimum number of OCPUs to be made available for this Deployment.
         :param _builtins.str ogg_version: Version of OGG.
         :param _builtins.str password_secret_id: The OCID of the Secret where the deployment password is stored.
         :param _builtins.str public_subnet_id: The OCID of a public subnet in the customer tenancy. Can be provided only for public GGCS deployments.
-        :param _builtins.str subnet_id: The OCID of the subnet of the GGCS deployment's private endpoint.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        :param Sequence['GetDifStacksStackCollectionItemGgcUserArgs'] users: Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
         """
         pulumi.set(__self__, "artifact_object_storage_path", artifact_object_storage_path)
         pulumi.set(__self__, "connections", connections)
+        pulumi.set(__self__, "deployment_type", deployment_type)
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "ocpu", ocpu)
         pulumi.set(__self__, "ogg_version", ogg_version)
@@ -52180,10 +62573,18 @@ class GetDifStacksStackCollectionItemGgcResult(dict):
         return pulumi.get(self, "connections")
 
     @_builtins.property
+    @pulumi.getter(name="deploymentType")
+    def deployment_type(self) -> _builtins.str:
+        """
+        The type of GGCS Deployment.
+        """
+        return pulumi.get(self, "deployment_type")
+
+    @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -52228,7 +62629,7 @@ class GetDifStacksStackCollectionItemGgcResult(dict):
     @pulumi.getter(name="subnetId")
     def subnet_id(self) -> _builtins.str:
         """
-        The OCID of the subnet of the GGCS deployment's private endpoint.
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
         """
         return pulumi.get(self, "subnet_id")
 
@@ -52240,6 +62641,9 @@ class GetDifStacksStackCollectionItemGgcResult(dict):
     @_builtins.property
     @pulumi.getter
     def users(self) -> Sequence['outputs.GetDifStacksStackCollectionItemGgcUserResult']:
+        """
+        Stack-scoped Oracle Cloud Infrastructure Cache user definitions.
+        """
         return pulumi.get(self, "users")
 
 
@@ -52253,7 +62657,7 @@ class GetDifStacksStackCollectionItemGgcConnectionResult(dict):
         """
         :param _builtins.str connection_id: OCID of the connection.
         :param _builtins.str connection_name: Name of the connection.
-        :param Sequence['GetDifStacksStackCollectionItemGgcConnectionDifDependencyArgs'] dif_dependencies: List of Service Dependency Details for connection creation.
+        :param Sequence['GetDifStacksStackCollectionItemGgcConnectionDifDependencyArgs'] dif_dependencies: Cache users to attach to this Cluster.
         :param _builtins.str gg_admin_secret_id: Vault secret OCID containing password that Oracle GoldenGate uses to connect the associated system of the given technology.
         """
         pulumi.set(__self__, "connection_id", connection_id)
@@ -52281,7 +62685,7 @@ class GetDifStacksStackCollectionItemGgcConnectionResult(dict):
     @pulumi.getter(name="difDependencies")
     def dif_dependencies(self) -> Sequence['outputs.GetDifStacksStackCollectionItemGgcConnectionDifDependencyResult']:
         """
-        List of Service Dependency Details for connection creation.
+        Cache users to attach to this Cluster.
         """
         return pulumi.get(self, "dif_dependencies")
 
@@ -52301,7 +62705,7 @@ class GetDifStacksStackCollectionItemGgcConnectionDifDependencyResult(dict):
                  service_type: _builtins.str):
         """
         :param _builtins.str service_instance_id: InstanceId of service which is part of the Stack.
-        :param _builtins.str service_type: name of the cloud service
+        :param _builtins.str service_type: Supported service name.
         """
         pulumi.set(__self__, "service_instance_id", service_instance_id)
         pulumi.set(__self__, "service_type", service_type)
@@ -52318,7 +62722,7 @@ class GetDifStacksStackCollectionItemGgcConnectionDifDependencyResult(dict):
     @pulumi.getter(name="serviceType")
     def service_type(self) -> _builtins.str:
         """
-        name of the cloud service
+        Supported service name.
         """
         return pulumi.get(self, "service_type")
 
@@ -52410,6 +62814,9 @@ class GetDifStacksStackCollectionItemGgcUserResult(dict):
                  secret_id: _builtins.str,
                  user_name: _builtins.str,
                  user_type: _builtins.str):
+        """
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "secret_id", secret_id)
         pulumi.set(__self__, "user_name", user_name)
@@ -52423,6 +62830,9 @@ class GetDifStacksStackCollectionItemGgcUserResult(dict):
     @_builtins.property
     @pulumi.getter(name="secretId")
     def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         return pulumi.get(self, "secret_id")
 
     @_builtins.property
@@ -52437,19 +62847,153 @@ class GetDifStacksStackCollectionItemGgcUserResult(dict):
 
 
 @pulumi.output_type
+class GetDifStacksStackCollectionItemManagedkafkaResult(dict):
+    def __init__(__self__, *,
+                 access_subnets: Sequence[_builtins.str],
+                 artifact_object_storage_path: _builtins.str,
+                 broker_shapes: Sequence['outputs.GetDifStacksStackCollectionItemManagedkafkaBrokerShapeResult'],
+                 coordination_type: _builtins.str,
+                 instance_id: _builtins.str,
+                 kafka_version: _builtins.str,
+                 super_user_secret_id: _builtins.str):
+        """
+        :param Sequence[_builtins.str] access_subnets: Subnets where broker/coordinator VNICs will be created.
+        :param Sequence['GetDifStacksStackCollectionItemManagedkafkaBrokerShapeArgs'] broker_shapes: Broker shape definition for a Kafka cluster.
+        :param _builtins.str coordination_type: The Kafka metadata management mode (coordinationType).
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.str kafka_version: Kafka version for the cluster.
+        :param _builtins.str super_user_secret_id: OCID of the secret where the generated superuser password will be stored.
+        """
+        pulumi.set(__self__, "access_subnets", access_subnets)
+        pulumi.set(__self__, "artifact_object_storage_path", artifact_object_storage_path)
+        pulumi.set(__self__, "broker_shapes", broker_shapes)
+        pulumi.set(__self__, "coordination_type", coordination_type)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "kafka_version", kafka_version)
+        pulumi.set(__self__, "super_user_secret_id", super_user_secret_id)
+
+    @_builtins.property
+    @pulumi.getter(name="accessSubnets")
+    def access_subnets(self) -> Sequence[_builtins.str]:
+        """
+        Subnets where broker/coordinator VNICs will be created.
+        """
+        return pulumi.get(self, "access_subnets")
+
+    @_builtins.property
+    @pulumi.getter(name="artifactObjectStoragePath")
+    def artifact_object_storage_path(self) -> _builtins.str:
+        return pulumi.get(self, "artifact_object_storage_path")
+
+    @_builtins.property
+    @pulumi.getter(name="brokerShapes")
+    def broker_shapes(self) -> Sequence['outputs.GetDifStacksStackCollectionItemManagedkafkaBrokerShapeResult']:
+        """
+        Broker shape definition for a Kafka cluster.
+        """
+        return pulumi.get(self, "broker_shapes")
+
+    @_builtins.property
+    @pulumi.getter(name="coordinationType")
+    def coordination_type(self) -> _builtins.str:
+        """
+        The Kafka metadata management mode (coordinationType).
+        """
+        return pulumi.get(self, "coordination_type")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="kafkaVersion")
+    def kafka_version(self) -> _builtins.str:
+        """
+        Kafka version for the cluster.
+        """
+        return pulumi.get(self, "kafka_version")
+
+    @_builtins.property
+    @pulumi.getter(name="superUserSecretId")
+    def super_user_secret_id(self) -> _builtins.str:
+        """
+        OCID of the secret where the generated superuser password will be stored.
+        """
+        return pulumi.get(self, "super_user_secret_id")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemManagedkafkaBrokerShapeResult(dict):
+    def __init__(__self__, *,
+                 node_count: _builtins.int,
+                 node_shape: _builtins.str,
+                 ocpu_count: _builtins.int,
+                 storage_size_in_gbs: _builtins.int):
+        """
+        :param _builtins.int node_count: Number of database nodes. One node is primary and additional nodes are read replicas.
+        :param _builtins.str node_shape: Node(VM) Shape for the Kafka Cluster.
+        :param _builtins.int ocpu_count: Number of OCPUs per node.
+        :param _builtins.int storage_size_in_gbs: Storage size per node (in GB). Optional; default is 50.
+        """
+        pulumi.set(__self__, "node_count", node_count)
+        pulumi.set(__self__, "node_shape", node_shape)
+        pulumi.set(__self__, "ocpu_count", ocpu_count)
+        pulumi.set(__self__, "storage_size_in_gbs", storage_size_in_gbs)
+
+    @_builtins.property
+    @pulumi.getter(name="nodeCount")
+    def node_count(self) -> _builtins.int:
+        """
+        Number of database nodes. One node is primary and additional nodes are read replicas.
+        """
+        return pulumi.get(self, "node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeShape")
+    def node_shape(self) -> _builtins.str:
+        """
+        Node(VM) Shape for the Kafka Cluster.
+        """
+        return pulumi.get(self, "node_shape")
+
+    @_builtins.property
+    @pulumi.getter(name="ocpuCount")
+    def ocpu_count(self) -> _builtins.int:
+        """
+        Number of OCPUs per node.
+        """
+        return pulumi.get(self, "ocpu_count")
+
+    @_builtins.property
+    @pulumi.getter(name="storageSizeInGbs")
+    def storage_size_in_gbs(self) -> _builtins.int:
+        """
+        Storage size per node (in GB). Optional; default is 50.
+        """
+        return pulumi.get(self, "storage_size_in_gbs")
+
+
+@pulumi.output_type
 class GetDifStacksStackCollectionItemObjectstorageResult(dict):
     def __init__(__self__, *,
                  auto_tiering: _builtins.str,
+                 external_data_lakes: Sequence['outputs.GetDifStacksStackCollectionItemObjectstorageExternalDataLakeResult'],
                  instance_id: _builtins.str,
                  object_versioning: _builtins.str,
                  storage_tier: _builtins.str):
         """
         :param _builtins.str auto_tiering: It sets the auto-tiering status on the bucket.Allowed values are "DISABLED" / "INFREQUENTACCESS"
-        :param _builtins.str instance_id: ID for the service instance.
+        :param Sequence['GetDifStacksStackCollectionItemObjectstorageExternalDataLakeArgs'] external_data_lakes: Details of the bring your own object-storage bucket.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
         :param _builtins.str object_versioning: Mentions whether the object versioning to be enabled or not,Allowed values are "ENABLED" / "DISABLED"/"SUSPENDED"
         :param _builtins.str storage_tier: Mentions which storage tier to use for the bucket,Allowed values are "STANDARD" / "ARCHIVE"
         """
         pulumi.set(__self__, "auto_tiering", auto_tiering)
+        pulumi.set(__self__, "external_data_lakes", external_data_lakes)
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "object_versioning", object_versioning)
         pulumi.set(__self__, "storage_tier", storage_tier)
@@ -52463,10 +63007,18 @@ class GetDifStacksStackCollectionItemObjectstorageResult(dict):
         return pulumi.get(self, "auto_tiering")
 
     @_builtins.property
+    @pulumi.getter(name="externalDataLakes")
+    def external_data_lakes(self) -> Sequence['outputs.GetDifStacksStackCollectionItemObjectstorageExternalDataLakeResult']:
+        """
+        Details of the bring your own object-storage bucket.
+        """
+        return pulumi.get(self, "external_data_lakes")
+
+    @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -52488,24 +63040,66 @@ class GetDifStacksStackCollectionItemObjectstorageResult(dict):
 
 
 @pulumi.output_type
+class GetDifStacksStackCollectionItemObjectstorageExternalDataLakeResult(dict):
+    def __init__(__self__, *,
+                 bucket: _builtins.str,
+                 bucket_id: _builtins.str):
+        """
+        :param _builtins.str bucket: Name of the bring your own object-storage bucket.
+        :param _builtins.str bucket_id: OCID of the bring your own object-storage bucket.
+        """
+        pulumi.set(__self__, "bucket", bucket)
+        pulumi.set(__self__, "bucket_id", bucket_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> _builtins.str:
+        """
+        Name of the bring your own object-storage bucket.
+        """
+        return pulumi.get(self, "bucket")
+
+    @_builtins.property
+    @pulumi.getter(name="bucketId")
+    def bucket_id(self) -> _builtins.str:
+        """
+        OCID of the bring your own object-storage bucket.
+        """
+        return pulumi.get(self, "bucket_id")
+
+
+@pulumi.output_type
 class GetDifStacksStackCollectionItemOkeResult(dict):
     def __init__(__self__, *,
+                 action: _builtins.str,
                  cluster_id: _builtins.str,
                  component_value_overrides: Sequence['outputs.GetDifStacksStackCollectionItemOkeComponentValueOverrideResult'],
+                 helm_chart_details: Sequence['outputs.GetDifStacksStackCollectionItemOkeHelmChartDetailResult'],
                  instance_id: _builtins.str,
                  manifest_object_storage_path: _builtins.str,
                  namespace_name: _builtins.str,
+                 new_oke_details: Sequence['outputs.GetDifStacksStackCollectionItemOkeNewOkeDetailResult'],
                  secrets: Sequence['outputs.GetDifStacksStackCollectionItemOkeSecretResult']):
         """
         :param _builtins.str cluster_id: OCID of cluster assigned to OMK cluster-namespace.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.str namespace_name: Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+        :param Sequence['GetDifStacksStackCollectionItemOkeNewOkeDetailArgs'] new_oke_details: Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
         """
+        pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "component_value_overrides", component_value_overrides)
+        pulumi.set(__self__, "helm_chart_details", helm_chart_details)
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "manifest_object_storage_path", manifest_object_storage_path)
         pulumi.set(__self__, "namespace_name", namespace_name)
+        pulumi.set(__self__, "new_oke_details", new_oke_details)
         pulumi.set(__self__, "secrets", secrets)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> _builtins.str:
+        return pulumi.get(self, "action")
 
     @_builtins.property
     @pulumi.getter(name="clusterId")
@@ -52521,10 +63115,15 @@ class GetDifStacksStackCollectionItemOkeResult(dict):
         return pulumi.get(self, "component_value_overrides")
 
     @_builtins.property
+    @pulumi.getter(name="helmChartDetails")
+    def helm_chart_details(self) -> Sequence['outputs.GetDifStacksStackCollectionItemOkeHelmChartDetailResult']:
+        return pulumi.get(self, "helm_chart_details")
+
+    @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -52536,7 +63135,18 @@ class GetDifStacksStackCollectionItemOkeResult(dict):
     @_builtins.property
     @pulumi.getter(name="namespaceName")
     def namespace_name(self) -> _builtins.str:
+        """
+        Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+        """
         return pulumi.get(self, "namespace_name")
+
+    @_builtins.property
+    @pulumi.getter(name="newOkeDetails")
+    def new_oke_details(self) -> Sequence['outputs.GetDifStacksStackCollectionItemOkeNewOkeDetailResult']:
+        """
+        Details used to create a new Oracle Kubernetes Engine cluster. When this object is provided, clusterId must not be provided.
+        """
+        return pulumi.get(self, "new_oke_details")
 
     @_builtins.property
     @pulumi.getter
@@ -52561,6 +63171,484 @@ class GetDifStacksStackCollectionItemOkeComponentValueOverrideResult(dict):
     @pulumi.getter(name="valueOverrides")
     def value_overrides(self) -> Mapping[str, _builtins.str]:
         return pulumi.get(self, "value_overrides")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemOkeHelmChartDetailResult(dict):
+    def __init__(__self__, *,
+                 image_url: _builtins.str,
+                 release_name: _builtins.str):
+        """
+        :param _builtins.str release_name: Name of the Helm release.
+        """
+        pulumi.set(__self__, "image_url", image_url)
+        pulumi.set(__self__, "release_name", release_name)
+
+    @_builtins.property
+    @pulumi.getter(name="imageUrl")
+    def image_url(self) -> _builtins.str:
+        return pulumi.get(self, "image_url")
+
+    @_builtins.property
+    @pulumi.getter(name="releaseName")
+    def release_name(self) -> _builtins.str:
+        """
+        Name of the Helm release.
+        """
+        return pulumi.get(self, "release_name")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemOkeNewOkeDetailResult(dict):
+    def __init__(__self__, *,
+                 cni_type: _builtins.str,
+                 endpoint_nsg_ids: Sequence[_builtins.str],
+                 endpoint_subnet_id: _builtins.str,
+                 ip_families: Sequence[_builtins.str],
+                 is_endpoint_public_ip_enabled: _builtins.bool,
+                 kubernetes_version: _builtins.str,
+                 node_pools: Sequence['outputs.GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolResult'],
+                 pods_cidr: _builtins.str,
+                 service_lb_subnet_ids: Sequence[_builtins.str],
+                 services_cidr: _builtins.str,
+                 type: _builtins.str,
+                 vcn_id: _builtins.str):
+        """
+        :param _builtins.str cni_type: CNI type for the OKE cluster.
+        :param Sequence[_builtins.str] endpoint_nsg_ids: NSG OCIDs to associate with the Kubernetes API endpoint.
+        :param _builtins.str endpoint_subnet_id: OCID of the subnet used for the Kubernetes API endpoint. Required when type is ENHANCED_CLUSTER.
+        :param Sequence[_builtins.str] ip_families: IP families for the OKE cluster.
+        :param _builtins.bool is_endpoint_public_ip_enabled: Whether a public IP should be enabled for the Kubernetes API endpoint.
+        :param _builtins.str kubernetes_version: Kubernetes version for the OKE node pool.
+        :param Sequence['GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolArgs'] node_pools: OKE node pools created for the cluster.
+        :param _builtins.str pods_cidr: CIDR block used for pod IP addresses when applicable.
+        :param Sequence[_builtins.str] service_lb_subnet_ids: Subnet OCIDs used for Kubernetes service load balancers.
+        :param _builtins.str services_cidr: CIDR block used for Kubernetes service IP addresses.
+        :param _builtins.str type: Type of the environment variable.
+        :param _builtins.str vcn_id: OCID of the VCN used for the OKE cluster endpoint, load balancer subnets, worker subnets, and pod subnets.
+        """
+        pulumi.set(__self__, "cni_type", cni_type)
+        pulumi.set(__self__, "endpoint_nsg_ids", endpoint_nsg_ids)
+        pulumi.set(__self__, "endpoint_subnet_id", endpoint_subnet_id)
+        pulumi.set(__self__, "ip_families", ip_families)
+        pulumi.set(__self__, "is_endpoint_public_ip_enabled", is_endpoint_public_ip_enabled)
+        pulumi.set(__self__, "kubernetes_version", kubernetes_version)
+        pulumi.set(__self__, "node_pools", node_pools)
+        pulumi.set(__self__, "pods_cidr", pods_cidr)
+        pulumi.set(__self__, "service_lb_subnet_ids", service_lb_subnet_ids)
+        pulumi.set(__self__, "services_cidr", services_cidr)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "vcn_id", vcn_id)
+
+    @_builtins.property
+    @pulumi.getter(name="cniType")
+    def cni_type(self) -> _builtins.str:
+        """
+        CNI type for the OKE cluster.
+        """
+        return pulumi.get(self, "cni_type")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointNsgIds")
+    def endpoint_nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        NSG OCIDs to associate with the Kubernetes API endpoint.
+        """
+        return pulumi.get(self, "endpoint_nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointSubnetId")
+    def endpoint_subnet_id(self) -> _builtins.str:
+        """
+        OCID of the subnet used for the Kubernetes API endpoint. Required when type is ENHANCED_CLUSTER.
+        """
+        return pulumi.get(self, "endpoint_subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ipFamilies")
+    def ip_families(self) -> Sequence[_builtins.str]:
+        """
+        IP families for the OKE cluster.
+        """
+        return pulumi.get(self, "ip_families")
+
+    @_builtins.property
+    @pulumi.getter(name="isEndpointPublicIpEnabled")
+    def is_endpoint_public_ip_enabled(self) -> _builtins.bool:
+        """
+        Whether a public IP should be enabled for the Kubernetes API endpoint.
+        """
+        return pulumi.get(self, "is_endpoint_public_ip_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="kubernetesVersion")
+    def kubernetes_version(self) -> _builtins.str:
+        """
+        Kubernetes version for the OKE node pool.
+        """
+        return pulumi.get(self, "kubernetes_version")
+
+    @_builtins.property
+    @pulumi.getter(name="nodePools")
+    def node_pools(self) -> Sequence['outputs.GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolResult']:
+        """
+        OKE node pools created for the cluster.
+        """
+        return pulumi.get(self, "node_pools")
+
+    @_builtins.property
+    @pulumi.getter(name="podsCidr")
+    def pods_cidr(self) -> _builtins.str:
+        """
+        CIDR block used for pod IP addresses when applicable.
+        """
+        return pulumi.get(self, "pods_cidr")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceLbSubnetIds")
+    def service_lb_subnet_ids(self) -> Sequence[_builtins.str]:
+        """
+        Subnet OCIDs used for Kubernetes service load balancers.
+        """
+        return pulumi.get(self, "service_lb_subnet_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="servicesCidr")
+    def services_cidr(self) -> _builtins.str:
+        """
+        CIDR block used for Kubernetes service IP addresses.
+        """
+        return pulumi.get(self, "services_cidr")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of the environment variable.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="vcnId")
+    def vcn_id(self) -> _builtins.str:
+        """
+        OCID of the VCN used for the OKE cluster endpoint, load balancer subnets, worker subnets, and pod subnets.
+        """
+        return pulumi.get(self, "vcn_id")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolResult(dict):
+    def __init__(__self__, *,
+                 boot_volume_size_in_gbs: _builtins.str,
+                 image_id: _builtins.str,
+                 initial_virtual_node_labels: Sequence['outputs.GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolInitialVirtualNodeLabelResult'],
+                 is_virtual_node: _builtins.bool,
+                 kubernetes_version: _builtins.str,
+                 max_pods_per_node: _builtins.int,
+                 memory_in_gbs: _builtins.float,
+                 node_metadata: Mapping[str, _builtins.str],
+                 node_nsg_ids: Sequence[_builtins.str],
+                 node_pool_name: _builtins.str,
+                 node_shape: _builtins.str,
+                 ocpus: _builtins.float,
+                 placement_configs: Sequence['outputs.GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolPlacementConfigResult'],
+                 pod_nsg_ids: Sequence[_builtins.str],
+                 pod_shape: _builtins.str,
+                 pod_subnet_ids: Sequence[_builtins.str],
+                 size: _builtins.int,
+                 taints: Sequence['outputs.GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolTaintResult']):
+        """
+        :param _builtins.str boot_volume_size_in_gbs: Boot volume size in GBs for worker nodes.
+        :param _builtins.str image_id: OCID of the image to use for node pool workers.
+        :param Sequence['GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolInitialVirtualNodeLabelArgs'] initial_virtual_node_labels: Initial labels that will be added to the Kubernetes Virtual Node object when it registers
+        :param _builtins.bool is_virtual_node: Flag to determine the nodePool Type
+        :param _builtins.str kubernetes_version: Kubernetes version for the OKE node pool.
+        :param _builtins.int max_pods_per_node: Maximum number of pods allowed per worker node.
+        :param _builtins.float memory_in_gbs: Memory in GBs for flexible node shapes.
+        :param Mapping[str, _builtins.str] node_metadata: Metadata to apply to worker nodes.
+        :param Sequence[_builtins.str] node_nsg_ids: NSG OCIDs to associate with worker nodes.
+        :param _builtins.str node_pool_name: Name of the OKE node pool.
+        :param _builtins.str node_shape: Node(VM) Shape for the Kafka Cluster.
+        :param _builtins.float ocpus: Number of OCPUs for flexible node shapes.
+        :param Sequence['GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolPlacementConfigArgs'] placement_configs: Placement configuration for worker nodes.
+        :param Sequence[_builtins.str] pod_nsg_ids: NSG OCIDs to associate with pods.
+        :param _builtins.str pod_shape: Shape of the pods for Virtual Node Pools
+        :param Sequence[_builtins.str] pod_subnet_ids: Pod subnet OCIDs used when the cluster uses VCN-native pod networking.
+        :param _builtins.int size: Number of worker nodes in the node pool.
+        :param Sequence['GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolTaintArgs'] taints: Taints will be applied to the Virtual Nodes of this Virtual Node Pool for Kubernetes scheduling.
+        """
+        pulumi.set(__self__, "boot_volume_size_in_gbs", boot_volume_size_in_gbs)
+        pulumi.set(__self__, "image_id", image_id)
+        pulumi.set(__self__, "initial_virtual_node_labels", initial_virtual_node_labels)
+        pulumi.set(__self__, "is_virtual_node", is_virtual_node)
+        pulumi.set(__self__, "kubernetes_version", kubernetes_version)
+        pulumi.set(__self__, "max_pods_per_node", max_pods_per_node)
+        pulumi.set(__self__, "memory_in_gbs", memory_in_gbs)
+        pulumi.set(__self__, "node_metadata", node_metadata)
+        pulumi.set(__self__, "node_nsg_ids", node_nsg_ids)
+        pulumi.set(__self__, "node_pool_name", node_pool_name)
+        pulumi.set(__self__, "node_shape", node_shape)
+        pulumi.set(__self__, "ocpus", ocpus)
+        pulumi.set(__self__, "placement_configs", placement_configs)
+        pulumi.set(__self__, "pod_nsg_ids", pod_nsg_ids)
+        pulumi.set(__self__, "pod_shape", pod_shape)
+        pulumi.set(__self__, "pod_subnet_ids", pod_subnet_ids)
+        pulumi.set(__self__, "size", size)
+        pulumi.set(__self__, "taints", taints)
+
+    @_builtins.property
+    @pulumi.getter(name="bootVolumeSizeInGbs")
+    def boot_volume_size_in_gbs(self) -> _builtins.str:
+        """
+        Boot volume size in GBs for worker nodes.
+        """
+        return pulumi.get(self, "boot_volume_size_in_gbs")
+
+    @_builtins.property
+    @pulumi.getter(name="imageId")
+    def image_id(self) -> _builtins.str:
+        """
+        OCID of the image to use for node pool workers.
+        """
+        return pulumi.get(self, "image_id")
+
+    @_builtins.property
+    @pulumi.getter(name="initialVirtualNodeLabels")
+    def initial_virtual_node_labels(self) -> Sequence['outputs.GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolInitialVirtualNodeLabelResult']:
+        """
+        Initial labels that will be added to the Kubernetes Virtual Node object when it registers
+        """
+        return pulumi.get(self, "initial_virtual_node_labels")
+
+    @_builtins.property
+    @pulumi.getter(name="isVirtualNode")
+    def is_virtual_node(self) -> _builtins.bool:
+        """
+        Flag to determine the nodePool Type
+        """
+        return pulumi.get(self, "is_virtual_node")
+
+    @_builtins.property
+    @pulumi.getter(name="kubernetesVersion")
+    def kubernetes_version(self) -> _builtins.str:
+        """
+        Kubernetes version for the OKE node pool.
+        """
+        return pulumi.get(self, "kubernetes_version")
+
+    @_builtins.property
+    @pulumi.getter(name="maxPodsPerNode")
+    def max_pods_per_node(self) -> _builtins.int:
+        """
+        Maximum number of pods allowed per worker node.
+        """
+        return pulumi.get(self, "max_pods_per_node")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryInGbs")
+    def memory_in_gbs(self) -> _builtins.float:
+        """
+        Memory in GBs for flexible node shapes.
+        """
+        return pulumi.get(self, "memory_in_gbs")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeMetadata")
+    def node_metadata(self) -> Mapping[str, _builtins.str]:
+        """
+        Metadata to apply to worker nodes.
+        """
+        return pulumi.get(self, "node_metadata")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeNsgIds")
+    def node_nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        NSG OCIDs to associate with worker nodes.
+        """
+        return pulumi.get(self, "node_nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="nodePoolName")
+    def node_pool_name(self) -> _builtins.str:
+        """
+        Name of the OKE node pool.
+        """
+        return pulumi.get(self, "node_pool_name")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeShape")
+    def node_shape(self) -> _builtins.str:
+        """
+        Node(VM) Shape for the Kafka Cluster.
+        """
+        return pulumi.get(self, "node_shape")
+
+    @_builtins.property
+    @pulumi.getter
+    def ocpus(self) -> _builtins.float:
+        """
+        Number of OCPUs for flexible node shapes.
+        """
+        return pulumi.get(self, "ocpus")
+
+    @_builtins.property
+    @pulumi.getter(name="placementConfigs")
+    def placement_configs(self) -> Sequence['outputs.GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolPlacementConfigResult']:
+        """
+        Placement configuration for worker nodes.
+        """
+        return pulumi.get(self, "placement_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="podNsgIds")
+    def pod_nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        NSG OCIDs to associate with pods.
+        """
+        return pulumi.get(self, "pod_nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="podShape")
+    def pod_shape(self) -> _builtins.str:
+        """
+        Shape of the pods for Virtual Node Pools
+        """
+        return pulumi.get(self, "pod_shape")
+
+    @_builtins.property
+    @pulumi.getter(name="podSubnetIds")
+    def pod_subnet_ids(self) -> Sequence[_builtins.str]:
+        """
+        Pod subnet OCIDs used when the cluster uses VCN-native pod networking.
+        """
+        return pulumi.get(self, "pod_subnet_ids")
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> _builtins.int:
+        """
+        Number of worker nodes in the node pool.
+        """
+        return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter
+    def taints(self) -> Sequence['outputs.GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolTaintResult']:
+        """
+        Taints will be applied to the Virtual Nodes of this Virtual Node Pool for Kubernetes scheduling.
+        """
+        return pulumi.get(self, "taints")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolInitialVirtualNodeLabelResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: Metadata key.
+        :param _builtins.str value: Value of the environment variable.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Metadata key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value of the environment variable.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolPlacementConfigResult(dict):
+    def __init__(__self__, *,
+                 availability_domain: _builtins.str,
+                 fault_domains: Sequence[_builtins.str],
+                 subnet_id: _builtins.str):
+        """
+        :param _builtins.str availability_domain: Availability domain where worker nodes should be placed.
+        :param Sequence[_builtins.str] fault_domains: Fault domains where worker nodes should be placed.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        pulumi.set(__self__, "availability_domain", availability_domain)
+        pulumi.set(__self__, "fault_domains", fault_domains)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="availabilityDomain")
+    def availability_domain(self) -> _builtins.str:
+        """
+        Availability domain where worker nodes should be placed.
+        """
+        return pulumi.get(self, "availability_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="faultDomains")
+    def fault_domains(self) -> Sequence[_builtins.str]:
+        """
+        Fault domains where worker nodes should be placed.
+        """
+        return pulumi.get(self, "fault_domains")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        return pulumi.get(self, "subnet_id")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemOkeNewOkeDetailNodePoolTaintResult(dict):
+    def __init__(__self__, *,
+                 effect: _builtins.str,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str effect: Effect of Taint
+        :param _builtins.str key: Metadata key.
+        :param _builtins.str value: Value of the environment variable.
+        """
+        pulumi.set(__self__, "effect", effect)
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def effect(self) -> _builtins.str:
+        """
+        Effect of Taint
+        """
+        return pulumi.get(self, "effect")
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Metadata key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value of the environment variable.
+        """
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type
@@ -52594,17 +63682,27 @@ class GetDifStacksStackCollectionItemOkeSecretSecretDataResult(dict):
     def __init__(__self__, *,
                  key: _builtins.str,
                  secret_id: _builtins.str):
+        """
+        :param _builtins.str key: Metadata key.
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
 
     @_builtins.property
     @pulumi.getter
     def key(self) -> _builtins.str:
+        """
+        Metadata key.
+        """
         return pulumi.get(self, "key")
 
     @_builtins.property
     @pulumi.getter(name="secretId")
     def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         return pulumi.get(self, "secret_id")
 
 
@@ -52617,11 +63715,14 @@ class GetDifStacksStackCollectionItemOmkResult(dict):
                  instance_id: _builtins.str,
                  manifest_object_storage_path: _builtins.str,
                  namespace_name: _builtins.str,
+                 new_omk_details: Sequence['outputs.GetDifStacksStackCollectionItemOmkNewOmkDetailResult'],
                  secrets: Sequence['outputs.GetDifStacksStackCollectionItemOmkSecretResult']):
         """
         :param _builtins.str cluster_id: OCID of cluster assigned to OMK cluster-namespace.
         :param _builtins.str cluster_namespace_id: OCID of existing OMK cluster-namespace.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.str namespace_name: Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+        :param Sequence['GetDifStacksStackCollectionItemOmkNewOmkDetailArgs'] new_omk_details: Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "cluster_namespace_id", cluster_namespace_id)
@@ -52629,6 +63730,7 @@ class GetDifStacksStackCollectionItemOmkResult(dict):
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "manifest_object_storage_path", manifest_object_storage_path)
         pulumi.set(__self__, "namespace_name", namespace_name)
+        pulumi.set(__self__, "new_omk_details", new_omk_details)
         pulumi.set(__self__, "secrets", secrets)
 
     @_builtins.property
@@ -52656,7 +63758,7 @@ class GetDifStacksStackCollectionItemOmkResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -52668,7 +63770,18 @@ class GetDifStacksStackCollectionItemOmkResult(dict):
     @_builtins.property
     @pulumi.getter(name="namespaceName")
     def namespace_name(self) -> _builtins.str:
+        """
+        Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
+        """
         return pulumi.get(self, "namespace_name")
+
+    @_builtins.property
+    @pulumi.getter(name="newOmkDetails")
+    def new_omk_details(self) -> Sequence['outputs.GetDifStacksStackCollectionItemOmkNewOmkDetailResult']:
+        """
+        Details used to create a new OMK cluster namespace. When this object is provided, clusterNamespaceId, clusterId, and namespaceName are not required.
+        """
+        return pulumi.get(self, "new_omk_details")
 
     @_builtins.property
     @pulumi.getter
@@ -52693,6 +63806,104 @@ class GetDifStacksStackCollectionItemOmkComponentValueOverrideResult(dict):
     @pulumi.getter(name="valueOverrides")
     def value_overrides(self) -> Mapping[str, _builtins.str]:
         return pulumi.get(self, "value_overrides")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemOmkNewOmkDetailResult(dict):
+    def __init__(__self__, *,
+                 cluster_namespace_profile_version_id: _builtins.str,
+                 namespace_annotations: Sequence['outputs.GetDifStacksStackCollectionItemOmkNewOmkDetailNamespaceAnnotationResult'],
+                 namespace_labels: Sequence['outputs.GetDifStacksStackCollectionItemOmkNewOmkDetailNamespaceLabelResult']):
+        """
+        :param _builtins.str cluster_namespace_profile_version_id: OCID of the cluster namespace profile version to use for creating the OMK cluster namespace.
+        :param Sequence['GetDifStacksStackCollectionItemOmkNewOmkDetailNamespaceAnnotationArgs'] namespace_annotations: Namespace annotations to apply when creating the OMK cluster namespace. Annotation keys must be unique.
+        :param Sequence['GetDifStacksStackCollectionItemOmkNewOmkDetailNamespaceLabelArgs'] namespace_labels: Namespace labels to apply when creating the OMK cluster namespace. Label keys must be unique.
+        """
+        pulumi.set(__self__, "cluster_namespace_profile_version_id", cluster_namespace_profile_version_id)
+        pulumi.set(__self__, "namespace_annotations", namespace_annotations)
+        pulumi.set(__self__, "namespace_labels", namespace_labels)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterNamespaceProfileVersionId")
+    def cluster_namespace_profile_version_id(self) -> _builtins.str:
+        """
+        OCID of the cluster namespace profile version to use for creating the OMK cluster namespace.
+        """
+        return pulumi.get(self, "cluster_namespace_profile_version_id")
+
+    @_builtins.property
+    @pulumi.getter(name="namespaceAnnotations")
+    def namespace_annotations(self) -> Sequence['outputs.GetDifStacksStackCollectionItemOmkNewOmkDetailNamespaceAnnotationResult']:
+        """
+        Namespace annotations to apply when creating the OMK cluster namespace. Annotation keys must be unique.
+        """
+        return pulumi.get(self, "namespace_annotations")
+
+    @_builtins.property
+    @pulumi.getter(name="namespaceLabels")
+    def namespace_labels(self) -> Sequence['outputs.GetDifStacksStackCollectionItemOmkNewOmkDetailNamespaceLabelResult']:
+        """
+        Namespace labels to apply when creating the OMK cluster namespace. Label keys must be unique.
+        """
+        return pulumi.get(self, "namespace_labels")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemOmkNewOmkDetailNamespaceAnnotationResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: Metadata key.
+        :param _builtins.str value: Value of the environment variable.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Metadata key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value of the environment variable.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemOmkNewOmkDetailNamespaceLabelResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: Metadata key.
+        :param _builtins.str value: Value of the environment variable.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Metadata key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value of the environment variable.
+        """
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type
@@ -52726,18 +63937,537 @@ class GetDifStacksStackCollectionItemOmkSecretSecretDataResult(dict):
     def __init__(__self__, *,
                  key: _builtins.str,
                  secret_id: _builtins.str):
+        """
+        :param _builtins.str key: Metadata key.
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "secret_id", secret_id)
 
     @_builtins.property
     @pulumi.getter
     def key(self) -> _builtins.str:
+        """
+        Metadata key.
+        """
         return pulumi.get(self, "key")
 
     @_builtins.property
     @pulumi.getter(name="secretId")
     def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
         return pulumi.get(self, "secret_id")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemOpensearchResult(dict):
+    def __init__(__self__, *,
+                 dashboard_nodes: Sequence['outputs.GetDifStacksStackCollectionItemOpensearchDashboardNodeResult'],
+                 data_nodes: Sequence['outputs.GetDifStacksStackCollectionItemOpensearchDataNodeResult'],
+                 instance_id: _builtins.str,
+                 master_nodes: Sequence['outputs.GetDifStacksStackCollectionItemOpensearchMasterNodeResult'],
+                 master_secret_id: _builtins.str,
+                 subnet_id: _builtins.str,
+                 version: _builtins.str):
+        """
+        :param Sequence['GetDifStacksStackCollectionItemOpensearchDashboardNodeArgs'] dashboard_nodes: OpenSearch Dashboard Node configuration.
+        :param Sequence['GetDifStacksStackCollectionItemOpensearchDataNodeArgs'] data_nodes: OpenSearch Data Node configuration.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param Sequence['GetDifStacksStackCollectionItemOpensearchMasterNodeArgs'] master_nodes: OpenSearch Master Node configuration.
+        :param _builtins.str master_secret_id: OCID of the secret containing the OpenSearch master user credentials.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        :param _builtins.str version: OpenSearch version to deploy.
+        """
+        pulumi.set(__self__, "dashboard_nodes", dashboard_nodes)
+        pulumi.set(__self__, "data_nodes", data_nodes)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "master_nodes", master_nodes)
+        pulumi.set(__self__, "master_secret_id", master_secret_id)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter(name="dashboardNodes")
+    def dashboard_nodes(self) -> Sequence['outputs.GetDifStacksStackCollectionItemOpensearchDashboardNodeResult']:
+        """
+        OpenSearch Dashboard Node configuration.
+        """
+        return pulumi.get(self, "dashboard_nodes")
+
+    @_builtins.property
+    @pulumi.getter(name="dataNodes")
+    def data_nodes(self) -> Sequence['outputs.GetDifStacksStackCollectionItemOpensearchDataNodeResult']:
+        """
+        OpenSearch Data Node configuration.
+        """
+        return pulumi.get(self, "data_nodes")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="masterNodes")
+    def master_nodes(self) -> Sequence['outputs.GetDifStacksStackCollectionItemOpensearchMasterNodeResult']:
+        """
+        OpenSearch Master Node configuration.
+        """
+        return pulumi.get(self, "master_nodes")
+
+    @_builtins.property
+    @pulumi.getter(name="masterSecretId")
+    def master_secret_id(self) -> _builtins.str:
+        """
+        OCID of the secret containing the OpenSearch master user credentials.
+        """
+        return pulumi.get(self, "master_secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.str:
+        """
+        OpenSearch version to deploy.
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemOpensearchDashboardNodeResult(dict):
+    def __init__(__self__, *,
+                 opendashboard_node_count: _builtins.int,
+                 opendashboard_node_host_memory_gb: _builtins.int,
+                 opendashboard_node_host_ocpu_count: _builtins.int):
+        """
+        :param _builtins.int opendashboard_node_count: The number of OpenSearch Dashboard nodes to configure for the cluster.
+        :param _builtins.int opendashboard_node_host_memory_gb: The amount of memory in GB, to configure for the cluster's OpenSearch Dashboard nodes.
+        :param _builtins.int opendashboard_node_host_ocpu_count: The number of OCPUs to configure for the cluster's OpenSearch Dashboard nodes.
+        """
+        pulumi.set(__self__, "opendashboard_node_count", opendashboard_node_count)
+        pulumi.set(__self__, "opendashboard_node_host_memory_gb", opendashboard_node_host_memory_gb)
+        pulumi.set(__self__, "opendashboard_node_host_ocpu_count", opendashboard_node_host_ocpu_count)
+
+    @_builtins.property
+    @pulumi.getter(name="opendashboardNodeCount")
+    def opendashboard_node_count(self) -> _builtins.int:
+        """
+        The number of OpenSearch Dashboard nodes to configure for the cluster.
+        """
+        return pulumi.get(self, "opendashboard_node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="opendashboardNodeHostMemoryGb")
+    def opendashboard_node_host_memory_gb(self) -> _builtins.int:
+        """
+        The amount of memory in GB, to configure for the cluster's OpenSearch Dashboard nodes.
+        """
+        return pulumi.get(self, "opendashboard_node_host_memory_gb")
+
+    @_builtins.property
+    @pulumi.getter(name="opendashboardNodeHostOcpuCount")
+    def opendashboard_node_host_ocpu_count(self) -> _builtins.int:
+        """
+        The number of OCPUs to configure for the cluster's OpenSearch Dashboard nodes.
+        """
+        return pulumi.get(self, "opendashboard_node_host_ocpu_count")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemOpensearchDataNodeResult(dict):
+    def __init__(__self__, *,
+                 data_node_count: _builtins.int,
+                 data_node_host_memory_gb: _builtins.int,
+                 data_node_host_ocpu_count: _builtins.int,
+                 data_node_storage_gb: _builtins.int):
+        """
+        :param _builtins.int data_node_count: The number of data nodes to configure for the cluster.
+        :param _builtins.int data_node_host_memory_gb: The amount of memory in GB, to configure per node for the cluster's data nodes.
+        :param _builtins.int data_node_host_ocpu_count: The number of OCPUs to configure for the cluster's data nodes.
+        :param _builtins.int data_node_storage_gb: The amount of storage in GB, to configure per node for the cluster's data nodes.
+        """
+        pulumi.set(__self__, "data_node_count", data_node_count)
+        pulumi.set(__self__, "data_node_host_memory_gb", data_node_host_memory_gb)
+        pulumi.set(__self__, "data_node_host_ocpu_count", data_node_host_ocpu_count)
+        pulumi.set(__self__, "data_node_storage_gb", data_node_storage_gb)
+
+    @_builtins.property
+    @pulumi.getter(name="dataNodeCount")
+    def data_node_count(self) -> _builtins.int:
+        """
+        The number of data nodes to configure for the cluster.
+        """
+        return pulumi.get(self, "data_node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="dataNodeHostMemoryGb")
+    def data_node_host_memory_gb(self) -> _builtins.int:
+        """
+        The amount of memory in GB, to configure per node for the cluster's data nodes.
+        """
+        return pulumi.get(self, "data_node_host_memory_gb")
+
+    @_builtins.property
+    @pulumi.getter(name="dataNodeHostOcpuCount")
+    def data_node_host_ocpu_count(self) -> _builtins.int:
+        """
+        The number of OCPUs to configure for the cluster's data nodes.
+        """
+        return pulumi.get(self, "data_node_host_ocpu_count")
+
+    @_builtins.property
+    @pulumi.getter(name="dataNodeStorageGb")
+    def data_node_storage_gb(self) -> _builtins.int:
+        """
+        The amount of storage in GB, to configure per node for the cluster's data nodes.
+        """
+        return pulumi.get(self, "data_node_storage_gb")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemOpensearchMasterNodeResult(dict):
+    def __init__(__self__, *,
+                 master_node_count: _builtins.int,
+                 master_node_host_memory_gb: _builtins.int,
+                 master_node_host_ocpu_count: _builtins.int):
+        """
+        :param _builtins.int master_node_count: The number of master nodes to configure for the cluster.
+        :param _builtins.int master_node_host_memory_gb: The amount of memory in GB, to configure per node for the cluster's master nodes.
+        :param _builtins.int master_node_host_ocpu_count: The number of OCPUs to configure for the cluser's master nodes.
+        """
+        pulumi.set(__self__, "master_node_count", master_node_count)
+        pulumi.set(__self__, "master_node_host_memory_gb", master_node_host_memory_gb)
+        pulumi.set(__self__, "master_node_host_ocpu_count", master_node_host_ocpu_count)
+
+    @_builtins.property
+    @pulumi.getter(name="masterNodeCount")
+    def master_node_count(self) -> _builtins.int:
+        """
+        The number of master nodes to configure for the cluster.
+        """
+        return pulumi.get(self, "master_node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="masterNodeHostMemoryGb")
+    def master_node_host_memory_gb(self) -> _builtins.int:
+        """
+        The amount of memory in GB, to configure per node for the cluster's master nodes.
+        """
+        return pulumi.get(self, "master_node_host_memory_gb")
+
+    @_builtins.property
+    @pulumi.getter(name="masterNodeHostOcpuCount")
+    def master_node_host_ocpu_count(self) -> _builtins.int:
+        """
+        The number of OCPUs to configure for the cluser's master nodes.
+        """
+        return pulumi.get(self, "master_node_host_ocpu_count")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemPostgresqlResult(dict):
+    def __init__(__self__, *,
+                 artifact_object_storage_path: _builtins.str,
+                 config_id: _builtins.str,
+                 credentials: Sequence['outputs.GetDifStacksStackCollectionItemPostgresqlCredentialResult'],
+                 db_credentials: Sequence['outputs.GetDifStacksStackCollectionItemPostgresqlDbCredentialResult'],
+                 db_version: _builtins.str,
+                 instance_id: _builtins.str,
+                 instance_memory_size_in_gbs: _builtins.int,
+                 instance_ocpu_count: _builtins.int,
+                 iops: _builtins.str,
+                 network_details: Sequence['outputs.GetDifStacksStackCollectionItemPostgresqlNetworkDetailResult'],
+                 node_count: _builtins.int,
+                 node_details: Sequence['outputs.GetDifStacksStackCollectionItemPostgresqlNodeDetailResult'],
+                 shape: _builtins.str):
+        """
+        :param _builtins.str config_id: OCID of a compatible PostgreSql configuration. Oracle Cloud Infrastructure applies a compatible default configuration when omitted.
+        :param Sequence['GetDifStacksStackCollectionItemPostgresqlCredentialArgs'] credentials: PostgreSql administrator credentials stored in Oracle Cloud Infrastructure Vault.
+        :param _builtins.str db_version: PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.int instance_memory_size_in_gbs: Memory in GB allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+        :param _builtins.int instance_ocpu_count: Number of OCPUs allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+        :param _builtins.str iops: Storage performance in IOPS. Values of 375000 or greater require at least 16 OCPUs.
+        :param Sequence['GetDifStacksStackCollectionItemPostgresqlNetworkDetailArgs'] network_details: Network configuration for the PostgreSql DB System.
+        :param _builtins.int node_count: Number of database nodes. One node is primary and additional nodes are read replicas.
+        :param Sequence['GetDifStacksStackCollectionItemPostgresqlNodeDetailArgs'] node_details: Optional node details. When provided, the number of entries must match nodeCount.
+        :param _builtins.str shape: Oracle Cloud Infrastructure PostgreSql shape returned by the ListShapes operation in the selected region.
+        """
+        pulumi.set(__self__, "artifact_object_storage_path", artifact_object_storage_path)
+        pulumi.set(__self__, "config_id", config_id)
+        pulumi.set(__self__, "credentials", credentials)
+        pulumi.set(__self__, "db_credentials", db_credentials)
+        pulumi.set(__self__, "db_version", db_version)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "instance_memory_size_in_gbs", instance_memory_size_in_gbs)
+        pulumi.set(__self__, "instance_ocpu_count", instance_ocpu_count)
+        pulumi.set(__self__, "iops", iops)
+        pulumi.set(__self__, "network_details", network_details)
+        pulumi.set(__self__, "node_count", node_count)
+        pulumi.set(__self__, "node_details", node_details)
+        pulumi.set(__self__, "shape", shape)
+
+    @_builtins.property
+    @pulumi.getter(name="artifactObjectStoragePath")
+    def artifact_object_storage_path(self) -> _builtins.str:
+        return pulumi.get(self, "artifact_object_storage_path")
+
+    @_builtins.property
+    @pulumi.getter(name="configId")
+    def config_id(self) -> _builtins.str:
+        """
+        OCID of a compatible PostgreSql configuration. Oracle Cloud Infrastructure applies a compatible default configuration when omitted.
+        """
+        return pulumi.get(self, "config_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def credentials(self) -> Sequence['outputs.GetDifStacksStackCollectionItemPostgresqlCredentialResult']:
+        """
+        PostgreSql administrator credentials stored in Oracle Cloud Infrastructure Vault.
+        """
+        return pulumi.get(self, "credentials")
+
+    @_builtins.property
+    @pulumi.getter(name="dbCredentials")
+    def db_credentials(self) -> Sequence['outputs.GetDifStacksStackCollectionItemPostgresqlDbCredentialResult']:
+        return pulumi.get(self, "db_credentials")
+
+    @_builtins.property
+    @pulumi.getter(name="dbVersion")
+    def db_version(self) -> _builtins.str:
+        """
+        PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
+        """
+        return pulumi.get(self, "db_version")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceMemorySizeInGbs")
+    def instance_memory_size_in_gbs(self) -> _builtins.int:
+        """
+        Memory in GB allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+        """
+        return pulumi.get(self, "instance_memory_size_in_gbs")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceOcpuCount")
+    def instance_ocpu_count(self) -> _builtins.int:
+        """
+        Number of OCPUs allocated to each node. Required for flexible shapes and not allowed for fixed shapes.
+        """
+        return pulumi.get(self, "instance_ocpu_count")
+
+    @_builtins.property
+    @pulumi.getter
+    def iops(self) -> _builtins.str:
+        """
+        Storage performance in IOPS. Values of 375000 or greater require at least 16 OCPUs.
+        """
+        return pulumi.get(self, "iops")
+
+    @_builtins.property
+    @pulumi.getter(name="networkDetails")
+    def network_details(self) -> Sequence['outputs.GetDifStacksStackCollectionItemPostgresqlNetworkDetailResult']:
+        """
+        Network configuration for the PostgreSql DB System.
+        """
+        return pulumi.get(self, "network_details")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeCount")
+    def node_count(self) -> _builtins.int:
+        """
+        Number of database nodes. One node is primary and additional nodes are read replicas.
+        """
+        return pulumi.get(self, "node_count")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeDetails")
+    def node_details(self) -> Sequence['outputs.GetDifStacksStackCollectionItemPostgresqlNodeDetailResult']:
+        """
+        Optional node details. When provided, the number of entries must match nodeCount.
+        """
+        return pulumi.get(self, "node_details")
+
+    @_builtins.property
+    @pulumi.getter
+    def shape(self) -> _builtins.str:
+        """
+        Oracle Cloud Infrastructure PostgreSql shape returned by the ListShapes operation in the selected region.
+        """
+        return pulumi.get(self, "shape")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemPostgresqlCredentialResult(dict):
+    def __init__(__self__, *,
+                 secret_id: _builtins.str,
+                 secret_version: _builtins.str,
+                 username: _builtins.str):
+        """
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        :param _builtins.str secret_version: Version of the specified Vault secret. The current secret version is used when omitted.
+        :param _builtins.str username: PostgreSql administrator username.
+        """
+        pulumi.set(__self__, "secret_id", secret_id)
+        pulumi.set(__self__, "secret_version", secret_version)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="secretId")
+    def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
+        return pulumi.get(self, "secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="secretVersion")
+    def secret_version(self) -> _builtins.str:
+        """
+        Version of the specified Vault secret. The current secret version is used when omitted.
+        """
+        return pulumi.get(self, "secret_version")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> _builtins.str:
+        """
+        PostgreSql administrator username.
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemPostgresqlDbCredentialResult(dict):
+    def __init__(__self__, *,
+                 secret_id: _builtins.str,
+                 user_name: _builtins.str,
+                 user_type: _builtins.str):
+        """
+        :param _builtins.str secret_id: OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
+        pulumi.set(__self__, "secret_id", secret_id)
+        pulumi.set(__self__, "user_name", user_name)
+        pulumi.set(__self__, "user_type", user_type)
+
+    @_builtins.property
+    @pulumi.getter(name="secretId")
+    def secret_id(self) -> _builtins.str:
+        """
+        OCID of the Oracle Cloud Infrastructure Vault secret containing the administrator password.
+        """
+        return pulumi.get(self, "secret_id")
+
+    @_builtins.property
+    @pulumi.getter(name="userName")
+    def user_name(self) -> _builtins.str:
+        return pulumi.get(self, "user_name")
+
+    @_builtins.property
+    @pulumi.getter(name="userType")
+    def user_type(self) -> _builtins.str:
+        return pulumi.get(self, "user_type")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemPostgresqlNetworkDetailResult(dict):
+    def __init__(__self__, *,
+                 is_reader_endpoint_enabled: _builtins.bool,
+                 nsg_ids: Sequence[_builtins.str],
+                 primary_db_endpoint_private_ip: _builtins.str,
+                 subnet_id: _builtins.str):
+        """
+        :param _builtins.bool is_reader_endpoint_enabled: Enables the reader endpoint. For a single-node DB System, connections are routed to the primary node.
+        :param Sequence[_builtins.str] nsg_ids: Network Security Group OCIDs associated with the DB System.
+        :param _builtins.str primary_db_endpoint_private_ip: Private IPv4 address for the primary read/write endpoint. Oracle Cloud Infrastructure assigns an available address when omitted.
+        :param _builtins.str subnet_id: OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        pulumi.set(__self__, "is_reader_endpoint_enabled", is_reader_endpoint_enabled)
+        pulumi.set(__self__, "nsg_ids", nsg_ids)
+        pulumi.set(__self__, "primary_db_endpoint_private_ip", primary_db_endpoint_private_ip)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="isReaderEndpointEnabled")
+    def is_reader_endpoint_enabled(self) -> _builtins.bool:
+        """
+        Enables the reader endpoint. For a single-node DB System, connections are routed to the primary node.
+        """
+        return pulumi.get(self, "is_reader_endpoint_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="nsgIds")
+    def nsg_ids(self) -> Sequence[_builtins.str]:
+        """
+        Network Security Group OCIDs associated with the DB System.
+        """
+        return pulumi.get(self, "nsg_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="primaryDbEndpointPrivateIp")
+    def primary_db_endpoint_private_ip(self) -> _builtins.str:
+        """
+        Private IPv4 address for the primary read/write endpoint. Oracle Cloud Infrastructure assigns an available address when omitted.
+        """
+        return pulumi.get(self, "primary_db_endpoint_private_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
+        """
+        return pulumi.get(self, "subnet_id")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemPostgresqlNodeDetailResult(dict):
+    def __init__(__self__, *,
+                 display_name: _builtins.str,
+                 private_ip: _builtins.str):
+        """
+        :param _builtins.str display_name: A filter to return only resources that match the given display name exactly.
+        :param _builtins.str private_ip: Private IPv4 address within the selected subnet. Oracle Cloud Infrastructure assigns an available address when omitted.
+        """
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "private_ip", private_ip)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> _builtins.str:
+        """
+        A filter to return only resources that match the given display name exactly.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="privateIp")
+    def private_ip(self) -> _builtins.str:
+        """
+        Private IPv4 address within the selected subnet. Oracle Cloud Infrastructure assigns an available address when omitted.
+        """
+        return pulumi.get(self, "private_ip")
 
 
 @pulumi.output_type
@@ -52755,11 +64485,11 @@ class GetDifStacksStackCollectionItemServiceDetailResult(dict):
         :param Sequence['GetDifStacksStackCollectionItemServiceDetailAdditionalDetailArgs'] additional_details: Additional details about the provisioned services
         :param _builtins.str current_artifact_path: name of the service
         :param _builtins.str display_name: A filter to return only resources that match the given display name exactly.
-        :param _builtins.str instance_id: ID for the service instance.
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
         :param _builtins.str service_id: ID for the service
-        :param _builtins.str service_type: name of the cloud service
+        :param _builtins.str service_type: Supported service name.
         :param _builtins.str service_url: url for the service
-        :param _builtins.str status: state of the service
+        :param _builtins.str status: Oracle Cloud Infrastructure Cache user status.
         """
         pulumi.set(__self__, "additional_details", additional_details)
         pulumi.set(__self__, "current_artifact_path", current_artifact_path)
@@ -52798,7 +64528,7 @@ class GetDifStacksStackCollectionItemServiceDetailResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        ID for the service instance.
+        Logical identifier of the PostgreSql DB System within the stack.
         """
         return pulumi.get(self, "instance_id")
 
@@ -52814,7 +64544,7 @@ class GetDifStacksStackCollectionItemServiceDetailResult(dict):
     @pulumi.getter(name="serviceType")
     def service_type(self) -> _builtins.str:
         """
-        name of the cloud service
+        Supported service name.
         """
         return pulumi.get(self, "service_type")
 
@@ -52830,7 +64560,7 @@ class GetDifStacksStackCollectionItemServiceDetailResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        state of the service
+        Oracle Cloud Infrastructure Cache user status.
         """
         return pulumi.get(self, "status")
 
@@ -52840,30 +64570,57 @@ class GetDifStacksStackCollectionItemServiceDetailAdditionalDetailResult(dict):
     def __init__(__self__, *,
                  assigned_connections: Sequence['outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailAssignedConnectionResult'],
                  cluster_id: _builtins.str,
+                 config_sets: Sequence['outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailConfigSetResult'],
                  endpoint_details: Sequence['outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailEndpointDetailResult'],
+                 enterprise_ai_private_endpoint_id: _builtins.str,
+                 helm_releases: Sequence['outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailHelmReleaseResult'],
+                 kafka_cluster_config_id: _builtins.str,
+                 managed_by: _builtins.str,
                  model_id: _builtins.str,
                  model_version: _builtins.str,
                  namespace: _builtins.str,
+                 node_pools: Sequence['outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailNodePoolResult'],
                  oci_region: _builtins.str,
-                 private_endpoint_id: _builtins.str):
+                 private_endpoint_id: _builtins.str,
+                 project_id: _builtins.str,
+                 users_attacheds: Sequence['outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailUsersAttachedResult'],
+                 vector_store_id: _builtins.str):
         """
         :param Sequence['GetDifStacksStackCollectionItemServiceDetailAdditionalDetailAssignedConnectionArgs'] assigned_connections: connections assigned to Golden Gate deployment
         :param _builtins.str cluster_id: OCID of cluster assigned to OMK cluster-namespace.
+        :param Sequence['GetDifStacksStackCollectionItemServiceDetailAdditionalDetailConfigSetArgs'] config_sets: Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
         :param Sequence['GetDifStacksStackCollectionItemServiceDetailAdditionalDetailEndpointDetailArgs'] endpoint_details: details of all endpoints assigned to cluster
+        :param _builtins.str enterprise_ai_private_endpoint_id: OCID of Enterprise AI private endpoint.
+        :param Sequence['GetDifStacksStackCollectionItemServiceDetailAdditionalDetailHelmReleaseArgs'] helm_releases: Helm releases deployed to the OKE cluster.
+        :param _builtins.str kafka_cluster_config_id: OCID of Cluster Config for the Kafka Cluster
+        :param _builtins.str managed_by: Owner of the lifecycle management.
         :param _builtins.str model_id: OCID of model
         :param _builtins.str model_version: version of model
         :param _builtins.str namespace: Kubernetes namespace-name of omk cluster-namespace.
+        :param Sequence['GetDifStacksStackCollectionItemServiceDetailAdditionalDetailNodePoolArgs'] node_pools: OKE node pools created for the cluster.
         :param _builtins.str oci_region: region of cluster
-        :param _builtins.str private_endpoint_id: OCID of model
+        :param _builtins.str private_endpoint_id: The OCID of Private Endpoint when endpointMode=Private.
+        :param _builtins.str project_id: OCID of Enterprise AI project.
+        :param Sequence['GetDifStacksStackCollectionItemServiceDetailAdditionalDetailUsersAttachedArgs'] users_attacheds: Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+        :param _builtins.str vector_store_id: Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
         """
         pulumi.set(__self__, "assigned_connections", assigned_connections)
         pulumi.set(__self__, "cluster_id", cluster_id)
+        pulumi.set(__self__, "config_sets", config_sets)
         pulumi.set(__self__, "endpoint_details", endpoint_details)
+        pulumi.set(__self__, "enterprise_ai_private_endpoint_id", enterprise_ai_private_endpoint_id)
+        pulumi.set(__self__, "helm_releases", helm_releases)
+        pulumi.set(__self__, "kafka_cluster_config_id", kafka_cluster_config_id)
+        pulumi.set(__self__, "managed_by", managed_by)
         pulumi.set(__self__, "model_id", model_id)
         pulumi.set(__self__, "model_version", model_version)
         pulumi.set(__self__, "namespace", namespace)
+        pulumi.set(__self__, "node_pools", node_pools)
         pulumi.set(__self__, "oci_region", oci_region)
         pulumi.set(__self__, "private_endpoint_id", private_endpoint_id)
+        pulumi.set(__self__, "project_id", project_id)
+        pulumi.set(__self__, "users_attacheds", users_attacheds)
+        pulumi.set(__self__, "vector_store_id", vector_store_id)
 
     @_builtins.property
     @pulumi.getter(name="assignedConnections")
@@ -52882,12 +64639,52 @@ class GetDifStacksStackCollectionItemServiceDetailAdditionalDetailResult(dict):
         return pulumi.get(self, "cluster_id")
 
     @_builtins.property
+    @pulumi.getter(name="configSets")
+    def config_sets(self) -> Sequence['outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailConfigSetResult']:
+        """
+        Config Set associated with a provisioned Oracle Cloud Infrastructure Cache Cluster.
+        """
+        return pulumi.get(self, "config_sets")
+
+    @_builtins.property
     @pulumi.getter(name="endpointDetails")
     def endpoint_details(self) -> Sequence['outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailEndpointDetailResult']:
         """
         details of all endpoints assigned to cluster
         """
         return pulumi.get(self, "endpoint_details")
+
+    @_builtins.property
+    @pulumi.getter(name="enterpriseAiPrivateEndpointId")
+    def enterprise_ai_private_endpoint_id(self) -> _builtins.str:
+        """
+        OCID of Enterprise AI private endpoint.
+        """
+        return pulumi.get(self, "enterprise_ai_private_endpoint_id")
+
+    @_builtins.property
+    @pulumi.getter(name="helmReleases")
+    def helm_releases(self) -> Sequence['outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailHelmReleaseResult']:
+        """
+        Helm releases deployed to the OKE cluster.
+        """
+        return pulumi.get(self, "helm_releases")
+
+    @_builtins.property
+    @pulumi.getter(name="kafkaClusterConfigId")
+    def kafka_cluster_config_id(self) -> _builtins.str:
+        """
+        OCID of Cluster Config for the Kafka Cluster
+        """
+        return pulumi.get(self, "kafka_cluster_config_id")
+
+    @_builtins.property
+    @pulumi.getter(name="managedBy")
+    def managed_by(self) -> _builtins.str:
+        """
+        Owner of the lifecycle management.
+        """
+        return pulumi.get(self, "managed_by")
 
     @_builtins.property
     @pulumi.getter(name="modelId")
@@ -52914,6 +64711,14 @@ class GetDifStacksStackCollectionItemServiceDetailAdditionalDetailResult(dict):
         return pulumi.get(self, "namespace")
 
     @_builtins.property
+    @pulumi.getter(name="nodePools")
+    def node_pools(self) -> Sequence['outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailNodePoolResult']:
+        """
+        OKE node pools created for the cluster.
+        """
+        return pulumi.get(self, "node_pools")
+
+    @_builtins.property
     @pulumi.getter(name="ociRegion")
     def oci_region(self) -> _builtins.str:
         """
@@ -52925,9 +64730,33 @@ class GetDifStacksStackCollectionItemServiceDetailAdditionalDetailResult(dict):
     @pulumi.getter(name="privateEndpointId")
     def private_endpoint_id(self) -> _builtins.str:
         """
-        OCID of model
+        The OCID of Private Endpoint when endpointMode=Private.
         """
         return pulumi.get(self, "private_endpoint_id")
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> _builtins.str:
+        """
+        OCID of Enterprise AI project.
+        """
+        return pulumi.get(self, "project_id")
+
+    @_builtins.property
+    @pulumi.getter(name="usersAttacheds")
+    def users_attacheds(self) -> Sequence['outputs.GetDifStacksStackCollectionItemServiceDetailAdditionalDetailUsersAttachedResult']:
+        """
+        Oracle Cloud Infrastructure Cache Users attached to the Cache Cluster.
+        """
+        return pulumi.get(self, "users_attacheds")
+
+    @_builtins.property
+    @pulumi.getter(name="vectorStoreId")
+    def vector_store_id(self) -> _builtins.str:
+        """
+        Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+        """
+        return pulumi.get(self, "vector_store_id")
 
 
 @pulumi.output_type
@@ -52971,6 +64800,35 @@ class GetDifStacksStackCollectionItemServiceDetailAdditionalDetailAssignedConnec
 
 
 @pulumi.output_type
+class GetDifStacksStackCollectionItemServiceDetailAdditionalDetailConfigSetResult(dict):
+    def __init__(__self__, *,
+                 managed_by: _builtins.str,
+                 oci_cache_config_set_id: _builtins.str):
+        """
+        :param _builtins.str managed_by: Owner of the lifecycle management.
+        :param _builtins.str oci_cache_config_set_id: OCID of the associated Oracle Cloud Infrastructure Cache Config Set.
+        """
+        pulumi.set(__self__, "managed_by", managed_by)
+        pulumi.set(__self__, "oci_cache_config_set_id", oci_cache_config_set_id)
+
+    @_builtins.property
+    @pulumi.getter(name="managedBy")
+    def managed_by(self) -> _builtins.str:
+        """
+        Owner of the lifecycle management.
+        """
+        return pulumi.get(self, "managed_by")
+
+    @_builtins.property
+    @pulumi.getter(name="ociCacheConfigSetId")
+    def oci_cache_config_set_id(self) -> _builtins.str:
+        """
+        OCID of the associated Oracle Cloud Infrastructure Cache Config Set.
+        """
+        return pulumi.get(self, "oci_cache_config_set_id")
+
+
+@pulumi.output_type
 class GetDifStacksStackCollectionItemServiceDetailAdditionalDetailEndpointDetailResult(dict):
     def __init__(__self__, *,
                  endpoint_id: _builtins.str,
@@ -52997,6 +64855,104 @@ class GetDifStacksStackCollectionItemServiceDetailAdditionalDetailEndpointDetail
         Identifier for each endpoint.
         """
         return pulumi.get(self, "endpoint_name")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemServiceDetailAdditionalDetailHelmReleaseResult(dict):
+    def __init__(__self__, *,
+                 helm_chart_version: _builtins.str,
+                 release_name: _builtins.str):
+        """
+        :param _builtins.str helm_chart_version: Version of the deployed Helm chart.
+        :param _builtins.str release_name: Name of the Helm release.
+        """
+        pulumi.set(__self__, "helm_chart_version", helm_chart_version)
+        pulumi.set(__self__, "release_name", release_name)
+
+    @_builtins.property
+    @pulumi.getter(name="helmChartVersion")
+    def helm_chart_version(self) -> _builtins.str:
+        """
+        Version of the deployed Helm chart.
+        """
+        return pulumi.get(self, "helm_chart_version")
+
+    @_builtins.property
+    @pulumi.getter(name="releaseName")
+    def release_name(self) -> _builtins.str:
+        """
+        Name of the Helm release.
+        """
+        return pulumi.get(self, "release_name")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemServiceDetailAdditionalDetailNodePoolResult(dict):
+    def __init__(__self__, *,
+                 node_pool_id: _builtins.str,
+                 node_pool_name: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str node_pool_id: OCID of the OKE node pool.
+        :param _builtins.str node_pool_name: Name of the OKE node pool.
+        :param _builtins.str type: Type of the environment variable.
+        """
+        pulumi.set(__self__, "node_pool_id", node_pool_id)
+        pulumi.set(__self__, "node_pool_name", node_pool_name)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="nodePoolId")
+    def node_pool_id(self) -> _builtins.str:
+        """
+        OCID of the OKE node pool.
+        """
+        return pulumi.get(self, "node_pool_id")
+
+    @_builtins.property
+    @pulumi.getter(name="nodePoolName")
+    def node_pool_name(self) -> _builtins.str:
+        """
+        Name of the OKE node pool.
+        """
+        return pulumi.get(self, "node_pool_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Type of the environment variable.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetDifStacksStackCollectionItemServiceDetailAdditionalDetailUsersAttachedResult(dict):
+    def __init__(__self__, *,
+                 instance_id: _builtins.str,
+                 oci_cache_user_id: _builtins.str):
+        """
+        :param _builtins.str instance_id: Logical identifier of the PostgreSql DB System within the stack.
+        :param _builtins.str oci_cache_user_id: OCID of the attached Oracle Cloud Infrastructure Cache User.
+        """
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "oci_cache_user_id", oci_cache_user_id)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Logical identifier of the PostgreSql DB System within the stack.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ociCacheUserId")
+    def oci_cache_user_id(self) -> _builtins.str:
+        """
+        OCID of the attached Oracle Cloud Infrastructure Cache User.
+        """
+        return pulumi.get(self, "oci_cache_user_id")
 
 
 @pulumi.output_type

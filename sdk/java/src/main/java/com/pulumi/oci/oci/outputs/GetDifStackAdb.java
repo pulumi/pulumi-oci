@@ -6,6 +6,7 @@ package com.pulumi.oci.oci.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import com.pulumi.oci.oci.outputs.GetDifStackAdbDbCredential;
+import com.pulumi.oci.oci.outputs.GetDifStackAdbExternalDataLake;
 import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
@@ -15,7 +16,7 @@ import java.util.Objects;
 @CustomType
 public final class GetDifStackAdb {
     /**
-     * @return The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for admin password.
+     * @return The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
      * 
      */
     private String adminPasswordId;
@@ -27,7 +28,7 @@ public final class GetDifStackAdb {
     private Integer dataStorageSizeInTbs;
     private List<GetDifStackAdbDbCredential> dbCredentials;
     /**
-     * @return A valid Oracle Database version for Autonomous Database.
+     * @return PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
      * 
      */
     private String dbVersion;
@@ -42,7 +43,12 @@ public final class GetDifStackAdb {
      */
     private Integer ecpu;
     /**
-     * @return ID for the service instance.
+     * @return Details of the bring your own object-storage bucket.
+     * 
+     */
+    private List<GetDifStackAdbExternalDataLake> externalDataLakes;
+    /**
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     private String instanceId;
@@ -57,7 +63,7 @@ public final class GetDifStackAdb {
      */
     private Boolean isPublic;
     /**
-     * @return The OCID of the subnet of the GGCS deployment&#39;s private endpoint.
+     * @return OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
      * 
      */
     private String subnetId;
@@ -69,7 +75,7 @@ public final class GetDifStackAdb {
 
     private GetDifStackAdb() {}
     /**
-     * @return The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for admin password.
+     * @return The Oracle Cloud Infrastructure vault secret [/Content/General/Concepts/identifiers.htm]OCID for Lakehouse ADMIN user password.
      * 
      */
     public String adminPasswordId() {
@@ -89,7 +95,7 @@ public final class GetDifStackAdb {
         return this.dbCredentials;
     }
     /**
-     * @return A valid Oracle Database version for Autonomous Database.
+     * @return PostgreSql version supported by Oracle Cloud Infrastructure in the selected region.
      * 
      */
     public String dbVersion() {
@@ -110,7 +116,14 @@ public final class GetDifStackAdb {
         return this.ecpu;
     }
     /**
-     * @return ID for the service instance.
+     * @return Details of the bring your own object-storage bucket.
+     * 
+     */
+    public List<GetDifStackAdbExternalDataLake> externalDataLakes() {
+        return this.externalDataLakes;
+    }
+    /**
+     * @return Logical identifier of the PostgreSql DB System within the stack.
      * 
      */
     public String instanceId() {
@@ -131,7 +144,7 @@ public final class GetDifStackAdb {
         return this.isPublic;
     }
     /**
-     * @return The OCID of the subnet of the GGCS deployment&#39;s private endpoint.
+     * @return OCID of the private subnet in which the DB System is created. The subnet must not have IPv6 enabled.
      * 
      */
     public String subnetId() {
@@ -161,6 +174,7 @@ public final class GetDifStackAdb {
         private String dbVersion;
         private String dbWorkload;
         private Integer ecpu;
+        private List<GetDifStackAdbExternalDataLake> externalDataLakes;
         private String instanceId;
         private Boolean isMtlsConnectionRequired;
         private Boolean isPublic;
@@ -176,6 +190,7 @@ public final class GetDifStackAdb {
     	      this.dbVersion = defaults.dbVersion;
     	      this.dbWorkload = defaults.dbWorkload;
     	      this.ecpu = defaults.ecpu;
+    	      this.externalDataLakes = defaults.externalDataLakes;
     	      this.instanceId = defaults.instanceId;
     	      this.isMtlsConnectionRequired = defaults.isMtlsConnectionRequired;
     	      this.isPublic = defaults.isPublic;
@@ -243,6 +258,17 @@ public final class GetDifStackAdb {
             return this;
         }
         @CustomType.Setter
+        public Builder externalDataLakes(List<GetDifStackAdbExternalDataLake> externalDataLakes) {
+            if (externalDataLakes == null) {
+              throw new MissingRequiredPropertyException("GetDifStackAdb", "externalDataLakes");
+            }
+            this.externalDataLakes = externalDataLakes;
+            return this;
+        }
+        public Builder externalDataLakes(GetDifStackAdbExternalDataLake... externalDataLakes) {
+            return externalDataLakes(List.of(externalDataLakes));
+        }
+        @CustomType.Setter
         public Builder instanceId(String instanceId) {
             if (instanceId == null) {
               throw new MissingRequiredPropertyException("GetDifStackAdb", "instanceId");
@@ -291,6 +317,7 @@ public final class GetDifStackAdb {
             _resultValue.dbVersion = dbVersion;
             _resultValue.dbWorkload = dbWorkload;
             _resultValue.ecpu = ecpu;
+            _resultValue.externalDataLakes = externalDataLakes;
             _resultValue.instanceId = instanceId;
             _resultValue.isMtlsConnectionRequired = isMtlsConnectionRequired;
             _resultValue.isPublic = isPublic;

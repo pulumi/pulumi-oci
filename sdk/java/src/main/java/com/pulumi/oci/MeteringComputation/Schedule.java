@@ -9,6 +9,7 @@ import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import com.pulumi.oci.MeteringComputation.ScheduleArgs;
 import com.pulumi.oci.MeteringComputation.inputs.ScheduleState;
+import com.pulumi.oci.MeteringComputation.outputs.ScheduleOutputOptions;
 import com.pulumi.oci.MeteringComputation.outputs.ScheduleQueryProperties;
 import com.pulumi.oci.MeteringComputation.outputs.ScheduleResultLocation;
 import com.pulumi.oci.Utilities;
@@ -26,6 +27,12 @@ import javax.annotation.Nullable;
  * 
  * ## Example Usage
  * 
+ * ### Cost Analysis with an inline query
+ * 
+ * This example uses `queryProperties`. To use a saved Cost Analysis report instead,
+ * replace the entire `queryProperties` block with `savedReportId = var.saved_report_id`;
+ * do not specify both. Cost Analysis schedules must not specify `invoiceId`.
+ * 
  * <pre>
  * {@code
  * package generated_program;
@@ -35,10 +42,11 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.oci.MeteringComputation.Schedule;
  * import com.pulumi.oci.MeteringComputation.ScheduleArgs;
- * import com.pulumi.oci.MeteringComputation.inputs.ScheduleResultLocationArgs;
  * import com.pulumi.oci.MeteringComputation.inputs.ScheduleQueryPropertiesArgs;
  * import com.pulumi.oci.MeteringComputation.inputs.ScheduleQueryPropertiesDateRangeArgs;
- * import com.pulumi.oci.MeteringComputation.inputs.ScheduleQueryPropertiesGroupByTagArgs;
+ * import com.pulumi.oci.MeteringComputation.inputs.ScheduleResultLocationArgs;
+ * import com.pulumi.oci.MeteringComputation.inputs.ScheduleOutputOptionsArgs;
+ * import com.pulumi.oci.MeteringComputation.inputs.ScheduleOutputOptionsCsvArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -55,38 +63,80 @@ import javax.annotation.Nullable;
  *         var testSchedule = new Schedule("testSchedule", ScheduleArgs.builder()
  *             .compartmentId(compartmentId)
  *             .name(scheduleName)
+ *             .reportType("COST_ANALYSIS")
+ *             .scheduleRecurrences("DAILY")
+ *             .timeScheduled(scheduleTimeScheduled)
+ *             .outputFileFormat("CSV")
+ *             .queryProperties(ScheduleQueryPropertiesArgs.builder()
+ *                 .granularity("DAILY")
+ *                 .dateRange(ScheduleQueryPropertiesDateRangeArgs.builder()
+ *                     .dateRangeType("DYNAMIC")
+ *                     .dynamicDateRangeType("LAST_7_DAYS")
+ *                     .build())
+ *                 .build())
  *             .resultLocation(ScheduleResultLocationArgs.builder()
  *                 .bucket(scheduleResultLocationBucket)
- *                 .locationType(scheduleResultLocationLocationType)
+ *                 .locationType("OBJECT_STORAGE")
  *                 .namespace(scheduleResultLocationNamespace)
  *                 .region(scheduleResultLocationRegion)
  *                 .build())
- *             .scheduleRecurrences(scheduleScheduleRecurrences)
- *             .timeScheduled(scheduleTimeScheduled)
- *             .definedTags(Map.of("foo-namespace.bar-key", "value"))
- *             .description(scheduleDescription)
- *             .freeformTags(Map.of("bar-key", "value"))
- *             .outputFileFormat(scheduleOutputFileFormat)
- *             .queryProperties(ScheduleQueryPropertiesArgs.builder()
- *                 .dateRange(ScheduleQueryPropertiesDateRangeArgs.builder()
- *                     .dateRangeType(scheduleQueryPropertiesDateRangeDateRangeType)
- *                     .dynamicDateRangeType(scheduleQueryPropertiesDateRangeDynamicDateRangeType)
- *                     .timeUsageEnded(scheduleQueryPropertiesDateRangeTimeUsageEnded)
- *                     .timeUsageStarted(scheduleQueryPropertiesDateRangeTimeUsageStarted)
+ *             .outputOptions(ScheduleOutputOptionsArgs.builder()
+ *                 .csv(ScheduleOutputOptionsCsvArgs.builder()
+ *                     .shouldSplitFiles(true)
+ *                     .rowCount(1000)
  *                     .build())
- *                 .granularity(scheduleQueryPropertiesGranularity)
- *                 .compartmentDepth(scheduleQueryPropertiesCompartmentDepth)
- *                 .filter(scheduleQueryPropertiesFilter)
- *                 .groupBies(scheduleQueryPropertiesGroupBy)
- *                 .groupByTags(ScheduleQueryPropertiesGroupByTagArgs.builder()
- *                     .key(scheduleQueryPropertiesGroupByTagKey)
- *                     .namespace(scheduleQueryPropertiesGroupByTagNamespace)
- *                     .value(scheduleQueryPropertiesGroupByTagValue)
- *                     .build())
- *                 .isAggregateByTime(scheduleQueryPropertiesIsAggregateByTime)
- *                 .queryType(scheduleQueryPropertiesQueryType)
  *                 .build())
- *             .savedReportId(testReport.get("id"))
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### One-time invoice reconciliation
+ * 
+ * Set `var.invoice_id` to the billing invoice OCID. Invoice reconciliation schedules
+ * must not specify `queryProperties` or `savedReportId`. For a recurring invoice
+ * schedule, change `scheduleRecurrences` to `&#34;EVERY_INVOICE&#34;` and omit `invoiceId`.
+ * Supply `timeScheduled` as an RFC 3339 timestamp in both examples.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.oci.MeteringComputation.Schedule;
+ * import com.pulumi.oci.MeteringComputation.ScheduleArgs;
+ * import com.pulumi.oci.MeteringComputation.inputs.ScheduleResultLocationArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var invoiceReconciliation = new Schedule("invoiceReconciliation", ScheduleArgs.builder()
+ *             .compartmentId(compartmentId)
+ *             .name(invoiceScheduleName)
+ *             .reportType("INVOICE_RECONCILIATION")
+ *             .scheduleRecurrences("ONETIME")
+ *             .invoiceId(invoiceId)
+ *             .timeScheduled(scheduleTimeScheduled)
+ *             .outputFileFormat("PARQUET")
+ *             .resultLocation(ScheduleResultLocationArgs.builder()
+ *                 .bucket(scheduleResultLocationBucket)
+ *                 .locationType("OBJECT_STORAGE")
+ *                 .namespace(scheduleResultLocationNamespace)
+ *                 .region(scheduleResultLocationRegion)
+ *                 .build())
  *             .build());
  * 
  *     }
@@ -162,6 +212,20 @@ public class Schedule extends com.pulumi.resources.CustomResource {
         return this.freeformTags;
     }
     /**
+     * The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+     * 
+     */
+    @Export(name="invoiceId", refs={String.class}, tree="[0]")
+    private Output<String> invoiceId;
+
+    /**
+     * @return The OCID of the billing invoice for which to generate the reconciliation report. Required when reportType is INVOICE_RECONCILIATION and scheduleRecurrences is ONETIME. Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+     * 
+     */
+    public Output<String> invoiceId() {
+        return this.invoiceId;
+    }
+    /**
      * The unique name of the user-created schedule.
      * 
      */
@@ -190,6 +254,20 @@ public class Schedule extends com.pulumi.resources.CustomResource {
         return this.outputFileFormat;
     }
     /**
+     * (Updatable) Optional output settings, scoped to the selected output file format.
+     * 
+     */
+    @Export(name="outputOptions", refs={ScheduleOutputOptions.class}, tree="[0]")
+    private Output<ScheduleOutputOptions> outputOptions;
+
+    /**
+     * @return (Updatable) Optional output settings, scoped to the selected output file format.
+     * 
+     */
+    public Output<ScheduleOutputOptions> outputOptions() {
+        return this.outputOptions;
+    }
+    /**
      * The query properties.
      * 
      */
@@ -204,42 +282,56 @@ public class Schedule extends com.pulumi.resources.CustomResource {
         return this.queryProperties;
     }
     /**
-     * (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+     * (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+     * 
+     */
+    @Export(name="reportType", refs={String.class}, tree="[0]")
+    private Output<String> reportType;
+
+    /**
+     * @return (Updatable) The scheduled report type. Defaults to COST_ANALYSIS when omitted. COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences and must not specify invoiceId. INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences. For INVOICE_RECONCILIATION, invoiceId is required for ONETIME and must not be specified for EVERY_INVOICE. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. For INVOICE_RECONCILIATION, queryProperties and savedReportId must not be specified. Requests containing either property are rejected.
+     * 
+     */
+    public Output<String> reportType() {
+        return this.reportType;
+    }
+    /**
+     * (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
      * 
      */
     @Export(name="resultLocation", refs={ScheduleResultLocation.class}, tree="[0]")
     private Output<ScheduleResultLocation> resultLocation;
 
     /**
-     * @return (Updatable) The location where usage or cost CSVs will be uploaded defined by `locationType`, which corresponds with type-specific characteristics.
+     * @return (Updatable) The destination where generated report files are uploaded. The destination type is specified by locationType. The report file format is specified by outputFileFormat.
      * 
      */
     public Output<ScheduleResultLocation> resultLocation() {
         return this.resultLocation;
     }
     /**
-     * The saved report ID which can also be used to generate a query.
+     * The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
      * 
      */
     @Export(name="savedReportId", refs={String.class}, tree="[0]")
     private Output<String> savedReportId;
 
     /**
-     * @return The saved report ID which can also be used to generate a query.
+     * @return The identifier of the saved Cost Analysis report used by this schedule. For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties. Must not be specified for INVOICE_RECONCILIATION.
      * 
      */
     public Output<String> savedReportId() {
         return this.savedReportId;
     }
     /**
-     * Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+     * Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
      * 
      */
     @Export(name="scheduleRecurrences", refs={String.class}, tree="[0]")
     private Output<String> scheduleRecurrences;
 
     /**
-     * @return Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+     * @return Specifies the frequency according to when the schedule will be run, in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10). Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
      * 
      */
     public Output<String> scheduleRecurrences() {
@@ -300,6 +392,20 @@ public class Schedule extends com.pulumi.resources.CustomResource {
      */
     public Output<String> timeNextRun() {
         return this.timeNextRun;
+    }
+    /**
+     * (Updatable) The date and time after which no new scheduled runs are created.
+     * 
+     */
+    @Export(name="timeScheduleEnded", refs={String.class}, tree="[0]")
+    private Output<String> timeScheduleEnded;
+
+    /**
+     * @return (Updatable) The date and time after which no new scheduled runs are created.
+     * 
+     */
+    public Output<String> timeScheduleEnded() {
+        return this.timeScheduleEnded;
     }
     /**
      * The date and time of the first time job execution.

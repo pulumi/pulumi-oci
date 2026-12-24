@@ -8,30 +8,6 @@ import com.pulumi.core.TypeShape;
 import com.pulumi.deployment.Deployment;
 import com.pulumi.deployment.InvokeOptions;
 import com.pulumi.deployment.InvokeOutputOptions;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalNamespaceOccOverviewsArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalNamespaceOccOverviewsPlainArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccAvailabilityCatalogsArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccAvailabilityCatalogsPlainArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccHandoverResourceBlockDetailsArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccHandoverResourceBlockDetailsPlainArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccHandoverResourceBlocksArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccHandoverResourceBlocksPlainArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogPlainArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogResourcesArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogResourcesPlainArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogsArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogsPlainArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalDeliveriesArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalDeliveriesPlainArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalDeliveryArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalDeliveryPlainArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalItemsArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalItemsPlainArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalPlainArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalsArgs;
-import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalsPlainArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetNamespaceOccOverviewsArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetNamespaceOccOverviewsPlainArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetOccAvailabilityCatalogArgs;
@@ -54,30 +30,40 @@ import com.pulumi.oci.CapacityManagement.inputs.GetOccHandoverResourceBlockDetai
 import com.pulumi.oci.CapacityManagement.inputs.GetOccHandoverResourceBlockDetailsPlainArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetOccHandoverResourceBlocksArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetOccHandoverResourceBlocksPlainArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestPlainArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestsArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestsPlainArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmCustomerGroupConfigArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmCustomerGroupConfigPlainArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalCatalogResourcesArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalCatalogResourcesPlainArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveriesArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveriesPlainArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentPlainArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentsArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentsPlainArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryHoldingAvailabilitiesArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryHoldingAvailabilitiesPlainArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryResourcesArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryResourcesPlainArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentPlainArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentsArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentsPlainArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemPlainArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemsArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemsPlainArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalNotificationConfArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalNotificationConfPlainArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalNotificationConfsArgs;
+import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalNotificationConfsPlainArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalPlainArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalsArgs;
 import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalsPlainArgs;
-import com.pulumi.oci.CapacityManagement.outputs.GetInternalNamespaceOccOverviewsResult;
-import com.pulumi.oci.CapacityManagement.outputs.GetInternalOccAvailabilityCatalogsResult;
-import com.pulumi.oci.CapacityManagement.outputs.GetInternalOccHandoverResourceBlockDetailsResult;
-import com.pulumi.oci.CapacityManagement.outputs.GetInternalOccHandoverResourceBlocksResult;
-import com.pulumi.oci.CapacityManagement.outputs.GetInternalOccmDemandSignalCatalogResourcesResult;
-import com.pulumi.oci.CapacityManagement.outputs.GetInternalOccmDemandSignalCatalogResult;
-import com.pulumi.oci.CapacityManagement.outputs.GetInternalOccmDemandSignalCatalogsResult;
-import com.pulumi.oci.CapacityManagement.outputs.GetInternalOccmDemandSignalDeliveriesResult;
-import com.pulumi.oci.CapacityManagement.outputs.GetInternalOccmDemandSignalDeliveryResult;
-import com.pulumi.oci.CapacityManagement.outputs.GetInternalOccmDemandSignalItemsResult;
-import com.pulumi.oci.CapacityManagement.outputs.GetInternalOccmDemandSignalResult;
-import com.pulumi.oci.CapacityManagement.outputs.GetInternalOccmDemandSignalsResult;
 import com.pulumi.oci.CapacityManagement.outputs.GetNamespaceOccOverviewsResult;
 import com.pulumi.oci.CapacityManagement.outputs.GetOccAvailabilityCatalogContentResult;
 import com.pulumi.oci.CapacityManagement.outputs.GetOccAvailabilityCatalogOccAvailabilitiesResult;
@@ -89,2706 +75,27 @@ import com.pulumi.oci.CapacityManagement.outputs.GetOccCustomerGroupResult;
 import com.pulumi.oci.CapacityManagement.outputs.GetOccCustomerGroupsResult;
 import com.pulumi.oci.CapacityManagement.outputs.GetOccHandoverResourceBlockDetailsResult;
 import com.pulumi.oci.CapacityManagement.outputs.GetOccHandoverResourceBlocksResult;
+import com.pulumi.oci.CapacityManagement.outputs.GetOccmCapacityMoveRequestResult;
+import com.pulumi.oci.CapacityManagement.outputs.GetOccmCapacityMoveRequestsResult;
+import com.pulumi.oci.CapacityManagement.outputs.GetOccmCustomerGroupConfigResult;
 import com.pulumi.oci.CapacityManagement.outputs.GetOccmDemandSignalCatalogResourcesResult;
 import com.pulumi.oci.CapacityManagement.outputs.GetOccmDemandSignalDeliveriesResult;
+import com.pulumi.oci.CapacityManagement.outputs.GetOccmDemandSignalDeliveryFulfillmentResult;
+import com.pulumi.oci.CapacityManagement.outputs.GetOccmDemandSignalDeliveryFulfillmentsResult;
+import com.pulumi.oci.CapacityManagement.outputs.GetOccmDemandSignalDeliveryHoldingAvailabilitiesResult;
+import com.pulumi.oci.CapacityManagement.outputs.GetOccmDemandSignalDeliveryResourcesResult;
+import com.pulumi.oci.CapacityManagement.outputs.GetOccmDemandSignalItemFulfillmentResult;
+import com.pulumi.oci.CapacityManagement.outputs.GetOccmDemandSignalItemFulfillmentsResult;
 import com.pulumi.oci.CapacityManagement.outputs.GetOccmDemandSignalItemResult;
 import com.pulumi.oci.CapacityManagement.outputs.GetOccmDemandSignalItemsResult;
+import com.pulumi.oci.CapacityManagement.outputs.GetOccmDemandSignalNotificationConfResult;
+import com.pulumi.oci.CapacityManagement.outputs.GetOccmDemandSignalNotificationConfsResult;
 import com.pulumi.oci.CapacityManagement.outputs.GetOccmDemandSignalResult;
 import com.pulumi.oci.CapacityManagement.outputs.GetOccmDemandSignalsResult;
 import com.pulumi.oci.Utilities;
 import java.util.concurrent.CompletableFuture;
 
 public final class CapacityManagementFunctions {
-    /**
-     * This data source provides the list of Internal Namespace Occ Overviews in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * Lists an overview of all resources in that namespace in a given time interval.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalNamespaceOccOverviewsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalNamespaceOccOverviews = CapacityManagementFunctions.getInternalNamespaceOccOverviews(GetInternalNamespaceOccOverviewsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .namespace(internalNamespaceOccOverviewNamespace)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .from(internalNamespaceOccOverviewFrom)
-     *             .to(internalNamespaceOccOverviewTo)
-     *             .workloadType(internalNamespaceOccOverviewWorkloadType)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalNamespaceOccOverviewsResult> getInternalNamespaceOccOverviews(GetInternalNamespaceOccOverviewsArgs args) {
-        return getInternalNamespaceOccOverviews(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Namespace Occ Overviews in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * Lists an overview of all resources in that namespace in a given time interval.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalNamespaceOccOverviewsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalNamespaceOccOverviews = CapacityManagementFunctions.getInternalNamespaceOccOverviews(GetInternalNamespaceOccOverviewsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .namespace(internalNamespaceOccOverviewNamespace)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .from(internalNamespaceOccOverviewFrom)
-     *             .to(internalNamespaceOccOverviewTo)
-     *             .workloadType(internalNamespaceOccOverviewWorkloadType)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalNamespaceOccOverviewsResult> getInternalNamespaceOccOverviewsPlain(GetInternalNamespaceOccOverviewsPlainArgs args) {
-        return getInternalNamespaceOccOverviewsPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Namespace Occ Overviews in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * Lists an overview of all resources in that namespace in a given time interval.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalNamespaceOccOverviewsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalNamespaceOccOverviews = CapacityManagementFunctions.getInternalNamespaceOccOverviews(GetInternalNamespaceOccOverviewsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .namespace(internalNamespaceOccOverviewNamespace)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .from(internalNamespaceOccOverviewFrom)
-     *             .to(internalNamespaceOccOverviewTo)
-     *             .workloadType(internalNamespaceOccOverviewWorkloadType)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalNamespaceOccOverviewsResult> getInternalNamespaceOccOverviews(GetInternalNamespaceOccOverviewsArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalNamespaceOccOverviews:getInternalNamespaceOccOverviews", TypeShape.of(GetInternalNamespaceOccOverviewsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Namespace Occ Overviews in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * Lists an overview of all resources in that namespace in a given time interval.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalNamespaceOccOverviewsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalNamespaceOccOverviews = CapacityManagementFunctions.getInternalNamespaceOccOverviews(GetInternalNamespaceOccOverviewsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .namespace(internalNamespaceOccOverviewNamespace)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .from(internalNamespaceOccOverviewFrom)
-     *             .to(internalNamespaceOccOverviewTo)
-     *             .workloadType(internalNamespaceOccOverviewWorkloadType)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalNamespaceOccOverviewsResult> getInternalNamespaceOccOverviews(GetInternalNamespaceOccOverviewsArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalNamespaceOccOverviews:getInternalNamespaceOccOverviews", TypeShape.of(GetInternalNamespaceOccOverviewsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Namespace Occ Overviews in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * Lists an overview of all resources in that namespace in a given time interval.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalNamespaceOccOverviewsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalNamespaceOccOverviews = CapacityManagementFunctions.getInternalNamespaceOccOverviews(GetInternalNamespaceOccOverviewsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .namespace(internalNamespaceOccOverviewNamespace)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .from(internalNamespaceOccOverviewFrom)
-     *             .to(internalNamespaceOccOverviewTo)
-     *             .workloadType(internalNamespaceOccOverviewWorkloadType)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalNamespaceOccOverviewsResult> getInternalNamespaceOccOverviewsPlain(GetInternalNamespaceOccOverviewsPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getInternalNamespaceOccOverviews:getInternalNamespaceOccOverviews", TypeShape.of(GetInternalNamespaceOccOverviewsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occ Availability Catalogs in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * An internal api to list availability catalogs.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccAvailabilityCatalogsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccAvailabilityCatalogs = CapacityManagementFunctions.getInternalOccAvailabilityCatalogs(GetInternalOccAvailabilityCatalogsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .catalogState(internalOccAvailabilityCatalogCatalogState)
-     *             .displayName(internalOccAvailabilityCatalogDisplayName)
-     *             .id(internalOccAvailabilityCatalogId)
-     *             .namespace(internalOccAvailabilityCatalogNamespace)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccAvailabilityCatalogsResult> getInternalOccAvailabilityCatalogs(GetInternalOccAvailabilityCatalogsArgs args) {
-        return getInternalOccAvailabilityCatalogs(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occ Availability Catalogs in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * An internal api to list availability catalogs.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccAvailabilityCatalogsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccAvailabilityCatalogs = CapacityManagementFunctions.getInternalOccAvailabilityCatalogs(GetInternalOccAvailabilityCatalogsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .catalogState(internalOccAvailabilityCatalogCatalogState)
-     *             .displayName(internalOccAvailabilityCatalogDisplayName)
-     *             .id(internalOccAvailabilityCatalogId)
-     *             .namespace(internalOccAvailabilityCatalogNamespace)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccAvailabilityCatalogsResult> getInternalOccAvailabilityCatalogsPlain(GetInternalOccAvailabilityCatalogsPlainArgs args) {
-        return getInternalOccAvailabilityCatalogsPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occ Availability Catalogs in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * An internal api to list availability catalogs.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccAvailabilityCatalogsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccAvailabilityCatalogs = CapacityManagementFunctions.getInternalOccAvailabilityCatalogs(GetInternalOccAvailabilityCatalogsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .catalogState(internalOccAvailabilityCatalogCatalogState)
-     *             .displayName(internalOccAvailabilityCatalogDisplayName)
-     *             .id(internalOccAvailabilityCatalogId)
-     *             .namespace(internalOccAvailabilityCatalogNamespace)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccAvailabilityCatalogsResult> getInternalOccAvailabilityCatalogs(GetInternalOccAvailabilityCatalogsArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccAvailabilityCatalogs:getInternalOccAvailabilityCatalogs", TypeShape.of(GetInternalOccAvailabilityCatalogsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occ Availability Catalogs in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * An internal api to list availability catalogs.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccAvailabilityCatalogsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccAvailabilityCatalogs = CapacityManagementFunctions.getInternalOccAvailabilityCatalogs(GetInternalOccAvailabilityCatalogsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .catalogState(internalOccAvailabilityCatalogCatalogState)
-     *             .displayName(internalOccAvailabilityCatalogDisplayName)
-     *             .id(internalOccAvailabilityCatalogId)
-     *             .namespace(internalOccAvailabilityCatalogNamespace)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccAvailabilityCatalogsResult> getInternalOccAvailabilityCatalogs(GetInternalOccAvailabilityCatalogsArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccAvailabilityCatalogs:getInternalOccAvailabilityCatalogs", TypeShape.of(GetInternalOccAvailabilityCatalogsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occ Availability Catalogs in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * An internal api to list availability catalogs.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccAvailabilityCatalogsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccAvailabilityCatalogs = CapacityManagementFunctions.getInternalOccAvailabilityCatalogs(GetInternalOccAvailabilityCatalogsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .catalogState(internalOccAvailabilityCatalogCatalogState)
-     *             .displayName(internalOccAvailabilityCatalogDisplayName)
-     *             .id(internalOccAvailabilityCatalogId)
-     *             .namespace(internalOccAvailabilityCatalogNamespace)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccAvailabilityCatalogsResult> getInternalOccAvailabilityCatalogsPlain(GetInternalOccAvailabilityCatalogsPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getInternalOccAvailabilityCatalogs:getInternalOccAvailabilityCatalogs", TypeShape.of(GetInternalOccAvailabilityCatalogsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occ Handover Resource Block Details in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * List details about a given occHandoverResourceBlock.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccHandoverResourceBlockDetailsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccHandoverResourceBlockDetails = CapacityManagementFunctions.getInternalOccHandoverResourceBlockDetails(GetInternalOccHandoverResourceBlockDetailsArgs.builder()
-     *             .occHandoverResourceBlockId(testOccHandoverResourceBlock.get("id"))
-     *             .hostId(testHost.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccHandoverResourceBlockDetailsResult> getInternalOccHandoverResourceBlockDetails(GetInternalOccHandoverResourceBlockDetailsArgs args) {
-        return getInternalOccHandoverResourceBlockDetails(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occ Handover Resource Block Details in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * List details about a given occHandoverResourceBlock.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccHandoverResourceBlockDetailsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccHandoverResourceBlockDetails = CapacityManagementFunctions.getInternalOccHandoverResourceBlockDetails(GetInternalOccHandoverResourceBlockDetailsArgs.builder()
-     *             .occHandoverResourceBlockId(testOccHandoverResourceBlock.get("id"))
-     *             .hostId(testHost.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccHandoverResourceBlockDetailsResult> getInternalOccHandoverResourceBlockDetailsPlain(GetInternalOccHandoverResourceBlockDetailsPlainArgs args) {
-        return getInternalOccHandoverResourceBlockDetailsPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occ Handover Resource Block Details in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * List details about a given occHandoverResourceBlock.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccHandoverResourceBlockDetailsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccHandoverResourceBlockDetails = CapacityManagementFunctions.getInternalOccHandoverResourceBlockDetails(GetInternalOccHandoverResourceBlockDetailsArgs.builder()
-     *             .occHandoverResourceBlockId(testOccHandoverResourceBlock.get("id"))
-     *             .hostId(testHost.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccHandoverResourceBlockDetailsResult> getInternalOccHandoverResourceBlockDetails(GetInternalOccHandoverResourceBlockDetailsArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccHandoverResourceBlockDetails:getInternalOccHandoverResourceBlockDetails", TypeShape.of(GetInternalOccHandoverResourceBlockDetailsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occ Handover Resource Block Details in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * List details about a given occHandoverResourceBlock.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccHandoverResourceBlockDetailsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccHandoverResourceBlockDetails = CapacityManagementFunctions.getInternalOccHandoverResourceBlockDetails(GetInternalOccHandoverResourceBlockDetailsArgs.builder()
-     *             .occHandoverResourceBlockId(testOccHandoverResourceBlock.get("id"))
-     *             .hostId(testHost.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccHandoverResourceBlockDetailsResult> getInternalOccHandoverResourceBlockDetails(GetInternalOccHandoverResourceBlockDetailsArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccHandoverResourceBlockDetails:getInternalOccHandoverResourceBlockDetails", TypeShape.of(GetInternalOccHandoverResourceBlockDetailsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occ Handover Resource Block Details in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * List details about a given occHandoverResourceBlock.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccHandoverResourceBlockDetailsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccHandoverResourceBlockDetails = CapacityManagementFunctions.getInternalOccHandoverResourceBlockDetails(GetInternalOccHandoverResourceBlockDetailsArgs.builder()
-     *             .occHandoverResourceBlockId(testOccHandoverResourceBlock.get("id"))
-     *             .hostId(testHost.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccHandoverResourceBlockDetailsResult> getInternalOccHandoverResourceBlockDetailsPlain(GetInternalOccHandoverResourceBlockDetailsPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getInternalOccHandoverResourceBlockDetails:getInternalOccHandoverResourceBlockDetails", TypeShape.of(GetInternalOccHandoverResourceBlockDetailsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occ Handover Resource Blocks in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * List Occ Handover Resource blocks.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccHandoverResourceBlocksArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccHandoverResourceBlocks = CapacityManagementFunctions.getInternalOccHandoverResourceBlocks(GetInternalOccHandoverResourceBlocksArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .namespace(internalOccHandoverResourceBlockNamespace)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .handoverDateGreaterThanOrEqualTo(internalOccHandoverResourceBlockHandoverDateGreaterThanOrEqualTo)
-     *             .handoverDateLessThanOrEqualTo(internalOccHandoverResourceBlockHandoverDateLessThanOrEqualTo)
-     *             .handoverResourceName(testResource.get("name"))
-     *             .occHandoverResourceBlockId(testOccHandoverResourceBlock.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccHandoverResourceBlocksResult> getInternalOccHandoverResourceBlocks(GetInternalOccHandoverResourceBlocksArgs args) {
-        return getInternalOccHandoverResourceBlocks(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occ Handover Resource Blocks in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * List Occ Handover Resource blocks.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccHandoverResourceBlocksArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccHandoverResourceBlocks = CapacityManagementFunctions.getInternalOccHandoverResourceBlocks(GetInternalOccHandoverResourceBlocksArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .namespace(internalOccHandoverResourceBlockNamespace)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .handoverDateGreaterThanOrEqualTo(internalOccHandoverResourceBlockHandoverDateGreaterThanOrEqualTo)
-     *             .handoverDateLessThanOrEqualTo(internalOccHandoverResourceBlockHandoverDateLessThanOrEqualTo)
-     *             .handoverResourceName(testResource.get("name"))
-     *             .occHandoverResourceBlockId(testOccHandoverResourceBlock.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccHandoverResourceBlocksResult> getInternalOccHandoverResourceBlocksPlain(GetInternalOccHandoverResourceBlocksPlainArgs args) {
-        return getInternalOccHandoverResourceBlocksPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occ Handover Resource Blocks in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * List Occ Handover Resource blocks.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccHandoverResourceBlocksArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccHandoverResourceBlocks = CapacityManagementFunctions.getInternalOccHandoverResourceBlocks(GetInternalOccHandoverResourceBlocksArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .namespace(internalOccHandoverResourceBlockNamespace)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .handoverDateGreaterThanOrEqualTo(internalOccHandoverResourceBlockHandoverDateGreaterThanOrEqualTo)
-     *             .handoverDateLessThanOrEqualTo(internalOccHandoverResourceBlockHandoverDateLessThanOrEqualTo)
-     *             .handoverResourceName(testResource.get("name"))
-     *             .occHandoverResourceBlockId(testOccHandoverResourceBlock.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccHandoverResourceBlocksResult> getInternalOccHandoverResourceBlocks(GetInternalOccHandoverResourceBlocksArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccHandoverResourceBlocks:getInternalOccHandoverResourceBlocks", TypeShape.of(GetInternalOccHandoverResourceBlocksResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occ Handover Resource Blocks in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * List Occ Handover Resource blocks.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccHandoverResourceBlocksArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccHandoverResourceBlocks = CapacityManagementFunctions.getInternalOccHandoverResourceBlocks(GetInternalOccHandoverResourceBlocksArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .namespace(internalOccHandoverResourceBlockNamespace)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .handoverDateGreaterThanOrEqualTo(internalOccHandoverResourceBlockHandoverDateGreaterThanOrEqualTo)
-     *             .handoverDateLessThanOrEqualTo(internalOccHandoverResourceBlockHandoverDateLessThanOrEqualTo)
-     *             .handoverResourceName(testResource.get("name"))
-     *             .occHandoverResourceBlockId(testOccHandoverResourceBlock.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccHandoverResourceBlocksResult> getInternalOccHandoverResourceBlocks(GetInternalOccHandoverResourceBlocksArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccHandoverResourceBlocks:getInternalOccHandoverResourceBlocks", TypeShape.of(GetInternalOccHandoverResourceBlocksResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occ Handover Resource Blocks in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * List Occ Handover Resource blocks.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccHandoverResourceBlocksArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccHandoverResourceBlocks = CapacityManagementFunctions.getInternalOccHandoverResourceBlocks(GetInternalOccHandoverResourceBlocksArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .namespace(internalOccHandoverResourceBlockNamespace)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .handoverDateGreaterThanOrEqualTo(internalOccHandoverResourceBlockHandoverDateGreaterThanOrEqualTo)
-     *             .handoverDateLessThanOrEqualTo(internalOccHandoverResourceBlockHandoverDateLessThanOrEqualTo)
-     *             .handoverResourceName(testResource.get("name"))
-     *             .occHandoverResourceBlockId(testOccHandoverResourceBlock.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccHandoverResourceBlocksResult> getInternalOccHandoverResourceBlocksPlain(GetInternalOccHandoverResourceBlocksPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getInternalOccHandoverResourceBlocks:getInternalOccHandoverResourceBlocks", TypeShape.of(GetInternalOccHandoverResourceBlocksResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides details about a specific Internal Occm Demand Signal resource in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This is an internal GET API which gets the detailed information about a specific demand signal.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignal = CapacityManagementFunctions.getInternalOccmDemandSignal(GetInternalOccmDemandSignalArgs.builder()
-     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalResult> getInternalOccmDemandSignal(GetInternalOccmDemandSignalArgs args) {
-        return getInternalOccmDemandSignal(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides details about a specific Internal Occm Demand Signal resource in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This is an internal GET API which gets the detailed information about a specific demand signal.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignal = CapacityManagementFunctions.getInternalOccmDemandSignal(GetInternalOccmDemandSignalArgs.builder()
-     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalResult> getInternalOccmDemandSignalPlain(GetInternalOccmDemandSignalPlainArgs args) {
-        return getInternalOccmDemandSignalPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides details about a specific Internal Occm Demand Signal resource in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This is an internal GET API which gets the detailed information about a specific demand signal.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignal = CapacityManagementFunctions.getInternalOccmDemandSignal(GetInternalOccmDemandSignalArgs.builder()
-     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalResult> getInternalOccmDemandSignal(GetInternalOccmDemandSignalArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignal:getInternalOccmDemandSignal", TypeShape.of(GetInternalOccmDemandSignalResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides details about a specific Internal Occm Demand Signal resource in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This is an internal GET API which gets the detailed information about a specific demand signal.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignal = CapacityManagementFunctions.getInternalOccmDemandSignal(GetInternalOccmDemandSignalArgs.builder()
-     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalResult> getInternalOccmDemandSignal(GetInternalOccmDemandSignalArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignal:getInternalOccmDemandSignal", TypeShape.of(GetInternalOccmDemandSignalResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides details about a specific Internal Occm Demand Signal resource in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This is an internal GET API which gets the detailed information about a specific demand signal.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignal = CapacityManagementFunctions.getInternalOccmDemandSignal(GetInternalOccmDemandSignalArgs.builder()
-     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalResult> getInternalOccmDemandSignalPlain(GetInternalOccmDemandSignalPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getInternalOccmDemandSignal:getInternalOccmDemandSignal", TypeShape.of(GetInternalOccmDemandSignalResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides details about a specific Internal Occm Demand Signal Catalog resource in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This API helps in getting the details about a specific occm demand signal catalog.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalCatalog = CapacityManagementFunctions.getInternalOccmDemandSignalCatalog(GetInternalOccmDemandSignalCatalogArgs.builder()
-     *             .occmDemandSignalCatalogId(testCatalog.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalCatalogResult> getInternalOccmDemandSignalCatalog(GetInternalOccmDemandSignalCatalogArgs args) {
-        return getInternalOccmDemandSignalCatalog(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides details about a specific Internal Occm Demand Signal Catalog resource in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This API helps in getting the details about a specific occm demand signal catalog.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalCatalog = CapacityManagementFunctions.getInternalOccmDemandSignalCatalog(GetInternalOccmDemandSignalCatalogArgs.builder()
-     *             .occmDemandSignalCatalogId(testCatalog.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalCatalogResult> getInternalOccmDemandSignalCatalogPlain(GetInternalOccmDemandSignalCatalogPlainArgs args) {
-        return getInternalOccmDemandSignalCatalogPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides details about a specific Internal Occm Demand Signal Catalog resource in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This API helps in getting the details about a specific occm demand signal catalog.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalCatalog = CapacityManagementFunctions.getInternalOccmDemandSignalCatalog(GetInternalOccmDemandSignalCatalogArgs.builder()
-     *             .occmDemandSignalCatalogId(testCatalog.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalCatalogResult> getInternalOccmDemandSignalCatalog(GetInternalOccmDemandSignalCatalogArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignalCatalog:getInternalOccmDemandSignalCatalog", TypeShape.of(GetInternalOccmDemandSignalCatalogResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides details about a specific Internal Occm Demand Signal Catalog resource in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This API helps in getting the details about a specific occm demand signal catalog.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalCatalog = CapacityManagementFunctions.getInternalOccmDemandSignalCatalog(GetInternalOccmDemandSignalCatalogArgs.builder()
-     *             .occmDemandSignalCatalogId(testCatalog.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalCatalogResult> getInternalOccmDemandSignalCatalog(GetInternalOccmDemandSignalCatalogArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignalCatalog:getInternalOccmDemandSignalCatalog", TypeShape.of(GetInternalOccmDemandSignalCatalogResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides details about a specific Internal Occm Demand Signal Catalog resource in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This API helps in getting the details about a specific occm demand signal catalog.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalCatalog = CapacityManagementFunctions.getInternalOccmDemandSignalCatalog(GetInternalOccmDemandSignalCatalogArgs.builder()
-     *             .occmDemandSignalCatalogId(testCatalog.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalCatalogResult> getInternalOccmDemandSignalCatalogPlain(GetInternalOccmDemandSignalCatalogPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getInternalOccmDemandSignalCatalog:getInternalOccmDemandSignalCatalog", TypeShape.of(GetInternalOccmDemandSignalCatalogResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Catalog Resources in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This API will list all the  resources across all demand signal catalogs for a given namespace and customer group.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogResourcesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalCatalogResources = CapacityManagementFunctions.getInternalOccmDemandSignalCatalogResources(GetInternalOccmDemandSignalCatalogResourcesArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .occmDemandSignalCatalogId(testCatalog.get("id"))
-     *             .demandSignalNamespace(internalOccmDemandSignalCatalogResourceDemandSignalNamespace)
-     *             .name(internalOccmDemandSignalCatalogResourceName)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalCatalogResourcesResult> getInternalOccmDemandSignalCatalogResources(GetInternalOccmDemandSignalCatalogResourcesArgs args) {
-        return getInternalOccmDemandSignalCatalogResources(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Catalog Resources in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This API will list all the  resources across all demand signal catalogs for a given namespace and customer group.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogResourcesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalCatalogResources = CapacityManagementFunctions.getInternalOccmDemandSignalCatalogResources(GetInternalOccmDemandSignalCatalogResourcesArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .occmDemandSignalCatalogId(testCatalog.get("id"))
-     *             .demandSignalNamespace(internalOccmDemandSignalCatalogResourceDemandSignalNamespace)
-     *             .name(internalOccmDemandSignalCatalogResourceName)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalCatalogResourcesResult> getInternalOccmDemandSignalCatalogResourcesPlain(GetInternalOccmDemandSignalCatalogResourcesPlainArgs args) {
-        return getInternalOccmDemandSignalCatalogResourcesPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Catalog Resources in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This API will list all the  resources across all demand signal catalogs for a given namespace and customer group.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogResourcesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalCatalogResources = CapacityManagementFunctions.getInternalOccmDemandSignalCatalogResources(GetInternalOccmDemandSignalCatalogResourcesArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .occmDemandSignalCatalogId(testCatalog.get("id"))
-     *             .demandSignalNamespace(internalOccmDemandSignalCatalogResourceDemandSignalNamespace)
-     *             .name(internalOccmDemandSignalCatalogResourceName)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalCatalogResourcesResult> getInternalOccmDemandSignalCatalogResources(GetInternalOccmDemandSignalCatalogResourcesArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignalCatalogResources:getInternalOccmDemandSignalCatalogResources", TypeShape.of(GetInternalOccmDemandSignalCatalogResourcesResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Catalog Resources in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This API will list all the  resources across all demand signal catalogs for a given namespace and customer group.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogResourcesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalCatalogResources = CapacityManagementFunctions.getInternalOccmDemandSignalCatalogResources(GetInternalOccmDemandSignalCatalogResourcesArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .occmDemandSignalCatalogId(testCatalog.get("id"))
-     *             .demandSignalNamespace(internalOccmDemandSignalCatalogResourceDemandSignalNamespace)
-     *             .name(internalOccmDemandSignalCatalogResourceName)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalCatalogResourcesResult> getInternalOccmDemandSignalCatalogResources(GetInternalOccmDemandSignalCatalogResourcesArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignalCatalogResources:getInternalOccmDemandSignalCatalogResources", TypeShape.of(GetInternalOccmDemandSignalCatalogResourcesResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Catalog Resources in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This API will list all the  resources across all demand signal catalogs for a given namespace and customer group.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogResourcesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalCatalogResources = CapacityManagementFunctions.getInternalOccmDemandSignalCatalogResources(GetInternalOccmDemandSignalCatalogResourcesArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .occmDemandSignalCatalogId(testCatalog.get("id"))
-     *             .demandSignalNamespace(internalOccmDemandSignalCatalogResourceDemandSignalNamespace)
-     *             .name(internalOccmDemandSignalCatalogResourceName)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalCatalogResourcesResult> getInternalOccmDemandSignalCatalogResourcesPlain(GetInternalOccmDemandSignalCatalogResourcesPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getInternalOccmDemandSignalCatalogResources:getInternalOccmDemandSignalCatalogResources", TypeShape.of(GetInternalOccmDemandSignalCatalogResourcesResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Catalogs in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This API will list demand signal catalogs for a given customer group.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalCatalogs = CapacityManagementFunctions.getInternalOccmDemandSignalCatalogs(GetInternalOccmDemandSignalCatalogsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .displayName(internalOccmDemandSignalCatalogDisplayName)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalCatalogsResult> getInternalOccmDemandSignalCatalogs(GetInternalOccmDemandSignalCatalogsArgs args) {
-        return getInternalOccmDemandSignalCatalogs(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Catalogs in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This API will list demand signal catalogs for a given customer group.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalCatalogs = CapacityManagementFunctions.getInternalOccmDemandSignalCatalogs(GetInternalOccmDemandSignalCatalogsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .displayName(internalOccmDemandSignalCatalogDisplayName)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalCatalogsResult> getInternalOccmDemandSignalCatalogsPlain(GetInternalOccmDemandSignalCatalogsPlainArgs args) {
-        return getInternalOccmDemandSignalCatalogsPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Catalogs in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This API will list demand signal catalogs for a given customer group.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalCatalogs = CapacityManagementFunctions.getInternalOccmDemandSignalCatalogs(GetInternalOccmDemandSignalCatalogsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .displayName(internalOccmDemandSignalCatalogDisplayName)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalCatalogsResult> getInternalOccmDemandSignalCatalogs(GetInternalOccmDemandSignalCatalogsArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignalCatalogs:getInternalOccmDemandSignalCatalogs", TypeShape.of(GetInternalOccmDemandSignalCatalogsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Catalogs in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This API will list demand signal catalogs for a given customer group.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalCatalogs = CapacityManagementFunctions.getInternalOccmDemandSignalCatalogs(GetInternalOccmDemandSignalCatalogsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .displayName(internalOccmDemandSignalCatalogDisplayName)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalCatalogsResult> getInternalOccmDemandSignalCatalogs(GetInternalOccmDemandSignalCatalogsArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignalCatalogs:getInternalOccmDemandSignalCatalogs", TypeShape.of(GetInternalOccmDemandSignalCatalogsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Catalogs in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This API will list demand signal catalogs for a given customer group.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalCatalogsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalCatalogs = CapacityManagementFunctions.getInternalOccmDemandSignalCatalogs(GetInternalOccmDemandSignalCatalogsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .displayName(internalOccmDemandSignalCatalogDisplayName)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalCatalogsResult> getInternalOccmDemandSignalCatalogsPlain(GetInternalOccmDemandSignalCatalogsPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getInternalOccmDemandSignalCatalogs:getInternalOccmDemandSignalCatalogs", TypeShape.of(GetInternalOccmDemandSignalCatalogsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Deliveries in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This GET call is used to list all demand signal delivery resources within the customer group passed as a query parameter.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalDeliveriesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalDeliveries = CapacityManagementFunctions.getInternalOccmDemandSignalDeliveries(GetInternalOccmDemandSignalDeliveriesArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .id(internalOccmDemandSignalDeliveryId)
-     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalDeliveriesResult> getInternalOccmDemandSignalDeliveries(GetInternalOccmDemandSignalDeliveriesArgs args) {
-        return getInternalOccmDemandSignalDeliveries(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Deliveries in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This GET call is used to list all demand signal delivery resources within the customer group passed as a query parameter.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalDeliveriesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalDeliveries = CapacityManagementFunctions.getInternalOccmDemandSignalDeliveries(GetInternalOccmDemandSignalDeliveriesArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .id(internalOccmDemandSignalDeliveryId)
-     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalDeliveriesResult> getInternalOccmDemandSignalDeliveriesPlain(GetInternalOccmDemandSignalDeliveriesPlainArgs args) {
-        return getInternalOccmDemandSignalDeliveriesPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Deliveries in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This GET call is used to list all demand signal delivery resources within the customer group passed as a query parameter.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalDeliveriesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalDeliveries = CapacityManagementFunctions.getInternalOccmDemandSignalDeliveries(GetInternalOccmDemandSignalDeliveriesArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .id(internalOccmDemandSignalDeliveryId)
-     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalDeliveriesResult> getInternalOccmDemandSignalDeliveries(GetInternalOccmDemandSignalDeliveriesArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignalDeliveries:getInternalOccmDemandSignalDeliveries", TypeShape.of(GetInternalOccmDemandSignalDeliveriesResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Deliveries in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This GET call is used to list all demand signal delivery resources within the customer group passed as a query parameter.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalDeliveriesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalDeliveries = CapacityManagementFunctions.getInternalOccmDemandSignalDeliveries(GetInternalOccmDemandSignalDeliveriesArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .id(internalOccmDemandSignalDeliveryId)
-     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalDeliveriesResult> getInternalOccmDemandSignalDeliveries(GetInternalOccmDemandSignalDeliveriesArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignalDeliveries:getInternalOccmDemandSignalDeliveries", TypeShape.of(GetInternalOccmDemandSignalDeliveriesResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Deliveries in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This GET call is used to list all demand signal delivery resources within the customer group passed as a query parameter.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalDeliveriesArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalDeliveries = CapacityManagementFunctions.getInternalOccmDemandSignalDeliveries(GetInternalOccmDemandSignalDeliveriesArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .id(internalOccmDemandSignalDeliveryId)
-     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalDeliveriesResult> getInternalOccmDemandSignalDeliveriesPlain(GetInternalOccmDemandSignalDeliveriesPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getInternalOccmDemandSignalDeliveries:getInternalOccmDemandSignalDeliveries", TypeShape.of(GetInternalOccmDemandSignalDeliveriesResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides details about a specific Internal Occm Demand Signal Delivery resource in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This is an internal GET API to get the details of a demand signal delivery resource corresponding to a demand signal item.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalDeliveryArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalDelivery = CapacityManagementFunctions.getInternalOccmDemandSignalDelivery(GetInternalOccmDemandSignalDeliveryArgs.builder()
-     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalDeliveryResult> getInternalOccmDemandSignalDelivery(GetInternalOccmDemandSignalDeliveryArgs args) {
-        return getInternalOccmDemandSignalDelivery(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides details about a specific Internal Occm Demand Signal Delivery resource in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This is an internal GET API to get the details of a demand signal delivery resource corresponding to a demand signal item.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalDeliveryArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalDelivery = CapacityManagementFunctions.getInternalOccmDemandSignalDelivery(GetInternalOccmDemandSignalDeliveryArgs.builder()
-     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalDeliveryResult> getInternalOccmDemandSignalDeliveryPlain(GetInternalOccmDemandSignalDeliveryPlainArgs args) {
-        return getInternalOccmDemandSignalDeliveryPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides details about a specific Internal Occm Demand Signal Delivery resource in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This is an internal GET API to get the details of a demand signal delivery resource corresponding to a demand signal item.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalDeliveryArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalDelivery = CapacityManagementFunctions.getInternalOccmDemandSignalDelivery(GetInternalOccmDemandSignalDeliveryArgs.builder()
-     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalDeliveryResult> getInternalOccmDemandSignalDelivery(GetInternalOccmDemandSignalDeliveryArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignalDelivery:getInternalOccmDemandSignalDelivery", TypeShape.of(GetInternalOccmDemandSignalDeliveryResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides details about a specific Internal Occm Demand Signal Delivery resource in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This is an internal GET API to get the details of a demand signal delivery resource corresponding to a demand signal item.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalDeliveryArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalDelivery = CapacityManagementFunctions.getInternalOccmDemandSignalDelivery(GetInternalOccmDemandSignalDeliveryArgs.builder()
-     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalDeliveryResult> getInternalOccmDemandSignalDelivery(GetInternalOccmDemandSignalDeliveryArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignalDelivery:getInternalOccmDemandSignalDelivery", TypeShape.of(GetInternalOccmDemandSignalDeliveryResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides details about a specific Internal Occm Demand Signal Delivery resource in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This is an internal GET API to get the details of a demand signal delivery resource corresponding to a demand signal item.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalDeliveryArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalDelivery = CapacityManagementFunctions.getInternalOccmDemandSignalDelivery(GetInternalOccmDemandSignalDeliveryArgs.builder()
-     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalDeliveryResult> getInternalOccmDemandSignalDeliveryPlain(GetInternalOccmDemandSignalDeliveryPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getInternalOccmDemandSignalDelivery:getInternalOccmDemandSignalDelivery", TypeShape.of(GetInternalOccmDemandSignalDeliveryResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Items in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This internal API will list the detailed information about the resources demanded as part of the demand signal.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalItemsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalItems = CapacityManagementFunctions.getInternalOccmDemandSignalItems(GetInternalOccmDemandSignalItemsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .demandSignalNamespace(internalOccmDemandSignalItemDemandSignalNamespace)
-     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
-     *             .resourceName(testResource.get("name"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalItemsResult> getInternalOccmDemandSignalItems(GetInternalOccmDemandSignalItemsArgs args) {
-        return getInternalOccmDemandSignalItems(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Items in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This internal API will list the detailed information about the resources demanded as part of the demand signal.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalItemsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalItems = CapacityManagementFunctions.getInternalOccmDemandSignalItems(GetInternalOccmDemandSignalItemsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .demandSignalNamespace(internalOccmDemandSignalItemDemandSignalNamespace)
-     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
-     *             .resourceName(testResource.get("name"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalItemsResult> getInternalOccmDemandSignalItemsPlain(GetInternalOccmDemandSignalItemsPlainArgs args) {
-        return getInternalOccmDemandSignalItemsPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Items in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This internal API will list the detailed information about the resources demanded as part of the demand signal.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalItemsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalItems = CapacityManagementFunctions.getInternalOccmDemandSignalItems(GetInternalOccmDemandSignalItemsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .demandSignalNamespace(internalOccmDemandSignalItemDemandSignalNamespace)
-     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
-     *             .resourceName(testResource.get("name"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalItemsResult> getInternalOccmDemandSignalItems(GetInternalOccmDemandSignalItemsArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignalItems:getInternalOccmDemandSignalItems", TypeShape.of(GetInternalOccmDemandSignalItemsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Items in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This internal API will list the detailed information about the resources demanded as part of the demand signal.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalItemsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalItems = CapacityManagementFunctions.getInternalOccmDemandSignalItems(GetInternalOccmDemandSignalItemsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .demandSignalNamespace(internalOccmDemandSignalItemDemandSignalNamespace)
-     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
-     *             .resourceName(testResource.get("name"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalItemsResult> getInternalOccmDemandSignalItems(GetInternalOccmDemandSignalItemsArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignalItems:getInternalOccmDemandSignalItems", TypeShape.of(GetInternalOccmDemandSignalItemsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signal Items in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This internal API will list the detailed information about the resources demanded as part of the demand signal.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalItemsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignalItems = CapacityManagementFunctions.getInternalOccmDemandSignalItems(GetInternalOccmDemandSignalItemsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .demandSignalNamespace(internalOccmDemandSignalItemDemandSignalNamespace)
-     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
-     *             .resourceName(testResource.get("name"))
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalItemsResult> getInternalOccmDemandSignalItemsPlain(GetInternalOccmDemandSignalItemsPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getInternalOccmDemandSignalItems:getInternalOccmDemandSignalItems", TypeShape.of(GetInternalOccmDemandSignalItemsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signals in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This is an internal GET call is used to list all demand signals within the compartment passed as a query parameter.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignals = CapacityManagementFunctions.getInternalOccmDemandSignals(GetInternalOccmDemandSignalsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .displayName(internalOccmDemandSignalDisplayName)
-     *             .id(internalOccmDemandSignalId)
-     *             .lifecycleDetails(internalOccmDemandSignalLifecycleDetails)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalsResult> getInternalOccmDemandSignals(GetInternalOccmDemandSignalsArgs args) {
-        return getInternalOccmDemandSignals(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signals in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This is an internal GET call is used to list all demand signals within the compartment passed as a query parameter.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignals = CapacityManagementFunctions.getInternalOccmDemandSignals(GetInternalOccmDemandSignalsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .displayName(internalOccmDemandSignalDisplayName)
-     *             .id(internalOccmDemandSignalId)
-     *             .lifecycleDetails(internalOccmDemandSignalLifecycleDetails)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalsResult> getInternalOccmDemandSignalsPlain(GetInternalOccmDemandSignalsPlainArgs args) {
-        return getInternalOccmDemandSignalsPlain(args, InvokeOptions.Empty);
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signals in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This is an internal GET call is used to list all demand signals within the compartment passed as a query parameter.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignals = CapacityManagementFunctions.getInternalOccmDemandSignals(GetInternalOccmDemandSignalsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .displayName(internalOccmDemandSignalDisplayName)
-     *             .id(internalOccmDemandSignalId)
-     *             .lifecycleDetails(internalOccmDemandSignalLifecycleDetails)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalsResult> getInternalOccmDemandSignals(GetInternalOccmDemandSignalsArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignals:getInternalOccmDemandSignals", TypeShape.of(GetInternalOccmDemandSignalsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signals in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This is an internal GET call is used to list all demand signals within the compartment passed as a query parameter.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignals = CapacityManagementFunctions.getInternalOccmDemandSignals(GetInternalOccmDemandSignalsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .displayName(internalOccmDemandSignalDisplayName)
-     *             .id(internalOccmDemandSignalId)
-     *             .lifecycleDetails(internalOccmDemandSignalLifecycleDetails)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static Output<GetInternalOccmDemandSignalsResult> getInternalOccmDemandSignals(GetInternalOccmDemandSignalsArgs args, InvokeOutputOptions options) {
-        return Deployment.getInstance().invoke("oci:CapacityManagement/getInternalOccmDemandSignals:getInternalOccmDemandSignals", TypeShape.of(GetInternalOccmDemandSignalsResult.class), args, Utilities.withVersion(options));
-    }
-    /**
-     * This data source provides the list of Internal Occm Demand Signals in Oracle Cloud Infrastructure Capacity Management service.
-     * 
-     * This is an internal GET call is used to list all demand signals within the compartment passed as a query parameter.
-     * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
-     * import com.pulumi.oci.CapacityManagement.inputs.GetInternalOccmDemandSignalsArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var testInternalOccmDemandSignals = CapacityManagementFunctions.getInternalOccmDemandSignals(GetInternalOccmDemandSignalsArgs.builder()
-     *             .compartmentId(compartmentId)
-     *             .occCustomerGroupId(testOccCustomerGroup.get("id"))
-     *             .displayName(internalOccmDemandSignalDisplayName)
-     *             .id(internalOccmDemandSignalId)
-     *             .lifecycleDetails(internalOccmDemandSignalLifecycleDetails)
-     *             .build());
-     * 
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
-     */
-    public static CompletableFuture<GetInternalOccmDemandSignalsResult> getInternalOccmDemandSignalsPlain(GetInternalOccmDemandSignalsPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getInternalOccmDemandSignals:getInternalOccmDemandSignals", TypeShape.of(GetInternalOccmDemandSignalsResult.class), args, Utilities.withVersion(options));
-    }
     /**
      * This data source provides the list of Namespace Occ Overviews in Oracle Cloud Infrastructure Capacity Management service.
      * 
@@ -5324,6 +2631,919 @@ public final class CapacityManagementFunctions {
         return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getOccHandoverResourceBlocks:getOccHandoverResourceBlocks", TypeShape.of(GetOccHandoverResourceBlocksResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * This data source provides details about a specific Occm Capacity Move Request resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Get a saved capacity movement instruction. Confirmed supplied resources are available through the delivery resource LIST filtered by capacityMoveRequestId. Resolve authorization from saved ownership. A missing or unauthorized resource returns NotAuthorizedOrNotFound.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCapacityMoveRequest = CapacityManagementFunctions.getOccmCapacityMoveRequest(GetOccmCapacityMoveRequestArgs.builder()
+     *             .occmCapacityMoveRequestId(testOccmCapacityMoveRequestOciCapacityManagementOccmCapacityMoveRequest.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmCapacityMoveRequestResult> getOccmCapacityMoveRequest(GetOccmCapacityMoveRequestArgs args) {
+        return getOccmCapacityMoveRequest(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Occm Capacity Move Request resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Get a saved capacity movement instruction. Confirmed supplied resources are available through the delivery resource LIST filtered by capacityMoveRequestId. Resolve authorization from saved ownership. A missing or unauthorized resource returns NotAuthorizedOrNotFound.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCapacityMoveRequest = CapacityManagementFunctions.getOccmCapacityMoveRequest(GetOccmCapacityMoveRequestArgs.builder()
+     *             .occmCapacityMoveRequestId(testOccmCapacityMoveRequestOciCapacityManagementOccmCapacityMoveRequest.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmCapacityMoveRequestResult> getOccmCapacityMoveRequestPlain(GetOccmCapacityMoveRequestPlainArgs args) {
+        return getOccmCapacityMoveRequestPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Occm Capacity Move Request resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Get a saved capacity movement instruction. Confirmed supplied resources are available through the delivery resource LIST filtered by capacityMoveRequestId. Resolve authorization from saved ownership. A missing or unauthorized resource returns NotAuthorizedOrNotFound.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCapacityMoveRequest = CapacityManagementFunctions.getOccmCapacityMoveRequest(GetOccmCapacityMoveRequestArgs.builder()
+     *             .occmCapacityMoveRequestId(testOccmCapacityMoveRequestOciCapacityManagementOccmCapacityMoveRequest.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmCapacityMoveRequestResult> getOccmCapacityMoveRequest(GetOccmCapacityMoveRequestArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmCapacityMoveRequest:getOccmCapacityMoveRequest", TypeShape.of(GetOccmCapacityMoveRequestResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Occm Capacity Move Request resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Get a saved capacity movement instruction. Confirmed supplied resources are available through the delivery resource LIST filtered by capacityMoveRequestId. Resolve authorization from saved ownership. A missing or unauthorized resource returns NotAuthorizedOrNotFound.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCapacityMoveRequest = CapacityManagementFunctions.getOccmCapacityMoveRequest(GetOccmCapacityMoveRequestArgs.builder()
+     *             .occmCapacityMoveRequestId(testOccmCapacityMoveRequestOciCapacityManagementOccmCapacityMoveRequest.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmCapacityMoveRequestResult> getOccmCapacityMoveRequest(GetOccmCapacityMoveRequestArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmCapacityMoveRequest:getOccmCapacityMoveRequest", TypeShape.of(GetOccmCapacityMoveRequestResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Occm Capacity Move Request resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Get a saved capacity movement instruction. Confirmed supplied resources are available through the delivery resource LIST filtered by capacityMoveRequestId. Resolve authorization from saved ownership. A missing or unauthorized resource returns NotAuthorizedOrNotFound.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCapacityMoveRequest = CapacityManagementFunctions.getOccmCapacityMoveRequest(GetOccmCapacityMoveRequestArgs.builder()
+     *             .occmCapacityMoveRequestId(testOccmCapacityMoveRequestOciCapacityManagementOccmCapacityMoveRequest.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmCapacityMoveRequestResult> getOccmCapacityMoveRequestPlain(GetOccmCapacityMoveRequestPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getOccmCapacityMoveRequest:getOccmCapacityMoveRequest", TypeShape.of(GetOccmCapacityMoveRequestResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Capacity Move Requests in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List saved capacity movement instructions and their current progress. Supply compartmentId for collection
+     * listing, or capacityMoveRequestId for an exact single-request lookup without requiring compartmentId.
+     * Omitting both parameters returns MissingParameter. Other filters do not replace this scope requirement.
+     * For collection listing, authorize CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT against the requested
+     * compartment. For an ID-only lookup, resolve the persisted owning compartment internally and authorize the
+     * same INSPECT permission there; this ownership lookup does not require the caller&#39;s DELIVERY_READ permission.
+     * Return only the inspect-safe summary collection, not the full GET representation.
+     * All supplied filters apply together against persisted customer ownership and saved demand/item relationships.
+     * When compartmentId is supplied, a request from another compartment does not match. Query filters never grant
+     * access. Unauthorized scopes receive NotAuthorizedOrNotFound. For ID-only
+     * lookup, a missing request or unresolvable saved owner also returns NotAuthorizedOrNotFound. Within an authorized
+     * scope, no matching request returns 200 with an empty items array.
+     * Apply exact capacityMoveRequestId filtering before pagination, so the first page contains at most one summary
+     * and has no opc-next-page token. Page tokens bind the complete filter set, including capacityMoveRequestId,
+     * compartment scope and sort order; reject reuse with changed filters. Page tokens do not reserve capacity.
+     * Each entry represents one movement request with request-wide quantities, even when the request is fulfilled
+     * across multiple delivery schedules.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Unknown values
+     * do not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCapacityMoveRequests = CapacityManagementFunctions.getOccmCapacityMoveRequests(GetOccmCapacityMoveRequestsArgs.builder()
+     *             .capacityMoveRequestId(testCapacityMoveRequest.get("id"))
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .state(occmCapacityMoveRequestState)
+     *             .timeCreatedFrom(occmCapacityMoveRequestTimeCreatedFrom)
+     *             .timeCreatedTo(occmCapacityMoveRequestTimeCreatedTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmCapacityMoveRequestsResult> getOccmCapacityMoveRequests() {
+        return getOccmCapacityMoveRequests(GetOccmCapacityMoveRequestsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Capacity Move Requests in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List saved capacity movement instructions and their current progress. Supply compartmentId for collection
+     * listing, or capacityMoveRequestId for an exact single-request lookup without requiring compartmentId.
+     * Omitting both parameters returns MissingParameter. Other filters do not replace this scope requirement.
+     * For collection listing, authorize CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT against the requested
+     * compartment. For an ID-only lookup, resolve the persisted owning compartment internally and authorize the
+     * same INSPECT permission there; this ownership lookup does not require the caller&#39;s DELIVERY_READ permission.
+     * Return only the inspect-safe summary collection, not the full GET representation.
+     * All supplied filters apply together against persisted customer ownership and saved demand/item relationships.
+     * When compartmentId is supplied, a request from another compartment does not match. Query filters never grant
+     * access. Unauthorized scopes receive NotAuthorizedOrNotFound. For ID-only
+     * lookup, a missing request or unresolvable saved owner also returns NotAuthorizedOrNotFound. Within an authorized
+     * scope, no matching request returns 200 with an empty items array.
+     * Apply exact capacityMoveRequestId filtering before pagination, so the first page contains at most one summary
+     * and has no opc-next-page token. Page tokens bind the complete filter set, including capacityMoveRequestId,
+     * compartment scope and sort order; reject reuse with changed filters. Page tokens do not reserve capacity.
+     * Each entry represents one movement request with request-wide quantities, even when the request is fulfilled
+     * across multiple delivery schedules.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Unknown values
+     * do not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCapacityMoveRequests = CapacityManagementFunctions.getOccmCapacityMoveRequests(GetOccmCapacityMoveRequestsArgs.builder()
+     *             .capacityMoveRequestId(testCapacityMoveRequest.get("id"))
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .state(occmCapacityMoveRequestState)
+     *             .timeCreatedFrom(occmCapacityMoveRequestTimeCreatedFrom)
+     *             .timeCreatedTo(occmCapacityMoveRequestTimeCreatedTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmCapacityMoveRequestsResult> getOccmCapacityMoveRequestsPlain() {
+        return getOccmCapacityMoveRequestsPlain(GetOccmCapacityMoveRequestsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Capacity Move Requests in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List saved capacity movement instructions and their current progress. Supply compartmentId for collection
+     * listing, or capacityMoveRequestId for an exact single-request lookup without requiring compartmentId.
+     * Omitting both parameters returns MissingParameter. Other filters do not replace this scope requirement.
+     * For collection listing, authorize CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT against the requested
+     * compartment. For an ID-only lookup, resolve the persisted owning compartment internally and authorize the
+     * same INSPECT permission there; this ownership lookup does not require the caller&#39;s DELIVERY_READ permission.
+     * Return only the inspect-safe summary collection, not the full GET representation.
+     * All supplied filters apply together against persisted customer ownership and saved demand/item relationships.
+     * When compartmentId is supplied, a request from another compartment does not match. Query filters never grant
+     * access. Unauthorized scopes receive NotAuthorizedOrNotFound. For ID-only
+     * lookup, a missing request or unresolvable saved owner also returns NotAuthorizedOrNotFound. Within an authorized
+     * scope, no matching request returns 200 with an empty items array.
+     * Apply exact capacityMoveRequestId filtering before pagination, so the first page contains at most one summary
+     * and has no opc-next-page token. Page tokens bind the complete filter set, including capacityMoveRequestId,
+     * compartment scope and sort order; reject reuse with changed filters. Page tokens do not reserve capacity.
+     * Each entry represents one movement request with request-wide quantities, even when the request is fulfilled
+     * across multiple delivery schedules.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Unknown values
+     * do not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCapacityMoveRequests = CapacityManagementFunctions.getOccmCapacityMoveRequests(GetOccmCapacityMoveRequestsArgs.builder()
+     *             .capacityMoveRequestId(testCapacityMoveRequest.get("id"))
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .state(occmCapacityMoveRequestState)
+     *             .timeCreatedFrom(occmCapacityMoveRequestTimeCreatedFrom)
+     *             .timeCreatedTo(occmCapacityMoveRequestTimeCreatedTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmCapacityMoveRequestsResult> getOccmCapacityMoveRequests(GetOccmCapacityMoveRequestsArgs args) {
+        return getOccmCapacityMoveRequests(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Capacity Move Requests in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List saved capacity movement instructions and their current progress. Supply compartmentId for collection
+     * listing, or capacityMoveRequestId for an exact single-request lookup without requiring compartmentId.
+     * Omitting both parameters returns MissingParameter. Other filters do not replace this scope requirement.
+     * For collection listing, authorize CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT against the requested
+     * compartment. For an ID-only lookup, resolve the persisted owning compartment internally and authorize the
+     * same INSPECT permission there; this ownership lookup does not require the caller&#39;s DELIVERY_READ permission.
+     * Return only the inspect-safe summary collection, not the full GET representation.
+     * All supplied filters apply together against persisted customer ownership and saved demand/item relationships.
+     * When compartmentId is supplied, a request from another compartment does not match. Query filters never grant
+     * access. Unauthorized scopes receive NotAuthorizedOrNotFound. For ID-only
+     * lookup, a missing request or unresolvable saved owner also returns NotAuthorizedOrNotFound. Within an authorized
+     * scope, no matching request returns 200 with an empty items array.
+     * Apply exact capacityMoveRequestId filtering before pagination, so the first page contains at most one summary
+     * and has no opc-next-page token. Page tokens bind the complete filter set, including capacityMoveRequestId,
+     * compartment scope and sort order; reject reuse with changed filters. Page tokens do not reserve capacity.
+     * Each entry represents one movement request with request-wide quantities, even when the request is fulfilled
+     * across multiple delivery schedules.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Unknown values
+     * do not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCapacityMoveRequests = CapacityManagementFunctions.getOccmCapacityMoveRequests(GetOccmCapacityMoveRequestsArgs.builder()
+     *             .capacityMoveRequestId(testCapacityMoveRequest.get("id"))
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .state(occmCapacityMoveRequestState)
+     *             .timeCreatedFrom(occmCapacityMoveRequestTimeCreatedFrom)
+     *             .timeCreatedTo(occmCapacityMoveRequestTimeCreatedTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmCapacityMoveRequestsResult> getOccmCapacityMoveRequestsPlain(GetOccmCapacityMoveRequestsPlainArgs args) {
+        return getOccmCapacityMoveRequestsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Capacity Move Requests in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List saved capacity movement instructions and their current progress. Supply compartmentId for collection
+     * listing, or capacityMoveRequestId for an exact single-request lookup without requiring compartmentId.
+     * Omitting both parameters returns MissingParameter. Other filters do not replace this scope requirement.
+     * For collection listing, authorize CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT against the requested
+     * compartment. For an ID-only lookup, resolve the persisted owning compartment internally and authorize the
+     * same INSPECT permission there; this ownership lookup does not require the caller&#39;s DELIVERY_READ permission.
+     * Return only the inspect-safe summary collection, not the full GET representation.
+     * All supplied filters apply together against persisted customer ownership and saved demand/item relationships.
+     * When compartmentId is supplied, a request from another compartment does not match. Query filters never grant
+     * access. Unauthorized scopes receive NotAuthorizedOrNotFound. For ID-only
+     * lookup, a missing request or unresolvable saved owner also returns NotAuthorizedOrNotFound. Within an authorized
+     * scope, no matching request returns 200 with an empty items array.
+     * Apply exact capacityMoveRequestId filtering before pagination, so the first page contains at most one summary
+     * and has no opc-next-page token. Page tokens bind the complete filter set, including capacityMoveRequestId,
+     * compartment scope and sort order; reject reuse with changed filters. Page tokens do not reserve capacity.
+     * Each entry represents one movement request with request-wide quantities, even when the request is fulfilled
+     * across multiple delivery schedules.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Unknown values
+     * do not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCapacityMoveRequests = CapacityManagementFunctions.getOccmCapacityMoveRequests(GetOccmCapacityMoveRequestsArgs.builder()
+     *             .capacityMoveRequestId(testCapacityMoveRequest.get("id"))
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .state(occmCapacityMoveRequestState)
+     *             .timeCreatedFrom(occmCapacityMoveRequestTimeCreatedFrom)
+     *             .timeCreatedTo(occmCapacityMoveRequestTimeCreatedTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmCapacityMoveRequestsResult> getOccmCapacityMoveRequests(GetOccmCapacityMoveRequestsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmCapacityMoveRequests:getOccmCapacityMoveRequests", TypeShape.of(GetOccmCapacityMoveRequestsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Capacity Move Requests in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List saved capacity movement instructions and their current progress. Supply compartmentId for collection
+     * listing, or capacityMoveRequestId for an exact single-request lookup without requiring compartmentId.
+     * Omitting both parameters returns MissingParameter. Other filters do not replace this scope requirement.
+     * For collection listing, authorize CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT against the requested
+     * compartment. For an ID-only lookup, resolve the persisted owning compartment internally and authorize the
+     * same INSPECT permission there; this ownership lookup does not require the caller&#39;s DELIVERY_READ permission.
+     * Return only the inspect-safe summary collection, not the full GET representation.
+     * All supplied filters apply together against persisted customer ownership and saved demand/item relationships.
+     * When compartmentId is supplied, a request from another compartment does not match. Query filters never grant
+     * access. Unauthorized scopes receive NotAuthorizedOrNotFound. For ID-only
+     * lookup, a missing request or unresolvable saved owner also returns NotAuthorizedOrNotFound. Within an authorized
+     * scope, no matching request returns 200 with an empty items array.
+     * Apply exact capacityMoveRequestId filtering before pagination, so the first page contains at most one summary
+     * and has no opc-next-page token. Page tokens bind the complete filter set, including capacityMoveRequestId,
+     * compartment scope and sort order; reject reuse with changed filters. Page tokens do not reserve capacity.
+     * Each entry represents one movement request with request-wide quantities, even when the request is fulfilled
+     * across multiple delivery schedules.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Unknown values
+     * do not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCapacityMoveRequests = CapacityManagementFunctions.getOccmCapacityMoveRequests(GetOccmCapacityMoveRequestsArgs.builder()
+     *             .capacityMoveRequestId(testCapacityMoveRequest.get("id"))
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .state(occmCapacityMoveRequestState)
+     *             .timeCreatedFrom(occmCapacityMoveRequestTimeCreatedFrom)
+     *             .timeCreatedTo(occmCapacityMoveRequestTimeCreatedTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmCapacityMoveRequestsResult> getOccmCapacityMoveRequests(GetOccmCapacityMoveRequestsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmCapacityMoveRequests:getOccmCapacityMoveRequests", TypeShape.of(GetOccmCapacityMoveRequestsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Capacity Move Requests in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List saved capacity movement instructions and their current progress. Supply compartmentId for collection
+     * listing, or capacityMoveRequestId for an exact single-request lookup without requiring compartmentId.
+     * Omitting both parameters returns MissingParameter. Other filters do not replace this scope requirement.
+     * For collection listing, authorize CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT against the requested
+     * compartment. For an ID-only lookup, resolve the persisted owning compartment internally and authorize the
+     * same INSPECT permission there; this ownership lookup does not require the caller&#39;s DELIVERY_READ permission.
+     * Return only the inspect-safe summary collection, not the full GET representation.
+     * All supplied filters apply together against persisted customer ownership and saved demand/item relationships.
+     * When compartmentId is supplied, a request from another compartment does not match. Query filters never grant
+     * access. Unauthorized scopes receive NotAuthorizedOrNotFound. For ID-only
+     * lookup, a missing request or unresolvable saved owner also returns NotAuthorizedOrNotFound. Within an authorized
+     * scope, no matching request returns 200 with an empty items array.
+     * Apply exact capacityMoveRequestId filtering before pagination, so the first page contains at most one summary
+     * and has no opc-next-page token. Page tokens bind the complete filter set, including capacityMoveRequestId,
+     * compartment scope and sort order; reject reuse with changed filters. Page tokens do not reserve capacity.
+     * Each entry represents one movement request with request-wide quantities, even when the request is fulfilled
+     * across multiple delivery schedules.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Unknown values
+     * do not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCapacityMoveRequestsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCapacityMoveRequests = CapacityManagementFunctions.getOccmCapacityMoveRequests(GetOccmCapacityMoveRequestsArgs.builder()
+     *             .capacityMoveRequestId(testCapacityMoveRequest.get("id"))
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .state(occmCapacityMoveRequestState)
+     *             .timeCreatedFrom(occmCapacityMoveRequestTimeCreatedFrom)
+     *             .timeCreatedTo(occmCapacityMoveRequestTimeCreatedTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmCapacityMoveRequestsResult> getOccmCapacityMoveRequestsPlain(GetOccmCapacityMoveRequestsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getOccmCapacityMoveRequests:getOccmCapacityMoveRequests", TypeShape.of(GetOccmCapacityMoveRequestsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Occm Customer Group Config resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Gets all configuration entries for the customer group associated with the specified compartment.
+     * Each top-level key in the stored configuration is returned as a separate item.
+     * This is a read-only configuration endpoint; the configuration has no separate resource OCID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCustomerGroupConfigArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCustomerGroupConfig = CapacityManagementFunctions.getOccmCustomerGroupConfig(GetOccmCustomerGroupConfigArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmCustomerGroupConfigResult> getOccmCustomerGroupConfig(GetOccmCustomerGroupConfigArgs args) {
+        return getOccmCustomerGroupConfig(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Occm Customer Group Config resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Gets all configuration entries for the customer group associated with the specified compartment.
+     * Each top-level key in the stored configuration is returned as a separate item.
+     * This is a read-only configuration endpoint; the configuration has no separate resource OCID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCustomerGroupConfigArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCustomerGroupConfig = CapacityManagementFunctions.getOccmCustomerGroupConfig(GetOccmCustomerGroupConfigArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmCustomerGroupConfigResult> getOccmCustomerGroupConfigPlain(GetOccmCustomerGroupConfigPlainArgs args) {
+        return getOccmCustomerGroupConfigPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Occm Customer Group Config resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Gets all configuration entries for the customer group associated with the specified compartment.
+     * Each top-level key in the stored configuration is returned as a separate item.
+     * This is a read-only configuration endpoint; the configuration has no separate resource OCID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCustomerGroupConfigArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCustomerGroupConfig = CapacityManagementFunctions.getOccmCustomerGroupConfig(GetOccmCustomerGroupConfigArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmCustomerGroupConfigResult> getOccmCustomerGroupConfig(GetOccmCustomerGroupConfigArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmCustomerGroupConfig:getOccmCustomerGroupConfig", TypeShape.of(GetOccmCustomerGroupConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Occm Customer Group Config resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Gets all configuration entries for the customer group associated with the specified compartment.
+     * Each top-level key in the stored configuration is returned as a separate item.
+     * This is a read-only configuration endpoint; the configuration has no separate resource OCID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCustomerGroupConfigArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCustomerGroupConfig = CapacityManagementFunctions.getOccmCustomerGroupConfig(GetOccmCustomerGroupConfigArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmCustomerGroupConfigResult> getOccmCustomerGroupConfig(GetOccmCustomerGroupConfigArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmCustomerGroupConfig:getOccmCustomerGroupConfig", TypeShape.of(GetOccmCustomerGroupConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Occm Customer Group Config resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Gets all configuration entries for the customer group associated with the specified compartment.
+     * Each top-level key in the stored configuration is returned as a separate item.
+     * This is a read-only configuration endpoint; the configuration has no separate resource OCID.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmCustomerGroupConfigArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmCustomerGroupConfig = CapacityManagementFunctions.getOccmCustomerGroupConfig(GetOccmCustomerGroupConfigArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmCustomerGroupConfigResult> getOccmCustomerGroupConfigPlain(GetOccmCustomerGroupConfigPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getOccmCustomerGroupConfig:getOccmCustomerGroupConfig", TypeShape.of(GetOccmCustomerGroupConfigResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides details about a specific Occm Demand Signal resource in Oracle Cloud Infrastructure Capacity Management service.
      * 
      * This is a GET API which gets the detailed information about a specific demand signal.
@@ -5974,6 +4194,1486 @@ public final class CapacityManagementFunctions {
         return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getOccmDemandSignalDeliveries:getOccmDemandSignalDeliveries", TypeShape.of(GetOccmDemandSignalDeliveriesResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * This data source provides details about a specific Occm Demand Signal Delivery Fulfillment resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Get the fulfillment summary attributed to this delivery schedule. Schedule quantities are informational; customers initiate movement only against an item.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership
+     * from the saved resource identified by the path parameter, never from caller-supplied ownership claims.
+     * Allow every existing authorized resource. Missing
+     * and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery
+     * API contracts are unchanged. Return every summary property with explicit null for an unknown value,
+     * never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryFulfillment = CapacityManagementFunctions.getOccmDemandSignalDeliveryFulfillment(GetOccmDemandSignalDeliveryFulfillmentArgs.builder()
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalDeliveryFulfillmentResult> getOccmDemandSignalDeliveryFulfillment(GetOccmDemandSignalDeliveryFulfillmentArgs args) {
+        return getOccmDemandSignalDeliveryFulfillment(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Occm Demand Signal Delivery Fulfillment resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Get the fulfillment summary attributed to this delivery schedule. Schedule quantities are informational; customers initiate movement only against an item.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership
+     * from the saved resource identified by the path parameter, never from caller-supplied ownership claims.
+     * Allow every existing authorized resource. Missing
+     * and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery
+     * API contracts are unchanged. Return every summary property with explicit null for an unknown value,
+     * never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryFulfillment = CapacityManagementFunctions.getOccmDemandSignalDeliveryFulfillment(GetOccmDemandSignalDeliveryFulfillmentArgs.builder()
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalDeliveryFulfillmentResult> getOccmDemandSignalDeliveryFulfillmentPlain(GetOccmDemandSignalDeliveryFulfillmentPlainArgs args) {
+        return getOccmDemandSignalDeliveryFulfillmentPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Occm Demand Signal Delivery Fulfillment resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Get the fulfillment summary attributed to this delivery schedule. Schedule quantities are informational; customers initiate movement only against an item.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership
+     * from the saved resource identified by the path parameter, never from caller-supplied ownership claims.
+     * Allow every existing authorized resource. Missing
+     * and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery
+     * API contracts are unchanged. Return every summary property with explicit null for an unknown value,
+     * never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryFulfillment = CapacityManagementFunctions.getOccmDemandSignalDeliveryFulfillment(GetOccmDemandSignalDeliveryFulfillmentArgs.builder()
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalDeliveryFulfillmentResult> getOccmDemandSignalDeliveryFulfillment(GetOccmDemandSignalDeliveryFulfillmentArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalDeliveryFulfillment:getOccmDemandSignalDeliveryFulfillment", TypeShape.of(GetOccmDemandSignalDeliveryFulfillmentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Occm Demand Signal Delivery Fulfillment resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Get the fulfillment summary attributed to this delivery schedule. Schedule quantities are informational; customers initiate movement only against an item.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership
+     * from the saved resource identified by the path parameter, never from caller-supplied ownership claims.
+     * Allow every existing authorized resource. Missing
+     * and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery
+     * API contracts are unchanged. Return every summary property with explicit null for an unknown value,
+     * never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryFulfillment = CapacityManagementFunctions.getOccmDemandSignalDeliveryFulfillment(GetOccmDemandSignalDeliveryFulfillmentArgs.builder()
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalDeliveryFulfillmentResult> getOccmDemandSignalDeliveryFulfillment(GetOccmDemandSignalDeliveryFulfillmentArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalDeliveryFulfillment:getOccmDemandSignalDeliveryFulfillment", TypeShape.of(GetOccmDemandSignalDeliveryFulfillmentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Occm Demand Signal Delivery Fulfillment resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Get the fulfillment summary attributed to this delivery schedule. Schedule quantities are informational; customers initiate movement only against an item.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership
+     * from the saved resource identified by the path parameter, never from caller-supplied ownership claims.
+     * Allow every existing authorized resource. Missing
+     * and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery
+     * API contracts are unchanged. Return every summary property with explicit null for an unknown value,
+     * never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryFulfillment = CapacityManagementFunctions.getOccmDemandSignalDeliveryFulfillment(GetOccmDemandSignalDeliveryFulfillmentArgs.builder()
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalDeliveryFulfillmentResult> getOccmDemandSignalDeliveryFulfillmentPlain(GetOccmDemandSignalDeliveryFulfillmentPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getOccmDemandSignalDeliveryFulfillment:getOccmDemandSignalDeliveryFulfillment", TypeShape.of(GetOccmDemandSignalDeliveryFulfillmentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Fulfillments in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one coherent current fulfillment summary per matching delivery. Supply compartmentId for
+     * collection listing, or occmDemandSignalDeliveryId for an exact lookup without requiring compartmentId.
+     * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+     * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+     * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+     * the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+     * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+     * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+     * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+     * Mismatched relationships do not match. An item filter selects all that item&#39;s deliveries; an exact delivery filter returns at most one row.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+     * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+     * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+     * When compartmentId is supplied, a resource from another compartment does not match.
+     * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+     * An exact delivery filter is applied before pagination and returns at most one summary without
+     * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+     * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+     * demandSignalDeliveryId for deliveries). Each row
+     * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+     * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+     * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+     * Delivery quantities are informational; customers request movement only against an item.
+     * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+     * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+     * results, including zero, and still include opc-next-page. Continue until that header is absent.
+     * Quantity sorting calculates and sorts the complete matching result on every request, then
+     * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+     * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+     * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+     * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+     * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+     * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+     * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+     * Item lists match if any nondeleted delivery falls within the complete range, without
+     * narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+     * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+     * continuation tokens and intersect all existing filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryFulfillments = CapacityManagementFunctions.getOccmDemandSignalDeliveryFulfillments(GetOccmDemandSignalDeliveryFulfillmentsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .ociCommittedDateFrom(occmDemandSignalDeliveryFulfillmentOciCommittedDateFrom)
+     *             .ociCommittedDateTo(occmDemandSignalDeliveryFulfillmentOciCommittedDateTo)
+     *             .status(occmDemandSignalDeliveryFulfillmentStatus)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalDeliveryFulfillmentsResult> getOccmDemandSignalDeliveryFulfillments() {
+        return getOccmDemandSignalDeliveryFulfillments(GetOccmDemandSignalDeliveryFulfillmentsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Fulfillments in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one coherent current fulfillment summary per matching delivery. Supply compartmentId for
+     * collection listing, or occmDemandSignalDeliveryId for an exact lookup without requiring compartmentId.
+     * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+     * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+     * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+     * the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+     * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+     * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+     * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+     * Mismatched relationships do not match. An item filter selects all that item&#39;s deliveries; an exact delivery filter returns at most one row.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+     * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+     * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+     * When compartmentId is supplied, a resource from another compartment does not match.
+     * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+     * An exact delivery filter is applied before pagination and returns at most one summary without
+     * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+     * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+     * demandSignalDeliveryId for deliveries). Each row
+     * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+     * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+     * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+     * Delivery quantities are informational; customers request movement only against an item.
+     * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+     * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+     * results, including zero, and still include opc-next-page. Continue until that header is absent.
+     * Quantity sorting calculates and sorts the complete matching result on every request, then
+     * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+     * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+     * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+     * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+     * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+     * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+     * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+     * Item lists match if any nondeleted delivery falls within the complete range, without
+     * narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+     * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+     * continuation tokens and intersect all existing filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryFulfillments = CapacityManagementFunctions.getOccmDemandSignalDeliveryFulfillments(GetOccmDemandSignalDeliveryFulfillmentsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .ociCommittedDateFrom(occmDemandSignalDeliveryFulfillmentOciCommittedDateFrom)
+     *             .ociCommittedDateTo(occmDemandSignalDeliveryFulfillmentOciCommittedDateTo)
+     *             .status(occmDemandSignalDeliveryFulfillmentStatus)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalDeliveryFulfillmentsResult> getOccmDemandSignalDeliveryFulfillmentsPlain() {
+        return getOccmDemandSignalDeliveryFulfillmentsPlain(GetOccmDemandSignalDeliveryFulfillmentsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Fulfillments in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one coherent current fulfillment summary per matching delivery. Supply compartmentId for
+     * collection listing, or occmDemandSignalDeliveryId for an exact lookup without requiring compartmentId.
+     * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+     * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+     * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+     * the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+     * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+     * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+     * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+     * Mismatched relationships do not match. An item filter selects all that item&#39;s deliveries; an exact delivery filter returns at most one row.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+     * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+     * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+     * When compartmentId is supplied, a resource from another compartment does not match.
+     * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+     * An exact delivery filter is applied before pagination and returns at most one summary without
+     * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+     * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+     * demandSignalDeliveryId for deliveries). Each row
+     * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+     * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+     * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+     * Delivery quantities are informational; customers request movement only against an item.
+     * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+     * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+     * results, including zero, and still include opc-next-page. Continue until that header is absent.
+     * Quantity sorting calculates and sorts the complete matching result on every request, then
+     * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+     * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+     * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+     * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+     * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+     * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+     * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+     * Item lists match if any nondeleted delivery falls within the complete range, without
+     * narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+     * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+     * continuation tokens and intersect all existing filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryFulfillments = CapacityManagementFunctions.getOccmDemandSignalDeliveryFulfillments(GetOccmDemandSignalDeliveryFulfillmentsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .ociCommittedDateFrom(occmDemandSignalDeliveryFulfillmentOciCommittedDateFrom)
+     *             .ociCommittedDateTo(occmDemandSignalDeliveryFulfillmentOciCommittedDateTo)
+     *             .status(occmDemandSignalDeliveryFulfillmentStatus)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalDeliveryFulfillmentsResult> getOccmDemandSignalDeliveryFulfillments(GetOccmDemandSignalDeliveryFulfillmentsArgs args) {
+        return getOccmDemandSignalDeliveryFulfillments(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Fulfillments in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one coherent current fulfillment summary per matching delivery. Supply compartmentId for
+     * collection listing, or occmDemandSignalDeliveryId for an exact lookup without requiring compartmentId.
+     * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+     * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+     * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+     * the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+     * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+     * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+     * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+     * Mismatched relationships do not match. An item filter selects all that item&#39;s deliveries; an exact delivery filter returns at most one row.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+     * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+     * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+     * When compartmentId is supplied, a resource from another compartment does not match.
+     * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+     * An exact delivery filter is applied before pagination and returns at most one summary without
+     * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+     * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+     * demandSignalDeliveryId for deliveries). Each row
+     * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+     * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+     * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+     * Delivery quantities are informational; customers request movement only against an item.
+     * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+     * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+     * results, including zero, and still include opc-next-page. Continue until that header is absent.
+     * Quantity sorting calculates and sorts the complete matching result on every request, then
+     * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+     * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+     * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+     * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+     * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+     * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+     * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+     * Item lists match if any nondeleted delivery falls within the complete range, without
+     * narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+     * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+     * continuation tokens and intersect all existing filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryFulfillments = CapacityManagementFunctions.getOccmDemandSignalDeliveryFulfillments(GetOccmDemandSignalDeliveryFulfillmentsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .ociCommittedDateFrom(occmDemandSignalDeliveryFulfillmentOciCommittedDateFrom)
+     *             .ociCommittedDateTo(occmDemandSignalDeliveryFulfillmentOciCommittedDateTo)
+     *             .status(occmDemandSignalDeliveryFulfillmentStatus)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalDeliveryFulfillmentsResult> getOccmDemandSignalDeliveryFulfillmentsPlain(GetOccmDemandSignalDeliveryFulfillmentsPlainArgs args) {
+        return getOccmDemandSignalDeliveryFulfillmentsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Fulfillments in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one coherent current fulfillment summary per matching delivery. Supply compartmentId for
+     * collection listing, or occmDemandSignalDeliveryId for an exact lookup without requiring compartmentId.
+     * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+     * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+     * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+     * the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+     * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+     * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+     * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+     * Mismatched relationships do not match. An item filter selects all that item&#39;s deliveries; an exact delivery filter returns at most one row.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+     * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+     * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+     * When compartmentId is supplied, a resource from another compartment does not match.
+     * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+     * An exact delivery filter is applied before pagination and returns at most one summary without
+     * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+     * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+     * demandSignalDeliveryId for deliveries). Each row
+     * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+     * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+     * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+     * Delivery quantities are informational; customers request movement only against an item.
+     * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+     * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+     * results, including zero, and still include opc-next-page. Continue until that header is absent.
+     * Quantity sorting calculates and sorts the complete matching result on every request, then
+     * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+     * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+     * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+     * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+     * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+     * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+     * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+     * Item lists match if any nondeleted delivery falls within the complete range, without
+     * narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+     * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+     * continuation tokens and intersect all existing filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryFulfillments = CapacityManagementFunctions.getOccmDemandSignalDeliveryFulfillments(GetOccmDemandSignalDeliveryFulfillmentsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .ociCommittedDateFrom(occmDemandSignalDeliveryFulfillmentOciCommittedDateFrom)
+     *             .ociCommittedDateTo(occmDemandSignalDeliveryFulfillmentOciCommittedDateTo)
+     *             .status(occmDemandSignalDeliveryFulfillmentStatus)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalDeliveryFulfillmentsResult> getOccmDemandSignalDeliveryFulfillments(GetOccmDemandSignalDeliveryFulfillmentsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalDeliveryFulfillments:getOccmDemandSignalDeliveryFulfillments", TypeShape.of(GetOccmDemandSignalDeliveryFulfillmentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Fulfillments in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one coherent current fulfillment summary per matching delivery. Supply compartmentId for
+     * collection listing, or occmDemandSignalDeliveryId for an exact lookup without requiring compartmentId.
+     * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+     * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+     * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+     * the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+     * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+     * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+     * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+     * Mismatched relationships do not match. An item filter selects all that item&#39;s deliveries; an exact delivery filter returns at most one row.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+     * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+     * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+     * When compartmentId is supplied, a resource from another compartment does not match.
+     * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+     * An exact delivery filter is applied before pagination and returns at most one summary without
+     * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+     * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+     * demandSignalDeliveryId for deliveries). Each row
+     * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+     * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+     * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+     * Delivery quantities are informational; customers request movement only against an item.
+     * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+     * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+     * results, including zero, and still include opc-next-page. Continue until that header is absent.
+     * Quantity sorting calculates and sorts the complete matching result on every request, then
+     * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+     * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+     * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+     * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+     * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+     * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+     * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+     * Item lists match if any nondeleted delivery falls within the complete range, without
+     * narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+     * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+     * continuation tokens and intersect all existing filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryFulfillments = CapacityManagementFunctions.getOccmDemandSignalDeliveryFulfillments(GetOccmDemandSignalDeliveryFulfillmentsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .ociCommittedDateFrom(occmDemandSignalDeliveryFulfillmentOciCommittedDateFrom)
+     *             .ociCommittedDateTo(occmDemandSignalDeliveryFulfillmentOciCommittedDateTo)
+     *             .status(occmDemandSignalDeliveryFulfillmentStatus)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalDeliveryFulfillmentsResult> getOccmDemandSignalDeliveryFulfillments(GetOccmDemandSignalDeliveryFulfillmentsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalDeliveryFulfillments:getOccmDemandSignalDeliveryFulfillments", TypeShape.of(GetOccmDemandSignalDeliveryFulfillmentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Fulfillments in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one coherent current fulfillment summary per matching delivery. Supply compartmentId for
+     * collection listing, or occmDemandSignalDeliveryId for an exact lookup without requiring compartmentId.
+     * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+     * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+     * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+     * the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+     * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+     * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+     * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+     * Mismatched relationships do not match. An item filter selects all that item&#39;s deliveries; an exact delivery filter returns at most one row.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+     * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+     * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+     * When compartmentId is supplied, a resource from another compartment does not match.
+     * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+     * An exact delivery filter is applied before pagination and returns at most one summary without
+     * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+     * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+     * demandSignalDeliveryId for deliveries). Each row
+     * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+     * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+     * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+     * Delivery quantities are informational; customers request movement only against an item.
+     * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+     * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+     * results, including zero, and still include opc-next-page. Continue until that header is absent.
+     * Quantity sorting calculates and sorts the complete matching result on every request, then
+     * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+     * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+     * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+     * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+     * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+     * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+     * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+     * Item lists match if any nondeleted delivery falls within the complete range, without
+     * narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+     * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+     * continuation tokens and intersect all existing filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryFulfillmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryFulfillments = CapacityManagementFunctions.getOccmDemandSignalDeliveryFulfillments(GetOccmDemandSignalDeliveryFulfillmentsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .ociCommittedDateFrom(occmDemandSignalDeliveryFulfillmentOciCommittedDateFrom)
+     *             .ociCommittedDateTo(occmDemandSignalDeliveryFulfillmentOciCommittedDateTo)
+     *             .status(occmDemandSignalDeliveryFulfillmentStatus)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalDeliveryFulfillmentsResult> getOccmDemandSignalDeliveryFulfillmentsPlain(GetOccmDemandSignalDeliveryFulfillmentsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getOccmDemandSignalDeliveryFulfillments:getOccmDemandSignalDeliveryFulfillments", TypeShape.of(GetOccmDemandSignalDeliveryFulfillmentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Holding Availabilities in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List physical holding entries with positive holdingQuantity, including expired entries that still
+     * contain capacity. Pending and requestable balances are provided by fulfillment; customers request
+     * movement against an item, not a holding entry.
+     * Read current allocation quantity, physical arrival, source location, reported update time and stored
+     * expiry from OCCM_PARTNER_ALLOCATION. Read commitment from the associated saved Kiev delivery
+     * timeDelivered. Derive expiryIntervalInDays as complete elapsed days between the later of arrival
+     * and commitment and the stored expiry, discarding partial days; missing inputs produce null.
+     * Return stored expiry directly without applying a 30/45-day formula.
+     * compartmentId is required. With no item or delivery filter, return all matching entries in that
+     * compartment. An item filter includes entries across that item&#39;s deliveries; a delivery filter
+     * selects entries for that delivery. Supplied demand, item and delivery filters all apply together
+     * to the saved relationships and never grant access. Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT
+     * and enforce saved customer ownership and server-controlled feature entitlement. Never-enabled
+     * customer groups receive NotAuthorizedOrNotFound.
+     * All scopes use the same paginated response. Bind continuation tokens to the authorized scope,
+     * filters and sort order; tokens do not reserve capacity. Default to timeExpires ASC (earliest expiration first), with
+     * unknown sort values last and an internal stable tie-breaker. Return unknown optional facts as JSON null.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing physical availability returns 500; unknown optional expiry does not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryHoldingAvailabilitiesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryHoldingAvailabilities = CapacityManagementFunctions.getOccmDemandSignalDeliveryHoldingAvailabilities(GetOccmDemandSignalDeliveryHoldingAvailabilitiesArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .timeAvailableFrom(occmDemandSignalDeliveryHoldingAvailabilityTimeAvailableFrom)
+     *             .timeAvailableTo(occmDemandSignalDeliveryHoldingAvailabilityTimeAvailableTo)
+     *             .timeExpiresFrom(occmDemandSignalDeliveryHoldingAvailabilityTimeExpiresFrom)
+     *             .timeExpiresTo(occmDemandSignalDeliveryHoldingAvailabilityTimeExpiresTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalDeliveryHoldingAvailabilitiesResult> getOccmDemandSignalDeliveryHoldingAvailabilities(GetOccmDemandSignalDeliveryHoldingAvailabilitiesArgs args) {
+        return getOccmDemandSignalDeliveryHoldingAvailabilities(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Holding Availabilities in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List physical holding entries with positive holdingQuantity, including expired entries that still
+     * contain capacity. Pending and requestable balances are provided by fulfillment; customers request
+     * movement against an item, not a holding entry.
+     * Read current allocation quantity, physical arrival, source location, reported update time and stored
+     * expiry from OCCM_PARTNER_ALLOCATION. Read commitment from the associated saved Kiev delivery
+     * timeDelivered. Derive expiryIntervalInDays as complete elapsed days between the later of arrival
+     * and commitment and the stored expiry, discarding partial days; missing inputs produce null.
+     * Return stored expiry directly without applying a 30/45-day formula.
+     * compartmentId is required. With no item or delivery filter, return all matching entries in that
+     * compartment. An item filter includes entries across that item&#39;s deliveries; a delivery filter
+     * selects entries for that delivery. Supplied demand, item and delivery filters all apply together
+     * to the saved relationships and never grant access. Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT
+     * and enforce saved customer ownership and server-controlled feature entitlement. Never-enabled
+     * customer groups receive NotAuthorizedOrNotFound.
+     * All scopes use the same paginated response. Bind continuation tokens to the authorized scope,
+     * filters and sort order; tokens do not reserve capacity. Default to timeExpires ASC (earliest expiration first), with
+     * unknown sort values last and an internal stable tie-breaker. Return unknown optional facts as JSON null.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing physical availability returns 500; unknown optional expiry does not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryHoldingAvailabilitiesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryHoldingAvailabilities = CapacityManagementFunctions.getOccmDemandSignalDeliveryHoldingAvailabilities(GetOccmDemandSignalDeliveryHoldingAvailabilitiesArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .timeAvailableFrom(occmDemandSignalDeliveryHoldingAvailabilityTimeAvailableFrom)
+     *             .timeAvailableTo(occmDemandSignalDeliveryHoldingAvailabilityTimeAvailableTo)
+     *             .timeExpiresFrom(occmDemandSignalDeliveryHoldingAvailabilityTimeExpiresFrom)
+     *             .timeExpiresTo(occmDemandSignalDeliveryHoldingAvailabilityTimeExpiresTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalDeliveryHoldingAvailabilitiesResult> getOccmDemandSignalDeliveryHoldingAvailabilitiesPlain(GetOccmDemandSignalDeliveryHoldingAvailabilitiesPlainArgs args) {
+        return getOccmDemandSignalDeliveryHoldingAvailabilitiesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Holding Availabilities in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List physical holding entries with positive holdingQuantity, including expired entries that still
+     * contain capacity. Pending and requestable balances are provided by fulfillment; customers request
+     * movement against an item, not a holding entry.
+     * Read current allocation quantity, physical arrival, source location, reported update time and stored
+     * expiry from OCCM_PARTNER_ALLOCATION. Read commitment from the associated saved Kiev delivery
+     * timeDelivered. Derive expiryIntervalInDays as complete elapsed days between the later of arrival
+     * and commitment and the stored expiry, discarding partial days; missing inputs produce null.
+     * Return stored expiry directly without applying a 30/45-day formula.
+     * compartmentId is required. With no item or delivery filter, return all matching entries in that
+     * compartment. An item filter includes entries across that item&#39;s deliveries; a delivery filter
+     * selects entries for that delivery. Supplied demand, item and delivery filters all apply together
+     * to the saved relationships and never grant access. Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT
+     * and enforce saved customer ownership and server-controlled feature entitlement. Never-enabled
+     * customer groups receive NotAuthorizedOrNotFound.
+     * All scopes use the same paginated response. Bind continuation tokens to the authorized scope,
+     * filters and sort order; tokens do not reserve capacity. Default to timeExpires ASC (earliest expiration first), with
+     * unknown sort values last and an internal stable tie-breaker. Return unknown optional facts as JSON null.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing physical availability returns 500; unknown optional expiry does not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryHoldingAvailabilitiesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryHoldingAvailabilities = CapacityManagementFunctions.getOccmDemandSignalDeliveryHoldingAvailabilities(GetOccmDemandSignalDeliveryHoldingAvailabilitiesArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .timeAvailableFrom(occmDemandSignalDeliveryHoldingAvailabilityTimeAvailableFrom)
+     *             .timeAvailableTo(occmDemandSignalDeliveryHoldingAvailabilityTimeAvailableTo)
+     *             .timeExpiresFrom(occmDemandSignalDeliveryHoldingAvailabilityTimeExpiresFrom)
+     *             .timeExpiresTo(occmDemandSignalDeliveryHoldingAvailabilityTimeExpiresTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalDeliveryHoldingAvailabilitiesResult> getOccmDemandSignalDeliveryHoldingAvailabilities(GetOccmDemandSignalDeliveryHoldingAvailabilitiesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalDeliveryHoldingAvailabilities:getOccmDemandSignalDeliveryHoldingAvailabilities", TypeShape.of(GetOccmDemandSignalDeliveryHoldingAvailabilitiesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Holding Availabilities in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List physical holding entries with positive holdingQuantity, including expired entries that still
+     * contain capacity. Pending and requestable balances are provided by fulfillment; customers request
+     * movement against an item, not a holding entry.
+     * Read current allocation quantity, physical arrival, source location, reported update time and stored
+     * expiry from OCCM_PARTNER_ALLOCATION. Read commitment from the associated saved Kiev delivery
+     * timeDelivered. Derive expiryIntervalInDays as complete elapsed days between the later of arrival
+     * and commitment and the stored expiry, discarding partial days; missing inputs produce null.
+     * Return stored expiry directly without applying a 30/45-day formula.
+     * compartmentId is required. With no item or delivery filter, return all matching entries in that
+     * compartment. An item filter includes entries across that item&#39;s deliveries; a delivery filter
+     * selects entries for that delivery. Supplied demand, item and delivery filters all apply together
+     * to the saved relationships and never grant access. Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT
+     * and enforce saved customer ownership and server-controlled feature entitlement. Never-enabled
+     * customer groups receive NotAuthorizedOrNotFound.
+     * All scopes use the same paginated response. Bind continuation tokens to the authorized scope,
+     * filters and sort order; tokens do not reserve capacity. Default to timeExpires ASC (earliest expiration first), with
+     * unknown sort values last and an internal stable tie-breaker. Return unknown optional facts as JSON null.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing physical availability returns 500; unknown optional expiry does not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryHoldingAvailabilitiesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryHoldingAvailabilities = CapacityManagementFunctions.getOccmDemandSignalDeliveryHoldingAvailabilities(GetOccmDemandSignalDeliveryHoldingAvailabilitiesArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .timeAvailableFrom(occmDemandSignalDeliveryHoldingAvailabilityTimeAvailableFrom)
+     *             .timeAvailableTo(occmDemandSignalDeliveryHoldingAvailabilityTimeAvailableTo)
+     *             .timeExpiresFrom(occmDemandSignalDeliveryHoldingAvailabilityTimeExpiresFrom)
+     *             .timeExpiresTo(occmDemandSignalDeliveryHoldingAvailabilityTimeExpiresTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalDeliveryHoldingAvailabilitiesResult> getOccmDemandSignalDeliveryHoldingAvailabilities(GetOccmDemandSignalDeliveryHoldingAvailabilitiesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalDeliveryHoldingAvailabilities:getOccmDemandSignalDeliveryHoldingAvailabilities", TypeShape.of(GetOccmDemandSignalDeliveryHoldingAvailabilitiesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Holding Availabilities in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List physical holding entries with positive holdingQuantity, including expired entries that still
+     * contain capacity. Pending and requestable balances are provided by fulfillment; customers request
+     * movement against an item, not a holding entry.
+     * Read current allocation quantity, physical arrival, source location, reported update time and stored
+     * expiry from OCCM_PARTNER_ALLOCATION. Read commitment from the associated saved Kiev delivery
+     * timeDelivered. Derive expiryIntervalInDays as complete elapsed days between the later of arrival
+     * and commitment and the stored expiry, discarding partial days; missing inputs produce null.
+     * Return stored expiry directly without applying a 30/45-day formula.
+     * compartmentId is required. With no item or delivery filter, return all matching entries in that
+     * compartment. An item filter includes entries across that item&#39;s deliveries; a delivery filter
+     * selects entries for that delivery. Supplied demand, item and delivery filters all apply together
+     * to the saved relationships and never grant access. Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT
+     * and enforce saved customer ownership and server-controlled feature entitlement. Never-enabled
+     * customer groups receive NotAuthorizedOrNotFound.
+     * All scopes use the same paginated response. Bind continuation tokens to the authorized scope,
+     * filters and sort order; tokens do not reserve capacity. Default to timeExpires ASC (earliest expiration first), with
+     * unknown sort values last and an internal stable tie-breaker. Return unknown optional facts as JSON null.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing physical availability returns 500; unknown optional expiry does not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryHoldingAvailabilitiesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryHoldingAvailabilities = CapacityManagementFunctions.getOccmDemandSignalDeliveryHoldingAvailabilities(GetOccmDemandSignalDeliveryHoldingAvailabilitiesArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .timeAvailableFrom(occmDemandSignalDeliveryHoldingAvailabilityTimeAvailableFrom)
+     *             .timeAvailableTo(occmDemandSignalDeliveryHoldingAvailabilityTimeAvailableTo)
+     *             .timeExpiresFrom(occmDemandSignalDeliveryHoldingAvailabilityTimeExpiresFrom)
+     *             .timeExpiresTo(occmDemandSignalDeliveryHoldingAvailabilityTimeExpiresTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalDeliveryHoldingAvailabilitiesResult> getOccmDemandSignalDeliveryHoldingAvailabilitiesPlain(GetOccmDemandSignalDeliveryHoldingAvailabilitiesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getOccmDemandSignalDeliveryHoldingAvailabilities:getOccmDemandSignalDeliveryHoldingAvailabilities", TypeShape.of(GetOccmDemandSignalDeliveryHoldingAvailabilitiesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Resources in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one historical entry per resource in each confirmed supply event. Resource IDs may repeat across events. Resource-specific details are returned in
+     * resourceProperties; its keys vary by resource type and are not filterable. Returned resource and location
+     * details are inspect-safe customer summaries. Filter by demand signal, item, delivery, movement request, region or availability
+     * domain; all supplied filters apply together against saved ownership and attribution. Results are restricted to
+     * persisted customer ownership. Query filters never grant access. Never-enabled customer groups receive
+     * NotAuthorizedOrNotFound. Page tokens bind the query scope and sort order and do not reserve capacity.
+     * Sort by actual timeSupplied, defaulting to DESC; equal values use a stable internal record tie-breaker.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing saved supply times return 500; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryResources = CapacityManagementFunctions.getOccmDemandSignalDeliveryResources(GetOccmDemandSignalDeliveryResourcesArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .availabilityDomain(occmDemandSignalDeliveryResourceAvailabilityDomain)
+     *             .capacityMoveRequestId(testCapacityMoveRequest.get("id"))
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .region(occmDemandSignalDeliveryResourceRegion)
+     *             .timeSuppliedFrom(occmDemandSignalDeliveryResourceTimeSuppliedFrom)
+     *             .timeSuppliedTo(occmDemandSignalDeliveryResourceTimeSuppliedTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalDeliveryResourcesResult> getOccmDemandSignalDeliveryResources(GetOccmDemandSignalDeliveryResourcesArgs args) {
+        return getOccmDemandSignalDeliveryResources(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Resources in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one historical entry per resource in each confirmed supply event. Resource IDs may repeat across events. Resource-specific details are returned in
+     * resourceProperties; its keys vary by resource type and are not filterable. Returned resource and location
+     * details are inspect-safe customer summaries. Filter by demand signal, item, delivery, movement request, region or availability
+     * domain; all supplied filters apply together against saved ownership and attribution. Results are restricted to
+     * persisted customer ownership. Query filters never grant access. Never-enabled customer groups receive
+     * NotAuthorizedOrNotFound. Page tokens bind the query scope and sort order and do not reserve capacity.
+     * Sort by actual timeSupplied, defaulting to DESC; equal values use a stable internal record tie-breaker.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing saved supply times return 500; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryResources = CapacityManagementFunctions.getOccmDemandSignalDeliveryResources(GetOccmDemandSignalDeliveryResourcesArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .availabilityDomain(occmDemandSignalDeliveryResourceAvailabilityDomain)
+     *             .capacityMoveRequestId(testCapacityMoveRequest.get("id"))
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .region(occmDemandSignalDeliveryResourceRegion)
+     *             .timeSuppliedFrom(occmDemandSignalDeliveryResourceTimeSuppliedFrom)
+     *             .timeSuppliedTo(occmDemandSignalDeliveryResourceTimeSuppliedTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalDeliveryResourcesResult> getOccmDemandSignalDeliveryResourcesPlain(GetOccmDemandSignalDeliveryResourcesPlainArgs args) {
+        return getOccmDemandSignalDeliveryResourcesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Resources in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one historical entry per resource in each confirmed supply event. Resource IDs may repeat across events. Resource-specific details are returned in
+     * resourceProperties; its keys vary by resource type and are not filterable. Returned resource and location
+     * details are inspect-safe customer summaries. Filter by demand signal, item, delivery, movement request, region or availability
+     * domain; all supplied filters apply together against saved ownership and attribution. Results are restricted to
+     * persisted customer ownership. Query filters never grant access. Never-enabled customer groups receive
+     * NotAuthorizedOrNotFound. Page tokens bind the query scope and sort order and do not reserve capacity.
+     * Sort by actual timeSupplied, defaulting to DESC; equal values use a stable internal record tie-breaker.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing saved supply times return 500; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryResources = CapacityManagementFunctions.getOccmDemandSignalDeliveryResources(GetOccmDemandSignalDeliveryResourcesArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .availabilityDomain(occmDemandSignalDeliveryResourceAvailabilityDomain)
+     *             .capacityMoveRequestId(testCapacityMoveRequest.get("id"))
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .region(occmDemandSignalDeliveryResourceRegion)
+     *             .timeSuppliedFrom(occmDemandSignalDeliveryResourceTimeSuppliedFrom)
+     *             .timeSuppliedTo(occmDemandSignalDeliveryResourceTimeSuppliedTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalDeliveryResourcesResult> getOccmDemandSignalDeliveryResources(GetOccmDemandSignalDeliveryResourcesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalDeliveryResources:getOccmDemandSignalDeliveryResources", TypeShape.of(GetOccmDemandSignalDeliveryResourcesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Resources in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one historical entry per resource in each confirmed supply event. Resource IDs may repeat across events. Resource-specific details are returned in
+     * resourceProperties; its keys vary by resource type and are not filterable. Returned resource and location
+     * details are inspect-safe customer summaries. Filter by demand signal, item, delivery, movement request, region or availability
+     * domain; all supplied filters apply together against saved ownership and attribution. Results are restricted to
+     * persisted customer ownership. Query filters never grant access. Never-enabled customer groups receive
+     * NotAuthorizedOrNotFound. Page tokens bind the query scope and sort order and do not reserve capacity.
+     * Sort by actual timeSupplied, defaulting to DESC; equal values use a stable internal record tie-breaker.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing saved supply times return 500; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryResources = CapacityManagementFunctions.getOccmDemandSignalDeliveryResources(GetOccmDemandSignalDeliveryResourcesArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .availabilityDomain(occmDemandSignalDeliveryResourceAvailabilityDomain)
+     *             .capacityMoveRequestId(testCapacityMoveRequest.get("id"))
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .region(occmDemandSignalDeliveryResourceRegion)
+     *             .timeSuppliedFrom(occmDemandSignalDeliveryResourceTimeSuppliedFrom)
+     *             .timeSuppliedTo(occmDemandSignalDeliveryResourceTimeSuppliedTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalDeliveryResourcesResult> getOccmDemandSignalDeliveryResources(GetOccmDemandSignalDeliveryResourcesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalDeliveryResources:getOccmDemandSignalDeliveryResources", TypeShape.of(GetOccmDemandSignalDeliveryResourcesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Delivery Resources in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one historical entry per resource in each confirmed supply event. Resource IDs may repeat across events. Resource-specific details are returned in
+     * resourceProperties; its keys vary by resource type and are not filterable. Returned resource and location
+     * details are inspect-safe customer summaries. Filter by demand signal, item, delivery, movement request, region or availability
+     * domain; all supplied filters apply together against saved ownership and attribution. Results are restricted to
+     * persisted customer ownership. Query filters never grant access. Never-enabled customer groups receive
+     * NotAuthorizedOrNotFound. Page tokens bind the query scope and sort order and do not reserve capacity.
+     * Sort by actual timeSupplied, defaulting to DESC; equal values use a stable internal record tie-breaker.
+     * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+     * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+     * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+     * Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing saved supply times return 500; omitting a range preserves the existing view and does not set a default window.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalDeliveryResourcesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalDeliveryResources = CapacityManagementFunctions.getOccmDemandSignalDeliveryResources(GetOccmDemandSignalDeliveryResourcesArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .availabilityDomain(occmDemandSignalDeliveryResourceAvailabilityDomain)
+     *             .capacityMoveRequestId(testCapacityMoveRequest.get("id"))
+     *             .occmDemandSignalDeliveryId(testOccmDemandSignalDelivery.get("id"))
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .region(occmDemandSignalDeliveryResourceRegion)
+     *             .timeSuppliedFrom(occmDemandSignalDeliveryResourceTimeSuppliedFrom)
+     *             .timeSuppliedTo(occmDemandSignalDeliveryResourceTimeSuppliedTo)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalDeliveryResourcesResult> getOccmDemandSignalDeliveryResourcesPlain(GetOccmDemandSignalDeliveryResourcesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getOccmDemandSignalDeliveryResources:getOccmDemandSignalDeliveryResources", TypeShape.of(GetOccmDemandSignalDeliveryResourcesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides details about a specific Occm Demand Signal Item resource in Oracle Cloud Infrastructure Capacity Management service.
      * 
      * This is a GET API to get the details of a demand signal item resource representing the details of the resource demanded by you.
@@ -6182,6 +5882,834 @@ public final class CapacityManagementFunctions {
      */
     public static CompletableFuture<GetOccmDemandSignalItemResult> getOccmDemandSignalItemPlain(GetOccmDemandSignalItemPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getOccmDemandSignalItem:getOccmDemandSignalItem", TypeShape.of(GetOccmDemandSignalItemResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Occm Demand Signal Item Fulfillment resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Get the aggregate fulfillment summary for this exact demand signal item version.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership
+     * from the saved resource identified by the path parameter, never from caller-supplied ownership claims.
+     * Allow every existing authorized resource. Missing
+     * and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery
+     * API contracts are unchanged. Return every summary property with explicit null for an unknown value,
+     * never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalItemFulfillment = CapacityManagementFunctions.getOccmDemandSignalItemFulfillment(GetOccmDemandSignalItemFulfillmentArgs.builder()
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalItemFulfillmentResult> getOccmDemandSignalItemFulfillment(GetOccmDemandSignalItemFulfillmentArgs args) {
+        return getOccmDemandSignalItemFulfillment(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Occm Demand Signal Item Fulfillment resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Get the aggregate fulfillment summary for this exact demand signal item version.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership
+     * from the saved resource identified by the path parameter, never from caller-supplied ownership claims.
+     * Allow every existing authorized resource. Missing
+     * and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery
+     * API contracts are unchanged. Return every summary property with explicit null for an unknown value,
+     * never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalItemFulfillment = CapacityManagementFunctions.getOccmDemandSignalItemFulfillment(GetOccmDemandSignalItemFulfillmentArgs.builder()
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalItemFulfillmentResult> getOccmDemandSignalItemFulfillmentPlain(GetOccmDemandSignalItemFulfillmentPlainArgs args) {
+        return getOccmDemandSignalItemFulfillmentPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Occm Demand Signal Item Fulfillment resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Get the aggregate fulfillment summary for this exact demand signal item version.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership
+     * from the saved resource identified by the path parameter, never from caller-supplied ownership claims.
+     * Allow every existing authorized resource. Missing
+     * and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery
+     * API contracts are unchanged. Return every summary property with explicit null for an unknown value,
+     * never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalItemFulfillment = CapacityManagementFunctions.getOccmDemandSignalItemFulfillment(GetOccmDemandSignalItemFulfillmentArgs.builder()
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalItemFulfillmentResult> getOccmDemandSignalItemFulfillment(GetOccmDemandSignalItemFulfillmentArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalItemFulfillment:getOccmDemandSignalItemFulfillment", TypeShape.of(GetOccmDemandSignalItemFulfillmentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Occm Demand Signal Item Fulfillment resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Get the aggregate fulfillment summary for this exact demand signal item version.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership
+     * from the saved resource identified by the path parameter, never from caller-supplied ownership claims.
+     * Allow every existing authorized resource. Missing
+     * and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery
+     * API contracts are unchanged. Return every summary property with explicit null for an unknown value,
+     * never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalItemFulfillment = CapacityManagementFunctions.getOccmDemandSignalItemFulfillment(GetOccmDemandSignalItemFulfillmentArgs.builder()
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalItemFulfillmentResult> getOccmDemandSignalItemFulfillment(GetOccmDemandSignalItemFulfillmentArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalItemFulfillment:getOccmDemandSignalItemFulfillment", TypeShape.of(GetOccmDemandSignalItemFulfillmentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Occm Demand Signal Item Fulfillment resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Get the aggregate fulfillment summary for this exact demand signal item version.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership
+     * from the saved resource identified by the path parameter, never from caller-supplied ownership claims.
+     * Allow every existing authorized resource. Missing
+     * and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery
+     * API contracts are unchanged. Return every summary property with explicit null for an unknown value,
+     * never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalItemFulfillment = CapacityManagementFunctions.getOccmDemandSignalItemFulfillment(GetOccmDemandSignalItemFulfillmentArgs.builder()
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalItemFulfillmentResult> getOccmDemandSignalItemFulfillmentPlain(GetOccmDemandSignalItemFulfillmentPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getOccmDemandSignalItemFulfillment:getOccmDemandSignalItemFulfillment", TypeShape.of(GetOccmDemandSignalItemFulfillmentResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Item Fulfillments in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one coherent current fulfillment summary per matching item. Supply compartmentId for
+     * collection listing, or occmDemandSignalItemId for an exact lookup without requiring compartmentId.
+     * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+     * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+     * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+     * the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+     * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+     * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+     * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+     * Mismatched relationships do not match. An exact item filter returns at most one row.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+     * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+     * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+     * When compartmentId is supplied, a resource from another compartment does not match.
+     * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+     * An exact item filter is applied before pagination and returns at most one summary without
+     * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+     * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+     * demandSignalDeliveryId for deliveries). Each row
+     * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+     * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+     * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+     * Delivery quantities are informational; customers request movement only against an item.
+     * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+     * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+     * results, including zero, and still include opc-next-page. Continue until that header is absent.
+     * Quantity sorting calculates and sorts the complete matching result on every request, then
+     * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+     * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+     * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+     * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+     * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+     * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+     * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+     * Item lists match if any nondeleted delivery falls within the complete range, without
+     * narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+     * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+     * continuation tokens and intersect all existing filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalItemFulfillments = CapacityManagementFunctions.getOccmDemandSignalItemFulfillments(GetOccmDemandSignalItemFulfillmentsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .ociCommittedDateFrom(occmDemandSignalItemFulfillmentOciCommittedDateFrom)
+     *             .ociCommittedDateTo(occmDemandSignalItemFulfillmentOciCommittedDateTo)
+     *             .status(occmDemandSignalItemFulfillmentStatus)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalItemFulfillmentsResult> getOccmDemandSignalItemFulfillments() {
+        return getOccmDemandSignalItemFulfillments(GetOccmDemandSignalItemFulfillmentsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Item Fulfillments in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one coherent current fulfillment summary per matching item. Supply compartmentId for
+     * collection listing, or occmDemandSignalItemId for an exact lookup without requiring compartmentId.
+     * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+     * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+     * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+     * the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+     * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+     * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+     * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+     * Mismatched relationships do not match. An exact item filter returns at most one row.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+     * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+     * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+     * When compartmentId is supplied, a resource from another compartment does not match.
+     * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+     * An exact item filter is applied before pagination and returns at most one summary without
+     * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+     * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+     * demandSignalDeliveryId for deliveries). Each row
+     * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+     * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+     * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+     * Delivery quantities are informational; customers request movement only against an item.
+     * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+     * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+     * results, including zero, and still include opc-next-page. Continue until that header is absent.
+     * Quantity sorting calculates and sorts the complete matching result on every request, then
+     * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+     * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+     * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+     * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+     * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+     * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+     * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+     * Item lists match if any nondeleted delivery falls within the complete range, without
+     * narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+     * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+     * continuation tokens and intersect all existing filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalItemFulfillments = CapacityManagementFunctions.getOccmDemandSignalItemFulfillments(GetOccmDemandSignalItemFulfillmentsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .ociCommittedDateFrom(occmDemandSignalItemFulfillmentOciCommittedDateFrom)
+     *             .ociCommittedDateTo(occmDemandSignalItemFulfillmentOciCommittedDateTo)
+     *             .status(occmDemandSignalItemFulfillmentStatus)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalItemFulfillmentsResult> getOccmDemandSignalItemFulfillmentsPlain() {
+        return getOccmDemandSignalItemFulfillmentsPlain(GetOccmDemandSignalItemFulfillmentsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Item Fulfillments in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one coherent current fulfillment summary per matching item. Supply compartmentId for
+     * collection listing, or occmDemandSignalItemId for an exact lookup without requiring compartmentId.
+     * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+     * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+     * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+     * the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+     * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+     * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+     * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+     * Mismatched relationships do not match. An exact item filter returns at most one row.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+     * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+     * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+     * When compartmentId is supplied, a resource from another compartment does not match.
+     * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+     * An exact item filter is applied before pagination and returns at most one summary without
+     * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+     * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+     * demandSignalDeliveryId for deliveries). Each row
+     * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+     * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+     * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+     * Delivery quantities are informational; customers request movement only against an item.
+     * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+     * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+     * results, including zero, and still include opc-next-page. Continue until that header is absent.
+     * Quantity sorting calculates and sorts the complete matching result on every request, then
+     * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+     * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+     * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+     * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+     * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+     * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+     * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+     * Item lists match if any nondeleted delivery falls within the complete range, without
+     * narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+     * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+     * continuation tokens and intersect all existing filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalItemFulfillments = CapacityManagementFunctions.getOccmDemandSignalItemFulfillments(GetOccmDemandSignalItemFulfillmentsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .ociCommittedDateFrom(occmDemandSignalItemFulfillmentOciCommittedDateFrom)
+     *             .ociCommittedDateTo(occmDemandSignalItemFulfillmentOciCommittedDateTo)
+     *             .status(occmDemandSignalItemFulfillmentStatus)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalItemFulfillmentsResult> getOccmDemandSignalItemFulfillments(GetOccmDemandSignalItemFulfillmentsArgs args) {
+        return getOccmDemandSignalItemFulfillments(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Item Fulfillments in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one coherent current fulfillment summary per matching item. Supply compartmentId for
+     * collection listing, or occmDemandSignalItemId for an exact lookup without requiring compartmentId.
+     * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+     * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+     * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+     * the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+     * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+     * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+     * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+     * Mismatched relationships do not match. An exact item filter returns at most one row.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+     * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+     * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+     * When compartmentId is supplied, a resource from another compartment does not match.
+     * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+     * An exact item filter is applied before pagination and returns at most one summary without
+     * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+     * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+     * demandSignalDeliveryId for deliveries). Each row
+     * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+     * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+     * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+     * Delivery quantities are informational; customers request movement only against an item.
+     * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+     * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+     * results, including zero, and still include opc-next-page. Continue until that header is absent.
+     * Quantity sorting calculates and sorts the complete matching result on every request, then
+     * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+     * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+     * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+     * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+     * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+     * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+     * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+     * Item lists match if any nondeleted delivery falls within the complete range, without
+     * narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+     * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+     * continuation tokens and intersect all existing filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalItemFulfillments = CapacityManagementFunctions.getOccmDemandSignalItemFulfillments(GetOccmDemandSignalItemFulfillmentsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .ociCommittedDateFrom(occmDemandSignalItemFulfillmentOciCommittedDateFrom)
+     *             .ociCommittedDateTo(occmDemandSignalItemFulfillmentOciCommittedDateTo)
+     *             .status(occmDemandSignalItemFulfillmentStatus)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalItemFulfillmentsResult> getOccmDemandSignalItemFulfillmentsPlain(GetOccmDemandSignalItemFulfillmentsPlainArgs args) {
+        return getOccmDemandSignalItemFulfillmentsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Item Fulfillments in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one coherent current fulfillment summary per matching item. Supply compartmentId for
+     * collection listing, or occmDemandSignalItemId for an exact lookup without requiring compartmentId.
+     * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+     * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+     * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+     * the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+     * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+     * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+     * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+     * Mismatched relationships do not match. An exact item filter returns at most one row.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+     * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+     * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+     * When compartmentId is supplied, a resource from another compartment does not match.
+     * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+     * An exact item filter is applied before pagination and returns at most one summary without
+     * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+     * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+     * demandSignalDeliveryId for deliveries). Each row
+     * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+     * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+     * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+     * Delivery quantities are informational; customers request movement only against an item.
+     * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+     * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+     * results, including zero, and still include opc-next-page. Continue until that header is absent.
+     * Quantity sorting calculates and sorts the complete matching result on every request, then
+     * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+     * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+     * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+     * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+     * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+     * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+     * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+     * Item lists match if any nondeleted delivery falls within the complete range, without
+     * narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+     * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+     * continuation tokens and intersect all existing filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalItemFulfillments = CapacityManagementFunctions.getOccmDemandSignalItemFulfillments(GetOccmDemandSignalItemFulfillmentsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .ociCommittedDateFrom(occmDemandSignalItemFulfillmentOciCommittedDateFrom)
+     *             .ociCommittedDateTo(occmDemandSignalItemFulfillmentOciCommittedDateTo)
+     *             .status(occmDemandSignalItemFulfillmentStatus)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalItemFulfillmentsResult> getOccmDemandSignalItemFulfillments(GetOccmDemandSignalItemFulfillmentsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalItemFulfillments:getOccmDemandSignalItemFulfillments", TypeShape.of(GetOccmDemandSignalItemFulfillmentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Item Fulfillments in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one coherent current fulfillment summary per matching item. Supply compartmentId for
+     * collection listing, or occmDemandSignalItemId for an exact lookup without requiring compartmentId.
+     * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+     * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+     * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+     * the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+     * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+     * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+     * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+     * Mismatched relationships do not match. An exact item filter returns at most one row.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+     * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+     * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+     * When compartmentId is supplied, a resource from another compartment does not match.
+     * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+     * An exact item filter is applied before pagination and returns at most one summary without
+     * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+     * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+     * demandSignalDeliveryId for deliveries). Each row
+     * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+     * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+     * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+     * Delivery quantities are informational; customers request movement only against an item.
+     * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+     * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+     * results, including zero, and still include opc-next-page. Continue until that header is absent.
+     * Quantity sorting calculates and sorts the complete matching result on every request, then
+     * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+     * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+     * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+     * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+     * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+     * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+     * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+     * Item lists match if any nondeleted delivery falls within the complete range, without
+     * narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+     * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+     * continuation tokens and intersect all existing filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalItemFulfillments = CapacityManagementFunctions.getOccmDemandSignalItemFulfillments(GetOccmDemandSignalItemFulfillmentsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .ociCommittedDateFrom(occmDemandSignalItemFulfillmentOciCommittedDateFrom)
+     *             .ociCommittedDateTo(occmDemandSignalItemFulfillmentOciCommittedDateTo)
+     *             .status(occmDemandSignalItemFulfillmentStatus)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalItemFulfillmentsResult> getOccmDemandSignalItemFulfillments(GetOccmDemandSignalItemFulfillmentsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalItemFulfillments:getOccmDemandSignalItemFulfillments", TypeShape.of(GetOccmDemandSignalItemFulfillmentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Item Fulfillments in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * List one coherent current fulfillment summary per matching item. Supply compartmentId for
+     * collection listing, or occmDemandSignalItemId for an exact lookup without requiring compartmentId.
+     * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+     * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+     * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+     * the caller&#39;s DELIVERY_READ permission and returns only an inspect-safe summary collection.
+     * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+     * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+     * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+     * Mismatched relationships do not match. An exact item filter returns at most one row.
+     * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+     * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+     * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+     * When compartmentId is supplied, a resource from another compartment does not match.
+     * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+     * An exact item filter is applied before pagination and returns at most one summary without
+     * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+     * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+     * demandSignalDeliveryId for deliveries). Each row
+     * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+     * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+     * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+     * Delivery quantities are informational; customers request movement only against an item.
+     * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+     * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+     * results, including zero, and still include opc-next-page. Continue until that header is absent.
+     * Quantity sorting calculates and sorts the complete matching result on every request, then
+     * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+     * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+     * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+     * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+     * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+     * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+     * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+     * Item lists match if any nondeleted delivery falls within the complete range, without
+     * narrowing the item&#39;s returned quantities. Delivery lists match the selected delivery only.
+     * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+     * continuation tokens and intersect all existing filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalItemFulfillmentsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalItemFulfillments = CapacityManagementFunctions.getOccmDemandSignalItemFulfillments(GetOccmDemandSignalItemFulfillmentsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .occmDemandSignalId(testOccmDemandSignal.get("id"))
+     *             .occmDemandSignalItemId(testOccmDemandSignalItem.get("id"))
+     *             .ociCommittedDateFrom(occmDemandSignalItemFulfillmentOciCommittedDateFrom)
+     *             .ociCommittedDateTo(occmDemandSignalItemFulfillmentOciCommittedDateTo)
+     *             .status(occmDemandSignalItemFulfillmentStatus)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalItemFulfillmentsResult> getOccmDemandSignalItemFulfillmentsPlain(GetOccmDemandSignalItemFulfillmentsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getOccmDemandSignalItemFulfillments:getOccmDemandSignalItemFulfillments", TypeShape.of(GetOccmDemandSignalItemFulfillmentsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides the list of Occm Demand Signal Items in Oracle Cloud Infrastructure Capacity Management service.
@@ -6407,6 +6935,476 @@ public final class CapacityManagementFunctions {
      */
     public static CompletableFuture<GetOccmDemandSignalItemsResult> getOccmDemandSignalItemsPlain(GetOccmDemandSignalItemsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getOccmDemandSignalItems:getOccmDemandSignalItems", TypeShape.of(GetOccmDemandSignalItemsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Occm Demand Signal Notification Conf resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * This is a GET API which gets the detailed information about a specific demand signal notification configuration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalNotificationConfArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalNotificationConf = CapacityManagementFunctions.getOccmDemandSignalNotificationConf(GetOccmDemandSignalNotificationConfArgs.builder()
+     *             .occmDemandSignalNotificationConfId(testOccmDemandSignalNotificationConfOciCapacityManagementOccmDemandSignalNotificationConf.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalNotificationConfResult> getOccmDemandSignalNotificationConf(GetOccmDemandSignalNotificationConfArgs args) {
+        return getOccmDemandSignalNotificationConf(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Occm Demand Signal Notification Conf resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * This is a GET API which gets the detailed information about a specific demand signal notification configuration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalNotificationConfArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalNotificationConf = CapacityManagementFunctions.getOccmDemandSignalNotificationConf(GetOccmDemandSignalNotificationConfArgs.builder()
+     *             .occmDemandSignalNotificationConfId(testOccmDemandSignalNotificationConfOciCapacityManagementOccmDemandSignalNotificationConf.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalNotificationConfResult> getOccmDemandSignalNotificationConfPlain(GetOccmDemandSignalNotificationConfPlainArgs args) {
+        return getOccmDemandSignalNotificationConfPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides details about a specific Occm Demand Signal Notification Conf resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * This is a GET API which gets the detailed information about a specific demand signal notification configuration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalNotificationConfArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalNotificationConf = CapacityManagementFunctions.getOccmDemandSignalNotificationConf(GetOccmDemandSignalNotificationConfArgs.builder()
+     *             .occmDemandSignalNotificationConfId(testOccmDemandSignalNotificationConfOciCapacityManagementOccmDemandSignalNotificationConf.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalNotificationConfResult> getOccmDemandSignalNotificationConf(GetOccmDemandSignalNotificationConfArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalNotificationConf:getOccmDemandSignalNotificationConf", TypeShape.of(GetOccmDemandSignalNotificationConfResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Occm Demand Signal Notification Conf resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * This is a GET API which gets the detailed information about a specific demand signal notification configuration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalNotificationConfArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalNotificationConf = CapacityManagementFunctions.getOccmDemandSignalNotificationConf(GetOccmDemandSignalNotificationConfArgs.builder()
+     *             .occmDemandSignalNotificationConfId(testOccmDemandSignalNotificationConfOciCapacityManagementOccmDemandSignalNotificationConf.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalNotificationConfResult> getOccmDemandSignalNotificationConf(GetOccmDemandSignalNotificationConfArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalNotificationConf:getOccmDemandSignalNotificationConf", TypeShape.of(GetOccmDemandSignalNotificationConfResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides details about a specific Occm Demand Signal Notification Conf resource in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * This is a GET API which gets the detailed information about a specific demand signal notification configuration.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalNotificationConfArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalNotificationConf = CapacityManagementFunctions.getOccmDemandSignalNotificationConf(GetOccmDemandSignalNotificationConfArgs.builder()
+     *             .occmDemandSignalNotificationConfId(testOccmDemandSignalNotificationConfOciCapacityManagementOccmDemandSignalNotificationConf.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalNotificationConfResult> getOccmDemandSignalNotificationConfPlain(GetOccmDemandSignalNotificationConfPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getOccmDemandSignalNotificationConf:getOccmDemandSignalNotificationConf", TypeShape.of(GetOccmDemandSignalNotificationConfResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Notification Confs in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Lists notification configurations in the required owning compartment or tenancy, compartmentId.
+     * Authorize INSPECT against compartmentId and return only configurations with that saved ownership.
+     * Other filters, including topicId, intersect with this scope and do not grant access.
+     * topicCompartmentId is the destination topic&#39;s compartment, not the configuration&#39;s ownership scope.
+     * Configurations have no user-assigned name or displayName, so name-based filtering is not exposed.
+     * Use the topicId filter to select configurations within the required owning compartment.
+     * notificationType describes the events the configuration publishes.
+     * Apply filters before pagination and bind continuation tokens to compartmentId and all supplied filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalNotificationConfsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalNotificationConfs = CapacityManagementFunctions.getOccmDemandSignalNotificationConfs(GetOccmDemandSignalNotificationConfsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .notificationType(occmDemandSignalNotificationConfNotificationType)
+     *             .state(occmDemandSignalNotificationConfState)
+     *             .topicId(testNotificationTopic.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalNotificationConfsResult> getOccmDemandSignalNotificationConfs(GetOccmDemandSignalNotificationConfsArgs args) {
+        return getOccmDemandSignalNotificationConfs(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Notification Confs in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Lists notification configurations in the required owning compartment or tenancy, compartmentId.
+     * Authorize INSPECT against compartmentId and return only configurations with that saved ownership.
+     * Other filters, including topicId, intersect with this scope and do not grant access.
+     * topicCompartmentId is the destination topic&#39;s compartment, not the configuration&#39;s ownership scope.
+     * Configurations have no user-assigned name or displayName, so name-based filtering is not exposed.
+     * Use the topicId filter to select configurations within the required owning compartment.
+     * notificationType describes the events the configuration publishes.
+     * Apply filters before pagination and bind continuation tokens to compartmentId and all supplied filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalNotificationConfsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalNotificationConfs = CapacityManagementFunctions.getOccmDemandSignalNotificationConfs(GetOccmDemandSignalNotificationConfsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .notificationType(occmDemandSignalNotificationConfNotificationType)
+     *             .state(occmDemandSignalNotificationConfState)
+     *             .topicId(testNotificationTopic.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalNotificationConfsResult> getOccmDemandSignalNotificationConfsPlain(GetOccmDemandSignalNotificationConfsPlainArgs args) {
+        return getOccmDemandSignalNotificationConfsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Notification Confs in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Lists notification configurations in the required owning compartment or tenancy, compartmentId.
+     * Authorize INSPECT against compartmentId and return only configurations with that saved ownership.
+     * Other filters, including topicId, intersect with this scope and do not grant access.
+     * topicCompartmentId is the destination topic&#39;s compartment, not the configuration&#39;s ownership scope.
+     * Configurations have no user-assigned name or displayName, so name-based filtering is not exposed.
+     * Use the topicId filter to select configurations within the required owning compartment.
+     * notificationType describes the events the configuration publishes.
+     * Apply filters before pagination and bind continuation tokens to compartmentId and all supplied filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalNotificationConfsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalNotificationConfs = CapacityManagementFunctions.getOccmDemandSignalNotificationConfs(GetOccmDemandSignalNotificationConfsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .notificationType(occmDemandSignalNotificationConfNotificationType)
+     *             .state(occmDemandSignalNotificationConfState)
+     *             .topicId(testNotificationTopic.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalNotificationConfsResult> getOccmDemandSignalNotificationConfs(GetOccmDemandSignalNotificationConfsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalNotificationConfs:getOccmDemandSignalNotificationConfs", TypeShape.of(GetOccmDemandSignalNotificationConfsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Notification Confs in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Lists notification configurations in the required owning compartment or tenancy, compartmentId.
+     * Authorize INSPECT against compartmentId and return only configurations with that saved ownership.
+     * Other filters, including topicId, intersect with this scope and do not grant access.
+     * topicCompartmentId is the destination topic&#39;s compartment, not the configuration&#39;s ownership scope.
+     * Configurations have no user-assigned name or displayName, so name-based filtering is not exposed.
+     * Use the topicId filter to select configurations within the required owning compartment.
+     * notificationType describes the events the configuration publishes.
+     * Apply filters before pagination and bind continuation tokens to compartmentId and all supplied filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalNotificationConfsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalNotificationConfs = CapacityManagementFunctions.getOccmDemandSignalNotificationConfs(GetOccmDemandSignalNotificationConfsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .notificationType(occmDemandSignalNotificationConfNotificationType)
+     *             .state(occmDemandSignalNotificationConfState)
+     *             .topicId(testNotificationTopic.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetOccmDemandSignalNotificationConfsResult> getOccmDemandSignalNotificationConfs(GetOccmDemandSignalNotificationConfsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("oci:CapacityManagement/getOccmDemandSignalNotificationConfs:getOccmDemandSignalNotificationConfs", TypeShape.of(GetOccmDemandSignalNotificationConfsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the list of Occm Demand Signal Notification Confs in Oracle Cloud Infrastructure Capacity Management service.
+     * 
+     * Lists notification configurations in the required owning compartment or tenancy, compartmentId.
+     * Authorize INSPECT against compartmentId and return only configurations with that saved ownership.
+     * Other filters, including topicId, intersect with this scope and do not grant access.
+     * topicCompartmentId is the destination topic&#39;s compartment, not the configuration&#39;s ownership scope.
+     * Configurations have no user-assigned name or displayName, so name-based filtering is not exposed.
+     * Use the topicId filter to select configurations within the required owning compartment.
+     * notificationType describes the events the configuration publishes.
+     * Apply filters before pagination and bind continuation tokens to compartmentId and all supplied filters.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.oci.CapacityManagement.CapacityManagementFunctions;
+     * import com.pulumi.oci.CapacityManagement.inputs.GetOccmDemandSignalNotificationConfsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var testOccmDemandSignalNotificationConfs = CapacityManagementFunctions.getOccmDemandSignalNotificationConfs(GetOccmDemandSignalNotificationConfsArgs.builder()
+     *             .compartmentId(compartmentId)
+     *             .notificationType(occmDemandSignalNotificationConfNotificationType)
+     *             .state(occmDemandSignalNotificationConfState)
+     *             .topicId(testNotificationTopic.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetOccmDemandSignalNotificationConfsResult> getOccmDemandSignalNotificationConfsPlain(GetOccmDemandSignalNotificationConfsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("oci:CapacityManagement/getOccmDemandSignalNotificationConfs:getOccmDemandSignalNotificationConfs", TypeShape.of(GetOccmDemandSignalNotificationConfsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides the list of Occm Demand Signals in Oracle Cloud Infrastructure Capacity Management service.

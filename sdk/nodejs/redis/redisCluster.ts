@@ -104,6 +104,10 @@ export class RedisCluster extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly discoveryEndpointIpAddress: pulumi.Output<string>;
     /**
+     * The private IPv6 address of the API endpoint for sharded cluster discovery.
+     */
+    declare public /*out*/ readonly discoveryEndpointIpv6address: pulumi.Output<string>;
+    /**
      * The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
      */
     declare public /*out*/ readonly discoveryFqdn: pulumi.Output<string>;
@@ -152,6 +156,10 @@ export class RedisCluster extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly primaryEndpointIpAddress: pulumi.Output<string>;
     /**
+     * The private IPv6 address of the API endpoint for the cluster's primary node.
+     */
+    declare public /*out*/ readonly primaryEndpointIpv6address: pulumi.Output<string>;
+    /**
      * The fully qualified domain name (FQDN) of the API endpoint for the cluster's primary node.
      */
     declare public /*out*/ readonly primaryFqdn: pulumi.Output<string>;
@@ -159,6 +167,10 @@ export class RedisCluster extends pulumi.CustomResource {
      * The private IP address of the API endpoint for the cluster's replica nodes.
      */
     declare public /*out*/ readonly replicasEndpointIpAddress: pulumi.Output<string>;
+    /**
+     * The private IPv6 address of the API endpoint for the cluster's replica nodes.
+     */
+    declare public /*out*/ readonly replicasEndpointIpv6address: pulumi.Output<string>;
     /**
      * The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica nodes.
      */
@@ -219,6 +231,7 @@ export class RedisCluster extends pulumi.CustomResource {
             resourceInputs["compartmentId"] = state?.compartmentId;
             resourceInputs["definedTags"] = state?.definedTags;
             resourceInputs["discoveryEndpointIpAddress"] = state?.discoveryEndpointIpAddress;
+            resourceInputs["discoveryEndpointIpv6address"] = state?.discoveryEndpointIpv6address;
             resourceInputs["discoveryFqdn"] = state?.discoveryFqdn;
             resourceInputs["displayName"] = state?.displayName;
             resourceInputs["freeformTags"] = state?.freeformTags;
@@ -231,8 +244,10 @@ export class RedisCluster extends pulumi.CustomResource {
             resourceInputs["ociCacheConfigSetId"] = state?.ociCacheConfigSetId;
             resourceInputs["primaryClusterId"] = state?.primaryClusterId;
             resourceInputs["primaryEndpointIpAddress"] = state?.primaryEndpointIpAddress;
+            resourceInputs["primaryEndpointIpv6address"] = state?.primaryEndpointIpv6address;
             resourceInputs["primaryFqdn"] = state?.primaryFqdn;
             resourceInputs["replicasEndpointIpAddress"] = state?.replicasEndpointIpAddress;
+            resourceInputs["replicasEndpointIpv6address"] = state?.replicasEndpointIpv6address;
             resourceInputs["replicasFqdn"] = state?.replicasFqdn;
             resourceInputs["securityAttributes"] = state?.securityAttributes;
             resourceInputs["shardCount"] = state?.shardCount;
@@ -281,12 +296,15 @@ export class RedisCluster extends pulumi.CustomResource {
             resourceInputs["clusterReplicationTopologies"] = undefined /*out*/;
             resourceInputs["clusterRole"] = undefined /*out*/;
             resourceInputs["discoveryEndpointIpAddress"] = undefined /*out*/;
+            resourceInputs["discoveryEndpointIpv6address"] = undefined /*out*/;
             resourceInputs["discoveryFqdn"] = undefined /*out*/;
             resourceInputs["lifecycleDetails"] = undefined /*out*/;
             resourceInputs["nodeCollections"] = undefined /*out*/;
             resourceInputs["primaryEndpointIpAddress"] = undefined /*out*/;
+            resourceInputs["primaryEndpointIpv6address"] = undefined /*out*/;
             resourceInputs["primaryFqdn"] = undefined /*out*/;
             resourceInputs["replicasEndpointIpAddress"] = undefined /*out*/;
+            resourceInputs["replicasEndpointIpv6address"] = undefined /*out*/;
             resourceInputs["replicasFqdn"] = undefined /*out*/;
             resourceInputs["state"] = undefined /*out*/;
             resourceInputs["systemTags"] = undefined /*out*/;
@@ -330,6 +348,10 @@ export interface RedisClusterState {
      * The private IP address of the API endpoint for sharded cluster discovery.
      */
     discoveryEndpointIpAddress?: pulumi.Input<string | undefined>;
+    /**
+     * The private IPv6 address of the API endpoint for sharded cluster discovery.
+     */
+    discoveryEndpointIpv6address?: pulumi.Input<string | undefined>;
     /**
      * The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
      */
@@ -379,6 +401,10 @@ export interface RedisClusterState {
      */
     primaryEndpointIpAddress?: pulumi.Input<string | undefined>;
     /**
+     * The private IPv6 address of the API endpoint for the cluster's primary node.
+     */
+    primaryEndpointIpv6address?: pulumi.Input<string | undefined>;
+    /**
      * The fully qualified domain name (FQDN) of the API endpoint for the cluster's primary node.
      */
     primaryFqdn?: pulumi.Input<string | undefined>;
@@ -386,6 +412,10 @@ export interface RedisClusterState {
      * The private IP address of the API endpoint for the cluster's replica nodes.
      */
     replicasEndpointIpAddress?: pulumi.Input<string | undefined>;
+    /**
+     * The private IPv6 address of the API endpoint for the cluster's replica nodes.
+     */
+    replicasEndpointIpv6address?: pulumi.Input<string | undefined>;
     /**
      * The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica nodes.
      */

@@ -34,6 +34,11 @@ namespace Pulumi.Oci.NetworkFirewall.Outputs
         /// </summary>
         public readonly int TotalUrls;
         /// <summary>
+        /// The type of pattern.
+        /// * SIMPLE - A simple pattern with optional subdomain and/or path suffix wildcards.
+        /// </summary>
+        public readonly string Type;
+        /// <summary>
         /// List of urls.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItemUrlResult> Urls;
@@ -50,6 +55,8 @@ namespace Pulumi.Oci.NetworkFirewall.Outputs
 
             int totalUrls,
 
+            string type,
+
             ImmutableArray<Outputs.GetNetworkFirewallPolicyUrlListsUrlListSummaryCollectionItemUrlResult> urls)
         {
             Description = description;
@@ -57,6 +64,7 @@ namespace Pulumi.Oci.NetworkFirewall.Outputs
             NetworkFirewallPolicyId = networkFirewallPolicyId;
             ParentResourceId = parentResourceId;
             TotalUrls = totalUrls;
+            Type = type;
             Urls = urls;
         }
     }

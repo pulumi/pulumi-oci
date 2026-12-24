@@ -12,6 +12,9 @@ namespace Pulumi.Oci.Oci.Inputs
 
     public sealed class GetDifStacksFilterInputArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Name of the environment variable.
+        /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 

@@ -49,6 +49,10 @@ __all__ = [
     'FleetAgentConfigurationWindowsConfigurationArgsDict',
     'FleetInventoryLogArgs',
     'FleetInventoryLogArgsDict',
+    'FleetLabelRuleSetArgs',
+    'FleetLabelRuleSetArgsDict',
+    'FleetLabelRuleSetRuleArgs',
+    'FleetLabelRuleSetRuleArgsDict',
     'FleetOperationLogArgs',
     'FleetOperationLogArgsDict',
     'JavaDownloadsJavaDownloadReportCreatedByArgs',
@@ -75,6 +79,10 @@ __all__ = [
     'TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestArgsDict',
     'TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTargetArgs',
     'TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTargetArgsDict',
+    'TaskScheduleTaskDetailsExportDataTaskRequestArgs',
+    'TaskScheduleTaskDetailsExportDataTaskRequestArgsDict',
+    'TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs',
+    'TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgsDict',
     'TaskScheduleTaskDetailsJavaMigrationTaskRequestArgs',
     'TaskScheduleTaskDetailsJavaMigrationTaskRequestArgsDict',
     'TaskScheduleTaskDetailsJavaMigrationTaskRequestTargetArgs',
@@ -115,6 +123,8 @@ __all__ = [
     'GetFleetErrorsFilterArgsDict',
     'GetFleetJavaMigrationAnalysisResultsFilterArgs',
     'GetFleetJavaMigrationAnalysisResultsFilterArgsDict',
+    'GetFleetLabelsFilterArgs',
+    'GetFleetLabelsFilterArgsDict',
     'GetFleetLibraryApplicationsFilterArgs',
     'GetFleetLibraryApplicationsFilterArgsDict',
     'GetFleetLibraryManagedInstancesFilterArgs',
@@ -407,7 +417,7 @@ class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsArgsDict(TypedD
     """
     minimum_key_size_settings: NotRequired[pulumi.Input[Optional['FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsArgsDict']]]
     """
-    (Updatable) test
+    (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
     """
     proxies: NotRequired[pulumi.Input[Optional['FleetAdvancedFeatureConfigurationLcmPostInstallationActionsProxiesArgsDict']]]
     """
@@ -433,7 +443,7 @@ class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disabled_tls_versions: (Updatable) The following post JRE installation actions are supported by the field:
                * Disable TLS 1.0 , TLS 1.1
         :param pulumi.Input[_builtins.str] global_logging_level: (Updatable) Sets the logging level in logging.properties file.
-        :param pulumi.Input['FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsArgs'] minimum_key_size_settings: (Updatable) test
+        :param pulumi.Input['FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsArgs'] minimum_key_size_settings: (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
         :param pulumi.Input['FleetAdvancedFeatureConfigurationLcmPostInstallationActionsProxiesArgs'] proxies: (Updatable) List of proxy properties to be configured in net.properties file.
         :param pulumi.Input[_builtins.bool] should_replace_certificates_operating_system: (Updatable) Restores JDK root certificates with the certificates that are available in the operating system. The following action is supported by the field:
                * Replace JDK root certificates with a list provided by the operating system.
@@ -492,7 +502,7 @@ class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsArgs:
     @pulumi.getter(name="minimumKeySizeSettings")
     def minimum_key_size_settings(self) -> pulumi.Input[Optional['FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsArgs']]:
         """
-        (Updatable) test
+        (Updatable) Minimum key size settings are validated by target JDK property bucket. EC with key size 256 is supported in both `tls` and `certpath`; it is not supported in `jar`.
         """
         return pulumi.get(self, "minimum_key_size_settings")
 
@@ -538,13 +548,13 @@ class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeS
     """
     (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
     * Changing minimum key length for RSA signed jars
-    * Changing minimum key length for EC
     * Changing minimum key length for DSA
     """
     tls: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsTlArgsDict']]]]]
     """
     (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
     * Changing minimum key length for Diffie-Hellman
+    * Changing minimum key length for EC
     """
 
 @pulumi.input_type
@@ -560,10 +570,10 @@ class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeS
                * Changing minimum key length for DSA
         :param pulumi.Input[Sequence[pulumi.Input['FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsJarArgs']]] jars: (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
                * Changing minimum key length for RSA signed jars
-               * Changing minimum key length for EC
                * Changing minimum key length for DSA
         :param pulumi.Input[Sequence[pulumi.Input['FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeSettingsTlArgs']]] tls: (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
                * Changing minimum key length for Diffie-Hellman
+               * Changing minimum key length for EC
         """
         if certpaths is not None:
             pulumi.set(__self__, "certpaths", certpaths)
@@ -593,7 +603,6 @@ class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeS
         """
         (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.jar.disabledAlgorithms will be updated with the following supported actions:
         * Changing minimum key length for RSA signed jars
-        * Changing minimum key length for EC
         * Changing minimum key length for DSA
         """
         return pulumi.get(self, "jars")
@@ -608,6 +617,7 @@ class FleetAdvancedFeatureConfigurationLcmPostInstallationActionsMinimumKeySizeS
         """
         (Updatable) Updates the minimum key size for the specified encryption algorithm. The JDK property jdk.tls.disabledAlgorithms will be updated with the following supported actions:
         * Changing minimum key length for Diffie-Hellman
+        * Changing minimum key length for EC
         """
         return pulumi.get(self, "tls")
 
@@ -1178,6 +1188,115 @@ class FleetInventoryLogArgs:
         pulumi.set(self, "log_id", value)
 
 
+class FleetLabelRuleSetArgsDict(TypedDict):
+    rules: pulumi.Input[Sequence[pulumi.Input['FleetLabelRuleSetRuleArgsDict']]]
+    """
+    (Updatable) The rules that must be satisfied within the rule set.
+    """
+
+@pulumi.input_type
+class FleetLabelRuleSetArgs:
+    def __init__(__self__, *,
+                 rules: pulumi.Input[Sequence[pulumi.Input['FleetLabelRuleSetRuleArgs']]]):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['FleetLabelRuleSetRuleArgs']]] rules: (Updatable) The rules that must be satisfied within the rule set.
+        """
+        pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> pulumi.Input[Sequence[pulumi.Input['FleetLabelRuleSetRuleArgs']]]:
+        """
+        (Updatable) The rules that must be satisfied within the rule set.
+        """
+        return pulumi.get(self, "rules")
+
+    @rules.setter
+    def rules(self, value: pulumi.Input[Sequence[pulumi.Input['FleetLabelRuleSetRuleArgs']]]):
+        pulumi.set(self, "rules", value)
+
+
+class FleetLabelRuleSetRuleArgsDict(TypedDict):
+    attribute: pulumi.Input[_builtins.str]
+    """
+    (Updatable) The application attribute used by the rule.
+    """
+    operator: pulumi.Input[_builtins.str]
+    """
+    (Updatable) The operator used by the rule. `GLOB` supports the following wildcards:
+    * `*` matches one or more characters.
+    * `?` matches exactly one character.
+    """
+    value: pulumi.Input[_builtins.str]
+    """
+    (Updatable) The value compared by the rule.
+
+    ** IMPORTANT **
+    Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+    """
+
+@pulumi.input_type
+class FleetLabelRuleSetRuleArgs:
+    def __init__(__self__, *,
+                 attribute: pulumi.Input[_builtins.str],
+                 operator: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] attribute: (Updatable) The application attribute used by the rule.
+        :param pulumi.Input[_builtins.str] operator: (Updatable) The operator used by the rule. `GLOB` supports the following wildcards:
+               * `*` matches one or more characters.
+               * `?` matches exactly one character.
+        :param pulumi.Input[_builtins.str] value: (Updatable) The value compared by the rule.
+               
+               ** IMPORTANT **
+               Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        """
+        pulumi.set(__self__, "attribute", attribute)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def attribute(self) -> pulumi.Input[_builtins.str]:
+        """
+        (Updatable) The application attribute used by the rule.
+        """
+        return pulumi.get(self, "attribute")
+
+    @attribute.setter
+    def attribute(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "attribute", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> pulumi.Input[_builtins.str]:
+        """
+        (Updatable) The operator used by the rule. `GLOB` supports the following wildcards:
+        * `*` matches one or more characters.
+        * `?` matches exactly one character.
+        """
+        return pulumi.get(self, "operator")
+
+    @operator.setter
+    def operator(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "operator", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        (Updatable) The value compared by the rule.
+
+        ** IMPORTANT **
+        Any change to a property that does not support update will force the destruction and recreation of the resource with the new property values
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+
 class FleetOperationLogArgsDict(TypedDict):
     log_group_id: pulumi.Input[_builtins.str]
     """
@@ -1599,6 +1718,10 @@ class TaskScheduleTaskDetailsArgsDict(TypedDict):
     """
     (Updatable) Details of the request to start a Java migration analyses. The analyses requires the managed instance OCID, deployed application key, source JDK version, and target JDK version of each selected application.
     """
+    export_data_task_request: NotRequired[pulumi.Input[Optional['TaskScheduleTaskDetailsExportDataTaskRequestArgsDict']]]
+    """
+    (Updatable) Details of the request to start data export.
+    """
     java_migration_task_request: NotRequired[pulumi.Input[Optional['TaskScheduleTaskDetailsJavaMigrationTaskRequestArgsDict']]]
     """
     (Updatable) Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
@@ -1631,6 +1754,7 @@ class TaskScheduleTaskDetailsArgs:
                  add_installation_site_task_request: pulumi.Input[Optional['TaskScheduleTaskDetailsAddInstallationSiteTaskRequestArgs']] = None,
                  crypto_task_request: pulumi.Input[Optional['TaskScheduleTaskDetailsCryptoTaskRequestArgs']] = None,
                  deployed_application_migration_task_request: pulumi.Input[Optional['TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestArgs']] = None,
+                 export_data_task_request: pulumi.Input[Optional['TaskScheduleTaskDetailsExportDataTaskRequestArgs']] = None,
                  java_migration_task_request: pulumi.Input[Optional['TaskScheduleTaskDetailsJavaMigrationTaskRequestArgs']] = None,
                  jfr_task_request: pulumi.Input[Optional['TaskScheduleTaskDetailsJfrTaskRequestArgs']] = None,
                  performance_tuning_task_request: pulumi.Input[Optional['TaskScheduleTaskDetailsPerformanceTuningTaskRequestArgs']] = None,
@@ -1645,6 +1769,7 @@ class TaskScheduleTaskDetailsArgs:
         :param pulumi.Input['TaskScheduleTaskDetailsAddInstallationSiteTaskRequestArgs'] add_installation_site_task_request: (Updatable) The list of Java installation sites to add.
         :param pulumi.Input['TaskScheduleTaskDetailsCryptoTaskRequestArgs'] crypto_task_request: (Updatable) Details of the request to start a JFR crypto event analysis. When the targets aren't specified, then all managed instances currently in the fleet are selected.
         :param pulumi.Input['TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestArgs'] deployed_application_migration_task_request: (Updatable) Details of the request to start a Java migration analyses. The analyses requires the managed instance OCID, deployed application key, source JDK version, and target JDK version of each selected application.
+        :param pulumi.Input['TaskScheduleTaskDetailsExportDataTaskRequestArgs'] export_data_task_request: (Updatable) Details of the request to start data export.
         :param pulumi.Input['TaskScheduleTaskDetailsJavaMigrationTaskRequestArgs'] java_migration_task_request: (Updatable) Details of the request to start a Java migration analysis. The analysis requires the managed instance OCID, application installation key, source JDK version, and target JDK version of each selected application.
         :param pulumi.Input['TaskScheduleTaskDetailsJfrTaskRequestArgs'] jfr_task_request: (Updatable) Details of the request to start JFR recordings. When the targets aren't specified, then all managed instances currently in the Fleet are selected.
         :param pulumi.Input['TaskScheduleTaskDetailsPerformanceTuningTaskRequestArgs'] performance_tuning_task_request: (Updatable) Details of the request to start a JFR performance tuning analysis.
@@ -1659,6 +1784,8 @@ class TaskScheduleTaskDetailsArgs:
             pulumi.set(__self__, "crypto_task_request", crypto_task_request)
         if deployed_application_migration_task_request is not None:
             pulumi.set(__self__, "deployed_application_migration_task_request", deployed_application_migration_task_request)
+        if export_data_task_request is not None:
+            pulumi.set(__self__, "export_data_task_request", export_data_task_request)
         if java_migration_task_request is not None:
             pulumi.set(__self__, "java_migration_task_request", java_migration_task_request)
         if jfr_task_request is not None:
@@ -1722,6 +1849,18 @@ class TaskScheduleTaskDetailsArgs:
     @deployed_application_migration_task_request.setter
     def deployed_application_migration_task_request(self, value: pulumi.Input[Optional['TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestArgs']]):
         pulumi.set(self, "deployed_application_migration_task_request", value)
+
+    @_builtins.property
+    @pulumi.getter(name="exportDataTaskRequest")
+    def export_data_task_request(self) -> pulumi.Input[Optional['TaskScheduleTaskDetailsExportDataTaskRequestArgs']]:
+        """
+        (Updatable) Details of the request to start data export.
+        """
+        return pulumi.get(self, "export_data_task_request")
+
+    @export_data_task_request.setter
+    def export_data_task_request(self, value: pulumi.Input[Optional['TaskScheduleTaskDetailsExportDataTaskRequestArgs']]):
+        pulumi.set(self, "export_data_task_request", value)
 
     @_builtins.property
     @pulumi.getter(name="javaMigrationTaskRequest")
@@ -2308,6 +2447,444 @@ class TaskScheduleTaskDetailsDeployedApplicationMigrationTaskRequestTargetArgs:
     @target_jdk_version.setter
     def target_jdk_version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "target_jdk_version", value)
+
+
+class TaskScheduleTaskDetailsExportDataTaskRequestArgsDict(TypedDict):
+    display_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (Updatable) The name of the scheduled data export.
+    """
+    export_data_filters: NotRequired[pulumi.Input[Optional['TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgsDict']]]
+    """
+    (Updatable) Filters applied when exporting data
+    """
+    export_duration: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (Updatable) The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+    """
+    export_resources: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (Updatable) Resource to export data associated from the fleets.
+    """
+    is_cross_region_acknowledged: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    (Updatable) Acknowledgement for cross region target bucket configuration.
+    """
+    target_bucket_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (Updatable) The name of the bucket where data will be exported.
+    """
+    target_bucket_namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (Updatable) The namespace of the bucket where data will be exported.
+    """
+    target_bucket_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (Updatable) The id of the region of the target bucket.
+    """
+
+@pulumi.input_type
+class TaskScheduleTaskDetailsExportDataTaskRequestArgs:
+    def __init__(__self__, *,
+                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 export_data_filters: pulumi.Input[Optional['TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs']] = None,
+                 export_duration: pulumi.Input[Optional[_builtins.str]] = None,
+                 export_resources: pulumi.Input[Optional[_builtins.str]] = None,
+                 is_cross_region_acknowledged: pulumi.Input[Optional[_builtins.bool]] = None,
+                 target_bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 target_bucket_namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                 target_bucket_region: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] display_name: (Updatable) The name of the scheduled data export.
+        :param pulumi.Input['TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs'] export_data_filters: (Updatable) Filters applied when exporting data
+        :param pulumi.Input[_builtins.str] export_duration: (Updatable) The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+        :param pulumi.Input[_builtins.str] export_resources: (Updatable) Resource to export data associated from the fleets.
+        :param pulumi.Input[_builtins.bool] is_cross_region_acknowledged: (Updatable) Acknowledgement for cross region target bucket configuration.
+        :param pulumi.Input[_builtins.str] target_bucket_name: (Updatable) The name of the bucket where data will be exported.
+        :param pulumi.Input[_builtins.str] target_bucket_namespace: (Updatable) The namespace of the bucket where data will be exported.
+        :param pulumi.Input[_builtins.str] target_bucket_region: (Updatable) The id of the region of the target bucket.
+        """
+        if display_name is not None:
+            pulumi.set(__self__, "display_name", display_name)
+        if export_data_filters is not None:
+            pulumi.set(__self__, "export_data_filters", export_data_filters)
+        if export_duration is not None:
+            pulumi.set(__self__, "export_duration", export_duration)
+        if export_resources is not None:
+            pulumi.set(__self__, "export_resources", export_resources)
+        if is_cross_region_acknowledged is not None:
+            pulumi.set(__self__, "is_cross_region_acknowledged", is_cross_region_acknowledged)
+        if target_bucket_name is not None:
+            pulumi.set(__self__, "target_bucket_name", target_bucket_name)
+        if target_bucket_namespace is not None:
+            pulumi.set(__self__, "target_bucket_namespace", target_bucket_namespace)
+        if target_bucket_region is not None:
+            pulumi.set(__self__, "target_bucket_region", target_bucket_region)
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Updatable) The name of the scheduled data export.
+        """
+        return pulumi.get(self, "display_name")
+
+    @display_name.setter
+    def display_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "display_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="exportDataFilters")
+    def export_data_filters(self) -> pulumi.Input[Optional['TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs']]:
+        """
+        (Updatable) Filters applied when exporting data
+        """
+        return pulumi.get(self, "export_data_filters")
+
+    @export_data_filters.setter
+    def export_data_filters(self, value: pulumi.Input[Optional['TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs']]):
+        pulumi.set(self, "export_data_filters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="exportDuration")
+    def export_duration(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Updatable) The duration of data to be exported for fleets. For report type Unhealthy Managed Instances, it indicates the last seen duration.
+        """
+        return pulumi.get(self, "export_duration")
+
+    @export_duration.setter
+    def export_duration(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "export_duration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="exportResources")
+    def export_resources(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Updatable) Resource to export data associated from the fleets.
+        """
+        return pulumi.get(self, "export_resources")
+
+    @export_resources.setter
+    def export_resources(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "export_resources", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isCrossRegionAcknowledged")
+    def is_cross_region_acknowledged(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        (Updatable) Acknowledgement for cross region target bucket configuration.
+        """
+        return pulumi.get(self, "is_cross_region_acknowledged")
+
+    @is_cross_region_acknowledged.setter
+    def is_cross_region_acknowledged(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_cross_region_acknowledged", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetBucketName")
+    def target_bucket_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Updatable) The name of the bucket where data will be exported.
+        """
+        return pulumi.get(self, "target_bucket_name")
+
+    @target_bucket_name.setter
+    def target_bucket_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "target_bucket_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetBucketNamespace")
+    def target_bucket_namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Updatable) The namespace of the bucket where data will be exported.
+        """
+        return pulumi.get(self, "target_bucket_namespace")
+
+    @target_bucket_namespace.setter
+    def target_bucket_namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "target_bucket_namespace", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetBucketRegion")
+    def target_bucket_region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (Updatable) The id of the region of the target bucket.
+        """
+        return pulumi.get(self, "target_bucket_region")
+
+    @target_bucket_region.setter
+    def target_bucket_region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "target_bucket_region", value)
+
+
+class TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgsDict(TypedDict):
+    application_labels: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    (Updatable) List of application labels to filter by exact match
+    """
+    application_name_contains: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    (Updatable) List of application names to filter by partial match
+    """
+    application_name_equal_tos: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    (Updatable) List of application names to filter by exact match
+    """
+    cvss_score_greater_than: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+    """
+    cvss_score_less_than: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+    """
+    java_major_versions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    (Updatable) List of Java major versions to filter by
+    """
+    java_vendors: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    (Updatable) List of Java vendors to filter by
+    """
+    java_versions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    (Updatable) List of Java versions to filter by
+    """
+    library_name_contains: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    (Updatable) List of library names to filter by partial match
+    """
+    library_name_equal_tos: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    (Updatable) List of library names to filter by exact match
+    """
+    security_statuses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    (Updatable) The security statuses of the Java Runtime
+    """
+    vulnerability_key_contains: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    (Updatable) List of vulnerability keys to filter by partial match
+    """
+    vulnerability_key_equal_tos: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    (Updatable) List of vulnerability keys to filter by exact match
+    """
+
+@pulumi.input_type
+class TaskScheduleTaskDetailsExportDataTaskRequestExportDataFiltersArgs:
+    def __init__(__self__, *,
+                 application_labels: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 application_name_contains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 application_name_equal_tos: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 cvss_score_greater_than: pulumi.Input[Optional[_builtins.float]] = None,
+                 cvss_score_less_than: pulumi.Input[Optional[_builtins.float]] = None,
+                 java_major_versions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 java_vendors: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 java_versions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 library_name_contains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 library_name_equal_tos: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 security_statuses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 vulnerability_key_contains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 vulnerability_key_equal_tos: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] application_labels: (Updatable) List of application labels to filter by exact match
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] application_name_contains: (Updatable) List of application names to filter by partial match
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] application_name_equal_tos: (Updatable) List of application names to filter by exact match
+        :param pulumi.Input[_builtins.float] cvss_score_greater_than: (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        :param pulumi.Input[_builtins.float] cvss_score_less_than: (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] java_major_versions: (Updatable) List of Java major versions to filter by
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] java_vendors: (Updatable) List of Java vendors to filter by
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] java_versions: (Updatable) List of Java versions to filter by
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] library_name_contains: (Updatable) List of library names to filter by partial match
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] library_name_equal_tos: (Updatable) List of library names to filter by exact match
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_statuses: (Updatable) The security statuses of the Java Runtime
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vulnerability_key_contains: (Updatable) List of vulnerability keys to filter by partial match
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vulnerability_key_equal_tos: (Updatable) List of vulnerability keys to filter by exact match
+        """
+        if application_labels is not None:
+            pulumi.set(__self__, "application_labels", application_labels)
+        if application_name_contains is not None:
+            pulumi.set(__self__, "application_name_contains", application_name_contains)
+        if application_name_equal_tos is not None:
+            pulumi.set(__self__, "application_name_equal_tos", application_name_equal_tos)
+        if cvss_score_greater_than is not None:
+            pulumi.set(__self__, "cvss_score_greater_than", cvss_score_greater_than)
+        if cvss_score_less_than is not None:
+            pulumi.set(__self__, "cvss_score_less_than", cvss_score_less_than)
+        if java_major_versions is not None:
+            pulumi.set(__self__, "java_major_versions", java_major_versions)
+        if java_vendors is not None:
+            pulumi.set(__self__, "java_vendors", java_vendors)
+        if java_versions is not None:
+            pulumi.set(__self__, "java_versions", java_versions)
+        if library_name_contains is not None:
+            pulumi.set(__self__, "library_name_contains", library_name_contains)
+        if library_name_equal_tos is not None:
+            pulumi.set(__self__, "library_name_equal_tos", library_name_equal_tos)
+        if security_statuses is not None:
+            pulumi.set(__self__, "security_statuses", security_statuses)
+        if vulnerability_key_contains is not None:
+            pulumi.set(__self__, "vulnerability_key_contains", vulnerability_key_contains)
+        if vulnerability_key_equal_tos is not None:
+            pulumi.set(__self__, "vulnerability_key_equal_tos", vulnerability_key_equal_tos)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationLabels")
+    def application_labels(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) List of application labels to filter by exact match
+        """
+        return pulumi.get(self, "application_labels")
+
+    @application_labels.setter
+    def application_labels(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "application_labels", value)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationNameContains")
+    def application_name_contains(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) List of application names to filter by partial match
+        """
+        return pulumi.get(self, "application_name_contains")
+
+    @application_name_contains.setter
+    def application_name_contains(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "application_name_contains", value)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationNameEqualTos")
+    def application_name_equal_tos(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) List of application names to filter by exact match
+        """
+        return pulumi.get(self, "application_name_equal_tos")
+
+    @application_name_equal_tos.setter
+    def application_name_equal_tos(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "application_name_equal_tos", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cvssScoreGreaterThan")
+    def cvss_score_greater_than(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        """
+        return pulumi.get(self, "cvss_score_greater_than")
+
+    @cvss_score_greater_than.setter
+    def cvss_score_greater_than(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "cvss_score_greater_than", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cvssScoreLessThan")
+    def cvss_score_less_than(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        (Updatable) Common Vulnerability Scoring System (CVSS) Score reported by the analysis for each vulnerability per library.
+        """
+        return pulumi.get(self, "cvss_score_less_than")
+
+    @cvss_score_less_than.setter
+    def cvss_score_less_than(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "cvss_score_less_than", value)
+
+    @_builtins.property
+    @pulumi.getter(name="javaMajorVersions")
+    def java_major_versions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) List of Java major versions to filter by
+        """
+        return pulumi.get(self, "java_major_versions")
+
+    @java_major_versions.setter
+    def java_major_versions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "java_major_versions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="javaVendors")
+    def java_vendors(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) List of Java vendors to filter by
+        """
+        return pulumi.get(self, "java_vendors")
+
+    @java_vendors.setter
+    def java_vendors(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "java_vendors", value)
+
+    @_builtins.property
+    @pulumi.getter(name="javaVersions")
+    def java_versions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) List of Java versions to filter by
+        """
+        return pulumi.get(self, "java_versions")
+
+    @java_versions.setter
+    def java_versions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "java_versions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="libraryNameContains")
+    def library_name_contains(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) List of library names to filter by partial match
+        """
+        return pulumi.get(self, "library_name_contains")
+
+    @library_name_contains.setter
+    def library_name_contains(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "library_name_contains", value)
+
+    @_builtins.property
+    @pulumi.getter(name="libraryNameEqualTos")
+    def library_name_equal_tos(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) List of library names to filter by exact match
+        """
+        return pulumi.get(self, "library_name_equal_tos")
+
+    @library_name_equal_tos.setter
+    def library_name_equal_tos(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "library_name_equal_tos", value)
+
+    @_builtins.property
+    @pulumi.getter(name="securityStatuses")
+    def security_statuses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) The security statuses of the Java Runtime
+        """
+        return pulumi.get(self, "security_statuses")
+
+    @security_statuses.setter
+    def security_statuses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "security_statuses", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vulnerabilityKeyContains")
+    def vulnerability_key_contains(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) List of vulnerability keys to filter by partial match
+        """
+        return pulumi.get(self, "vulnerability_key_contains")
+
+    @vulnerability_key_contains.setter
+    def vulnerability_key_contains(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "vulnerability_key_contains", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vulnerabilityKeyEqualTos")
+    def vulnerability_key_equal_tos(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        (Updatable) List of vulnerability keys to filter by exact match
+        """
+        return pulumi.get(self, "vulnerability_key_equal_tos")
+
+    @vulnerability_key_equal_tos.setter
+    def vulnerability_key_equal_tos(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "vulnerability_key_equal_tos", value)
 
 
 class TaskScheduleTaskDetailsJavaMigrationTaskRequestArgsDict(TypedDict):
@@ -3483,6 +4060,50 @@ class GetFleetJavaMigrationAnalysisResultsFilterArgsDict(TypedDict):
 
 @pulumi.input_type
 class GetFleetJavaMigrationAnalysisResultsFilterArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if regex is not None:
+            pulumi.set(__self__, "regex", regex)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "regex")
+
+    @regex.setter
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "regex", value)
+
+
+class GetFleetLabelsFilterArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+
+@pulumi.input_type
+class GetFleetLabelsFilterArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
                  values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],

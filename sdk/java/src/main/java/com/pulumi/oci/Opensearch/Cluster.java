@@ -11,6 +11,7 @@ import com.pulumi.oci.Opensearch.ClusterArgs;
 import com.pulumi.oci.Opensearch.inputs.ClusterState;
 import com.pulumi.oci.Opensearch.outputs.ClusterCertificateConfig;
 import com.pulumi.oci.Opensearch.outputs.ClusterLoadBalancerConfig;
+import com.pulumi.oci.Opensearch.outputs.ClusterLoggingConfig;
 import com.pulumi.oci.Opensearch.outputs.ClusterMaintenanceDetails;
 import com.pulumi.oci.Opensearch.outputs.ClusterOutboundClusterConfig;
 import com.pulumi.oci.Opensearch.outputs.ClusterRemoteReindexTrustConfig;
@@ -374,6 +375,20 @@ public class Cluster extends com.pulumi.resources.CustomResource {
      */
     public Output<ClusterLoadBalancerConfig> loadBalancerConfig() {
         return this.loadBalancerConfig;
+    }
+    /**
+     * (Updatable) Specifies logging configuration for the given cluster or pipeline
+     * 
+     */
+    @Export(name="loggingConfig", refs={ClusterLoggingConfig.class}, tree="[0]")
+    private Output<ClusterLoggingConfig> loggingConfig;
+
+    /**
+     * @return (Updatable) Specifies logging configuration for the given cluster or pipeline
+     * 
+     */
+    public Output<ClusterLoggingConfig> loggingConfig() {
+        return this.loggingConfig;
     }
     /**
      * (Updatable) Details for creation of maintenance details

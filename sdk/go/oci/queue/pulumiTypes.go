@@ -7,7 +7,7 @@ import (
 	"context"
 	"reflect"
 
-	"github.com/pulumi/pulumi-oci/sdk/v5/go/oci/internal"
+	"github.com/pulumi/pulumi-oci/sdk/v6/go/oci/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
@@ -144,6 +144,181 @@ func (o QueueCapabilityArrayOutput) Index(i pulumi.IntInput) QueueCapabilityOutp
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) QueueCapability {
 		return vs[0].([]QueueCapability)[vs[1].(int)]
 	}).(QueueCapabilityOutput)
+}
+
+type QueueFifoConfig struct {
+	// The deduplication window in seconds, from `60` through `86400`. The service default on creation is `300`. Immutable after creation.
+	DeduplicationWindowSeconds *int `pulumi:"deduplicationWindowSeconds"`
+	// `"TRUE"` or `"FALSE"`. When `"TRUE"`, deduplication is derived from the message payload when a deduplication ID is not provided. The service default on creation is `"FALSE"`. Immutable after creation.
+	IsContentBasedDedupEnabled *string `pulumi:"isContentBasedDedupEnabled"`
+	// The maximum number of in-flight messages per channel for a single-message receive. The only supported value is `1`. Immutable after creation. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+	MaxInflightPerChannel *int `pulumi:"maxInflightPerChannel"`
+}
+
+// QueueFifoConfigInput is an input type that accepts QueueFifoConfigArgs and QueueFifoConfigOutput values.
+// You can construct a concrete instance of `QueueFifoConfigInput` via:
+//
+//	QueueFifoConfigArgs{...}
+type QueueFifoConfigInput interface {
+	pulumi.Input
+
+	ToQueueFifoConfigOutput() QueueFifoConfigOutput
+	ToQueueFifoConfigOutputWithContext(context.Context) QueueFifoConfigOutput
+}
+
+type QueueFifoConfigArgs struct {
+	// The deduplication window in seconds, from `60` through `86400`. The service default on creation is `300`. Immutable after creation.
+	DeduplicationWindowSeconds pulumi.IntPtrInput `pulumi:"deduplicationWindowSeconds"`
+	// `"TRUE"` or `"FALSE"`. When `"TRUE"`, deduplication is derived from the message payload when a deduplication ID is not provided. The service default on creation is `"FALSE"`. Immutable after creation.
+	IsContentBasedDedupEnabled pulumi.StringPtrInput `pulumi:"isContentBasedDedupEnabled"`
+	// The maximum number of in-flight messages per channel for a single-message receive. The only supported value is `1`. Immutable after creation. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+	MaxInflightPerChannel pulumi.IntPtrInput `pulumi:"maxInflightPerChannel"`
+}
+
+func (QueueFifoConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueFifoConfig)(nil)).Elem()
+}
+
+func (i QueueFifoConfigArgs) ToQueueFifoConfigOutput() QueueFifoConfigOutput {
+	return i.ToQueueFifoConfigOutputWithContext(context.Background())
+}
+
+func (i QueueFifoConfigArgs) ToQueueFifoConfigOutputWithContext(ctx context.Context) QueueFifoConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueFifoConfigOutput)
+}
+
+func (i QueueFifoConfigArgs) ToQueueFifoConfigPtrOutput() QueueFifoConfigPtrOutput {
+	return i.ToQueueFifoConfigPtrOutputWithContext(context.Background())
+}
+
+func (i QueueFifoConfigArgs) ToQueueFifoConfigPtrOutputWithContext(ctx context.Context) QueueFifoConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueFifoConfigOutput).ToQueueFifoConfigPtrOutputWithContext(ctx)
+}
+
+// QueueFifoConfigPtrInput is an input type that accepts QueueFifoConfigArgs, QueueFifoConfigPtr and QueueFifoConfigPtrOutput values.
+// You can construct a concrete instance of `QueueFifoConfigPtrInput` via:
+//
+//	        QueueFifoConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type QueueFifoConfigPtrInput interface {
+	pulumi.Input
+
+	ToQueueFifoConfigPtrOutput() QueueFifoConfigPtrOutput
+	ToQueueFifoConfigPtrOutputWithContext(context.Context) QueueFifoConfigPtrOutput
+}
+
+type queueFifoConfigPtrType QueueFifoConfigArgs
+
+func QueueFifoConfigPtr(v *QueueFifoConfigArgs) QueueFifoConfigPtrInput {
+	return (*queueFifoConfigPtrType)(v)
+}
+
+func (*queueFifoConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**QueueFifoConfig)(nil)).Elem()
+}
+
+func (i *queueFifoConfigPtrType) ToQueueFifoConfigPtrOutput() QueueFifoConfigPtrOutput {
+	return i.ToQueueFifoConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *queueFifoConfigPtrType) ToQueueFifoConfigPtrOutputWithContext(ctx context.Context) QueueFifoConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueFifoConfigPtrOutput)
+}
+
+type QueueFifoConfigOutput struct{ *pulumi.OutputState }
+
+func (QueueFifoConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueFifoConfig)(nil)).Elem()
+}
+
+func (o QueueFifoConfigOutput) ToQueueFifoConfigOutput() QueueFifoConfigOutput {
+	return o
+}
+
+func (o QueueFifoConfigOutput) ToQueueFifoConfigOutputWithContext(ctx context.Context) QueueFifoConfigOutput {
+	return o
+}
+
+func (o QueueFifoConfigOutput) ToQueueFifoConfigPtrOutput() QueueFifoConfigPtrOutput {
+	return o.ToQueueFifoConfigPtrOutputWithContext(context.Background())
+}
+
+func (o QueueFifoConfigOutput) ToQueueFifoConfigPtrOutputWithContext(ctx context.Context) QueueFifoConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v QueueFifoConfig) *QueueFifoConfig {
+		return &v
+	}).(QueueFifoConfigPtrOutput)
+}
+
+// The deduplication window in seconds, from `60` through `86400`. The service default on creation is `300`. Immutable after creation.
+func (o QueueFifoConfigOutput) DeduplicationWindowSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v QueueFifoConfig) *int { return v.DeduplicationWindowSeconds }).(pulumi.IntPtrOutput)
+}
+
+// `"TRUE"` or `"FALSE"`. When `"TRUE"`, deduplication is derived from the message payload when a deduplication ID is not provided. The service default on creation is `"FALSE"`. Immutable after creation.
+func (o QueueFifoConfigOutput) IsContentBasedDedupEnabled() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v QueueFifoConfig) *string { return v.IsContentBasedDedupEnabled }).(pulumi.StringPtrOutput)
+}
+
+// The maximum number of in-flight messages per channel for a single-message receive. The only supported value is `1`. Immutable after creation. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+func (o QueueFifoConfigOutput) MaxInflightPerChannel() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v QueueFifoConfig) *int { return v.MaxInflightPerChannel }).(pulumi.IntPtrOutput)
+}
+
+type QueueFifoConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (QueueFifoConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**QueueFifoConfig)(nil)).Elem()
+}
+
+func (o QueueFifoConfigPtrOutput) ToQueueFifoConfigPtrOutput() QueueFifoConfigPtrOutput {
+	return o
+}
+
+func (o QueueFifoConfigPtrOutput) ToQueueFifoConfigPtrOutputWithContext(ctx context.Context) QueueFifoConfigPtrOutput {
+	return o
+}
+
+func (o QueueFifoConfigPtrOutput) Elem() QueueFifoConfigOutput {
+	return o.ApplyT(func(v *QueueFifoConfig) QueueFifoConfig {
+		if v != nil {
+			return *v
+		}
+		var ret QueueFifoConfig
+		return ret
+	}).(QueueFifoConfigOutput)
+}
+
+// The deduplication window in seconds, from `60` through `86400`. The service default on creation is `300`. Immutable after creation.
+func (o QueueFifoConfigPtrOutput) DeduplicationWindowSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *QueueFifoConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.DeduplicationWindowSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// `"TRUE"` or `"FALSE"`. When `"TRUE"`, deduplication is derived from the message payload when a deduplication ID is not provided. The service default on creation is `"FALSE"`. Immutable after creation.
+func (o QueueFifoConfigPtrOutput) IsContentBasedDedupEnabled() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *QueueFifoConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.IsContentBasedDedupEnabled
+	}).(pulumi.StringPtrOutput)
+}
+
+// The maximum number of in-flight messages per channel for a single-message receive. The only supported value is `1`. Immutable after creation. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+func (o QueueFifoConfigPtrOutput) MaxInflightPerChannel() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *QueueFifoConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxInflightPerChannel
+	}).(pulumi.IntPtrOutput)
 }
 
 type GetConsumerGroupsConsumerGroupCollection struct {
@@ -683,6 +858,121 @@ func (o GetQueueCapabilityArrayOutput) Index(i pulumi.IntInput) GetQueueCapabili
 	}).(GetQueueCapabilityOutput)
 }
 
+type GetQueueFifoConfig struct {
+	// The deduplication window for FIFO queues, in seconds. This setting is immutable after creation.
+	DeduplicationWindowSeconds int `pulumi:"deduplicationWindowSeconds"`
+	// If TRUE, deduplication is derived from the message payload when a deduplication id is not provided. This setting is immutable after creation.
+	IsContentBasedDedupEnabled string `pulumi:"isContentBasedDedupEnabled"`
+	// The maximum number of in-flight messages per channel for a single-message receive. The only supported value is 1. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+	MaxInflightPerChannel int `pulumi:"maxInflightPerChannel"`
+}
+
+// GetQueueFifoConfigInput is an input type that accepts GetQueueFifoConfigArgs and GetQueueFifoConfigOutput values.
+// You can construct a concrete instance of `GetQueueFifoConfigInput` via:
+//
+//	GetQueueFifoConfigArgs{...}
+type GetQueueFifoConfigInput interface {
+	pulumi.Input
+
+	ToGetQueueFifoConfigOutput() GetQueueFifoConfigOutput
+	ToGetQueueFifoConfigOutputWithContext(context.Context) GetQueueFifoConfigOutput
+}
+
+type GetQueueFifoConfigArgs struct {
+	// The deduplication window for FIFO queues, in seconds. This setting is immutable after creation.
+	DeduplicationWindowSeconds pulumi.IntInput `pulumi:"deduplicationWindowSeconds"`
+	// If TRUE, deduplication is derived from the message payload when a deduplication id is not provided. This setting is immutable after creation.
+	IsContentBasedDedupEnabled pulumi.StringInput `pulumi:"isContentBasedDedupEnabled"`
+	// The maximum number of in-flight messages per channel for a single-message receive. The only supported value is 1. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+	MaxInflightPerChannel pulumi.IntInput `pulumi:"maxInflightPerChannel"`
+}
+
+func (GetQueueFifoConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQueueFifoConfig)(nil)).Elem()
+}
+
+func (i GetQueueFifoConfigArgs) ToGetQueueFifoConfigOutput() GetQueueFifoConfigOutput {
+	return i.ToGetQueueFifoConfigOutputWithContext(context.Background())
+}
+
+func (i GetQueueFifoConfigArgs) ToGetQueueFifoConfigOutputWithContext(ctx context.Context) GetQueueFifoConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQueueFifoConfigOutput)
+}
+
+// GetQueueFifoConfigArrayInput is an input type that accepts GetQueueFifoConfigArray and GetQueueFifoConfigArrayOutput values.
+// You can construct a concrete instance of `GetQueueFifoConfigArrayInput` via:
+//
+//	GetQueueFifoConfigArray{ GetQueueFifoConfigArgs{...} }
+type GetQueueFifoConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetQueueFifoConfigArrayOutput() GetQueueFifoConfigArrayOutput
+	ToGetQueueFifoConfigArrayOutputWithContext(context.Context) GetQueueFifoConfigArrayOutput
+}
+
+type GetQueueFifoConfigArray []GetQueueFifoConfigInput
+
+func (GetQueueFifoConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetQueueFifoConfig)(nil)).Elem()
+}
+
+func (i GetQueueFifoConfigArray) ToGetQueueFifoConfigArrayOutput() GetQueueFifoConfigArrayOutput {
+	return i.ToGetQueueFifoConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetQueueFifoConfigArray) ToGetQueueFifoConfigArrayOutputWithContext(ctx context.Context) GetQueueFifoConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQueueFifoConfigArrayOutput)
+}
+
+type GetQueueFifoConfigOutput struct{ *pulumi.OutputState }
+
+func (GetQueueFifoConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQueueFifoConfig)(nil)).Elem()
+}
+
+func (o GetQueueFifoConfigOutput) ToGetQueueFifoConfigOutput() GetQueueFifoConfigOutput {
+	return o
+}
+
+func (o GetQueueFifoConfigOutput) ToGetQueueFifoConfigOutputWithContext(ctx context.Context) GetQueueFifoConfigOutput {
+	return o
+}
+
+// The deduplication window for FIFO queues, in seconds. This setting is immutable after creation.
+func (o GetQueueFifoConfigOutput) DeduplicationWindowSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQueueFifoConfig) int { return v.DeduplicationWindowSeconds }).(pulumi.IntOutput)
+}
+
+// If TRUE, deduplication is derived from the message payload when a deduplication id is not provided. This setting is immutable after creation.
+func (o GetQueueFifoConfigOutput) IsContentBasedDedupEnabled() pulumi.StringOutput {
+	return o.ApplyT(func(v GetQueueFifoConfig) string { return v.IsContentBasedDedupEnabled }).(pulumi.StringOutput)
+}
+
+// The maximum number of in-flight messages per channel for a single-message receive. The only supported value is 1. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+func (o GetQueueFifoConfigOutput) MaxInflightPerChannel() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQueueFifoConfig) int { return v.MaxInflightPerChannel }).(pulumi.IntOutput)
+}
+
+type GetQueueFifoConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetQueueFifoConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetQueueFifoConfig)(nil)).Elem()
+}
+
+func (o GetQueueFifoConfigArrayOutput) ToGetQueueFifoConfigArrayOutput() GetQueueFifoConfigArrayOutput {
+	return o
+}
+
+func (o GetQueueFifoConfigArrayOutput) ToGetQueueFifoConfigArrayOutputWithContext(ctx context.Context) GetQueueFifoConfigArrayOutput {
+	return o
+}
+
+func (o GetQueueFifoConfigArrayOutput) Index(i pulumi.IntInput) GetQueueFifoConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetQueueFifoConfig {
+		return vs[0].([]GetQueueFifoConfig)[vs[1].(int)]
+	}).(GetQueueFifoConfigOutput)
+}
+
 type GetQueuesFilter struct {
 	Name   string   `pulumi:"name"`
 	Regex  *bool    `pulumi:"regex"`
@@ -884,7 +1174,7 @@ func (o GetQueuesQueueCollectionArrayOutput) Index(i pulumi.IntInput) GetQueuesQ
 }
 
 type GetQueuesQueueCollectionItem struct {
-	// The list of capabilities enabled on the queue
+	// The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
 	Capabilities []string `pulumi:"capabilities"`
 	// The percentage of allocated queue resources that can be consumed by a single channel. For example, if a queue has a storage limit of 2Gb, and a single channel consumption limit is 0.1 (10%), that means data size of a single channel  can't exceed 200Mb. Consumption limit of 100% (default) means that a single channel can consume up-to all allocated queue's resources.
 	ChannelConsumptionLimit int `pulumi:"channelConsumptionLimit"`
@@ -898,6 +1188,8 @@ type GetQueuesQueueCollectionItem struct {
 	DefinedTags map[string]string `pulumi:"definedTags"`
 	// A filter to return only resources that match the entire display name given.
 	DisplayName string `pulumi:"displayName"`
+	// FIFO-specific configuration selected at creation and immutable after creation. This field is only applicable when `queueType` is `FIFO`.
+	FifoConfigs []GetQueuesQueueCollectionItemFifoConfig `pulumi:"fifoConfigs"`
 	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags map[string]string `pulumi:"freeformTags"`
 	// The unique queue identifier.
@@ -908,6 +1200,8 @@ type GetQueuesQueueCollectionItem struct {
 	MessagesEndpoint string `pulumi:"messagesEndpoint"`
 	PurgeTrigger     int    `pulumi:"purgeTrigger"`
 	PurgeType        string `pulumi:"purgeType"`
+	// The queue type. Queue type is immutable after creation.
+	QueueType string `pulumi:"queueType"`
 	// The retention period of the messages in the queue, in seconds.
 	RetentionInSeconds int `pulumi:"retentionInSeconds"`
 	// A filter to return only resources their lifecycleState matches the given lifecycleState.
@@ -936,7 +1230,7 @@ type GetQueuesQueueCollectionItemInput interface {
 }
 
 type GetQueuesQueueCollectionItemArgs struct {
-	// The list of capabilities enabled on the queue
+	// The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
 	Capabilities pulumi.StringArrayInput `pulumi:"capabilities"`
 	// The percentage of allocated queue resources that can be consumed by a single channel. For example, if a queue has a storage limit of 2Gb, and a single channel consumption limit is 0.1 (10%), that means data size of a single channel  can't exceed 200Mb. Consumption limit of 100% (default) means that a single channel can consume up-to all allocated queue's resources.
 	ChannelConsumptionLimit pulumi.IntInput `pulumi:"channelConsumptionLimit"`
@@ -950,6 +1244,8 @@ type GetQueuesQueueCollectionItemArgs struct {
 	DefinedTags pulumi.StringMapInput `pulumi:"definedTags"`
 	// A filter to return only resources that match the entire display name given.
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
+	// FIFO-specific configuration selected at creation and immutable after creation. This field is only applicable when `queueType` is `FIFO`.
+	FifoConfigs GetQueuesQueueCollectionItemFifoConfigArrayInput `pulumi:"fifoConfigs"`
 	// Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 	FreeformTags pulumi.StringMapInput `pulumi:"freeformTags"`
 	// The unique queue identifier.
@@ -960,6 +1256,8 @@ type GetQueuesQueueCollectionItemArgs struct {
 	MessagesEndpoint pulumi.StringInput `pulumi:"messagesEndpoint"`
 	PurgeTrigger     pulumi.IntInput    `pulumi:"purgeTrigger"`
 	PurgeType        pulumi.StringInput `pulumi:"purgeType"`
+	// The queue type. Queue type is immutable after creation.
+	QueueType pulumi.StringInput `pulumi:"queueType"`
 	// The retention period of the messages in the queue, in seconds.
 	RetentionInSeconds pulumi.IntInput `pulumi:"retentionInSeconds"`
 	// A filter to return only resources their lifecycleState matches the given lifecycleState.
@@ -1027,7 +1325,7 @@ func (o GetQueuesQueueCollectionItemOutput) ToGetQueuesQueueCollectionItemOutput
 	return o
 }
 
-// The list of capabilities enabled on the queue
+// The list of capabilities enabled on the queue. FIFO queues do not support the CONSUMER_GROUPS capability.
 func (o GetQueuesQueueCollectionItemOutput) Capabilities() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetQueuesQueueCollectionItem) []string { return v.Capabilities }).(pulumi.StringArrayOutput)
 }
@@ -1062,6 +1360,11 @@ func (o GetQueuesQueueCollectionItemOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQueuesQueueCollectionItem) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
+// FIFO-specific configuration selected at creation and immutable after creation. This field is only applicable when `queueType` is `FIFO`.
+func (o GetQueuesQueueCollectionItemOutput) FifoConfigs() GetQueuesQueueCollectionItemFifoConfigArrayOutput {
+	return o.ApplyT(func(v GetQueuesQueueCollectionItem) []GetQueuesQueueCollectionItemFifoConfig { return v.FifoConfigs }).(GetQueuesQueueCollectionItemFifoConfigArrayOutput)
+}
+
 // Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only. Example: `{"bar-key": "value"}`
 func (o GetQueuesQueueCollectionItemOutput) FreeformTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetQueuesQueueCollectionItem) map[string]string { return v.FreeformTags }).(pulumi.StringMapOutput)
@@ -1088,6 +1391,11 @@ func (o GetQueuesQueueCollectionItemOutput) PurgeTrigger() pulumi.IntOutput {
 
 func (o GetQueuesQueueCollectionItemOutput) PurgeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQueuesQueueCollectionItem) string { return v.PurgeType }).(pulumi.StringOutput)
+}
+
+// The queue type. Queue type is immutable after creation.
+func (o GetQueuesQueueCollectionItemOutput) QueueType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetQueuesQueueCollectionItem) string { return v.QueueType }).(pulumi.StringOutput)
 }
 
 // The retention period of the messages in the queue, in seconds.
@@ -1145,9 +1453,126 @@ func (o GetQueuesQueueCollectionItemArrayOutput) Index(i pulumi.IntInput) GetQue
 	}).(GetQueuesQueueCollectionItemOutput)
 }
 
+type GetQueuesQueueCollectionItemFifoConfig struct {
+	// The deduplication window for FIFO queues, in seconds. This setting is immutable after creation.
+	DeduplicationWindowSeconds int `pulumi:"deduplicationWindowSeconds"`
+	// If TRUE, deduplication is derived from the message payload when a deduplication id is not provided. This setting is immutable after creation.
+	IsContentBasedDedupEnabled string `pulumi:"isContentBasedDedupEnabled"`
+	// The maximum number of in-flight messages per channel for a single-message receive. The only supported value is 1. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+	MaxInflightPerChannel int `pulumi:"maxInflightPerChannel"`
+}
+
+// GetQueuesQueueCollectionItemFifoConfigInput is an input type that accepts GetQueuesQueueCollectionItemFifoConfigArgs and GetQueuesQueueCollectionItemFifoConfigOutput values.
+// You can construct a concrete instance of `GetQueuesQueueCollectionItemFifoConfigInput` via:
+//
+//	GetQueuesQueueCollectionItemFifoConfigArgs{...}
+type GetQueuesQueueCollectionItemFifoConfigInput interface {
+	pulumi.Input
+
+	ToGetQueuesQueueCollectionItemFifoConfigOutput() GetQueuesQueueCollectionItemFifoConfigOutput
+	ToGetQueuesQueueCollectionItemFifoConfigOutputWithContext(context.Context) GetQueuesQueueCollectionItemFifoConfigOutput
+}
+
+type GetQueuesQueueCollectionItemFifoConfigArgs struct {
+	// The deduplication window for FIFO queues, in seconds. This setting is immutable after creation.
+	DeduplicationWindowSeconds pulumi.IntInput `pulumi:"deduplicationWindowSeconds"`
+	// If TRUE, deduplication is derived from the message payload when a deduplication id is not provided. This setting is immutable after creation.
+	IsContentBasedDedupEnabled pulumi.StringInput `pulumi:"isContentBasedDedupEnabled"`
+	// The maximum number of in-flight messages per channel for a single-message receive. The only supported value is 1. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+	MaxInflightPerChannel pulumi.IntInput `pulumi:"maxInflightPerChannel"`
+}
+
+func (GetQueuesQueueCollectionItemFifoConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQueuesQueueCollectionItemFifoConfig)(nil)).Elem()
+}
+
+func (i GetQueuesQueueCollectionItemFifoConfigArgs) ToGetQueuesQueueCollectionItemFifoConfigOutput() GetQueuesQueueCollectionItemFifoConfigOutput {
+	return i.ToGetQueuesQueueCollectionItemFifoConfigOutputWithContext(context.Background())
+}
+
+func (i GetQueuesQueueCollectionItemFifoConfigArgs) ToGetQueuesQueueCollectionItemFifoConfigOutputWithContext(ctx context.Context) GetQueuesQueueCollectionItemFifoConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQueuesQueueCollectionItemFifoConfigOutput)
+}
+
+// GetQueuesQueueCollectionItemFifoConfigArrayInput is an input type that accepts GetQueuesQueueCollectionItemFifoConfigArray and GetQueuesQueueCollectionItemFifoConfigArrayOutput values.
+// You can construct a concrete instance of `GetQueuesQueueCollectionItemFifoConfigArrayInput` via:
+//
+//	GetQueuesQueueCollectionItemFifoConfigArray{ GetQueuesQueueCollectionItemFifoConfigArgs{...} }
+type GetQueuesQueueCollectionItemFifoConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetQueuesQueueCollectionItemFifoConfigArrayOutput() GetQueuesQueueCollectionItemFifoConfigArrayOutput
+	ToGetQueuesQueueCollectionItemFifoConfigArrayOutputWithContext(context.Context) GetQueuesQueueCollectionItemFifoConfigArrayOutput
+}
+
+type GetQueuesQueueCollectionItemFifoConfigArray []GetQueuesQueueCollectionItemFifoConfigInput
+
+func (GetQueuesQueueCollectionItemFifoConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetQueuesQueueCollectionItemFifoConfig)(nil)).Elem()
+}
+
+func (i GetQueuesQueueCollectionItemFifoConfigArray) ToGetQueuesQueueCollectionItemFifoConfigArrayOutput() GetQueuesQueueCollectionItemFifoConfigArrayOutput {
+	return i.ToGetQueuesQueueCollectionItemFifoConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetQueuesQueueCollectionItemFifoConfigArray) ToGetQueuesQueueCollectionItemFifoConfigArrayOutputWithContext(ctx context.Context) GetQueuesQueueCollectionItemFifoConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetQueuesQueueCollectionItemFifoConfigArrayOutput)
+}
+
+type GetQueuesQueueCollectionItemFifoConfigOutput struct{ *pulumi.OutputState }
+
+func (GetQueuesQueueCollectionItemFifoConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetQueuesQueueCollectionItemFifoConfig)(nil)).Elem()
+}
+
+func (o GetQueuesQueueCollectionItemFifoConfigOutput) ToGetQueuesQueueCollectionItemFifoConfigOutput() GetQueuesQueueCollectionItemFifoConfigOutput {
+	return o
+}
+
+func (o GetQueuesQueueCollectionItemFifoConfigOutput) ToGetQueuesQueueCollectionItemFifoConfigOutputWithContext(ctx context.Context) GetQueuesQueueCollectionItemFifoConfigOutput {
+	return o
+}
+
+// The deduplication window for FIFO queues, in seconds. This setting is immutable after creation.
+func (o GetQueuesQueueCollectionItemFifoConfigOutput) DeduplicationWindowSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQueuesQueueCollectionItemFifoConfig) int { return v.DeduplicationWindowSeconds }).(pulumi.IntOutput)
+}
+
+// If TRUE, deduplication is derived from the message payload when a deduplication id is not provided. This setting is immutable after creation.
+func (o GetQueuesQueueCollectionItemFifoConfigOutput) IsContentBasedDedupEnabled() pulumi.StringOutput {
+	return o.ApplyT(func(v GetQueuesQueueCollectionItemFifoConfig) string { return v.IsContentBasedDedupEnabled }).(pulumi.StringOutput)
+}
+
+// The maximum number of in-flight messages per channel for a single-message receive. The only supported value is 1. GetMessages can return one ordered batch of up to limit messages from an idle channel, even when limit exceeds this setting. No further messages can be received from that channel until all messages from the batch have left the in-flight state, for example through deletion or visibility expiry.
+func (o GetQueuesQueueCollectionItemFifoConfigOutput) MaxInflightPerChannel() pulumi.IntOutput {
+	return o.ApplyT(func(v GetQueuesQueueCollectionItemFifoConfig) int { return v.MaxInflightPerChannel }).(pulumi.IntOutput)
+}
+
+type GetQueuesQueueCollectionItemFifoConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetQueuesQueueCollectionItemFifoConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetQueuesQueueCollectionItemFifoConfig)(nil)).Elem()
+}
+
+func (o GetQueuesQueueCollectionItemFifoConfigArrayOutput) ToGetQueuesQueueCollectionItemFifoConfigArrayOutput() GetQueuesQueueCollectionItemFifoConfigArrayOutput {
+	return o
+}
+
+func (o GetQueuesQueueCollectionItemFifoConfigArrayOutput) ToGetQueuesQueueCollectionItemFifoConfigArrayOutputWithContext(ctx context.Context) GetQueuesQueueCollectionItemFifoConfigArrayOutput {
+	return o
+}
+
+func (o GetQueuesQueueCollectionItemFifoConfigArrayOutput) Index(i pulumi.IntInput) GetQueuesQueueCollectionItemFifoConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetQueuesQueueCollectionItemFifoConfig {
+		return vs[0].([]GetQueuesQueueCollectionItemFifoConfig)[vs[1].(int)]
+	}).(GetQueuesQueueCollectionItemFifoConfigOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*QueueCapabilityInput)(nil)).Elem(), QueueCapabilityArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueueCapabilityArrayInput)(nil)).Elem(), QueueCapabilityArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueFifoConfigInput)(nil)).Elem(), QueueFifoConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueFifoConfigPtrInput)(nil)).Elem(), QueueFifoConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConsumerGroupsConsumerGroupCollectionInput)(nil)).Elem(), GetConsumerGroupsConsumerGroupCollectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConsumerGroupsConsumerGroupCollectionArrayInput)(nil)).Elem(), GetConsumerGroupsConsumerGroupCollectionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConsumerGroupsConsumerGroupCollectionItemInput)(nil)).Elem(), GetConsumerGroupsConsumerGroupCollectionItemArgs{})
@@ -1156,14 +1581,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetConsumerGroupsFilterArrayInput)(nil)).Elem(), GetConsumerGroupsFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQueueCapabilityInput)(nil)).Elem(), GetQueueCapabilityArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQueueCapabilityArrayInput)(nil)).Elem(), GetQueueCapabilityArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQueueFifoConfigInput)(nil)).Elem(), GetQueueFifoConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQueueFifoConfigArrayInput)(nil)).Elem(), GetQueueFifoConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQueuesFilterInput)(nil)).Elem(), GetQueuesFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQueuesFilterArrayInput)(nil)).Elem(), GetQueuesFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQueuesQueueCollectionInput)(nil)).Elem(), GetQueuesQueueCollectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQueuesQueueCollectionArrayInput)(nil)).Elem(), GetQueuesQueueCollectionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQueuesQueueCollectionItemInput)(nil)).Elem(), GetQueuesQueueCollectionItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetQueuesQueueCollectionItemArrayInput)(nil)).Elem(), GetQueuesQueueCollectionItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQueuesQueueCollectionItemFifoConfigInput)(nil)).Elem(), GetQueuesQueueCollectionItemFifoConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetQueuesQueueCollectionItemFifoConfigArrayInput)(nil)).Elem(), GetQueuesQueueCollectionItemFifoConfigArray{})
 	pulumi.RegisterOutputType(QueueCapabilityOutput{})
 	pulumi.RegisterOutputType(QueueCapabilityArrayOutput{})
+	pulumi.RegisterOutputType(QueueFifoConfigOutput{})
+	pulumi.RegisterOutputType(QueueFifoConfigPtrOutput{})
 	pulumi.RegisterOutputType(GetConsumerGroupsConsumerGroupCollectionOutput{})
 	pulumi.RegisterOutputType(GetConsumerGroupsConsumerGroupCollectionArrayOutput{})
 	pulumi.RegisterOutputType(GetConsumerGroupsConsumerGroupCollectionItemOutput{})
@@ -1172,10 +1603,14 @@ func init() {
 	pulumi.RegisterOutputType(GetConsumerGroupsFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetQueueCapabilityOutput{})
 	pulumi.RegisterOutputType(GetQueueCapabilityArrayOutput{})
+	pulumi.RegisterOutputType(GetQueueFifoConfigOutput{})
+	pulumi.RegisterOutputType(GetQueueFifoConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetQueuesFilterOutput{})
 	pulumi.RegisterOutputType(GetQueuesFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetQueuesQueueCollectionOutput{})
 	pulumi.RegisterOutputType(GetQueuesQueueCollectionArrayOutput{})
 	pulumi.RegisterOutputType(GetQueuesQueueCollectionItemOutput{})
 	pulumi.RegisterOutputType(GetQueuesQueueCollectionItemArrayOutput{})
+	pulumi.RegisterOutputType(GetQueuesQueueCollectionItemFifoConfigOutput{})
+	pulumi.RegisterOutputType(GetQueuesQueueCollectionItemFifoConfigArrayOutput{})
 }

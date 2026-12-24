@@ -46,6 +46,7 @@ namespace Pulumi.Oci.FleetSoftwareUpdate
     ///                         new Oci.FleetSoftwareUpdate.Inputs.FsuCollectionComponentFleetDiscoveryFilterArgs
     ///                         {
     ///                             Type = fsuCollectionComponentsFleetDiscoveryFiltersType,
+    ///                             CustomExadataReleases = fsuCollectionComponentsFleetDiscoveryFiltersCustomExadataReleases,
     ///                             EntityType = fsuCollectionComponentsFleetDiscoveryFiltersEntityType,
     ///                             ExadataReleases = fsuCollectionComponentsFleetDiscoveryFiltersExadataReleases,
     ///                             Identifiers = fsuCollectionComponentsFleetDiscoveryFiltersIdentifiers,
@@ -82,6 +83,7 @@ namespace Pulumi.Oci.FleetSoftwareUpdate
     ///                 new Oci.FleetSoftwareUpdate.Inputs.FsuCollectionFleetDiscoveryFilterArgs
     ///                 {
     ///                     Type = fsuCollectionFleetDiscoveryFiltersType,
+    ///                     CustomExadataReleases = fsuCollectionFleetDiscoveryFiltersCustomExadataReleases,
     ///                     EntityType = fsuCollectionFleetDiscoveryFiltersEntityType,
     ///                     ExadataReleases = fsuCollectionFleetDiscoveryFiltersExadataReleases,
     ///                     Identifiers = fsuCollectionFleetDiscoveryFiltersIdentifiers,

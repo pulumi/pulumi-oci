@@ -14,7 +14,7 @@ namespace Pulumi.Oci.Oci.Outputs
     public sealed class GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailResult
     {
         /// <summary>
-        /// List of Service Dependency Details for connection creation.
+        /// Cache users to attach to this Cluster.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDifStacksStackCollectionItemDataflowConnectionConnectionDetailDifDependencyResult> DifDependencies;
         /// <summary>

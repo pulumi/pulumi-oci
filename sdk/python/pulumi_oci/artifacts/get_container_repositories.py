@@ -229,14 +229,14 @@ def get_container_repositories(compartment_id: Optional[_builtins.str] = None,
         repository_type=pulumi.get(__ret__, 'repository_type'),
         state=pulumi.get(__ret__, 'state'))
 def get_container_repositories_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                      display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetContainerRepositoriesFilterArgs', 'GetContainerRepositoriesFilterArgsDict', 'outputs.GetContainerRepositoriesFilterResult']]]]] = None,
-                                      is_public: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                      is_top_level: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                      repository_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      repository_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                      display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetContainerRepositoriesFilterArgs', 'GetContainerRepositoriesFilterArgsDict', 'outputs.GetContainerRepositoriesFilterResult']]]]] = None,
+                                      is_public: pulumi.Input[Optional[_builtins.bool]] = None,
+                                      is_top_level: pulumi.Input[Optional[_builtins.bool]] = None,
+                                      repository_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      repository_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                      state: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetContainerRepositoriesResult]:
     """
     This data source provides the list of Container Repositories in Oracle Cloud Infrastructure Artifacts service.

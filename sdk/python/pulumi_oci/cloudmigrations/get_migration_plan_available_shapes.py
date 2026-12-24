@@ -171,12 +171,12 @@ def get_migration_plan_available_shapes(availability_domain: Optional[_builtins.
         id=pulumi.get(__ret__, 'id'),
         migration_plan_id=pulumi.get(__ret__, 'migration_plan_id'),
         reserved_capacity_id=pulumi.get(__ret__, 'reserved_capacity_id'))
-def get_migration_plan_available_shapes_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               dvh_host_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMigrationPlanAvailableShapesFilterArgs', 'GetMigrationPlanAvailableShapesFilterArgsDict', 'outputs.GetMigrationPlanAvailableShapesFilterResult']]]]] = None,
+def get_migration_plan_available_shapes_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                                               compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                               dvh_host_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMigrationPlanAvailableShapesFilterArgs', 'GetMigrationPlanAvailableShapesFilterArgsDict', 'outputs.GetMigrationPlanAvailableShapesFilterResult']]]]] = None,
                                                migration_plan_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                               reserved_capacity_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                               reserved_capacity_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMigrationPlanAvailableShapesResult]:
     """
     This data source provides the list of Migration Plan Available Shapes in Oracle Cloud Infrastructure Cloud Migrations service.

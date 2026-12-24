@@ -154,11 +154,11 @@ def get_subscription_redemptions(filters: Optional[Sequence[Union['GetSubscripti
         tenancy_id=pulumi.get(__ret__, 'tenancy_id'),
         time_redeemed_greater_than_or_equal_to=pulumi.get(__ret__, 'time_redeemed_greater_than_or_equal_to'),
         time_redeemed_less_than=pulumi.get(__ret__, 'time_redeemed_less_than'))
-def get_subscription_redemptions_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSubscriptionRedemptionsFilterArgs', 'GetSubscriptionRedemptionsFilterArgsDict', 'outputs.GetSubscriptionRedemptionsFilterResult']]]]] = None,
+def get_subscription_redemptions_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSubscriptionRedemptionsFilterArgs', 'GetSubscriptionRedemptionsFilterArgsDict', 'outputs.GetSubscriptionRedemptionsFilterResult']]]]] = None,
                                         subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         tenancy_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        time_redeemed_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        time_redeemed_less_than: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        time_redeemed_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                        time_redeemed_less_than: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubscriptionRedemptionsResult]:
     """
     This data source provides the list of Subscription Redemptions in Oracle Cloud Infrastructure Usage Proxy service.

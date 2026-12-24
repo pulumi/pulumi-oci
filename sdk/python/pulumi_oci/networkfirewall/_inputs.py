@@ -742,16 +742,16 @@ class NetworkFirewallPolicyUrlListUrlArgs:
 
 
 class GetNetworkFirewallPoliciesFilterArgsDict(TypedDict):
-    name: _builtins.str
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetNetworkFirewallPoliciesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
         if regex is not None:
@@ -759,48 +759,48 @@ class GetNetworkFirewallPoliciesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetNetworkFirewallPolicyAddressListsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Unique name to identify the group of addresses to be used in the policy rules.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetNetworkFirewallPolicyAddressListsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: Unique name to identify the group of addresses to be used in the policy rules.
+        :param pulumi.Input[_builtins.str] name: Unique name to identify the group of addresses to be used in the policy rules.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -809,51 +809,51 @@ class GetNetworkFirewallPolicyAddressListsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Unique name to identify the group of addresses to be used in the policy rules.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetNetworkFirewallPolicyApplicationGroupsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the application Group.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetNetworkFirewallPolicyApplicationGroupsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: Name of the application Group.
+        :param pulumi.Input[_builtins.str] name: Name of the application Group.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -862,51 +862,51 @@ class GetNetworkFirewallPolicyApplicationGroupsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the application Group.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetNetworkFirewallPolicyApplicationsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the application.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetNetworkFirewallPolicyApplicationsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: Name of the application.
+        :param pulumi.Input[_builtins.str] name: Name of the application.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -915,51 +915,51 @@ class GetNetworkFirewallPolicyApplicationsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the application.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetNetworkFirewallPolicyDecryptionProfilesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Unique Name of the decryption profile.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetNetworkFirewallPolicyDecryptionProfilesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: Unique Name of the decryption profile.
+        :param pulumi.Input[_builtins.str] name: Unique Name of the decryption profile.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -968,51 +968,51 @@ class GetNetworkFirewallPolicyDecryptionProfilesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Unique Name of the decryption profile.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetNetworkFirewallPolicyDecryptionRulesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name for the decryption rule, must be unique within the policy.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetNetworkFirewallPolicyDecryptionRulesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: Name for the decryption rule, must be unique within the policy.
+        :param pulumi.Input[_builtins.str] name: Name for the decryption rule, must be unique within the policy.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -1021,51 +1021,51 @@ class GetNetworkFirewallPolicyDecryptionRulesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name for the decryption rule, must be unique within the policy.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetNetworkFirewallPolicyNatRulesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name for the NAT rule, must be unique within the policy.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetNetworkFirewallPolicyNatRulesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: Name for the NAT rule, must be unique within the policy.
+        :param pulumi.Input[_builtins.str] name: Name for the NAT rule, must be unique within the policy.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -1074,51 +1074,51 @@ class GetNetworkFirewallPolicyNatRulesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name for the NAT rule, must be unique within the policy.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetNetworkFirewallPolicySecurityRulesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name for the Security rule, must be unique within the policy.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetNetworkFirewallPolicySecurityRulesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: Name for the Security rule, must be unique within the policy.
+        :param pulumi.Input[_builtins.str] name: Name for the Security rule, must be unique within the policy.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -1127,51 +1127,51 @@ class GetNetworkFirewallPolicySecurityRulesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name for the Security rule, must be unique within the policy.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetNetworkFirewallPolicyServiceListsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the service Group.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetNetworkFirewallPolicyServiceListsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: Name of the service Group.
+        :param pulumi.Input[_builtins.str] name: Name of the service Group.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -1180,51 +1180,51 @@ class GetNetworkFirewallPolicyServiceListsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the service Group.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetNetworkFirewallPolicyServicesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of the service.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetNetworkFirewallPolicyServicesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: Name of the service.
+        :param pulumi.Input[_builtins.str] name: Name of the service.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -1233,51 +1233,51 @@ class GetNetworkFirewallPolicyServicesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of the service.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetNetworkFirewallPolicyTunnelInspectionRulesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name for the Tunnel Inspection Rule, must be unique within the policy.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetNetworkFirewallPolicyTunnelInspectionRulesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: Name for the Tunnel Inspection Rule, must be unique within the policy.
+        :param pulumi.Input[_builtins.str] name: Name for the Tunnel Inspection Rule, must be unique within the policy.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -1286,51 +1286,51 @@ class GetNetworkFirewallPolicyTunnelInspectionRulesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name for the Tunnel Inspection Rule, must be unique within the policy.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetNetworkFirewallPolicyUrlListsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Unique name identifier for the URL list.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetNetworkFirewallPolicyUrlListsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: Unique name identifier for the URL list.
+        :param pulumi.Input[_builtins.str] name: Unique name identifier for the URL list.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -1339,46 +1339,46 @@ class GetNetworkFirewallPolicyUrlListsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Unique name identifier for the URL list.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetNetworkFirewallsFilterArgsDict(TypedDict):
-    name: _builtins.str
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetNetworkFirewallsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
         if regex is not None:
@@ -1386,29 +1386,29 @@ class GetNetworkFirewallsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 

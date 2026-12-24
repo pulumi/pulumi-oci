@@ -163,11 +163,11 @@ def get_private_application_packages(display_name: Optional[_builtins.str] = Non
         private_application_id=pulumi.get(__ret__, 'private_application_id'),
         private_application_package_collections=pulumi.get(__ret__, 'private_application_package_collections'),
         private_application_package_id=pulumi.get(__ret__, 'private_application_package_id'))
-def get_private_application_packages_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPrivateApplicationPackagesFilterArgs', 'GetPrivateApplicationPackagesFilterArgsDict', 'outputs.GetPrivateApplicationPackagesFilterResult']]]]] = None,
-                                            package_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_private_application_packages_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPrivateApplicationPackagesFilterArgs', 'GetPrivateApplicationPackagesFilterArgsDict', 'outputs.GetPrivateApplicationPackagesFilterResult']]]]] = None,
+                                            package_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                             private_application_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            private_application_package_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            private_application_package_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPrivateApplicationPackagesResult]:
     """
     This data source provides the list of Private Application Packages in Oracle Cloud Infrastructure Service Catalog service.

@@ -256,17 +256,17 @@ def get_fleet_crypto_analysis_results(aggregation_mode: Optional[_builtins.str] 
         non_compliant_finding_count_greater_than=pulumi.get(__ret__, 'non_compliant_finding_count_greater_than'),
         time_end=pulumi.get(__ret__, 'time_end'),
         time_start=pulumi.get(__ret__, 'time_start'))
-def get_fleet_crypto_analysis_results_output(aggregation_mode: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFleetCryptoAnalysisResultsFilterArgs', 'GetFleetCryptoAnalysisResultsFilterArgsDict', 'outputs.GetFleetCryptoAnalysisResultsFilterResult']]]]] = None,
-                                             finding_count: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                             finding_count_greater_than: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_fleet_crypto_analysis_results_output(aggregation_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFleetCryptoAnalysisResultsFilterArgs', 'GetFleetCryptoAnalysisResultsFilterArgsDict', 'outputs.GetFleetCryptoAnalysisResultsFilterResult']]]]] = None,
+                                             finding_count: pulumi.Input[Optional[_builtins.int]] = None,
+                                             finding_count_greater_than: pulumi.Input[Optional[_builtins.int]] = None,
                                              fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             host_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             managed_instance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             non_compliant_finding_count: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                             non_compliant_finding_count_greater_than: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                             time_end: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             time_start: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                             host_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                             managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                             non_compliant_finding_count: pulumi.Input[Optional[_builtins.int]] = None,
+                                             non_compliant_finding_count_greater_than: pulumi.Input[Optional[_builtins.int]] = None,
+                                             time_end: pulumi.Input[Optional[_builtins.str]] = None,
+                                             time_start: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetCryptoAnalysisResultsResult]:
     """
     This data source provides the list of Fleet Crypto Analysis Results in Oracle Cloud Infrastructure Jms service.

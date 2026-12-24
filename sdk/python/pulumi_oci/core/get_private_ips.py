@@ -234,13 +234,13 @@ def get_private_ips(filters: Optional[Sequence[Union['GetPrivateIpsFilterArgs', 
         subnet_id=pulumi.get(__ret__, 'subnet_id'),
         vlan_id=pulumi.get(__ret__, 'vlan_id'),
         vnic_id=pulumi.get(__ret__, 'vnic_id'))
-def get_private_ips_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPrivateIpsFilterArgs', 'GetPrivateIpsFilterArgsDict', 'outputs.GetPrivateIpsFilterResult']]]]] = None,
-                           ip_address: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           ip_state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           lifetime: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           subnet_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           vlan_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           vnic_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_private_ips_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPrivateIpsFilterArgs', 'GetPrivateIpsFilterArgsDict', 'outputs.GetPrivateIpsFilterResult']]]]] = None,
+                           ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                           ip_state: pulumi.Input[Optional[_builtins.str]] = None,
+                           lifetime: pulumi.Input[Optional[_builtins.str]] = None,
+                           subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           vlan_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           vnic_id: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPrivateIpsResult]:
     """
     This data source provides the list of Private Ips in Oracle Cloud Infrastructure Core service.

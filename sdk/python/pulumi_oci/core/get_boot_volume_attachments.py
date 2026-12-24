@@ -169,10 +169,10 @@ def get_boot_volume_attachments(availability_domain: Optional[_builtins.str] = N
         id=pulumi.get(__ret__, 'id'),
         instance_id=pulumi.get(__ret__, 'instance_id'))
 def get_boot_volume_attachments_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
-                                       boot_volume_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       boot_volume_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetBootVolumeAttachmentsFilterArgs', 'GetBootVolumeAttachmentsFilterArgsDict', 'outputs.GetBootVolumeAttachmentsFilterResult']]]]] = None,
-                                       instance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetBootVolumeAttachmentsFilterArgs', 'GetBootVolumeAttachmentsFilterArgsDict', 'outputs.GetBootVolumeAttachmentsFilterResult']]]]] = None,
+                                       instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBootVolumeAttachmentsResult]:
     """
     This data source provides the list of Boot Volume Attachments in Oracle Cloud Infrastructure Core service.

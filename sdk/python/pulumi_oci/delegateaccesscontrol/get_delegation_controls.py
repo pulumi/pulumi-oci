@@ -181,11 +181,11 @@ def get_delegation_controls(compartment_id: Optional[_builtins.str] = None,
         resource_type=pulumi.get(__ret__, 'resource_type'),
         state=pulumi.get(__ret__, 'state'))
 def get_delegation_controls_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDelegationControlsFilterArgs', 'GetDelegationControlsFilterArgsDict', 'outputs.GetDelegationControlsFilterResult']]]]] = None,
-                                   resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   resource_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDelegationControlsFilterArgs', 'GetDelegationControlsFilterArgsDict', 'outputs.GetDelegationControlsFilterResult']]]]] = None,
+                                   resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   resource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                   state: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDelegationControlsResult]:
     """
     This data source provides the list of Delegation Controls in Oracle Cloud Infrastructure Delegate Access Control service.

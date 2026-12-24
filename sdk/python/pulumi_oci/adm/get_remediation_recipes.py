@@ -154,11 +154,11 @@ def get_remediation_recipes(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         remediation_recipe_collections=pulumi.get(__ret__, 'remediation_recipe_collections'),
         state=pulumi.get(__ret__, 'state'))
-def get_remediation_recipes_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRemediationRecipesFilterArgs', 'GetRemediationRecipesFilterArgsDict', 'outputs.GetRemediationRecipesFilterResult']]]]] = None,
-                                   id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_remediation_recipes_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRemediationRecipesFilterArgs', 'GetRemediationRecipesFilterArgsDict', 'outputs.GetRemediationRecipesFilterResult']]]]] = None,
+                                   id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   state: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRemediationRecipesResult]:
     """
     This data source provides the list of Remediation Recipes in Oracle Cloud Infrastructure Adm service.

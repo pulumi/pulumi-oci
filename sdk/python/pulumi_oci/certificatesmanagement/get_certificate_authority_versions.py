@@ -134,8 +134,8 @@ def get_certificate_authority_versions(certificate_authority_id: Optional[_built
         id=pulumi.get(__ret__, 'id'),
         version_number=pulumi.get(__ret__, 'version_number'))
 def get_certificate_authority_versions_output(certificate_authority_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCertificateAuthorityVersionsFilterArgs', 'GetCertificateAuthorityVersionsFilterArgsDict', 'outputs.GetCertificateAuthorityVersionsFilterResult']]]]] = None,
-                                              version_number: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCertificateAuthorityVersionsFilterArgs', 'GetCertificateAuthorityVersionsFilterArgsDict', 'outputs.GetCertificateAuthorityVersionsFilterResult']]]]] = None,
+                                              version_number: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCertificateAuthorityVersionsResult]:
     """
     This data source provides the list of Certificate Authority Versions in Oracle Cloud Infrastructure Certificates Management service.

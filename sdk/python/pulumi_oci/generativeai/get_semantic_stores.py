@@ -167,12 +167,12 @@ def get_semantic_stores(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         semantic_store_collections=pulumi.get(__ret__, 'semantic_store_collections'),
         states=pulumi.get(__ret__, 'states'))
-def get_semantic_stores_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               data_source_querying_connection_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSemanticStoresFilterArgs', 'GetSemanticStoresFilterArgsDict', 'outputs.GetSemanticStoresFilterResult']]]]] = None,
-                               id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               states: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_semantic_stores_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               data_source_querying_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSemanticStoresFilterArgs', 'GetSemanticStoresFilterArgsDict', 'outputs.GetSemanticStoresFilterResult']]]]] = None,
+                               id: pulumi.Input[Optional[_builtins.str]] = None,
+                               states: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSemanticStoresResult]:
     """
     This data source provides the list of Semantic Stores in Oracle Cloud Infrastructure Generative AI service.

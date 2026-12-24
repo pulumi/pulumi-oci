@@ -144,9 +144,9 @@ def get_deployment_versions(compartment_id: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
 def get_deployment_versions_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   deployment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   deployment_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDeploymentVersionsFilterArgs', 'GetDeploymentVersionsFilterArgsDict', 'outputs.GetDeploymentVersionsFilterResult']]]]] = None,
+                                   deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   deployment_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDeploymentVersionsFilterArgs', 'GetDeploymentVersionsFilterArgsDict', 'outputs.GetDeploymentVersionsFilterResult']]]]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDeploymentVersionsResult]:
     """
     This data source provides the list of Deployment Versions in Oracle Cloud Infrastructure Golden Gate service.

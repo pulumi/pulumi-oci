@@ -133,8 +133,8 @@ def get_external_exadata_infrastructures(compartment_id: Optional[_builtins.str]
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
 def get_external_exadata_infrastructures_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetExternalExadataInfrastructuresFilterArgs', 'GetExternalExadataInfrastructuresFilterArgsDict', 'outputs.GetExternalExadataInfrastructuresFilterResult']]]]] = None,
+                                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetExternalExadataInfrastructuresFilterArgs', 'GetExternalExadataInfrastructuresFilterArgsDict', 'outputs.GetExternalExadataInfrastructuresFilterResult']]]]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExternalExadataInfrastructuresResult]:
     """
     This data source provides the list of External Exadata Infrastructures in Oracle Cloud Infrastructure Database Management service.

@@ -166,10 +166,10 @@ def get_repository_refs(commit_id: Optional[_builtins.str] = None,
         ref_type=pulumi.get(__ret__, 'ref_type'),
         repository_id=pulumi.get(__ret__, 'repository_id'),
         repository_ref_collections=pulumi.get(__ret__, 'repository_ref_collections'))
-def get_repository_refs_output(commit_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRepositoryRefsFilterArgs', 'GetRepositoryRefsFilterArgsDict', 'outputs.GetRepositoryRefsFilterResult']]]]] = None,
-                               ref_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               ref_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_repository_refs_output(commit_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRepositoryRefsFilterArgs', 'GetRepositoryRefsFilterArgsDict', 'outputs.GetRepositoryRefsFilterResult']]]]] = None,
+                               ref_name: pulumi.Input[Optional[_builtins.str]] = None,
+                               ref_type: pulumi.Input[Optional[_builtins.str]] = None,
                                repository_id: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRepositoryRefsResult]:
     """

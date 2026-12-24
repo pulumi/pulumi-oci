@@ -154,10 +154,10 @@ def get_tsig_keys(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         tsig_keys=pulumi.get(__ret__, 'tsig_keys'))
 def get_tsig_keys_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetTsigKeysFilterArgs', 'GetTsigKeysFilterArgsDict', 'outputs.GetTsigKeysFilterResult']]]]] = None,
-                         id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetTsigKeysFilterArgs', 'GetTsigKeysFilterArgsDict', 'outputs.GetTsigKeysFilterResult']]]]] = None,
+                         id: pulumi.Input[Optional[_builtins.str]] = None,
+                         name: pulumi.Input[Optional[_builtins.str]] = None,
+                         state: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTsigKeysResult]:
     """
     This data source provides the list of Tsig Keys in Oracle Cloud Infrastructure DNS service.

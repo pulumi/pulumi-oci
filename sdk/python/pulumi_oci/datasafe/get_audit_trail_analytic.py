@@ -170,11 +170,11 @@ def get_audit_trail_analytic(access_level: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         items=pulumi.get(__ret__, 'items'),
         target_id=pulumi.get(__ret__, 'target_id'))
-def get_audit_trail_analytic_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_audit_trail_analytic_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                     compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                    group_bies: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                    target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                    group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                    target_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAuditTrailAnalyticResult]:
     """
     This data source provides details about a specific Audit Trail Analytic resource in Oracle Cloud Infrastructure Data Safe service.

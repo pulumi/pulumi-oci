@@ -217,15 +217,15 @@ def get_fleet_credentials(compartment_id: Optional[_builtins.str] = None,
         resource_id=pulumi.get(__ret__, 'resource_id'),
         state=pulumi.get(__ret__, 'state'),
         target=pulumi.get(__ret__, 'target'))
-def get_fleet_credentials_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 credential_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFleetCredentialsFilterArgs', 'GetFleetCredentialsFilterArgsDict', 'outputs.GetFleetCredentialsFilterResult']]]]] = None,
+def get_fleet_credentials_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 credential_level: pulumi.Input[Optional[_builtins.str]] = None,
+                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFleetCredentialsFilterArgs', 'GetFleetCredentialsFilterArgsDict', 'outputs.GetFleetCredentialsFilterResult']]]]] = None,
                                  fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 target: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 state: pulumi.Input[Optional[_builtins.str]] = None,
+                                 target: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetCredentialsResult]:
     """
     This data source provides the list of Fleet Credentials in Oracle Cloud Infrastructure Fleet Apps Management service.

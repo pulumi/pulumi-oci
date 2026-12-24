@@ -171,11 +171,11 @@ def get_projects(compartment_id: Optional[_builtins.str] = None,
         projects=pulumi.get(__ret__, 'projects'),
         state=pulumi.get(__ret__, 'state'))
 def get_projects_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                        created_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetProjectsFilterArgs', 'GetProjectsFilterArgsDict', 'outputs.GetProjectsFilterResult']]]]] = None,
-                        id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        created_by: pulumi.Input[Optional[_builtins.str]] = None,
+                        display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetProjectsFilterArgs', 'GetProjectsFilterArgsDict', 'outputs.GetProjectsFilterResult']]]]] = None,
+                        id: pulumi.Input[Optional[_builtins.str]] = None,
+                        state: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProjectsResult]:
     """
     This data source provides the list of Projects in Oracle Cloud Infrastructure Data Science service.

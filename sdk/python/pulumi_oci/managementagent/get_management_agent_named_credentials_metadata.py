@@ -114,7 +114,7 @@ def get_management_agent_named_credentials_metadata(compartment_id: Optional[_bu
         management_agent_id=pulumi.get(__ret__, 'management_agent_id'),
         metadatas=pulumi.get(__ret__, 'metadatas'))
 def get_management_agent_named_credentials_metadata_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                           management_agent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                           management_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagementAgentNamedCredentialsMetadataResult]:
     """
     This data source provides details about a specific Management Agent Named Credentials Metadata resource in Oracle Cloud Infrastructure Management Agent service.

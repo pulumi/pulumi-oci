@@ -183,12 +183,12 @@ def get_exadb_vm_clusters(cluster_placement_group_id: Optional[_builtins.str] = 
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
-def get_exadb_vm_clusters_output(cluster_placement_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_exadb_vm_clusters_output(cluster_placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 exascale_db_storage_vault_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetExadbVmClustersFilterArgs', 'GetExadbVmClustersFilterArgsDict', 'outputs.GetExadbVmClustersFilterResult']]]]] = None,
-                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 exascale_db_storage_vault_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetExadbVmClustersFilterArgs', 'GetExadbVmClustersFilterArgsDict', 'outputs.GetExadbVmClustersFilterResult']]]]] = None,
+                                 state: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExadbVmClustersResult]:
     """
     This data source provides the list of Exadb Vm Clusters in Oracle Cloud Infrastructure Database service.

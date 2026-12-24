@@ -171,11 +171,11 @@ def get_audit_events(access_level: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         scim_query=pulumi.get(__ret__, 'scim_query'))
-def get_audit_events_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_audit_events_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAuditEventsFilterArgs', 'GetAuditEventsFilterArgsDict', 'outputs.GetAuditEventsFilterResult']]]]] = None,
-                            scim_query: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAuditEventsFilterArgs', 'GetAuditEventsFilterArgsDict', 'outputs.GetAuditEventsFilterResult']]]]] = None,
+                            scim_query: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAuditEventsResult]:
     """
     This data source provides the list of Audit Events in Oracle Cloud Infrastructure Data Safe service.

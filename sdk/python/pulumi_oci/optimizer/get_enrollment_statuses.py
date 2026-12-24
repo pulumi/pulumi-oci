@@ -150,9 +150,9 @@ def get_enrollment_statuses(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         status=pulumi.get(__ret__, 'status'))
 def get_enrollment_statuses_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetEnrollmentStatusesFilterArgs', 'GetEnrollmentStatusesFilterArgsDict', 'outputs.GetEnrollmentStatusesFilterResult']]]]] = None,
-                                   state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetEnrollmentStatusesFilterArgs', 'GetEnrollmentStatusesFilterArgsDict', 'outputs.GetEnrollmentStatusesFilterResult']]]]] = None,
+                                   state: pulumi.Input[Optional[_builtins.str]] = None,
+                                   status: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEnrollmentStatusesResult]:
     """
     This data source provides the list of Enrollment Statuses in Oracle Cloud Infrastructure Optimizer service.

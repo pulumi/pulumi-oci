@@ -127,7 +127,7 @@ def get_work_request_log_entries(compartment_id: Optional[_builtins.str] = None,
         work_request_id=pulumi.get(__ret__, 'work_request_id'),
         work_request_log_entries=pulumi.get(__ret__, 'work_request_log_entries'))
 def get_work_request_log_entries_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetWorkRequestLogEntriesFilterArgs', 'GetWorkRequestLogEntriesFilterArgsDict', 'outputs.GetWorkRequestLogEntriesFilterResult']]]]] = None,
+                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetWorkRequestLogEntriesFilterArgs', 'GetWorkRequestLogEntriesFilterArgsDict', 'outputs.GetWorkRequestLogEntriesFilterResult']]]]] = None,
                                         work_request_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkRequestLogEntriesResult]:
     """

@@ -181,11 +181,11 @@ def get_applications(compartment_id: Optional[_builtins.str] = None,
         owner_principal_id=pulumi.get(__ret__, 'owner_principal_id'),
         spark_version=pulumi.get(__ret__, 'spark_version'))
 def get_applications_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            display_name_starts_with: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetApplicationsFilterArgs', 'GetApplicationsFilterArgsDict', 'outputs.GetApplicationsFilterResult']]]]] = None,
-                            owner_principal_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            spark_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                            display_name_starts_with: pulumi.Input[Optional[_builtins.str]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetApplicationsFilterArgs', 'GetApplicationsFilterArgsDict', 'outputs.GetApplicationsFilterResult']]]]] = None,
+                            owner_principal_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            spark_version: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApplicationsResult]:
     """
     This data source provides the list of Applications in Oracle Cloud Infrastructure Data Flow service.

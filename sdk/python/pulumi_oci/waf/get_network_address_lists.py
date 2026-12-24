@@ -154,10 +154,10 @@ def get_network_address_lists(compartment_id: Optional[_builtins.str] = None,
         network_address_list_collections=pulumi.get(__ret__, 'network_address_list_collections'),
         states=pulumi.get(__ret__, 'states'))
 def get_network_address_lists_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNetworkAddressListsFilterArgs', 'GetNetworkAddressListsFilterArgsDict', 'outputs.GetNetworkAddressListsFilterResult']]]]] = None,
-                                     id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     states: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNetworkAddressListsFilterArgs', 'GetNetworkAddressListsFilterArgsDict', 'outputs.GetNetworkAddressListsFilterResult']]]]] = None,
+                                     id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     states: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkAddressListsResult]:
     """
     This data source provides the list of Network Address Lists in Oracle Cloud Infrastructure Waf service.

@@ -196,12 +196,12 @@ def get_user_assessment_profile_analytics(access_level: Optional[_builtins.str] 
         profile_name=pulumi.get(__ret__, 'profile_name'),
         target_id=pulumi.get(__ret__, 'target_id'),
         user_assessment_id=pulumi.get(__ret__, 'user_assessment_id'))
-def get_user_assessment_profile_analytics_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_user_assessment_profile_analytics_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetUserAssessmentProfileAnalyticsFilterArgs', 'GetUserAssessmentProfileAnalyticsFilterArgsDict', 'outputs.GetUserAssessmentProfileAnalyticsFilterResult']]]]] = None,
-                                                 profile_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                 compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUserAssessmentProfileAnalyticsFilterArgs', 'GetUserAssessmentProfileAnalyticsFilterArgsDict', 'outputs.GetUserAssessmentProfileAnalyticsFilterResult']]]]] = None,
+                                                 profile_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 target_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                  user_assessment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUserAssessmentProfileAnalyticsResult]:
     """

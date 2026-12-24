@@ -161,10 +161,10 @@ def get_connection_databaseconnectiontypes(compartment_id: Optional[_builtins.st
         source_connection_id=pulumi.get(__ret__, 'source_connection_id'),
         technology_types=pulumi.get(__ret__, 'technology_types'))
 def get_connection_databaseconnectiontypes_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  connection_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetConnectionDatabaseconnectiontypesFilterArgs', 'GetConnectionDatabaseconnectiontypesFilterArgsDict', 'outputs.GetConnectionDatabaseconnectiontypesFilterResult']]]]] = None,
-                                                  source_connection_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  technology_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                                  connection_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetConnectionDatabaseconnectiontypesFilterArgs', 'GetConnectionDatabaseconnectiontypesFilterArgsDict', 'outputs.GetConnectionDatabaseconnectiontypesFilterResult']]]]] = None,
+                                                  source_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  technology_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectionDatabaseconnectiontypesResult]:
     """
     This data source provides the list of Connection Databaseconnectiontypes in Oracle Cloud Infrastructure Database Migration service.

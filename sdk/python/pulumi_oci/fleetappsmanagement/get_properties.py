@@ -188,13 +188,13 @@ def get_properties(compartment_id: Optional[_builtins.str] = None,
         scope=pulumi.get(__ret__, 'scope'),
         state=pulumi.get(__ret__, 'state'),
         type=pulumi.get(__ret__, 'type'))
-def get_properties_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPropertiesFilterArgs', 'GetPropertiesFilterArgsDict', 'outputs.GetPropertiesFilterResult']]]]] = None,
-                          id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          scope: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_properties_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPropertiesFilterArgs', 'GetPropertiesFilterArgsDict', 'outputs.GetPropertiesFilterResult']]]]] = None,
+                          id: pulumi.Input[Optional[_builtins.str]] = None,
+                          scope: pulumi.Input[Optional[_builtins.str]] = None,
+                          state: pulumi.Input[Optional[_builtins.str]] = None,
+                          type: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPropertiesResult]:
     """
     This data source provides the list of Properties in Oracle Cloud Infrastructure Fleet Apps Management service.

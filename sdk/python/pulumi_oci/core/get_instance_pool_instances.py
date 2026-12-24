@@ -147,8 +147,8 @@ def get_instance_pool_instances(compartment_id: Optional[_builtins.str] = None,
         instance_pool_id=pulumi.get(__ret__, 'instance_pool_id'),
         instances=pulumi.get(__ret__, 'instances'))
 def get_instance_pool_instances_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInstancePoolInstancesFilterArgs', 'GetInstancePoolInstancesFilterArgsDict', 'outputs.GetInstancePoolInstancesFilterResult']]]]] = None,
+                                       display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInstancePoolInstancesFilterArgs', 'GetInstancePoolInstancesFilterArgsDict', 'outputs.GetInstancePoolInstancesFilterResult']]]]] = None,
                                        instance_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstancePoolInstancesResult]:
     """

@@ -113,7 +113,7 @@ def get_vb_instance_applications(idcs_open_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         idcs_open_id=pulumi.get(__ret__, 'idcs_open_id'),
         vb_instance_id=pulumi.get(__ret__, 'vb_instance_id'))
-def get_vb_instance_applications_output(idcs_open_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_vb_instance_applications_output(idcs_open_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         vb_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVbInstanceApplicationsResult]:
     """

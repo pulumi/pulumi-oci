@@ -149,10 +149,10 @@ def get_compute_image_capability_schemas(compartment_id: Optional[_builtins.str]
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         image_id=pulumi.get(__ret__, 'image_id'))
-def get_compute_image_capability_schemas_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetComputeImageCapabilitySchemasFilterArgs', 'GetComputeImageCapabilitySchemasFilterArgsDict', 'outputs.GetComputeImageCapabilitySchemasFilterResult']]]]] = None,
-                                                image_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_compute_image_capability_schemas_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetComputeImageCapabilitySchemasFilterArgs', 'GetComputeImageCapabilitySchemasFilterArgsDict', 'outputs.GetComputeImageCapabilitySchemasFilterResult']]]]] = None,
+                                                image_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputeImageCapabilitySchemasResult]:
     """
     This data source provides the list of Compute Image Capability Schemas in Oracle Cloud Infrastructure Core service.

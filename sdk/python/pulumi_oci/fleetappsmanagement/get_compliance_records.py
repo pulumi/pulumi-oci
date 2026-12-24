@@ -232,14 +232,14 @@ def get_compliance_records(compartment_id: Optional[_builtins.str] = None,
         resource_id=pulumi.get(__ret__, 'resource_id'),
         target_name=pulumi.get(__ret__, 'target_name'))
 def get_compliance_records_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                  compliance_state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  entity_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetComplianceRecordsFilterArgs', 'GetComplianceRecordsFilterArgsDict', 'outputs.GetComplianceRecordsFilterResult']]]]] = None,
-                                  product_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  product_stack: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  target_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                  compliance_state: pulumi.Input[Optional[_builtins.str]] = None,
+                                  entity_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetComplianceRecordsFilterArgs', 'GetComplianceRecordsFilterArgsDict', 'outputs.GetComplianceRecordsFilterResult']]]]] = None,
+                                  product_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  product_stack: pulumi.Input[Optional[_builtins.str]] = None,
+                                  resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  target_name: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComplianceRecordsResult]:
     """
     This data source provides the list of Compliance Records in Oracle Cloud Infrastructure Fleet Apps Management service.

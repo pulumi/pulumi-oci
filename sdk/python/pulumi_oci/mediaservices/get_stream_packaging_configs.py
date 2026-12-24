@@ -163,11 +163,11 @@ def get_stream_packaging_configs(display_name: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         stream_packaging_config_collections=pulumi.get(__ret__, 'stream_packaging_config_collections'),
         stream_packaging_config_id=pulumi.get(__ret__, 'stream_packaging_config_id'))
-def get_stream_packaging_configs_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_stream_packaging_configs_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
                                         distribution_channel_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetStreamPackagingConfigsFilterArgs', 'GetStreamPackagingConfigsFilterArgsDict', 'outputs.GetStreamPackagingConfigsFilterResult']]]]] = None,
-                                        state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        stream_packaging_config_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetStreamPackagingConfigsFilterArgs', 'GetStreamPackagingConfigsFilterArgsDict', 'outputs.GetStreamPackagingConfigsFilterResult']]]]] = None,
+                                        state: pulumi.Input[Optional[_builtins.str]] = None,
+                                        stream_packaging_config_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStreamPackagingConfigsResult]:
     """
     This data source provides the list of Stream Packaging Configs in Oracle Cloud Infrastructure Media Services service.

@@ -196,12 +196,12 @@ def get_compartments(access_level: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'))
-def get_compartments_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_compartments_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCompartmentsFilterArgs', 'GetCompartmentsFilterArgsDict', 'outputs.GetCompartmentsFilterResult']]]]] = None,
-                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCompartmentsFilterArgs', 'GetCompartmentsFilterArgsDict', 'outputs.GetCompartmentsFilterResult']]]]] = None,
+                            name: pulumi.Input[Optional[_builtins.str]] = None,
+                            state: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCompartmentsResult]:
     """
     This data source provides the list of Compartments in Oracle Cloud Infrastructure Identity service.

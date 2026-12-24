@@ -325,11 +325,11 @@ def get_domains_user_attributes_setting(attribute_sets: Optional[Sequence[_built
         tags=pulumi.get(__ret__, 'tags'),
         tenancy_ocid=pulumi.get(__ret__, 'tenancy_ocid'),
         user_attributes_setting_id=pulumi.get(__ret__, 'user_attributes_setting_id'))
-def get_domains_user_attributes_setting_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                               attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_user_attributes_setting_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                               attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                               authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                                idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                               resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                               resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                                user_attributes_setting_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsUserAttributesSettingResult]:
     """

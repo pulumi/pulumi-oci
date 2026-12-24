@@ -143,10 +143,10 @@ def get_chargeback_plans(chargebackplan_id: Optional[_builtins.str] = None,
         compartment_id_in_subtree=pulumi.get(__ret__, 'compartment_id_in_subtree'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_chargeback_plans_output(chargebackplan_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetChargebackPlansFilterArgs', 'GetChargebackPlansFilterArgsDict', 'outputs.GetChargebackPlansFilterResult']]]]] = None,
+def get_chargeback_plans_output(chargebackplan_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetChargebackPlansFilterArgs', 'GetChargebackPlansFilterArgsDict', 'outputs.GetChargebackPlansFilterResult']]]]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetChargebackPlansResult]:
     """
     This data source provides the list of Chargeback Plans in Oracle Cloud Infrastructure Opsi service.

@@ -114,7 +114,7 @@ def get_managed_databases_asm_property(managed_database_id: Optional[_builtins.s
         managed_database_id=pulumi.get(__ret__, 'managed_database_id'),
         name=pulumi.get(__ret__, 'name'))
 def get_managed_databases_asm_property_output(managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              name: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabasesAsmPropertyResult]:
     """
     This data source provides details about a specific Managed Databases Asm Property resource in Oracle Cloud Infrastructure Database Management service.

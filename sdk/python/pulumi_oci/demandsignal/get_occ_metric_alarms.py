@@ -150,9 +150,9 @@ def get_occ_metric_alarms(compartment_id: Optional[_builtins.str] = None,
         is_active=pulumi.get(__ret__, 'is_active'),
         occ_metric_alarm_collections=pulumi.get(__ret__, 'occ_metric_alarm_collections'))
 def get_occ_metric_alarms_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOccMetricAlarmsFilterArgs', 'GetOccMetricAlarmsFilterArgsDict', 'outputs.GetOccMetricAlarmsFilterResult']]]]] = None,
-                                 is_active: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOccMetricAlarmsFilterArgs', 'GetOccMetricAlarmsFilterArgsDict', 'outputs.GetOccMetricAlarmsFilterResult']]]]] = None,
+                                 is_active: pulumi.Input[Optional[_builtins.bool]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOccMetricAlarmsResult]:
     """
     This data source provides the list of Occ Metric Alarms in Oracle Cloud Infrastructure Demand Signal service.

@@ -113,7 +113,7 @@ def get_crypto_assessment_cbom_items(crypto_assessment_id: Optional[_builtins.st
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
 def get_crypto_assessment_cbom_items_output(crypto_assessment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCryptoAssessmentCbomItemsFilterArgs', 'GetCryptoAssessmentCbomItemsFilterArgsDict', 'outputs.GetCryptoAssessmentCbomItemsFilterResult']]]]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCryptoAssessmentCbomItemsFilterArgs', 'GetCryptoAssessmentCbomItemsFilterArgsDict', 'outputs.GetCryptoAssessmentCbomItemsFilterResult']]]]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCryptoAssessmentCbomItemsResult]:
     """
     This data source provides the list of Crypto Assessment Cbom Items in Oracle Cloud Infrastructure Data Safe service.

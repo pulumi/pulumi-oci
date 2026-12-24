@@ -146,8 +146,8 @@ def get_namespace_storage_recalled_data_size(namespace: Optional[_builtins.str] 
         time_data_ended=pulumi.get(__ret__, 'time_data_ended'),
         time_data_started=pulumi.get(__ret__, 'time_data_started'))
 def get_namespace_storage_recalled_data_size_output(namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    time_data_ended: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    time_data_started: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                    time_data_ended: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    time_data_started: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNamespaceStorageRecalledDataSizeResult]:
     """
     This data source provides details about a specific Namespace Storage Recalled Data Size resource in Oracle Cloud Infrastructure Log Analytics service.

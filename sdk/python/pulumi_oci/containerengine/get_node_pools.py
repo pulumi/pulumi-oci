@@ -166,11 +166,11 @@ def get_node_pools(cluster_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         node_pools=pulumi.get(__ret__, 'node_pools'),
         states=pulumi.get(__ret__, 'states'))
-def get_node_pools_output(cluster_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_node_pools_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                           compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNodePoolsFilterArgs', 'GetNodePoolsFilterArgsDict', 'outputs.GetNodePoolsFilterResult']]]]] = None,
-                          name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          states: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNodePoolsFilterArgs', 'GetNodePoolsFilterArgsDict', 'outputs.GetNodePoolsFilterResult']]]]] = None,
+                          name: pulumi.Input[Optional[_builtins.str]] = None,
+                          states: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNodePoolsResult]:
     """
     This data source provides the list of Node Pools in Oracle Cloud Infrastructure Container Engine service.

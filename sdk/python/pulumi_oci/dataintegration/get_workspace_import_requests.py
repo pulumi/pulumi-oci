@@ -191,12 +191,12 @@ def get_workspace_import_requests(filters: Optional[Sequence[Union['GetWorkspace
         time_ended_in_millis=pulumi.get(__ret__, 'time_ended_in_millis'),
         time_started_in_millis=pulumi.get(__ret__, 'time_started_in_millis'),
         workspace_id=pulumi.get(__ret__, 'workspace_id'))
-def get_workspace_import_requests_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetWorkspaceImportRequestsFilterArgs', 'GetWorkspaceImportRequestsFilterArgsDict', 'outputs.GetWorkspaceImportRequestsFilterResult']]]]] = None,
-                                         import_status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         projection: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         time_ended_in_millis: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         time_started_in_millis: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_workspace_import_requests_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetWorkspaceImportRequestsFilterArgs', 'GetWorkspaceImportRequestsFilterArgsDict', 'outputs.GetWorkspaceImportRequestsFilterResult']]]]] = None,
+                                         import_status: pulumi.Input[Optional[_builtins.str]] = None,
+                                         name: pulumi.Input[Optional[_builtins.str]] = None,
+                                         projection: pulumi.Input[Optional[_builtins.str]] = None,
+                                         time_ended_in_millis: pulumi.Input[Optional[_builtins.str]] = None,
+                                         time_started_in_millis: pulumi.Input[Optional[_builtins.str]] = None,
                                          workspace_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspaceImportRequestsResult]:
     """

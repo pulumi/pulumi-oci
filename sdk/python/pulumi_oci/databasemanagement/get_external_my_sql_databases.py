@@ -132,8 +132,8 @@ def get_external_my_sql_databases(compartment_id: Optional[_builtins.str] = None
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'))
 def get_external_my_sql_databases_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetExternalMySqlDatabasesFilterArgs', 'GetExternalMySqlDatabasesFilterArgsDict', 'outputs.GetExternalMySqlDatabasesFilterResult']]]]] = None,
-                                         name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetExternalMySqlDatabasesFilterArgs', 'GetExternalMySqlDatabasesFilterArgsDict', 'outputs.GetExternalMySqlDatabasesFilterResult']]]]] = None,
+                                         name: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExternalMySqlDatabasesResult]:
     """
     This data source provides the list of External My Sql Databases in Oracle Cloud Infrastructure Database Management service.

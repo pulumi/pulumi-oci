@@ -183,12 +183,12 @@ def get_database_snapshots(cluster_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'))
-def get_database_snapshots_output(cluster_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  database_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDatabaseSnapshotsFilterArgs', 'GetDatabaseSnapshotsFilterArgsDict', 'outputs.GetDatabaseSnapshotsFilterResult']]]]] = None,
-                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_database_snapshots_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  database_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDatabaseSnapshotsFilterArgs', 'GetDatabaseSnapshotsFilterArgsDict', 'outputs.GetDatabaseSnapshotsFilterResult']]]]] = None,
+                                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabaseSnapshotsResult]:
     """
     This data source provides the list of Database Snapshots in Oracle Cloud Infrastructure Database service.

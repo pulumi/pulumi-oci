@@ -201,13 +201,13 @@ def get_masking_reports_masked_column(column_names: Optional[Sequence[_builtins.
         objects=pulumi.get(__ret__, 'objects'),
         schema_names=pulumi.get(__ret__, 'schema_names'),
         sensitive_type_id=pulumi.get(__ret__, 'sensitive_type_id'))
-def get_masking_reports_masked_column_output(column_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                             masking_column_groups: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_masking_reports_masked_column_output(column_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                             masking_column_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                              masking_report_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             object_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                             objects: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                             schema_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                             sensitive_type_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                             object_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                             objects: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                             schema_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                             sensitive_type_id: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMaskingReportsMaskedColumnResult]:
     """
     This data source provides details about a specific Masking Reports Masked Column resource in Oracle Cloud Infrastructure Data Safe service.

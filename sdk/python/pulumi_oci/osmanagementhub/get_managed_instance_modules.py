@@ -157,11 +157,11 @@ def get_managed_instance_modules(compartment_id: Optional[_builtins.str] = None,
         managed_instance_module_collections=pulumi.get(__ret__, 'managed_instance_module_collections'),
         name=pulumi.get(__ret__, 'name'),
         name_contains=pulumi.get(__ret__, 'name_contains'))
-def get_managed_instance_modules_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedInstanceModulesFilterArgs', 'GetManagedInstanceModulesFilterArgsDict', 'outputs.GetManagedInstanceModulesFilterResult']]]]] = None,
+def get_managed_instance_modules_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedInstanceModulesFilterArgs', 'GetManagedInstanceModulesFilterArgsDict', 'outputs.GetManagedInstanceModulesFilterResult']]]]] = None,
                                         managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                                        name_contains: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedInstanceModulesResult]:
     """
     This data source provides the list of Managed Instance Modules in Oracle Cloud Infrastructure Os Management Hub service.

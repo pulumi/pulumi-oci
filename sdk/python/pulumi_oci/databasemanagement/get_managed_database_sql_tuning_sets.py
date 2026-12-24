@@ -160,11 +160,11 @@ def get_managed_database_sql_tuning_sets(filters: Optional[Sequence[Union['GetMa
         opc_named_credential_id=pulumi.get(__ret__, 'opc_named_credential_id'),
         owner=pulumi.get(__ret__, 'owner'),
         sql_tuning_set_collections=pulumi.get(__ret__, 'sql_tuning_set_collections'))
-def get_managed_database_sql_tuning_sets_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedDatabaseSqlTuningSetsFilterArgs', 'GetManagedDatabaseSqlTuningSetsFilterArgsDict', 'outputs.GetManagedDatabaseSqlTuningSetsFilterResult']]]]] = None,
+def get_managed_database_sql_tuning_sets_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedDatabaseSqlTuningSetsFilterArgs', 'GetManagedDatabaseSqlTuningSetsFilterArgsDict', 'outputs.GetManagedDatabaseSqlTuningSetsFilterResult']]]]] = None,
                                                 managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                opc_named_credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                owner: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                                opc_named_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                owner: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabaseSqlTuningSetsResult]:
     """
     This data source provides the list of Managed Database Sql Tuning Sets in Oracle Cloud Infrastructure Database Management service.

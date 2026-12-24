@@ -168,12 +168,12 @@ def get_gi_versions(availability_domain: Optional[_builtins.str] = None,
         resource_id=pulumi.get(__ret__, 'resource_id'),
         shape=pulumi.get(__ret__, 'shape'),
         shape_attribute=pulumi.get(__ret__, 'shape_attribute'))
-def get_gi_versions_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_gi_versions_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                            compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetGiVersionsFilterArgs', 'GetGiVersionsFilterArgsDict', 'outputs.GetGiVersionsFilterResult']]]]] = None,
-                           resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           shape: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           shape_attribute: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGiVersionsFilterArgs', 'GetGiVersionsFilterArgsDict', 'outputs.GetGiVersionsFilterResult']]]]] = None,
+                           resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           shape: pulumi.Input[Optional[_builtins.str]] = None,
+                           shape_attribute: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGiVersionsResult]:
     """
     This data source provides the list of Gi Versions in Oracle Cloud Infrastructure Database service.

@@ -208,11 +208,11 @@ def get_public_ips(availability_domain: Optional[_builtins.str] = None,
         public_ip_pool_id=pulumi.get(__ret__, 'public_ip_pool_id'),
         public_ips=pulumi.get(__ret__, 'public_ips'),
         scope=pulumi.get(__ret__, 'scope'))
-def get_public_ips_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_public_ips_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                           compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPublicIpsFilterArgs', 'GetPublicIpsFilterArgsDict', 'outputs.GetPublicIpsFilterResult']]]]] = None,
-                          lifetime: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          public_ip_pool_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPublicIpsFilterArgs', 'GetPublicIpsFilterArgsDict', 'outputs.GetPublicIpsFilterResult']]]]] = None,
+                          lifetime: pulumi.Input[Optional[_builtins.str]] = None,
+                          public_ip_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
                           scope: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPublicIpsResult]:
     """

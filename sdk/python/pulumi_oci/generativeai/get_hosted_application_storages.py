@@ -168,11 +168,11 @@ def get_hosted_application_storages(compartment_id: Optional[_builtins.str] = No
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_hosted_application_storages_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetHostedApplicationStoragesFilterArgs', 'GetHostedApplicationStoragesFilterArgsDict', 'outputs.GetHostedApplicationStoragesFilterResult']]]]] = None,
-                                           hosted_application_storage_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetHostedApplicationStoragesFilterArgs', 'GetHostedApplicationStoragesFilterArgsDict', 'outputs.GetHostedApplicationStoragesFilterResult']]]]] = None,
+                                           hosted_application_storage_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                           id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           state: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHostedApplicationStoragesResult]:
     """
     This data source provides the list of Hosted Application Storages in Oracle Cloud Infrastructure Generative AI service.

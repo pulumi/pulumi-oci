@@ -155,10 +155,10 @@ def get_security_recipes(compartment_id: Optional[_builtins.str] = None,
         security_recipe_collections=pulumi.get(__ret__, 'security_recipe_collections'),
         state=pulumi.get(__ret__, 'state'))
 def get_security_recipes_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSecurityRecipesFilterArgs', 'GetSecurityRecipesFilterArgsDict', 'outputs.GetSecurityRecipesFilterResult']]]]] = None,
-                                id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSecurityRecipesFilterArgs', 'GetSecurityRecipesFilterArgsDict', 'outputs.GetSecurityRecipesFilterResult']]]]] = None,
+                                id: pulumi.Input[Optional[_builtins.str]] = None,
+                                state: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityRecipesResult]:
     """
     This data source provides the list of Security Recipes in Oracle Cloud Infrastructure Cloud Guard service.

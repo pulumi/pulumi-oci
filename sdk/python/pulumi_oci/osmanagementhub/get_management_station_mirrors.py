@@ -157,11 +157,11 @@ def get_management_station_mirrors(display_name: Optional[_builtins.str] = None,
         management_station_id=pulumi.get(__ret__, 'management_station_id'),
         mirror_states=pulumi.get(__ret__, 'mirror_states'),
         mirrors_collections=pulumi.get(__ret__, 'mirrors_collections'))
-def get_management_station_mirrors_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          display_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagementStationMirrorsFilterArgs', 'GetManagementStationMirrorsFilterArgsDict', 'outputs.GetManagementStationMirrorsFilterResult']]]]] = None,
+def get_management_station_mirrors_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                          display_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagementStationMirrorsFilterArgs', 'GetManagementStationMirrorsFilterArgsDict', 'outputs.GetManagementStationMirrorsFilterResult']]]]] = None,
                                           management_station_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          mirror_states: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                          mirror_states: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagementStationMirrorsResult]:
     """
     This data source provides the list of Management Station Mirrors in Oracle Cloud Infrastructure Os Management Hub service.

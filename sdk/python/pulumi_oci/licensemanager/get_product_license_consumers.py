@@ -128,7 +128,7 @@ def get_product_license_consumers(compartment_id: Optional[_builtins.str] = None
         items=pulumi.get(__ret__, 'items'),
         product_license_id=pulumi.get(__ret__, 'product_license_id'))
 def get_product_license_consumers_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         is_compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                                         is_compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
                                          product_license_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProductLicenseConsumersResult]:
     """

@@ -118,7 +118,7 @@ def get_distributed_database_distributed_database_ru_change_log(distributed_data
         ru_change_logs=pulumi.get(__ret__, 'ru_change_logs'),
         source_shard_name=pulumi.get(__ret__, 'source_shard_name'))
 def get_distributed_database_distributed_database_ru_change_log_output(distributed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                       source_shard_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                                       source_shard_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDistributedDatabaseDistributedDatabaseRuChangeLogResult]:
     """
     This data source provides details about a specific Distributed Database Ru Change Log resource in Oracle Cloud Infrastructure Distributed Database service.

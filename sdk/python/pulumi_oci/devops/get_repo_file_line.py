@@ -144,7 +144,7 @@ def get_repo_file_line(file_path: Optional[_builtins.str] = None,
 def get_repo_file_line_output(file_path: pulumi.Input[Optional[_builtins.str]] = None,
                               repository_id: pulumi.Input[Optional[_builtins.str]] = None,
                               revision: pulumi.Input[Optional[_builtins.str]] = None,
-                              start_line_number: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                              start_line_number: pulumi.Input[Optional[_builtins.int]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRepoFileLineResult]:
     """
     This data source provides details about a specific Repo File Line resource in Oracle Cloud Infrastructure Devops service.

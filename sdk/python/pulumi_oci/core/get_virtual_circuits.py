@@ -150,9 +150,9 @@ def get_virtual_circuits(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         virtual_circuits=pulumi.get(__ret__, 'virtual_circuits'))
 def get_virtual_circuits_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetVirtualCircuitsFilterArgs', 'GetVirtualCircuitsFilterArgsDict', 'outputs.GetVirtualCircuitsFilterResult']]]]] = None,
-                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetVirtualCircuitsFilterArgs', 'GetVirtualCircuitsFilterArgsDict', 'outputs.GetVirtualCircuitsFilterResult']]]]] = None,
+                                state: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVirtualCircuitsResult]:
     """
     This data source provides the list of Virtual Circuits in Oracle Cloud Infrastructure Core service.

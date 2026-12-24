@@ -175,11 +175,11 @@ def get_software_source_package_groups(compartment_id: Optional[_builtins.str] =
         name_contains=pulumi.get(__ret__, 'name_contains'),
         package_group_collections=pulumi.get(__ret__, 'package_group_collections'),
         software_source_id=pulumi.get(__ret__, 'software_source_id'))
-def get_software_source_package_groups_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSoftwareSourcePackageGroupsFilterArgs', 'GetSoftwareSourcePackageGroupsFilterArgsDict', 'outputs.GetSoftwareSourcePackageGroupsFilterResult']]]]] = None,
-                                              group_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                              name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_software_source_package_groups_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSoftwareSourcePackageGroupsFilterArgs', 'GetSoftwareSourcePackageGroupsFilterArgsDict', 'outputs.GetSoftwareSourcePackageGroupsFilterResult']]]]] = None,
+                                              group_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                              name: pulumi.Input[Optional[_builtins.str]] = None,
+                                              name_contains: pulumi.Input[Optional[_builtins.str]] = None,
                                               software_source_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSoftwareSourcePackageGroupsResult]:
     """

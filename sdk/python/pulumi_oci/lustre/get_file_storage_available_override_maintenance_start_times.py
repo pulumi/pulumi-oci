@@ -113,8 +113,8 @@ def get_file_storage_available_override_maintenance_start_times(date: Optional[_
         date=pulumi.get(__ret__, 'date'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_file_storage_available_override_maintenance_start_times_output(date: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFileStorageAvailableOverrideMaintenanceStartTimesFilterArgs', 'GetFileStorageAvailableOverrideMaintenanceStartTimesFilterArgsDict', 'outputs.GetFileStorageAvailableOverrideMaintenanceStartTimesFilterResult']]]]] = None,
+def get_file_storage_available_override_maintenance_start_times_output(date: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFileStorageAvailableOverrideMaintenanceStartTimesFilterArgs', 'GetFileStorageAvailableOverrideMaintenanceStartTimesFilterArgsDict', 'outputs.GetFileStorageAvailableOverrideMaintenanceStartTimesFilterResult']]]]] = None,
                                                                        id: pulumi.Input[Optional[_builtins.str]] = None,
                                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFileStorageAvailableOverrideMaintenanceStartTimesResult]:
     """

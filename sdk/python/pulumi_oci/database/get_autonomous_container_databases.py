@@ -251,16 +251,16 @@ def get_autonomous_container_databases(autonomous_exadata_infrastructure_id: Opt
         infrastructure_type=pulumi.get(__ret__, 'infrastructure_type'),
         service_level_agreement_type=pulumi.get(__ret__, 'service_level_agreement_type'),
         state=pulumi.get(__ret__, 'state'))
-def get_autonomous_container_databases_output(autonomous_exadata_infrastructure_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              autonomous_vm_cluster_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              cloud_autonomous_vm_cluster_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_autonomous_container_databases_output(autonomous_exadata_infrastructure_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              autonomous_vm_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                                              cloud_autonomous_vm_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAutonomousContainerDatabasesFilterArgs', 'GetAutonomousContainerDatabasesFilterArgsDict', 'outputs.GetAutonomousContainerDatabasesFilterResult']]]]] = None,
-                                              infrastructure_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              service_level_agreement_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAutonomousContainerDatabasesFilterArgs', 'GetAutonomousContainerDatabasesFilterArgsDict', 'outputs.GetAutonomousContainerDatabasesFilterResult']]]]] = None,
+                                              infrastructure_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                              service_level_agreement_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                              state: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAutonomousContainerDatabasesResult]:
     """
     This data source provides the list of Autonomous Container Databases in Oracle Cloud Infrastructure Database service.

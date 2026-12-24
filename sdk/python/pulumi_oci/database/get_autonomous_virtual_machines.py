@@ -151,8 +151,8 @@ def get_autonomous_virtual_machines(autonomous_vm_cluster_id: Optional[_builtins
         state=pulumi.get(__ret__, 'state'))
 def get_autonomous_virtual_machines_output(autonomous_vm_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                                            compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAutonomousVirtualMachinesFilterArgs', 'GetAutonomousVirtualMachinesFilterArgsDict', 'outputs.GetAutonomousVirtualMachinesFilterResult']]]]] = None,
-                                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAutonomousVirtualMachinesFilterArgs', 'GetAutonomousVirtualMachinesFilterArgsDict', 'outputs.GetAutonomousVirtualMachinesFilterResult']]]]] = None,
+                                           state: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAutonomousVirtualMachinesResult]:
     """
     This data source provides the list of Autonomous Virtual Machines in Oracle Cloud Infrastructure Database service.

@@ -227,15 +227,15 @@ def get_java_downloads_java_download_records(architecture: Optional[_builtins.st
         release_version=pulumi.get(__ret__, 'release_version'),
         time_end=pulumi.get(__ret__, 'time_end'),
         time_start=pulumi.get(__ret__, 'time_start'))
-def get_java_downloads_java_download_records_output(architecture: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_java_downloads_java_download_records_output(architecture: pulumi.Input[Optional[_builtins.str]] = None,
                                                     compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    family_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetJavaDownloadsJavaDownloadRecordsFilterArgs', 'GetJavaDownloadsJavaDownloadRecordsFilterArgsDict', 'outputs.GetJavaDownloadsJavaDownloadRecordsFilterResult']]]]] = None,
-                                                    os_family: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    package_type_detail: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    release_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    time_end: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    time_start: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                    family_version: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetJavaDownloadsJavaDownloadRecordsFilterArgs', 'GetJavaDownloadsJavaDownloadRecordsFilterArgsDict', 'outputs.GetJavaDownloadsJavaDownloadRecordsFilterResult']]]]] = None,
+                                                    os_family: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    package_type_detail: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    release_version: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    time_end: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    time_start: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetJavaDownloadsJavaDownloadRecordsResult]:
     """
     This data source provides the list of Java Download Records in Oracle Cloud Infrastructure Jms Java Downloads service.

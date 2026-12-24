@@ -130,8 +130,8 @@ def get_discovery_job_logs(discovery_job_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         log_type=pulumi.get(__ret__, 'log_type'))
 def get_discovery_job_logs_output(discovery_job_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDiscoveryJobLogsFilterArgs', 'GetDiscoveryJobLogsFilterArgsDict', 'outputs.GetDiscoveryJobLogsFilterResult']]]]] = None,
-                                  log_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDiscoveryJobLogsFilterArgs', 'GetDiscoveryJobLogsFilterArgsDict', 'outputs.GetDiscoveryJobLogsFilterResult']]]]] = None,
+                                  log_type: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDiscoveryJobLogsResult]:
     """
     This data source provides the list of Discovery Job Logs in Oracle Cloud Infrastructure Stack Monitoring service.

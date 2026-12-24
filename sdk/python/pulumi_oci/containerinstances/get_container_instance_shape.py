@@ -113,7 +113,7 @@ def get_container_instance_shape(availability_domain: Optional[_builtins.str] = 
         compartment_id=pulumi.get(__ret__, 'compartment_id'),
         id=pulumi.get(__ret__, 'id'),
         items=pulumi.get(__ret__, 'items'))
-def get_container_instance_shape_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_container_instance_shape_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                                         compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetContainerInstanceShapeResult]:
     """

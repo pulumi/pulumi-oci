@@ -128,8 +128,8 @@ def get_supported_skus(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         items=pulumi.get(__ret__, 'items'))
 def get_supported_skus_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSupportedSkusFilterArgs', 'GetSupportedSkusFilterArgsDict', 'outputs.GetSupportedSkusFilterResult']]]]] = None,
-                              host_shape_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSupportedSkusFilterArgs', 'GetSupportedSkusFilterArgsDict', 'outputs.GetSupportedSkusFilterResult']]]]] = None,
+                              host_shape_name: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSupportedSkusResult]:
     """
     This data source provides the list of Supported Skus in Oracle Cloud Infrastructure Oracle Cloud VMware Solution service.

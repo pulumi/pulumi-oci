@@ -147,9 +147,9 @@ def get_announcements(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         summary_contains=pulumi.get(__ret__, 'summary_contains'))
 def get_announcements_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAnnouncementsFilterArgs', 'GetAnnouncementsFilterArgsDict', 'outputs.GetAnnouncementsFilterResult']]]]] = None,
-                             summary_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAnnouncementsFilterArgs', 'GetAnnouncementsFilterArgsDict', 'outputs.GetAnnouncementsFilterResult']]]]] = None,
+                             summary_contains: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAnnouncementsResult]:
     """
     This data source provides the list of Announcements in Oracle Cloud Infrastructure Fleet Apps Management service.

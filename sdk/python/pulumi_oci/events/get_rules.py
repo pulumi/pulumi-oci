@@ -150,9 +150,9 @@ def get_rules(compartment_id: Optional[_builtins.str] = None,
         rules=pulumi.get(__ret__, 'rules'),
         state=pulumi.get(__ret__, 'state'))
 def get_rules_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRulesFilterArgs', 'GetRulesFilterArgsDict', 'outputs.GetRulesFilterResult']]]]] = None,
-                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRulesFilterArgs', 'GetRulesFilterArgsDict', 'outputs.GetRulesFilterResult']]]]] = None,
+                     state: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRulesResult]:
     """
     This data source provides the list of Rules in Oracle Cloud Infrastructure Events service.

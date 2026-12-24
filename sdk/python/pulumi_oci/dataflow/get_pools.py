@@ -181,11 +181,11 @@ def get_pools(compartment_id: Optional[_builtins.str] = None,
         pool_collections=pulumi.get(__ret__, 'pool_collections'),
         state=pulumi.get(__ret__, 'state'))
 def get_pools_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     display_name_starts_with: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPoolsFilterArgs', 'GetPoolsFilterArgsDict', 'outputs.GetPoolsFilterResult']]]]] = None,
-                     owner_principal_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                     display_name_starts_with: pulumi.Input[Optional[_builtins.str]] = None,
+                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPoolsFilterArgs', 'GetPoolsFilterArgsDict', 'outputs.GetPoolsFilterResult']]]]] = None,
+                     owner_principal_id: pulumi.Input[Optional[_builtins.str]] = None,
+                     state: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPoolsResult]:
     """
     This data source provides the list of Pools in Oracle Cloud Infrastructure Data Flow service.

@@ -143,9 +143,9 @@ def get_subsetting_policy_subsetting_schemas(filters: Optional[Sequence[Union['G
         schema_names=pulumi.get(__ret__, 'schema_names'),
         subsetting_policy_id=pulumi.get(__ret__, 'subsetting_policy_id'),
         subsetting_schema_collections=pulumi.get(__ret__, 'subsetting_schema_collections'))
-def get_subsetting_policy_subsetting_schemas_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSubsettingPolicySubsettingSchemasFilterArgs', 'GetSubsettingPolicySubsettingSchemasFilterArgsDict', 'outputs.GetSubsettingPolicySubsettingSchemasFilterResult']]]]] = None,
-                                                    is_derived_schema: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                    schema_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_subsetting_policy_subsetting_schemas_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSubsettingPolicySubsettingSchemasFilterArgs', 'GetSubsettingPolicySubsettingSchemasFilterArgsDict', 'outputs.GetSubsettingPolicySubsettingSchemasFilterResult']]]]] = None,
+                                                    is_derived_schema: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                    schema_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                     subsetting_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubsettingPolicySubsettingSchemasResult]:
     """

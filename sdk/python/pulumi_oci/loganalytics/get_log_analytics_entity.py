@@ -400,7 +400,7 @@ def get_log_analytics_entity(is_show_associated_sources_count: Optional[_builtin
         time_last_discovered=pulumi.get(__ret__, 'time_last_discovered'),
         time_updated=pulumi.get(__ret__, 'time_updated'),
         timezone_region=pulumi.get(__ret__, 'timezone_region'))
-def get_log_analytics_entity_output(is_show_associated_sources_count: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_log_analytics_entity_output(is_show_associated_sources_count: pulumi.Input[Optional[_builtins.str]] = None,
                                     log_analytics_entity_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     namespace: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLogAnalyticsEntityResult]:

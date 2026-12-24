@@ -156,10 +156,10 @@ def get_billing_schedule(compartment_id: Optional[_builtins.str] = None,
         subscription_id=pulumi.get(__ret__, 'subscription_id'),
         x_one_origin_region=pulumi.get(__ret__, 'x_one_origin_region'))
 def get_billing_schedule_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetBillingScheduleFilterArgs', 'GetBillingScheduleFilterArgsDict', 'outputs.GetBillingScheduleFilterResult']]]]] = None,
-                                subscribed_service_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetBillingScheduleFilterArgs', 'GetBillingScheduleFilterArgsDict', 'outputs.GetBillingScheduleFilterResult']]]]] = None,
+                                subscribed_service_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                x_one_origin_region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                x_one_origin_region: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBillingScheduleResult]:
     """
     This data source provides the list of Billing Schedules in Oracle Cloud Infrastructure Osub Billing Schedule service.

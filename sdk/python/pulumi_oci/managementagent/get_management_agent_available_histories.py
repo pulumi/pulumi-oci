@@ -143,10 +143,10 @@ def get_management_agent_available_histories(filters: Optional[Sequence[Union['G
         management_agent_id=pulumi.get(__ret__, 'management_agent_id'),
         time_availability_status_ended_greater_than=pulumi.get(__ret__, 'time_availability_status_ended_greater_than'),
         time_availability_status_started_less_than=pulumi.get(__ret__, 'time_availability_status_started_less_than'))
-def get_management_agent_available_histories_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagementAgentAvailableHistoriesFilterArgs', 'GetManagementAgentAvailableHistoriesFilterArgsDict', 'outputs.GetManagementAgentAvailableHistoriesFilterResult']]]]] = None,
+def get_management_agent_available_histories_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagementAgentAvailableHistoriesFilterArgs', 'GetManagementAgentAvailableHistoriesFilterArgsDict', 'outputs.GetManagementAgentAvailableHistoriesFilterResult']]]]] = None,
                                                     management_agent_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    time_availability_status_ended_greater_than: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    time_availability_status_started_less_than: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                    time_availability_status_ended_greater_than: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    time_availability_status_started_less_than: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagementAgentAvailableHistoriesResult]:
     """
     This data source provides the list of Management Agent Available Histories in Oracle Cloud Infrastructure Management Agent service.

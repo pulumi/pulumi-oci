@@ -149,10 +149,10 @@ def get_external_listeners(compartment_id: Optional[_builtins.str] = None,
         external_listener_collections=pulumi.get(__ret__, 'external_listener_collections'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_external_listeners_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  external_db_system_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetExternalListenersFilterArgs', 'GetExternalListenersFilterArgsDict', 'outputs.GetExternalListenersFilterResult']]]]] = None,
+def get_external_listeners_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  external_db_system_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetExternalListenersFilterArgs', 'GetExternalListenersFilterArgsDict', 'outputs.GetExternalListenersFilterResult']]]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExternalListenersResult]:
     """
     This data source provides the list of External Listeners in Oracle Cloud Infrastructure Database Management service.

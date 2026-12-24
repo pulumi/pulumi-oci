@@ -172,10 +172,10 @@ def get_replication_targets(availability_domain: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'))
 def get_replication_targets_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                                    compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetReplicationTargetsFilterArgs', 'GetReplicationTargetsFilterArgsDict', 'outputs.GetReplicationTargetsFilterResult']]]]] = None,
-                                   id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetReplicationTargetsFilterArgs', 'GetReplicationTargetsFilterArgsDict', 'outputs.GetReplicationTargetsFilterResult']]]]] = None,
+                                   id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   state: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReplicationTargetsResult]:
     """
     This data source provides the list of Replication Targets in Oracle Cloud Infrastructure File Storage service.

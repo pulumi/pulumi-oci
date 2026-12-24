@@ -442,12 +442,12 @@ def get_domains_identity_setting(attribute_sets: Optional[Sequence[_builtins.str
         tenancy_ocid=pulumi.get(__ret__, 'tenancy_ocid'),
         tokens=pulumi.get(__ret__, 'tokens'),
         user_allowed_to_set_recovery_email=pulumi.get(__ret__, 'user_allowed_to_set_recovery_email'))
-def get_domains_identity_setting_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                        attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_identity_setting_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                        attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                        authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                         idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                                         identity_setting_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsIdentitySettingResult]:
     """
     This data source provides details about a specific Identity Setting resource in Oracle Cloud Infrastructure Identity Domains service.

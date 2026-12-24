@@ -215,13 +215,13 @@ def get_namespace_ingest_time_rules(compartment_id: Optional[_builtins.str] = No
         namespace=pulumi.get(__ret__, 'namespace'),
         state=pulumi.get(__ret__, 'state'))
 def get_namespace_ingest_time_rules_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           condition_kind: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           field_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           field_value: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNamespaceIngestTimeRulesFilterArgs', 'GetNamespaceIngestTimeRulesFilterArgsDict', 'outputs.GetNamespaceIngestTimeRulesFilterResult']]]]] = None,
+                                           condition_kind: pulumi.Input[Optional[_builtins.str]] = None,
+                                           display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                           field_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                           field_value: pulumi.Input[Optional[_builtins.str]] = None,
+                                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNamespaceIngestTimeRulesFilterArgs', 'GetNamespaceIngestTimeRulesFilterArgsDict', 'outputs.GetNamespaceIngestTimeRulesFilterResult']]]]] = None,
                                            namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           state: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNamespaceIngestTimeRulesResult]:
     """
     This data source provides the list of Namespace Ingest Time Rules in Oracle Cloud Infrastructure Log Analytics service.

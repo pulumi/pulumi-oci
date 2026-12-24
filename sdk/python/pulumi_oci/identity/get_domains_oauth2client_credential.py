@@ -429,12 +429,12 @@ def get_domains_oauth2client_credential(attribute_sets: Optional[Sequence[_built
         tenancy_ocid=pulumi.get(__ret__, 'tenancy_ocid'),
         urnietfparamsscimschemasoracleidcsextensionself_change_users=pulumi.get(__ret__, 'urnietfparamsscimschemasoracleidcsextensionself_change_users'),
         users=pulumi.get(__ret__, 'users'))
-def get_domains_oauth2client_credential_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                               attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_oauth2client_credential_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                               attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                               authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                                idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                                                o_auth2client_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                               resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                               resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsOauth2clientCredentialResult]:
     """
     This data source provides details about a specific O Auth2 Client Credential resource in Oracle Cloud Infrastructure Identity Domains service.

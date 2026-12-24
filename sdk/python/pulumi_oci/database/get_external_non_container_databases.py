@@ -150,9 +150,9 @@ def get_external_non_container_databases(compartment_id: Optional[_builtins.str]
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_external_non_container_databases_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetExternalNonContainerDatabasesFilterArgs', 'GetExternalNonContainerDatabasesFilterArgsDict', 'outputs.GetExternalNonContainerDatabasesFilterResult']]]]] = None,
-                                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetExternalNonContainerDatabasesFilterArgs', 'GetExternalNonContainerDatabasesFilterArgsDict', 'outputs.GetExternalNonContainerDatabasesFilterResult']]]]] = None,
+                                                state: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExternalNonContainerDatabasesResult]:
     """
     This data source provides the list of External Non Container Databases in Oracle Cloud Infrastructure Database service.

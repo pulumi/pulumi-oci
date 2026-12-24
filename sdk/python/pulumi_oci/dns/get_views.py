@@ -173,11 +173,11 @@ def get_views(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         views=pulumi.get(__ret__, 'views'))
 def get_views_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetViewsFilterArgs', 'GetViewsFilterArgsDict', 'outputs.GetViewsFilterResult']]]]] = None,
-                     id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     scope: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetViewsFilterArgs', 'GetViewsFilterArgsDict', 'outputs.GetViewsFilterResult']]]]] = None,
+                     id: pulumi.Input[Optional[_builtins.str]] = None,
+                     scope: pulumi.Input[Optional[_builtins.str]] = None,
+                     state: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetViewsResult]:
     """
     This data source provides the list of Views in Oracle Cloud Infrastructure DNS service.

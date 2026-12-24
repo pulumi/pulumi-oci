@@ -164,9 +164,9 @@ def get_subscribed_services(compartment_id: Optional[_builtins.str] = None,
         subscribed_services=pulumi.get(__ret__, 'subscribed_services'),
         subscription_id=pulumi.get(__ret__, 'subscription_id'))
 def get_subscribed_services_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSubscribedServicesFilterArgs', 'GetSubscribedServicesFilterArgsDict', 'outputs.GetSubscribedServicesFilterResult']]]]] = None,
-                                   order_line_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSubscribedServicesFilterArgs', 'GetSubscribedServicesFilterArgsDict', 'outputs.GetSubscribedServicesFilterResult']]]]] = None,
+                                   order_line_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   status: pulumi.Input[Optional[_builtins.str]] = None,
                                    subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubscribedServicesResult]:
     """

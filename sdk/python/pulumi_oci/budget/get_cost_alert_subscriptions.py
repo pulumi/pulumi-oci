@@ -150,9 +150,9 @@ def get_cost_alert_subscriptions(compartment_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'))
 def get_cost_alert_subscriptions_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCostAlertSubscriptionsFilterArgs', 'GetCostAlertSubscriptionsFilterArgsDict', 'outputs.GetCostAlertSubscriptionsFilterResult']]]]] = None,
-                                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCostAlertSubscriptionsFilterArgs', 'GetCostAlertSubscriptionsFilterArgsDict', 'outputs.GetCostAlertSubscriptionsFilterResult']]]]] = None,
+                                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                                        state: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCostAlertSubscriptionsResult]:
     """
     This data source provides the list of Cost Alert Subscriptions in Oracle Cloud Infrastructure Budget service.

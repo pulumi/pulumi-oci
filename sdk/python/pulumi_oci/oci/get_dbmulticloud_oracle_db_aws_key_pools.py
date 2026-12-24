@@ -164,10 +164,10 @@ def get_dbmulticloud_oracle_db_aws_key_pools(compartment_id: Optional[_builtins.
         oracle_db_aws_key_pool_id=pulumi.get(__ret__, 'oracle_db_aws_key_pool_id'),
         state=pulumi.get(__ret__, 'state'))
 def get_dbmulticloud_oracle_db_aws_key_pools_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDbmulticloudOracleDbAwsKeyPoolsFilterArgs', 'GetDbmulticloudOracleDbAwsKeyPoolsFilterArgsDict', 'outputs.GetDbmulticloudOracleDbAwsKeyPoolsFilterResult']]]]] = None,
-                                                    oracle_db_aws_key_pool_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                    display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDbmulticloudOracleDbAwsKeyPoolsFilterArgs', 'GetDbmulticloudOracleDbAwsKeyPoolsFilterArgsDict', 'outputs.GetDbmulticloudOracleDbAwsKeyPoolsFilterResult']]]]] = None,
+                                                    oracle_db_aws_key_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    state: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbmulticloudOracleDbAwsKeyPoolsResult]:
     """
     This data source provides the list of Oracle Db Aws Key Pools in Oracle Cloud Infrastructure Dbmulticloud service.

@@ -141,8 +141,8 @@ def get_cluster_option(cluster_option_id: Optional[_builtins.str] = None,
         kubernetes_versions=pulumi.get(__ret__, 'kubernetes_versions'),
         should_list_all_patch_versions=pulumi.get(__ret__, 'should_list_all_patch_versions'))
 def get_cluster_option_output(cluster_option_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              should_list_all_patch_versions: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                              compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              should_list_all_patch_versions: pulumi.Input[Optional[_builtins.bool]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterOptionResult]:
     """
     This data source provides details about a specific Cluster Option resource in Oracle Cloud Infrastructure Container Engine service.

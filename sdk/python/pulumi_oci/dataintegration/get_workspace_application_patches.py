@@ -175,10 +175,10 @@ def get_workspace_application_patches(application_key: Optional[_builtins.str] =
         patch_summary_collections=pulumi.get(__ret__, 'patch_summary_collections'),
         workspace_id=pulumi.get(__ret__, 'workspace_id'))
 def get_workspace_application_patches_output(application_key: pulumi.Input[Optional[_builtins.str]] = None,
-                                             fields: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetWorkspaceApplicationPatchesFilterArgs', 'GetWorkspaceApplicationPatchesFilterArgsDict', 'outputs.GetWorkspaceApplicationPatchesFilterResult']]]]] = None,
-                                             identifiers: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                             name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                             fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetWorkspaceApplicationPatchesFilterArgs', 'GetWorkspaceApplicationPatchesFilterArgsDict', 'outputs.GetWorkspaceApplicationPatchesFilterResult']]]]] = None,
+                                             identifiers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                             name: pulumi.Input[Optional[_builtins.str]] = None,
                                              workspace_id: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspaceApplicationPatchesResult]:
     """

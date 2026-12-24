@@ -164,10 +164,10 @@ def get_discovery_schedules(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_discovery_schedules_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   discovery_schedule_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDiscoverySchedulesFilterArgs', 'GetDiscoverySchedulesFilterArgsDict', 'outputs.GetDiscoverySchedulesFilterResult']]]]] = None,
-                                   state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   discovery_schedule_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDiscoverySchedulesFilterArgs', 'GetDiscoverySchedulesFilterArgsDict', 'outputs.GetDiscoverySchedulesFilterResult']]]]] = None,
+                                   state: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDiscoverySchedulesResult]:
     """
     This data source provides the list of Discovery Schedules in Oracle Cloud Infrastructure Cloud Bridge service.

@@ -168,10 +168,10 @@ def get_internet_gateways(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         vcn_id=pulumi.get(__ret__, 'vcn_id'))
 def get_internet_gateways_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInternetGatewaysFilterArgs', 'GetInternetGatewaysFilterArgsDict', 'outputs.GetInternetGatewaysFilterResult']]]]] = None,
-                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 vcn_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInternetGatewaysFilterArgs', 'GetInternetGatewaysFilterArgsDict', 'outputs.GetInternetGatewaysFilterResult']]]]] = None,
+                                 state: pulumi.Input[Optional[_builtins.str]] = None,
+                                 vcn_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInternetGatewaysResult]:
     """
     This data source provides the list of Internet Gateways in Oracle Cloud Infrastructure Core service.

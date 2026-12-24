@@ -171,12 +171,12 @@ def get_managed_instance_errata(classification_types: Optional[Sequence[_builtin
         managed_instance_id=pulumi.get(__ret__, 'managed_instance_id'),
         name_contains=pulumi.get(__ret__, 'name_contains'),
         names=pulumi.get(__ret__, 'names'))
-def get_managed_instance_errata_output(classification_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                       compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedInstanceErrataFilterArgs', 'GetManagedInstanceErrataFilterArgsDict', 'outputs.GetManagedInstanceErrataFilterResult']]]]] = None,
+def get_managed_instance_errata_output(classification_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                       compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedInstanceErrataFilterArgs', 'GetManagedInstanceErrataFilterArgsDict', 'outputs.GetManagedInstanceErrataFilterResult']]]]] = None,
                                        managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                       name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                       names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedInstanceErrataResult]:
     """
     This data source provides the list of Managed Instance Errata in Oracle Cloud Infrastructure Os Management Hub service.

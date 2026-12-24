@@ -153,11 +153,11 @@ def get_media_workflow_configurations(compartment_id: Optional[_builtins.str] = 
         id=pulumi.get(__ret__, 'id'),
         media_workflow_configuration_collections=pulumi.get(__ret__, 'media_workflow_configuration_collections'),
         state=pulumi.get(__ret__, 'state'))
-def get_media_workflow_configurations_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMediaWorkflowConfigurationsFilterArgs', 'GetMediaWorkflowConfigurationsFilterArgsDict', 'outputs.GetMediaWorkflowConfigurationsFilterResult']]]]] = None,
-                                             id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_media_workflow_configurations_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMediaWorkflowConfigurationsFilterArgs', 'GetMediaWorkflowConfigurationsFilterArgsDict', 'outputs.GetMediaWorkflowConfigurationsFilterResult']]]]] = None,
+                                             id: pulumi.Input[Optional[_builtins.str]] = None,
+                                             state: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMediaWorkflowConfigurationsResult]:
     """
     This data source provides the list of Media Workflow Configurations in Oracle Cloud Infrastructure Media Services service.

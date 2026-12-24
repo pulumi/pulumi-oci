@@ -172,13 +172,13 @@ def get_desktop_pool_desktops(availability_domain: Optional[_builtins.str] = Non
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
-def get_desktop_pool_desktops_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_desktop_pool_desktops_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                                      compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      desktop_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDesktopPoolDesktopsFilterArgs', 'GetDesktopPoolDesktopsFilterArgsDict', 'outputs.GetDesktopPoolDesktopsFilterResult']]]]] = None,
-                                     id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDesktopPoolDesktopsFilterArgs', 'GetDesktopPoolDesktopsFilterArgsDict', 'outputs.GetDesktopPoolDesktopsFilterResult']]]]] = None,
+                                     id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     state: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDesktopPoolDesktopsResult]:
     """
     This data source provides the list of Desktop Pool Desktops in Oracle Cloud Infrastructure Desktops service.

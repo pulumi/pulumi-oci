@@ -386,7 +386,7 @@ def get_gdp_gdp_pipeline(env: Optional[_builtins.str] = None,
         system_tags=pulumi.get(__ret__, 'system_tags'),
         time_created=pulumi.get(__ret__, 'time_created'),
         time_updated=pulumi.get(__ret__, 'time_updated'))
-def get_gdp_gdp_pipeline_output(env: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_gdp_gdp_pipeline_output(env: pulumi.Input[Optional[_builtins.str]] = None,
                                 gdp_pipeline_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGdpGdpPipelineResult]:
     """

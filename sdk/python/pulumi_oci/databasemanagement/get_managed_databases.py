@@ -190,12 +190,12 @@ def get_managed_databases(compartment_id: Optional[_builtins.str] = None,
         management_option=pulumi.get(__ret__, 'management_option'),
         name=pulumi.get(__ret__, 'name'))
 def get_managed_databases_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 deployment_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 external_exadata_infrastructure_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedDatabasesFilterArgs', 'GetManagedDatabasesFilterArgsDict', 'outputs.GetManagedDatabasesFilterResult']]]]] = None,
-                                 id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 management_option: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 deployment_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                 external_exadata_infrastructure_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedDatabasesFilterArgs', 'GetManagedDatabasesFilterArgsDict', 'outputs.GetManagedDatabasesFilterResult']]]]] = None,
+                                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 management_option: pulumi.Input[Optional[_builtins.str]] = None,
+                                 name: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabasesResult]:
     """
     This data source provides the list of Managed Databases in Oracle Cloud Infrastructure Database Management service.

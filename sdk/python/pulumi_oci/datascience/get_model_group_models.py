@@ -185,12 +185,12 @@ def get_model_group_models(compartment_id: Optional[_builtins.str] = None,
         model_group_models=pulumi.get(__ret__, 'model_group_models'),
         state=pulumi.get(__ret__, 'state'))
 def get_model_group_models_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  created_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetModelGroupModelsFilterArgs', 'GetModelGroupModelsFilterArgsDict', 'outputs.GetModelGroupModelsFilterResult']]]]] = None,
-                                  id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  created_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetModelGroupModelsFilterArgs', 'GetModelGroupModelsFilterArgsDict', 'outputs.GetModelGroupModelsFilterResult']]]]] = None,
+                                  id: pulumi.Input[Optional[_builtins.str]] = None,
                                   model_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetModelGroupModelsResult]:
     """
     This data source provides the list of Model Group Models in Oracle Cloud Infrastructure Data Science service.

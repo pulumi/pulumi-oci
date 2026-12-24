@@ -182,13 +182,13 @@ def get_fleet_uncorrelated_package_applications(application_id: Optional[_builti
         time_end=pulumi.get(__ret__, 'time_end'),
         time_start=pulumi.get(__ret__, 'time_start'),
         uncorrelated_package_application_usage_collections=pulumi.get(__ret__, 'uncorrelated_package_application_usage_collections'))
-def get_fleet_uncorrelated_package_applications_output(application_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFleetUncorrelatedPackageApplicationsFilterArgs', 'GetFleetUncorrelatedPackageApplicationsFilterArgsDict', 'outputs.GetFleetUncorrelatedPackageApplicationsFilterResult']]]]] = None,
+def get_fleet_uncorrelated_package_applications_output(application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFleetUncorrelatedPackageApplicationsFilterArgs', 'GetFleetUncorrelatedPackageApplicationsFilterArgsDict', 'outputs.GetFleetUncorrelatedPackageApplicationsFilterResult']]]]] = None,
                                                        fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                       managed_instance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                       managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                        package_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                                       time_end: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                       time_start: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                       time_end: pulumi.Input[Optional[_builtins.str]] = None,
+                                                       time_start: pulumi.Input[Optional[_builtins.str]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetUncorrelatedPackageApplicationsResult]:
     """
     This data source provides the list of Fleet Uncorrelated Package Applications in Oracle Cloud Infrastructure Jms service.

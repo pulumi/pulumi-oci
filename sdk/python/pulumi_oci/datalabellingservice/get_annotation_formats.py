@@ -113,7 +113,7 @@ def get_annotation_formats(compartment_id: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
 def get_annotation_formats_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAnnotationFormatsFilterArgs', 'GetAnnotationFormatsFilterArgsDict', 'outputs.GetAnnotationFormatsFilterResult']]]]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAnnotationFormatsFilterArgs', 'GetAnnotationFormatsFilterArgsDict', 'outputs.GetAnnotationFormatsFilterResult']]]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAnnotationFormatsResult]:
     """
     This data source provides the list of Annotation Formats in Oracle Cloud Infrastructure Data Labeling Service service.

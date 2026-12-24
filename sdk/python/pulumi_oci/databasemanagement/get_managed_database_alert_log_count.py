@@ -200,14 +200,14 @@ def get_managed_database_alert_log_count(group_by: Optional[_builtins.str] = Non
         time_greater_than_or_equal_to=pulumi.get(__ret__, 'time_greater_than_or_equal_to'),
         time_less_than_or_equal_to=pulumi.get(__ret__, 'time_less_than_or_equal_to'),
         type_filter=pulumi.get(__ret__, 'type_filter'))
-def get_managed_database_alert_log_count_output(group_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                is_regular_expression: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                level_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                log_search_text: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_managed_database_alert_log_count_output(group_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                                is_regular_expression: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                level_filter: pulumi.Input[Optional[_builtins.str]] = None,
+                                                log_search_text: pulumi.Input[Optional[_builtins.str]] = None,
                                                 managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                time_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                time_less_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                type_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                time_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                                time_less_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                                type_filter: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabaseAlertLogCountResult]:
     """
     This data source provides details about a specific Managed Database Alert Log Count resource in Oracle Cloud Infrastructure Database Management service.

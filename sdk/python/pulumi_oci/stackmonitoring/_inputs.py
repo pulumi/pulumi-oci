@@ -5838,19 +5838,19 @@ class ProcessSetSpecificationItemArgs:
 
 
 class GetBaselineableMetricsEvaluateItemArgsDict(TypedDict):
-    data_points: Sequence['GetBaselineableMetricsEvaluateItemDataPointArgsDict']
+    data_points: pulumi.Input[Sequence[pulumi.Input['GetBaselineableMetricsEvaluateItemDataPointArgsDict']]]
     """
     list of anomaly data points for the metric
     """
-    dimensions: Mapping[str, _builtins.str]
+    dimensions: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]
     """
     list of dimensions for the metric
     """
-    evaluation_data_points: Sequence['GetBaselineableMetricsEvaluateItemEvaluationDataPointArgsDict']
+    evaluation_data_points: pulumi.Input[Sequence[pulumi.Input['GetBaselineableMetricsEvaluateItemEvaluationDataPointArgsDict']]]
     """
     list of data points for the metric for evaluation of anomalies
     """
-    training_data_points: Sequence['GetBaselineableMetricsEvaluateItemTrainingDataPointArgsDict']
+    training_data_points: pulumi.Input[Sequence[pulumi.Input['GetBaselineableMetricsEvaluateItemTrainingDataPointArgsDict']]]
     """
     list of data points for the metric for training of baseline
     """
@@ -5858,15 +5858,15 @@ class GetBaselineableMetricsEvaluateItemArgsDict(TypedDict):
 @pulumi.input_type
 class GetBaselineableMetricsEvaluateItemArgs:
     def __init__(__self__, *,
-                 data_points: Sequence['GetBaselineableMetricsEvaluateItemDataPointArgs'],
-                 dimensions: Mapping[str, _builtins.str],
-                 evaluation_data_points: Sequence['GetBaselineableMetricsEvaluateItemEvaluationDataPointArgs'],
-                 training_data_points: Sequence['GetBaselineableMetricsEvaluateItemTrainingDataPointArgs']):
+                 data_points: pulumi.Input[Sequence[pulumi.Input['GetBaselineableMetricsEvaluateItemDataPointArgs']]],
+                 dimensions: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
+                 evaluation_data_points: pulumi.Input[Sequence[pulumi.Input['GetBaselineableMetricsEvaluateItemEvaluationDataPointArgs']]],
+                 training_data_points: pulumi.Input[Sequence[pulumi.Input['GetBaselineableMetricsEvaluateItemTrainingDataPointArgs']]]):
         """
-        :param Sequence['GetBaselineableMetricsEvaluateItemDataPointArgs'] data_points: list of anomaly data points for the metric
-        :param Mapping[str, _builtins.str] dimensions: list of dimensions for the metric
-        :param Sequence['GetBaselineableMetricsEvaluateItemEvaluationDataPointArgs'] evaluation_data_points: list of data points for the metric for evaluation of anomalies
-        :param Sequence['GetBaselineableMetricsEvaluateItemTrainingDataPointArgs'] training_data_points: list of data points for the metric for training of baseline
+        :param pulumi.Input[Sequence[pulumi.Input['GetBaselineableMetricsEvaluateItemDataPointArgs']]] data_points: list of anomaly data points for the metric
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: list of dimensions for the metric
+        :param pulumi.Input[Sequence[pulumi.Input['GetBaselineableMetricsEvaluateItemEvaluationDataPointArgs']]] evaluation_data_points: list of data points for the metric for evaluation of anomalies
+        :param pulumi.Input[Sequence[pulumi.Input['GetBaselineableMetricsEvaluateItemTrainingDataPointArgs']]] training_data_points: list of data points for the metric for training of baseline
         """
         pulumi.set(__self__, "data_points", data_points)
         pulumi.set(__self__, "dimensions", dimensions)
@@ -5875,71 +5875,71 @@ class GetBaselineableMetricsEvaluateItemArgs:
 
     @_builtins.property
     @pulumi.getter(name="dataPoints")
-    def data_points(self) -> Sequence['GetBaselineableMetricsEvaluateItemDataPointArgs']:
+    def data_points(self) -> pulumi.Input[Sequence[pulumi.Input['GetBaselineableMetricsEvaluateItemDataPointArgs']]]:
         """
         list of anomaly data points for the metric
         """
         return pulumi.get(self, "data_points")
 
     @data_points.setter
-    def data_points(self, value: Sequence['GetBaselineableMetricsEvaluateItemDataPointArgs']):
+    def data_points(self, value: pulumi.Input[Sequence[pulumi.Input['GetBaselineableMetricsEvaluateItemDataPointArgs']]]):
         pulumi.set(self, "data_points", value)
 
     @_builtins.property
     @pulumi.getter
-    def dimensions(self) -> Mapping[str, _builtins.str]:
+    def dimensions(self) -> pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]:
         """
         list of dimensions for the metric
         """
         return pulumi.get(self, "dimensions")
 
     @dimensions.setter
-    def dimensions(self, value: Mapping[str, _builtins.str]):
+    def dimensions(self, value: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "dimensions", value)
 
     @_builtins.property
     @pulumi.getter(name="evaluationDataPoints")
-    def evaluation_data_points(self) -> Sequence['GetBaselineableMetricsEvaluateItemEvaluationDataPointArgs']:
+    def evaluation_data_points(self) -> pulumi.Input[Sequence[pulumi.Input['GetBaselineableMetricsEvaluateItemEvaluationDataPointArgs']]]:
         """
         list of data points for the metric for evaluation of anomalies
         """
         return pulumi.get(self, "evaluation_data_points")
 
     @evaluation_data_points.setter
-    def evaluation_data_points(self, value: Sequence['GetBaselineableMetricsEvaluateItemEvaluationDataPointArgs']):
+    def evaluation_data_points(self, value: pulumi.Input[Sequence[pulumi.Input['GetBaselineableMetricsEvaluateItemEvaluationDataPointArgs']]]):
         pulumi.set(self, "evaluation_data_points", value)
 
     @_builtins.property
     @pulumi.getter(name="trainingDataPoints")
-    def training_data_points(self) -> Sequence['GetBaselineableMetricsEvaluateItemTrainingDataPointArgs']:
+    def training_data_points(self) -> pulumi.Input[Sequence[pulumi.Input['GetBaselineableMetricsEvaluateItemTrainingDataPointArgs']]]:
         """
         list of data points for the metric for training of baseline
         """
         return pulumi.get(self, "training_data_points")
 
     @training_data_points.setter
-    def training_data_points(self, value: Sequence['GetBaselineableMetricsEvaluateItemTrainingDataPointArgs']):
+    def training_data_points(self, value: pulumi.Input[Sequence[pulumi.Input['GetBaselineableMetricsEvaluateItemTrainingDataPointArgs']]]):
         pulumi.set(self, "training_data_points", value)
 
 
 class GetBaselineableMetricsEvaluateItemDataPointArgsDict(TypedDict):
-    anomaly: _builtins.float
+    anomaly: pulumi.Input[_builtins.float]
     """
     if the value is anomaly or not 0 indicates not an anomaly -1 indicates value is below the threshold +1 indicates value is above the threshold
     """
-    high: _builtins.float
+    high: pulumi.Input[_builtins.float]
     """
     upper threshold for the metric value
     """
-    low: _builtins.float
+    low: pulumi.Input[_builtins.float]
     """
     lower threshold for the metric value
     """
-    timestamp: _builtins.str
+    timestamp: pulumi.Input[_builtins.str]
     """
     timestamp of when the metric was collected
     """
-    value: _builtins.float
+    value: pulumi.Input[_builtins.float]
     """
     value for the metric data point
     """
@@ -5947,17 +5947,17 @@ class GetBaselineableMetricsEvaluateItemDataPointArgsDict(TypedDict):
 @pulumi.input_type
 class GetBaselineableMetricsEvaluateItemDataPointArgs:
     def __init__(__self__, *,
-                 anomaly: _builtins.float,
-                 high: _builtins.float,
-                 low: _builtins.float,
-                 timestamp: _builtins.str,
-                 value: _builtins.float):
+                 anomaly: pulumi.Input[_builtins.float],
+                 high: pulumi.Input[_builtins.float],
+                 low: pulumi.Input[_builtins.float],
+                 timestamp: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.float]):
         """
-        :param _builtins.float anomaly: if the value is anomaly or not 0 indicates not an anomaly -1 indicates value is below the threshold +1 indicates value is above the threshold
-        :param _builtins.float high: upper threshold for the metric value
-        :param _builtins.float low: lower threshold for the metric value
-        :param _builtins.str timestamp: timestamp of when the metric was collected
-        :param _builtins.float value: value for the metric data point
+        :param pulumi.Input[_builtins.float] anomaly: if the value is anomaly or not 0 indicates not an anomaly -1 indicates value is below the threshold +1 indicates value is above the threshold
+        :param pulumi.Input[_builtins.float] high: upper threshold for the metric value
+        :param pulumi.Input[_builtins.float] low: lower threshold for the metric value
+        :param pulumi.Input[_builtins.str] timestamp: timestamp of when the metric was collected
+        :param pulumi.Input[_builtins.float] value: value for the metric data point
         """
         pulumi.set(__self__, "anomaly", anomaly)
         pulumi.set(__self__, "high", high)
@@ -5967,71 +5967,71 @@ class GetBaselineableMetricsEvaluateItemDataPointArgs:
 
     @_builtins.property
     @pulumi.getter
-    def anomaly(self) -> _builtins.float:
+    def anomaly(self) -> pulumi.Input[_builtins.float]:
         """
         if the value is anomaly or not 0 indicates not an anomaly -1 indicates value is below the threshold +1 indicates value is above the threshold
         """
         return pulumi.get(self, "anomaly")
 
     @anomaly.setter
-    def anomaly(self, value: _builtins.float):
+    def anomaly(self, value: pulumi.Input[_builtins.float]):
         pulumi.set(self, "anomaly", value)
 
     @_builtins.property
     @pulumi.getter
-    def high(self) -> _builtins.float:
+    def high(self) -> pulumi.Input[_builtins.float]:
         """
         upper threshold for the metric value
         """
         return pulumi.get(self, "high")
 
     @high.setter
-    def high(self, value: _builtins.float):
+    def high(self, value: pulumi.Input[_builtins.float]):
         pulumi.set(self, "high", value)
 
     @_builtins.property
     @pulumi.getter
-    def low(self) -> _builtins.float:
+    def low(self) -> pulumi.Input[_builtins.float]:
         """
         lower threshold for the metric value
         """
         return pulumi.get(self, "low")
 
     @low.setter
-    def low(self, value: _builtins.float):
+    def low(self, value: pulumi.Input[_builtins.float]):
         pulumi.set(self, "low", value)
 
     @_builtins.property
     @pulumi.getter
-    def timestamp(self) -> _builtins.str:
+    def timestamp(self) -> pulumi.Input[_builtins.str]:
         """
         timestamp of when the metric was collected
         """
         return pulumi.get(self, "timestamp")
 
     @timestamp.setter
-    def timestamp(self, value: _builtins.str):
+    def timestamp(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "timestamp", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.float:
+    def value(self) -> pulumi.Input[_builtins.float]:
         """
         value for the metric data point
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.float):
+    def value(self, value: pulumi.Input[_builtins.float]):
         pulumi.set(self, "value", value)
 
 
 class GetBaselineableMetricsEvaluateItemEvaluationDataPointArgsDict(TypedDict):
-    timestamp: _builtins.str
+    timestamp: pulumi.Input[_builtins.str]
     """
     timestamp of when the metric was collected
     """
-    value: _builtins.float
+    value: pulumi.Input[_builtins.float]
     """
     value for the metric data point
     """
@@ -6039,46 +6039,46 @@ class GetBaselineableMetricsEvaluateItemEvaluationDataPointArgsDict(TypedDict):
 @pulumi.input_type
 class GetBaselineableMetricsEvaluateItemEvaluationDataPointArgs:
     def __init__(__self__, *,
-                 timestamp: _builtins.str,
-                 value: _builtins.float):
+                 timestamp: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.float]):
         """
-        :param _builtins.str timestamp: timestamp of when the metric was collected
-        :param _builtins.float value: value for the metric data point
+        :param pulumi.Input[_builtins.str] timestamp: timestamp of when the metric was collected
+        :param pulumi.Input[_builtins.float] value: value for the metric data point
         """
         pulumi.set(__self__, "timestamp", timestamp)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def timestamp(self) -> _builtins.str:
+    def timestamp(self) -> pulumi.Input[_builtins.str]:
         """
         timestamp of when the metric was collected
         """
         return pulumi.get(self, "timestamp")
 
     @timestamp.setter
-    def timestamp(self, value: _builtins.str):
+    def timestamp(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "timestamp", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.float:
+    def value(self) -> pulumi.Input[_builtins.float]:
         """
         value for the metric data point
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.float):
+    def value(self, value: pulumi.Input[_builtins.float]):
         pulumi.set(self, "value", value)
 
 
 class GetBaselineableMetricsEvaluateItemTrainingDataPointArgsDict(TypedDict):
-    timestamp: _builtins.str
+    timestamp: pulumi.Input[_builtins.str]
     """
     timestamp of when the metric was collected
     """
-    value: _builtins.float
+    value: pulumi.Input[_builtins.float]
     """
     value for the metric data point
     """
@@ -6086,56 +6086,56 @@ class GetBaselineableMetricsEvaluateItemTrainingDataPointArgsDict(TypedDict):
 @pulumi.input_type
 class GetBaselineableMetricsEvaluateItemTrainingDataPointArgs:
     def __init__(__self__, *,
-                 timestamp: _builtins.str,
-                 value: _builtins.float):
+                 timestamp: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.float]):
         """
-        :param _builtins.str timestamp: timestamp of when the metric was collected
-        :param _builtins.float value: value for the metric data point
+        :param pulumi.Input[_builtins.str] timestamp: timestamp of when the metric was collected
+        :param pulumi.Input[_builtins.float] value: value for the metric data point
         """
         pulumi.set(__self__, "timestamp", timestamp)
         pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
-    def timestamp(self) -> _builtins.str:
+    def timestamp(self) -> pulumi.Input[_builtins.str]:
         """
         timestamp of when the metric was collected
         """
         return pulumi.get(self, "timestamp")
 
     @timestamp.setter
-    def timestamp(self, value: _builtins.str):
+    def timestamp(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "timestamp", value)
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> _builtins.float:
+    def value(self) -> pulumi.Input[_builtins.float]:
         """
         value for the metric data point
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: _builtins.float):
+    def value(self, value: pulumi.Input[_builtins.float]):
         pulumi.set(self, "value", value)
 
 
 class GetBaselineableMetricsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Metric Name
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetBaselineableMetricsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: Metric Name
+        :param pulumi.Input[_builtins.str] name: Metric Name
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -6144,51 +6144,51 @@ class GetBaselineableMetricsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Metric Name
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetConfigsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Name of user Group
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetConfigsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: Name of user Group
+        :param pulumi.Input[_builtins.str] name: Name of user Group
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -6197,46 +6197,46 @@ class GetConfigsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Name of user Group
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetDefinedMonitoringTemplatesFilterArgsDict(TypedDict):
-    name: _builtins.str
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetDefinedMonitoringTemplatesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
         if regex is not None:
@@ -6244,43 +6244,43 @@ class GetDefinedMonitoringTemplatesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetDiscoveryJobLogsFilterArgsDict(TypedDict):
-    name: _builtins.str
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetDiscoveryJobLogsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
         if regex is not None:
@@ -6288,48 +6288,48 @@ class GetDiscoveryJobLogsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetDiscoveryJobsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     A filter to return only discovery jobs that match the entire resource name given.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetDiscoveryJobsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: A filter to return only discovery jobs that match the entire resource name given.
+        :param pulumi.Input[_builtins.str] name: A filter to return only discovery jobs that match the entire resource name given.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -6338,51 +6338,51 @@ class GetDiscoveryJobsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         A filter to return only discovery jobs that match the entire resource name given.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetMaintenanceWindowsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     A filter to return maintenance windows that match exact resource name.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetMaintenanceWindowsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: A filter to return maintenance windows that match exact resource name.
+        :param pulumi.Input[_builtins.str] name: A filter to return maintenance windows that match exact resource name.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -6391,51 +6391,51 @@ class GetMaintenanceWindowsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         A filter to return maintenance windows that match exact resource name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetMetricExtensionsFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     A filter to return resources based on name.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetMetricExtensionsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: A filter to return resources based on name.
+        :param pulumi.Input[_builtins.str] name: A filter to return resources based on name.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -6444,51 +6444,51 @@ class GetMetricExtensionsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         A filter to return resources based on name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetMonitoredResourceTasksFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     Property name.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetMonitoredResourceTasksFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: Property name.
+        :param pulumi.Input[_builtins.str] name: Property name.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -6497,51 +6497,51 @@ class GetMonitoredResourceTasksFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         Property name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetMonitoredResourceTypesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     A filter to return monitored resource types that match exactly with the resource type name given.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetMonitoredResourceTypesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: A filter to return monitored resource types that match exactly with the resource type name given.
+        :param pulumi.Input[_builtins.str] name: A filter to return monitored resource types that match exactly with the resource type name given.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -6550,51 +6550,51 @@ class GetMonitoredResourceTypesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         A filter to return monitored resource types that match exactly with the resource type name given.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetMonitoredResourcesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     A filter to return resources that match exact resource name.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetMonitoredResourcesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: A filter to return resources that match exact resource name.
+        :param pulumi.Input[_builtins.str] name: A filter to return resources that match exact resource name.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -6603,46 +6603,46 @@ class GetMonitoredResourcesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         A filter to return resources that match exact resource name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetMonitoringTemplateAlarmConditionsFilterArgsDict(TypedDict):
-    name: _builtins.str
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetMonitoringTemplateAlarmConditionsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
         if regex is not None:
@@ -6650,43 +6650,43 @@ class GetMonitoringTemplateAlarmConditionsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetMonitoringTemplatesFilterArgsDict(TypedDict):
-    name: _builtins.str
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetMonitoringTemplatesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
         if regex is not None:
@@ -6694,43 +6694,43 @@ class GetMonitoringTemplatesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetProcessSetsFilterArgsDict(TypedDict):
-    name: _builtins.str
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetProcessSetsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
         if regex is not None:
@@ -6738,29 +6738,29 @@ class GetProcessSetsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 

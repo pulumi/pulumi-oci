@@ -188,12 +188,12 @@ def get_jobs(compartment_id: Optional[_builtins.str] = None,
         project_id=pulumi.get(__ret__, 'project_id'),
         state=pulumi.get(__ret__, 'state'))
 def get_jobs_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                    created_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetJobsFilterArgs', 'GetJobsFilterArgsDict', 'outputs.GetJobsFilterResult']]]]] = None,
-                    id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                    created_by: pulumi.Input[Optional[_builtins.str]] = None,
+                    display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetJobsFilterArgs', 'GetJobsFilterArgsDict', 'outputs.GetJobsFilterResult']]]]] = None,
+                    id: pulumi.Input[Optional[_builtins.str]] = None,
+                    project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                    state: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetJobsResult]:
     """
     This data source provides the list of Jobs in Oracle Cloud Infrastructure Data Science service.

@@ -173,11 +173,11 @@ def get_ratecards(compartment_id: Optional[_builtins.str] = None,
         time_from=pulumi.get(__ret__, 'time_from'),
         time_to=pulumi.get(__ret__, 'time_to'))
 def get_ratecards_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRatecardsFilterArgs', 'GetRatecardsFilterArgsDict', 'outputs.GetRatecardsFilterResult']]]]] = None,
-                         part_number: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRatecardsFilterArgs', 'GetRatecardsFilterArgsDict', 'outputs.GetRatecardsFilterResult']]]]] = None,
+                         part_number: pulumi.Input[Optional[_builtins.str]] = None,
                          subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         time_from: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         time_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         time_from: pulumi.Input[Optional[_builtins.str]] = None,
+                         time_to: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRatecardsResult]:
     """
     This data source provides the list of Ratecards in Oracle Cloud Infrastructure Onesubscription service.

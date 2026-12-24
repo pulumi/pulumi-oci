@@ -180,12 +180,12 @@ def get_data_files(apm_domain_id: Optional[_builtins.str] = None,
         time_last_modified_after=pulumi.get(__ret__, 'time_last_modified_after'),
         time_last_modified_before=pulumi.get(__ret__, 'time_last_modified_before'))
 def get_data_files_output(apm_domain_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          apm_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDataFilesFilterArgs', 'GetDataFilesFilterArgsDict', 'outputs.GetDataFilesFilterResult']]]]] = None,
-                          metadata: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                          name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          time_last_modified_after: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          time_last_modified_before: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          apm_type: pulumi.Input[Optional[_builtins.str]] = None,
+                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDataFilesFilterArgs', 'GetDataFilesFilterArgsDict', 'outputs.GetDataFilesFilterResult']]]]] = None,
+                          metadata: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                          name: pulumi.Input[Optional[_builtins.str]] = None,
+                          time_last_modified_after: pulumi.Input[Optional[_builtins.str]] = None,
+                          time_last_modified_before: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDataFilesResult]:
     """
     This data source provides the list of Data Files in Oracle Cloud Infrastructure Apm Config service.

@@ -159,10 +159,10 @@ def get_managed_database_sql_tuning_advisor_task(managed_database_id: Optional[_
         time_greater_than_or_equal_to=pulumi.get(__ret__, 'time_greater_than_or_equal_to'),
         time_less_than_or_equal_to=pulumi.get(__ret__, 'time_less_than_or_equal_to'))
 def get_managed_database_sql_tuning_advisor_task_output(managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        time_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        time_less_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        status: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        time_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        time_less_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
                                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabaseSqlTuningAdvisorTaskResult]:
     """
     This data source provides details about a specific Managed Database Sql Tuning Advisor Task resource in Oracle Cloud Infrastructure Database Management service.

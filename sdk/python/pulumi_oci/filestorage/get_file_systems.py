@@ -224,13 +224,13 @@ def get_file_systems(availability_domain: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'))
 def get_file_systems_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            filesystem_snapshot_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFileSystemsFilterArgs', 'GetFileSystemsFilterArgsDict', 'outputs.GetFileSystemsFilterResult']]]]] = None,
-                            id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            parent_file_system_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            source_snapshot_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                            filesystem_snapshot_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFileSystemsFilterArgs', 'GetFileSystemsFilterArgsDict', 'outputs.GetFileSystemsFilterResult']]]]] = None,
+                            id: pulumi.Input[Optional[_builtins.str]] = None,
+                            parent_file_system_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            source_snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            state: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFileSystemsResult]:
     """
     This data source provides the list of File Systems in Oracle Cloud Infrastructure File Storage service.

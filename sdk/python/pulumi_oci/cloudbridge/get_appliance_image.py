@@ -117,7 +117,7 @@ def get_appliance_image(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         items=pulumi.get(__ret__, 'items'))
 def get_appliance_image_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               display_name: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApplianceImageResult]:
     """
     This data source provides details about a specific Appliance Image resource in Oracle Cloud Infrastructure Cloud Bridge service.

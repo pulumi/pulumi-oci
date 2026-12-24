@@ -377,12 +377,12 @@ def get_domains_mapped_attribute(attribute_sets: Optional[Sequence[_builtins.str
         schemas=pulumi.get(__ret__, 'schemas'),
         tags=pulumi.get(__ret__, 'tags'),
         tenancy_ocid=pulumi.get(__ret__, 'tenancy_ocid'))
-def get_domains_mapped_attribute_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                        attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_mapped_attribute_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                        attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                        authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                         idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                                         mapped_attribute_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsMappedAttributeResult]:
     """
     This data source provides details about a specific Mapped Attribute resource in Oracle Cloud Infrastructure Identity Domains service.

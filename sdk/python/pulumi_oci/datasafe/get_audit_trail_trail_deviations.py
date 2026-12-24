@@ -147,9 +147,9 @@ def get_audit_trail_trail_deviations(audit_trail_id: Optional[_builtins.str] = N
         target_database_id=pulumi.get(__ret__, 'target_database_id'),
         trail_deviation_collections=pulumi.get(__ret__, 'trail_deviation_collections'))
 def get_audit_trail_trail_deviations_output(audit_trail_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            deviation_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAuditTrailTrailDeviationsFilterArgs', 'GetAuditTrailTrailDeviationsFilterArgsDict', 'outputs.GetAuditTrailTrailDeviationsFilterResult']]]]] = None,
-                                            target_database_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            deviation_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAuditTrailTrailDeviationsFilterArgs', 'GetAuditTrailTrailDeviationsFilterArgsDict', 'outputs.GetAuditTrailTrailDeviationsFilterResult']]]]] = None,
+                                            target_database_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAuditTrailTrailDeviationsResult]:
     """
     This data source provides the list of Audit Trail Trail Deviations in Oracle Cloud Infrastructure Data Safe service.

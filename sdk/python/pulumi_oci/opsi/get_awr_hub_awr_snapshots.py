@@ -157,9 +157,9 @@ def get_awr_hub_awr_snapshots(awr_hub_id: Optional[_builtins.str] = None,
         time_less_than_or_equal_to=pulumi.get(__ret__, 'time_less_than_or_equal_to'))
 def get_awr_hub_awr_snapshots_output(awr_hub_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      awr_source_database_identifier: pulumi.Input[Optional[_builtins.str]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAwrHubAwrSnapshotsFilterArgs', 'GetAwrHubAwrSnapshotsFilterArgsDict', 'outputs.GetAwrHubAwrSnapshotsFilterResult']]]]] = None,
-                                     time_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     time_less_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAwrHubAwrSnapshotsFilterArgs', 'GetAwrHubAwrSnapshotsFilterArgsDict', 'outputs.GetAwrHubAwrSnapshotsFilterResult']]]]] = None,
+                                     time_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                     time_less_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAwrHubAwrSnapshotsResult]:
     """
     This data source provides the list of Awr Hub Awr Snapshots in Oracle Cloud Infrastructure Opsi service.

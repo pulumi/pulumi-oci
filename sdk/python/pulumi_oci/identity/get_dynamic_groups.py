@@ -152,9 +152,9 @@ def get_dynamic_groups(compartment_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'))
 def get_dynamic_groups_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDynamicGroupsFilterArgs', 'GetDynamicGroupsFilterArgsDict', 'outputs.GetDynamicGroupsFilterResult']]]]] = None,
-                              name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDynamicGroupsFilterArgs', 'GetDynamicGroupsFilterArgsDict', 'outputs.GetDynamicGroupsFilterResult']]]]] = None,
+                              name: pulumi.Input[Optional[_builtins.str]] = None,
+                              state: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDynamicGroupsResult]:
     """
     This data source provides the list of Dynamic Groups in Oracle Cloud Infrastructure Identity service.

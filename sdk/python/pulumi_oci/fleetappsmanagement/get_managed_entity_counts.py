@@ -126,9 +126,9 @@ def get_managed_entity_counts(compartment_id: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         managed_entity_aggregation_collections=pulumi.get(__ret__, 'managed_entity_aggregation_collections'))
-def get_managed_entity_counts_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedEntityCountsFilterArgs', 'GetManagedEntityCountsFilterArgsDict', 'outputs.GetManagedEntityCountsFilterResult']]]]] = None,
+def get_managed_entity_counts_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedEntityCountsFilterArgs', 'GetManagedEntityCountsFilterArgsDict', 'outputs.GetManagedEntityCountsFilterResult']]]]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedEntityCountsResult]:
     """
     This data source provides the list of Managed Entity Counts in Oracle Cloud Infrastructure Fleet Apps Management service.

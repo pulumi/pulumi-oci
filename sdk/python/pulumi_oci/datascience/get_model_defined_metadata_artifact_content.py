@@ -115,7 +115,7 @@ def get_model_defined_metadata_artifact_content(metadatum_key_name: Optional[_bu
         range=pulumi.get(__ret__, 'range'))
 def get_model_defined_metadata_artifact_content_output(metadatum_key_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                        model_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                       range: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                       range: pulumi.Input[Optional[_builtins.str]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetModelDefinedMetadataArtifactContentResult]:
     """
     This data source provides details about a specific Model Defined Metadata Artifact Content resource in Oracle Cloud Infrastructure Data Science service.

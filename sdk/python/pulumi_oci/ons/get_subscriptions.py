@@ -135,8 +135,8 @@ def get_subscriptions(compartment_id: Optional[_builtins.str] = None,
         subscriptions=pulumi.get(__ret__, 'subscriptions'),
         topic_id=pulumi.get(__ret__, 'topic_id'))
 def get_subscriptions_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSubscriptionsFilterArgs', 'GetSubscriptionsFilterArgsDict', 'outputs.GetSubscriptionsFilterResult']]]]] = None,
-                             topic_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSubscriptionsFilterArgs', 'GetSubscriptionsFilterArgsDict', 'outputs.GetSubscriptionsFilterResult']]]]] = None,
+                             topic_id: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubscriptionsResult]:
     """
     This data source provides the list of Subscriptions in Oracle Cloud Infrastructure Notifications service.

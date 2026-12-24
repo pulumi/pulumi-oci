@@ -211,14 +211,14 @@ def get_metric_extensions(compartment_id: Optional[_builtins.str] = None,
         resource_type=pulumi.get(__ret__, 'resource_type'),
         state=pulumi.get(__ret__, 'state'),
         status=pulumi.get(__ret__, 'status'))
-def get_metric_extensions_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 enabled_on_resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMetricExtensionsFilterArgs', 'GetMetricExtensionsFilterArgsDict', 'outputs.GetMetricExtensionsFilterResult']]]]] = None,
-                                 metric_extension_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 resource_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_metric_extensions_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 enabled_on_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMetricExtensionsFilterArgs', 'GetMetricExtensionsFilterArgsDict', 'outputs.GetMetricExtensionsFilterResult']]]]] = None,
+                                 metric_extension_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 resource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                 state: pulumi.Input[Optional[_builtins.str]] = None,
+                                 status: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMetricExtensionsResult]:
     """
     This data source provides the list of Metric Extensions in Oracle Cloud Infrastructure Stack Monitoring service.

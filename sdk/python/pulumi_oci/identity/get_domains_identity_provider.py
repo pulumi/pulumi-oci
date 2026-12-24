@@ -910,12 +910,12 @@ def get_domains_identity_provider(attribute_sets: Optional[Sequence[_builtins.st
         urnietfparamsscimschemasoracleidcsextensionx509identity_providers=pulumi.get(__ret__, 'urnietfparamsscimschemasoracleidcsextensionx509identity_providers'),
         user_mapping_method=pulumi.get(__ret__, 'user_mapping_method'),
         user_mapping_store_attribute=pulumi.get(__ret__, 'user_mapping_store_attribute'))
-def get_domains_identity_provider_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                         attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_identity_provider_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                         attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                         authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                          idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                                          identity_provider_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsIdentityProviderResult]:
     """
     This data source provides details about a specific Identity Provider resource in Oracle Cloud Infrastructure Identity Domains service.

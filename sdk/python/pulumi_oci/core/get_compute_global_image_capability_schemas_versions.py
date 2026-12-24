@@ -133,8 +133,8 @@ def get_compute_global_image_capability_schemas_versions(compute_global_image_ca
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
 def get_compute_global_image_capability_schemas_versions_output(compute_global_image_capability_schema_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetComputeGlobalImageCapabilitySchemasVersionsFilterArgs', 'GetComputeGlobalImageCapabilitySchemasVersionsFilterArgsDict', 'outputs.GetComputeGlobalImageCapabilitySchemasVersionsFilterResult']]]]] = None,
+                                                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetComputeGlobalImageCapabilitySchemasVersionsFilterArgs', 'GetComputeGlobalImageCapabilitySchemasVersionsFilterArgsDict', 'outputs.GetComputeGlobalImageCapabilitySchemasVersionsFilterResult']]]]] = None,
                                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputeGlobalImageCapabilitySchemasVersionsResult]:
     """
     This data source provides the list of Compute Global Image Capability Schemas Versions in Oracle Cloud Infrastructure Core service.

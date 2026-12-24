@@ -166,11 +166,11 @@ def get_agent_data_sources(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         knowledge_base_id=pulumi.get(__ret__, 'knowledge_base_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_agent_data_sources_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAgentDataSourcesFilterArgs', 'GetAgentDataSourcesFilterArgsDict', 'outputs.GetAgentDataSourcesFilterResult']]]]] = None,
-                                  knowledge_base_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_agent_data_sources_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAgentDataSourcesFilterArgs', 'GetAgentDataSourcesFilterArgsDict', 'outputs.GetAgentDataSourcesFilterResult']]]]] = None,
+                                  knowledge_base_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentDataSourcesResult]:
     """
     This data source provides the list of Data Sources in Oracle Cloud Infrastructure Generative Ai Agent service.

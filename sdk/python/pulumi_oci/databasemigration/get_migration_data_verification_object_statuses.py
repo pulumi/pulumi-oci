@@ -213,13 +213,13 @@ def get_migration_data_verification_object_statuses(compartment_id: Optional[_bu
         object_type=pulumi.get(__ret__, 'object_type'),
         owner=pulumi.get(__ret__, 'owner'))
 def get_migration_data_verification_object_statuses_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMigrationDataVerificationObjectStatusesFilterArgs', 'GetMigrationDataVerificationObjectStatusesFilterArgsDict', 'outputs.GetMigrationDataVerificationObjectStatusesFilterResult']]]]] = None,
-                                                           is_match: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                           migration_data_verification_object_status_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMigrationDataVerificationObjectStatusesFilterArgs', 'GetMigrationDataVerificationObjectStatusesFilterArgsDict', 'outputs.GetMigrationDataVerificationObjectStatusesFilterResult']]]]] = None,
+                                                           is_match: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                           migration_data_verification_object_status_filter: pulumi.Input[Optional[_builtins.str]] = None,
                                                            migration_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                           name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                           object_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                           owner: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                           name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                           object_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                                           owner: pulumi.Input[Optional[_builtins.str]] = None,
                                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMigrationDataVerificationObjectStatusesResult]:
     """
     This data source provides the list of Migration Data Verification Object Statuses in Oracle Cloud Infrastructure Database Migration service.

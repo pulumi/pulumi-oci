@@ -187,13 +187,13 @@ def get_apiaccesscontrol_privileged_api_requests(compartment_id: Optional[_built
         resource_id=pulumi.get(__ret__, 'resource_id'),
         resource_type=pulumi.get(__ret__, 'resource_type'),
         state=pulumi.get(__ret__, 'state'))
-def get_apiaccesscontrol_privileged_api_requests_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetApiaccesscontrolPrivilegedApiRequestsFilterArgs', 'GetApiaccesscontrolPrivilegedApiRequestsFilterArgsDict', 'outputs.GetApiaccesscontrolPrivilegedApiRequestsFilterResult']]]]] = None,
-                                                        id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        resource_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_apiaccesscontrol_privileged_api_requests_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetApiaccesscontrolPrivilegedApiRequestsFilterArgs', 'GetApiaccesscontrolPrivilegedApiRequestsFilterArgsDict', 'outputs.GetApiaccesscontrolPrivilegedApiRequestsFilterResult']]]]] = None,
+                                                        id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        resource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        state: pulumi.Input[Optional[_builtins.str]] = None,
                                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApiaccesscontrolPrivilegedApiRequestsResult]:
     """
     This data source provides the list of Privileged Api Requests in Oracle Cloud Infrastructure Apiaccesscontrol service.

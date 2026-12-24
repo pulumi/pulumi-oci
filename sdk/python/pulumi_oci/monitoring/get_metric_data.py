@@ -239,14 +239,14 @@ def get_metric_data(compartment_id: Optional[_builtins.str] = None,
         resource_group=pulumi.get(__ret__, 'resource_group'),
         start_time=pulumi.get(__ret__, 'start_time'))
 def get_metric_data_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                           end_time: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMetricDataFilterArgs', 'GetMetricDataFilterArgsDict', 'outputs.GetMetricDataFilterResult']]]]] = None,
+                           compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                           end_time: pulumi.Input[Optional[_builtins.str]] = None,
+                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMetricDataFilterArgs', 'GetMetricDataFilterArgsDict', 'outputs.GetMetricDataFilterResult']]]]] = None,
                            namespace: pulumi.Input[Optional[_builtins.str]] = None,
                            query: pulumi.Input[Optional[_builtins.str]] = None,
-                           resolution: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           resource_group: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           start_time: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           resolution: pulumi.Input[Optional[_builtins.str]] = None,
+                           resource_group: pulumi.Input[Optional[_builtins.str]] = None,
+                           start_time: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMetricDataResult]:
     """
     This data source provides the list of Metric Data in Oracle Cloud Infrastructure Monitoring service.

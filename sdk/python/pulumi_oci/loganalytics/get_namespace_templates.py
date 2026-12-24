@@ -209,13 +209,13 @@ def get_namespace_templates(compartment_id: Optional[_builtins.str] = None,
         template_display_text=pulumi.get(__ret__, 'template_display_text'),
         type=pulumi.get(__ret__, 'type'))
 def get_namespace_templates_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNamespaceTemplatesFilterArgs', 'GetNamespaceTemplatesFilterArgsDict', 'outputs.GetNamespaceTemplatesFilterResult']]]]] = None,
-                                   name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNamespaceTemplatesFilterArgs', 'GetNamespaceTemplatesFilterArgsDict', 'outputs.GetNamespaceTemplatesFilterResult']]]]] = None,
+                                   name: pulumi.Input[Optional[_builtins.str]] = None,
                                    namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                                   namespace_template_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   template_display_text: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   namespace_template_filter: pulumi.Input[Optional[_builtins.str]] = None,
+                                   state: pulumi.Input[Optional[_builtins.str]] = None,
+                                   template_display_text: pulumi.Input[Optional[_builtins.str]] = None,
+                                   type: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNamespaceTemplatesResult]:
     """
     This data source provides the list of Namespace Templates in Oracle Cloud Infrastructure Log Analytics service.

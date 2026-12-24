@@ -128,8 +128,8 @@ def get_top_utilized_resources(compartment_id: Optional[_builtins.str] = None,
         items=pulumi.get(__ret__, 'items'),
         resource_unit_type=pulumi.get(__ret__, 'resource_unit_type'))
 def get_top_utilized_resources_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      is_compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                      resource_unit_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      is_compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                      resource_unit_type: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTopUtilizedResourcesResult]:
     """
     This data source provides the list of Top Utilized Resources in Oracle Cloud Infrastructure License Manager service.

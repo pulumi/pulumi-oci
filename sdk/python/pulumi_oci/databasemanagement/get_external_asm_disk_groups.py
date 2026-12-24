@@ -127,8 +127,8 @@ def get_external_asm_disk_groups(external_asm_id: Optional[_builtins.str] = None
         id=pulumi.get(__ret__, 'id'),
         opc_named_credential_id=pulumi.get(__ret__, 'opc_named_credential_id'))
 def get_external_asm_disk_groups_output(external_asm_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetExternalAsmDiskGroupsFilterArgs', 'GetExternalAsmDiskGroupsFilterArgsDict', 'outputs.GetExternalAsmDiskGroupsFilterResult']]]]] = None,
-                                        opc_named_credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetExternalAsmDiskGroupsFilterArgs', 'GetExternalAsmDiskGroupsFilterArgsDict', 'outputs.GetExternalAsmDiskGroupsFilterResult']]]]] = None,
+                                        opc_named_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExternalAsmDiskGroupsResult]:
     """
     This data source provides the list of External Asm Disk Groups in Oracle Cloud Infrastructure Database Management service.

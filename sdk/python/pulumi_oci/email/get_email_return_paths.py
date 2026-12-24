@@ -170,12 +170,12 @@ def get_email_return_paths(compartment_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         parent_resource_id=pulumi.get(__ret__, 'parent_resource_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_email_return_paths_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetEmailReturnPathsFilterArgs', 'GetEmailReturnPathsFilterArgsDict', 'outputs.GetEmailReturnPathsFilterResult']]]]] = None,
-                                  id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  parent_resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_email_return_paths_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetEmailReturnPathsFilterArgs', 'GetEmailReturnPathsFilterArgsDict', 'outputs.GetEmailReturnPathsFilterResult']]]]] = None,
+                                  id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  parent_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEmailReturnPathsResult]:
     """
     This data source provides the list of Email Return Paths in Oracle Cloud Infrastructure Email service.

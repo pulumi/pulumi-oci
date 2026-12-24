@@ -153,11 +153,11 @@ def get_stream_distribution_channels(compartment_id: Optional[_builtins.str] = N
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'),
         stream_distribution_channel_collections=pulumi.get(__ret__, 'stream_distribution_channel_collections'))
-def get_stream_distribution_channels_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetStreamDistributionChannelsFilterArgs', 'GetStreamDistributionChannelsFilterArgsDict', 'outputs.GetStreamDistributionChannelsFilterResult']]]]] = None,
-                                            id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_stream_distribution_channels_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetStreamDistributionChannelsFilterArgs', 'GetStreamDistributionChannelsFilterArgsDict', 'outputs.GetStreamDistributionChannelsFilterResult']]]]] = None,
+                                            id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            state: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStreamDistributionChannelsResult]:
     """
     This data source provides the list of Stream Distribution Channels in Oracle Cloud Infrastructure Media Services service.

@@ -144,8 +144,8 @@ def get_runtime_database_tools_database_api_gateway_config_pool_api_specs(databa
         id=pulumi.get(__ret__, 'id'),
         pool_key=pulumi.get(__ret__, 'pool_key'))
 def get_runtime_database_tools_database_api_gateway_config_pool_api_specs_output(database_tools_database_api_gateway_config_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRuntimeDatabaseToolsDatabaseApiGatewayConfigPoolApiSpecsFilterArgs', 'GetRuntimeDatabaseToolsDatabaseApiGatewayConfigPoolApiSpecsFilterArgsDict', 'outputs.GetRuntimeDatabaseToolsDatabaseApiGatewayConfigPoolApiSpecsFilterResult']]]]] = None,
+                                                                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRuntimeDatabaseToolsDatabaseApiGatewayConfigPoolApiSpecsFilterArgs', 'GetRuntimeDatabaseToolsDatabaseApiGatewayConfigPoolApiSpecsFilterArgsDict', 'outputs.GetRuntimeDatabaseToolsDatabaseApiGatewayConfigPoolApiSpecsFilterResult']]]]] = None,
                                                                                  pool_key: pulumi.Input[Optional[_builtins.str]] = None,
                                                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRuntimeDatabaseToolsDatabaseApiGatewayConfigPoolApiSpecsResult]:
     """

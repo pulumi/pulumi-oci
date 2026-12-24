@@ -193,12 +193,12 @@ def get_installed_patches(compartment_id: Optional[_builtins.str] = None,
         target_id=pulumi.get(__ret__, 'target_id'),
         target_name=pulumi.get(__ret__, 'target_name'))
 def get_installed_patches_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInstalledPatchesFilterArgs', 'GetInstalledPatchesFilterArgsDict', 'outputs.GetInstalledPatchesFilterResult']]]]] = None,
-                                 patch_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 patch_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 severity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 target_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInstalledPatchesFilterArgs', 'GetInstalledPatchesFilterArgsDict', 'outputs.GetInstalledPatchesFilterResult']]]]] = None,
+                                 patch_level: pulumi.Input[Optional[_builtins.str]] = None,
+                                 patch_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                 severity: pulumi.Input[Optional[_builtins.str]] = None,
+                                 target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 target_name: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstalledPatchesResult]:
     """
     This data source provides the list of Installed Patches in Oracle Cloud Infrastructure Fleet Apps Management service.

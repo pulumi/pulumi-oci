@@ -132,9 +132,9 @@ def get_vantage_points(display_name: Optional[_builtins.str] = None,
         health_checks_vantage_points=pulumi.get(__ret__, 'health_checks_vantage_points'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'))
-def get_vantage_points_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetVantagePointsFilterArgs', 'GetVantagePointsFilterArgsDict', 'outputs.GetVantagePointsFilterResult']]]]] = None,
-                              name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_vantage_points_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetVantagePointsFilterArgs', 'GetVantagePointsFilterArgsDict', 'outputs.GetVantagePointsFilterResult']]]]] = None,
+                              name: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVantagePointsResult]:
     """
     This data source provides the list of Vantage Points in Oracle Cloud Infrastructure Health Checks service.

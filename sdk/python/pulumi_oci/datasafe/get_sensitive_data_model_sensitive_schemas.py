@@ -129,8 +129,8 @@ def get_sensitive_data_model_sensitive_schemas(filters: Optional[Sequence[Union[
         schema_names=pulumi.get(__ret__, 'schema_names'),
         sensitive_data_model_id=pulumi.get(__ret__, 'sensitive_data_model_id'),
         sensitive_schema_collections=pulumi.get(__ret__, 'sensitive_schema_collections'))
-def get_sensitive_data_model_sensitive_schemas_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSensitiveDataModelSensitiveSchemasFilterArgs', 'GetSensitiveDataModelSensitiveSchemasFilterArgsDict', 'outputs.GetSensitiveDataModelSensitiveSchemasFilterResult']]]]] = None,
-                                                      schema_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_sensitive_data_model_sensitive_schemas_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSensitiveDataModelSensitiveSchemasFilterArgs', 'GetSensitiveDataModelSensitiveSchemasFilterArgsDict', 'outputs.GetSensitiveDataModelSensitiveSchemasFilterResult']]]]] = None,
+                                                      schema_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                       sensitive_data_model_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSensitiveDataModelSensitiveSchemasResult]:
     """

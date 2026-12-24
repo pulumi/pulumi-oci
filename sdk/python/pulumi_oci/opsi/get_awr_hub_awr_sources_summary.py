@@ -134,8 +134,8 @@ def get_awr_hub_awr_sources_summary(awr_hub_id: Optional[_builtins.str] = None,
         items=pulumi.get(__ret__, 'items'),
         name=pulumi.get(__ret__, 'name'))
 def get_awr_hub_awr_sources_summary_output(awr_hub_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           name: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAwrHubAwrSourcesSummaryResult]:
     """
     This data source provides details about a specific Awr Hub Awr Sources Summary resource in Oracle Cloud Infrastructure Opsi service.

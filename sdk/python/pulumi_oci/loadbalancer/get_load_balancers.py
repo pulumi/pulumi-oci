@@ -168,10 +168,10 @@ def get_load_balancers(compartment_id: Optional[_builtins.str] = None,
         load_balancers=pulumi.get(__ret__, 'load_balancers'),
         state=pulumi.get(__ret__, 'state'))
 def get_load_balancers_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              detail: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetLoadBalancersFilterArgs', 'GetLoadBalancersFilterArgsDict', 'outputs.GetLoadBalancersFilterResult']]]]] = None,
-                              state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              detail: pulumi.Input[Optional[_builtins.str]] = None,
+                              display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetLoadBalancersFilterArgs', 'GetLoadBalancersFilterArgsDict', 'outputs.GetLoadBalancersFilterResult']]]]] = None,
+                              state: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLoadBalancersResult]:
     """
     This data source provides the list of Load Balancers in Oracle Cloud Infrastructure Load Balancer service.

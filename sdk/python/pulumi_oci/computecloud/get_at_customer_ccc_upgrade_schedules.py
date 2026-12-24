@@ -205,14 +205,14 @@ def get_at_customer_ccc_upgrade_schedules(access_level: Optional[_builtins.str] 
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
-def get_at_customer_ccc_upgrade_schedules_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 ccc_upgrade_schedule_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 display_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAtCustomerCccUpgradeSchedulesFilterArgs', 'GetAtCustomerCccUpgradeSchedulesFilterArgsDict', 'outputs.GetAtCustomerCccUpgradeSchedulesFilterResult']]]]] = None,
-                                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_at_customer_ccc_upgrade_schedules_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 ccc_upgrade_schedule_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 display_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAtCustomerCccUpgradeSchedulesFilterArgs', 'GetAtCustomerCccUpgradeSchedulesFilterArgsDict', 'outputs.GetAtCustomerCccUpgradeSchedulesFilterResult']]]]] = None,
+                                                 state: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAtCustomerCccUpgradeSchedulesResult]:
     """
     This data source provides the list of Ccc Upgrade Schedules in Oracle Cloud Infrastructure Compute Cloud At Customer service.

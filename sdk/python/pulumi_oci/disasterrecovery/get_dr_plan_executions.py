@@ -163,11 +163,11 @@ def get_dr_plan_executions(display_name: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
-def get_dr_plan_executions_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  dr_plan_execution_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_dr_plan_executions_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  dr_plan_execution_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   dr_protection_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDrPlanExecutionsFilterArgs', 'GetDrPlanExecutionsFilterArgsDict', 'outputs.GetDrPlanExecutionsFilterResult']]]]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDrPlanExecutionsFilterArgs', 'GetDrPlanExecutionsFilterArgsDict', 'outputs.GetDrPlanExecutionsFilterResult']]]]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDrPlanExecutionsResult]:
     """
     This data source provides the list of Dr Plan Executions in Oracle Cloud Infrastructure Disaster Recovery service.

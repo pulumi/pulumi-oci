@@ -202,13 +202,13 @@ def get_instances(availability_domain: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         instances=pulumi.get(__ret__, 'instances'),
         state=pulumi.get(__ret__, 'state'))
-def get_instances_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         capacity_reservation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_instances_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                         capacity_reservation_id: pulumi.Input[Optional[_builtins.str]] = None,
                          compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         compute_cluster_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInstancesFilterArgs', 'GetInstancesFilterArgsDict', 'outputs.GetInstancesFilterResult']]]]] = None,
-                         state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         compute_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                         display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInstancesFilterArgs', 'GetInstancesFilterArgsDict', 'outputs.GetInstancesFilterResult']]]]] = None,
+                         state: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstancesResult]:
     """
     This data source provides the list of Instances in Oracle Cloud Infrastructure Core service.

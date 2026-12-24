@@ -195,13 +195,13 @@ def get_software_packages(architecture: Optional[_builtins.str] = None,
         os_family=pulumi.get(__ret__, 'os_family'),
         software_package_collections=pulumi.get(__ret__, 'software_package_collections'),
         version=pulumi.get(__ret__, 'version'))
-def get_software_packages_output(architecture: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 display_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSoftwarePackagesFilterArgs', 'GetSoftwarePackagesFilterArgsDict', 'outputs.GetSoftwarePackagesFilterResult']]]]] = None,
-                                 is_latest: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                 os_family: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_software_packages_output(architecture: pulumi.Input[Optional[_builtins.str]] = None,
+                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 display_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSoftwarePackagesFilterArgs', 'GetSoftwarePackagesFilterArgsDict', 'outputs.GetSoftwarePackagesFilterResult']]]]] = None,
+                                 is_latest: pulumi.Input[Optional[_builtins.bool]] = None,
+                                 os_family: pulumi.Input[Optional[_builtins.str]] = None,
+                                 version: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSoftwarePackagesResult]:
     """
     This data source provides the list of Software Packages in Oracle Cloud Infrastructure Os Management Hub service.

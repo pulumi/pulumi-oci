@@ -172,10 +172,10 @@ def get_alarms(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_alarms_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                      compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                      display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAlarmsFilterArgs', 'GetAlarmsFilterArgsDict', 'outputs.GetAlarmsFilterResult']]]]] = None,
-                      state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                      compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                      display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAlarmsFilterArgs', 'GetAlarmsFilterArgsDict', 'outputs.GetAlarmsFilterResult']]]]] = None,
+                      state: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAlarmsResult]:
     """
     This data source provides the list of Alarms in Oracle Cloud Infrastructure Monitoring service.

@@ -165,11 +165,11 @@ def get_sql_endpoints(compartment_id: Optional[_builtins.str] = None,
         sql_endpoint_collections=pulumi.get(__ret__, 'sql_endpoint_collections'),
         sql_endpoint_id=pulumi.get(__ret__, 'sql_endpoint_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_sql_endpoints_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSqlEndpointsFilterArgs', 'GetSqlEndpointsFilterArgsDict', 'outputs.GetSqlEndpointsFilterResult']]]]] = None,
-                             sql_endpoint_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_sql_endpoints_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSqlEndpointsFilterArgs', 'GetSqlEndpointsFilterArgsDict', 'outputs.GetSqlEndpointsFilterResult']]]]] = None,
+                             sql_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             state: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSqlEndpointsResult]:
     """
     This data source provides the list of Sql Endpoints in Oracle Cloud Infrastructure Data Flow service.

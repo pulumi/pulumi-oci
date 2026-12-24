@@ -170,12 +170,12 @@ def get_file_storage_lustre_file_systems(availability_domain: Optional[_builtins
         id=pulumi.get(__ret__, 'id'),
         lustre_file_system_collections=pulumi.get(__ret__, 'lustre_file_system_collections'),
         state=pulumi.get(__ret__, 'state'))
-def get_file_storage_lustre_file_systems_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFileStorageLustreFileSystemsFilterArgs', 'GetFileStorageLustreFileSystemsFilterArgsDict', 'outputs.GetFileStorageLustreFileSystemsFilterResult']]]]] = None,
-                                                id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_file_storage_lustre_file_systems_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                                                compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFileStorageLustreFileSystemsFilterArgs', 'GetFileStorageLustreFileSystemsFilterArgsDict', 'outputs.GetFileStorageLustreFileSystemsFilterResult']]]]] = None,
+                                                id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                state: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFileStorageLustreFileSystemsResult]:
     """
     This data source provides the list of Lustre File Systems in Oracle Cloud Infrastructure Lustre File Storage service.

@@ -178,11 +178,11 @@ def get_ml_applications(compartment_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'))
 def get_ml_applications_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMlApplicationsFilterArgs', 'GetMlApplicationsFilterArgsDict', 'outputs.GetMlApplicationsFilterResult']]]]] = None,
-                               ml_application_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMlApplicationsFilterArgs', 'GetMlApplicationsFilterArgsDict', 'outputs.GetMlApplicationsFilterResult']]]]] = None,
+                               ml_application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               name: pulumi.Input[Optional[_builtins.str]] = None,
+                               state: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMlApplicationsResult]:
     """
     This data source provides the list of Ml Applications in Oracle Cloud Infrastructure Data Science service.

@@ -160,10 +160,10 @@ def get_registration_policy_target_databases(compartment_id: Optional[_builtins.
         registration_policy_target_database_summary_collections=pulumi.get(__ret__, 'registration_policy_target_database_summary_collections'),
         target_database_id=pulumi.get(__ret__, 'target_database_id'))
 def get_registration_policy_target_databases_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRegistrationPolicyTargetDatabasesFilterArgs', 'GetRegistrationPolicyTargetDatabasesFilterArgsDict', 'outputs.GetRegistrationPolicyTargetDatabasesFilterResult']]]]] = None,
-                                                    membership_status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRegistrationPolicyTargetDatabasesFilterArgs', 'GetRegistrationPolicyTargetDatabasesFilterArgsDict', 'outputs.GetRegistrationPolicyTargetDatabasesFilterResult']]]]] = None,
+                                                    membership_status: pulumi.Input[Optional[_builtins.str]] = None,
                                                     registration_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    target_database_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                    target_database_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegistrationPolicyTargetDatabasesResult]:
     """
     This data source provides the list of Registration Policy Target Databases in Oracle Cloud Infrastructure Data Safe service.

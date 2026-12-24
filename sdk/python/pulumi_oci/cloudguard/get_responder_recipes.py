@@ -205,13 +205,13 @@ def get_responder_recipes(access_level: Optional[_builtins.str] = None,
         resource_metadata_only=pulumi.get(__ret__, 'resource_metadata_only'),
         responder_recipe_collections=pulumi.get(__ret__, 'responder_recipe_collections'),
         state=pulumi.get(__ret__, 'state'))
-def get_responder_recipes_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_responder_recipes_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetResponderRecipesFilterArgs', 'GetResponderRecipesFilterArgsDict', 'outputs.GetResponderRecipesFilterResult']]]]] = None,
-                                 resource_metadata_only: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetResponderRecipesFilterArgs', 'GetResponderRecipesFilterArgsDict', 'outputs.GetResponderRecipesFilterResult']]]]] = None,
+                                 resource_metadata_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                                 state: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetResponderRecipesResult]:
     """
     This data source provides the list of Responder Recipes in Oracle Cloud Infrastructure Cloud Guard service.

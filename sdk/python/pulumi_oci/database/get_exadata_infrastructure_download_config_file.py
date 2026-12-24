@@ -112,7 +112,7 @@ def get_exadata_infrastructure_download_config_file(base64_encode_content: Optio
         content=pulumi.get(__ret__, 'content'),
         exadata_infrastructure_id=pulumi.get(__ret__, 'exadata_infrastructure_id'),
         id=pulumi.get(__ret__, 'id'))
-def get_exadata_infrastructure_download_config_file_output(base64_encode_content: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_exadata_infrastructure_download_config_file_output(base64_encode_content: pulumi.Input[Optional[_builtins.bool]] = None,
                                                            exadata_infrastructure_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExadataInfrastructureDownloadConfigFileResult]:
     """

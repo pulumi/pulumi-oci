@@ -163,11 +163,11 @@ def get_security_attribute_namespaces(compartment_id: Optional[_builtins.str] = 
         name=pulumi.get(__ret__, 'name'),
         security_attribute_namespaces=pulumi.get(__ret__, 'security_attribute_namespaces'),
         state=pulumi.get(__ret__, 'state'))
-def get_security_attribute_namespaces_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSecurityAttributeNamespacesFilterArgs', 'GetSecurityAttributeNamespacesFilterArgsDict', 'outputs.GetSecurityAttributeNamespacesFilterResult']]]]] = None,
-                                             name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_security_attribute_namespaces_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                             compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSecurityAttributeNamespacesFilterArgs', 'GetSecurityAttributeNamespacesFilterArgsDict', 'outputs.GetSecurityAttributeNamespacesFilterResult']]]]] = None,
+                                             name: pulumi.Input[Optional[_builtins.str]] = None,
+                                             state: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityAttributeNamespacesResult]:
     """
     This data source provides the list of Security Attribute Namespaces in Oracle Cloud Infrastructure Security Attribute service.

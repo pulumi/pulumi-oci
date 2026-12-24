@@ -455,12 +455,12 @@ def get_domains_cloud_gate(attribute_sets: Optional[Sequence[_builtins.str]] = N
         type=pulumi.get(__ret__, 'type'),
         upstream_server_groups=pulumi.get(__ret__, 'upstream_server_groups'),
         upstream_servers=pulumi.get(__ret__, 'upstream_servers'))
-def get_domains_cloud_gate_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                  attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_cloud_gate_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                  attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                  authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                   cloud_gate_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                  resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsCloudGateResult]:
     """
     This data source provides details about a specific Cloud Gate resource in Oracle Cloud Infrastructure Identity Domains service.

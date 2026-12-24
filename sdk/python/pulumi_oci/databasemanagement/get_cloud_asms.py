@@ -149,10 +149,10 @@ def get_cloud_asms(cloud_db_system_id: Optional[_builtins.str] = None,
         display_name=pulumi.get(__ret__, 'display_name'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_cloud_asms_output(cloud_db_system_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCloudAsmsFilterArgs', 'GetCloudAsmsFilterArgsDict', 'outputs.GetCloudAsmsFilterResult']]]]] = None,
+def get_cloud_asms_output(cloud_db_system_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCloudAsmsFilterArgs', 'GetCloudAsmsFilterArgsDict', 'outputs.GetCloudAsmsFilterResult']]]]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudAsmsResult]:
     """
     This data source provides the list of Cloud Asms in Oracle Cloud Infrastructure Database Management service.

@@ -174,12 +174,12 @@ def get_fusion_environment_refresh_activities(display_name: Optional[_builtins.s
         state=pulumi.get(__ret__, 'state'),
         time_expected_finish_less_than_or_equal_to=pulumi.get(__ret__, 'time_expected_finish_less_than_or_equal_to'),
         time_scheduled_start_greater_than_or_equal_to=pulumi.get(__ret__, 'time_scheduled_start_greater_than_or_equal_to'))
-def get_fusion_environment_refresh_activities_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFusionEnvironmentRefreshActivitiesFilterArgs', 'GetFusionEnvironmentRefreshActivitiesFilterArgsDict', 'outputs.GetFusionEnvironmentRefreshActivitiesFilterResult']]]]] = None,
+def get_fusion_environment_refresh_activities_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFusionEnvironmentRefreshActivitiesFilterArgs', 'GetFusionEnvironmentRefreshActivitiesFilterArgsDict', 'outputs.GetFusionEnvironmentRefreshActivitiesFilterResult']]]]] = None,
                                                      fusion_environment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     time_expected_finish_less_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     time_scheduled_start_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                     state: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     time_expected_finish_less_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     time_scheduled_start_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFusionEnvironmentRefreshActivitiesResult]:
     """
     This data source provides the list of Fusion Environment Refresh Activities in Oracle Cloud Infrastructure Fusion Apps service.

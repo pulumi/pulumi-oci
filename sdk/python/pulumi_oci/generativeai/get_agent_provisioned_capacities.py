@@ -163,11 +163,11 @@ def get_agent_provisioned_capacities(compartment_id: Optional[_builtins.str] = N
         provisioned_capacity_collections=pulumi.get(__ret__, 'provisioned_capacity_collections'),
         provisioned_capacity_id=pulumi.get(__ret__, 'provisioned_capacity_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_agent_provisioned_capacities_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAgentProvisionedCapacitiesFilterArgs', 'GetAgentProvisionedCapacitiesFilterArgsDict', 'outputs.GetAgentProvisionedCapacitiesFilterResult']]]]] = None,
-                                            provisioned_capacity_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_agent_provisioned_capacities_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAgentProvisionedCapacitiesFilterArgs', 'GetAgentProvisionedCapacitiesFilterArgsDict', 'outputs.GetAgentProvisionedCapacitiesFilterResult']]]]] = None,
+                                            provisioned_capacity_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            state: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentProvisionedCapacitiesResult]:
     """
     This data source provides the list of Provisioned Capacities in Oracle Cloud Infrastructure Generative Ai Agent service.

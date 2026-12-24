@@ -127,7 +127,7 @@ def get_replication_policies(bucket: Optional[_builtins.str] = None,
         namespace=pulumi.get(__ret__, 'namespace'),
         replication_policies=pulumi.get(__ret__, 'replication_policies'))
 def get_replication_policies_output(bucket: pulumi.Input[Optional[_builtins.str]] = None,
-                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetReplicationPoliciesFilterArgs', 'GetReplicationPoliciesFilterArgsDict', 'outputs.GetReplicationPoliciesFilterResult']]]]] = None,
+                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetReplicationPoliciesFilterArgs', 'GetReplicationPoliciesFilterArgsDict', 'outputs.GetReplicationPoliciesFilterResult']]]]] = None,
                                     namespace: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReplicationPoliciesResult]:
     """

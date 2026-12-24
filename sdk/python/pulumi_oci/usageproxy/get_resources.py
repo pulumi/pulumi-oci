@@ -142,8 +142,8 @@ def get_resources(compartment_id: Optional[_builtins.str] = None,
         resources_collections=pulumi.get(__ret__, 'resources_collections'),
         service_name=pulumi.get(__ret__, 'service_name'))
 def get_resources_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         entitlement_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetResourcesFilterArgs', 'GetResourcesFilterArgsDict', 'outputs.GetResourcesFilterResult']]]]] = None,
+                         entitlement_id: pulumi.Input[Optional[_builtins.str]] = None,
+                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetResourcesFilterArgs', 'GetResourcesFilterArgsDict', 'outputs.GetResourcesFilterResult']]]]] = None,
                          service_name: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetResourcesResult]:
     """

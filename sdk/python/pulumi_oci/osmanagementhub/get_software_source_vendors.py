@@ -131,8 +131,8 @@ def get_software_source_vendors(compartment_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         software_source_vendor_collections=pulumi.get(__ret__, 'software_source_vendor_collections'))
 def get_software_source_vendors_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSoftwareSourceVendorsFilterArgs', 'GetSoftwareSourceVendorsFilterArgsDict', 'outputs.GetSoftwareSourceVendorsFilterResult']]]]] = None,
-                                       name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSoftwareSourceVendorsFilterArgs', 'GetSoftwareSourceVendorsFilterArgsDict', 'outputs.GetSoftwareSourceVendorsFilterResult']]]]] = None,
+                                       name: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSoftwareSourceVendorsResult]:
     """
     This data source provides the list of Software Source Vendors in Oracle Cloud Infrastructure Os Management Hub service.

@@ -181,11 +181,11 @@ def get_autonomous_databases_clones(autonomous_database_id: Optional[_builtins.s
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_autonomous_databases_clones_output(autonomous_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           clone_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           clone_type: pulumi.Input[Optional[_builtins.str]] = None,
                                            compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAutonomousDatabasesClonesFilterArgs', 'GetAutonomousDatabasesClonesFilterArgsDict', 'outputs.GetAutonomousDatabasesClonesFilterResult']]]]] = None,
-                                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAutonomousDatabasesClonesFilterArgs', 'GetAutonomousDatabasesClonesFilterArgsDict', 'outputs.GetAutonomousDatabasesClonesFilterResult']]]]] = None,
+                                           state: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAutonomousDatabasesClonesResult]:
     """
     This data source provides the list of Autonomous Databases Clones in Oracle Cloud Infrastructure Database service.

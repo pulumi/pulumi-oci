@@ -184,11 +184,11 @@ def get_database_tools_private_endpoints(compartment_id: Optional[_builtins.str]
         state=pulumi.get(__ret__, 'state'),
         subnet_id=pulumi.get(__ret__, 'subnet_id'))
 def get_database_tools_private_endpoints_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                endpoint_service_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDatabaseToolsPrivateEndpointsFilterArgs', 'GetDatabaseToolsPrivateEndpointsFilterArgsDict', 'outputs.GetDatabaseToolsPrivateEndpointsFilterResult']]]]] = None,
-                                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                subnet_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                endpoint_service_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDatabaseToolsPrivateEndpointsFilterArgs', 'GetDatabaseToolsPrivateEndpointsFilterArgsDict', 'outputs.GetDatabaseToolsPrivateEndpointsFilterResult']]]]] = None,
+                                                state: pulumi.Input[Optional[_builtins.str]] = None,
+                                                subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabaseToolsPrivateEndpointsResult]:
     """
     This data source provides the list of Database Tools Private Endpoints in Oracle Cloud Infrastructure Database Tools service.

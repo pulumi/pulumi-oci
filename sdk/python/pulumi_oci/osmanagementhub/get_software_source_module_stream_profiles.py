@@ -164,11 +164,11 @@ def get_software_source_module_stream_profiles(filters: Optional[Sequence[Union[
         name=pulumi.get(__ret__, 'name'),
         software_source_id=pulumi.get(__ret__, 'software_source_id'),
         stream_name=pulumi.get(__ret__, 'stream_name'))
-def get_software_source_module_stream_profiles_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSoftwareSourceModuleStreamProfilesFilterArgs', 'GetSoftwareSourceModuleStreamProfilesFilterArgsDict', 'outputs.GetSoftwareSourceModuleStreamProfilesFilterResult']]]]] = None,
-                                                      module_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_software_source_module_stream_profiles_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSoftwareSourceModuleStreamProfilesFilterArgs', 'GetSoftwareSourceModuleStreamProfilesFilterArgsDict', 'outputs.GetSoftwareSourceModuleStreamProfilesFilterResult']]]]] = None,
+                                                      module_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                      name: pulumi.Input[Optional[_builtins.str]] = None,
                                                       software_source_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                      stream_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                      stream_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSoftwareSourceModuleStreamProfilesResult]:
     """
     This data source provides the list of Software Source Module Stream Profiles in Oracle Cloud Infrastructure Os Management Hub service.

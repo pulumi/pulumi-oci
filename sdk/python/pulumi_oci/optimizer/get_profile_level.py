@@ -151,8 +151,8 @@ def get_profile_level(compartment_id: Optional[_builtins.str] = None,
         recommendation_name=pulumi.get(__ret__, 'recommendation_name'))
 def get_profile_level_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                              compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
-                             name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             recommendation_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             name: pulumi.Input[Optional[_builtins.str]] = None,
+                             recommendation_name: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProfileLevelResult]:
     """
     This data source provides details about a specific Profile Level resource in Oracle Cloud Infrastructure Optimizer service.

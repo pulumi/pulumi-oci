@@ -212,13 +212,13 @@ def get_awr_hub_sources(awr_hub_id: Optional[_builtins.str] = None,
         states=pulumi.get(__ret__, 'states'),
         statuses=pulumi.get(__ret__, 'statuses'))
 def get_awr_hub_sources_output(awr_hub_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               awr_hub_source_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAwrHubSourcesFilterArgs', 'GetAwrHubSourcesFilterArgsDict', 'outputs.GetAwrHubSourcesFilterResult']]]]] = None,
-                               name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               source_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                               states: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                               statuses: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                               awr_hub_source_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAwrHubSourcesFilterArgs', 'GetAwrHubSourcesFilterArgsDict', 'outputs.GetAwrHubSourcesFilterResult']]]]] = None,
+                               name: pulumi.Input[Optional[_builtins.str]] = None,
+                               source_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                               states: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                               statuses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAwrHubSourcesResult]:
     """
     This data source provides the list of Awr Hub Sources in Oracle Cloud Infrastructure Opsi service.

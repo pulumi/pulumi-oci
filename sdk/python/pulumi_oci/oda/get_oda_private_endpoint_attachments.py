@@ -154,9 +154,9 @@ def get_oda_private_endpoint_attachments(compartment_id: Optional[_builtins.str]
         oda_private_endpoint_id=pulumi.get(__ret__, 'oda_private_endpoint_id'),
         state=pulumi.get(__ret__, 'state'))
 def get_oda_private_endpoint_attachments_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOdaPrivateEndpointAttachmentsFilterArgs', 'GetOdaPrivateEndpointAttachmentsFilterArgsDict', 'outputs.GetOdaPrivateEndpointAttachmentsFilterResult']]]]] = None,
+                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOdaPrivateEndpointAttachmentsFilterArgs', 'GetOdaPrivateEndpointAttachmentsFilterArgsDict', 'outputs.GetOdaPrivateEndpointAttachmentsFilterResult']]]]] = None,
                                                 oda_private_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                state: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOdaPrivateEndpointAttachmentsResult]:
     """
     This data source provides the list of Oda Private Endpoint Attachments in Oracle Cloud Infrastructure Digital Assistant service.

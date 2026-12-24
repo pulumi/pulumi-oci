@@ -171,12 +171,12 @@ def get_log_analytics_entity_topology(context: Optional[_builtins.str] = None,
         metadata_equals=pulumi.get(__ret__, 'metadata_equals'),
         namespace=pulumi.get(__ret__, 'namespace'),
         state=pulumi.get(__ret__, 'state'))
-def get_log_analytics_entity_topology_output(context: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetLogAnalyticsEntityTopologyFilterArgs', 'GetLogAnalyticsEntityTopologyFilterArgsDict', 'outputs.GetLogAnalyticsEntityTopologyFilterResult']]]]] = None,
+def get_log_analytics_entity_topology_output(context: pulumi.Input[Optional[_builtins.str]] = None,
+                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetLogAnalyticsEntityTopologyFilterArgs', 'GetLogAnalyticsEntityTopologyFilterArgsDict', 'outputs.GetLogAnalyticsEntityTopologyFilterResult']]]]] = None,
                                              log_analytics_entity_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             metadata_equals: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                             metadata_equals: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                              namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                             state: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLogAnalyticsEntityTopologyResult]:
     """
     This data source provides details about a specific Log Analytics Entity Topology resource in Oracle Cloud Infrastructure Log Analytics service.

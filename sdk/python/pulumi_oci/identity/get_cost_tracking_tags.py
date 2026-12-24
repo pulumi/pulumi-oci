@@ -117,7 +117,7 @@ def get_cost_tracking_tags(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_cost_tracking_tags_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCostTrackingTagsFilterArgs', 'GetCostTrackingTagsFilterArgsDict', 'outputs.GetCostTrackingTagsFilterResult']]]]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCostTrackingTagsFilterArgs', 'GetCostTrackingTagsFilterArgsDict', 'outputs.GetCostTrackingTagsFilterResult']]]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCostTrackingTagsResult]:
     """
     This data source provides the list of Cost Tracking Tags in Oracle Cloud Infrastructure Identity service.

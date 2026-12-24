@@ -129,8 +129,8 @@ def get_console_history_data(console_history_id: Optional[_builtins.str] = None,
         length=pulumi.get(__ret__, 'length'),
         offset=pulumi.get(__ret__, 'offset'))
 def get_console_history_data_output(console_history_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    length: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                    offset: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                    length: pulumi.Input[Optional[_builtins.int]] = None,
+                                    offset: pulumi.Input[Optional[_builtins.int]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConsoleHistoryDataResult]:
     """
     This data source provides details about a specific Console History Content resource in Oracle Cloud Infrastructure Core service.

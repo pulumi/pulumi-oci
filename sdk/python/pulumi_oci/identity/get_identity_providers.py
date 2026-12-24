@@ -172,10 +172,10 @@ def get_identity_providers(compartment_id: Optional[_builtins.str] = None,
         protocol=pulumi.get(__ret__, 'protocol'),
         state=pulumi.get(__ret__, 'state'))
 def get_identity_providers_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetIdentityProvidersFilterArgs', 'GetIdentityProvidersFilterArgsDict', 'outputs.GetIdentityProvidersFilterResult']]]]] = None,
-                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetIdentityProvidersFilterArgs', 'GetIdentityProvidersFilterArgsDict', 'outputs.GetIdentityProvidersFilterResult']]]]] = None,
+                                  name: pulumi.Input[Optional[_builtins.str]] = None,
                                   protocol: pulumi.Input[Optional[_builtins.str]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIdentityProvidersResult]:
     """
     This data source provides the list of Identity Providers in Oracle Cloud Infrastructure Identity service.

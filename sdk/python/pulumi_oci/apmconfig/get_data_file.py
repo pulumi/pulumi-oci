@@ -225,7 +225,7 @@ def get_data_file(apm_domain_id: Optional[_builtins.str] = None,
         time_last_modified=pulumi.get(__ret__, 'time_last_modified'))
 def get_data_file_output(apm_domain_id: pulumi.Input[Optional[_builtins.str]] = None,
                          apm_type: pulumi.Input[Optional[_builtins.str]] = None,
-                         base64_encode_content: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                         base64_encode_content: pulumi.Input[Optional[_builtins.bool]] = None,
                          data_file_name: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDataFileResult]:
     """

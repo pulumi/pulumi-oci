@@ -195,9 +195,9 @@ def get_trace_snapshot_data(apm_domain_id: Optional[_builtins.str] = None,
         trace_key=pulumi.get(__ret__, 'trace_key'),
         trace_snapshot_details=pulumi.get(__ret__, 'trace_snapshot_details'))
 def get_trace_snapshot_data_output(apm_domain_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   is_summarized: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                   snapshot_time: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   thread_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   is_summarized: pulumi.Input[Optional[_builtins.bool]] = None,
+                                   snapshot_time: pulumi.Input[Optional[_builtins.str]] = None,
+                                   thread_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    trace_key: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTraceSnapshotDataResult]:
     """

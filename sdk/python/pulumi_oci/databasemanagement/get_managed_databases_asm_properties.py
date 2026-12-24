@@ -126,9 +126,9 @@ def get_managed_databases_asm_properties(filters: Optional[Sequence[Union['GetMa
         id=pulumi.get(__ret__, 'id'),
         managed_database_id=pulumi.get(__ret__, 'managed_database_id'),
         name=pulumi.get(__ret__, 'name'))
-def get_managed_databases_asm_properties_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedDatabasesAsmPropertiesFilterArgs', 'GetManagedDatabasesAsmPropertiesFilterArgsDict', 'outputs.GetManagedDatabasesAsmPropertiesFilterResult']]]]] = None,
+def get_managed_databases_asm_properties_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedDatabasesAsmPropertiesFilterArgs', 'GetManagedDatabasesAsmPropertiesFilterArgsDict', 'outputs.GetManagedDatabasesAsmPropertiesFilterResult']]]]] = None,
                                                 managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                name: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabasesAsmPropertiesResult]:
     """
     This data source provides the list of Managed Databases Asm Properties in Oracle Cloud Infrastructure Database Management service.

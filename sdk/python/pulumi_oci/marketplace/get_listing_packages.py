@@ -173,11 +173,11 @@ def get_listing_packages(compartment_id: Optional[_builtins.str] = None,
         listing_packages=pulumi.get(__ret__, 'listing_packages'),
         package_type=pulumi.get(__ret__, 'package_type'),
         package_version=pulumi.get(__ret__, 'package_version'))
-def get_listing_packages_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetListingPackagesFilterArgs', 'GetListingPackagesFilterArgsDict', 'outputs.GetListingPackagesFilterResult']]]]] = None,
+def get_listing_packages_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetListingPackagesFilterArgs', 'GetListingPackagesFilterArgsDict', 'outputs.GetListingPackagesFilterResult']]]]] = None,
                                 listing_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                package_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                package_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                package_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                package_version: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetListingPackagesResult]:
     """
     This data source provides the list of Listing Packages in Oracle Cloud Infrastructure Marketplace service.

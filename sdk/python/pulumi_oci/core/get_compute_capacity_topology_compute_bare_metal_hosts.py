@@ -194,13 +194,13 @@ def get_compute_capacity_topology_compute_bare_metal_hosts(availability_domain: 
         compute_network_block_id=pulumi.get(__ret__, 'compute_network_block_id'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_compute_capacity_topology_compute_bare_metal_hosts_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                  compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_compute_capacity_topology_compute_bare_metal_hosts_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                                   compute_capacity_topology_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                  compute_hpc_island_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                  compute_local_block_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                  compute_network_block_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetComputeCapacityTopologyComputeBareMetalHostsFilterArgs', 'GetComputeCapacityTopologyComputeBareMetalHostsFilterArgsDict', 'outputs.GetComputeCapacityTopologyComputeBareMetalHostsFilterResult']]]]] = None,
+                                                                  compute_hpc_island_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                  compute_local_block_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                  compute_network_block_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetComputeCapacityTopologyComputeBareMetalHostsFilterArgs', 'GetComputeCapacityTopologyComputeBareMetalHostsFilterArgsDict', 'outputs.GetComputeCapacityTopologyComputeBareMetalHostsFilterResult']]]]] = None,
                                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputeCapacityTopologyComputeBareMetalHostsResult]:
     """
     This data source provides the list of Compute Capacity Topology Compute Bare Metal Hosts in Oracle Cloud Infrastructure Core service.

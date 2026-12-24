@@ -223,15 +223,15 @@ def get_sensitive_type_groups(access_level: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         time_created_greater_than_or_equal_to=pulumi.get(__ret__, 'time_created_greater_than_or_equal_to'),
         time_created_less_than=pulumi.get(__ret__, 'time_created_less_than'))
-def get_sensitive_type_groups_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_sensitive_type_groups_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                      compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSensitiveTypeGroupsFilterArgs', 'GetSensitiveTypeGroupsFilterArgsDict', 'outputs.GetSensitiveTypeGroupsFilterResult']]]]] = None,
-                                     sensitive_type_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     time_created_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     time_created_less_than: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSensitiveTypeGroupsFilterArgs', 'GetSensitiveTypeGroupsFilterArgsDict', 'outputs.GetSensitiveTypeGroupsFilterResult']]]]] = None,
+                                     sensitive_type_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     state: pulumi.Input[Optional[_builtins.str]] = None,
+                                     time_created_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                     time_created_less_than: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSensitiveTypeGroupsResult]:
     """
     This data source provides the list of Sensitive Type Groups in Oracle Cloud Infrastructure Data Safe service.

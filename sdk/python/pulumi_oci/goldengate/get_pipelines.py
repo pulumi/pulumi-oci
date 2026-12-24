@@ -167,10 +167,10 @@ def get_pipelines(compartment_id: Optional[_builtins.str] = None,
         pipeline_collections=pulumi.get(__ret__, 'pipeline_collections'),
         state=pulumi.get(__ret__, 'state'))
 def get_pipelines_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPipelinesFilterArgs', 'GetPipelinesFilterArgsDict', 'outputs.GetPipelinesFilterResult']]]]] = None,
-                         lifecycle_sub_state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPipelinesFilterArgs', 'GetPipelinesFilterArgsDict', 'outputs.GetPipelinesFilterResult']]]]] = None,
+                         lifecycle_sub_state: pulumi.Input[Optional[_builtins.str]] = None,
+                         state: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPipelinesResult]:
     """
     This data source provides the list of Pipelines in Oracle Cloud Infrastructure Golden Gate service.

@@ -168,11 +168,11 @@ def get_drg_route_tables(display_name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         import_drg_route_distribution_id=pulumi.get(__ret__, 'import_drg_route_distribution_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_drg_route_tables_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_drg_route_tables_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
                                 drg_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDrgRouteTablesFilterArgs', 'GetDrgRouteTablesFilterArgsDict', 'outputs.GetDrgRouteTablesFilterResult']]]]] = None,
-                                import_drg_route_distribution_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDrgRouteTablesFilterArgs', 'GetDrgRouteTablesFilterArgsDict', 'outputs.GetDrgRouteTablesFilterResult']]]]] = None,
+                                import_drg_route_distribution_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                state: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDrgRouteTablesResult]:
     """
     This data source provides the list of Drg Route Tables in Oracle Cloud Infrastructure Core service.

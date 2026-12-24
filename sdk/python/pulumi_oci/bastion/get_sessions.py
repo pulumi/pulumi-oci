@@ -161,10 +161,10 @@ def get_sessions(bastion_id: Optional[_builtins.str] = None,
         session_lifecycle_state=pulumi.get(__ret__, 'session_lifecycle_state'),
         sessions=pulumi.get(__ret__, 'sessions'))
 def get_sessions_output(bastion_id: pulumi.Input[Optional[_builtins.str]] = None,
-                        display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSessionsFilterArgs', 'GetSessionsFilterArgsDict', 'outputs.GetSessionsFilterResult']]]]] = None,
-                        session_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        session_lifecycle_state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSessionsFilterArgs', 'GetSessionsFilterArgsDict', 'outputs.GetSessionsFilterResult']]]]] = None,
+                        session_id: pulumi.Input[Optional[_builtins.str]] = None,
+                        session_lifecycle_state: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSessionsResult]:
     """
     This data source provides the list of Sessions in Oracle Cloud Infrastructure Bastion service.

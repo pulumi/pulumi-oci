@@ -152,9 +152,9 @@ def get_service_connectors(compartment_id: Optional[_builtins.str] = None,
         service_connector_collections=pulumi.get(__ret__, 'service_connector_collections'),
         state=pulumi.get(__ret__, 'state'))
 def get_service_connectors_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetServiceConnectorsFilterArgs', 'GetServiceConnectorsFilterArgsDict', 'outputs.GetServiceConnectorsFilterResult']]]]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceConnectorsFilterArgs', 'GetServiceConnectorsFilterArgsDict', 'outputs.GetServiceConnectorsFilterResult']]]]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceConnectorsResult]:
     """
     This data source provides the list of Service Connectors in Oracle Cloud Infrastructure Service Connector Hub service.

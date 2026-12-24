@@ -145,8 +145,8 @@ def get_billing_schedules(compartment_id: Optional[_builtins.str] = None,
         subscribed_service_id=pulumi.get(__ret__, 'subscribed_service_id'),
         subscription_id=pulumi.get(__ret__, 'subscription_id'))
 def get_billing_schedules_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetBillingSchedulesFilterArgs', 'GetBillingSchedulesFilterArgsDict', 'outputs.GetBillingSchedulesFilterResult']]]]] = None,
-                                 subscribed_service_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetBillingSchedulesFilterArgs', 'GetBillingSchedulesFilterArgsDict', 'outputs.GetBillingSchedulesFilterResult']]]]] = None,
+                                 subscribed_service_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBillingSchedulesResult]:
     """

@@ -150,9 +150,9 @@ def get_instance_pools(compartment_id: Optional[_builtins.str] = None,
         instance_pools=pulumi.get(__ret__, 'instance_pools'),
         state=pulumi.get(__ret__, 'state'))
 def get_instance_pools_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInstancePoolsFilterArgs', 'GetInstancePoolsFilterArgsDict', 'outputs.GetInstancePoolsFilterResult']]]]] = None,
-                              state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInstancePoolsFilterArgs', 'GetInstancePoolsFilterArgsDict', 'outputs.GetInstancePoolsFilterResult']]]]] = None,
+                              state: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstancePoolsResult]:
     """
     This data source provides the list of Instance Pools in Oracle Cloud Infrastructure Core service.

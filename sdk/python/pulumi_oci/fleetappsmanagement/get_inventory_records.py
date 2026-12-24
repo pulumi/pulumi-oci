@@ -172,11 +172,11 @@ def get_inventory_records(compartment_id: Optional[_builtins.str] = None,
         is_details_required=pulumi.get(__ret__, 'is_details_required'),
         resource_id=pulumi.get(__ret__, 'resource_id'))
 def get_inventory_records_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInventoryRecordsFilterArgs', 'GetInventoryRecordsFilterArgsDict', 'outputs.GetInventoryRecordsFilterResult']]]]] = None,
-                                 fleet_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 is_details_required: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                 resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInventoryRecordsFilterArgs', 'GetInventoryRecordsFilterArgsDict', 'outputs.GetInventoryRecordsFilterResult']]]]] = None,
+                                 fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 is_details_required: pulumi.Input[Optional[_builtins.bool]] = None,
+                                 resource_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInventoryRecordsResult]:
     """
     This data source provides the list of Inventory Records in Oracle Cloud Infrastructure Fleet Apps Management service.

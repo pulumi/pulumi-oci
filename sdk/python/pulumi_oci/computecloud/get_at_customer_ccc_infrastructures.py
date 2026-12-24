@@ -205,14 +205,14 @@ def get_at_customer_ccc_infrastructures(access_level: Optional[_builtins.str] = 
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
-def get_at_customer_ccc_infrastructures_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               ccc_infrastructure_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                               display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               display_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAtCustomerCccInfrastructuresFilterArgs', 'GetAtCustomerCccInfrastructuresFilterArgsDict', 'outputs.GetAtCustomerCccInfrastructuresFilterResult']]]]] = None,
-                                               state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_at_customer_ccc_infrastructures_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
+                                               ccc_infrastructure_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                               compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                               compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                               display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                               display_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAtCustomerCccInfrastructuresFilterArgs', 'GetAtCustomerCccInfrastructuresFilterArgsDict', 'outputs.GetAtCustomerCccInfrastructuresFilterResult']]]]] = None,
+                                               state: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAtCustomerCccInfrastructuresResult]:
     """
     This data source provides the list of Ccc Infrastructures in Oracle Cloud Infrastructure Compute Cloud At Customer service.

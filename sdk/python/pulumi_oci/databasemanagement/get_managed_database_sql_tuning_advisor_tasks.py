@@ -185,13 +185,13 @@ def get_managed_database_sql_tuning_advisor_tasks(filters: Optional[Sequence[Uni
         status=pulumi.get(__ret__, 'status'),
         time_greater_than_or_equal_to=pulumi.get(__ret__, 'time_greater_than_or_equal_to'),
         time_less_than_or_equal_to=pulumi.get(__ret__, 'time_less_than_or_equal_to'))
-def get_managed_database_sql_tuning_advisor_tasks_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedDatabaseSqlTuningAdvisorTasksFilterArgs', 'GetManagedDatabaseSqlTuningAdvisorTasksFilterArgsDict', 'outputs.GetManagedDatabaseSqlTuningAdvisorTasksFilterResult']]]]] = None,
+def get_managed_database_sql_tuning_advisor_tasks_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedDatabaseSqlTuningAdvisorTasksFilterArgs', 'GetManagedDatabaseSqlTuningAdvisorTasksFilterArgsDict', 'outputs.GetManagedDatabaseSqlTuningAdvisorTasksFilterResult']]]]] = None,
                                                          managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                         name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                         opc_named_credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                         status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                         time_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                         time_less_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                         name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                         opc_named_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                         status: pulumi.Input[Optional[_builtins.str]] = None,
+                                                         time_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                                         time_less_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
                                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabaseSqlTuningAdvisorTasksResult]:
     """
     This data source provides the list of Managed Database Sql Tuning Advisor Tasks in Oracle Cloud Infrastructure Database Management service.

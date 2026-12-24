@@ -140,10 +140,10 @@ def get_network_firewall_policy_security_rules(display_name: Optional[_builtins.
         network_firewall_policy_id=pulumi.get(__ret__, 'network_firewall_policy_id'),
         security_rule_priority_order=pulumi.get(__ret__, 'security_rule_priority_order'),
         security_rule_summary_collections=pulumi.get(__ret__, 'security_rule_summary_collections'))
-def get_network_firewall_policy_security_rules_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNetworkFirewallPolicySecurityRulesFilterArgs', 'GetNetworkFirewallPolicySecurityRulesFilterArgsDict', 'outputs.GetNetworkFirewallPolicySecurityRulesFilterResult']]]]] = None,
+def get_network_firewall_policy_security_rules_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNetworkFirewallPolicySecurityRulesFilterArgs', 'GetNetworkFirewallPolicySecurityRulesFilterArgsDict', 'outputs.GetNetworkFirewallPolicySecurityRulesFilterResult']]]]] = None,
                                                       network_firewall_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                      security_rule_priority_order: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                                      security_rule_priority_order: pulumi.Input[Optional[_builtins.int]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkFirewallPolicySecurityRulesResult]:
     """
     This data source provides the list of Network Firewall Policy Security Rules in Oracle Cloud Infrastructure Network Firewall service.

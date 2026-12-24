@@ -222,15 +222,15 @@ def get_compute_gpu_memory_fabrics(availability_domain: Optional[_builtins.str] 
         display_name=pulumi.get(__ret__, 'display_name'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_compute_gpu_memory_fabrics_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_compute_gpu_memory_fabrics_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                                           compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          compute_gpu_memory_fabric_health: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          compute_gpu_memory_fabric_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          compute_gpu_memory_fabric_lifecycle_state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          compute_hpc_island_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          compute_network_block_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetComputeGpuMemoryFabricsFilterArgs', 'GetComputeGpuMemoryFabricsFilterArgsDict', 'outputs.GetComputeGpuMemoryFabricsFilterResult']]]]] = None,
+                                          compute_gpu_memory_fabric_health: pulumi.Input[Optional[_builtins.str]] = None,
+                                          compute_gpu_memory_fabric_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          compute_gpu_memory_fabric_lifecycle_state: pulumi.Input[Optional[_builtins.str]] = None,
+                                          compute_hpc_island_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          compute_network_block_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetComputeGpuMemoryFabricsFilterArgs', 'GetComputeGpuMemoryFabricsFilterArgsDict', 'outputs.GetComputeGpuMemoryFabricsFilterResult']]]]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputeGpuMemoryFabricsResult]:
     """
     This data source provides the list of Compute Gpu Memory Fabrics in Oracle Cloud Infrastructure Core service.

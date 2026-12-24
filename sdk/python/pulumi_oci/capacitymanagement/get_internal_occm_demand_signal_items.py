@@ -181,11 +181,11 @@ def get_internal_occm_demand_signal_items(compartment_id: Optional[_builtins.str
         occm_demand_signal_id=pulumi.get(__ret__, 'occm_demand_signal_id'),
         resource_name=pulumi.get(__ret__, 'resource_name'))
 def get_internal_occm_demand_signal_items_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 demand_signal_namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInternalOccmDemandSignalItemsFilterArgs', 'GetInternalOccmDemandSignalItemsFilterArgsDict', 'outputs.GetInternalOccmDemandSignalItemsFilterResult']]]]] = None,
+                                                 demand_signal_namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInternalOccmDemandSignalItemsFilterArgs', 'GetInternalOccmDemandSignalItemsFilterArgsDict', 'outputs.GetInternalOccmDemandSignalItemsFilterResult']]]]] = None,
                                                  occ_customer_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 occm_demand_signal_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 resource_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                 occm_demand_signal_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 resource_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInternalOccmDemandSignalItemsResult]:
     """
     This data source provides the list of Internal Occm Demand Signal Items in Oracle Cloud Infrastructure Capacity Management service.

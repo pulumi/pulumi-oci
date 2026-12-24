@@ -209,13 +209,13 @@ def get_recommended_patches(compartment_id: Optional[_builtins.str] = None,
         target_id=pulumi.get(__ret__, 'target_id'),
         target_name=pulumi.get(__ret__, 'target_name'))
 def get_recommended_patches_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRecommendedPatchesFilterArgs', 'GetRecommendedPatchesFilterArgsDict', 'outputs.GetRecommendedPatchesFilterResult']]]]] = None,
-                                   patch_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   patch_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   patch_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   severity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   target_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRecommendedPatchesFilterArgs', 'GetRecommendedPatchesFilterArgsDict', 'outputs.GetRecommendedPatchesFilterResult']]]]] = None,
+                                   patch_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   patch_level: pulumi.Input[Optional[_builtins.str]] = None,
+                                   patch_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                   severity: pulumi.Input[Optional[_builtins.str]] = None,
+                                   target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   target_name: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRecommendedPatchesResult]:
     """
     This data source provides the list of Recommended Patches in Oracle Cloud Infrastructure Fleet Apps Management service.

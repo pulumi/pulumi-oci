@@ -192,12 +192,12 @@ def get_unified_agent_configurations(compartment_id: Optional[_builtins.str] = N
         state=pulumi.get(__ret__, 'state'),
         unified_agent_configuration_collections=pulumi.get(__ret__, 'unified_agent_configuration_collections'))
 def get_unified_agent_configurations_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetUnifiedAgentConfigurationsFilterArgs', 'GetUnifiedAgentConfigurationsFilterArgsDict', 'outputs.GetUnifiedAgentConfigurationsFilterResult']]]]] = None,
-                                            group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            is_compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                            log_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUnifiedAgentConfigurationsFilterArgs', 'GetUnifiedAgentConfigurationsFilterArgsDict', 'outputs.GetUnifiedAgentConfigurationsFilterResult']]]]] = None,
+                                            group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            is_compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                            log_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            state: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUnifiedAgentConfigurationsResult]:
     """
     This data source provides the list of Unified Agent Configurations in Oracle Cloud Infrastructure Logging service.

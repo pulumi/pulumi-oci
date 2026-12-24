@@ -205,13 +205,13 @@ def get_keys(algorithm: Optional[_builtins.str] = None,
         length=pulumi.get(__ret__, 'length'),
         management_endpoint=pulumi.get(__ret__, 'management_endpoint'),
         protection_mode=pulumi.get(__ret__, 'protection_mode'))
-def get_keys_output(algorithm: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_keys_output(algorithm: pulumi.Input[Optional[_builtins.str]] = None,
                     compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                    curve_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetKeysFilterArgs', 'GetKeysFilterArgsDict', 'outputs.GetKeysFilterResult']]]]] = None,
-                    length: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                    curve_id: pulumi.Input[Optional[_builtins.str]] = None,
+                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetKeysFilterArgs', 'GetKeysFilterArgsDict', 'outputs.GetKeysFilterResult']]]]] = None,
+                    length: pulumi.Input[Optional[_builtins.int]] = None,
                     management_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                    protection_mode: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                    protection_mode: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKeysResult]:
     """
     This data source provides the list of Keys in Oracle Cloud Infrastructure Kms service.

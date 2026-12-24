@@ -153,10 +153,10 @@ def get_notification_topics(compartment_id: Optional[_builtins.str] = None,
         notification_topics=pulumi.get(__ret__, 'notification_topics'),
         state=pulumi.get(__ret__, 'state'))
 def get_notification_topics_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNotificationTopicsFilterArgs', 'GetNotificationTopicsFilterArgsDict', 'outputs.GetNotificationTopicsFilterResult']]]]] = None,
-                                   id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNotificationTopicsFilterArgs', 'GetNotificationTopicsFilterArgsDict', 'outputs.GetNotificationTopicsFilterResult']]]]] = None,
+                                   id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   state: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNotificationTopicsResult]:
     """
     This data source provides the list of Notification Topics in Oracle Cloud Infrastructure Notifications service.

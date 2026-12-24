@@ -202,13 +202,13 @@ def get_db_versions(compartment_id: Optional[_builtins.str] = None,
         shape_attribute=pulumi.get(__ret__, 'shape_attribute'),
         storage_management=pulumi.get(__ret__, 'storage_management'))
 def get_db_versions_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           db_system_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           db_system_shape: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDbVersionsFilterArgs', 'GetDbVersionsFilterArgsDict', 'outputs.GetDbVersionsFilterResult']]]]] = None,
-                           is_database_software_image_supported: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                           is_upgrade_supported: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                           shape_attribute: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           storage_management: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           db_system_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           db_system_shape: pulumi.Input[Optional[_builtins.str]] = None,
+                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDbVersionsFilterArgs', 'GetDbVersionsFilterArgsDict', 'outputs.GetDbVersionsFilterResult']]]]] = None,
+                           is_database_software_image_supported: pulumi.Input[Optional[_builtins.bool]] = None,
+                           is_upgrade_supported: pulumi.Input[Optional[_builtins.bool]] = None,
+                           shape_attribute: pulumi.Input[Optional[_builtins.str]] = None,
+                           storage_management: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbVersionsResult]:
     """
     This data source provides the list of Db Versions in Oracle Cloud Infrastructure Database service.

@@ -146,10 +146,10 @@ def get_attribute_set_associated_resources(associated_resource_id: Optional[_bui
         attribute_set_id=pulumi.get(__ret__, 'attribute_set_id'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_attribute_set_associated_resources_output(associated_resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  associated_resource_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_attribute_set_associated_resources_output(associated_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  associated_resource_type: pulumi.Input[Optional[_builtins.str]] = None,
                                                   attribute_set_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAttributeSetAssociatedResourcesFilterArgs', 'GetAttributeSetAssociatedResourcesFilterArgsDict', 'outputs.GetAttributeSetAssociatedResourcesFilterResult']]]]] = None,
+                                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAttributeSetAssociatedResourcesFilterArgs', 'GetAttributeSetAssociatedResourcesFilterArgsDict', 'outputs.GetAttributeSetAssociatedResourcesFilterResult']]]]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAttributeSetAssociatedResourcesResult]:
     """
     This data source provides the list of Attribute Set Associated Resources in Oracle Cloud Infrastructure Data Safe service.

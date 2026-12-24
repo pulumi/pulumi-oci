@@ -227,16 +227,16 @@ def get_managed_database_sql_tuning_advisor_tasks_findings(begin_exec_id: Option
         sql_tuning_advisor_task_finding_collections=pulumi.get(__ret__, 'sql_tuning_advisor_task_finding_collections'),
         sql_tuning_advisor_task_id=pulumi.get(__ret__, 'sql_tuning_advisor_task_id'),
         stats_hash_filter=pulumi.get(__ret__, 'stats_hash_filter'))
-def get_managed_database_sql_tuning_advisor_tasks_findings_output(begin_exec_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                  end_exec_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedDatabaseSqlTuningAdvisorTasksFindingsFilterArgs', 'GetManagedDatabaseSqlTuningAdvisorTasksFindingsFilterArgsDict', 'outputs.GetManagedDatabaseSqlTuningAdvisorTasksFindingsFilterResult']]]]] = None,
-                                                                  finding_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                  index_hash_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_managed_database_sql_tuning_advisor_tasks_findings_output(begin_exec_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                  end_exec_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedDatabaseSqlTuningAdvisorTasksFindingsFilterArgs', 'GetManagedDatabaseSqlTuningAdvisorTasksFindingsFilterArgsDict', 'outputs.GetManagedDatabaseSqlTuningAdvisorTasksFindingsFilterResult']]]]] = None,
+                                                                  finding_filter: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                  index_hash_filter: pulumi.Input[Optional[_builtins.str]] = None,
                                                                   managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                  opc_named_credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                  search_period: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                                  opc_named_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                  search_period: pulumi.Input[Optional[_builtins.str]] = None,
                                                                   sql_tuning_advisor_task_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                  stats_hash_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                                  stats_hash_filter: pulumi.Input[Optional[_builtins.str]] = None,
                                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabaseSqlTuningAdvisorTasksFindingsResult]:
     """
     This data source provides the list of Managed Database Sql Tuning Advisor Tasks Findings in Oracle Cloud Infrastructure Database Management service.

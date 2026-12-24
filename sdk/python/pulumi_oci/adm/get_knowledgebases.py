@@ -154,11 +154,11 @@ def get_knowledgebases(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         knowledge_base_collections=pulumi.get(__ret__, 'knowledge_base_collections'),
         state=pulumi.get(__ret__, 'state'))
-def get_knowledgebases_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetKnowledgebasesFilterArgs', 'GetKnowledgebasesFilterArgsDict', 'outputs.GetKnowledgebasesFilterResult']]]]] = None,
-                              id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_knowledgebases_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetKnowledgebasesFilterArgs', 'GetKnowledgebasesFilterArgsDict', 'outputs.GetKnowledgebasesFilterResult']]]]] = None,
+                              id: pulumi.Input[Optional[_builtins.str]] = None,
+                              state: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKnowledgebasesResult]:
     """
     This data source provides the list of Knowledge Bases in Oracle Cloud Infrastructure ADM service.

@@ -150,11 +150,11 @@ def get_fleet_properties(display_name: Optional[_builtins.str] = None,
         fleet_property_collections=pulumi.get(__ret__, 'fleet_property_collections'),
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
-def get_fleet_properties_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFleetPropertiesFilterArgs', 'GetFleetPropertiesFilterArgsDict', 'outputs.GetFleetPropertiesFilterResult']]]]] = None,
+def get_fleet_properties_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFleetPropertiesFilterArgs', 'GetFleetPropertiesFilterArgsDict', 'outputs.GetFleetPropertiesFilterResult']]]]] = None,
                                 fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                id: pulumi.Input[Optional[_builtins.str]] = None,
+                                state: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetPropertiesResult]:
     """
     This data source provides the list of Fleet Properties in Oracle Cloud Infrastructure Fleet Apps Management service.

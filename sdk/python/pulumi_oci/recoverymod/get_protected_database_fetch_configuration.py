@@ -126,8 +126,8 @@ def get_protected_database_fetch_configuration(base64_encode_content: Optional[_
         content=pulumi.get(__ret__, 'content'),
         id=pulumi.get(__ret__, 'id'),
         protected_database_id=pulumi.get(__ret__, 'protected_database_id'))
-def get_protected_database_fetch_configuration_output(base64_encode_content: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                      configuration_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_protected_database_fetch_configuration_output(base64_encode_content: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                      configuration_type: pulumi.Input[Optional[_builtins.str]] = None,
                                                       protected_database_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProtectedDatabaseFetchConfigurationResult]:
     """

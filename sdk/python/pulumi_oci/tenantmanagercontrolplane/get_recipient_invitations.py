@@ -167,10 +167,10 @@ def get_recipient_invitations(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         status=pulumi.get(__ret__, 'status'))
 def get_recipient_invitations_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRecipientInvitationsFilterArgs', 'GetRecipientInvitationsFilterArgsDict', 'outputs.GetRecipientInvitationsFilterResult']]]]] = None,
-                                     sender_tenancy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRecipientInvitationsFilterArgs', 'GetRecipientInvitationsFilterArgsDict', 'outputs.GetRecipientInvitationsFilterResult']]]]] = None,
+                                     sender_tenancy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     state: pulumi.Input[Optional[_builtins.str]] = None,
+                                     status: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRecipientInvitationsResult]:
     """
     This data source provides the list of Recipient Invitations in Oracle Cloud Infrastructure Tenantmanagercontrolplane service.

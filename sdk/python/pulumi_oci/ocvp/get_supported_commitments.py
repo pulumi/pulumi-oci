@@ -127,8 +127,8 @@ def get_supported_commitments(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         items=pulumi.get(__ret__, 'items'))
 def get_supported_commitments_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSupportedCommitmentsFilterArgs', 'GetSupportedCommitmentsFilterArgsDict', 'outputs.GetSupportedCommitmentsFilterResult']]]]] = None,
-                                     host_shape_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSupportedCommitmentsFilterArgs', 'GetSupportedCommitmentsFilterArgsDict', 'outputs.GetSupportedCommitmentsFilterResult']]]]] = None,
+                                     host_shape_name: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSupportedCommitmentsResult]:
     """
     This data source provides the list of Supported Commitments in Oracle Cloud Infrastructure Oracle Cloud VMware Solution service.

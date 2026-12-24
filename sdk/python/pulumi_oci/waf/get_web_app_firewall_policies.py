@@ -154,10 +154,10 @@ def get_web_app_firewall_policies(compartment_id: Optional[_builtins.str] = None
         states=pulumi.get(__ret__, 'states'),
         web_app_firewall_policy_collections=pulumi.get(__ret__, 'web_app_firewall_policy_collections'))
 def get_web_app_firewall_policies_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetWebAppFirewallPoliciesFilterArgs', 'GetWebAppFirewallPoliciesFilterArgsDict', 'outputs.GetWebAppFirewallPoliciesFilterResult']]]]] = None,
-                                         id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         states: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                         display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetWebAppFirewallPoliciesFilterArgs', 'GetWebAppFirewallPoliciesFilterArgsDict', 'outputs.GetWebAppFirewallPoliciesFilterResult']]]]] = None,
+                                         id: pulumi.Input[Optional[_builtins.str]] = None,
+                                         states: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWebAppFirewallPoliciesResult]:
     """
     This data source provides the list of Web App Firewall Policies in Oracle Cloud Infrastructure Waf service.

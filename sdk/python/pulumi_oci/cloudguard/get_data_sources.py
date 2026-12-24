@@ -227,14 +227,14 @@ def get_data_sources(access_level: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         logging_query_type=pulumi.get(__ret__, 'logging_query_type'),
         state=pulumi.get(__ret__, 'state'))
-def get_data_sources_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_data_sources_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                            data_source_feed_provider: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDataSourcesFilterArgs', 'GetDataSourcesFilterArgsDict', 'outputs.GetDataSourcesFilterResult']]]]] = None,
-                            logging_query_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                            data_source_feed_provider: pulumi.Input[Optional[_builtins.str]] = None,
+                            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDataSourcesFilterArgs', 'GetDataSourcesFilterArgsDict', 'outputs.GetDataSourcesFilterResult']]]]] = None,
+                            logging_query_type: pulumi.Input[Optional[_builtins.str]] = None,
+                            state: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDataSourcesResult]:
     """
     This data source provides the list of Data Sources in Oracle Cloud Infrastructure Cloud Guard service.

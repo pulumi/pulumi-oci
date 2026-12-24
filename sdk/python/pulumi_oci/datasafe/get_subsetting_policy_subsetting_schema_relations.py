@@ -157,10 +157,10 @@ def get_subsetting_policy_subsetting_schema_relations(filters: Optional[Sequence
         schema_names=pulumi.get(__ret__, 'schema_names'),
         subsetting_policy_id=pulumi.get(__ret__, 'subsetting_policy_id'),
         subsetting_schema_relation_collections=pulumi.get(__ret__, 'subsetting_schema_relation_collections'))
-def get_subsetting_policy_subsetting_schema_relations_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSubsettingPolicySubsettingSchemaRelationsFilterArgs', 'GetSubsettingPolicySubsettingSchemaRelationsFilterArgsDict', 'outputs.GetSubsettingPolicySubsettingSchemaRelationsFilterResult']]]]] = None,
-                                                             objects: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                             relation_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                             schema_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_subsetting_policy_subsetting_schema_relations_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSubsettingPolicySubsettingSchemaRelationsFilterArgs', 'GetSubsettingPolicySubsettingSchemaRelationsFilterArgsDict', 'outputs.GetSubsettingPolicySubsettingSchemaRelationsFilterResult']]]]] = None,
+                                                             objects: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                             relation_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                                             schema_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                              subsetting_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubsettingPolicySubsettingSchemaRelationsResult]:
     """

@@ -197,12 +197,12 @@ def get_protection_capabilities(compartment_id: Optional[_builtins.str] = None,
         protection_capability_collections=pulumi.get(__ret__, 'protection_capability_collections'),
         type=pulumi.get(__ret__, 'type'))
 def get_protection_capabilities_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetProtectionCapabilitiesFilterArgs', 'GetProtectionCapabilitiesFilterArgsDict', 'outputs.GetProtectionCapabilitiesFilterResult']]]]] = None,
-                                       group_tags: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                       is_latest_versions: pulumi.Input[Optional[Optional[Sequence[_builtins.bool]]]] = None,
-                                       key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetProtectionCapabilitiesFilterArgs', 'GetProtectionCapabilitiesFilterArgsDict', 'outputs.GetProtectionCapabilitiesFilterResult']]]]] = None,
+                                       group_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                       is_latest_versions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.bool]]]] = None,
+                                       key: pulumi.Input[Optional[_builtins.str]] = None,
+                                       type: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProtectionCapabilitiesResult]:
     """
     This data source provides the list of Protection Capabilities in Oracle Cloud Infrastructure Waf service.

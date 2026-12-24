@@ -181,11 +181,11 @@ def get_autonomous_vm_clusters(compartment_id: Optional[_builtins.str] = None,
         kms_type=pulumi.get(__ret__, 'kms_type'),
         state=pulumi.get(__ret__, 'state'))
 def get_autonomous_vm_clusters_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      exadata_infrastructure_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAutonomousVmClustersFilterArgs', 'GetAutonomousVmClustersFilterArgsDict', 'outputs.GetAutonomousVmClustersFilterResult']]]]] = None,
-                                      kms_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                      exadata_infrastructure_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAutonomousVmClustersFilterArgs', 'GetAutonomousVmClustersFilterArgsDict', 'outputs.GetAutonomousVmClustersFilterResult']]]]] = None,
+                                      kms_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                      state: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAutonomousVmClustersResult]:
     """
     This data source provides the list of Autonomous Vm Clusters in Oracle Cloud Infrastructure Database service.

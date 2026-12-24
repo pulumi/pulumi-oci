@@ -163,11 +163,11 @@ def get_fusion_environment_service_attachments(display_name: Optional[_builtins.
         service_attachment_collections=pulumi.get(__ret__, 'service_attachment_collections'),
         service_instance_type=pulumi.get(__ret__, 'service_instance_type'),
         state=pulumi.get(__ret__, 'state'))
-def get_fusion_environment_service_attachments_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFusionEnvironmentServiceAttachmentsFilterArgs', 'GetFusionEnvironmentServiceAttachmentsFilterArgsDict', 'outputs.GetFusionEnvironmentServiceAttachmentsFilterResult']]]]] = None,
+def get_fusion_environment_service_attachments_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFusionEnvironmentServiceAttachmentsFilterArgs', 'GetFusionEnvironmentServiceAttachmentsFilterArgsDict', 'outputs.GetFusionEnvironmentServiceAttachmentsFilterResult']]]]] = None,
                                                       fusion_environment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                      service_instance_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                      state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                      service_instance_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                                      state: pulumi.Input[Optional[_builtins.str]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFusionEnvironmentServiceAttachmentsResult]:
     """
     This data source provides the list of Fusion Environment Service Attachments in Oracle Cloud Infrastructure Fusion Apps service.

@@ -129,8 +129,8 @@ def get_subsetting_policy_health_report_logs(filters: Optional[Sequence[Union['G
         message_type=pulumi.get(__ret__, 'message_type'),
         subsetting_policy_health_report_id=pulumi.get(__ret__, 'subsetting_policy_health_report_id'),
         subsetting_policy_health_report_log_collections=pulumi.get(__ret__, 'subsetting_policy_health_report_log_collections'))
-def get_subsetting_policy_health_report_logs_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSubsettingPolicyHealthReportLogsFilterArgs', 'GetSubsettingPolicyHealthReportLogsFilterArgsDict', 'outputs.GetSubsettingPolicyHealthReportLogsFilterResult']]]]] = None,
-                                                    message_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_subsetting_policy_health_report_logs_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSubsettingPolicyHealthReportLogsFilterArgs', 'GetSubsettingPolicyHealthReportLogsFilterArgsDict', 'outputs.GetSubsettingPolicyHealthReportLogsFilterResult']]]]] = None,
+                                                    message_type: pulumi.Input[Optional[_builtins.str]] = None,
                                                     subsetting_policy_health_report_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubsettingPolicyHealthReportLogsResult]:
     """

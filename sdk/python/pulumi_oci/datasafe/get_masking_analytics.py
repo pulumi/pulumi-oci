@@ -205,13 +205,13 @@ def get_masking_analytics(compartment_id: Optional[_builtins.str] = None,
         target_database_group_id=pulumi.get(__ret__, 'target_database_group_id'),
         target_id=pulumi.get(__ret__, 'target_id'))
 def get_masking_analytics_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMaskingAnalyticsFilterArgs', 'GetMaskingAnalyticsFilterArgsDict', 'outputs.GetMaskingAnalyticsFilterResult']]]]] = None,
-                                 group_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 masking_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 sensitive_type_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 target_database_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMaskingAnalyticsFilterArgs', 'GetMaskingAnalyticsFilterArgsDict', 'outputs.GetMaskingAnalyticsFilterResult']]]]] = None,
+                                 group_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                 masking_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 sensitive_type_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 target_database_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 target_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMaskingAnalyticsResult]:
     """
     This data source provides the list of Masking Analytics in Oracle Cloud Infrastructure Data Safe service.

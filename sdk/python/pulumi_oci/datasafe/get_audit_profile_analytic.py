@@ -153,10 +153,10 @@ def get_audit_profile_analytic(access_level: Optional[_builtins.str] = None,
         group_bies=pulumi.get(__ret__, 'group_bies'),
         id=pulumi.get(__ret__, 'id'),
         items=pulumi.get(__ret__, 'items'))
-def get_audit_profile_analytic_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_audit_profile_analytic_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                       compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                      group_bies: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                      compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                      group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAuditProfileAnalyticResult]:
     """
     This data source provides details about a specific Audit Profile Analytic resource in Oracle Cloud Infrastructure Data Safe service.

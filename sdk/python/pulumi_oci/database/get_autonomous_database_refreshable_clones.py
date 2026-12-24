@@ -113,7 +113,7 @@ def get_autonomous_database_refreshable_clones(autonomous_database_id: Optional[
         id=pulumi.get(__ret__, 'id'),
         refreshable_clone_collections=pulumi.get(__ret__, 'refreshable_clone_collections'))
 def get_autonomous_database_refreshable_clones_output(autonomous_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAutonomousDatabaseRefreshableClonesFilterArgs', 'GetAutonomousDatabaseRefreshableClonesFilterArgsDict', 'outputs.GetAutonomousDatabaseRefreshableClonesFilterResult']]]]] = None,
+                                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAutonomousDatabaseRefreshableClonesFilterArgs', 'GetAutonomousDatabaseRefreshableClonesFilterArgsDict', 'outputs.GetAutonomousDatabaseRefreshableClonesFilterResult']]]]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAutonomousDatabaseRefreshableClonesResult]:
     """
     This data source provides the list of Autonomous Database Refreshable Clones in Oracle Cloud Infrastructure Database service.

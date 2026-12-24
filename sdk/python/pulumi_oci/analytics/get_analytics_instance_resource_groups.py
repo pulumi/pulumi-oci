@@ -127,8 +127,8 @@ def get_analytics_instance_resource_groups(analytics_instance_id: Optional[_buil
         instance_resource_groups=pulumi.get(__ret__, 'instance_resource_groups'),
         name=pulumi.get(__ret__, 'name'))
 def get_analytics_instance_resource_groups_output(analytics_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAnalyticsInstanceResourceGroupsFilterArgs', 'GetAnalyticsInstanceResourceGroupsFilterArgsDict', 'outputs.GetAnalyticsInstanceResourceGroupsFilterResult']]]]] = None,
-                                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAnalyticsInstanceResourceGroupsFilterArgs', 'GetAnalyticsInstanceResourceGroupsFilterArgsDict', 'outputs.GetAnalyticsInstanceResourceGroupsFilterResult']]]]] = None,
+                                                  name: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAnalyticsInstanceResourceGroupsResult]:
     """
     This data source provides the list of Analytics Instance Resource Groups in Oracle Cloud Infrastructure Analytics service.

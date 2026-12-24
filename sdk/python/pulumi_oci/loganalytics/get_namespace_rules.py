@@ -198,12 +198,12 @@ def get_namespace_rules(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         target_service=pulumi.get(__ret__, 'target_service'))
 def get_namespace_rules_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNamespaceRulesFilterArgs', 'GetNamespaceRulesFilterArgsDict', 'outputs.GetNamespaceRulesFilterResult']]]]] = None,
-                               kind: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNamespaceRulesFilterArgs', 'GetNamespaceRulesFilterArgsDict', 'outputs.GetNamespaceRulesFilterResult']]]]] = None,
+                               kind: pulumi.Input[Optional[_builtins.str]] = None,
                                namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                               state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               target_service: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               state: pulumi.Input[Optional[_builtins.str]] = None,
+                               target_service: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNamespaceRulesResult]:
     """
     This data source provides the list of Namespace Rules in Oracle Cloud Infrastructure Log Analytics service.

@@ -141,8 +141,8 @@ def get_invoice_line_computed_usages(compartment_id: Optional[_builtins.str] = N
         invoice_line_id=pulumi.get(__ret__, 'invoice_line_id'),
         invoiceline_computed_usages=pulumi.get(__ret__, 'invoiceline_computed_usages'))
 def get_invoice_line_computed_usages_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            fields: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInvoiceLineComputedUsagesFilterArgs', 'GetInvoiceLineComputedUsagesFilterArgsDict', 'outputs.GetInvoiceLineComputedUsagesFilterResult']]]]] = None,
+                                            fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInvoiceLineComputedUsagesFilterArgs', 'GetInvoiceLineComputedUsagesFilterArgsDict', 'outputs.GetInvoiceLineComputedUsagesFilterResult']]]]] = None,
                                             invoice_line_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInvoiceLineComputedUsagesResult]:
     """

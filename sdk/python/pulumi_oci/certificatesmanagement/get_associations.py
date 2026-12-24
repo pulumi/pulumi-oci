@@ -198,13 +198,13 @@ def get_associations(associated_resource_id: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'))
-def get_associations_output(associated_resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            association_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            association_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            certificates_resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAssociationsFilterArgs', 'GetAssociationsFilterArgsDict', 'outputs.GetAssociationsFilterResult']]]]] = None,
-                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_associations_output(associated_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            association_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            association_type: pulumi.Input[Optional[_builtins.str]] = None,
+                            certificates_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAssociationsFilterArgs', 'GetAssociationsFilterArgsDict', 'outputs.GetAssociationsFilterResult']]]]] = None,
+                            name: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAssociationsResult]:
     """
     This data source provides the list of Associations in Oracle Cloud Infrastructure Certificates Management service.

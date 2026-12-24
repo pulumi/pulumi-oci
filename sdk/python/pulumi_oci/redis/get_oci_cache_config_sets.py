@@ -170,12 +170,12 @@ def get_oci_cache_config_sets(compartment_id: Optional[_builtins.str] = None,
         oci_cache_config_set_collections=pulumi.get(__ret__, 'oci_cache_config_set_collections'),
         software_version=pulumi.get(__ret__, 'software_version'),
         state=pulumi.get(__ret__, 'state'))
-def get_oci_cache_config_sets_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOciCacheConfigSetsFilterArgs', 'GetOciCacheConfigSetsFilterArgsDict', 'outputs.GetOciCacheConfigSetsFilterResult']]]]] = None,
-                                     id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     software_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_oci_cache_config_sets_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOciCacheConfigSetsFilterArgs', 'GetOciCacheConfigSetsFilterArgsDict', 'outputs.GetOciCacheConfigSetsFilterResult']]]]] = None,
+                                     id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     software_version: pulumi.Input[Optional[_builtins.str]] = None,
+                                     state: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOciCacheConfigSetsResult]:
     """
     This data source provides the list of Oci Cache Config Sets in Oracle Cloud Infrastructure Redis service.

@@ -157,10 +157,10 @@ def get_managed_database_groups(compartment_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'))
 def get_managed_database_groups_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedDatabaseGroupsFilterArgs', 'GetManagedDatabaseGroupsFilterArgsDict', 'outputs.GetManagedDatabaseGroupsFilterResult']]]]] = None,
-                                       id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedDatabaseGroupsFilterArgs', 'GetManagedDatabaseGroupsFilterArgsDict', 'outputs.GetManagedDatabaseGroupsFilterResult']]]]] = None,
+                                       id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       name: pulumi.Input[Optional[_builtins.str]] = None,
+                                       state: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabaseGroupsResult]:
     """
     This data source provides the list of Managed Database Groups in Oracle Cloud Infrastructure Database Management service.

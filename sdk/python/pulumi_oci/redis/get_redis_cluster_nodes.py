@@ -132,8 +132,8 @@ def get_redis_cluster_nodes(display_name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         redis_cluster_id=pulumi.get(__ret__, 'redis_cluster_id'),
         redis_node_collections=pulumi.get(__ret__, 'redis_node_collections'))
-def get_redis_cluster_nodes_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRedisClusterNodesFilterArgs', 'GetRedisClusterNodesFilterArgsDict', 'outputs.GetRedisClusterNodesFilterResult']]]]] = None,
+def get_redis_cluster_nodes_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRedisClusterNodesFilterArgs', 'GetRedisClusterNodesFilterArgsDict', 'outputs.GetRedisClusterNodesFilterResult']]]]] = None,
                                    redis_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRedisClusterNodesResult]:
     """

@@ -168,10 +168,10 @@ def get_cross_connects(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_cross_connects_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              cross_connect_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCrossConnectsFilterArgs', 'GetCrossConnectsFilterArgsDict', 'outputs.GetCrossConnectsFilterResult']]]]] = None,
-                              state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              cross_connect_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCrossConnectsFilterArgs', 'GetCrossConnectsFilterArgsDict', 'outputs.GetCrossConnectsFilterResult']]]]] = None,
+                              state: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCrossConnectsResult]:
     """
     This data source provides the list of Cross Connects in Oracle Cloud Infrastructure Core service.

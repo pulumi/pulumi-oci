@@ -127,7 +127,7 @@ def get_backends(backend_set_name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         network_load_balancer_id=pulumi.get(__ret__, 'network_load_balancer_id'))
 def get_backends_output(backend_set_name: pulumi.Input[Optional[_builtins.str]] = None,
-                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetBackendsFilterArgs', 'GetBackendsFilterArgsDict', 'outputs.GetBackendsFilterResult']]]]] = None,
+                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetBackendsFilterArgs', 'GetBackendsFilterArgsDict', 'outputs.GetBackendsFilterResult']]]]] = None,
                         network_load_balancer_id: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBackendsResult]:
     """

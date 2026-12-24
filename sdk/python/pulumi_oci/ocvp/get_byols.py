@@ -199,13 +199,13 @@ def get_byols(available_units_greater_than_or_equal_to: Optional[_builtins.float
         id=pulumi.get(__ret__, 'id'),
         software_type=pulumi.get(__ret__, 'software_type'),
         state=pulumi.get(__ret__, 'state'))
-def get_byols_output(available_units_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
-                     byol_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_byols_output(available_units_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.float]] = None,
+                     byol_id: pulumi.Input[Optional[_builtins.str]] = None,
                      compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetByolsFilterArgs', 'GetByolsFilterArgsDict', 'outputs.GetByolsFilterResult']]]]] = None,
-                     software_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetByolsFilterArgs', 'GetByolsFilterArgsDict', 'outputs.GetByolsFilterResult']]]]] = None,
+                     software_type: pulumi.Input[Optional[_builtins.str]] = None,
+                     state: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetByolsResult]:
     """
     This data source provides the list of Byols in Oracle Cloud Infrastructure Oracle Cloud VMware Solution service.

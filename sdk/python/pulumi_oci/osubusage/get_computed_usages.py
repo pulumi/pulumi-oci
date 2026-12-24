@@ -185,13 +185,13 @@ def get_computed_usages(compartment_id: Optional[_builtins.str] = None,
         time_to=pulumi.get(__ret__, 'time_to'),
         x_one_origin_region=pulumi.get(__ret__, 'x_one_origin_region'))
 def get_computed_usages_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               computed_product: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetComputedUsagesFilterArgs', 'GetComputedUsagesFilterArgsDict', 'outputs.GetComputedUsagesFilterResult']]]]] = None,
-                               parent_product: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               computed_product: pulumi.Input[Optional[_builtins.str]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetComputedUsagesFilterArgs', 'GetComputedUsagesFilterArgsDict', 'outputs.GetComputedUsagesFilterResult']]]]] = None,
+                               parent_product: pulumi.Input[Optional[_builtins.str]] = None,
                                subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
                                time_from: pulumi.Input[Optional[_builtins.str]] = None,
                                time_to: pulumi.Input[Optional[_builtins.str]] = None,
-                               x_one_origin_region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               x_one_origin_region: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputedUsagesResult]:
     """
     This data source provides the list of Computed Usages in Oracle Cloud Infrastructure Osub Usage service.

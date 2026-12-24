@@ -197,13 +197,13 @@ def get_fleet_targets(display_name: Optional[_builtins.str] = None,
         resource_display_name=pulumi.get(__ret__, 'resource_display_name'),
         resource_id=pulumi.get(__ret__, 'resource_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_fleet_targets_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFleetTargetsFilterArgs', 'GetFleetTargetsFilterArgsDict', 'outputs.GetFleetTargetsFilterResult']]]]] = None,
+def get_fleet_targets_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFleetTargetsFilterArgs', 'GetFleetTargetsFilterArgsDict', 'outputs.GetFleetTargetsFilterResult']]]]] = None,
                              fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             product: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             resource_display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             product: pulumi.Input[Optional[_builtins.str]] = None,
+                             resource_display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             state: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetTargetsResult]:
     """
     This data source provides the list of Fleet Targets in Oracle Cloud Infrastructure Fleet Apps Management service.

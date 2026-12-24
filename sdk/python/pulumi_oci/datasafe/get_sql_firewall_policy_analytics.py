@@ -227,15 +227,15 @@ def get_sql_firewall_policy_analytics(access_level: Optional[_builtins.str] = No
         state=pulumi.get(__ret__, 'state'),
         time_ended=pulumi.get(__ret__, 'time_ended'),
         time_started=pulumi.get(__ret__, 'time_started'))
-def get_sql_firewall_policy_analytics_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_sql_firewall_policy_analytics_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                              compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSqlFirewallPolicyAnalyticsFilterArgs', 'GetSqlFirewallPolicyAnalyticsFilterArgsDict', 'outputs.GetSqlFirewallPolicyAnalyticsFilterResult']]]]] = None,
-                                             group_bies: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                             security_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             time_ended: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             time_started: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                             compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSqlFirewallPolicyAnalyticsFilterArgs', 'GetSqlFirewallPolicyAnalyticsFilterArgsDict', 'outputs.GetSqlFirewallPolicyAnalyticsFilterResult']]]]] = None,
+                                             group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                             security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                             state: pulumi.Input[Optional[_builtins.str]] = None,
+                                             time_ended: pulumi.Input[Optional[_builtins.str]] = None,
+                                             time_started: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSqlFirewallPolicyAnalyticsResult]:
     """
     This data source provides the list of Sql Firewall Policy Analytics in Oracle Cloud Infrastructure Data Safe service.

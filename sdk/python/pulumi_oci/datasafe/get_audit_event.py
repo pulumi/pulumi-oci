@@ -158,10 +158,10 @@ def get_audit_event(access_level: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         items=pulumi.get(__ret__, 'items'),
         scim_query=pulumi.get(__ret__, 'scim_query'))
-def get_audit_event_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_audit_event_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                            compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                           scim_query: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                           scim_query: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAuditEventResult]:
     """
     This data source provides details about a specific Audit Event resource in Oracle Cloud Infrastructure Data Safe service.

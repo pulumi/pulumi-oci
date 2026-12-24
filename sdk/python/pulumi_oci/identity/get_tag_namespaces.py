@@ -147,9 +147,9 @@ def get_tag_namespaces(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         tag_namespaces=pulumi.get(__ret__, 'tag_namespaces'))
 def get_tag_namespaces_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetTagNamespacesFilterArgs', 'GetTagNamespacesFilterArgsDict', 'outputs.GetTagNamespacesFilterResult']]]]] = None,
-                              include_subcompartments: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                              state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetTagNamespacesFilterArgs', 'GetTagNamespacesFilterArgsDict', 'outputs.GetTagNamespacesFilterResult']]]]] = None,
+                              include_subcompartments: pulumi.Input[Optional[_builtins.bool]] = None,
+                              state: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTagNamespacesResult]:
     """
     This data source provides the list of Tag Namespaces in Oracle Cloud Infrastructure Identity service.

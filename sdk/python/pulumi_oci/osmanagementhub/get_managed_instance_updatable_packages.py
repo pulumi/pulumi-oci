@@ -202,13 +202,13 @@ def get_managed_instance_updatable_packages(advisory_names: Optional[Sequence[_b
         id=pulumi.get(__ret__, 'id'),
         managed_instance_id=pulumi.get(__ret__, 'managed_instance_id'),
         updatable_package_collections=pulumi.get(__ret__, 'updatable_package_collections'))
-def get_managed_instance_updatable_packages_output(advisory_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                   advisory_severities: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                   classification_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                   compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   display_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   display_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedInstanceUpdatablePackagesFilterArgs', 'GetManagedInstanceUpdatablePackagesFilterArgsDict', 'outputs.GetManagedInstanceUpdatablePackagesFilterResult']]]]] = None,
+def get_managed_instance_updatable_packages_output(advisory_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                   advisory_severities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                   classification_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                   compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   display_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   display_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedInstanceUpdatablePackagesFilterArgs', 'GetManagedInstanceUpdatablePackagesFilterArgsDict', 'outputs.GetManagedInstanceUpdatablePackagesFilterResult']]]]] = None,
                                                    managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedInstanceUpdatablePackagesResult]:
     """

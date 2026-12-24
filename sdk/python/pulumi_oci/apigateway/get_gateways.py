@@ -166,11 +166,11 @@ def get_gateways(certificate_id: Optional[_builtins.str] = None,
         gateway_collections=pulumi.get(__ret__, 'gateway_collections'),
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
-def get_gateways_output(certificate_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_gateways_output(certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
                         compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                        display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetGatewaysFilterArgs', 'GetGatewaysFilterArgsDict', 'outputs.GetGatewaysFilterResult']]]]] = None,
-                        state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGatewaysFilterArgs', 'GetGatewaysFilterArgsDict', 'outputs.GetGatewaysFilterResult']]]]] = None,
+                        state: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGatewaysResult]:
     """
     This data source provides the list of Gateways in Oracle Cloud Infrastructure API Gateway service.

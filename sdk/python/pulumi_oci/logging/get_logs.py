@@ -194,13 +194,13 @@ def get_logs(display_name: Optional[_builtins.str] = None,
         source_resource=pulumi.get(__ret__, 'source_resource'),
         source_service=pulumi.get(__ret__, 'source_service'),
         state=pulumi.get(__ret__, 'state'))
-def get_logs_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetLogsFilterArgs', 'GetLogsFilterArgsDict', 'outputs.GetLogsFilterResult']]]]] = None,
+def get_logs_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetLogsFilterArgs', 'GetLogsFilterArgsDict', 'outputs.GetLogsFilterResult']]]]] = None,
                     log_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                    log_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    source_resource: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    source_service: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                    log_type: pulumi.Input[Optional[_builtins.str]] = None,
+                    source_resource: pulumi.Input[Optional[_builtins.str]] = None,
+                    source_service: pulumi.Input[Optional[_builtins.str]] = None,
+                    state: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLogsResult]:
     """
     This data source provides the list of Logs in Oracle Cloud Infrastructure Logging service.

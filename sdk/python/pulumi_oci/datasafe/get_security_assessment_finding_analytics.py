@@ -240,16 +240,16 @@ def get_security_assessment_finding_analytics(access_level: Optional[_builtins.s
         scim_query=pulumi.get(__ret__, 'scim_query'),
         severity=pulumi.get(__ret__, 'severity'),
         top_finding_status=pulumi.get(__ret__, 'top_finding_status'))
-def get_security_assessment_finding_analytics_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_security_assessment_finding_analytics_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                                      compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSecurityAssessmentFindingAnalyticsFilterArgs', 'GetSecurityAssessmentFindingAnalyticsFilterArgsDict', 'outputs.GetSecurityAssessmentFindingAnalyticsFilterResult']]]]] = None,
-                                                     finding_key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     group_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     is_top_finding: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                     scim_query: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     severity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     top_finding_status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                     compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSecurityAssessmentFindingAnalyticsFilterArgs', 'GetSecurityAssessmentFindingAnalyticsFilterArgsDict', 'outputs.GetSecurityAssessmentFindingAnalyticsFilterResult']]]]] = None,
+                                                     finding_key: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     group_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     is_top_finding: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                     scim_query: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     severity: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     top_finding_status: pulumi.Input[Optional[_builtins.str]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityAssessmentFindingAnalyticsResult]:
     """
     This data source provides the list of Security Assessment Finding Analytics in Oracle Cloud Infrastructure Data Safe service.

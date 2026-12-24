@@ -167,10 +167,10 @@ def get_fsu_collections(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         type=pulumi.get(__ret__, 'type'))
 def get_fsu_collections_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFsuCollectionsFilterArgs', 'GetFsuCollectionsFilterArgsDict', 'outputs.GetFsuCollectionsFilterResult']]]]] = None,
-                               state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFsuCollectionsFilterArgs', 'GetFsuCollectionsFilterArgsDict', 'outputs.GetFsuCollectionsFilterResult']]]]] = None,
+                               state: pulumi.Input[Optional[_builtins.str]] = None,
+                               type: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFsuCollectionsResult]:
     """
     This data source provides the list of Fsu Collections in Oracle Cloud Infrastructure Fleet Software Update service.

@@ -209,13 +209,13 @@ def get_internal_occ_handover_resource_blocks(compartment_id: Optional[_builtins
         occ_handover_resource_block_collections=pulumi.get(__ret__, 'occ_handover_resource_block_collections'),
         occ_handover_resource_block_id=pulumi.get(__ret__, 'occ_handover_resource_block_id'))
 def get_internal_occ_handover_resource_blocks_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInternalOccHandoverResourceBlocksFilterArgs', 'GetInternalOccHandoverResourceBlocksFilterArgsDict', 'outputs.GetInternalOccHandoverResourceBlocksFilterResult']]]]] = None,
-                                                     handover_date_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     handover_date_less_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     handover_resource_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInternalOccHandoverResourceBlocksFilterArgs', 'GetInternalOccHandoverResourceBlocksFilterArgsDict', 'outputs.GetInternalOccHandoverResourceBlocksFilterResult']]]]] = None,
+                                                     handover_date_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     handover_date_less_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     handover_resource_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                      namespace: pulumi.Input[Optional[_builtins.str]] = None,
                                                      occ_customer_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     occ_handover_resource_block_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                     occ_handover_resource_block_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInternalOccHandoverResourceBlocksResult]:
     """
     This data source provides the list of Internal Occ Handover Resource Blocks in Oracle Cloud Infrastructure Capacity Management service.

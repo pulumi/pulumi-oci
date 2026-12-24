@@ -146,9 +146,9 @@ def get_vm_cluster_updates(filters: Optional[Sequence[Union['GetVmClusterUpdates
         update_type=pulumi.get(__ret__, 'update_type'),
         vm_cluster_id=pulumi.get(__ret__, 'vm_cluster_id'),
         vm_cluster_updates=pulumi.get(__ret__, 'vm_cluster_updates'))
-def get_vm_cluster_updates_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetVmClusterUpdatesFilterArgs', 'GetVmClusterUpdatesFilterArgsDict', 'outputs.GetVmClusterUpdatesFilterResult']]]]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  update_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_vm_cluster_updates_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetVmClusterUpdatesFilterArgs', 'GetVmClusterUpdatesFilterArgsDict', 'outputs.GetVmClusterUpdatesFilterResult']]]]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
+                                  update_type: pulumi.Input[Optional[_builtins.str]] = None,
                                   vm_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVmClusterUpdatesResult]:
     """

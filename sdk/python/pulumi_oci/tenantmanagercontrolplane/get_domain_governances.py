@@ -178,11 +178,11 @@ def get_domain_governances(compartment_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'))
 def get_domain_governances_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  domain_governance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  domain_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDomainGovernancesFilterArgs', 'GetDomainGovernancesFilterArgsDict', 'outputs.GetDomainGovernancesFilterResult']]]]] = None,
-                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  domain_governance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  domain_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDomainGovernancesFilterArgs', 'GetDomainGovernancesFilterArgsDict', 'outputs.GetDomainGovernancesFilterResult']]]]] = None,
+                                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainGovernancesResult]:
     """
     This data source provides the list of Domain Governances in Oracle Cloud Infrastructure Tenantmanagercontrolplane service.

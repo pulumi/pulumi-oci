@@ -322,7 +322,7 @@ def get_connection(catalog_id: Optional[_builtins.str] = None,
 def get_connection_output(catalog_id: pulumi.Input[Optional[_builtins.str]] = None,
                           connection_key: pulumi.Input[Optional[_builtins.str]] = None,
                           data_asset_key: pulumi.Input[Optional[_builtins.str]] = None,
-                          fields: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                          fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectionResult]:
     """
     This data source provides details about a specific Connection resource in Oracle Cloud Infrastructure Data Catalog service.

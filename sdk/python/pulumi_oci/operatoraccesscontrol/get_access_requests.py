@@ -208,13 +208,13 @@ def get_access_requests(compartment_id: Optional[_builtins.str] = None,
         time_end=pulumi.get(__ret__, 'time_end'),
         time_start=pulumi.get(__ret__, 'time_start'))
 def get_access_requests_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAccessRequestsFilterArgs', 'GetAccessRequestsFilterArgsDict', 'outputs.GetAccessRequestsFilterResult']]]]] = None,
-                               num_days: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                               resource_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               resource_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               time_end: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               time_start: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAccessRequestsFilterArgs', 'GetAccessRequestsFilterArgsDict', 'outputs.GetAccessRequestsFilterResult']]]]] = None,
+                               num_days: pulumi.Input[Optional[_builtins.int]] = None,
+                               resource_name: pulumi.Input[Optional[_builtins.str]] = None,
+                               resource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                               state: pulumi.Input[Optional[_builtins.str]] = None,
+                               time_end: pulumi.Input[Optional[_builtins.str]] = None,
+                               time_start: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccessRequestsResult]:
     """
     This data source provides the list of Access Requests in Oracle Cloud Infrastructure Operator Access Control service.

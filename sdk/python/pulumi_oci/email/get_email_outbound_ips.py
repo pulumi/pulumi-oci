@@ -163,11 +163,11 @@ def get_email_outbound_ips(assignment_state: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         outbound_ip=pulumi.get(__ret__, 'outbound_ip'),
         state=pulumi.get(__ret__, 'state'))
-def get_email_outbound_ips_output(assignment_state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_email_outbound_ips_output(assignment_state: pulumi.Input[Optional[_builtins.str]] = None,
                                   compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetEmailOutboundIpsFilterArgs', 'GetEmailOutboundIpsFilterArgsDict', 'outputs.GetEmailOutboundIpsFilterResult']]]]] = None,
-                                  outbound_ip: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetEmailOutboundIpsFilterArgs', 'GetEmailOutboundIpsFilterArgsDict', 'outputs.GetEmailOutboundIpsFilterResult']]]]] = None,
+                                  outbound_ip: pulumi.Input[Optional[_builtins.str]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEmailOutboundIpsResult]:
     """
     This data source provides the list of Email Outbound Ips in Oracle Cloud Infrastructure Email service.

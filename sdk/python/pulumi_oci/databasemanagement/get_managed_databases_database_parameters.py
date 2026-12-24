@@ -171,12 +171,12 @@ def get_managed_databases_database_parameters(filters: Optional[Sequence[Union['
         name=pulumi.get(__ret__, 'name'),
         opc_named_credential_id=pulumi.get(__ret__, 'opc_named_credential_id'),
         source=pulumi.get(__ret__, 'source'))
-def get_managed_databases_database_parameters_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedDatabasesDatabaseParametersFilterArgs', 'GetManagedDatabasesDatabaseParametersFilterArgsDict', 'outputs.GetManagedDatabasesDatabaseParametersFilterResult']]]]] = None,
-                                                     is_allowed_values_included: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_managed_databases_database_parameters_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedDatabasesDatabaseParametersFilterArgs', 'GetManagedDatabasesDatabaseParametersFilterArgsDict', 'outputs.GetManagedDatabasesDatabaseParametersFilterResult']]]]] = None,
+                                                     is_allowed_values_included: pulumi.Input[Optional[_builtins.bool]] = None,
                                                      managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     opc_named_credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     source: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                     name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     opc_named_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     source: pulumi.Input[Optional[_builtins.str]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabasesDatabaseParametersResult]:
     """
     This data source provides the list of Managed Databases Database Parameters in Oracle Cloud Infrastructure Database Management service.

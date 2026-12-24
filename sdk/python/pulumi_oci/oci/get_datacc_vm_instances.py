@@ -180,12 +180,12 @@ def get_datacc_vm_instances(base_server_id: Optional[_builtins.str] = None,
         infrastructure_id=pulumi.get(__ret__, 'infrastructure_id'),
         states=pulumi.get(__ret__, 'states'),
         vm_instance_collections=pulumi.get(__ret__, 'vm_instance_collections'))
-def get_datacc_vm_instances_output(base_server_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_datacc_vm_instances_output(base_server_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDataccVmInstancesFilterArgs', 'GetDataccVmInstancesFilterArgsDict', 'outputs.GetDataccVmInstancesFilterResult']]]]] = None,
-                                   infrastructure_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   states: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                   display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDataccVmInstancesFilterArgs', 'GetDataccVmInstancesFilterArgsDict', 'outputs.GetDataccVmInstancesFilterResult']]]]] = None,
+                                   infrastructure_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   states: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDataccVmInstancesResult]:
     """
     This data source provides the list of Vm Instances in Oracle Cloud Infrastructure Datacc service.

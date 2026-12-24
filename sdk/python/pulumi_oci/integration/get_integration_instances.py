@@ -150,9 +150,9 @@ def get_integration_instances(compartment_id: Optional[_builtins.str] = None,
         integration_instances=pulumi.get(__ret__, 'integration_instances'),
         state=pulumi.get(__ret__, 'state'))
 def get_integration_instances_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetIntegrationInstancesFilterArgs', 'GetIntegrationInstancesFilterArgsDict', 'outputs.GetIntegrationInstancesFilterResult']]]]] = None,
-                                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetIntegrationInstancesFilterArgs', 'GetIntegrationInstancesFilterArgsDict', 'outputs.GetIntegrationInstancesFilterResult']]]]] = None,
+                                     state: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIntegrationInstancesResult]:
     """
     This data source provides the list of Integration Instances in Oracle Cloud Infrastructure Integration service.

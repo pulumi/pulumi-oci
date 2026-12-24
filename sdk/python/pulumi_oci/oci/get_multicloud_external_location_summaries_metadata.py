@@ -167,10 +167,10 @@ def get_multicloud_external_location_summaries_metadata(compartment_id: Optional
         subscription_id=pulumi.get(__ret__, 'subscription_id'),
         subscription_service_name=pulumi.get(__ret__, 'subscription_service_name'))
 def get_multicloud_external_location_summaries_metadata_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                               entity_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMulticloudExternalLocationSummariesMetadataFilterArgs', 'GetMulticloudExternalLocationSummariesMetadataFilterArgsDict', 'outputs.GetMulticloudExternalLocationSummariesMetadataFilterResult']]]]] = None,
-                                                               limit: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                               subscription_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                               entity_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMulticloudExternalLocationSummariesMetadataFilterArgs', 'GetMulticloudExternalLocationSummariesMetadataFilterArgsDict', 'outputs.GetMulticloudExternalLocationSummariesMetadataFilterResult']]]]] = None,
+                                                               limit: pulumi.Input[Optional[_builtins.int]] = None,
+                                                               subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                                subscription_service_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMulticloudExternalLocationSummariesMetadataResult]:
     """

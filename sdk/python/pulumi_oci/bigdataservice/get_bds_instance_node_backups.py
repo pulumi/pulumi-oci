@@ -164,10 +164,10 @@ def get_bds_instance_node_backups(bds_instance_id: Optional[_builtins.str] = Non
         node_host_name=pulumi.get(__ret__, 'node_host_name'),
         state=pulumi.get(__ret__, 'state'))
 def get_bds_instance_node_backups_output(bds_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetBdsInstanceNodeBackupsFilterArgs', 'GetBdsInstanceNodeBackupsFilterArgsDict', 'outputs.GetBdsInstanceNodeBackupsFilterResult']]]]] = None,
-                                         node_host_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetBdsInstanceNodeBackupsFilterArgs', 'GetBdsInstanceNodeBackupsFilterArgsDict', 'outputs.GetBdsInstanceNodeBackupsFilterResult']]]]] = None,
+                                         node_host_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                         state: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBdsInstanceNodeBackupsResult]:
     """
     This data source provides the list of Bds Instance Node Backups in Oracle Cloud Infrastructure Big Data Service service.

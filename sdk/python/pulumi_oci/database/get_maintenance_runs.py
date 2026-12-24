@@ -228,15 +228,15 @@ def get_maintenance_runs(availability_domain: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         target_resource_id=pulumi.get(__ret__, 'target_resource_id'),
         target_resource_type=pulumi.get(__ret__, 'target_resource_type'))
-def get_maintenance_runs_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_maintenance_runs_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                                 compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMaintenanceRunsFilterArgs', 'GetMaintenanceRunsFilterArgsDict', 'outputs.GetMaintenanceRunsFilterResult']]]]] = None,
-                                is_local_adg: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                maintenance_subtype: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                maintenance_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                target_resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                target_resource_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMaintenanceRunsFilterArgs', 'GetMaintenanceRunsFilterArgsDict', 'outputs.GetMaintenanceRunsFilterResult']]]]] = None,
+                                is_local_adg: pulumi.Input[Optional[_builtins.bool]] = None,
+                                maintenance_subtype: pulumi.Input[Optional[_builtins.str]] = None,
+                                maintenance_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                state: pulumi.Input[Optional[_builtins.str]] = None,
+                                target_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                target_resource_type: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMaintenanceRunsResult]:
     """
     This data source provides the list of Maintenance Runs in Oracle Cloud Infrastructure Database service.

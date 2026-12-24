@@ -362,7 +362,7 @@ def get_managed_database(database_platform_name: Optional[_builtins.str] = None,
         system_tags=pulumi.get(__ret__, 'system_tags'),
         time_created=pulumi.get(__ret__, 'time_created'),
         workload_type=pulumi.get(__ret__, 'workload_type'))
-def get_managed_database_output(database_platform_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_managed_database_output(database_platform_name: pulumi.Input[Optional[_builtins.str]] = None,
                                 managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabaseResult]:
     """

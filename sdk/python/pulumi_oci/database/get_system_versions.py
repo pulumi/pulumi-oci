@@ -175,11 +175,11 @@ def get_system_versions(compartment_id: Optional[_builtins.str] = None,
         shape=pulumi.get(__ret__, 'shape'),
         system_version_collections=pulumi.get(__ret__, 'system_version_collections'))
 def get_system_versions_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSystemVersionsFilterArgs', 'GetSystemVersionsFilterArgsDict', 'outputs.GetSystemVersionsFilterResult']]]]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSystemVersionsFilterArgs', 'GetSystemVersionsFilterArgsDict', 'outputs.GetSystemVersionsFilterResult']]]]] = None,
                                gi_version: pulumi.Input[Optional[_builtins.str]] = None,
-                               is_latest: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                               resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               shape: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               is_latest: pulumi.Input[Optional[_builtins.bool]] = None,
+                               resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               shape: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSystemVersionsResult]:
     """
     This data source provides the list of System Versions in Oracle Cloud Infrastructure Database service.

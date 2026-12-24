@@ -220,14 +220,14 @@ def get_configs(apm_domain_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         options_group=pulumi.get(__ret__, 'options_group'))
 def get_configs_output(apm_domain_id: pulumi.Input[Optional[_builtins.str]] = None,
-                       config_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       defined_tag_equals: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                       defined_tag_exists: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                       display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetConfigsFilterArgs', 'GetConfigsFilterArgsDict', 'outputs.GetConfigsFilterResult']]]]] = None,
-                       freeform_tag_equals: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                       freeform_tag_exists: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                       options_group: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       config_type: pulumi.Input[Optional[_builtins.str]] = None,
+                       defined_tag_equals: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                       defined_tag_exists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                       display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetConfigsFilterArgs', 'GetConfigsFilterArgsDict', 'outputs.GetConfigsFilterResult']]]]] = None,
+                       freeform_tag_equals: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                       freeform_tag_exists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                       options_group: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConfigsResult]:
     """
     This data source provides the list of Configs in Oracle Cloud Infrastructure Apm Config service.

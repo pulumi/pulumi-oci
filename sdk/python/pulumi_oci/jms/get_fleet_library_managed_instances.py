@@ -213,15 +213,15 @@ def get_fleet_library_managed_instances(application_id: Optional[_builtins.str] 
         managed_instance_id=pulumi.get(__ret__, 'managed_instance_id'),
         time_end=pulumi.get(__ret__, 'time_end'),
         time_start=pulumi.get(__ret__, 'time_start'))
-def get_fleet_library_managed_instances_output(application_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFleetLibraryManagedInstancesFilterArgs', 'GetFleetLibraryManagedInstancesFilterArgsDict', 'outputs.GetFleetLibraryManagedInstancesFilterResult']]]]] = None,
+def get_fleet_library_managed_instances_output(application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFleetLibraryManagedInstancesFilterArgs', 'GetFleetLibraryManagedInstancesFilterArgsDict', 'outputs.GetFleetLibraryManagedInstancesFilterResult']]]]] = None,
                                                fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                               host_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               hostname_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                               host_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                               hostname_contains: pulumi.Input[Optional[_builtins.str]] = None,
                                                library_key: pulumi.Input[Optional[_builtins.str]] = None,
-                                               managed_instance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               time_end: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               time_start: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                               managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                               time_end: pulumi.Input[Optional[_builtins.str]] = None,
+                                               time_start: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetLibraryManagedInstancesResult]:
     """
     This data source provides the list of Fleet Library Managed Instances in Oracle Cloud Infrastructure Jms service.

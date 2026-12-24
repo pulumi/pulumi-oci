@@ -149,10 +149,10 @@ def get_external_asms(compartment_id: Optional[_builtins.str] = None,
         external_db_system_id=pulumi.get(__ret__, 'external_db_system_id'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_external_asms_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             external_db_system_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetExternalAsmsFilterArgs', 'GetExternalAsmsFilterArgsDict', 'outputs.GetExternalAsmsFilterResult']]]]] = None,
+def get_external_asms_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             external_db_system_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetExternalAsmsFilterArgs', 'GetExternalAsmsFilterArgsDict', 'outputs.GetExternalAsmsFilterResult']]]]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExternalAsmsResult]:
     """
     This data source provides the list of External Asms in Oracle Cloud Infrastructure Database Management service.

@@ -235,16 +235,16 @@ def get_patch_management_databases(compartment_id: Optional[_builtins.str] = Non
         patch_databases_collections=pulumi.get(__ret__, 'patch_databases_collections'),
         severity_types=pulumi.get(__ret__, 'severity_types'),
         state=pulumi.get(__ret__, 'state'))
-def get_patch_management_databases_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          database_release: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          database_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          drifter_patch_id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPatchManagementDatabasesFilterArgs', 'GetPatchManagementDatabasesFilterArgsDict', 'outputs.GetPatchManagementDatabasesFilterResult']]]]] = None,
-                                          image_compliance: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          image_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          severity_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                          state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_patch_management_databases_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          database_release: pulumi.Input[Optional[_builtins.str]] = None,
+                                          database_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                          drifter_patch_id: pulumi.Input[Optional[_builtins.int]] = None,
+                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPatchManagementDatabasesFilterArgs', 'GetPatchManagementDatabasesFilterArgsDict', 'outputs.GetPatchManagementDatabasesFilterResult']]]]] = None,
+                                          image_compliance: pulumi.Input[Optional[_builtins.str]] = None,
+                                          image_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          severity_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                          state: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPatchManagementDatabasesResult]:
     """
     This data source provides the list of Patch Management Databases in Oracle Cloud Infrastructure Dblm service.

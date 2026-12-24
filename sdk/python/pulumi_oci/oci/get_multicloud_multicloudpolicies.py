@@ -173,11 +173,11 @@ def get_multicloud_multicloudpolicies(compartment_id: Optional[_builtins.str] = 
         multicloud_policy_collections=pulumi.get(__ret__, 'multicloud_policy_collections'),
         subscription_id=pulumi.get(__ret__, 'subscription_id'))
 def get_multicloud_multicloudpolicies_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMulticloudMulticloudpoliciesFilterArgs', 'GetMulticloudMulticloudpoliciesFilterArgsDict', 'outputs.GetMulticloudMulticloudpoliciesFilterResult']]]]] = None,
-                                             is_force_refresh: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                             limit: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                             subscription_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMulticloudMulticloudpoliciesFilterArgs', 'GetMulticloudMulticloudpoliciesFilterArgsDict', 'outputs.GetMulticloudMulticloudpoliciesFilterResult']]]]] = None,
+                                             is_force_refresh: pulumi.Input[Optional[_builtins.bool]] = None,
+                                             limit: pulumi.Input[Optional[_builtins.int]] = None,
+                                             subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMulticloudMulticloudpoliciesResult]:
     """
     This data source provides the list of Multicloudpolicies in Oracle Cloud Infrastructure Multicloud service.

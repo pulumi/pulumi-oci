@@ -183,12 +183,12 @@ def get_security_zones(compartment_id: Optional[_builtins.str] = None,
         security_zone_collections=pulumi.get(__ret__, 'security_zone_collections'),
         state=pulumi.get(__ret__, 'state'))
 def get_security_zones_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSecurityZonesFilterArgs', 'GetSecurityZonesFilterArgsDict', 'outputs.GetSecurityZonesFilterResult']]]]] = None,
-                              id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              is_required_security_zones_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                              security_recipe_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSecurityZonesFilterArgs', 'GetSecurityZonesFilterArgsDict', 'outputs.GetSecurityZonesFilterResult']]]]] = None,
+                              id: pulumi.Input[Optional[_builtins.str]] = None,
+                              is_required_security_zones_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                              security_recipe_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              state: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityZonesResult]:
     """
     This data source provides the list of Security Zones in Oracle Cloud Infrastructure Cloud Guard service.

@@ -144,9 +144,9 @@ def get_log_analytics_categories_list(category_display_text: Optional[_builtins.
         items=pulumi.get(__ret__, 'items'),
         name=pulumi.get(__ret__, 'name'),
         namespace=pulumi.get(__ret__, 'namespace'))
-def get_log_analytics_categories_list_output(category_display_text: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             category_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_log_analytics_categories_list_output(category_display_text: pulumi.Input[Optional[_builtins.str]] = None,
+                                             category_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                             name: pulumi.Input[Optional[_builtins.str]] = None,
                                              namespace: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLogAnalyticsCategoriesListResult]:
     """

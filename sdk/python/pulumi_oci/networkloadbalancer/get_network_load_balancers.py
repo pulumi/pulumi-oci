@@ -150,9 +150,9 @@ def get_network_load_balancers(compartment_id: Optional[_builtins.str] = None,
         network_load_balancer_collections=pulumi.get(__ret__, 'network_load_balancer_collections'),
         state=pulumi.get(__ret__, 'state'))
 def get_network_load_balancers_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNetworkLoadBalancersFilterArgs', 'GetNetworkLoadBalancersFilterArgsDict', 'outputs.GetNetworkLoadBalancersFilterResult']]]]] = None,
-                                      state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNetworkLoadBalancersFilterArgs', 'GetNetworkLoadBalancersFilterArgsDict', 'outputs.GetNetworkLoadBalancersFilterResult']]]]] = None,
+                                      state: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkLoadBalancersResult]:
     """
     This data source provides the list of Network Load Balancers in Oracle Cloud Infrastructure Network Load Balancer service.

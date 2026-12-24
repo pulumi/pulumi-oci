@@ -167,10 +167,10 @@ def get_database_tools_endpoint_services(compartment_id: Optional[_builtins.str]
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'))
 def get_database_tools_endpoint_services_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDatabaseToolsEndpointServicesFilterArgs', 'GetDatabaseToolsEndpointServicesFilterArgsDict', 'outputs.GetDatabaseToolsEndpointServicesFilterResult']]]]] = None,
-                                                name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDatabaseToolsEndpointServicesFilterArgs', 'GetDatabaseToolsEndpointServicesFilterArgsDict', 'outputs.GetDatabaseToolsEndpointServicesFilterResult']]]]] = None,
+                                                name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                state: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabaseToolsEndpointServicesResult]:
     """
     This data source provides the list of Database Tools Endpoint Services in Oracle Cloud Infrastructure Database Tools service.

@@ -414,10 +414,10 @@ def get_domains_my_pending_approval(authorization: Optional[_builtins.str] = Non
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'),
         tenancy_ocid=pulumi.get(__ret__, 'tenancy_ocid'))
-def get_domains_my_pending_approval_output(authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_my_pending_approval_output(authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                            idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                                            my_pending_approval_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsMyPendingApprovalResult]:
     """
     This data source provides details about a specific My Pending Approval resource in Oracle Cloud Infrastructure Identity Domains service.

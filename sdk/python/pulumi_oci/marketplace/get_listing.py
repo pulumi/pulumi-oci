@@ -491,7 +491,7 @@ def get_listing(compartment_id: Optional[_builtins.str] = None,
         usage_information=pulumi.get(__ret__, 'usage_information'),
         version=pulumi.get(__ret__, 'version'),
         videos=pulumi.get(__ret__, 'videos'))
-def get_listing_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_listing_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                        listing_id: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetListingResult]:
     """

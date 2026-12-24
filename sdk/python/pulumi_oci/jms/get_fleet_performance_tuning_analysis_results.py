@@ -211,14 +211,14 @@ def get_fleet_performance_tuning_analysis_results(application_id: Optional[_buil
         performance_tuning_analysis_result_collections=pulumi.get(__ret__, 'performance_tuning_analysis_result_collections'),
         time_end=pulumi.get(__ret__, 'time_end'),
         time_start=pulumi.get(__ret__, 'time_start'))
-def get_fleet_performance_tuning_analysis_results_output(application_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                         application_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFleetPerformanceTuningAnalysisResultsFilterArgs', 'GetFleetPerformanceTuningAnalysisResultsFilterArgsDict', 'outputs.GetFleetPerformanceTuningAnalysisResultsFilterResult']]]]] = None,
+def get_fleet_performance_tuning_analysis_results_output(application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                         application_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFleetPerformanceTuningAnalysisResultsFilterArgs', 'GetFleetPerformanceTuningAnalysisResultsFilterArgsDict', 'outputs.GetFleetPerformanceTuningAnalysisResultsFilterResult']]]]] = None,
                                                          fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                         host_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                         managed_instance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                         time_end: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                         time_start: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                         host_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                         managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                         time_end: pulumi.Input[Optional[_builtins.str]] = None,
+                                                         time_start: pulumi.Input[Optional[_builtins.str]] = None,
                                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetPerformanceTuningAnalysisResultsResult]:
     """
     This data source provides the list of Fleet Performance Tuning Analysis Results in Oracle Cloud Infrastructure Jms service.

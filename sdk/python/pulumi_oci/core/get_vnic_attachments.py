@@ -168,11 +168,11 @@ def get_vnic_attachments(availability_domain: Optional[_builtins.str] = None,
         instance_id=pulumi.get(__ret__, 'instance_id'),
         vnic_attachments=pulumi.get(__ret__, 'vnic_attachments'),
         vnic_id=pulumi.get(__ret__, 'vnic_id'))
-def get_vnic_attachments_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_vnic_attachments_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                                 compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetVnicAttachmentsFilterArgs', 'GetVnicAttachmentsFilterArgsDict', 'outputs.GetVnicAttachmentsFilterResult']]]]] = None,
-                                instance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                vnic_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetVnicAttachmentsFilterArgs', 'GetVnicAttachmentsFilterArgsDict', 'outputs.GetVnicAttachmentsFilterResult']]]]] = None,
+                                instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                vnic_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVnicAttachmentsResult]:
     """
     This data source provides the list of Vnic Attachments in Oracle Cloud Infrastructure Core service.

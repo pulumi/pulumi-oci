@@ -149,10 +149,10 @@ def get_external_asm_instances(compartment_id: Optional[_builtins.str] = None,
         external_asm_instance_collections=pulumi.get(__ret__, 'external_asm_instance_collections'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_external_asm_instances_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      external_asm_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetExternalAsmInstancesFilterArgs', 'GetExternalAsmInstancesFilterArgsDict', 'outputs.GetExternalAsmInstancesFilterResult']]]]] = None,
+def get_external_asm_instances_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                      external_asm_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetExternalAsmInstancesFilterArgs', 'GetExternalAsmInstancesFilterArgsDict', 'outputs.GetExternalAsmInstancesFilterResult']]]]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExternalAsmInstancesResult]:
     """
     This data source provides the list of External Asm Instances in Oracle Cloud Infrastructure Database Management service.

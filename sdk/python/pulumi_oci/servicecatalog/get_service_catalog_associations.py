@@ -163,11 +163,11 @@ def get_service_catalog_associations(entity_id: Optional[_builtins.str] = None,
         service_catalog_association_collections=pulumi.get(__ret__, 'service_catalog_association_collections'),
         service_catalog_association_id=pulumi.get(__ret__, 'service_catalog_association_id'),
         service_catalog_id=pulumi.get(__ret__, 'service_catalog_id'))
-def get_service_catalog_associations_output(entity_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            entity_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetServiceCatalogAssociationsFilterArgs', 'GetServiceCatalogAssociationsFilterArgsDict', 'outputs.GetServiceCatalogAssociationsFilterResult']]]]] = None,
-                                            service_catalog_association_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            service_catalog_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_service_catalog_associations_output(entity_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            entity_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceCatalogAssociationsFilterArgs', 'GetServiceCatalogAssociationsFilterArgsDict', 'outputs.GetServiceCatalogAssociationsFilterResult']]]]] = None,
+                                            service_catalog_association_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            service_catalog_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceCatalogAssociationsResult]:
     """
     This data source provides the list of Service Catalog Associations in Oracle Cloud Infrastructure Service Catalog service.

@@ -116,7 +116,7 @@ def get_drg_nat_policy_drg_nat_rules(drg_nat_policy_id: Optional[_builtins.str] 
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
 def get_drg_nat_policy_drg_nat_rules_output(drg_nat_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDrgNatPolicyDrgNatRulesFilterArgs', 'GetDrgNatPolicyDrgNatRulesFilterArgsDict', 'outputs.GetDrgNatPolicyDrgNatRulesFilterResult']]]]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDrgNatPolicyDrgNatRulesFilterArgs', 'GetDrgNatPolicyDrgNatRulesFilterArgsDict', 'outputs.GetDrgNatPolicyDrgNatRulesFilterResult']]]]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDrgNatPolicyDrgNatRulesResult]:
     """
     This data source provides the list of DrgNatRules that are associated with a DrgNatPolicy in Oracle Cloud Infrastructure Core service.

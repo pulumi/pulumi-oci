@@ -220,7 +220,7 @@ def get_task_schedule(fleet_id: Optional[_builtins.str] = None,
         time_last_run=pulumi.get(__ret__, 'time_last_run'),
         time_last_updated=pulumi.get(__ret__, 'time_last_updated'),
         time_next_run=pulumi.get(__ret__, 'time_next_run'))
-def get_task_schedule_output(fleet_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_task_schedule_output(fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
                              task_schedule_id: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTaskScheduleResult]:
     """

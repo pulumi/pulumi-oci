@@ -151,9 +151,9 @@ def get_byoip_ranges(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_byoip_ranges_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetByoipRangesFilterArgs', 'GetByoipRangesFilterArgsDict', 'outputs.GetByoipRangesFilterResult']]]]] = None,
-                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetByoipRangesFilterArgs', 'GetByoipRangesFilterArgsDict', 'outputs.GetByoipRangesFilterResult']]]]] = None,
+                            state: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetByoipRangesResult]:
     """
     This data source provides the list of Byoip Ranges in Oracle Cloud Infrastructure Core service.

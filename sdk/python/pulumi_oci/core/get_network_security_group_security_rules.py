@@ -129,8 +129,8 @@ def get_network_security_group_security_rules(direction: Optional[_builtins.str]
         id=pulumi.get(__ret__, 'id'),
         network_security_group_id=pulumi.get(__ret__, 'network_security_group_id'),
         security_rules=pulumi.get(__ret__, 'security_rules'))
-def get_network_security_group_security_rules_output(direction: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNetworkSecurityGroupSecurityRulesFilterArgs', 'GetNetworkSecurityGroupSecurityRulesFilterArgsDict', 'outputs.GetNetworkSecurityGroupSecurityRulesFilterResult']]]]] = None,
+def get_network_security_group_security_rules_output(direction: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNetworkSecurityGroupSecurityRulesFilterArgs', 'GetNetworkSecurityGroupSecurityRulesFilterArgsDict', 'outputs.GetNetworkSecurityGroupSecurityRulesFilterResult']]]]] = None,
                                                      network_security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkSecurityGroupSecurityRulesResult]:
     """

@@ -167,10 +167,10 @@ def get_capture_filters(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_capture_filters_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filter_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCaptureFiltersFilterArgs', 'GetCaptureFiltersFilterArgsDict', 'outputs.GetCaptureFiltersFilterResult']]]]] = None,
-                               state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                               filter_type: pulumi.Input[Optional[_builtins.str]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCaptureFiltersFilterArgs', 'GetCaptureFiltersFilterArgsDict', 'outputs.GetCaptureFiltersFilterResult']]]]] = None,
+                               state: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCaptureFiltersResult]:
     """
     This data source provides the list of Capture Filters in Oracle Cloud Infrastructure Core service.

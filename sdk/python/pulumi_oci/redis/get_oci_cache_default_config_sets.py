@@ -168,11 +168,11 @@ def get_oci_cache_default_config_sets(compartment_id: Optional[_builtins.str] = 
         software_version=pulumi.get(__ret__, 'software_version'),
         state=pulumi.get(__ret__, 'state'))
 def get_oci_cache_default_config_sets_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOciCacheDefaultConfigSetsFilterArgs', 'GetOciCacheDefaultConfigSetsFilterArgsDict', 'outputs.GetOciCacheDefaultConfigSetsFilterResult']]]]] = None,
-                                             id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             software_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOciCacheDefaultConfigSetsFilterArgs', 'GetOciCacheDefaultConfigSetsFilterArgsDict', 'outputs.GetOciCacheDefaultConfigSetsFilterResult']]]]] = None,
+                                             id: pulumi.Input[Optional[_builtins.str]] = None,
+                                             software_version: pulumi.Input[Optional[_builtins.str]] = None,
+                                             state: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOciCacheDefaultConfigSetsResult]:
     """
     This data source provides the list of Oci Cache Default Config Sets in Oracle Cloud Infrastructure Redis service.

@@ -161,10 +161,10 @@ def get_monitored_resources(compartment_id: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         work_request_id=pulumi.get(__ret__, 'work_request_id'))
 def get_monitored_resources_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMonitoredResourcesFilterArgs', 'GetMonitoredResourcesFilterArgsDict', 'outputs.GetMonitoredResourcesFilterResult']]]]] = None,
-                                   name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   work_request_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMonitoredResourcesFilterArgs', 'GetMonitoredResourcesFilterArgsDict', 'outputs.GetMonitoredResourcesFilterResult']]]]] = None,
+                                   name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   status: pulumi.Input[Optional[_builtins.str]] = None,
+                                   work_request_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMonitoredResourcesResult]:
     """
     This data source provides the list of Monitored Resources in Oracle Cloud Infrastructure Stack Monitoring service.

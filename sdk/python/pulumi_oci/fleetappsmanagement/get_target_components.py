@@ -172,11 +172,11 @@ def get_target_components(compartment_id: Optional[_builtins.str] = None,
         target_id=pulumi.get(__ret__, 'target_id'),
         target_name=pulumi.get(__ret__, 'target_name'))
 def get_target_components_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetTargetComponentsFilterArgs', 'GetTargetComponentsFilterArgsDict', 'outputs.GetTargetComponentsFilterResult']]]]] = None,
-                                 name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 severity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 target_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetTargetComponentsFilterArgs', 'GetTargetComponentsFilterArgsDict', 'outputs.GetTargetComponentsFilterResult']]]]] = None,
+                                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 severity: pulumi.Input[Optional[_builtins.str]] = None,
+                                 target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 target_name: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTargetComponentsResult]:
     """
     This data source provides the list of Target Components in Oracle Cloud Infrastructure Fleet Apps Management service.

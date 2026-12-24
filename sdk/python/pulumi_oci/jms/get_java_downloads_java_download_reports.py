@@ -164,10 +164,10 @@ def get_java_downloads_java_download_reports(compartment_id: Optional[_builtins.
         java_download_report_id=pulumi.get(__ret__, 'java_download_report_id'),
         state=pulumi.get(__ret__, 'state'))
 def get_java_downloads_java_download_reports_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetJavaDownloadsJavaDownloadReportsFilterArgs', 'GetJavaDownloadsJavaDownloadReportsFilterArgsDict', 'outputs.GetJavaDownloadsJavaDownloadReportsFilterResult']]]]] = None,
-                                                    java_download_report_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                    display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetJavaDownloadsJavaDownloadReportsFilterArgs', 'GetJavaDownloadsJavaDownloadReportsFilterArgsDict', 'outputs.GetJavaDownloadsJavaDownloadReportsFilterResult']]]]] = None,
+                                                    java_download_report_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    state: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetJavaDownloadsJavaDownloadReportsResult]:
     """
     This data source provides the list of Java Download Reports in Oracle Cloud Infrastructure Jms Java Downloads service.

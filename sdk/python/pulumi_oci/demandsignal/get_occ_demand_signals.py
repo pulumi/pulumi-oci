@@ -153,11 +153,11 @@ def get_occ_demand_signals(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         occ_demand_signal_collections=pulumi.get(__ret__, 'occ_demand_signal_collections'),
         state=pulumi.get(__ret__, 'state'))
-def get_occ_demand_signals_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOccDemandSignalsFilterArgs', 'GetOccDemandSignalsFilterArgsDict', 'outputs.GetOccDemandSignalsFilterResult']]]]] = None,
-                                  id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_occ_demand_signals_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOccDemandSignalsFilterArgs', 'GetOccDemandSignalsFilterArgsDict', 'outputs.GetOccDemandSignalsFilterResult']]]]] = None,
+                                  id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOccDemandSignalsResult]:
     """
     This data source provides the list of Occ Demand Signals in Oracle Cloud Infrastructure Demand Signal service.

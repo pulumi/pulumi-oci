@@ -172,10 +172,10 @@ def get_filesystem_snapshot_policies(availability_domain: Optional[_builtins.str
         state=pulumi.get(__ret__, 'state'))
 def get_filesystem_snapshot_policies_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                                             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFilesystemSnapshotPoliciesFilterArgs', 'GetFilesystemSnapshotPoliciesFilterArgsDict', 'outputs.GetFilesystemSnapshotPoliciesFilterResult']]]]] = None,
-                                            id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFilesystemSnapshotPoliciesFilterArgs', 'GetFilesystemSnapshotPoliciesFilterArgsDict', 'outputs.GetFilesystemSnapshotPoliciesFilterResult']]]]] = None,
+                                            id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            state: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFilesystemSnapshotPoliciesResult]:
     """
     This data source provides the list of Filesystem Snapshot Policies in Oracle Cloud Infrastructure File Storage service.

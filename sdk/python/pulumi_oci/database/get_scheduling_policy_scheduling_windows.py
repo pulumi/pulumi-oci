@@ -166,11 +166,11 @@ def get_scheduling_policy_scheduling_windows(compartment_id: Optional[_builtins.
         scheduling_policy_id=pulumi.get(__ret__, 'scheduling_policy_id'),
         scheduling_windows=pulumi.get(__ret__, 'scheduling_windows'),
         state=pulumi.get(__ret__, 'state'))
-def get_scheduling_policy_scheduling_windows_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSchedulingPolicySchedulingWindowsFilterArgs', 'GetSchedulingPolicySchedulingWindowsFilterArgsDict', 'outputs.GetSchedulingPolicySchedulingWindowsFilterResult']]]]] = None,
+def get_scheduling_policy_scheduling_windows_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSchedulingPolicySchedulingWindowsFilterArgs', 'GetSchedulingPolicySchedulingWindowsFilterArgsDict', 'outputs.GetSchedulingPolicySchedulingWindowsFilterResult']]]]] = None,
                                                     scheduling_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                    state: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSchedulingPolicySchedulingWindowsResult]:
     """
     This data source provides the list of Scheduling Policy Scheduling Windows in Oracle Cloud Infrastructure Database service.

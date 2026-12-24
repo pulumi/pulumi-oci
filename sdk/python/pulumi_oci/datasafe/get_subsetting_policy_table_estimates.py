@@ -160,11 +160,11 @@ def get_subsetting_policy_table_estimates(filters: Optional[Sequence[Union['GetS
         subsetting_policy_id=pulumi.get(__ret__, 'subsetting_policy_id'),
         table_estimate_collections=pulumi.get(__ret__, 'table_estimate_collections'),
         target_id=pulumi.get(__ret__, 'target_id'))
-def get_subsetting_policy_table_estimates_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSubsettingPolicyTableEstimatesFilterArgs', 'GetSubsettingPolicyTableEstimatesFilterArgsDict', 'outputs.GetSubsettingPolicyTableEstimatesFilterResult']]]]] = None,
-                                                 objects: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                 schema_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_subsetting_policy_table_estimates_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSubsettingPolicyTableEstimatesFilterArgs', 'GetSubsettingPolicyTableEstimatesFilterArgsDict', 'outputs.GetSubsettingPolicyTableEstimatesFilterResult']]]]] = None,
+                                                 objects: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                 schema_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                  subsetting_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                 target_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubsettingPolicyTableEstimatesResult]:
     """
     This data source provides the list of Subsetting Policy Table Estimates in Oracle Cloud Infrastructure Data Safe service.

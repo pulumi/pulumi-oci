@@ -177,11 +177,11 @@ def get_target_database_roles(authentication_type: Optional[_builtins.str] = Non
         role_names=pulumi.get(__ret__, 'role_names'),
         roles=pulumi.get(__ret__, 'roles'),
         target_database_id=pulumi.get(__ret__, 'target_database_id'))
-def get_target_database_roles_output(authentication_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetTargetDatabaseRolesFilterArgs', 'GetTargetDatabaseRolesFilterArgsDict', 'outputs.GetTargetDatabaseRolesFilterResult']]]]] = None,
-                                     is_oracle_maintained: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                     role_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     role_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_target_database_roles_output(authentication_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetTargetDatabaseRolesFilterArgs', 'GetTargetDatabaseRolesFilterArgsDict', 'outputs.GetTargetDatabaseRolesFilterResult']]]]] = None,
+                                     is_oracle_maintained: pulumi.Input[Optional[_builtins.bool]] = None,
+                                     role_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                     role_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                      target_database_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTargetDatabaseRolesResult]:
     """

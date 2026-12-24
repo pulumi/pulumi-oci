@@ -147,9 +147,9 @@ def get_log_saved_searches(compartment_id: Optional[_builtins.str] = None,
         log_saved_search_summary_collections=pulumi.get(__ret__, 'log_saved_search_summary_collections'),
         name=pulumi.get(__ret__, 'name'))
 def get_log_saved_searches_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetLogSavedSearchesFilterArgs', 'GetLogSavedSearchesFilterArgsDict', 'outputs.GetLogSavedSearchesFilterResult']]]]] = None,
-                                  log_saved_search_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetLogSavedSearchesFilterArgs', 'GetLogSavedSearchesFilterArgsDict', 'outputs.GetLogSavedSearchesFilterResult']]]]] = None,
+                                  log_saved_search_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  name: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLogSavedSearchesResult]:
     """
     This data source provides the list of Log Saved Searches in Oracle Cloud Infrastructure Logging service.

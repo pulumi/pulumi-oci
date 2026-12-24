@@ -231,14 +231,14 @@ def get_object_versions(bucket: Optional[_builtins.str] = None,
         start=pulumi.get(__ret__, 'start'),
         start_after=pulumi.get(__ret__, 'start_after'))
 def get_object_versions_output(bucket: pulumi.Input[Optional[_builtins.str]] = None,
-                               delimiter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               end: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               fields: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetObjectVersionsFilterArgs', 'GetObjectVersionsFilterArgsDict', 'outputs.GetObjectVersionsFilterResult']]]]] = None,
+                               delimiter: pulumi.Input[Optional[_builtins.str]] = None,
+                               end: pulumi.Input[Optional[_builtins.str]] = None,
+                               fields: pulumi.Input[Optional[_builtins.str]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetObjectVersionsFilterArgs', 'GetObjectVersionsFilterArgsDict', 'outputs.GetObjectVersionsFilterResult']]]]] = None,
                                namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                               prefix: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               start: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               start_after: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                               start: pulumi.Input[Optional[_builtins.str]] = None,
+                               start_after: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetObjectVersionsResult]:
     """
     This data source provides the list of Object Versions in Oracle Cloud Infrastructure Object Storage service.

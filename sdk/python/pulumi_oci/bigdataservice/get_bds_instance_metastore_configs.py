@@ -197,13 +197,13 @@ def get_bds_instance_metastore_configs(bds_api_key_id: Optional[_builtins.str] =
         metastore_id=pulumi.get(__ret__, 'metastore_id'),
         metastore_type=pulumi.get(__ret__, 'metastore_type'),
         state=pulumi.get(__ret__, 'state'))
-def get_bds_instance_metastore_configs_output(bds_api_key_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_bds_instance_metastore_configs_output(bds_api_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               bds_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetBdsInstanceMetastoreConfigsFilterArgs', 'GetBdsInstanceMetastoreConfigsFilterArgsDict', 'outputs.GetBdsInstanceMetastoreConfigsFilterResult']]]]] = None,
-                                              metastore_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              metastore_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetBdsInstanceMetastoreConfigsFilterArgs', 'GetBdsInstanceMetastoreConfigsFilterArgsDict', 'outputs.GetBdsInstanceMetastoreConfigsFilterResult']]]]] = None,
+                                              metastore_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              metastore_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                              state: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBdsInstanceMetastoreConfigsResult]:
     """
     This data source provides the list of Bds Instance Metastore Configs in Oracle Cloud Infrastructure Big Data Service service.

@@ -206,14 +206,14 @@ def get_limit_values(availability_domain: Optional[_builtins.str] = None,
         scope_type=pulumi.get(__ret__, 'scope_type'),
         service_name=pulumi.get(__ret__, 'service_name'),
         subscription_id=pulumi.get(__ret__, 'subscription_id'))
-def get_limit_values_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_limit_values_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            external_location: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetLimitValuesFilterArgs', 'GetLimitValuesFilterArgsDict', 'outputs.GetLimitValuesFilterResult']]]]] = None,
-                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            scope_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            external_location: pulumi.Input[Optional[_builtins.str]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetLimitValuesFilterArgs', 'GetLimitValuesFilterArgsDict', 'outputs.GetLimitValuesFilterResult']]]]] = None,
+                            name: pulumi.Input[Optional[_builtins.str]] = None,
+                            scope_type: pulumi.Input[Optional[_builtins.str]] = None,
                             service_name: pulumi.Input[Optional[_builtins.str]] = None,
-                            subscription_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLimitValuesResult]:
     """
     This data source provides the list of Limit Values in Oracle Cloud Infrastructure Limits service.

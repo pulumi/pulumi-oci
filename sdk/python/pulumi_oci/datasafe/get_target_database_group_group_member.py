@@ -113,7 +113,7 @@ def get_target_database_group_group_member(target_database_group_id: Optional[_b
         target_database_id=pulumi.get(__ret__, 'target_database_id'),
         target_databases=pulumi.get(__ret__, 'target_databases'))
 def get_target_database_group_group_member_output(target_database_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  target_database_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                  target_database_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTargetDatabaseGroupGroupMemberResult]:
     """
     This data source provides details about a specific Target Database Group Group Member resource in Oracle Cloud Infrastructure Data Safe service.

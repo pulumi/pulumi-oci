@@ -160,11 +160,11 @@ def get_compute_capacity_topology_compute_network_blocks(availability_domain: Op
         compute_network_block_collections=pulumi.get(__ret__, 'compute_network_block_collections'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_compute_capacity_topology_compute_network_blocks_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_compute_capacity_topology_compute_network_blocks_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                                 compute_capacity_topology_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                compute_hpc_island_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetComputeCapacityTopologyComputeNetworkBlocksFilterArgs', 'GetComputeCapacityTopologyComputeNetworkBlocksFilterArgsDict', 'outputs.GetComputeCapacityTopologyComputeNetworkBlocksFilterResult']]]]] = None,
+                                                                compute_hpc_island_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetComputeCapacityTopologyComputeNetworkBlocksFilterArgs', 'GetComputeCapacityTopologyComputeNetworkBlocksFilterArgsDict', 'outputs.GetComputeCapacityTopologyComputeNetworkBlocksFilterResult']]]]] = None,
                                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputeCapacityTopologyComputeNetworkBlocksResult]:
     """
     This data source provides the list of Compute Capacity Topology Compute Network Blocks in Oracle Cloud Infrastructure Core service.

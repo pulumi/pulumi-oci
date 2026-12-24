@@ -211,14 +211,14 @@ def get_functions_runtimes(filters: Optional[Sequence[Union['GetFunctionsRuntime
         name_starts_with=pulumi.get(__ret__, 'name_starts_with'),
         os=pulumi.get(__ret__, 'os'),
         state=pulumi.get(__ret__, 'state'))
-def get_functions_runtimes_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFunctionsRuntimesFilterArgs', 'GetFunctionsRuntimesFilterArgsDict', 'outputs.GetFunctionsRuntimesFilterResult']]]]] = None,
-                                  functions_runtime_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  language: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  name_starts_with: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  os: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_functions_runtimes_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFunctionsRuntimesFilterArgs', 'GetFunctionsRuntimesFilterArgsDict', 'outputs.GetFunctionsRuntimesFilterResult']]]]] = None,
+                                  functions_runtime_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  language: pulumi.Input[Optional[_builtins.str]] = None,
+                                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                  name_starts_with: pulumi.Input[Optional[_builtins.str]] = None,
+                                  os: pulumi.Input[Optional[_builtins.str]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFunctionsRuntimesResult]:
     """
     This data source provides the list of Functions Runtimes in Oracle Cloud Infrastructure Functions service.

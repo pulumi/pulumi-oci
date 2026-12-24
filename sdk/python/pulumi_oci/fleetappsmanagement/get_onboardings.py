@@ -137,10 +137,10 @@ def get_onboardings(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         onboarding_collections=pulumi.get(__ret__, 'onboarding_collections'),
         state=pulumi.get(__ret__, 'state'))
-def get_onboardings_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOnboardingsFilterArgs', 'GetOnboardingsFilterArgsDict', 'outputs.GetOnboardingsFilterResult']]]]] = None,
-                           id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_onboardings_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOnboardingsFilterArgs', 'GetOnboardingsFilterArgsDict', 'outputs.GetOnboardingsFilterResult']]]]] = None,
+                           id: pulumi.Input[Optional[_builtins.str]] = None,
+                           state: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOnboardingsResult]:
     """
     This data source provides the list of Onboardings in Oracle Cloud Infrastructure Fleet Apps Management service.

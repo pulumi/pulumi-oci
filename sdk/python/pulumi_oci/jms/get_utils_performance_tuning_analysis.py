@@ -150,11 +150,11 @@ def get_utils_performance_tuning_analysis(analysis_project_name: Optional[_built
         id=pulumi.get(__ret__, 'id'),
         performance_tuning_analysis_collections=pulumi.get(__ret__, 'performance_tuning_analysis_collections'),
         performance_tuning_analysis_result=pulumi.get(__ret__, 'performance_tuning_analysis_result'))
-def get_utils_performance_tuning_analysis_output(analysis_project_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetUtilsPerformanceTuningAnalysisFilterArgs', 'GetUtilsPerformanceTuningAnalysisFilterArgsDict', 'outputs.GetUtilsPerformanceTuningAnalysisFilterResult']]]]] = None,
-                                                 id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 performance_tuning_analysis_result: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_utils_performance_tuning_analysis_output(analysis_project_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUtilsPerformanceTuningAnalysisFilterArgs', 'GetUtilsPerformanceTuningAnalysisFilterArgsDict', 'outputs.GetUtilsPerformanceTuningAnalysisFilterResult']]]]] = None,
+                                                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 performance_tuning_analysis_result: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUtilsPerformanceTuningAnalysisResult]:
     """
     This data source provides the list of Performance Tuning Analysis in Oracle Cloud Infrastructure Jms Utils service.

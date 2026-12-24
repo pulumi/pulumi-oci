@@ -294,9 +294,9 @@ def get_public_ip(id: Optional[_builtins.str] = None,
         scope=pulumi.get(__ret__, 'scope'),
         state=pulumi.get(__ret__, 'state'),
         time_created=pulumi.get(__ret__, 'time_created'))
-def get_public_ip_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         ip_address: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         private_ip_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_public_ip_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                         ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                         private_ip_id: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPublicIpResult]:
     """
     This data source provides details about a specific Public Ip resource in Oracle Cloud Infrastructure Core service.

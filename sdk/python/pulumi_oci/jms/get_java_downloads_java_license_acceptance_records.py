@@ -165,11 +165,11 @@ def get_java_downloads_java_license_acceptance_records(compartment_id: Optional[
         search_by_user=pulumi.get(__ret__, 'search_by_user'),
         status=pulumi.get(__ret__, 'status'))
 def get_java_downloads_java_license_acceptance_records_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetJavaDownloadsJavaLicenseAcceptanceRecordsFilterArgs', 'GetJavaDownloadsJavaLicenseAcceptanceRecordsFilterArgsDict', 'outputs.GetJavaDownloadsJavaLicenseAcceptanceRecordsFilterResult']]]]] = None,
-                                                              id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                              license_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                              search_by_user: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                              status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetJavaDownloadsJavaLicenseAcceptanceRecordsFilterArgs', 'GetJavaDownloadsJavaLicenseAcceptanceRecordsFilterArgsDict', 'outputs.GetJavaDownloadsJavaLicenseAcceptanceRecordsFilterResult']]]]] = None,
+                                                              id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                              license_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                                              search_by_user: pulumi.Input[Optional[_builtins.str]] = None,
+                                                              status: pulumi.Input[Optional[_builtins.str]] = None,
                                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetJavaDownloadsJavaLicenseAcceptanceRecordsResult]:
     """
     This data source provides the list of Java License Acceptance Records in Oracle Cloud Infrastructure Jms Java Downloads service.

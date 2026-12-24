@@ -150,9 +150,9 @@ def get_http_monitors(compartment_id: Optional[_builtins.str] = None,
         http_monitors=pulumi.get(__ret__, 'http_monitors'),
         id=pulumi.get(__ret__, 'id'))
 def get_http_monitors_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetHttpMonitorsFilterArgs', 'GetHttpMonitorsFilterArgsDict', 'outputs.GetHttpMonitorsFilterResult']]]]] = None,
-                             home_region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetHttpMonitorsFilterArgs', 'GetHttpMonitorsFilterArgsDict', 'outputs.GetHttpMonitorsFilterResult']]]]] = None,
+                             home_region: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetHttpMonitorsResult]:
     """
     This data source provides the list of Http Monitors in Oracle Cloud Infrastructure Health Checks service.

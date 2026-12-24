@@ -164,10 +164,10 @@ def get_db_system_storage_performances(compartment_id: Optional[_builtins.str] =
         id=pulumi.get(__ret__, 'id'),
         shape_type=pulumi.get(__ret__, 'shape_type'),
         storage_management=pulumi.get(__ret__, 'storage_management'))
-def get_db_system_storage_performances_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              database_edition: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDbSystemStoragePerformancesFilterArgs', 'GetDbSystemStoragePerformancesFilterArgsDict', 'outputs.GetDbSystemStoragePerformancesFilterResult']]]]] = None,
-                                              shape_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_db_system_storage_performances_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              database_edition: pulumi.Input[Optional[_builtins.str]] = None,
+                                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDbSystemStoragePerformancesFilterArgs', 'GetDbSystemStoragePerformancesFilterArgsDict', 'outputs.GetDbSystemStoragePerformancesFilterResult']]]]] = None,
+                                              shape_type: pulumi.Input[Optional[_builtins.str]] = None,
                                               storage_management: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbSystemStoragePerformancesResult]:
     """

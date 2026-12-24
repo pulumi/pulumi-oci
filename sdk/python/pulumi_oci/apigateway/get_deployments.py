@@ -167,10 +167,10 @@ def get_deployments(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_deployments_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDeploymentsFilterArgs', 'GetDeploymentsFilterArgsDict', 'outputs.GetDeploymentsFilterResult']]]]] = None,
-                           gateway_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDeploymentsFilterArgs', 'GetDeploymentsFilterArgsDict', 'outputs.GetDeploymentsFilterResult']]]]] = None,
+                           gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           state: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDeploymentsResult]:
     """
     This data source provides the list of Deployments in Oracle Cloud Infrastructure API Gateway service.

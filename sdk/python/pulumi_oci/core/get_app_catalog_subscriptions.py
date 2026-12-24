@@ -133,8 +133,8 @@ def get_app_catalog_subscriptions(compartment_id: Optional[_builtins.str] = None
         id=pulumi.get(__ret__, 'id'),
         listing_id=pulumi.get(__ret__, 'listing_id'))
 def get_app_catalog_subscriptions_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAppCatalogSubscriptionsFilterArgs', 'GetAppCatalogSubscriptionsFilterArgsDict', 'outputs.GetAppCatalogSubscriptionsFilterResult']]]]] = None,
-                                         listing_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAppCatalogSubscriptionsFilterArgs', 'GetAppCatalogSubscriptionsFilterArgsDict', 'outputs.GetAppCatalogSubscriptionsFilterResult']]]]] = None,
+                                         listing_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppCatalogSubscriptionsResult]:
     """
     This data source provides the list of App Catalog Subscriptions in Oracle Cloud Infrastructure Core service.

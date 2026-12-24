@@ -97,7 +97,7 @@ def get_regions(filters: Optional[Sequence[Union['GetRegionsFilterArgs', 'GetReg
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         regions=pulumi.get(__ret__, 'regions'))
-def get_regions_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRegionsFilterArgs', 'GetRegionsFilterArgsDict', 'outputs.GetRegionsFilterResult']]]]] = None,
+def get_regions_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRegionsFilterArgs', 'GetRegionsFilterArgsDict', 'outputs.GetRegionsFilterResult']]]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegionsResult]:
     """
     This data source provides the list of Regions in Oracle Cloud Infrastructure Identity service.

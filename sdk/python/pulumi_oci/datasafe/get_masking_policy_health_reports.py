@@ -225,15 +225,15 @@ def get_masking_policy_health_reports(access_level: Optional[_builtins.str] = No
         masking_policy_id=pulumi.get(__ret__, 'masking_policy_id'),
         state=pulumi.get(__ret__, 'state'),
         target_id=pulumi.get(__ret__, 'target_id'))
-def get_masking_policy_health_reports_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_masking_policy_health_reports_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                              compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMaskingPolicyHealthReportsFilterArgs', 'GetMaskingPolicyHealthReportsFilterArgsDict', 'outputs.GetMaskingPolicyHealthReportsFilterResult']]]]] = None,
-                                             masking_policy_health_report_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             masking_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                             compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMaskingPolicyHealthReportsFilterArgs', 'GetMaskingPolicyHealthReportsFilterArgsDict', 'outputs.GetMaskingPolicyHealthReportsFilterResult']]]]] = None,
+                                             masking_policy_health_report_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                             masking_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                             state: pulumi.Input[Optional[_builtins.str]] = None,
+                                             target_id: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMaskingPolicyHealthReportsResult]:
     """
     This data source provides the list of Masking Policy Health Reports in Oracle Cloud Infrastructure Data Safe service.

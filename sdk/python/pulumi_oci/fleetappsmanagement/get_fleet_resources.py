@@ -164,12 +164,12 @@ def get_fleet_resources(display_name: Optional[_builtins.str] = None,
         fleet_resource_type=pulumi.get(__ret__, 'fleet_resource_type'),
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
-def get_fleet_resources_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFleetResourcesFilterArgs', 'GetFleetResourcesFilterArgsDict', 'outputs.GetFleetResourcesFilterResult']]]]] = None,
+def get_fleet_resources_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFleetResourcesFilterArgs', 'GetFleetResourcesFilterArgsDict', 'outputs.GetFleetResourcesFilterResult']]]]] = None,
                                fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               fleet_resource_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               fleet_resource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                               id: pulumi.Input[Optional[_builtins.str]] = None,
+                               state: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetResourcesResult]:
     """
     This data source provides the list of Fleet Resources in Oracle Cloud Infrastructure Fleet Apps Management service.

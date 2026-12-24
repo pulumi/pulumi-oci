@@ -209,13 +209,13 @@ def get_databases(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         system_id=pulumi.get(__ret__, 'system_id'))
 def get_databases_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         db_home_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         db_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         failover_targets: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDatabasesFilterArgs', 'GetDatabasesFilterArgsDict', 'outputs.GetDatabasesFilterResult']]]]] = None,
-                         managed_auto_failover: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         system_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         db_home_id: pulumi.Input[Optional[_builtins.str]] = None,
+                         db_name: pulumi.Input[Optional[_builtins.str]] = None,
+                         failover_targets: pulumi.Input[Optional[_builtins.str]] = None,
+                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDatabasesFilterArgs', 'GetDatabasesFilterArgsDict', 'outputs.GetDatabasesFilterResult']]]]] = None,
+                         managed_auto_failover: pulumi.Input[Optional[_builtins.str]] = None,
+                         state: pulumi.Input[Optional[_builtins.str]] = None,
+                         system_id: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabasesResult]:
     """
     This data source provides the list of Databases in Oracle Cloud Infrastructure Database service.

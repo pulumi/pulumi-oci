@@ -171,10 +171,10 @@ def get_internal_occm_demand_signals(compartment_id: Optional[_builtins.str] = N
         lifecycle_details=pulumi.get(__ret__, 'lifecycle_details'),
         occ_customer_group_id=pulumi.get(__ret__, 'occ_customer_group_id'))
 def get_internal_occm_demand_signals_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInternalOccmDemandSignalsFilterArgs', 'GetInternalOccmDemandSignalsFilterArgsDict', 'outputs.GetInternalOccmDemandSignalsFilterResult']]]]] = None,
-                                            id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            lifecycle_details: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInternalOccmDemandSignalsFilterArgs', 'GetInternalOccmDemandSignalsFilterArgsDict', 'outputs.GetInternalOccmDemandSignalsFilterResult']]]]] = None,
+                                            id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
                                             occ_customer_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInternalOccmDemandSignalsResult]:
     """

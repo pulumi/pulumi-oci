@@ -146,10 +146,10 @@ def get_managed_kafka_kafka_cluster_addons(filters: Optional[Sequence[Union['Get
         kafka_cluster_id=pulumi.get(__ret__, 'kafka_cluster_id'),
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'))
-def get_managed_kafka_kafka_cluster_addons_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedKafkaKafkaClusterAddonsFilterArgs', 'GetManagedKafkaKafkaClusterAddonsFilterArgsDict', 'outputs.GetManagedKafkaKafkaClusterAddonsFilterResult']]]]] = None,
+def get_managed_kafka_kafka_cluster_addons_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedKafkaKafkaClusterAddonsFilterArgs', 'GetManagedKafkaKafkaClusterAddonsFilterArgsDict', 'outputs.GetManagedKafkaKafkaClusterAddonsFilterResult']]]]] = None,
                                                   kafka_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedKafkaKafkaClusterAddonsResult]:
     """
     This data source provides the list of Kafka Cluster Addons in Oracle Cloud Infrastructure Managed Kafka service.

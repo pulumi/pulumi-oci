@@ -215,13 +215,13 @@ def get_datacc_vm_cluster_networks(compartment_id: Optional[_builtins.str] = Non
         vm_cluster_network_collections=pulumi.get(__ret__, 'vm_cluster_network_collections'),
         vm_network_consumer_type=pulumi.get(__ret__, 'vm_network_consumer_type'))
 def get_datacc_vm_cluster_networks_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDataccVmClusterNetworksFilterArgs', 'GetDataccVmClusterNetworksFilterArgsDict', 'outputs.GetDataccVmClusterNetworksFilterResult']]]]] = None,
-                                          infrastructure_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          is_scan_enabled: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                          node_count: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                          states: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                          vm_network_consumer_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDataccVmClusterNetworksFilterArgs', 'GetDataccVmClusterNetworksFilterArgsDict', 'outputs.GetDataccVmClusterNetworksFilterResult']]]]] = None,
+                                          infrastructure_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          is_scan_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                                          node_count: pulumi.Input[Optional[_builtins.int]] = None,
+                                          states: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                          vm_network_consumer_type: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDataccVmClusterNetworksResult]:
     """
     This data source provides the list of Vm Cluster Networks in Oracle Cloud Infrastructure Datacc service.

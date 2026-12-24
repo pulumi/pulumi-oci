@@ -171,11 +171,11 @@ def get_app_accelerations(compartment_id: Optional[_builtins.str] = None,
         web_app_acceleration_collections=pulumi.get(__ret__, 'web_app_acceleration_collections'),
         web_app_acceleration_policy_id=pulumi.get(__ret__, 'web_app_acceleration_policy_id'))
 def get_app_accelerations_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAppAccelerationsFilterArgs', 'GetAppAccelerationsFilterArgsDict', 'outputs.GetAppAccelerationsFilterResult']]]]] = None,
-                                 id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 states: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                 web_app_acceleration_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAppAccelerationsFilterArgs', 'GetAppAccelerationsFilterArgsDict', 'outputs.GetAppAccelerationsFilterResult']]]]] = None,
+                                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 states: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                 web_app_acceleration_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppAccelerationsResult]:
     """
     This data source provides the list of Web App Accelerations in Oracle Cloud Infrastructure Waa service.

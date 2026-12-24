@@ -244,16 +244,16 @@ def get_steering_policy_attachments(compartment_id: Optional[_builtins.str] = No
         time_created_less_than=pulumi.get(__ret__, 'time_created_less_than'),
         zone_id=pulumi.get(__ret__, 'zone_id'))
 def get_steering_policy_attachments_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           domain_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSteeringPolicyAttachmentsFilterArgs', 'GetSteeringPolicyAttachmentsFilterArgsDict', 'outputs.GetSteeringPolicyAttachmentsFilterResult']]]]] = None,
-                                           id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           steering_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           time_created_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           time_created_less_than: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           zone_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                           domain: pulumi.Input[Optional[_builtins.str]] = None,
+                                           domain_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSteeringPolicyAttachmentsFilterArgs', 'GetSteeringPolicyAttachmentsFilterArgsDict', 'outputs.GetSteeringPolicyAttachmentsFilterResult']]]]] = None,
+                                           id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           state: pulumi.Input[Optional[_builtins.str]] = None,
+                                           steering_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           time_created_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                           time_created_less_than: pulumi.Input[Optional[_builtins.str]] = None,
+                                           zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSteeringPolicyAttachmentsResult]:
     """
     This data source provides the list of Steering Policy Attachments in Oracle Cloud Infrastructure DNS service.

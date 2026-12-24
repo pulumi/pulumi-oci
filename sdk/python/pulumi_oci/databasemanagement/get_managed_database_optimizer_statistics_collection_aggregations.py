@@ -185,13 +185,13 @@ def get_managed_database_optimizer_statistics_collection_aggregations(end_time_l
         optimizer_statistics_collection_aggregations_collections=pulumi.get(__ret__, 'optimizer_statistics_collection_aggregations_collections'),
         start_time_greater_than_or_equal_to=pulumi.get(__ret__, 'start_time_greater_than_or_equal_to'),
         task_type=pulumi.get(__ret__, 'task_type'))
-def get_managed_database_optimizer_statistics_collection_aggregations_output(end_time_less_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedDatabaseOptimizerStatisticsCollectionAggregationsFilterArgs', 'GetManagedDatabaseOptimizerStatisticsCollectionAggregationsFilterArgsDict', 'outputs.GetManagedDatabaseOptimizerStatisticsCollectionAggregationsFilterResult']]]]] = None,
+def get_managed_database_optimizer_statistics_collection_aggregations_output(end_time_less_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedDatabaseOptimizerStatisticsCollectionAggregationsFilterArgs', 'GetManagedDatabaseOptimizerStatisticsCollectionAggregationsFilterArgsDict', 'outputs.GetManagedDatabaseOptimizerStatisticsCollectionAggregationsFilterResult']]]]] = None,
                                                                              group_type: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                             limit: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                                                             limit: pulumi.Input[Optional[_builtins.int]] = None,
                                                                              managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                             start_time_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                             task_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                                             start_time_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                             task_type: pulumi.Input[Optional[_builtins.str]] = None,
                                                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabaseOptimizerStatisticsCollectionAggregationsResult]:
     """
     This data source provides the list of Managed Database Optimizer Statistics Collection Aggregations in Oracle Cloud Infrastructure Database Management service.

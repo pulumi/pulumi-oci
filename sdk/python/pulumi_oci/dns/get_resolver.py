@@ -289,7 +289,7 @@ def get_resolver(resolver_id: Optional[_builtins.str] = None,
         time_created=pulumi.get(__ret__, 'time_created'),
         time_updated=pulumi.get(__ret__, 'time_updated'))
 def get_resolver_output(resolver_id: pulumi.Input[Optional[_builtins.str]] = None,
-                        scope: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        scope: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetResolverResult]:
     """
     This data source provides details about a specific Resolver resource in Oracle Cloud Infrastructure DNS service.

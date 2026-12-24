@@ -130,8 +130,8 @@ def get_key_stores(compartment_id: Optional[_builtins.str] = None,
         key_store_type=pulumi.get(__ret__, 'key_store_type'),
         key_stores=pulumi.get(__ret__, 'key_stores'))
 def get_key_stores_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetKeyStoresFilterArgs', 'GetKeyStoresFilterArgsDict', 'outputs.GetKeyStoresFilterResult']]]]] = None,
-                          key_store_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetKeyStoresFilterArgs', 'GetKeyStoresFilterArgsDict', 'outputs.GetKeyStoresFilterResult']]]]] = None,
+                          key_store_type: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetKeyStoresResult]:
     """
     This data source provides the list of Key Stores in Oracle Cloud Infrastructure Database service.

@@ -155,10 +155,10 @@ def get_target_properties(compartment_id: Optional[_builtins.str] = None,
         target_name=pulumi.get(__ret__, 'target_name'),
         target_property_collections=pulumi.get(__ret__, 'target_property_collections'))
 def get_target_properties_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetTargetPropertiesFilterArgs', 'GetTargetPropertiesFilterArgsDict', 'outputs.GetTargetPropertiesFilterResult']]]]] = None,
-                                 severity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 target_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetTargetPropertiesFilterArgs', 'GetTargetPropertiesFilterArgsDict', 'outputs.GetTargetPropertiesFilterResult']]]]] = None,
+                                 severity: pulumi.Input[Optional[_builtins.str]] = None,
+                                 target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 target_name: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTargetPropertiesResult]:
     """
     This data source provides the list of Target Properties in Oracle Cloud Infrastructure Fleet Apps Management service.

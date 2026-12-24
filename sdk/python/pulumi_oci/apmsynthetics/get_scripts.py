@@ -147,9 +147,9 @@ def get_scripts(apm_domain_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         script_collections=pulumi.get(__ret__, 'script_collections'))
 def get_scripts_output(apm_domain_id: pulumi.Input[Optional[_builtins.str]] = None,
-                       content_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetScriptsFilterArgs', 'GetScriptsFilterArgsDict', 'outputs.GetScriptsFilterResult']]]]] = None,
+                       content_type: pulumi.Input[Optional[_builtins.str]] = None,
+                       display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetScriptsFilterArgs', 'GetScriptsFilterArgsDict', 'outputs.GetScriptsFilterResult']]]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetScriptsResult]:
     """
     This data source provides the list of Scripts in Oracle Cloud Infrastructure APM Availability Monitoring service (aka APM Synthetics Service).

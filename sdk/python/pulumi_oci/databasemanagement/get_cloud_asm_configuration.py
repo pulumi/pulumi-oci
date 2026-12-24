@@ -114,7 +114,7 @@ def get_cloud_asm_configuration(cloud_asm_id: Optional[_builtins.str] = None,
         init_parameters=pulumi.get(__ret__, 'init_parameters'),
         opc_named_credential_id=pulumi.get(__ret__, 'opc_named_credential_id'))
 def get_cloud_asm_configuration_output(cloud_asm_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       opc_named_credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       opc_named_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudAsmConfigurationResult]:
     """
     This data source provides details about a specific Cloud Asm Configuration resource in Oracle Cloud Infrastructure Database Management service.

@@ -186,12 +186,12 @@ def get_custom_protection_rules(compartment_id: Optional[_builtins.str] = None,
         time_created_greater_than_or_equal_to=pulumi.get(__ret__, 'time_created_greater_than_or_equal_to'),
         time_created_less_than=pulumi.get(__ret__, 'time_created_less_than'))
 def get_custom_protection_rules_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       display_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCustomProtectionRulesFilterArgs', 'GetCustomProtectionRulesFilterArgsDict', 'outputs.GetCustomProtectionRulesFilterResult']]]]] = None,
-                                       ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                       states: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                       time_created_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       time_created_less_than: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       display_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCustomProtectionRulesFilterArgs', 'GetCustomProtectionRulesFilterArgsDict', 'outputs.GetCustomProtectionRulesFilterResult']]]]] = None,
+                                       ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                       states: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                       time_created_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                       time_created_less_than: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCustomProtectionRulesResult]:
     """
     This data source provides the list of Custom Protection Rules in Oracle Cloud Infrastructure Web Application Acceleration and Security service.

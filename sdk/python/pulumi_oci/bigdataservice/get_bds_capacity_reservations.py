@@ -150,9 +150,9 @@ def get_bds_capacity_reservations(compartment_id: Optional[_builtins.str] = None
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_bds_capacity_reservations_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetBdsCapacityReservationsFilterArgs', 'GetBdsCapacityReservationsFilterArgsDict', 'outputs.GetBdsCapacityReservationsFilterResult']]]]] = None,
-                                         state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetBdsCapacityReservationsFilterArgs', 'GetBdsCapacityReservationsFilterArgsDict', 'outputs.GetBdsCapacityReservationsFilterResult']]]]] = None,
+                                         state: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBdsCapacityReservationsResult]:
     """
     This data source provides the list of Bds Capacity Reservations in Oracle Cloud Infrastructure Big Data Service service.

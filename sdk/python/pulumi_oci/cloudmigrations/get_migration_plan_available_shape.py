@@ -158,11 +158,11 @@ def get_migration_plan_available_shape(availability_domain: Optional[_builtins.s
         items=pulumi.get(__ret__, 'items'),
         migration_plan_id=pulumi.get(__ret__, 'migration_plan_id'),
         reserved_capacity_id=pulumi.get(__ret__, 'reserved_capacity_id'))
-def get_migration_plan_available_shape_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              dvh_host_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_migration_plan_available_shape_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                                              compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              dvh_host_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               migration_plan_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              reserved_capacity_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              reserved_capacity_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMigrationPlanAvailableShapeResult]:
     """
     This data source provides details about a specific Migration Plan Available Shape resource in Oracle Cloud Infrastructure Cloud Migrations service.

@@ -141,9 +141,9 @@ def get_organization_subscriptions(compartment_id: Optional[_builtins.str] = Non
         subscriptions=pulumi.get(__ret__, 'subscriptions'),
         x_one_origin_region=pulumi.get(__ret__, 'x_one_origin_region'))
 def get_organization_subscriptions_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOrganizationSubscriptionsFilterArgs', 'GetOrganizationSubscriptionsFilterArgsDict', 'outputs.GetOrganizationSubscriptionsFilterResult']]]]] = None,
+                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOrganizationSubscriptionsFilterArgs', 'GetOrganizationSubscriptionsFilterArgsDict', 'outputs.GetOrganizationSubscriptionsFilterResult']]]]] = None,
                                           subscription_ids: pulumi.Input[Optional[_builtins.str]] = None,
-                                          x_one_origin_region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          x_one_origin_region: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationSubscriptionsResult]:
     """
     This data source provides the list of Organization Subscriptions in Oracle Cloud Infrastructure Osub Organization Subscription service.

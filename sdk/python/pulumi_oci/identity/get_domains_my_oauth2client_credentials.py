@@ -238,15 +238,15 @@ def get_domains_my_oauth2client_credentials(authorization: Optional[_builtins.st
         sort_order=pulumi.get(__ret__, 'sort_order'),
         start_index=pulumi.get(__ret__, 'start_index'),
         total_results=pulumi.get(__ret__, 'total_results'))
-def get_domains_my_oauth2client_credentials_output(authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_my_oauth2client_credentials_output(authorization: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                    idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                                   my_oauth2client_credential_count: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                   my_oauth2client_credential_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   sort_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   sort_order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   start_index: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                                   my_oauth2client_credential_count: pulumi.Input[Optional[_builtins.int]] = None,
+                                                   my_oauth2client_credential_filter: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   sort_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   sort_order: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   start_index: pulumi.Input[Optional[_builtins.int]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsMyOauth2clientCredentialsResult]:
     """
     This data source provides the list of My O Auth2 Client Credentials in Oracle Cloud Infrastructure Identity Domains service.

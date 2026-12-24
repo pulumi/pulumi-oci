@@ -163,11 +163,11 @@ def get_pluggable_databases(compartment_id: Optional[_builtins.str] = None,
         pdb_name=pulumi.get(__ret__, 'pdb_name'),
         pluggable_databases=pulumi.get(__ret__, 'pluggable_databases'),
         state=pulumi.get(__ret__, 'state'))
-def get_pluggable_databases_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   database_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPluggableDatabasesFilterArgs', 'GetPluggableDatabasesFilterArgsDict', 'outputs.GetPluggableDatabasesFilterResult']]]]] = None,
-                                   pdb_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_pluggable_databases_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   database_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPluggableDatabasesFilterArgs', 'GetPluggableDatabasesFilterArgsDict', 'outputs.GetPluggableDatabasesFilterResult']]]]] = None,
+                                   pdb_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   state: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPluggableDatabasesResult]:
     """
     This data source provides the list of Pluggable Databases in Oracle Cloud Infrastructure Database service.

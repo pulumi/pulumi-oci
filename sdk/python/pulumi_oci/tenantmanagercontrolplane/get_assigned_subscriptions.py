@@ -147,9 +147,9 @@ def get_assigned_subscriptions(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         subscription_id=pulumi.get(__ret__, 'subscription_id'))
 def get_assigned_subscriptions_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      entity_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAssignedSubscriptionsFilterArgs', 'GetAssignedSubscriptionsFilterArgsDict', 'outputs.GetAssignedSubscriptionsFilterResult']]]]] = None,
-                                      subscription_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      entity_version: pulumi.Input[Optional[_builtins.str]] = None,
+                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAssignedSubscriptionsFilterArgs', 'GetAssignedSubscriptionsFilterArgsDict', 'outputs.GetAssignedSubscriptionsFilterResult']]]]] = None,
+                                      subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAssignedSubscriptionsResult]:
     """
     This data source provides the list of Assigned Subscriptions in Oracle Cloud Infrastructure Tenantmanagercontrolplane service.

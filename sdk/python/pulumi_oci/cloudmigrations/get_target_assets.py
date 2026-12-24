@@ -163,11 +163,11 @@ def get_target_assets(display_name: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         target_asset_collections=pulumi.get(__ret__, 'target_asset_collections'),
         target_asset_id=pulumi.get(__ret__, 'target_asset_id'))
-def get_target_assets_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetTargetAssetsFilterArgs', 'GetTargetAssetsFilterArgsDict', 'outputs.GetTargetAssetsFilterResult']]]]] = None,
-                             migration_plan_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             target_asset_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_target_assets_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetTargetAssetsFilterArgs', 'GetTargetAssetsFilterArgsDict', 'outputs.GetTargetAssetsFilterResult']]]]] = None,
+                             migration_plan_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             state: pulumi.Input[Optional[_builtins.str]] = None,
+                             target_asset_id: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTargetAssetsResult]:
     """
     This data source provides the list of Target Assets in Oracle Cloud Infrastructure Cloud Migrations service.

@@ -129,8 +129,8 @@ def get_scheduler_definition_scheduled_fleets(display_name: Optional[_builtins.s
         id=pulumi.get(__ret__, 'id'),
         scheduled_fleet_collections=pulumi.get(__ret__, 'scheduled_fleet_collections'),
         scheduler_definition_id=pulumi.get(__ret__, 'scheduler_definition_id'))
-def get_scheduler_definition_scheduled_fleets_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSchedulerDefinitionScheduledFleetsFilterArgs', 'GetSchedulerDefinitionScheduledFleetsFilterArgsDict', 'outputs.GetSchedulerDefinitionScheduledFleetsFilterResult']]]]] = None,
+def get_scheduler_definition_scheduled_fleets_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSchedulerDefinitionScheduledFleetsFilterArgs', 'GetSchedulerDefinitionScheduledFleetsFilterArgsDict', 'outputs.GetSchedulerDefinitionScheduledFleetsFilterResult']]]]] = None,
                                                      scheduler_definition_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSchedulerDefinitionScheduledFleetsResult]:
     """

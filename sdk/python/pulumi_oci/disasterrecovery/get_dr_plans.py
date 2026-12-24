@@ -194,13 +194,13 @@ def get_dr_plans(display_name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         lifecycle_sub_state=pulumi.get(__ret__, 'lifecycle_sub_state'),
         state=pulumi.get(__ret__, 'state'))
-def get_dr_plans_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        dr_plan_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        dr_plan_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_dr_plans_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                        dr_plan_id: pulumi.Input[Optional[_builtins.str]] = None,
+                        dr_plan_type: pulumi.Input[Optional[_builtins.str]] = None,
                         dr_protection_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDrPlansFilterArgs', 'GetDrPlansFilterArgsDict', 'outputs.GetDrPlansFilterResult']]]]] = None,
-                        lifecycle_sub_state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDrPlansFilterArgs', 'GetDrPlansFilterArgsDict', 'outputs.GetDrPlansFilterResult']]]]] = None,
+                        lifecycle_sub_state: pulumi.Input[Optional[_builtins.str]] = None,
+                        state: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDrPlansResult]:
     """
     This data source provides the list of Dr Plans in Oracle Cloud Infrastructure Disaster Recovery service.

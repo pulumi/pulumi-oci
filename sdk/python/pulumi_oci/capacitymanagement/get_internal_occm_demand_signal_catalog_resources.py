@@ -181,9 +181,9 @@ def get_internal_occm_demand_signal_catalog_resources(compartment_id: Optional[_
         occ_customer_group_id=pulumi.get(__ret__, 'occ_customer_group_id'),
         occm_demand_signal_catalog_id=pulumi.get(__ret__, 'occm_demand_signal_catalog_id'))
 def get_internal_occm_demand_signal_catalog_resources_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                             demand_signal_namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInternalOccmDemandSignalCatalogResourcesFilterArgs', 'GetInternalOccmDemandSignalCatalogResourcesFilterArgsDict', 'outputs.GetInternalOccmDemandSignalCatalogResourcesFilterResult']]]]] = None,
-                                                             name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                             demand_signal_namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInternalOccmDemandSignalCatalogResourcesFilterArgs', 'GetInternalOccmDemandSignalCatalogResourcesFilterArgsDict', 'outputs.GetInternalOccmDemandSignalCatalogResourcesFilterResult']]]]] = None,
+                                                             name: pulumi.Input[Optional[_builtins.str]] = None,
                                                              occ_customer_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                              occm_demand_signal_catalog_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInternalOccmDemandSignalCatalogResourcesResult]:

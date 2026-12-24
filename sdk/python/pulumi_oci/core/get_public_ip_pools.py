@@ -147,10 +147,10 @@ def get_public_ip_pools(byoip_range_id: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         public_ip_pool_collections=pulumi.get(__ret__, 'public_ip_pool_collections'))
-def get_public_ip_pools_output(byoip_range_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_public_ip_pools_output(byoip_range_id: pulumi.Input[Optional[_builtins.str]] = None,
                                compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPublicIpPoolsFilterArgs', 'GetPublicIpPoolsFilterArgsDict', 'outputs.GetPublicIpPoolsFilterResult']]]]] = None,
+                               display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPublicIpPoolsFilterArgs', 'GetPublicIpPoolsFilterArgsDict', 'outputs.GetPublicIpPoolsFilterResult']]]]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPublicIpPoolsResult]:
     """
     This data source provides the list of Public Ip Pools in Oracle Cloud Infrastructure Core service.

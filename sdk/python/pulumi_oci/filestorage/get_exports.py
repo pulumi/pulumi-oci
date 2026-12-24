@@ -169,12 +169,12 @@ def get_exports(compartment_id: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
-def get_exports_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       export_set_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       file_system_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetExportsFilterArgs', 'GetExportsFilterArgsDict', 'outputs.GetExportsFilterResult']]]]] = None,
-                       id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_exports_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       export_set_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       file_system_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetExportsFilterArgs', 'GetExportsFilterArgsDict', 'outputs.GetExportsFilterResult']]]]] = None,
+                       id: pulumi.Input[Optional[_builtins.str]] = None,
+                       state: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExportsResult]:
     """
     This data source provides the list of Exports in Oracle Cloud Infrastructure File Storage service.

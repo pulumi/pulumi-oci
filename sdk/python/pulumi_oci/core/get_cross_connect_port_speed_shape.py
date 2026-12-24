@@ -115,7 +115,7 @@ def get_cross_connect_port_speed_shape(compartment_id: Optional[_builtins.str] =
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
 def get_cross_connect_port_speed_shape_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCrossConnectPortSpeedShapeFilterArgs', 'GetCrossConnectPortSpeedShapeFilterArgsDict', 'outputs.GetCrossConnectPortSpeedShapeFilterResult']]]]] = None,
+                                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCrossConnectPortSpeedShapeFilterArgs', 'GetCrossConnectPortSpeedShapeFilterArgsDict', 'outputs.GetCrossConnectPortSpeedShapeFilterResult']]]]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCrossConnectPortSpeedShapeResult]:
     """
     This data source provides the list of Cross Connect Port Speed Shapes in Oracle Cloud Infrastructure Core service.

@@ -225,15 +225,15 @@ def get_data_mask_rules(access_level: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         target_id=pulumi.get(__ret__, 'target_id'),
         target_type=pulumi.get(__ret__, 'target_type'))
-def get_data_mask_rules_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_data_mask_rules_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               data_mask_rule_status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDataMaskRulesFilterArgs', 'GetDataMaskRulesFilterArgsDict', 'outputs.GetDataMaskRulesFilterResult']]]]] = None,
-                               iam_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               target_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               data_mask_rule_status: pulumi.Input[Optional[_builtins.str]] = None,
+                               display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDataMaskRulesFilterArgs', 'GetDataMaskRulesFilterArgsDict', 'outputs.GetDataMaskRulesFilterResult']]]]] = None,
+                               iam_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               state: pulumi.Input[Optional[_builtins.str]] = None,
+                               target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               target_type: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDataMaskRulesResult]:
     """
     This data source provides the list of Data Mask Rules in Oracle Cloud Infrastructure Cloud Guard service.

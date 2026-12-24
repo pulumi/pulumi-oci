@@ -140,9 +140,9 @@ def get_network_firewall_policy_nat_rules(display_name: Optional[_builtins.str] 
         nat_rule_collections=pulumi.get(__ret__, 'nat_rule_collections'),
         nat_rule_priority_order=pulumi.get(__ret__, 'nat_rule_priority_order'),
         network_firewall_policy_id=pulumi.get(__ret__, 'network_firewall_policy_id'))
-def get_network_firewall_policy_nat_rules_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNetworkFirewallPolicyNatRulesFilterArgs', 'GetNetworkFirewallPolicyNatRulesFilterArgsDict', 'outputs.GetNetworkFirewallPolicyNatRulesFilterResult']]]]] = None,
-                                                 nat_rule_priority_order: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_network_firewall_policy_nat_rules_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNetworkFirewallPolicyNatRulesFilterArgs', 'GetNetworkFirewallPolicyNatRulesFilterArgsDict', 'outputs.GetNetworkFirewallPolicyNatRulesFilterResult']]]]] = None,
+                                                 nat_rule_priority_order: pulumi.Input[Optional[_builtins.int]] = None,
                                                  network_firewall_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkFirewallPolicyNatRulesResult]:
     """

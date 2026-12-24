@@ -144,8 +144,8 @@ def get_crypto_assessment_sqlnet_parameter(crypto_assessment_id: Optional[_built
         quantum_readiness=pulumi.get(__ret__, 'quantum_readiness'),
         sources=pulumi.get(__ret__, 'sources'))
 def get_crypto_assessment_sqlnet_parameter_output(crypto_assessment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  parameter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  quantum_readiness: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                  parameter: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  quantum_readiness: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCryptoAssessmentSqlnetParameterResult]:
     """
     This data source provides details about a specific Crypto Assessment Sqlnet Parameter resource in Oracle Cloud Infrastructure Data Safe service.

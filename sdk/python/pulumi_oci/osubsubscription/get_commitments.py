@@ -155,10 +155,10 @@ def get_commitments(compartment_id: Optional[_builtins.str] = None,
         x_one_gateway_subscription_id=pulumi.get(__ret__, 'x_one_gateway_subscription_id'),
         x_one_origin_region=pulumi.get(__ret__, 'x_one_origin_region'))
 def get_commitments_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCommitmentsFilterArgs', 'GetCommitmentsFilterArgsDict', 'outputs.GetCommitmentsFilterResult']]]]] = None,
+                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCommitmentsFilterArgs', 'GetCommitmentsFilterArgsDict', 'outputs.GetCommitmentsFilterResult']]]]] = None,
                            subscribed_service_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           x_one_gateway_subscription_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           x_one_origin_region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           x_one_gateway_subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           x_one_origin_region: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCommitmentsResult]:
     """
     This data source provides the list of Commitments in Oracle Cloud Infrastructure Osub Subscription service.

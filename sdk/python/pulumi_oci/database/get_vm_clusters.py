@@ -185,11 +185,11 @@ def get_vm_clusters(compartment_id: Optional[_builtins.str] = None,
         vm_cluster_type=pulumi.get(__ret__, 'vm_cluster_type'),
         vm_clusters=pulumi.get(__ret__, 'vm_clusters'))
 def get_vm_clusters_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           exadata_infrastructure_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetVmClustersFilterArgs', 'GetVmClustersFilterArgsDict', 'outputs.GetVmClustersFilterResult']]]]] = None,
-                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           vm_cluster_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                           exadata_infrastructure_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetVmClustersFilterArgs', 'GetVmClustersFilterArgsDict', 'outputs.GetVmClustersFilterResult']]]]] = None,
+                           state: pulumi.Input[Optional[_builtins.str]] = None,
+                           vm_cluster_type: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVmClustersResult]:
     """
     This data source provides the list of Vm Clusters in Oracle Cloud Infrastructure Database service.

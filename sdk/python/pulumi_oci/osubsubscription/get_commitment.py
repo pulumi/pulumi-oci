@@ -192,8 +192,8 @@ def get_commitment(commitment_id: Optional[_builtins.str] = None,
         x_one_gateway_subscription_id=pulumi.get(__ret__, 'x_one_gateway_subscription_id'),
         x_one_origin_region=pulumi.get(__ret__, 'x_one_origin_region'))
 def get_commitment_output(commitment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          x_one_gateway_subscription_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          x_one_origin_region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          x_one_gateway_subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          x_one_origin_region: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCommitmentResult]:
     """
     This data source provides details about a specific Commitment resource in Oracle Cloud Infrastructure Osub Subscription service.

@@ -169,13 +169,13 @@ def get_imported_models(capabilities: Optional[Sequence[_builtins.str]] = None,
         imported_model_collections=pulumi.get(__ret__, 'imported_model_collections'),
         state=pulumi.get(__ret__, 'state'),
         vendor=pulumi.get(__ret__, 'vendor'))
-def get_imported_models_output(capabilities: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_imported_models_output(capabilities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetImportedModelsFilterArgs', 'GetImportedModelsFilterArgsDict', 'outputs.GetImportedModelsFilterResult']]]]] = None,
-                               id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               vendor: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetImportedModelsFilterArgs', 'GetImportedModelsFilterArgsDict', 'outputs.GetImportedModelsFilterResult']]]]] = None,
+                               id: pulumi.Input[Optional[_builtins.str]] = None,
+                               state: pulumi.Input[Optional[_builtins.str]] = None,
+                               vendor: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetImportedModelsResult]:
     """
     This data source provides the list of Imported Models in Oracle Cloud Infrastructure Generative AI service.

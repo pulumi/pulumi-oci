@@ -166,11 +166,11 @@ def get_resolver_endpoints(filters: Optional[Sequence[Union['GetResolverEndpoint
         resolver_id=pulumi.get(__ret__, 'resolver_id'),
         scope=pulumi.get(__ret__, 'scope'),
         state=pulumi.get(__ret__, 'state'))
-def get_resolver_endpoints_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetResolverEndpointsFilterArgs', 'GetResolverEndpointsFilterArgsDict', 'outputs.GetResolverEndpointsFilterResult']]]]] = None,
-                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_resolver_endpoints_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetResolverEndpointsFilterArgs', 'GetResolverEndpointsFilterArgsDict', 'outputs.GetResolverEndpointsFilterResult']]]]] = None,
+                                  name: pulumi.Input[Optional[_builtins.str]] = None,
                                   resolver_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   scope: pulumi.Input[Optional[_builtins.str]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetResolverEndpointsResult]:
     """
     This data source provides the list of Resolver Endpoints in Oracle Cloud Infrastructure DNS service.

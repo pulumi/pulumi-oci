@@ -220,14 +220,14 @@ def get_subsetting_analytics(compartment_id: Optional[_builtins.str] = None,
         time_created_greater_than_or_equal_to=pulumi.get(__ret__, 'time_created_greater_than_or_equal_to'),
         time_created_less_than=pulumi.get(__ret__, 'time_created_less_than'))
 def get_subsetting_analytics_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSubsettingAnalyticsFilterArgs', 'GetSubsettingAnalyticsFilterArgsDict', 'outputs.GetSubsettingAnalyticsFilterResult']]]]] = None,
-                                    group_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    subsetting_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    target_database_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    time_created_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    time_created_less_than: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSubsettingAnalyticsFilterArgs', 'GetSubsettingAnalyticsFilterArgsDict', 'outputs.GetSubsettingAnalyticsFilterResult']]]]] = None,
+                                    group_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                    subsetting_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                    target_database_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                    target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                    time_created_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                    time_created_less_than: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubsettingAnalyticsResult]:
     """
     This data source provides the list of Subsetting Analytics in Oracle Cloud Infrastructure Data Safe service.

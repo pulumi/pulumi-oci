@@ -202,14 +202,14 @@ def get_security_assessment_checks(access_level: Optional[_builtins.str] = None,
         key=pulumi.get(__ret__, 'key'),
         security_assessment_id=pulumi.get(__ret__, 'security_assessment_id'),
         suggested_severity=pulumi.get(__ret__, 'suggested_severity'))
-def get_security_assessment_checks_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                          contains_references: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                          contains_severities: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSecurityAssessmentChecksFilterArgs', 'GetSecurityAssessmentChecksFilterArgsDict', 'outputs.GetSecurityAssessmentChecksFilterResult']]]]] = None,
-                                          key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_security_assessment_checks_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
+                                          compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                          contains_references: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                          contains_severities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSecurityAssessmentChecksFilterArgs', 'GetSecurityAssessmentChecksFilterArgsDict', 'outputs.GetSecurityAssessmentChecksFilterResult']]]]] = None,
+                                          key: pulumi.Input[Optional[_builtins.str]] = None,
                                           security_assessment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          suggested_severity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          suggested_severity: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityAssessmentChecksResult]:
     """
     This data source provides the list of Security Assessment Checks in Oracle Cloud Infrastructure Data Safe service.

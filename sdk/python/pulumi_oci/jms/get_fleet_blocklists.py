@@ -149,10 +149,10 @@ def get_fleet_blocklists(filters: Optional[Sequence[Union['GetFleetBlocklistsFil
         items=pulumi.get(__ret__, 'items'),
         managed_instance_id=pulumi.get(__ret__, 'managed_instance_id'),
         operation=pulumi.get(__ret__, 'operation'))
-def get_fleet_blocklists_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFleetBlocklistsFilterArgs', 'GetFleetBlocklistsFilterArgsDict', 'outputs.GetFleetBlocklistsFilterResult']]]]] = None,
+def get_fleet_blocklists_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFleetBlocklistsFilterArgs', 'GetFleetBlocklistsFilterArgsDict', 'outputs.GetFleetBlocklistsFilterResult']]]]] = None,
                                 fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                managed_instance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                operation: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                operation: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetBlocklistsResult]:
     """
     This data source provides the list of Fleet Blocklists in Oracle Cloud Infrastructure Jms service.

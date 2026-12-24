@@ -211,14 +211,14 @@ def get_baselineable_metrics(baselineable_metric_id: Optional[_builtins.str] = N
         name=pulumi.get(__ret__, 'name'),
         resource_group=pulumi.get(__ret__, 'resource_group'),
         resource_type=pulumi.get(__ret__, 'resource_type'))
-def get_baselineable_metrics_output(baselineable_metric_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetBaselineableMetricsFilterArgs', 'GetBaselineableMetricsFilterArgsDict', 'outputs.GetBaselineableMetricsFilterResult']]]]] = None,
-                                    is_out_of_box: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                    metric_namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    resource_group: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    resource_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_baselineable_metrics_output(baselineable_metric_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                    compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetBaselineableMetricsFilterArgs', 'GetBaselineableMetricsFilterArgsDict', 'outputs.GetBaselineableMetricsFilterResult']]]]] = None,
+                                    is_out_of_box: pulumi.Input[Optional[_builtins.bool]] = None,
+                                    metric_namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                                    name: pulumi.Input[Optional[_builtins.str]] = None,
+                                    resource_group: pulumi.Input[Optional[_builtins.str]] = None,
+                                    resource_type: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBaselineableMetricsResult]:
     """
     This data source provides the list of Baselineable Metrics in Oracle Cloud Infrastructure Stack Monitoring service.

@@ -236,14 +236,14 @@ def get_images(compartment_id: Optional[_builtins.str] = None,
         sort_order=pulumi.get(__ret__, 'sort_order'),
         state=pulumi.get(__ret__, 'state'))
 def get_images_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                      display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetImagesFilterArgs', 'GetImagesFilterArgsDict', 'outputs.GetImagesFilterResult']]]]] = None,
-                      operating_system: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      operating_system_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      shape: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      sort_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      sort_order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                      display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetImagesFilterArgs', 'GetImagesFilterArgsDict', 'outputs.GetImagesFilterResult']]]]] = None,
+                      operating_system: pulumi.Input[Optional[_builtins.str]] = None,
+                      operating_system_version: pulumi.Input[Optional[_builtins.str]] = None,
+                      shape: pulumi.Input[Optional[_builtins.str]] = None,
+                      sort_by: pulumi.Input[Optional[_builtins.str]] = None,
+                      sort_order: pulumi.Input[Optional[_builtins.str]] = None,
+                      state: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetImagesResult]:
     """
     This data source provides the list of Images in Oracle Cloud Infrastructure Core service.

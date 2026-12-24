@@ -152,7 +152,7 @@ def get_access_request_audit_log_report(access_request_id: Optional[_builtins.st
         report=pulumi.get(__ret__, 'report'),
         time_of_report_generation=pulumi.get(__ret__, 'time_of_report_generation'))
 def get_access_request_audit_log_report_output(access_request_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                               enable_process_tree: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                               enable_process_tree: pulumi.Input[Optional[_builtins.int]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccessRequestAuditLogReportResult]:
     """
     This data source provides details about a specific Access Request Audit Log Report resource in Oracle Cloud Infrastructure Operator Access Control service.

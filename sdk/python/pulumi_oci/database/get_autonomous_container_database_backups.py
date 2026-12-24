@@ -200,13 +200,13 @@ def get_autonomous_container_database_backups(autonomous_container_database_id: 
         infrastructure_type=pulumi.get(__ret__, 'infrastructure_type'),
         is_remote=pulumi.get(__ret__, 'is_remote'),
         state=pulumi.get(__ret__, 'state'))
-def get_autonomous_container_database_backups_output(autonomous_container_database_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAutonomousContainerDatabaseBackupsFilterArgs', 'GetAutonomousContainerDatabaseBackupsFilterArgsDict', 'outputs.GetAutonomousContainerDatabaseBackupsFilterResult']]]]] = None,
-                                                     infrastructure_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     is_remote: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_autonomous_container_database_backups_output(autonomous_container_database_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAutonomousContainerDatabaseBackupsFilterArgs', 'GetAutonomousContainerDatabaseBackupsFilterArgsDict', 'outputs.GetAutonomousContainerDatabaseBackupsFilterResult']]]]] = None,
+                                                     infrastructure_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     is_remote: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                     state: pulumi.Input[Optional[_builtins.str]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAutonomousContainerDatabaseBackupsResult]:
     """
     This data source provides the list of Autonomous Container Database Backups in Oracle Cloud Infrastructure Database service.

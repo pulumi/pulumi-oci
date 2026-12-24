@@ -157,11 +157,11 @@ def get_managed_instance_snaps(compartment_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         name_contains=pulumi.get(__ret__, 'name_contains'),
         snap_collections=pulumi.get(__ret__, 'snap_collections'))
-def get_managed_instance_snaps_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedInstanceSnapsFilterArgs', 'GetManagedInstanceSnapsFilterArgsDict', 'outputs.GetManagedInstanceSnapsFilterResult']]]]] = None,
+def get_managed_instance_snaps_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedInstanceSnapsFilterArgs', 'GetManagedInstanceSnapsFilterArgsDict', 'outputs.GetManagedInstanceSnapsFilterResult']]]]] = None,
                                       managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      name: pulumi.Input[Optional[_builtins.str]] = None,
+                                      name_contains: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedInstanceSnapsResult]:
     """
     This data source provides the list of Managed Instance Snaps in Oracle Cloud Infrastructure Os Management Hub service.

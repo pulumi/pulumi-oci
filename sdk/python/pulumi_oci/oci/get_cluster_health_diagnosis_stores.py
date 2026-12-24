@@ -163,11 +163,11 @@ def get_cluster_health_diagnosis_stores(compartment_id: Optional[_builtins.str] 
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
-def get_cluster_health_diagnosis_stores_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               diagnosis_store_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetClusterHealthDiagnosisStoresFilterArgs', 'GetClusterHealthDiagnosisStoresFilterArgsDict', 'outputs.GetClusterHealthDiagnosisStoresFilterResult']]]]] = None,
-                                               state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_cluster_health_diagnosis_stores_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                               diagnosis_store_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                               display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetClusterHealthDiagnosisStoresFilterArgs', 'GetClusterHealthDiagnosisStoresFilterArgsDict', 'outputs.GetClusterHealthDiagnosisStoresFilterResult']]]]] = None,
+                                               state: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterHealthDiagnosisStoresResult]:
     """
     This data source provides the list of Diagnosis Stores in Oracle Cloud Infrastructure Cluster Health service.

@@ -132,9 +132,9 @@ def get_compute_global_image_capability_schemas(compartment_id: Optional[_builti
         display_name=pulumi.get(__ret__, 'display_name'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_compute_global_image_capability_schemas_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                       display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetComputeGlobalImageCapabilitySchemasFilterArgs', 'GetComputeGlobalImageCapabilitySchemasFilterArgsDict', 'outputs.GetComputeGlobalImageCapabilitySchemasFilterResult']]]]] = None,
+def get_compute_global_image_capability_schemas_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                       display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetComputeGlobalImageCapabilitySchemasFilterArgs', 'GetComputeGlobalImageCapabilitySchemasFilterArgsDict', 'outputs.GetComputeGlobalImageCapabilitySchemasFilterResult']]]]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputeGlobalImageCapabilitySchemasResult]:
     """
     This data source provides the list of Compute Global Image Capability Schemas in Oracle Cloud Infrastructure Core service.

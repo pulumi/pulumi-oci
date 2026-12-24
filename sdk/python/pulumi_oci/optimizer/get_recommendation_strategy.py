@@ -148,8 +148,8 @@ def get_recommendation_strategy(compartment_id: Optional[_builtins.str] = None,
         recommendation_name=pulumi.get(__ret__, 'recommendation_name'))
 def get_recommendation_strategy_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
-                                       name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       recommendation_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       name: pulumi.Input[Optional[_builtins.str]] = None,
+                                       recommendation_name: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRecommendationStrategyResult]:
     """
     This data source provides details about a specific Recommendation Strategy resource in Oracle Cloud Infrastructure Optimizer service.

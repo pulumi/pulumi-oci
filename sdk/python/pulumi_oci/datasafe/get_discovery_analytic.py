@@ -164,10 +164,10 @@ def get_discovery_analytic(compartment_id: Optional[_builtins.str] = None,
         sensitive_data_model_id=pulumi.get(__ret__, 'sensitive_data_model_id'),
         target_id=pulumi.get(__ret__, 'target_id'))
 def get_discovery_analytic_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                  group_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  sensitive_data_model_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                  group_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                  sensitive_data_model_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  target_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDiscoveryAnalyticResult]:
     """
     This data source provides details about a specific Discovery Analytic resource in Oracle Cloud Infrastructure Data Safe service.

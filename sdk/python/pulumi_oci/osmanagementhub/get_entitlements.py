@@ -151,9 +151,9 @@ def get_entitlements(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         vendor_name=pulumi.get(__ret__, 'vendor_name'))
 def get_entitlements_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            csi: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetEntitlementsFilterArgs', 'GetEntitlementsFilterArgsDict', 'outputs.GetEntitlementsFilterResult']]]]] = None,
-                            vendor_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            csi: pulumi.Input[Optional[_builtins.str]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetEntitlementsFilterArgs', 'GetEntitlementsFilterArgsDict', 'outputs.GetEntitlementsFilterResult']]]]] = None,
+                            vendor_name: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEntitlementsResult]:
     """
     This data source provides the list of Entitlements in Oracle Cloud Infrastructure Os Management Hub service.

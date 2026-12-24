@@ -140,9 +140,9 @@ def get_network_firewall_policy_decryption_rules(decryption_rule_priority_order:
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         network_firewall_policy_id=pulumi.get(__ret__, 'network_firewall_policy_id'))
-def get_network_firewall_policy_decryption_rules_output(decryption_rule_priority_order: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                        display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNetworkFirewallPolicyDecryptionRulesFilterArgs', 'GetNetworkFirewallPolicyDecryptionRulesFilterArgsDict', 'outputs.GetNetworkFirewallPolicyDecryptionRulesFilterResult']]]]] = None,
+def get_network_firewall_policy_decryption_rules_output(decryption_rule_priority_order: pulumi.Input[Optional[_builtins.int]] = None,
+                                                        display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNetworkFirewallPolicyDecryptionRulesFilterArgs', 'GetNetworkFirewallPolicyDecryptionRulesFilterArgsDict', 'outputs.GetNetworkFirewallPolicyDecryptionRulesFilterResult']]]]] = None,
                                                         network_firewall_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkFirewallPolicyDecryptionRulesResult]:
     """

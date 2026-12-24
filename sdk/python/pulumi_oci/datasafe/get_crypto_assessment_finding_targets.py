@@ -233,16 +233,16 @@ def get_crypto_assessment_finding_targets(access_level: Optional[_builtins.str] 
         status=pulumi.get(__ret__, 'status'),
         target_id=pulumi.get(__ret__, 'target_id'),
         target_ids=pulumi.get(__ret__, 'target_ids'))
-def get_crypto_assessment_finding_targets_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 assessment_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_crypto_assessment_finding_targets_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 assessment_type: pulumi.Input[Optional[_builtins.str]] = None,
                                                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCryptoAssessmentFindingTargetsFilterArgs', 'GetCryptoAssessmentFindingTargetsFilterArgsDict', 'outputs.GetCryptoAssessmentFindingTargetsFilterResult']]]]] = None,
-                                                 finding_keys: pulumi.Input[Optional[Sequence[_builtins.str]]] = None,
-                                                 is_quantum_readiness_check: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                 status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 target_ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                                 compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCryptoAssessmentFindingTargetsFilterArgs', 'GetCryptoAssessmentFindingTargetsFilterArgsDict', 'outputs.GetCryptoAssessmentFindingTargetsFilterResult']]]]] = None,
+                                                 finding_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                 is_quantum_readiness_check: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 target_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCryptoAssessmentFindingTargetsResult]:
     """
     This data source provides the list of Crypto Assessment Finding Targets in Oracle Cloud Infrastructure Data Safe service.

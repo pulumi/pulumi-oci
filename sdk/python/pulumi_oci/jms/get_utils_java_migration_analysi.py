@@ -271,7 +271,7 @@ def get_utils_java_migration_analysi(compartment_id: Optional[_builtins.str] = N
         time_finished=pulumi.get(__ret__, 'time_finished'),
         time_started=pulumi.get(__ret__, 'time_started'),
         work_request_id=pulumi.get(__ret__, 'work_request_id'))
-def get_utils_java_migration_analysi_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_utils_java_migration_analysi_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             java_migration_analysis_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUtilsJavaMigrationAnalysiResult]:
     """

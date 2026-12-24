@@ -184,11 +184,11 @@ def get_volume_backups(compartment_id: Optional[_builtins.str] = None,
         volume_backups=pulumi.get(__ret__, 'volume_backups'),
         volume_id=pulumi.get(__ret__, 'volume_id'))
 def get_volume_backups_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetVolumeBackupsFilterArgs', 'GetVolumeBackupsFilterArgsDict', 'outputs.GetVolumeBackupsFilterResult']]]]] = None,
-                              source_volume_backup_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              volume_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetVolumeBackupsFilterArgs', 'GetVolumeBackupsFilterArgsDict', 'outputs.GetVolumeBackupsFilterResult']]]]] = None,
+                              source_volume_backup_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              state: pulumi.Input[Optional[_builtins.str]] = None,
+                              volume_id: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVolumeBackupsResult]:
     """
     This data source provides the list of Volume Backups in Oracle Cloud Infrastructure Core service.

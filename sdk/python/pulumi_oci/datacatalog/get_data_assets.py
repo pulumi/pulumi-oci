@@ -232,14 +232,14 @@ def get_data_assets(catalog_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         type_key=pulumi.get(__ret__, 'type_key'))
 def get_data_assets_output(catalog_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           created_by_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           display_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           external_key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           fields: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDataAssetsFilterArgs', 'GetDataAssetsFilterArgsDict', 'outputs.GetDataAssetsFilterResult']]]]] = None,
-                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           type_key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           created_by_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                           display_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                           external_key: pulumi.Input[Optional[_builtins.str]] = None,
+                           fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDataAssetsFilterArgs', 'GetDataAssetsFilterArgsDict', 'outputs.GetDataAssetsFilterResult']]]]] = None,
+                           state: pulumi.Input[Optional[_builtins.str]] = None,
+                           type_key: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDataAssetsResult]:
     """
     This data source provides the list of Data Assets in Oracle Cloud Infrastructure Data Catalog service.

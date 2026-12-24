@@ -203,12 +203,12 @@ def get_db_system_maintenance_events(db_system_id: Optional[_builtins.str] = Non
         mysql_version_after_maintenance=pulumi.get(__ret__, 'mysql_version_after_maintenance'),
         mysql_version_before_maintenance=pulumi.get(__ret__, 'mysql_version_before_maintenance'))
 def get_db_system_maintenance_events_output(db_system_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDbSystemMaintenanceEventsFilterArgs', 'GetDbSystemMaintenanceEventsFilterArgsDict', 'outputs.GetDbSystemMaintenanceEventsFilterResult']]]]] = None,
-                                            maintenance_action: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            maintenance_status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            maintenance_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            mysql_version_after_maintenance: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            mysql_version_before_maintenance: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDbSystemMaintenanceEventsFilterArgs', 'GetDbSystemMaintenanceEventsFilterArgsDict', 'outputs.GetDbSystemMaintenanceEventsFilterResult']]]]] = None,
+                                            maintenance_action: pulumi.Input[Optional[_builtins.str]] = None,
+                                            maintenance_status: pulumi.Input[Optional[_builtins.str]] = None,
+                                            maintenance_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                            mysql_version_after_maintenance: pulumi.Input[Optional[_builtins.str]] = None,
+                                            mysql_version_before_maintenance: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbSystemMaintenanceEventsResult]:
     """
     This data source provides the list of Db System Maintenance Events in Oracle Cloud Infrastructure MySQL Database service.

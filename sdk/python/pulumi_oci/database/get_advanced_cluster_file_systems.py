@@ -181,11 +181,11 @@ def get_advanced_cluster_file_systems(compartment_id: Optional[_builtins.str] = 
         state=pulumi.get(__ret__, 'state'),
         vm_cluster_id=pulumi.get(__ret__, 'vm_cluster_id'))
 def get_advanced_cluster_file_systems_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAdvancedClusterFileSystemsFilterArgs', 'GetAdvancedClusterFileSystemsFilterArgsDict', 'outputs.GetAdvancedClusterFileSystemsFilterResult']]]]] = None,
-                                             name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             vm_cluster_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAdvancedClusterFileSystemsFilterArgs', 'GetAdvancedClusterFileSystemsFilterArgsDict', 'outputs.GetAdvancedClusterFileSystemsFilterResult']]]]] = None,
+                                             name: pulumi.Input[Optional[_builtins.str]] = None,
+                                             resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                             state: pulumi.Input[Optional[_builtins.str]] = None,
+                                             vm_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAdvancedClusterFileSystemsResult]:
     """
     This data source provides the list of Advanced Cluster File Systems in Oracle Cloud Infrastructure Database service.

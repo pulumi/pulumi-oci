@@ -149,9 +149,9 @@ def get_management_agent_count(compartment_id: Optional[_builtins.str] = None,
         install_type=pulumi.get(__ret__, 'install_type'),
         items=pulumi.get(__ret__, 'items'))
 def get_management_agent_count_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      group_bies: pulumi.Input[Optional[Sequence[_builtins.str]]] = None,
-                                      has_plugins: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                      install_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                      has_plugins: pulumi.Input[Optional[_builtins.bool]] = None,
+                                      install_type: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagementAgentCountResult]:
     """
     This data source provides details about a specific Management Agent Count resource in Oracle Cloud Infrastructure Management Agent service.

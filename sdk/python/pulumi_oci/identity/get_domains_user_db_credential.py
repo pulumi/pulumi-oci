@@ -468,11 +468,11 @@ def get_domains_user_db_credential(attribute_sets: Optional[Sequence[_builtins.s
         urnietfparamsscimschemasoracleidcsextensionself_change_users=pulumi.get(__ret__, 'urnietfparamsscimschemasoracleidcsextensionself_change_users'),
         user_db_credential_id=pulumi.get(__ret__, 'user_db_credential_id'),
         users=pulumi.get(__ret__, 'users'))
-def get_domains_user_db_credential_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                          attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_user_db_credential_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                          attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                          authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                           idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                          resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                           user_db_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsUserDbCredentialResult]:
     """

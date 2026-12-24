@@ -208,14 +208,14 @@ def get_containers(container_name: Optional[_builtins.str] = None,
         tag_query_param=pulumi.get(__ret__, 'tag_query_param'),
         target_workload=pulumi.get(__ret__, 'target_workload'),
         usage_query_param=pulumi.get(__ret__, 'usage_query_param'))
-def get_containers_output(container_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetContainersFilterArgs', 'GetContainersFilterArgsDict', 'outputs.GetContainersFilterResult']]]]] = None,
-                          is_latest: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                          state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          tag_query_param: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          target_workload: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          usage_query_param: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_containers_output(container_name: pulumi.Input[Optional[_builtins.str]] = None,
+                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetContainersFilterArgs', 'GetContainersFilterArgsDict', 'outputs.GetContainersFilterResult']]]]] = None,
+                          is_latest: pulumi.Input[Optional[_builtins.bool]] = None,
+                          state: pulumi.Input[Optional[_builtins.str]] = None,
+                          tag_query_param: pulumi.Input[Optional[_builtins.str]] = None,
+                          target_workload: pulumi.Input[Optional[_builtins.str]] = None,
+                          usage_query_param: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetContainersResult]:
     """
     This data source provides the list of Containers in Oracle Cloud Infrastructure Data Science service.

@@ -158,10 +158,10 @@ def get_management_agent_images(compartment_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'))
 def get_management_agent_images_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagementAgentImagesFilterArgs', 'GetManagementAgentImagesFilterArgsDict', 'outputs.GetManagementAgentImagesFilterResult']]]]] = None,
-                                       install_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagementAgentImagesFilterArgs', 'GetManagementAgentImagesFilterArgsDict', 'outputs.GetManagementAgentImagesFilterResult']]]]] = None,
+                                       install_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                       name: pulumi.Input[Optional[_builtins.str]] = None,
+                                       state: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagementAgentImagesResult]:
     """
     This data source provides the list of Management Agent Images in Oracle Cloud Infrastructure Management Agent service.

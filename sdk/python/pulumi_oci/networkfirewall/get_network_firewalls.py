@@ -187,13 +187,13 @@ def get_network_firewalls(availability_domain: Optional[_builtins.str] = None,
         network_firewall_collections=pulumi.get(__ret__, 'network_firewall_collections'),
         network_firewall_policy_id=pulumi.get(__ret__, 'network_firewall_policy_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_network_firewalls_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_network_firewalls_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNetworkFirewallsFilterArgs', 'GetNetworkFirewallsFilterArgsDict', 'outputs.GetNetworkFirewallsFilterResult']]]]] = None,
-                                 id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 network_firewall_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNetworkFirewallsFilterArgs', 'GetNetworkFirewallsFilterArgsDict', 'outputs.GetNetworkFirewallsFilterResult']]]]] = None,
+                                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 network_firewall_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 state: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkFirewallsResult]:
     """
     This data source provides the list of Network Firewalls in Oracle Cloud Infrastructure Network Firewall service.

@@ -161,9 +161,9 @@ def get_recommendation_strategies(compartment_id: Optional[_builtins.str] = None
         recommendation_strategy_collections=pulumi.get(__ret__, 'recommendation_strategy_collections'))
 def get_recommendation_strategies_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
-                                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRecommendationStrategiesFilterArgs', 'GetRecommendationStrategiesFilterArgsDict', 'outputs.GetRecommendationStrategiesFilterResult']]]]] = None,
-                                         name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         recommendation_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRecommendationStrategiesFilterArgs', 'GetRecommendationStrategiesFilterArgsDict', 'outputs.GetRecommendationStrategiesFilterResult']]]]] = None,
+                                         name: pulumi.Input[Optional[_builtins.str]] = None,
+                                         recommendation_name: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRecommendationStrategiesResult]:
     """
     This data source provides the list of Recommendation Strategies in Oracle Cloud Infrastructure Optimizer service.

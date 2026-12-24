@@ -130,8 +130,8 @@ def get_exadb_vm_cluster_update_history_entries(exadb_vm_cluster_id: Optional[_b
         id=pulumi.get(__ret__, 'id'),
         update_type=pulumi.get(__ret__, 'update_type'))
 def get_exadb_vm_cluster_update_history_entries_output(exadb_vm_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetExadbVmClusterUpdateHistoryEntriesFilterArgs', 'GetExadbVmClusterUpdateHistoryEntriesFilterArgsDict', 'outputs.GetExadbVmClusterUpdateHistoryEntriesFilterResult']]]]] = None,
-                                                       update_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetExadbVmClusterUpdateHistoryEntriesFilterArgs', 'GetExadbVmClusterUpdateHistoryEntriesFilterArgsDict', 'outputs.GetExadbVmClusterUpdateHistoryEntriesFilterResult']]]]] = None,
+                                                       update_type: pulumi.Input[Optional[_builtins.str]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExadbVmClusterUpdateHistoryEntriesResult]:
     """
     This data source provides the list of Exadb Vm Cluster Update History Entries in Oracle Cloud Infrastructure Database service.

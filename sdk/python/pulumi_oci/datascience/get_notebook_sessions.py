@@ -188,12 +188,12 @@ def get_notebook_sessions(compartment_id: Optional[_builtins.str] = None,
         project_id=pulumi.get(__ret__, 'project_id'),
         state=pulumi.get(__ret__, 'state'))
 def get_notebook_sessions_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 created_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNotebookSessionsFilterArgs', 'GetNotebookSessionsFilterArgsDict', 'outputs.GetNotebookSessionsFilterResult']]]]] = None,
-                                 id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 created_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNotebookSessionsFilterArgs', 'GetNotebookSessionsFilterArgsDict', 'outputs.GetNotebookSessionsFilterResult']]]]] = None,
+                                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 state: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNotebookSessionsResult]:
     """
     This data source provides the list of Notebook Sessions in Oracle Cloud Infrastructure Data Science service.

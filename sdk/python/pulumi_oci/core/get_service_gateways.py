@@ -151,9 +151,9 @@ def get_service_gateways(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         vcn_id=pulumi.get(__ret__, 'vcn_id'))
 def get_service_gateways_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetServiceGatewaysFilterArgs', 'GetServiceGatewaysFilterArgsDict', 'outputs.GetServiceGatewaysFilterResult']]]]] = None,
-                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                vcn_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceGatewaysFilterArgs', 'GetServiceGatewaysFilterArgsDict', 'outputs.GetServiceGatewaysFilterResult']]]]] = None,
+                                state: pulumi.Input[Optional[_builtins.str]] = None,
+                                vcn_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceGatewaysResult]:
     """
     This data source provides the list of Service Gateways in Oracle Cloud Infrastructure Core service.

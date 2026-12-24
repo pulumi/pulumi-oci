@@ -157,11 +157,11 @@ def get_managed_instance_group_available_modules(compartment_id: Optional[_built
         managed_instance_group_id=pulumi.get(__ret__, 'managed_instance_group_id'),
         name=pulumi.get(__ret__, 'name'),
         name_contains=pulumi.get(__ret__, 'name_contains'))
-def get_managed_instance_group_available_modules_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedInstanceGroupAvailableModulesFilterArgs', 'GetManagedInstanceGroupAvailableModulesFilterArgsDict', 'outputs.GetManagedInstanceGroupAvailableModulesFilterResult']]]]] = None,
+def get_managed_instance_group_available_modules_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedInstanceGroupAvailableModulesFilterArgs', 'GetManagedInstanceGroupAvailableModulesFilterArgsDict', 'outputs.GetManagedInstanceGroupAvailableModulesFilterResult']]]]] = None,
                                                         managed_instance_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        name_contains: pulumi.Input[Optional[_builtins.str]] = None,
                                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedInstanceGroupAvailableModulesResult]:
     """
     This data source provides the list of Managed Instance Group Available Modules in Oracle Cloud Infrastructure Os Management Hub service.

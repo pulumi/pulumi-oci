@@ -182,7 +182,7 @@ def get_cloud_exadata_infrastructure_un_allocated_resource(cloud_exadata_infrast
         memory_in_gbs=pulumi.get(__ret__, 'memory_in_gbs'),
         ocpus=pulumi.get(__ret__, 'ocpus'))
 def get_cloud_exadata_infrastructure_un_allocated_resource_output(cloud_exadata_infrastructure_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                  db_servers: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                                                  db_servers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudExadataInfrastructureUnAllocatedResourceResult]:
     """
     This data source provides details about a specific Cloud Exadata Infrastructure Un Allocated Resource resource in Oracle Cloud Infrastructure Database service.

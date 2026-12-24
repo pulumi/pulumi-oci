@@ -143,10 +143,10 @@ def get_managed_database_sql_plan_baseline_jobs(filters: Optional[Sequence[Union
         name=pulumi.get(__ret__, 'name'),
         opc_named_credential_id=pulumi.get(__ret__, 'opc_named_credential_id'),
         sql_plan_baseline_job_collections=pulumi.get(__ret__, 'sql_plan_baseline_job_collections'))
-def get_managed_database_sql_plan_baseline_jobs_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedDatabaseSqlPlanBaselineJobsFilterArgs', 'GetManagedDatabaseSqlPlanBaselineJobsFilterArgsDict', 'outputs.GetManagedDatabaseSqlPlanBaselineJobsFilterResult']]]]] = None,
+def get_managed_database_sql_plan_baseline_jobs_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedDatabaseSqlPlanBaselineJobsFilterArgs', 'GetManagedDatabaseSqlPlanBaselineJobsFilterArgsDict', 'outputs.GetManagedDatabaseSqlPlanBaselineJobsFilterResult']]]]] = None,
                                                        managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                       name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                       opc_named_credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                       name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                       opc_named_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabaseSqlPlanBaselineJobsResult]:
     """
     This data source provides the list of Managed Database Sql Plan Baseline Jobs in Oracle Cloud Infrastructure Database Management service.

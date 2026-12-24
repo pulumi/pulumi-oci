@@ -173,11 +173,11 @@ def get_resolvers(compartment_id: Optional[_builtins.str] = None,
         scope=pulumi.get(__ret__, 'scope'),
         state=pulumi.get(__ret__, 'state'))
 def get_resolvers_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetResolversFilterArgs', 'GetResolversFilterArgsDict', 'outputs.GetResolversFilterResult']]]]] = None,
-                         id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetResolversFilterArgs', 'GetResolversFilterArgsDict', 'outputs.GetResolversFilterResult']]]]] = None,
+                         id: pulumi.Input[Optional[_builtins.str]] = None,
                          scope: pulumi.Input[Optional[_builtins.str]] = None,
-                         state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         state: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetResolversResult]:
     """
     This data source provides the list of Resolvers in Oracle Cloud Infrastructure DNS service.

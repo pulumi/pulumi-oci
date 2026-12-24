@@ -212,13 +212,13 @@ def get_delegated_resource_access_requests(compartment_id: Optional[_builtins.st
         time_end=pulumi.get(__ret__, 'time_end'),
         time_start=pulumi.get(__ret__, 'time_start'))
 def get_delegated_resource_access_requests_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  delegation_control_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDelegatedResourceAccessRequestsFilterArgs', 'GetDelegatedResourceAccessRequestsFilterArgsDict', 'outputs.GetDelegatedResourceAccessRequestsFilterResult']]]]] = None,
-                                                  request_status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  time_end: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  time_start: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                  delegation_control_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDelegatedResourceAccessRequestsFilterArgs', 'GetDelegatedResourceAccessRequestsFilterArgsDict', 'outputs.GetDelegatedResourceAccessRequestsFilterResult']]]]] = None,
+                                                  request_status: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  state: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  time_end: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  time_start: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDelegatedResourceAccessRequestsResult]:
     """
     This data source provides the list of Delegated Resource Access Requests in Oracle Cloud Infrastructure Delegate Access Control service.

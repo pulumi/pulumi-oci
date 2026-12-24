@@ -153,11 +153,11 @@ def get_stream_cdn_configs(display_name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'),
         stream_cdn_config_collections=pulumi.get(__ret__, 'stream_cdn_config_collections'))
-def get_stream_cdn_configs_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_stream_cdn_configs_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
                                   distribution_channel_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetStreamCdnConfigsFilterArgs', 'GetStreamCdnConfigsFilterArgsDict', 'outputs.GetStreamCdnConfigsFilterResult']]]]] = None,
-                                  id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetStreamCdnConfigsFilterArgs', 'GetStreamCdnConfigsFilterArgsDict', 'outputs.GetStreamCdnConfigsFilterResult']]]]] = None,
+                                  id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStreamCdnConfigsResult]:
     """
     This data source provides the list of Stream Cdn Configs in Oracle Cloud Infrastructure Media Services service.

@@ -168,10 +168,10 @@ def get_sddcs(compartment_id: Optional[_builtins.str] = None,
         sddc_collections=pulumi.get(__ret__, 'sddc_collections'),
         state=pulumi.get(__ret__, 'state'))
 def get_sddcs_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                     compute_availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSddcsFilterArgs', 'GetSddcsFilterArgsDict', 'outputs.GetSddcsFilterResult']]]]] = None,
-                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     compute_availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSddcsFilterArgs', 'GetSddcsFilterArgsDict', 'outputs.GetSddcsFilterResult']]]]] = None,
+                     state: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSddcsResult]:
     """
     This data source provides the list of Sddcs in Oracle Cloud Infrastructure Oracle Cloud VMware Solution service.

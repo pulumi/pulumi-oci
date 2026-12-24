@@ -147,7 +147,7 @@ def get_trail_file(deployment_id: Optional[_builtins.str] = None,
         time_last_fetched=pulumi.get(__ret__, 'time_last_fetched'),
         trail_file_id=pulumi.get(__ret__, 'trail_file_id'))
 def get_trail_file_output(deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
                           trail_file_id: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTrailFileResult]:
     """

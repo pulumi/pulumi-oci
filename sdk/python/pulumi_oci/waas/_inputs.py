@@ -4792,16 +4792,16 @@ class ProtectionRuleExclusionArgs:
 
 
 class GetAddressListsFilterArgsDict(TypedDict):
-    name: _builtins.str
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetAddressListsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
         if regex is not None:
@@ -4809,48 +4809,48 @@ class GetAddressListsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetCertificatesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The certificate extension name.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetCertificatesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: The certificate extension name.
+        :param pulumi.Input[_builtins.str] name: The certificate extension name.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -4859,46 +4859,46 @@ class GetCertificatesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The certificate extension name.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetCustomProtectionRulesFilterArgsDict(TypedDict):
-    name: _builtins.str
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetCustomProtectionRulesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
         if regex is not None:
@@ -4906,43 +4906,43 @@ class GetCustomProtectionRulesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetEdgeSubnetsFilterArgsDict(TypedDict):
-    name: _builtins.str
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetEdgeSubnetsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
         if regex is not None:
@@ -4950,43 +4950,43 @@ class GetEdgeSubnetsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetHttpRedirectsFilterArgsDict(TypedDict):
-    name: _builtins.str
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    name: pulumi.Input[_builtins.str]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetHttpRedirectsFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
         if regex is not None:
@@ -4994,48 +4994,48 @@ class GetHttpRedirectsFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetProtectionRulesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The name of the protection rule.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetProtectionRulesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: The name of the protection rule.
+        :param pulumi.Input[_builtins.str] name: The name of the protection rule.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -5044,51 +5044,51 @@ class GetProtectionRulesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The name of the protection rule.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 
 class GetWaasPoliciesFilterArgsDict(TypedDict):
-    name: _builtins.str
+    name: pulumi.Input[_builtins.str]
     """
     The unique name of the whitelist.
     """
-    values: Sequence[_builtins.str]
-    regex: NotRequired[_builtins.bool]
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    regex: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
 
 @pulumi.input_type
 class GetWaasPoliciesFilterArgs:
     def __init__(__self__, *,
-                 name: _builtins.str,
-                 values: Sequence[_builtins.str],
-                 regex: Optional[_builtins.bool] = None):
+                 name: pulumi.Input[_builtins.str],
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 regex: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param _builtins.str name: The unique name of the whitelist.
+        :param pulumi.Input[_builtins.str] name: The unique name of the whitelist.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "values", values)
@@ -5097,32 +5097,32 @@ class GetWaasPoliciesFilterArgs:
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> _builtins.str:
+    def name(self) -> pulumi.Input[_builtins.str]:
         """
         The unique name of the whitelist.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: _builtins.str):
+    def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter
-    def values(self) -> Sequence[_builtins.str]:
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         return pulumi.get(self, "values")
 
     @values.setter
-    def values(self, value: Sequence[_builtins.str]):
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "values", value)
 
     @_builtins.property
     @pulumi.getter
-    def regex(self) -> Optional[_builtins.bool]:
+    def regex(self) -> pulumi.Input[Optional[_builtins.bool]]:
         return pulumi.get(self, "regex")
 
     @regex.setter
-    def regex(self, value: Optional[_builtins.bool]):
+    def regex(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "regex", value)
 
 

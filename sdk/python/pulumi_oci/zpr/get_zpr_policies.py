@@ -149,10 +149,10 @@ def get_zpr_policies(compartment_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'),
         zpr_policies=pulumi.get(__ret__, 'zpr_policies'))
-def get_zpr_policies_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetZprPoliciesFilterArgs', 'GetZprPoliciesFilterArgsDict', 'outputs.GetZprPoliciesFilterResult']]]]] = None,
-                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_zpr_policies_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetZprPoliciesFilterArgs', 'GetZprPoliciesFilterArgsDict', 'outputs.GetZprPoliciesFilterResult']]]]] = None,
+                            name: pulumi.Input[Optional[_builtins.str]] = None,
+                            state: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetZprPoliciesResult]:
     """
     This data source provides the list of Zpr Policies in Oracle Cloud Infrastructure Zpr service.

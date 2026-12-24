@@ -147,9 +147,9 @@ def get_preauthrequests(bucket: Optional[_builtins.str] = None,
         object_name_prefix=pulumi.get(__ret__, 'object_name_prefix'),
         preauthenticated_requests=pulumi.get(__ret__, 'preauthenticated_requests'))
 def get_preauthrequests_output(bucket: pulumi.Input[Optional[_builtins.str]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPreauthrequestsFilterArgs', 'GetPreauthrequestsFilterArgsDict', 'outputs.GetPreauthrequestsFilterResult']]]]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPreauthrequestsFilterArgs', 'GetPreauthrequestsFilterArgsDict', 'outputs.GetPreauthrequestsFilterResult']]]]] = None,
                                namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                               object_name_prefix: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               object_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPreauthrequestsResult]:
     """
     This data source provides the list of Preauthenticated Requests in Oracle Cloud Infrastructure Object Storage service.

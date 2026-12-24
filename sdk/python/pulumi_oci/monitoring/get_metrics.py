@@ -219,13 +219,13 @@ def get_metrics(compartment_id: Optional[_builtins.str] = None,
         namespace=pulumi.get(__ret__, 'namespace'),
         resource_group=pulumi.get(__ret__, 'resource_group'))
 def get_metrics_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                       compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                       dimension_filters: pulumi.Input[Optional[Optional[Mapping[str, _builtins.str]]]] = None,
-                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMetricsFilterArgs', 'GetMetricsFilterArgsDict', 'outputs.GetMetricsFilterResult']]]]] = None,
-                       group_bies: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                       name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       resource_group: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                       dimension_filters: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMetricsFilterArgs', 'GetMetricsFilterArgsDict', 'outputs.GetMetricsFilterResult']]]]] = None,
+                       group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                       name: pulumi.Input[Optional[_builtins.str]] = None,
+                       namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                       resource_group: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMetricsResult]:
     """
     This data source provides the list of Metrics in Oracle Cloud Infrastructure Monitoring service.

@@ -166,11 +166,11 @@ def get_agent_tools(agent_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'),
         tool_collections=pulumi.get(__ret__, 'tool_collections'))
-def get_agent_tools_output(agent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAgentToolsFilterArgs', 'GetAgentToolsFilterArgsDict', 'outputs.GetAgentToolsFilterResult']]]]] = None,
-                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_agent_tools_output(agent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAgentToolsFilterArgs', 'GetAgentToolsFilterArgsDict', 'outputs.GetAgentToolsFilterResult']]]]] = None,
+                           state: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentToolsResult]:
     """
     This data source provides the list of Tools in Oracle Cloud Infrastructure Generative Ai Agent service.

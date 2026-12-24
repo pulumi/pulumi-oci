@@ -132,9 +132,9 @@ def get_java_downloads_java_licenses(display_name: Optional[_builtins.str] = Non
         id=pulumi.get(__ret__, 'id'),
         java_license_collections=pulumi.get(__ret__, 'java_license_collections'),
         license_type=pulumi.get(__ret__, 'license_type'))
-def get_java_downloads_java_licenses_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetJavaDownloadsJavaLicensesFilterArgs', 'GetJavaDownloadsJavaLicensesFilterArgsDict', 'outputs.GetJavaDownloadsJavaLicensesFilterResult']]]]] = None,
-                                            license_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_java_downloads_java_licenses_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetJavaDownloadsJavaLicensesFilterArgs', 'GetJavaDownloadsJavaLicensesFilterArgsDict', 'outputs.GetJavaDownloadsJavaLicensesFilterResult']]]]] = None,
+                                            license_type: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetJavaDownloadsJavaLicensesResult]:
     """
     This data source provides the list of Java Licenses in Oracle Cloud Infrastructure Jms Java Downloads service.

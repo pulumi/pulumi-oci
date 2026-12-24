@@ -155,9 +155,9 @@ def get_oda_private_endpoints(compartment_id: Optional[_builtins.str] = None,
         oda_private_endpoint_collections=pulumi.get(__ret__, 'oda_private_endpoint_collections'),
         state=pulumi.get(__ret__, 'state'))
 def get_oda_private_endpoints_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOdaPrivateEndpointsFilterArgs', 'GetOdaPrivateEndpointsFilterArgsDict', 'outputs.GetOdaPrivateEndpointsFilterResult']]]]] = None,
-                                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOdaPrivateEndpointsFilterArgs', 'GetOdaPrivateEndpointsFilterArgsDict', 'outputs.GetOdaPrivateEndpointsFilterResult']]]]] = None,
+                                     state: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOdaPrivateEndpointsResult]:
     """
     This data source provides the list of Oda Private Endpoints in Oracle Cloud Infrastructure Digital Assistant service.

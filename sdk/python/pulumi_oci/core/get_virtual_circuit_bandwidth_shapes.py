@@ -115,7 +115,7 @@ def get_virtual_circuit_bandwidth_shapes(filters: Optional[Sequence[Union['GetVi
         id=pulumi.get(__ret__, 'id'),
         provider_service_id=pulumi.get(__ret__, 'provider_service_id'),
         virtual_circuit_bandwidth_shapes=pulumi.get(__ret__, 'virtual_circuit_bandwidth_shapes'))
-def get_virtual_circuit_bandwidth_shapes_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetVirtualCircuitBandwidthShapesFilterArgs', 'GetVirtualCircuitBandwidthShapesFilterArgsDict', 'outputs.GetVirtualCircuitBandwidthShapesFilterResult']]]]] = None,
+def get_virtual_circuit_bandwidth_shapes_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetVirtualCircuitBandwidthShapesFilterArgs', 'GetVirtualCircuitBandwidthShapesFilterArgsDict', 'outputs.GetVirtualCircuitBandwidthShapesFilterResult']]]]] = None,
                                                 provider_service_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVirtualCircuitBandwidthShapesResult]:
     """

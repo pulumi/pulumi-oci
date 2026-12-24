@@ -128,8 +128,8 @@ def get_services(compartment_id: Optional[_builtins.str] = None,
         services=pulumi.get(__ret__, 'services'),
         subscription_id=pulumi.get(__ret__, 'subscription_id'))
 def get_services_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetServicesFilterArgs', 'GetServicesFilterArgsDict', 'outputs.GetServicesFilterResult']]]]] = None,
-                        subscription_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServicesFilterArgs', 'GetServicesFilterArgsDict', 'outputs.GetServicesFilterResult']]]]] = None,
+                        subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServicesResult]:
     """
     This data source provides the list of Services in Oracle Cloud Infrastructure Limits service.

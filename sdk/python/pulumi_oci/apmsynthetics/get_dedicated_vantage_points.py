@@ -164,10 +164,10 @@ def get_dedicated_vantage_points(apm_domain_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         status=pulumi.get(__ret__, 'status'))
 def get_dedicated_vantage_points_output(apm_domain_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDedicatedVantagePointsFilterArgs', 'GetDedicatedVantagePointsFilterArgsDict', 'outputs.GetDedicatedVantagePointsFilterResult']]]]] = None,
-                                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDedicatedVantagePointsFilterArgs', 'GetDedicatedVantagePointsFilterArgsDict', 'outputs.GetDedicatedVantagePointsFilterResult']]]]] = None,
+                                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                                        status: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDedicatedVantagePointsResult]:
     """
     This data source provides the list of Dedicated Vantage Points in Oracle Cloud Infrastructure APM Availability Monitoring service (aka APM Synthetics Service).

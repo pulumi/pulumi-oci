@@ -217,7 +217,7 @@ def get_compute_image_capability_schema(compute_image_capability_schema_id: Opti
         schema_data=pulumi.get(__ret__, 'schema_data'),
         time_created=pulumi.get(__ret__, 'time_created'))
 def get_compute_image_capability_schema_output(compute_image_capability_schema_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                               is_merge_enabled: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                               is_merge_enabled: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputeImageCapabilitySchemaResult]:
     """
     This data source provides details about a specific Compute Image Capability Schema resource in Oracle Cloud Infrastructure Core service.

@@ -180,12 +180,12 @@ def get_java_releases(family_version: Optional[_builtins.str] = None,
         license_type=pulumi.get(__ret__, 'license_type'),
         release_type=pulumi.get(__ret__, 'release_type'),
         release_version=pulumi.get(__ret__, 'release_version'))
-def get_java_releases_output(family_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetJavaReleasesFilterArgs', 'GetJavaReleasesFilterArgsDict', 'outputs.GetJavaReleasesFilterResult']]]]] = None,
-                             jre_security_status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             license_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             release_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             release_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_java_releases_output(family_version: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetJavaReleasesFilterArgs', 'GetJavaReleasesFilterArgsDict', 'outputs.GetJavaReleasesFilterResult']]]]] = None,
+                             jre_security_status: pulumi.Input[Optional[_builtins.str]] = None,
+                             license_type: pulumi.Input[Optional[_builtins.str]] = None,
+                             release_type: pulumi.Input[Optional[_builtins.str]] = None,
+                             release_version: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetJavaReleasesResult]:
     """
     This data source provides the list of Java Releases in Oracle Cloud Infrastructure Jms service.

@@ -167,10 +167,10 @@ def get_autonomous_database_software_images(compartment_id: Optional[_builtins.s
         image_shape_family=pulumi.get(__ret__, 'image_shape_family'),
         state=pulumi.get(__ret__, 'state'))
 def get_autonomous_database_software_images_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                   display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAutonomousDatabaseSoftwareImagesFilterArgs', 'GetAutonomousDatabaseSoftwareImagesFilterArgsDict', 'outputs.GetAutonomousDatabaseSoftwareImagesFilterResult']]]]] = None,
+                                                   display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAutonomousDatabaseSoftwareImagesFilterArgs', 'GetAutonomousDatabaseSoftwareImagesFilterArgsDict', 'outputs.GetAutonomousDatabaseSoftwareImagesFilterResult']]]]] = None,
                                                    image_shape_family: pulumi.Input[Optional[_builtins.str]] = None,
-                                                   state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                   state: pulumi.Input[Optional[_builtins.str]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAutonomousDatabaseSoftwareImagesResult]:
     """
     This data source provides the list of Autonomous Database Software Images in Oracle Cloud Infrastructure Database service.

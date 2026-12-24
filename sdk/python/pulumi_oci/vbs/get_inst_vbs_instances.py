@@ -154,10 +154,10 @@ def get_inst_vbs_instances(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         vbs_instance_summary_collections=pulumi.get(__ret__, 'vbs_instance_summary_collections'))
 def get_inst_vbs_instances_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInstVbsInstancesFilterArgs', 'GetInstVbsInstancesFilterArgsDict', 'outputs.GetInstVbsInstancesFilterResult']]]]] = None,
-                                  id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInstVbsInstancesFilterArgs', 'GetInstVbsInstancesFilterArgsDict', 'outputs.GetInstVbsInstancesFilterResult']]]]] = None,
+                                  id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstVbsInstancesResult]:
     """
     This data source provides the list of Vbs Instances in Oracle Cloud Infrastructure Vbs Inst service.

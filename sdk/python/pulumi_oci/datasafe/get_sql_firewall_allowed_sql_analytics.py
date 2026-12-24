@@ -183,12 +183,12 @@ def get_sql_firewall_allowed_sql_analytics(access_level: Optional[_builtins.str]
         id=pulumi.get(__ret__, 'id'),
         scim_query=pulumi.get(__ret__, 'scim_query'),
         sql_firewall_allowed_sql_analytics_collections=pulumi.get(__ret__, 'sql_firewall_allowed_sql_analytics_collections'))
-def get_sql_firewall_allowed_sql_analytics_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_sql_firewall_allowed_sql_analytics_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                                   compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSqlFirewallAllowedSqlAnalyticsFilterArgs', 'GetSqlFirewallAllowedSqlAnalyticsFilterArgsDict', 'outputs.GetSqlFirewallAllowedSqlAnalyticsFilterResult']]]]] = None,
-                                                  group_bies: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                  scim_query: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                  compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSqlFirewallAllowedSqlAnalyticsFilterArgs', 'GetSqlFirewallAllowedSqlAnalyticsFilterArgsDict', 'outputs.GetSqlFirewallAllowedSqlAnalyticsFilterResult']]]]] = None,
+                                                  group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                  scim_query: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSqlFirewallAllowedSqlAnalyticsResult]:
     """
     This data source provides the list of Sql Firewall Allowed Sql Analytics in Oracle Cloud Infrastructure Data Safe service.

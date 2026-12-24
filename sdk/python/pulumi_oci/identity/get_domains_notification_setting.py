@@ -416,12 +416,12 @@ def get_domains_notification_setting(attribute_sets: Optional[Sequence[_builtins
         tenancy_ocid=pulumi.get(__ret__, 'tenancy_ocid'),
         test_mode_enabled=pulumi.get(__ret__, 'test_mode_enabled'),
         test_recipients=pulumi.get(__ret__, 'test_recipients'))
-def get_domains_notification_setting_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                            attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_notification_setting_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                            attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                            authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                             idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                                             notification_setting_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsNotificationSettingResult]:
     """
     This data source provides details about a specific Notification Setting resource in Oracle Cloud Infrastructure Identity Domains service.

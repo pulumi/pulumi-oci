@@ -184,12 +184,12 @@ def get_certificates(certificate_id: Optional[_builtins.str] = None,
         issuer_certificate_authority_id=pulumi.get(__ret__, 'issuer_certificate_authority_id'),
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'))
-def get_certificates_output(certificate_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCertificatesFilterArgs', 'GetCertificatesFilterArgsDict', 'outputs.GetCertificatesFilterResult']]]]] = None,
-                            issuer_certificate_authority_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_certificates_output(certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCertificatesFilterArgs', 'GetCertificatesFilterArgsDict', 'outputs.GetCertificatesFilterResult']]]]] = None,
+                            issuer_certificate_authority_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            name: pulumi.Input[Optional[_builtins.str]] = None,
+                            state: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCertificatesResult]:
     """
     This data source provides the list of Certificates in Oracle Cloud Infrastructure Certificates Management service.

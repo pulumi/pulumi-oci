@@ -147,10 +147,10 @@ def get_media_workflow_task_declaration(compartment_id: Optional[_builtins.str] 
         items=pulumi.get(__ret__, 'items'),
         name=pulumi.get(__ret__, 'name'),
         version=pulumi.get(__ret__, 'version'))
-def get_media_workflow_task_declaration_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               is_current: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                               name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               version: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_media_workflow_task_declaration_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                               is_current: pulumi.Input[Optional[_builtins.bool]] = None,
+                                               name: pulumi.Input[Optional[_builtins.str]] = None,
+                                               version: pulumi.Input[Optional[_builtins.int]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMediaWorkflowTaskDeclarationResult]:
     """
     This data source provides details about a specific Media Workflow Task Declaration resource in Oracle Cloud Infrastructure Media Services service.

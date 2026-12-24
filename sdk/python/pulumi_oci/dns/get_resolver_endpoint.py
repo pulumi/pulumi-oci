@@ -355,7 +355,7 @@ def get_resolver_endpoint(resolver_endpoint_name: Optional[_builtins.str] = None
         vnic_id=pulumi.get(__ret__, 'vnic_id'))
 def get_resolver_endpoint_output(resolver_endpoint_name: pulumi.Input[Optional[_builtins.str]] = None,
                                  resolver_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 scope: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 scope: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetResolverEndpointResult]:
     """
     This data source provides details about a specific Resolver Endpoint resource in Oracle Cloud Infrastructure DNS service.

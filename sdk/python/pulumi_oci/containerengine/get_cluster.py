@@ -361,7 +361,7 @@ def get_cluster(cluster_id: Optional[_builtins.str] = None,
         type=pulumi.get(__ret__, 'type'),
         vcn_id=pulumi.get(__ret__, 'vcn_id'))
 def get_cluster_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                       should_include_oidc_config_file: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                       should_include_oidc_config_file: pulumi.Input[Optional[_builtins.bool]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterResult]:
     """
     This data source provides details about a specific Cluster resource in Oracle Cloud Infrastructure Container Engine service.

@@ -146,9 +146,9 @@ def get_remediation_run_application_dependency_recommendations(filters: Optional
         id=pulumi.get(__ret__, 'id'),
         purl=pulumi.get(__ret__, 'purl'),
         remediation_run_id=pulumi.get(__ret__, 'remediation_run_id'))
-def get_remediation_run_application_dependency_recommendations_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRemediationRunApplicationDependencyRecommendationsFilterArgs', 'GetRemediationRunApplicationDependencyRecommendationsFilterArgsDict', 'outputs.GetRemediationRunApplicationDependencyRecommendationsFilterResult']]]]] = None,
-                                                                      gav: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                      purl: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_remediation_run_application_dependency_recommendations_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRemediationRunApplicationDependencyRecommendationsFilterArgs', 'GetRemediationRunApplicationDependencyRecommendationsFilterArgsDict', 'outputs.GetRemediationRunApplicationDependencyRecommendationsFilterResult']]]]] = None,
+                                                                      gav: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                      purl: pulumi.Input[Optional[_builtins.str]] = None,
                                                                       remediation_run_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRemediationRunApplicationDependencyRecommendationsResult]:
     """

@@ -171,11 +171,11 @@ def get_generative_ai_private_endpoints(compartment_id: Optional[_builtins.str] 
         resource_type=pulumi.get(__ret__, 'resource_type'),
         state=pulumi.get(__ret__, 'state'))
 def get_generative_ai_private_endpoints_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                               display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetGenerativeAiPrivateEndpointsFilterArgs', 'GetGenerativeAiPrivateEndpointsFilterArgsDict', 'outputs.GetGenerativeAiPrivateEndpointsFilterResult']]]]] = None,
-                                               id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               resource_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                               display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGenerativeAiPrivateEndpointsFilterArgs', 'GetGenerativeAiPrivateEndpointsFilterArgsDict', 'outputs.GetGenerativeAiPrivateEndpointsFilterResult']]]]] = None,
+                                               id: pulumi.Input[Optional[_builtins.str]] = None,
+                                               resource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                               state: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenerativeAiPrivateEndpointsResult]:
     """
     This data source provides the list of Generative Ai Private Endpoints in Oracle Cloud Infrastructure Generative AI service.

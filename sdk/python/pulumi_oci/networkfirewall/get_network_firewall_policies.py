@@ -154,10 +154,10 @@ def get_network_firewall_policies(compartment_id: Optional[_builtins.str] = None
         network_firewall_policy_summary_collections=pulumi.get(__ret__, 'network_firewall_policy_summary_collections'),
         state=pulumi.get(__ret__, 'state'))
 def get_network_firewall_policies_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNetworkFirewallPoliciesFilterArgs', 'GetNetworkFirewallPoliciesFilterArgsDict', 'outputs.GetNetworkFirewallPoliciesFilterResult']]]]] = None,
-                                         id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNetworkFirewallPoliciesFilterArgs', 'GetNetworkFirewallPoliciesFilterArgsDict', 'outputs.GetNetworkFirewallPoliciesFilterResult']]]]] = None,
+                                         id: pulumi.Input[Optional[_builtins.str]] = None,
+                                         state: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkFirewallPoliciesResult]:
     """
     This data source provides the list of Network Firewall Policies in Oracle Cloud Infrastructure Network Firewall service.

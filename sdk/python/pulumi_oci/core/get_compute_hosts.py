@@ -251,15 +251,15 @@ def get_compute_hosts(availability_domain: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         lifecycle_details=pulumi.get(__ret__, 'lifecycle_details'),
         network_resource_id=pulumi.get(__ret__, 'network_resource_id'))
-def get_compute_hosts_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_compute_hosts_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                              compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             compute_host_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             compute_host_health: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             compute_host_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                             compute_host_lifecycle_state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetComputeHostsFilterArgs', 'GetComputeHostsFilterArgsDict', 'outputs.GetComputeHostsFilterResult']]]]] = None,
-                             network_resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             compute_host_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             compute_host_health: pulumi.Input[Optional[_builtins.str]] = None,
+                             compute_host_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                             compute_host_lifecycle_state: pulumi.Input[Optional[_builtins.str]] = None,
+                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetComputeHostsFilterArgs', 'GetComputeHostsFilterArgsDict', 'outputs.GetComputeHostsFilterResult']]]]] = None,
+                             network_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputeHostsResult]:
     """
     This data source provides the list of Compute Hosts in Oracle Cloud Infrastructure Core service.

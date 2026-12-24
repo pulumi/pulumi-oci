@@ -168,11 +168,11 @@ def get_opensearch_cluster_pipelines(compartment_id: Optional[_builtins.str] = N
         pipeline_component_id=pulumi.get(__ret__, 'pipeline_component_id'),
         state=pulumi.get(__ret__, 'state'))
 def get_opensearch_cluster_pipelines_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOpensearchClusterPipelinesFilterArgs', 'GetOpensearchClusterPipelinesFilterArgsDict', 'outputs.GetOpensearchClusterPipelinesFilterResult']]]]] = None,
-                                            id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            pipeline_component_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOpensearchClusterPipelinesFilterArgs', 'GetOpensearchClusterPipelinesFilterArgsDict', 'outputs.GetOpensearchClusterPipelinesFilterResult']]]]] = None,
+                                            id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            pipeline_component_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            state: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOpensearchClusterPipelinesResult]:
     """
     This data source provides the list of Opensearch Cluster Pipelines in Oracle Cloud Infrastructure Opensearch service.

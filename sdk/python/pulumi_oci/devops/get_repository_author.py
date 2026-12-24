@@ -113,7 +113,7 @@ def get_repository_author(ref_name: Optional[_builtins.str] = None,
         items=pulumi.get(__ret__, 'items'),
         ref_name=pulumi.get(__ret__, 'ref_name'),
         repository_id=pulumi.get(__ret__, 'repository_id'))
-def get_repository_author_output(ref_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_repository_author_output(ref_name: pulumi.Input[Optional[_builtins.str]] = None,
                                  repository_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRepositoryAuthorResult]:
     """

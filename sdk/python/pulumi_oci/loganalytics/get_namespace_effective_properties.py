@@ -213,15 +213,15 @@ def get_namespace_effective_properties(agent_id: Optional[_builtins.str] = None,
         pattern_id=pulumi.get(__ret__, 'pattern_id'),
         pattern_id_long=pulumi.get(__ret__, 'pattern_id_long'),
         source_name=pulumi.get(__ret__, 'source_name'))
-def get_namespace_effective_properties_output(agent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              entity_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNamespaceEffectivePropertiesFilterArgs', 'GetNamespaceEffectivePropertiesFilterArgsDict', 'outputs.GetNamespaceEffectivePropertiesFilterResult']]]]] = None,
-                                              is_include_patterns: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                              name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_namespace_effective_properties_output(agent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              entity_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNamespaceEffectivePropertiesFilterArgs', 'GetNamespaceEffectivePropertiesFilterArgsDict', 'outputs.GetNamespaceEffectivePropertiesFilterResult']]]]] = None,
+                                              is_include_patterns: pulumi.Input[Optional[_builtins.bool]] = None,
+                                              name: pulumi.Input[Optional[_builtins.str]] = None,
                                               namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                                              pattern_id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                              pattern_id_long: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              source_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              pattern_id: pulumi.Input[Optional[_builtins.int]] = None,
+                                              pattern_id_long: pulumi.Input[Optional[_builtins.str]] = None,
+                                              source_name: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNamespaceEffectivePropertiesResult]:
     """
     This data source provides the list of Namespace Effective Properties in Oracle Cloud Infrastructure Log Analytics service.

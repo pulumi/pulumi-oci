@@ -182,12 +182,12 @@ def get_security_policy_deployment_security_policy_entry_states(deployment_statu
         security_policy_entry_state_collections=pulumi.get(__ret__, 'security_policy_entry_state_collections'),
         security_policy_entry_type=pulumi.get(__ret__, 'security_policy_entry_type'),
         target_id=pulumi.get(__ret__, 'target_id'))
-def get_security_policy_deployment_security_policy_entry_states_output(deployment_status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSecurityPolicyDeploymentSecurityPolicyEntryStatesFilterArgs', 'GetSecurityPolicyDeploymentSecurityPolicyEntryStatesFilterArgsDict', 'outputs.GetSecurityPolicyDeploymentSecurityPolicyEntryStatesFilterResult']]]]] = None,
+def get_security_policy_deployment_security_policy_entry_states_output(deployment_status: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSecurityPolicyDeploymentSecurityPolicyEntryStatesFilterArgs', 'GetSecurityPolicyDeploymentSecurityPolicyEntryStatesFilterArgsDict', 'outputs.GetSecurityPolicyDeploymentSecurityPolicyEntryStatesFilterResult']]]]] = None,
                                                                        security_policy_deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                       security_policy_entry_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                       security_policy_entry_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                       target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                                       security_policy_entry_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                       security_policy_entry_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                       target_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityPolicyDeploymentSecurityPolicyEntryStatesResult]:
     """
     This data source provides the list of Security Policy Deployment Security Policy Entry States in Oracle Cloud Infrastructure Data Safe service.

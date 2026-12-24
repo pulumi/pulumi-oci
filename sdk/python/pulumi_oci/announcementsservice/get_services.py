@@ -146,10 +146,10 @@ def get_services(comms_manager_name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         platform_type=pulumi.get(__ret__, 'platform_type'),
         services_collections=pulumi.get(__ret__, 'services_collections'))
-def get_services_output(comms_manager_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_services_output(comms_manager_name: pulumi.Input[Optional[_builtins.str]] = None,
                         compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetServicesFilterArgs', 'GetServicesFilterArgsDict', 'outputs.GetServicesFilterResult']]]]] = None,
-                        platform_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServicesFilterArgs', 'GetServicesFilterArgsDict', 'outputs.GetServicesFilterResult']]]]] = None,
+                        platform_type: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServicesResult]:
     """
     This data source provides the list of Services in Oracle Cloud Infrastructure.

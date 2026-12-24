@@ -272,17 +272,17 @@ def get_security_assessment_template_analytics(access_level: Optional[_builtins.
         template_analytics_collections=pulumi.get(__ret__, 'template_analytics_collections'),
         template_assessment_id=pulumi.get(__ret__, 'template_assessment_id'),
         template_baseline_assessment_id=pulumi.get(__ret__, 'template_baseline_assessment_id'))
-def get_security_assessment_template_analytics_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_security_assessment_template_analytics_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                                       compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                      compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSecurityAssessmentTemplateAnalyticsFilterArgs', 'GetSecurityAssessmentTemplateAnalyticsFilterArgsDict', 'outputs.GetSecurityAssessmentTemplateAnalyticsFilterResult']]]]] = None,
-                                                      is_compared: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                      is_compliant: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                      is_group: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                      target_database_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                      target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                      template_assessment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                      template_baseline_assessment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                      compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSecurityAssessmentTemplateAnalyticsFilterArgs', 'GetSecurityAssessmentTemplateAnalyticsFilterArgsDict', 'outputs.GetSecurityAssessmentTemplateAnalyticsFilterResult']]]]] = None,
+                                                      is_compared: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                      is_compliant: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                      is_group: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                      target_database_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                      target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                      template_assessment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                      template_baseline_assessment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityAssessmentTemplateAnalyticsResult]:
     """
     This data source provides the list of Security Assessment Template Analytics in Oracle Cloud Infrastructure Data Safe service.

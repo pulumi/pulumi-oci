@@ -1533,7 +1533,7 @@ def get_subscribed_service(fields: Optional[Sequence[_builtins.str]] = None,
         type=pulumi.get(__ret__, 'type'),
         updated_by=pulumi.get(__ret__, 'updated_by'),
         used_amount=pulumi.get(__ret__, 'used_amount'))
-def get_subscribed_service_output(fields: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_subscribed_service_output(fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                   subscribed_service_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubscribedServiceResult]:
     """

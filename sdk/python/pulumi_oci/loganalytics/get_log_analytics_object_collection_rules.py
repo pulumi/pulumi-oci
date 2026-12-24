@@ -164,10 +164,10 @@ def get_log_analytics_object_collection_rules(compartment_id: Optional[_builtins
         namespace=pulumi.get(__ret__, 'namespace'),
         state=pulumi.get(__ret__, 'state'))
 def get_log_analytics_object_collection_rules_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetLogAnalyticsObjectCollectionRulesFilterArgs', 'GetLogAnalyticsObjectCollectionRulesFilterArgsDict', 'outputs.GetLogAnalyticsObjectCollectionRulesFilterResult']]]]] = None,
-                                                     name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetLogAnalyticsObjectCollectionRulesFilterArgs', 'GetLogAnalyticsObjectCollectionRulesFilterArgsDict', 'outputs.GetLogAnalyticsObjectCollectionRulesFilterResult']]]]] = None,
+                                                     name: pulumi.Input[Optional[_builtins.str]] = None,
                                                      namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                     state: pulumi.Input[Optional[_builtins.str]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLogAnalyticsObjectCollectionRulesResult]:
     """
     This data source provides the list of Log Analytics Object Collection Rules in Oracle Cloud Infrastructure Log Analytics service.

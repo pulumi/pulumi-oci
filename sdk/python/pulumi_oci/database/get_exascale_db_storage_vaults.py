@@ -242,16 +242,16 @@ def get_exascale_db_storage_vaults(attached_shape_attributes: Optional[_builtins
         state=pulumi.get(__ret__, 'state'),
         vm_cluster_count_greater_than_or_equal_to=pulumi.get(__ret__, 'vm_cluster_count_greater_than_or_equal_to'),
         vm_cluster_count_less_than_or_equal_to=pulumi.get(__ret__, 'vm_cluster_count_less_than_or_equal_to'))
-def get_exascale_db_storage_vaults_output(attached_shape_attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          attached_shape_attributes_not_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          cluster_placement_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_exascale_db_storage_vaults_output(attached_shape_attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                          attached_shape_attributes_not_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                          cluster_placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          exadata_infrastructure_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetExascaleDbStorageVaultsFilterArgs', 'GetExascaleDbStorageVaultsFilterArgsDict', 'outputs.GetExascaleDbStorageVaultsFilterResult']]]]] = None,
-                                          state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          vm_cluster_count_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                          vm_cluster_count_less_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                          exadata_infrastructure_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetExascaleDbStorageVaultsFilterArgs', 'GetExascaleDbStorageVaultsFilterArgsDict', 'outputs.GetExascaleDbStorageVaultsFilterResult']]]]] = None,
+                                          state: pulumi.Input[Optional[_builtins.str]] = None,
+                                          vm_cluster_count_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.int]] = None,
+                                          vm_cluster_count_less_than_or_equal_to: pulumi.Input[Optional[_builtins.int]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExascaleDbStorageVaultsResult]:
     """
     This data source provides the list of Exascale Db Storage Vaults in Oracle Cloud Infrastructure Database service.

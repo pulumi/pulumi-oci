@@ -152,7 +152,7 @@ def get_license_metric(compartment_id: Optional[_builtins.str] = None,
         total_license_included_instance_count=pulumi.get(__ret__, 'total_license_included_instance_count'),
         total_product_license_count=pulumi.get(__ret__, 'total_product_license_count'))
 def get_license_metric_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              is_compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                              is_compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLicenseMetricResult]:
     """
     This data source provides details about a specific License Metric resource in Oracle Cloud Infrastructure License Manager service.

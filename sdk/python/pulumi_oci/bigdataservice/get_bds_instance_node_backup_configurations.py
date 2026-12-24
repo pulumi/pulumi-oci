@@ -150,9 +150,9 @@ def get_bds_instance_node_backup_configurations(bds_instance_id: Optional[_built
         node_backup_configurations=pulumi.get(__ret__, 'node_backup_configurations'),
         state=pulumi.get(__ret__, 'state'))
 def get_bds_instance_node_backup_configurations_output(bds_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                       display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetBdsInstanceNodeBackupConfigurationsFilterArgs', 'GetBdsInstanceNodeBackupConfigurationsFilterArgsDict', 'outputs.GetBdsInstanceNodeBackupConfigurationsFilterResult']]]]] = None,
-                                                       state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                       display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetBdsInstanceNodeBackupConfigurationsFilterArgs', 'GetBdsInstanceNodeBackupConfigurationsFilterArgsDict', 'outputs.GetBdsInstanceNodeBackupConfigurationsFilterResult']]]]] = None,
+                                                       state: pulumi.Input[Optional[_builtins.str]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBdsInstanceNodeBackupConfigurationsResult]:
     """
     This data source provides the list of Bds Instance Node Backup Configurations in Oracle Cloud Infrastructure Big Data Service service.

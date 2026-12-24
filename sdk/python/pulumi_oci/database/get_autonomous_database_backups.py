@@ -245,16 +245,16 @@ def get_autonomous_database_backups(autonomous_database_id: Optional[_builtins.s
         key_store_id=pulumi.get(__ret__, 'key_store_id'),
         state=pulumi.get(__ret__, 'state'),
         type=pulumi.get(__ret__, 'type'))
-def get_autonomous_database_backups_output(autonomous_database_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           backup_destination_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAutonomousDatabaseBackupsFilterArgs', 'GetAutonomousDatabaseBackupsFilterArgsDict', 'outputs.GetAutonomousDatabaseBackupsFilterResult']]]]] = None,
-                                           infrastructure_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           is_pitr_eligible: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                           key_store_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_autonomous_database_backups_output(autonomous_database_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           backup_destination_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAutonomousDatabaseBackupsFilterArgs', 'GetAutonomousDatabaseBackupsFilterArgsDict', 'outputs.GetAutonomousDatabaseBackupsFilterResult']]]]] = None,
+                                           infrastructure_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                           is_pitr_eligible: pulumi.Input[Optional[_builtins.bool]] = None,
+                                           key_store_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           state: pulumi.Input[Optional[_builtins.str]] = None,
+                                           type: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAutonomousDatabaseBackupsResult]:
     """
     This data source provides the list of Autonomous Database Backups in Oracle Cloud Infrastructure Database service.

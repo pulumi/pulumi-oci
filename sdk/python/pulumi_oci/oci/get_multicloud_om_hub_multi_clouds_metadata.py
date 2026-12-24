@@ -120,7 +120,7 @@ def get_multicloud_om_hub_multi_clouds_metadata(compartment_id: Optional[_builti
         limit=pulumi.get(__ret__, 'limit'),
         multi_cloud_metadata_collections=pulumi.get(__ret__, 'multi_cloud_metadata_collections'))
 def get_multicloud_om_hub_multi_clouds_metadata_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                       limit: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                                       limit: pulumi.Input[Optional[_builtins.int]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMulticloudOmHubMultiCloudsMetadataResult]:
     """
     This data source provides details about a specific Om Hub Multi Clouds Metadata resource in Oracle Cloud Infrastructure Multicloud service.

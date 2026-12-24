@@ -181,11 +181,11 @@ def get_fsu_readiness_checks(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         type=pulumi.get(__ret__, 'type'))
 def get_fsu_readiness_checks_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFsuReadinessChecksFilterArgs', 'GetFsuReadinessChecksFilterArgsDict', 'outputs.GetFsuReadinessChecksFilterResult']]]]] = None,
-                                    resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFsuReadinessChecksFilterArgs', 'GetFsuReadinessChecksFilterArgsDict', 'outputs.GetFsuReadinessChecksFilterResult']]]]] = None,
+                                    resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                    state: pulumi.Input[Optional[_builtins.str]] = None,
+                                    type: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFsuReadinessChecksResult]:
     """
     This data source provides the list of Fsu Readiness Checks in Oracle Cloud Infrastructure Fleet Software Update service.

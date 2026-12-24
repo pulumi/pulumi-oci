@@ -150,9 +150,9 @@ def get_catalog_private_endpoints(compartment_id: Optional[_builtins.str] = None
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_catalog_private_endpoints_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCatalogPrivateEndpointsFilterArgs', 'GetCatalogPrivateEndpointsFilterArgsDict', 'outputs.GetCatalogPrivateEndpointsFilterResult']]]]] = None,
-                                         state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCatalogPrivateEndpointsFilterArgs', 'GetCatalogPrivateEndpointsFilterArgsDict', 'outputs.GetCatalogPrivateEndpointsFilterResult']]]]] = None,
+                                         state: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCatalogPrivateEndpointsResult]:
     """
     This data source provides the list of Catalog Private Endpoints in Oracle Cloud Infrastructure Data Catalog service.

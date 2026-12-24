@@ -165,8 +165,8 @@ def get_repository_object(file_path: Optional[_builtins.str] = None,
         sha=pulumi.get(__ret__, 'sha'),
         size_in_bytes=pulumi.get(__ret__, 'size_in_bytes'),
         type=pulumi.get(__ret__, 'type'))
-def get_repository_object_output(file_path: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 ref_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_repository_object_output(file_path: pulumi.Input[Optional[_builtins.str]] = None,
+                                 ref_name: pulumi.Input[Optional[_builtins.str]] = None,
                                  repository_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRepositoryObjectResult]:
     """

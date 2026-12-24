@@ -137,8 +137,8 @@ def get_schedules(compartment_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         schedule_collections=pulumi.get(__ret__, 'schedule_collections'))
 def get_schedules_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSchedulesFilterArgs', 'GetSchedulesFilterArgsDict', 'outputs.GetSchedulesFilterResult']]]]] = None,
-                         name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSchedulesFilterArgs', 'GetSchedulesFilterArgsDict', 'outputs.GetSchedulesFilterResult']]]]] = None,
+                         name: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSchedulesResult]:
     """
     This data source provides the list of Schedules in Oracle Cloud Infrastructure Metering Computation service.

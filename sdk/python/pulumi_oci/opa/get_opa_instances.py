@@ -153,11 +153,11 @@ def get_opa_instances(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         opa_instance_collections=pulumi.get(__ret__, 'opa_instance_collections'),
         state=pulumi.get(__ret__, 'state'))
-def get_opa_instances_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOpaInstancesFilterArgs', 'GetOpaInstancesFilterArgsDict', 'outputs.GetOpaInstancesFilterResult']]]]] = None,
-                             id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_opa_instances_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOpaInstancesFilterArgs', 'GetOpaInstancesFilterArgsDict', 'outputs.GetOpaInstancesFilterResult']]]]] = None,
+                             id: pulumi.Input[Optional[_builtins.str]] = None,
+                             state: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOpaInstancesResult]:
     """
     This data source provides the list of Opa Instances in Oracle Cloud Infrastructure Opa service.

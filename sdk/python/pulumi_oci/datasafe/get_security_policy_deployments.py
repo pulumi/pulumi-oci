@@ -255,16 +255,16 @@ def get_security_policy_deployments(access_level: Optional[_builtins.str] = None
         state=pulumi.get(__ret__, 'state'),
         target_id=pulumi.get(__ret__, 'target_id'),
         target_type=pulumi.get(__ret__, 'target_type'))
-def get_security_policy_deployments_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_security_policy_deployments_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                            compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                           display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSecurityPolicyDeploymentsFilterArgs', 'GetSecurityPolicyDeploymentsFilterArgsDict', 'outputs.GetSecurityPolicyDeploymentsFilterResult']]]]] = None,
-                                           security_policy_deployment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           security_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           target_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                           display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSecurityPolicyDeploymentsFilterArgs', 'GetSecurityPolicyDeploymentsFilterArgsDict', 'outputs.GetSecurityPolicyDeploymentsFilterResult']]]]] = None,
+                                           security_policy_deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           state: pulumi.Input[Optional[_builtins.str]] = None,
+                                           target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           target_type: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityPolicyDeploymentsResult]:
     """
     This data source provides the list of Security Policy Deployments in Oracle Cloud Infrastructure Data Safe service.

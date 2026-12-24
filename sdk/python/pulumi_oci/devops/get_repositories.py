@@ -180,12 +180,12 @@ def get_repositories(compartment_id: Optional[_builtins.str] = None,
         repository_collections=pulumi.get(__ret__, 'repository_collections'),
         repository_id=pulumi.get(__ret__, 'repository_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_repositories_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRepositoriesFilterArgs', 'GetRepositoriesFilterArgsDict', 'outputs.GetRepositoriesFilterResult']]]]] = None,
-                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            repository_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_repositories_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRepositoriesFilterArgs', 'GetRepositoriesFilterArgsDict', 'outputs.GetRepositoriesFilterResult']]]]] = None,
+                            name: pulumi.Input[Optional[_builtins.str]] = None,
+                            project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            repository_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            state: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRepositoriesResult]:
     """
     This data source provides the list of Repositories in Oracle Cloud Infrastructure Devops service.

@@ -166,11 +166,11 @@ def get_console_histories(availability_domain: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         instance_id=pulumi.get(__ret__, 'instance_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_console_histories_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_console_histories_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetConsoleHistoriesFilterArgs', 'GetConsoleHistoriesFilterArgsDict', 'outputs.GetConsoleHistoriesFilterResult']]]]] = None,
-                                 instance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetConsoleHistoriesFilterArgs', 'GetConsoleHistoriesFilterArgsDict', 'outputs.GetConsoleHistoriesFilterResult']]]]] = None,
+                                 instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 state: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConsoleHistoriesResult]:
     """
     This data source provides the list of Console Histories in Oracle Cloud Infrastructure Core service.

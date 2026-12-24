@@ -197,13 +197,13 @@ def get_fsu_cycles(collection_type: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'),
         target_version=pulumi.get(__ret__, 'target_version'))
-def get_fsu_cycles_output(collection_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_fsu_cycles_output(collection_type: pulumi.Input[Optional[_builtins.str]] = None,
                           compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFsuCyclesFilterArgs', 'GetFsuCyclesFilterArgsDict', 'outputs.GetFsuCyclesFilterResult']]]]] = None,
-                          fsu_collection_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          target_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFsuCyclesFilterArgs', 'GetFsuCyclesFilterArgsDict', 'outputs.GetFsuCyclesFilterResult']]]]] = None,
+                          fsu_collection_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          state: pulumi.Input[Optional[_builtins.str]] = None,
+                          target_version: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFsuCyclesResult]:
     """
     This data source provides the list of Fsu Cycles in Oracle Cloud Infrastructure Fleet Software Update service.

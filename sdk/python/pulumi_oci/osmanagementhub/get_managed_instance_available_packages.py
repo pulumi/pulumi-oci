@@ -157,10 +157,10 @@ def get_managed_instance_available_packages(compartment_id: Optional[_builtins.s
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         managed_instance_id=pulumi.get(__ret__, 'managed_instance_id'))
-def get_managed_instance_available_packages_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   display_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   display_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedInstanceAvailablePackagesFilterArgs', 'GetManagedInstanceAvailablePackagesFilterArgsDict', 'outputs.GetManagedInstanceAvailablePackagesFilterResult']]]]] = None,
+def get_managed_instance_available_packages_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   display_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   display_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedInstanceAvailablePackagesFilterArgs', 'GetManagedInstanceAvailablePackagesFilterArgsDict', 'outputs.GetManagedInstanceAvailablePackagesFilterResult']]]]] = None,
                                                    managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedInstanceAvailablePackagesResult]:
     """

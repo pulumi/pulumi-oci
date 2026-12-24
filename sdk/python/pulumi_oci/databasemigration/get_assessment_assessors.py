@@ -150,9 +150,9 @@ def get_assessment_assessors(assessment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_assessment_assessors_output(assessment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAssessmentAssessorsFilterArgs', 'GetAssessmentAssessorsFilterArgsDict', 'outputs.GetAssessmentAssessorsFilterResult']]]]] = None,
-                                    state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAssessmentAssessorsFilterArgs', 'GetAssessmentAssessorsFilterArgsDict', 'outputs.GetAssessmentAssessorsFilterResult']]]]] = None,
+                                    state: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAssessmentAssessorsResult]:
     """
     This data source provides the list of Assessment Assessors in Oracle Cloud Infrastructure Database Migration service.

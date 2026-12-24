@@ -336,10 +336,10 @@ def get_domains_my_support_account(authorization: Optional[_builtins.str] = None
         token=pulumi.get(__ret__, 'token'),
         user_id=pulumi.get(__ret__, 'user_id'),
         users=pulumi.get(__ret__, 'users'))
-def get_domains_my_support_account_output(authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_my_support_account_output(authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                           idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                                           my_support_account_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsMySupportAccountResult]:
     """
     This data source provides details about a specific My Support Account resource in Oracle Cloud Infrastructure Identity Domains service.

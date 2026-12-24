@@ -144,10 +144,10 @@ def get_dedicated_vm_host_instance_shapes(availability_domain: Optional[_builtin
         dedicated_vm_host_shape=pulumi.get(__ret__, 'dedicated_vm_host_shape'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_dedicated_vm_host_instance_shapes_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_dedicated_vm_host_instance_shapes_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                                                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 dedicated_vm_host_shape: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDedicatedVmHostInstanceShapesFilterArgs', 'GetDedicatedVmHostInstanceShapesFilterArgsDict', 'outputs.GetDedicatedVmHostInstanceShapesFilterResult']]]]] = None,
+                                                 dedicated_vm_host_shape: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDedicatedVmHostInstanceShapesFilterArgs', 'GetDedicatedVmHostInstanceShapesFilterArgsDict', 'outputs.GetDedicatedVmHostInstanceShapesFilterResult']]]]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDedicatedVmHostInstanceShapesResult]:
     """
     This data source provides the list of Dedicated Vm Host Instance Shapes in Oracle Cloud Infrastructure Core service.

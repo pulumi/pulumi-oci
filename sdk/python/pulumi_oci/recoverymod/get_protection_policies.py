@@ -194,13 +194,13 @@ def get_protection_policies(compartment_id: Optional[_builtins.str] = None,
         protection_policy_collections=pulumi.get(__ret__, 'protection_policy_collections'),
         protection_policy_id=pulumi.get(__ret__, 'protection_policy_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_protection_policies_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetProtectionPoliciesFilterArgs', 'GetProtectionPoliciesFilterArgsDict', 'outputs.GetProtectionPoliciesFilterResult']]]]] = None,
-                                   must_enforce_cloud_locality: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                   owner: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   protection_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_protection_policies_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetProtectionPoliciesFilterArgs', 'GetProtectionPoliciesFilterArgsDict', 'outputs.GetProtectionPoliciesFilterResult']]]]] = None,
+                                   must_enforce_cloud_locality: pulumi.Input[Optional[_builtins.bool]] = None,
+                                   owner: pulumi.Input[Optional[_builtins.str]] = None,
+                                   protection_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   state: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProtectionPoliciesResult]:
     """
     This data source provides the list of Protection Policies in Oracle Cloud Infrastructure Recovery service.

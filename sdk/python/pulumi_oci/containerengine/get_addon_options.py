@@ -140,10 +140,10 @@ def get_addon_options(addon_name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         kubernetes_version=pulumi.get(__ret__, 'kubernetes_version'),
         should_show_all_versions=pulumi.get(__ret__, 'should_show_all_versions'))
-def get_addon_options_output(addon_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAddonOptionsFilterArgs', 'GetAddonOptionsFilterArgsDict', 'outputs.GetAddonOptionsFilterResult']]]]] = None,
+def get_addon_options_output(addon_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAddonOptionsFilterArgs', 'GetAddonOptionsFilterArgsDict', 'outputs.GetAddonOptionsFilterResult']]]]] = None,
                              kubernetes_version: pulumi.Input[Optional[_builtins.str]] = None,
-                             should_show_all_versions: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                             should_show_all_versions: pulumi.Input[Optional[_builtins.bool]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAddonOptionsResult]:
     """
     This data source provides the list of Addon Options in Oracle Cloud Infrastructure Container Engine service.

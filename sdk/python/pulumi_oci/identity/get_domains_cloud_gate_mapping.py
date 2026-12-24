@@ -442,12 +442,12 @@ def get_domains_cloud_gate_mapping(attribute_sets: Optional[Sequence[_builtins.s
         tags=pulumi.get(__ret__, 'tags'),
         tenancy_ocid=pulumi.get(__ret__, 'tenancy_ocid'),
         upstream_server_groups=pulumi.get(__ret__, 'upstream_server_groups'))
-def get_domains_cloud_gate_mapping_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                          attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_cloud_gate_mapping_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                          attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                          authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                           cloud_gate_mapping_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                          resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsCloudGateMappingResult]:
     """
     This data source provides details about a specific Cloud Gate Mapping resource in Oracle Cloud Infrastructure Identity Domains service.

@@ -221,14 +221,14 @@ def get_security_policies(access_level: Optional[_builtins.str] = None,
         security_policy_id=pulumi.get(__ret__, 'security_policy_id'),
         security_policy_type=pulumi.get(__ret__, 'security_policy_type'),
         state=pulumi.get(__ret__, 'state'))
-def get_security_policies_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_security_policies_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSecurityPoliciesFilterArgs', 'GetSecurityPoliciesFilterArgsDict', 'outputs.GetSecurityPoliciesFilterResult']]]]] = None,
-                                 security_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 security_policy_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSecurityPoliciesFilterArgs', 'GetSecurityPoliciesFilterArgsDict', 'outputs.GetSecurityPoliciesFilterResult']]]]] = None,
+                                 security_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 security_policy_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                 state: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityPoliciesResult]:
     """
     This data source provides the list of Security Policies in Oracle Cloud Infrastructure Data Safe service.

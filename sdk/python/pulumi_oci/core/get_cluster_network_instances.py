@@ -148,8 +148,8 @@ def get_cluster_network_instances(cluster_network_id: Optional[_builtins.str] = 
         instances=pulumi.get(__ret__, 'instances'))
 def get_cluster_network_instances_output(cluster_network_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetClusterNetworkInstancesFilterArgs', 'GetClusterNetworkInstancesFilterArgsDict', 'outputs.GetClusterNetworkInstancesFilterResult']]]]] = None,
+                                         display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetClusterNetworkInstancesFilterArgs', 'GetClusterNetworkInstancesFilterArgsDict', 'outputs.GetClusterNetworkInstancesFilterResult']]]]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterNetworkInstancesResult]:
     """
     This data source provides the list of Cluster Network Instances in Oracle Cloud Infrastructure Core service.

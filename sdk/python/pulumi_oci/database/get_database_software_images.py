@@ -215,13 +215,13 @@ def get_database_software_images(compartment_id: Optional[_builtins.str] = None,
         is_upgrade_supported=pulumi.get(__ret__, 'is_upgrade_supported'),
         state=pulumi.get(__ret__, 'state'))
 def get_database_software_images_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        db_system_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDatabaseSoftwareImagesFilterArgs', 'GetDatabaseSoftwareImagesFilterArgsDict', 'outputs.GetDatabaseSoftwareImagesFilterResult']]]]] = None,
-                                        image_shape_family: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        image_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        is_upgrade_supported: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                        state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        db_system_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                        display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDatabaseSoftwareImagesFilterArgs', 'GetDatabaseSoftwareImagesFilterArgsDict', 'outputs.GetDatabaseSoftwareImagesFilterResult']]]]] = None,
+                                        image_shape_family: pulumi.Input[Optional[_builtins.str]] = None,
+                                        image_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                        is_upgrade_supported: pulumi.Input[Optional[_builtins.bool]] = None,
+                                        state: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabaseSoftwareImagesResult]:
     """
     This data source provides the list of Database Software Images in Oracle Cloud Infrastructure Database service.

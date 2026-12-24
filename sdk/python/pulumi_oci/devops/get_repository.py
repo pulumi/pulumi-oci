@@ -399,7 +399,7 @@ def get_repository(fields: Optional[Sequence[_builtins.str]] = None,
         time_created=pulumi.get(__ret__, 'time_created'),
         time_updated=pulumi.get(__ret__, 'time_updated'),
         trigger_build_events=pulumi.get(__ret__, 'trigger_build_events'))
-def get_repository_output(fields: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_repository_output(fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                           repository_id: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRepositoryResult]:
     """

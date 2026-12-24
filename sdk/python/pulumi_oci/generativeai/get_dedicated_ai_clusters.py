@@ -170,12 +170,12 @@ def get_dedicated_ai_clusters(capacity_reservation_id: Optional[_builtins.str] =
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
-def get_dedicated_ai_clusters_output(capacity_reservation_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_dedicated_ai_clusters_output(capacity_reservation_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDedicatedAiClustersFilterArgs', 'GetDedicatedAiClustersFilterArgsDict', 'outputs.GetDedicatedAiClustersFilterResult']]]]] = None,
-                                     id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDedicatedAiClustersFilterArgs', 'GetDedicatedAiClustersFilterArgsDict', 'outputs.GetDedicatedAiClustersFilterResult']]]]] = None,
+                                     id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     state: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDedicatedAiClustersResult]:
     """
     This data source provides the list of Dedicated Ai Clusters in Oracle Cloud Infrastructure Generative AI service.

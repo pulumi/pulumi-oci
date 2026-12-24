@@ -168,10 +168,10 @@ def get_nat_gateways(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         vcn_id=pulumi.get(__ret__, 'vcn_id'))
 def get_nat_gateways_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNatGatewaysFilterArgs', 'GetNatGatewaysFilterArgsDict', 'outputs.GetNatGatewaysFilterResult']]]]] = None,
-                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            vcn_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNatGatewaysFilterArgs', 'GetNatGatewaysFilterArgsDict', 'outputs.GetNatGatewaysFilterResult']]]]] = None,
+                            state: pulumi.Input[Optional[_builtins.str]] = None,
+                            vcn_id: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNatGatewaysResult]:
     """
     This data source provides the list of Nat Gateways in Oracle Cloud Infrastructure Core service.

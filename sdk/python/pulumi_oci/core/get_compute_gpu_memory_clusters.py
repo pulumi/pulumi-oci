@@ -194,13 +194,13 @@ def get_compute_gpu_memory_clusters(availability_domain: Optional[_builtins.str]
         display_name=pulumi.get(__ret__, 'display_name'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_compute_gpu_memory_clusters_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_compute_gpu_memory_clusters_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                                            compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           compute_cluster_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           compute_gpu_memory_cluster_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           compute_gpu_memory_fabric_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetComputeGpuMemoryClustersFilterArgs', 'GetComputeGpuMemoryClustersFilterArgsDict', 'outputs.GetComputeGpuMemoryClustersFilterResult']]]]] = None,
+                                           compute_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           compute_gpu_memory_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           compute_gpu_memory_fabric_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetComputeGpuMemoryClustersFilterArgs', 'GetComputeGpuMemoryClustersFilterArgsDict', 'outputs.GetComputeGpuMemoryClustersFilterResult']]]]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputeGpuMemoryClustersResult]:
     """
     This data source provides the list of Compute Gpu Memory Clusters in Oracle Cloud Infrastructure Core service.

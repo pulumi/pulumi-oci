@@ -150,9 +150,9 @@ def get_tables(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         table_collections=pulumi.get(__ret__, 'table_collections'))
 def get_tables_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetTablesFilterArgs', 'GetTablesFilterArgsDict', 'outputs.GetTablesFilterResult']]]]] = None,
-                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetTablesFilterArgs', 'GetTablesFilterArgsDict', 'outputs.GetTablesFilterResult']]]]] = None,
+                      name: pulumi.Input[Optional[_builtins.str]] = None,
+                      state: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTablesResult]:
     """
     This data source provides the list of Tables in Oracle Cloud Infrastructure NoSQL Database service.

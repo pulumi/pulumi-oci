@@ -210,14 +210,14 @@ def get_distributed_database_distributed_autonomous_databases(compartment_id: Op
         private_endpoint_id=pulumi.get(__ret__, 'private_endpoint_id'),
         state=pulumi.get(__ret__, 'state'))
 def get_distributed_database_distributed_autonomous_databases_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                     compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                                     db_deployment_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDistributedDatabaseDistributedAutonomousDatabasesFilterArgs', 'GetDistributedDatabaseDistributedAutonomousDatabasesFilterArgsDict', 'outputs.GetDistributedDatabaseDistributedAutonomousDatabasesFilterResult']]]]] = None,
-                                                                     is_auto_resource_management_enabled: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                                     metadata: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                     private_endpoint_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                                     compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                                     db_deployment_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDistributedDatabaseDistributedAutonomousDatabasesFilterArgs', 'GetDistributedDatabaseDistributedAutonomousDatabasesFilterArgsDict', 'outputs.GetDistributedDatabaseDistributedAutonomousDatabasesFilterResult']]]]] = None,
+                                                                     is_auto_resource_management_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                                     metadata: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                     private_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                     state: pulumi.Input[Optional[_builtins.str]] = None,
                                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDistributedDatabaseDistributedAutonomousDatabasesResult]:
     """
     This data source provides the list of Distributed Autonomous Databases in Oracle Cloud Infrastructure Distributed Database service.

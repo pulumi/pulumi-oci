@@ -115,7 +115,7 @@ def get_license_records(filters: Optional[Sequence[Union['GetLicenseRecordsFilte
         id=pulumi.get(__ret__, 'id'),
         license_record_collections=pulumi.get(__ret__, 'license_record_collections'),
         product_license_id=pulumi.get(__ret__, 'product_license_id'))
-def get_license_records_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetLicenseRecordsFilterArgs', 'GetLicenseRecordsFilterArgsDict', 'outputs.GetLicenseRecordsFilterResult']]]]] = None,
+def get_license_records_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetLicenseRecordsFilterArgs', 'GetLicenseRecordsFilterArgsDict', 'outputs.GetLicenseRecordsFilterResult']]]]] = None,
                                product_license_id: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLicenseRecordsResult]:
     """

@@ -180,12 +180,12 @@ def get_occ_availability_catalog_occ_availabilities(date_expected_capacity_hando
         resource_name=pulumi.get(__ret__, 'resource_name'),
         resource_type=pulumi.get(__ret__, 'resource_type'),
         workload_type=pulumi.get(__ret__, 'workload_type'))
-def get_occ_availability_catalog_occ_availabilities_output(date_expected_capacity_handover: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOccAvailabilityCatalogOccAvailabilitiesFilterArgs', 'GetOccAvailabilityCatalogOccAvailabilitiesFilterArgsDict', 'outputs.GetOccAvailabilityCatalogOccAvailabilitiesFilterResult']]]]] = None,
+def get_occ_availability_catalog_occ_availabilities_output(date_expected_capacity_handover: pulumi.Input[Optional[_builtins.str]] = None,
+                                                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOccAvailabilityCatalogOccAvailabilitiesFilterArgs', 'GetOccAvailabilityCatalogOccAvailabilitiesFilterArgsDict', 'outputs.GetOccAvailabilityCatalogOccAvailabilitiesFilterResult']]]]] = None,
                                                            occ_availability_catalog_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                           resource_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                           resource_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                           workload_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                           resource_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                           resource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                                           workload_type: pulumi.Input[Optional[_builtins.str]] = None,
                                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOccAvailabilityCatalogOccAvailabilitiesResult]:
     """
     This data source provides the list of Occ Availability Catalog Occ Availabilities in Oracle Cloud Infrastructure Capacity Management service.

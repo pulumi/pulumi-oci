@@ -197,13 +197,13 @@ def get_cloud_autonomous_vm_clusters(availability_domain: Optional[_builtins.str
         id=pulumi.get(__ret__, 'id'),
         kms_type=pulumi.get(__ret__, 'kms_type'),
         state=pulumi.get(__ret__, 'state'))
-def get_cloud_autonomous_vm_clusters_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            cloud_exadata_infrastructure_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_cloud_autonomous_vm_clusters_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                                            cloud_exadata_infrastructure_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCloudAutonomousVmClustersFilterArgs', 'GetCloudAutonomousVmClustersFilterArgsDict', 'outputs.GetCloudAutonomousVmClustersFilterResult']]]]] = None,
-                                            kms_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCloudAutonomousVmClustersFilterArgs', 'GetCloudAutonomousVmClustersFilterArgsDict', 'outputs.GetCloudAutonomousVmClustersFilterResult']]]]] = None,
+                                            kms_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                            state: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudAutonomousVmClustersResult]:
     """
     This data source provides the list of Cloud Autonomous Vm Clusters in Oracle Cloud Infrastructure Database service.

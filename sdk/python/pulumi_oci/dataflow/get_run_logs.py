@@ -112,7 +112,7 @@ def get_run_logs(filters: Optional[Sequence[Union['GetRunLogsFilterArgs', 'GetRu
         id=pulumi.get(__ret__, 'id'),
         run_id=pulumi.get(__ret__, 'run_id'),
         run_logs=pulumi.get(__ret__, 'run_logs'))
-def get_run_logs_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRunLogsFilterArgs', 'GetRunLogsFilterArgsDict', 'outputs.GetRunLogsFilterResult']]]]] = None,
+def get_run_logs_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRunLogsFilterArgs', 'GetRunLogsFilterArgsDict', 'outputs.GetRunLogsFilterResult']]]]] = None,
                         run_id: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRunLogsResult]:
     """

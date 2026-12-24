@@ -141,9 +141,9 @@ def get_cluster_kube_config(cluster_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         token_version=pulumi.get(__ret__, 'token_version'))
 def get_cluster_kube_config_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   endpoint: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   expiration: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                   token_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   endpoint: pulumi.Input[Optional[_builtins.str]] = None,
+                                   expiration: pulumi.Input[Optional[_builtins.int]] = None,
+                                   token_version: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterKubeConfigResult]:
     """
     This data source provides details about a specific Cluster Kube Config resource in Oracle Cloud Infrastructure Container Engine service.

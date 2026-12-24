@@ -150,9 +150,9 @@ def get_db_node_console_histories(db_node_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_db_node_console_histories_output(db_node_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDbNodeConsoleHistoriesFilterArgs', 'GetDbNodeConsoleHistoriesFilterArgsDict', 'outputs.GetDbNodeConsoleHistoriesFilterResult']]]]] = None,
-                                         state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDbNodeConsoleHistoriesFilterArgs', 'GetDbNodeConsoleHistoriesFilterArgsDict', 'outputs.GetDbNodeConsoleHistoriesFilterResult']]]]] = None,
+                                         state: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbNodeConsoleHistoriesResult]:
     """
     This data source provides the list of Db Node Console Histories in Oracle Cloud Infrastructure Database service.

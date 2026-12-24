@@ -163,11 +163,11 @@ def get_masking_policy_masking_objects(filters: Optional[Sequence[Union['GetMask
         object_types=pulumi.get(__ret__, 'object_types'),
         objects=pulumi.get(__ret__, 'objects'),
         schema_names=pulumi.get(__ret__, 'schema_names'))
-def get_masking_policy_masking_objects_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMaskingPolicyMaskingObjectsFilterArgs', 'GetMaskingPolicyMaskingObjectsFilterArgsDict', 'outputs.GetMaskingPolicyMaskingObjectsFilterResult']]]]] = None,
+def get_masking_policy_masking_objects_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMaskingPolicyMaskingObjectsFilterArgs', 'GetMaskingPolicyMaskingObjectsFilterArgsDict', 'outputs.GetMaskingPolicyMaskingObjectsFilterResult']]]]] = None,
                                               masking_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              object_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                              objects: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                              schema_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                              object_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                              objects: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                              schema_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMaskingPolicyMaskingObjectsResult]:
     """
     This data source provides the list of Masking Policy Masking Objects in Oracle Cloud Infrastructure Data Safe service.

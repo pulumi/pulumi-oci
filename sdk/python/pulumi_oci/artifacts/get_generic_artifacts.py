@@ -221,15 +221,15 @@ def get_generic_artifacts(artifact_path: Optional[_builtins.str] = None,
         sha256=pulumi.get(__ret__, 'sha256'),
         state=pulumi.get(__ret__, 'state'),
         version=pulumi.get(__ret__, 'version'))
-def get_generic_artifacts_output(artifact_path: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_generic_artifacts_output(artifact_path: pulumi.Input[Optional[_builtins.str]] = None,
                                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetGenericArtifactsFilterArgs', 'GetGenericArtifactsFilterArgsDict', 'outputs.GetGenericArtifactsFilterResult']]]]] = None,
-                                 id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGenericArtifactsFilterArgs', 'GetGenericArtifactsFilterArgsDict', 'outputs.GetGenericArtifactsFilterResult']]]]] = None,
+                                 id: pulumi.Input[Optional[_builtins.str]] = None,
                                  repository_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 sha256: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 sha256: pulumi.Input[Optional[_builtins.str]] = None,
+                                 state: pulumi.Input[Optional[_builtins.str]] = None,
+                                 version: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGenericArtifactsResult]:
     """
     This data source provides the list of Generic Artifacts in Oracle Cloud Infrastructure Artifacts service.

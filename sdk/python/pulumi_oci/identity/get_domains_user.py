@@ -884,11 +884,11 @@ def get_domains_user(attribute_sets: Optional[Sequence[_builtins.str]] = None,
         user_name=pulumi.get(__ret__, 'user_name'),
         user_type=pulumi.get(__ret__, 'user_type'),
         x509certificates=pulumi.get(__ret__, 'x509certificates'))
-def get_domains_user_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                            attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_user_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                            attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                            authorization: pulumi.Input[Optional[_builtins.str]] = None,
                             idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                            resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                             user_id: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsUserResult]:
     """

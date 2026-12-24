@@ -236,14 +236,14 @@ def get_vtaps(compartment_id: Optional[_builtins.str] = None,
         vcn_id=pulumi.get(__ret__, 'vcn_id'),
         vtaps=pulumi.get(__ret__, 'vtaps'))
 def get_vtaps_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetVtapsFilterArgs', 'GetVtapsFilterArgsDict', 'outputs.GetVtapsFilterResult']]]]] = None,
-                     is_vtap_enabled: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                     source: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     target_ip: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     vcn_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetVtapsFilterArgs', 'GetVtapsFilterArgsDict', 'outputs.GetVtapsFilterResult']]]]] = None,
+                     is_vtap_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                     source: pulumi.Input[Optional[_builtins.str]] = None,
+                     state: pulumi.Input[Optional[_builtins.str]] = None,
+                     target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                     target_ip: pulumi.Input[Optional[_builtins.str]] = None,
+                     vcn_id: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVtapsResult]:
     """
     This data source provides the list of Vtaps in Oracle Cloud Infrastructure Core service.

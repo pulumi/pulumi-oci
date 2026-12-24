@@ -134,8 +134,8 @@ def get_remote_peering_connections(compartment_id: Optional[_builtins.str] = Non
         id=pulumi.get(__ret__, 'id'),
         remote_peering_connections=pulumi.get(__ret__, 'remote_peering_connections'))
 def get_remote_peering_connections_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          drg_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRemotePeeringConnectionsFilterArgs', 'GetRemotePeeringConnectionsFilterArgsDict', 'outputs.GetRemotePeeringConnectionsFilterResult']]]]] = None,
+                                          drg_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRemotePeeringConnectionsFilterArgs', 'GetRemotePeeringConnectionsFilterArgsDict', 'outputs.GetRemotePeeringConnectionsFilterResult']]]]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRemotePeeringConnectionsResult]:
     """
     This data source provides the list of Remote Peering Connections in Oracle Cloud Infrastructure Core service.

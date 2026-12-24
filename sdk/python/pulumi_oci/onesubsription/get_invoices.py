@@ -170,10 +170,10 @@ def get_invoices(ar_customer_transaction_id: Optional[_builtins.str] = None,
         time_to=pulumi.get(__ret__, 'time_to'))
 def get_invoices_output(ar_customer_transaction_id: pulumi.Input[Optional[_builtins.str]] = None,
                         compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                        fields: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInvoicesFilterArgs', 'GetInvoicesFilterArgsDict', 'outputs.GetInvoicesFilterResult']]]]] = None,
-                        time_from: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        time_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInvoicesFilterArgs', 'GetInvoicesFilterArgsDict', 'outputs.GetInvoicesFilterResult']]]]] = None,
+                        time_from: pulumi.Input[Optional[_builtins.str]] = None,
+                        time_to: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInvoicesResult]:
     """
     This data source provides the list of Invoices in Oracle Cloud Infrastructure Onesubscription service.

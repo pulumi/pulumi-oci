@@ -205,13 +205,13 @@ def get_guard_targets(access_level: Optional[_builtins.str] = None,
         is_non_security_zone_targets_only_query=pulumi.get(__ret__, 'is_non_security_zone_targets_only_query'),
         state=pulumi.get(__ret__, 'state'),
         target_collections=pulumi.get(__ret__, 'target_collections'))
-def get_guard_targets_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_guard_targets_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                              compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetGuardTargetsFilterArgs', 'GetGuardTargetsFilterArgsDict', 'outputs.GetGuardTargetsFilterResult']]]]] = None,
-                             is_non_security_zone_targets_only_query: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetGuardTargetsFilterArgs', 'GetGuardTargetsFilterArgsDict', 'outputs.GetGuardTargetsFilterResult']]]]] = None,
+                             is_non_security_zone_targets_only_query: pulumi.Input[Optional[_builtins.bool]] = None,
+                             state: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGuardTargetsResult]:
     """
     This data source provides the list of Targets in Oracle Cloud Infrastructure Cloud Guard service.

@@ -127,7 +127,7 @@ def get_job_advisor_report_check_objects(advisor_report_check_id: Optional[_buil
         id=pulumi.get(__ret__, 'id'),
         job_id=pulumi.get(__ret__, 'job_id'))
 def get_job_advisor_report_check_objects_output(advisor_report_check_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetJobAdvisorReportCheckObjectsFilterArgs', 'GetJobAdvisorReportCheckObjectsFilterArgsDict', 'outputs.GetJobAdvisorReportCheckObjectsFilterResult']]]]] = None,
+                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetJobAdvisorReportCheckObjectsFilterArgs', 'GetJobAdvisorReportCheckObjectsFilterArgsDict', 'outputs.GetJobAdvisorReportCheckObjectsFilterResult']]]]] = None,
                                                 job_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetJobAdvisorReportCheckObjectsResult]:
     """

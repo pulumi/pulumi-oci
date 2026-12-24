@@ -163,11 +163,11 @@ def get_dedicated_vm_host_instances(availability_domain: Optional[_builtins.str]
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         is_memory_encryption_enabled=pulumi.get(__ret__, 'is_memory_encryption_enabled'))
-def get_dedicated_vm_host_instances_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_dedicated_vm_host_instances_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                                            compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                            dedicated_vm_host_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDedicatedVmHostInstancesFilterArgs', 'GetDedicatedVmHostInstancesFilterArgsDict', 'outputs.GetDedicatedVmHostInstancesFilterResult']]]]] = None,
-                                           is_memory_encryption_enabled: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDedicatedVmHostInstancesFilterArgs', 'GetDedicatedVmHostInstancesFilterArgsDict', 'outputs.GetDedicatedVmHostInstancesFilterResult']]]]] = None,
+                                           is_memory_encryption_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDedicatedVmHostInstancesResult]:
     """
     This data source provides the list of Dedicated Vm Hosts Instances in Oracle Cloud Infrastructure Core service.

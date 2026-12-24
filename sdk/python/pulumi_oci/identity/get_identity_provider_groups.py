@@ -148,10 +148,10 @@ def get_identity_provider_groups(filters: Optional[Sequence[Union['GetIdentityPr
         identity_provider_id=pulumi.get(__ret__, 'identity_provider_id'),
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'))
-def get_identity_provider_groups_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetIdentityProviderGroupsFilterArgs', 'GetIdentityProviderGroupsFilterArgsDict', 'outputs.GetIdentityProviderGroupsFilterResult']]]]] = None,
+def get_identity_provider_groups_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetIdentityProviderGroupsFilterArgs', 'GetIdentityProviderGroupsFilterArgsDict', 'outputs.GetIdentityProviderGroupsFilterResult']]]]] = None,
                                         identity_provider_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                                        state: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIdentityProviderGroupsResult]:
     """
     This data source provides the list of Identity Provider Groups in Oracle Cloud Infrastructure Identity service.

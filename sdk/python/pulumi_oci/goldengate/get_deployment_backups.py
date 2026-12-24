@@ -167,10 +167,10 @@ def get_deployment_backups(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_deployment_backups_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  deployment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDeploymentBackupsFilterArgs', 'GetDeploymentBackupsFilterArgsDict', 'outputs.GetDeploymentBackupsFilterResult']]]]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDeploymentBackupsFilterArgs', 'GetDeploymentBackupsFilterArgsDict', 'outputs.GetDeploymentBackupsFilterResult']]]]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDeploymentBackupsResult]:
     """
     This data source provides the list of Deployment Backups in Oracle Cloud Infrastructure Golden Gate service.

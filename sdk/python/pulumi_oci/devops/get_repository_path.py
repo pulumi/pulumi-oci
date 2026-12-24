@@ -155,10 +155,10 @@ def get_repository_path(display_name: Optional[_builtins.str] = None,
         paths_in_subtree=pulumi.get(__ret__, 'paths_in_subtree'),
         ref=pulumi.get(__ret__, 'ref'),
         repository_id=pulumi.get(__ret__, 'repository_id'))
-def get_repository_path_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               folder_path: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               paths_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                               ref: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_repository_path_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                               folder_path: pulumi.Input[Optional[_builtins.str]] = None,
+                               paths_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                               ref: pulumi.Input[Optional[_builtins.str]] = None,
                                repository_id: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRepositoryPathResult]:
     """

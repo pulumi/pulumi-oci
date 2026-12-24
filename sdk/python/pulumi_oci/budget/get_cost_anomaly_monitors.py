@@ -178,11 +178,11 @@ def get_cost_anomaly_monitors(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         target_tenant_ids=pulumi.get(__ret__, 'target_tenant_ids'))
 def get_cost_anomaly_monitors_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCostAnomalyMonitorsFilterArgs', 'GetCostAnomalyMonitorsFilterArgsDict', 'outputs.GetCostAnomalyMonitorsFilterResult']]]]] = None,
-                                     name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     regions: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     target_tenant_ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCostAnomalyMonitorsFilterArgs', 'GetCostAnomalyMonitorsFilterArgsDict', 'outputs.GetCostAnomalyMonitorsFilterResult']]]]] = None,
+                                     name: pulumi.Input[Optional[_builtins.str]] = None,
+                                     regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                     state: pulumi.Input[Optional[_builtins.str]] = None,
+                                     target_tenant_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCostAnomalyMonitorsResult]:
     """
     This data source provides the list of Cost Anomaly Monitors in Oracle Cloud Infrastructure Budget service.

@@ -171,11 +171,11 @@ def get_log_analytics_resource_categories_list(compartment_id: Optional[_builtin
         resource_categories=pulumi.get(__ret__, 'resource_categories'),
         resource_ids=pulumi.get(__ret__, 'resource_ids'),
         resource_types=pulumi.get(__ret__, 'resource_types'))
-def get_log_analytics_resource_categories_list_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_log_analytics_resource_categories_list_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                       namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                                                      resource_categories: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                      resource_ids: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                      resource_types: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                      resource_categories: pulumi.Input[Optional[_builtins.str]] = None,
+                                                      resource_ids: pulumi.Input[Optional[_builtins.str]] = None,
+                                                      resource_types: pulumi.Input[Optional[_builtins.str]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLogAnalyticsResourceCategoriesListResult]:
     """
     This data source provides details about Resource Categories in Oracle Cloud Infrastructure Log Analytics service.

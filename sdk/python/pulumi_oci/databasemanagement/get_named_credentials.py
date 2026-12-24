@@ -183,12 +183,12 @@ def get_named_credentials(associated_resource: Optional[_builtins.str] = None,
         named_credential_collections=pulumi.get(__ret__, 'named_credential_collections'),
         scope=pulumi.get(__ret__, 'scope'),
         type=pulumi.get(__ret__, 'type'))
-def get_named_credentials_output(associated_resource: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_named_credentials_output(associated_resource: pulumi.Input[Optional[_builtins.str]] = None,
                                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNamedCredentialsFilterArgs', 'GetNamedCredentialsFilterArgsDict', 'outputs.GetNamedCredentialsFilterResult']]]]] = None,
-                                 name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 scope: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNamedCredentialsFilterArgs', 'GetNamedCredentialsFilterArgsDict', 'outputs.GetNamedCredentialsFilterResult']]]]] = None,
+                                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 scope: pulumi.Input[Optional[_builtins.str]] = None,
+                                 type: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNamedCredentialsResult]:
     """
     This data source provides the list of Named Credentials in Oracle Cloud Infrastructure Database Management service.

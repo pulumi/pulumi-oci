@@ -232,7 +232,7 @@ def get_utils_performance_tuning_analysi(compartment_id: Optional[_builtins.str]
         time_started=pulumi.get(__ret__, 'time_started'),
         warning_count=pulumi.get(__ret__, 'warning_count'),
         work_request_id=pulumi.get(__ret__, 'work_request_id'))
-def get_utils_performance_tuning_analysi_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_utils_performance_tuning_analysi_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                 performance_tuning_analysis_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUtilsPerformanceTuningAnalysiResult]:
     """

@@ -222,14 +222,14 @@ def get_security_assessment_template_association_analytics(access_level: Optiona
         template_assessment_id=pulumi.get(__ret__, 'template_assessment_id'),
         template_association_analytics_collections=pulumi.get(__ret__, 'template_association_analytics_collections'),
         template_baseline_assessment_id=pulumi.get(__ret__, 'template_baseline_assessment_id'))
-def get_security_assessment_template_association_analytics_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_security_assessment_template_association_analytics_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                                                   compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                  compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSecurityAssessmentTemplateAssociationAnalyticsFilterArgs', 'GetSecurityAssessmentTemplateAssociationAnalyticsFilterArgsDict', 'outputs.GetSecurityAssessmentTemplateAssociationAnalyticsFilterResult']]]]] = None,
-                                                                  target_database_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                  target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                  template_assessment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                  template_baseline_assessment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                                  compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSecurityAssessmentTemplateAssociationAnalyticsFilterArgs', 'GetSecurityAssessmentTemplateAssociationAnalyticsFilterArgsDict', 'outputs.GetSecurityAssessmentTemplateAssociationAnalyticsFilterResult']]]]] = None,
+                                                                  target_database_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                  target_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                  template_assessment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                  template_baseline_assessment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityAssessmentTemplateAssociationAnalyticsResult]:
     """
     This data source provides the list of Security Assessment Template Association Analytics in Oracle Cloud Infrastructure Data Safe service.

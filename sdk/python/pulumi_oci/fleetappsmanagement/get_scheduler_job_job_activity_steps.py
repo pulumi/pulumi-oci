@@ -188,13 +188,13 @@ def get_scheduler_job_job_activity_steps(filters: Optional[Sequence[Union['GetSc
         step_collections=pulumi.get(__ret__, 'step_collections'),
         step_name=pulumi.get(__ret__, 'step_name'),
         target_name=pulumi.get(__ret__, 'target_name'))
-def get_scheduler_job_job_activity_steps_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSchedulerJobJobActivityStepsFilterArgs', 'GetSchedulerJobJobActivityStepsFilterArgsDict', 'outputs.GetSchedulerJobJobActivityStepsFilterResult']]]]] = None,
+def get_scheduler_job_job_activity_steps_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSchedulerJobJobActivityStepsFilterArgs', 'GetSchedulerJobJobActivityStepsFilterArgsDict', 'outputs.GetSchedulerJobJobActivityStepsFilterResult']]]]] = None,
                                                 job_activity_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                resource_task_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                resource_task_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                 scheduler_job_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                sequence: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                step_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                target_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                sequence: pulumi.Input[Optional[_builtins.str]] = None,
+                                                step_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                target_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSchedulerJobJobActivityStepsResult]:
     """
     This data source provides the list of Scheduler Job Job Activity Steps in Oracle Cloud Infrastructure Fleet Apps Management service.

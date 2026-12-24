@@ -180,12 +180,12 @@ def get_oci_cache_backups(compartment_id: Optional[_builtins.str] = None,
         oci_cache_backup_id=pulumi.get(__ret__, 'oci_cache_backup_id'),
         source_cluster_id=pulumi.get(__ret__, 'source_cluster_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_oci_cache_backups_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOciCacheBackupsFilterArgs', 'GetOciCacheBackupsFilterArgsDict', 'outputs.GetOciCacheBackupsFilterResult']]]]] = None,
-                                 oci_cache_backup_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 source_cluster_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_oci_cache_backups_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOciCacheBackupsFilterArgs', 'GetOciCacheBackupsFilterArgsDict', 'outputs.GetOciCacheBackupsFilterResult']]]]] = None,
+                                 oci_cache_backup_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 source_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 state: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOciCacheBackupsResult]:
     """
     This data source provides the list of Oci Cache Backups in Oracle Cloud Infrastructure Redis service.

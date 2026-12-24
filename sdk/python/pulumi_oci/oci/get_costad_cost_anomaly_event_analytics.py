@@ -225,15 +225,15 @@ def get_costad_cost_anomaly_event_analytics(compartment_id: Optional[_builtins.s
         time_anomaly_event_end_date=pulumi.get(__ret__, 'time_anomaly_event_end_date'),
         time_anomaly_event_start_date=pulumi.get(__ret__, 'time_anomaly_event_start_date'))
 def get_costad_cost_anomaly_event_analytics_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                   cost_anomaly_monitor_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   cost_impact: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
-                                                   cost_impact_percentage: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
-                                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCostadCostAnomalyEventAnalyticsFilterArgs', 'GetCostadCostAnomalyEventAnalyticsFilterArgsDict', 'outputs.GetCostadCostAnomalyEventAnalyticsFilterResult']]]]] = None,
-                                                   name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   regions: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                   target_tenant_ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                   time_anomaly_event_end_date: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   time_anomaly_event_start_date: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                   cost_anomaly_monitor_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   cost_impact: pulumi.Input[Optional[_builtins.float]] = None,
+                                                   cost_impact_percentage: pulumi.Input[Optional[_builtins.float]] = None,
+                                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCostadCostAnomalyEventAnalyticsFilterArgs', 'GetCostadCostAnomalyEventAnalyticsFilterArgsDict', 'outputs.GetCostadCostAnomalyEventAnalyticsFilterResult']]]]] = None,
+                                                   name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                   target_tenant_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                   time_anomaly_event_end_date: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   time_anomaly_event_start_date: pulumi.Input[Optional[_builtins.str]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCostadCostAnomalyEventAnalyticsResult]:
     """
     This data source provides the list of Cost Anomaly Event Analytics in Oracle Cloud Infrastructure Costad service.

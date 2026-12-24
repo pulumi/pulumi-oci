@@ -145,7 +145,7 @@ def get_baselineable_metrics_evaluate(baselineable_metric_id: Optional[_builtins
         items=pulumi.get(__ret__, 'items'),
         resource_id=pulumi.get(__ret__, 'resource_id'))
 def get_baselineable_metrics_evaluate_output(baselineable_metric_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             items: pulumi.Input[Optional[Sequence[Union['GetBaselineableMetricsEvaluateItemArgs', 'GetBaselineableMetricsEvaluateItemArgsDict', 'outputs.GetBaselineableMetricsEvaluateItemResult']]]] = None,
+                                             items: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetBaselineableMetricsEvaluateItemArgs', 'GetBaselineableMetricsEvaluateItemArgsDict', 'outputs.GetBaselineableMetricsEvaluateItemResult']]]]] = None,
                                              resource_id: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBaselineableMetricsEvaluateResult]:
     """

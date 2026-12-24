@@ -150,9 +150,9 @@ def get_bds_instance_bds_capacity_reservation_configurations(bds_instance_id: Op
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_bds_instance_bds_capacity_reservation_configurations_output(bds_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                    display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetBdsInstanceBdsCapacityReservationConfigurationsFilterArgs', 'GetBdsInstanceBdsCapacityReservationConfigurationsFilterArgsDict', 'outputs.GetBdsInstanceBdsCapacityReservationConfigurationsFilterResult']]]]] = None,
-                                                                    state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                                    display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetBdsInstanceBdsCapacityReservationConfigurationsFilterArgs', 'GetBdsInstanceBdsCapacityReservationConfigurationsFilterArgsDict', 'outputs.GetBdsInstanceBdsCapacityReservationConfigurationsFilterResult']]]]] = None,
+                                                                    state: pulumi.Input[Optional[_builtins.str]] = None,
                                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBdsInstanceBdsCapacityReservationConfigurationsResult]:
     """
     This data source provides the list of Bds Instance Bds Capacity Reservation Configurations in Oracle Cloud Infrastructure Big Data Service service.

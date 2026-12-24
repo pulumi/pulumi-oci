@@ -132,9 +132,9 @@ def get_fusion_environment_data_masking_activities(filters: Optional[Sequence[Un
         fusion_environment_id=pulumi.get(__ret__, 'fusion_environment_id'),
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
-def get_fusion_environment_data_masking_activities_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFusionEnvironmentDataMaskingActivitiesFilterArgs', 'GetFusionEnvironmentDataMaskingActivitiesFilterArgsDict', 'outputs.GetFusionEnvironmentDataMaskingActivitiesFilterResult']]]]] = None,
+def get_fusion_environment_data_masking_activities_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFusionEnvironmentDataMaskingActivitiesFilterArgs', 'GetFusionEnvironmentDataMaskingActivitiesFilterArgsDict', 'outputs.GetFusionEnvironmentDataMaskingActivitiesFilterResult']]]]] = None,
                                                           fusion_environment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                          state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                          state: pulumi.Input[Optional[_builtins.str]] = None,
                                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFusionEnvironmentDataMaskingActivitiesResult]:
     """
     This data source provides the list of Fusion Environment Data Masking Activities in Oracle Cloud Infrastructure Fusion Apps service.

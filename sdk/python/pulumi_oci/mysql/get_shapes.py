@@ -163,11 +163,11 @@ def get_shapes(availability_domain: Optional[_builtins.str] = None,
         is_supported_fors=pulumi.get(__ret__, 'is_supported_fors'),
         name=pulumi.get(__ret__, 'name'),
         shapes=pulumi.get(__ret__, 'shapes'))
-def get_shapes_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_shapes_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                       compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetShapesFilterArgs', 'GetShapesFilterArgsDict', 'outputs.GetShapesFilterResult']]]]] = None,
-                      is_supported_fors: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetShapesFilterArgs', 'GetShapesFilterArgsDict', 'outputs.GetShapesFilterResult']]]]] = None,
+                      is_supported_fors: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                      name: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetShapesResult]:
     """
     This data source provides the list of Shapes in Oracle Cloud Infrastructure MySQL Database service.

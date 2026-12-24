@@ -266,15 +266,15 @@ def get_domains_oci_console_sign_on_policy_consents(attribute_sets: Optional[Seq
         start_index=pulumi.get(__ret__, 'start_index'),
         tags=pulumi.get(__ret__, 'tags'),
         total_results=pulumi.get(__ret__, 'total_results'))
-def get_domains_oci_console_sign_on_policy_consents_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                           attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                           authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDomainsOciConsoleSignOnPolicyConsentsFilterArgs', 'GetDomainsOciConsoleSignOnPolicyConsentsFilterArgsDict', 'outputs.GetDomainsOciConsoleSignOnPolicyConsentsFilterResult']]]]] = None,
+def get_domains_oci_console_sign_on_policy_consents_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                           attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                                           authorization: pulumi.Input[Optional[_builtins.str]] = None,
+                                                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDomainsOciConsoleSignOnPolicyConsentsFilterArgs', 'GetDomainsOciConsoleSignOnPolicyConsentsFilterArgsDict', 'outputs.GetDomainsOciConsoleSignOnPolicyConsentsFilterResult']]]]] = None,
                                                            idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                                           oci_console_sign_on_policy_consent_count: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                           oci_console_sign_on_policy_consent_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                           resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                           start_index: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                                           oci_console_sign_on_policy_consent_count: pulumi.Input[Optional[_builtins.int]] = None,
+                                                           oci_console_sign_on_policy_consent_filter: pulumi.Input[Optional[_builtins.str]] = None,
+                                                           resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
+                                                           start_index: pulumi.Input[Optional[_builtins.int]] = None,
                                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsOciConsoleSignOnPolicyConsentsResult]:
     """
     This data source provides the list of Oci Console Sign On Policy Consents in Oracle Cloud Infrastructure Identity Domains service.

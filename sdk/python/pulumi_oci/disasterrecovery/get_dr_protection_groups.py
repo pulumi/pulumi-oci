@@ -198,12 +198,12 @@ def get_dr_protection_groups(compartment_id: Optional[_builtins.str] = None,
         role=pulumi.get(__ret__, 'role'),
         state=pulumi.get(__ret__, 'state'))
 def get_dr_protection_groups_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    dr_protection_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDrProtectionGroupsFilterArgs', 'GetDrProtectionGroupsFilterArgsDict', 'outputs.GetDrProtectionGroupsFilterResult']]]]] = None,
-                                    lifecycle_sub_state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    role: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                    dr_protection_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDrProtectionGroupsFilterArgs', 'GetDrProtectionGroupsFilterArgsDict', 'outputs.GetDrProtectionGroupsFilterResult']]]]] = None,
+                                    lifecycle_sub_state: pulumi.Input[Optional[_builtins.str]] = None,
+                                    role: pulumi.Input[Optional[_builtins.str]] = None,
+                                    state: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDrProtectionGroupsResult]:
     """
     This data source provides the list of Dr Protection Groups in Oracle Cloud Infrastructure Disaster Recovery service.

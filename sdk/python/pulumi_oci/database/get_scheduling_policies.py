@@ -150,9 +150,9 @@ def get_scheduling_policies(compartment_id: Optional[_builtins.str] = None,
         scheduling_policies=pulumi.get(__ret__, 'scheduling_policies'),
         state=pulumi.get(__ret__, 'state'))
 def get_scheduling_policies_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSchedulingPoliciesFilterArgs', 'GetSchedulingPoliciesFilterArgsDict', 'outputs.GetSchedulingPoliciesFilterResult']]]]] = None,
-                                   state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSchedulingPoliciesFilterArgs', 'GetSchedulingPoliciesFilterArgsDict', 'outputs.GetSchedulingPoliciesFilterResult']]]]] = None,
+                                   state: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSchedulingPoliciesResult]:
     """
     This data source provides the list of Scheduling Policies in Oracle Cloud Infrastructure Database service.

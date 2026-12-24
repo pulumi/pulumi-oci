@@ -155,9 +155,9 @@ def get_oda_instances(compartment_id: Optional[_builtins.str] = None,
         oda_instances=pulumi.get(__ret__, 'oda_instances'),
         state=pulumi.get(__ret__, 'state'))
 def get_oda_instances_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOdaInstancesFilterArgs', 'GetOdaInstancesFilterArgsDict', 'outputs.GetOdaInstancesFilterResult']]]]] = None,
-                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOdaInstancesFilterArgs', 'GetOdaInstancesFilterArgsDict', 'outputs.GetOdaInstancesFilterResult']]]]] = None,
+                             state: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOdaInstancesResult]:
     """
     This data source provides the list of Oda Instances in Oracle Cloud Infrastructure Digital Assistant service.

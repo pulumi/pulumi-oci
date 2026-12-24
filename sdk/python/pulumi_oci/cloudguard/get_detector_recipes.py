@@ -205,13 +205,13 @@ def get_detector_recipes(access_level: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         resource_metadata_only=pulumi.get(__ret__, 'resource_metadata_only'),
         state=pulumi.get(__ret__, 'state'))
-def get_detector_recipes_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_detector_recipes_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                 compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDetectorRecipesFilterArgs', 'GetDetectorRecipesFilterArgsDict', 'outputs.GetDetectorRecipesFilterResult']]]]] = None,
-                                resource_metadata_only: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDetectorRecipesFilterArgs', 'GetDetectorRecipesFilterArgsDict', 'outputs.GetDetectorRecipesFilterResult']]]]] = None,
+                                resource_metadata_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                                state: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDetectorRecipesResult]:
     """
     This data source provides the list of Detector Recipes in Oracle Cloud Infrastructure Cloud Guard service.

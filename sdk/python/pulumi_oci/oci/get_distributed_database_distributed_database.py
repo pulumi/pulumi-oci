@@ -863,7 +863,7 @@ def get_distributed_database_distributed_database(distributed_database_id: Optio
         validate_network_trigger=pulumi.get(__ret__, 'validate_network_trigger'),
         vcn_nsg_ids=pulumi.get(__ret__, 'vcn_nsg_ids'))
 def get_distributed_database_distributed_database_output(distributed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                         metadata_query: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                         metadata_query: pulumi.Input[Optional[_builtins.str]] = None,
                                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDistributedDatabaseDistributedDatabaseResult]:
     """
     This data source provides details about a specific Distributed Database resource in Oracle Cloud Infrastructure Distributed Database service.

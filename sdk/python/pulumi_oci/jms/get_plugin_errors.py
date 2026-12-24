@@ -202,14 +202,14 @@ def get_plugin_errors(compartment_id: Optional[_builtins.str] = None,
         time_first_seen_less_than_or_equal_to=pulumi.get(__ret__, 'time_first_seen_less_than_or_equal_to'),
         time_last_seen_greater_than_or_equal_to=pulumi.get(__ret__, 'time_last_seen_greater_than_or_equal_to'),
         time_last_seen_less_than_or_equal_to=pulumi.get(__ret__, 'time_last_seen_less_than_or_equal_to'))
-def get_plugin_errors_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPluginErrorsFilterArgs', 'GetPluginErrorsFilterArgsDict', 'outputs.GetPluginErrorsFilterResult']]]]] = None,
-                             managed_instance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             time_first_seen_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             time_first_seen_less_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             time_last_seen_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             time_last_seen_less_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_plugin_errors_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPluginErrorsFilterArgs', 'GetPluginErrorsFilterArgsDict', 'outputs.GetPluginErrorsFilterResult']]]]] = None,
+                             managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             time_first_seen_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                             time_first_seen_less_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                             time_last_seen_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                             time_last_seen_less_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPluginErrorsResult]:
     """
     This data source provides the list of Plugin Errors in Oracle Cloud Infrastructure Jms service.

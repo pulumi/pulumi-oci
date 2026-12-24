@@ -136,7 +136,7 @@ def get_fault_domains(availability_domain: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'))
 def get_fault_domains_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                              compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFaultDomainsFilterArgs', 'GetFaultDomainsFilterArgsDict', 'outputs.GetFaultDomainsFilterResult']]]]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFaultDomainsFilterArgs', 'GetFaultDomainsFilterArgsDict', 'outputs.GetFaultDomainsFilterResult']]]]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFaultDomainsResult]:
     """
     This data source provides the list of Fault Domains in Oracle Cloud Infrastructure Identity service.

@@ -155,10 +155,10 @@ def get_security_policies(compartment_id: Optional[_builtins.str] = None,
         security_policy_collections=pulumi.get(__ret__, 'security_policy_collections'),
         state=pulumi.get(__ret__, 'state'))
 def get_security_policies_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSecurityPoliciesFilterArgs', 'GetSecurityPoliciesFilterArgsDict', 'outputs.GetSecurityPoliciesFilterResult']]]]] = None,
-                                 id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSecurityPoliciesFilterArgs', 'GetSecurityPoliciesFilterArgsDict', 'outputs.GetSecurityPoliciesFilterResult']]]]] = None,
+                                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 state: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityPoliciesResult]:
     """
     This data source provides the list of Security Policies in Oracle Cloud Infrastructure Cloud Guard service.

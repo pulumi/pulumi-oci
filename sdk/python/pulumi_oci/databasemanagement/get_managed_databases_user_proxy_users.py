@@ -157,10 +157,10 @@ def get_managed_databases_user_proxy_users(filters: Optional[Sequence[Union['Get
         opc_named_credential_id=pulumi.get(__ret__, 'opc_named_credential_id'),
         proxy_user_collections=pulumi.get(__ret__, 'proxy_user_collections'),
         user_name=pulumi.get(__ret__, 'user_name'))
-def get_managed_databases_user_proxy_users_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedDatabasesUserProxyUsersFilterArgs', 'GetManagedDatabasesUserProxyUsersFilterArgsDict', 'outputs.GetManagedDatabasesUserProxyUsersFilterResult']]]]] = None,
+def get_managed_databases_user_proxy_users_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedDatabasesUserProxyUsersFilterArgs', 'GetManagedDatabasesUserProxyUsersFilterArgsDict', 'outputs.GetManagedDatabasesUserProxyUsersFilterResult']]]]] = None,
                                                   managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  opc_named_credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  opc_named_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                   user_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabasesUserProxyUsersResult]:
     """

@@ -161,10 +161,10 @@ def get_software_source_software_packages(display_name: Optional[_builtins.str] 
         is_latest=pulumi.get(__ret__, 'is_latest'),
         software_package_collections=pulumi.get(__ret__, 'software_package_collections'),
         software_source_id=pulumi.get(__ret__, 'software_source_id'))
-def get_software_source_software_packages_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 display_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSoftwareSourceSoftwarePackagesFilterArgs', 'GetSoftwareSourceSoftwarePackagesFilterArgsDict', 'outputs.GetSoftwareSourceSoftwarePackagesFilterResult']]]]] = None,
-                                                 is_latest: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_software_source_software_packages_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 display_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSoftwareSourceSoftwarePackagesFilterArgs', 'GetSoftwareSourceSoftwarePackagesFilterArgsDict', 'outputs.GetSoftwareSourceSoftwarePackagesFilterResult']]]]] = None,
+                                                 is_latest: pulumi.Input[Optional[_builtins.bool]] = None,
                                                  software_source_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSoftwareSourceSoftwarePackagesResult]:
     """

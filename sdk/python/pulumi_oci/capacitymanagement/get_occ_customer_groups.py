@@ -154,10 +154,10 @@ def get_occ_customer_groups(compartment_id: Optional[_builtins.str] = None,
         occ_customer_group_collections=pulumi.get(__ret__, 'occ_customer_group_collections'),
         status=pulumi.get(__ret__, 'status'))
 def get_occ_customer_groups_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOccCustomerGroupsFilterArgs', 'GetOccCustomerGroupsFilterArgsDict', 'outputs.GetOccCustomerGroupsFilterResult']]]]] = None,
-                                   id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOccCustomerGroupsFilterArgs', 'GetOccCustomerGroupsFilterArgsDict', 'outputs.GetOccCustomerGroupsFilterResult']]]]] = None,
+                                   id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   status: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOccCustomerGroupsResult]:
     """
     This data source provides the list of Occ Customer Groups in Oracle Cloud Infrastructure Capacity Management service.

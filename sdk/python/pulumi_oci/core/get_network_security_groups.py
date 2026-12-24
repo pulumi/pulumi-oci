@@ -181,12 +181,12 @@ def get_network_security_groups(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         vcn_id=pulumi.get(__ret__, 'vcn_id'),
         vlan_id=pulumi.get(__ret__, 'vlan_id'))
-def get_network_security_groups_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNetworkSecurityGroupsFilterArgs', 'GetNetworkSecurityGroupsFilterArgsDict', 'outputs.GetNetworkSecurityGroupsFilterResult']]]]] = None,
-                                       state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       vcn_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       vlan_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_network_security_groups_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNetworkSecurityGroupsFilterArgs', 'GetNetworkSecurityGroupsFilterArgsDict', 'outputs.GetNetworkSecurityGroupsFilterResult']]]]] = None,
+                                       state: pulumi.Input[Optional[_builtins.str]] = None,
+                                       vcn_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       vlan_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkSecurityGroupsResult]:
     """
     This data source provides the list of Network Security Groups in Oracle Cloud Infrastructure Core service.

@@ -153,11 +153,11 @@ def get_redis_clusters(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         redis_cluster_collections=pulumi.get(__ret__, 'redis_cluster_collections'),
         state=pulumi.get(__ret__, 'state'))
-def get_redis_clusters_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRedisClustersFilterArgs', 'GetRedisClustersFilterArgsDict', 'outputs.GetRedisClustersFilterResult']]]]] = None,
-                              id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_redis_clusters_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRedisClustersFilterArgs', 'GetRedisClustersFilterArgsDict', 'outputs.GetRedisClustersFilterResult']]]]] = None,
+                              id: pulumi.Input[Optional[_builtins.str]] = None,
+                              state: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRedisClustersResult]:
     """
     This data source provides the list of Redis Clusters in Oracle Cloud Infrastructure Redis service.

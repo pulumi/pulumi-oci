@@ -161,10 +161,10 @@ def get_masking_analytic(compartment_id: Optional[_builtins.str] = None,
         masking_policy_id=pulumi.get(__ret__, 'masking_policy_id'),
         target_id=pulumi.get(__ret__, 'target_id'))
 def get_masking_analytic_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                group_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                masking_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                group_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                masking_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                target_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMaskingAnalyticResult]:
     """
     This data source provides details about a specific Masking Analytic resource in Oracle Cloud Infrastructure Data Safe service.

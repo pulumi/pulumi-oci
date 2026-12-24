@@ -126,9 +126,9 @@ def get_container_instance_shapes(availability_domain: Optional[_builtins.str] =
         container_instance_shape_collections=pulumi.get(__ret__, 'container_instance_shape_collections'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_container_instance_shapes_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_container_instance_shapes_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                                          compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetContainerInstanceShapesFilterArgs', 'GetContainerInstanceShapesFilterArgsDict', 'outputs.GetContainerInstanceShapesFilterResult']]]]] = None,
+                                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetContainerInstanceShapesFilterArgs', 'GetContainerInstanceShapesFilterArgsDict', 'outputs.GetContainerInstanceShapesFilterResult']]]]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetContainerInstanceShapesResult]:
     """
     This data source provides the list of Container Instance Shapes in Oracle Cloud Infrastructure Container Instances service.

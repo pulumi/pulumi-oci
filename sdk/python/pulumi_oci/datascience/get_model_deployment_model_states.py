@@ -195,12 +195,12 @@ def get_model_deployment_model_states(compartment_id: Optional[_builtins.str] = 
         model_id=pulumi.get(__ret__, 'model_id'),
         project_id=pulumi.get(__ret__, 'project_id'))
 def get_model_deployment_model_states_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetModelDeploymentModelStatesFilterArgs', 'GetModelDeploymentModelStatesFilterArgsDict', 'outputs.GetModelDeploymentModelStatesFilterResult']]]]] = None,
-                                             inference_key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetModelDeploymentModelStatesFilterArgs', 'GetModelDeploymentModelStatesFilterArgsDict', 'outputs.GetModelDeploymentModelStatesFilterResult']]]]] = None,
+                                             inference_key: pulumi.Input[Optional[_builtins.str]] = None,
                                              model_deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             model_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                             model_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                             project_id: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetModelDeploymentModelStatesResult]:
     """
     This data source provides the list of Model Deployment Model States in Oracle Cloud Infrastructure Data Science service.

@@ -152,7 +152,7 @@ def get_delegated_resource_access_request_audit_log_report(delegated_resource_ac
         report=pulumi.get(__ret__, 'report'),
         time_report_generated=pulumi.get(__ret__, 'time_report_generated'))
 def get_delegated_resource_access_request_audit_log_report_output(delegated_resource_access_request_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                  is_process_tree_enabled: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                                                                  is_process_tree_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDelegatedResourceAccessRequestAuditLogReportResult]:
     """
     This data source provides details about a specific Delegated Resource Access Request Audit Log Report resource in Oracle Cloud Infrastructure Delegate Access Control service.

@@ -266,17 +266,17 @@ def get_domains_policies(attribute_sets: Optional[Sequence[_builtins.str]] = Non
         sort_order=pulumi.get(__ret__, 'sort_order'),
         start_index=pulumi.get(__ret__, 'start_index'),
         total_results=pulumi.get(__ret__, 'total_results'))
-def get_domains_policies_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_policies_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                authorization: pulumi.Input[Optional[_builtins.str]] = None,
+                                compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                policy_count: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                policy_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                sort_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                sort_order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                start_index: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                policy_count: pulumi.Input[Optional[_builtins.int]] = None,
+                                policy_filter: pulumi.Input[Optional[_builtins.str]] = None,
+                                resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
+                                sort_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                sort_order: pulumi.Input[Optional[_builtins.str]] = None,
+                                start_index: pulumi.Input[Optional[_builtins.int]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsPoliciesResult]:
     """
     This data source provides the list of Policies in Oracle Cloud Infrastructure Identity Domains service.

@@ -133,8 +133,8 @@ def get_drg_nat_policies(compartment_id: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
 def get_drg_nat_policies_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDrgNatPoliciesFilterArgs', 'GetDrgNatPoliciesFilterArgsDict', 'outputs.GetDrgNatPoliciesFilterResult']]]]] = None,
+                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDrgNatPoliciesFilterArgs', 'GetDrgNatPoliciesFilterArgsDict', 'outputs.GetDrgNatPoliciesFilterResult']]]]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDrgNatPoliciesResult]:
     """
     This data source provides the list of DrgNatPolicies in Oracle Cloud Infrastructure Core service.

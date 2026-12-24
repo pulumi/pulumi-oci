@@ -215,13 +215,13 @@ def get_alarm_statuses(compartment_id: Optional[_builtins.str] = None,
         service_name=pulumi.get(__ret__, 'service_name'),
         status=pulumi.get(__ret__, 'status'))
 def get_alarm_statuses_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                              display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              entity_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAlarmStatusesFilterArgs', 'GetAlarmStatusesFilterArgsDict', 'outputs.GetAlarmStatusesFilterResult']]]]] = None,
-                              resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              service_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                              display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                              entity_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAlarmStatusesFilterArgs', 'GetAlarmStatusesFilterArgsDict', 'outputs.GetAlarmStatusesFilterResult']]]]] = None,
+                              resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                              status: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAlarmStatusesResult]:
     """
     This data source provides the list of Alarm Statuses in Oracle Cloud Infrastructure Monitoring service.

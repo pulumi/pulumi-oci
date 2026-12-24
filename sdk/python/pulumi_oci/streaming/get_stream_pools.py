@@ -154,10 +154,10 @@ def get_stream_pools(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         stream_pools=pulumi.get(__ret__, 'stream_pools'))
 def get_stream_pools_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetStreamPoolsFilterArgs', 'GetStreamPoolsFilterArgsDict', 'outputs.GetStreamPoolsFilterResult']]]]] = None,
-                            id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetStreamPoolsFilterArgs', 'GetStreamPoolsFilterArgsDict', 'outputs.GetStreamPoolsFilterResult']]]]] = None,
+                            id: pulumi.Input[Optional[_builtins.str]] = None,
+                            name: pulumi.Input[Optional[_builtins.str]] = None,
+                            state: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStreamPoolsResult]:
     """
     This data source provides the list of Stream Pools in Oracle Cloud Infrastructure Streaming service.

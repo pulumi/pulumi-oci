@@ -528,7 +528,7 @@ def get_db_system(db_system_id: Optional[_builtins.str] = None,
         time_updated=pulumi.get(__ret__, 'time_updated'),
         upgrade_options=pulumi.get(__ret__, 'upgrade_options'))
 def get_db_system_output(db_system_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         excluded_fields: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         excluded_fields: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbSystemResult]:
     """
     This data source provides details about a specific Db System resource in Oracle Cloud Infrastructure Psql service.

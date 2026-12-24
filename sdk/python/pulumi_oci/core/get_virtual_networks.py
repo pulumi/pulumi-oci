@@ -120,9 +120,9 @@ def get_virtual_networks(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         virtual_networks=pulumi.get(__ret__, 'virtual_networks'))
 def get_virtual_networks_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetVirtualNetworksFilterArgs', 'GetVirtualNetworksFilterArgsDict', 'outputs.GetVirtualNetworksFilterResult']]]]] = None,
-                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetVirtualNetworksFilterArgs', 'GetVirtualNetworksFilterArgsDict', 'outputs.GetVirtualNetworksFilterResult']]]]] = None,
+                                state: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVirtualNetworksResult]:
     """
     Use this data source to access information about an existing resource.

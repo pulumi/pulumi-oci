@@ -127,8 +127,8 @@ def get_peers(blockchain_platform_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         peer_collections=pulumi.get(__ret__, 'peer_collections'))
 def get_peers_output(blockchain_platform_id: pulumi.Input[Optional[_builtins.str]] = None,
-                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPeersFilterArgs', 'GetPeersFilterArgsDict', 'outputs.GetPeersFilterResult']]]]] = None,
+                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPeersFilterArgs', 'GetPeersFilterArgsDict', 'outputs.GetPeersFilterResult']]]]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPeersResult]:
     """
     This data source provides the list of Peers in Oracle Cloud Infrastructure Blockchain service.

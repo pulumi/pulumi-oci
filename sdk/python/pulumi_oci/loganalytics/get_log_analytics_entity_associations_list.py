@@ -140,8 +140,8 @@ def get_log_analytics_entity_associations_list(direct_or_all_associations: Optio
         log_analytics_entity_collections=pulumi.get(__ret__, 'log_analytics_entity_collections'),
         log_analytics_entity_id=pulumi.get(__ret__, 'log_analytics_entity_id'),
         namespace=pulumi.get(__ret__, 'namespace'))
-def get_log_analytics_entity_associations_list_output(direct_or_all_associations: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetLogAnalyticsEntityAssociationsListFilterArgs', 'GetLogAnalyticsEntityAssociationsListFilterArgsDict', 'outputs.GetLogAnalyticsEntityAssociationsListFilterResult']]]]] = None,
+def get_log_analytics_entity_associations_list_output(direct_or_all_associations: pulumi.Input[Optional[_builtins.str]] = None,
+                                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetLogAnalyticsEntityAssociationsListFilterArgs', 'GetLogAnalyticsEntityAssociationsListFilterArgsDict', 'outputs.GetLogAnalyticsEntityAssociationsListFilterResult']]]]] = None,
                                                       log_analytics_entity_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                       namespace: pulumi.Input[Optional[_builtins.str]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLogAnalyticsEntityAssociationsListResult]:

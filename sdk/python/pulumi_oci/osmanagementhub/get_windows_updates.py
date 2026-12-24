@@ -157,11 +157,11 @@ def get_windows_updates(classification_types: Optional[Sequence[_builtins.str]] 
         id=pulumi.get(__ret__, 'id'),
         names=pulumi.get(__ret__, 'names'),
         windows_update_collections=pulumi.get(__ret__, 'windows_update_collections'))
-def get_windows_updates_output(classification_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_windows_updates_output(classification_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               display_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetWindowsUpdatesFilterArgs', 'GetWindowsUpdatesFilterArgsDict', 'outputs.GetWindowsUpdatesFilterResult']]]]] = None,
-                               names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                               display_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetWindowsUpdatesFilterArgs', 'GetWindowsUpdatesFilterArgsDict', 'outputs.GetWindowsUpdatesFilterResult']]]]] = None,
+                               names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWindowsUpdatesResult]:
     """
     This data source provides the list of Windows Updates in Oracle Cloud Infrastructure Os Management Hub service.

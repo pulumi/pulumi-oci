@@ -129,9 +129,9 @@ def get_sensitive_data_model_sensitive_types(filters: Optional[Sequence[Union['G
         sensitive_data_model_id=pulumi.get(__ret__, 'sensitive_data_model_id'),
         sensitive_data_model_sensitive_type_collections=pulumi.get(__ret__, 'sensitive_data_model_sensitive_type_collections'),
         sensitive_type_id=pulumi.get(__ret__, 'sensitive_type_id'))
-def get_sensitive_data_model_sensitive_types_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSensitiveDataModelSensitiveTypesFilterArgs', 'GetSensitiveDataModelSensitiveTypesFilterArgsDict', 'outputs.GetSensitiveDataModelSensitiveTypesFilterResult']]]]] = None,
+def get_sensitive_data_model_sensitive_types_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSensitiveDataModelSensitiveTypesFilterArgs', 'GetSensitiveDataModelSensitiveTypesFilterArgsDict', 'outputs.GetSensitiveDataModelSensitiveTypesFilterResult']]]]] = None,
                                                     sensitive_data_model_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    sensitive_type_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                    sensitive_type_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSensitiveDataModelSensitiveTypesResult]:
     """
     This data source provides the list of Sensitive Data Model Sensitive Types in Oracle Cloud Infrastructure Data Safe service.

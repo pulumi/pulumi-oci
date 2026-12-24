@@ -181,12 +181,12 @@ def get_accepted_agreements(accepted_agreement_id: Optional[_builtins.str] = Non
         id=pulumi.get(__ret__, 'id'),
         listing_id=pulumi.get(__ret__, 'listing_id'),
         package_version=pulumi.get(__ret__, 'package_version'))
-def get_accepted_agreements_output(accepted_agreement_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_accepted_agreements_output(accepted_agreement_id: pulumi.Input[Optional[_builtins.str]] = None,
                                    compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAcceptedAgreementsFilterArgs', 'GetAcceptedAgreementsFilterArgsDict', 'outputs.GetAcceptedAgreementsFilterResult']]]]] = None,
-                                   listing_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   package_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAcceptedAgreementsFilterArgs', 'GetAcceptedAgreementsFilterArgsDict', 'outputs.GetAcceptedAgreementsFilterResult']]]]] = None,
+                                   listing_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   package_version: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAcceptedAgreementsResult]:
     """
     This data source provides the list of Accepted Agreements in Oracle Cloud Infrastructure Marketplace service.

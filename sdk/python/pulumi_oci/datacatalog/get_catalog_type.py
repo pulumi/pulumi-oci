@@ -260,7 +260,7 @@ def get_catalog_type(catalog_id: Optional[_builtins.str] = None,
         type_key=pulumi.get(__ret__, 'type_key'),
         uri=pulumi.get(__ret__, 'uri'))
 def get_catalog_type_output(catalog_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            fields: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                            fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                             type_key: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCatalogTypeResult]:
     """

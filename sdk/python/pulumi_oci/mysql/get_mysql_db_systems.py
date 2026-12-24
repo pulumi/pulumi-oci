@@ -233,14 +233,14 @@ def get_mysql_db_systems(compartment_id: Optional[_builtins.str] = None,
         is_up_to_date=pulumi.get(__ret__, 'is_up_to_date'),
         state=pulumi.get(__ret__, 'state'))
 def get_mysql_db_systems_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                configuration_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                database_managements: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                db_system_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMysqlDbSystemsFilterArgs', 'GetMysqlDbSystemsFilterArgsDict', 'outputs.GetMysqlDbSystemsFilterResult']]]]] = None,
-                                is_heat_wave_cluster_attached: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                is_up_to_date: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                configuration_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                database_managements: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                db_system_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMysqlDbSystemsFilterArgs', 'GetMysqlDbSystemsFilterArgsDict', 'outputs.GetMysqlDbSystemsFilterResult']]]]] = None,
+                                is_heat_wave_cluster_attached: pulumi.Input[Optional[_builtins.bool]] = None,
+                                is_up_to_date: pulumi.Input[Optional[_builtins.bool]] = None,
+                                state: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMysqlDbSystemsResult]:
     """
     This data source provides the list of Mysql Db Systems in Oracle Cloud Infrastructure MySQL Database service.

@@ -177,12 +177,12 @@ def get_runbook_versions(compartment_id: Optional[_builtins.str] = None,
         runbook_id=pulumi.get(__ret__, 'runbook_id'),
         runbook_version_collections=pulumi.get(__ret__, 'runbook_version_collections'),
         state=pulumi.get(__ret__, 'state'))
-def get_runbook_versions_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRunbookVersionsFilterArgs', 'GetRunbookVersionsFilterArgsDict', 'outputs.GetRunbookVersionsFilterResult']]]]] = None,
-                                id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                runbook_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_runbook_versions_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRunbookVersionsFilterArgs', 'GetRunbookVersionsFilterArgsDict', 'outputs.GetRunbookVersionsFilterResult']]]]] = None,
+                                id: pulumi.Input[Optional[_builtins.str]] = None,
+                                name: pulumi.Input[Optional[_builtins.str]] = None,
+                                runbook_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                state: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRunbookVersionsResult]:
     """
     This data source provides the list of Runbook Versions in Oracle Cloud Infrastructure Fleet Apps Management service.

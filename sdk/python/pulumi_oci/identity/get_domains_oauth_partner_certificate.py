@@ -427,10 +427,10 @@ def get_domains_oauth_partner_certificate(authorization: Optional[_builtins.str]
         tags=pulumi.get(__ret__, 'tags'),
         tenancy_ocid=pulumi.get(__ret__, 'tenancy_ocid'),
         x509base64certificate=pulumi.get(__ret__, 'x509base64certificate'))
-def get_domains_oauth_partner_certificate_output(authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_oauth_partner_certificate_output(authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                                  idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                                                  o_auth_partner_certificate_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                 resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsOauthPartnerCertificateResult]:
     """
     This data source provides details about a specific O Auth Partner Certificate resource in Oracle Cloud Infrastructure Identity Domains service.

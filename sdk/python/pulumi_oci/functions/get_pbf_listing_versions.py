@@ -181,12 +181,12 @@ def get_pbf_listing_versions(filters: Optional[Sequence[Union['GetPbfListingVers
         pbf_listing_version_id=pulumi.get(__ret__, 'pbf_listing_version_id'),
         pbf_listing_versions_collections=pulumi.get(__ret__, 'pbf_listing_versions_collections'),
         state=pulumi.get(__ret__, 'state'))
-def get_pbf_listing_versions_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPbfListingVersionsFilterArgs', 'GetPbfListingVersionsFilterArgsDict', 'outputs.GetPbfListingVersionsFilterResult']]]]] = None,
-                                    is_current_version: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                    name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_pbf_listing_versions_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPbfListingVersionsFilterArgs', 'GetPbfListingVersionsFilterArgsDict', 'outputs.GetPbfListingVersionsFilterResult']]]]] = None,
+                                    is_current_version: pulumi.Input[Optional[_builtins.bool]] = None,
+                                    name: pulumi.Input[Optional[_builtins.str]] = None,
                                     pbf_listing_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    pbf_listing_version_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    pbf_listing_version_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                    state: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPbfListingVersionsResult]:
     """
     This data source provides the list of Pbf Listing Versions in Oracle Cloud Infrastructure Functions service.

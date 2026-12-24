@@ -118,8 +118,8 @@ def get_volume_backup_policies(compartment_id: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         volume_backup_policies=pulumi.get(__ret__, 'volume_backup_policies'))
-def get_volume_backup_policies_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetVolumeBackupPoliciesFilterArgs', 'GetVolumeBackupPoliciesFilterArgsDict', 'outputs.GetVolumeBackupPoliciesFilterResult']]]]] = None,
+def get_volume_backup_policies_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetVolumeBackupPoliciesFilterArgs', 'GetVolumeBackupPoliciesFilterArgsDict', 'outputs.GetVolumeBackupPoliciesFilterResult']]]]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVolumeBackupPoliciesResult]:
     """
     This data source provides the list of Volume Backup Policies in Oracle Cloud Infrastructure Core service.

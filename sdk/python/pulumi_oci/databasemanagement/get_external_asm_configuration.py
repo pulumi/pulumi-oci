@@ -114,7 +114,7 @@ def get_external_asm_configuration(external_asm_id: Optional[_builtins.str] = No
         init_parameters=pulumi.get(__ret__, 'init_parameters'),
         opc_named_credential_id=pulumi.get(__ret__, 'opc_named_credential_id'))
 def get_external_asm_configuration_output(external_asm_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          opc_named_credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          opc_named_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExternalAsmConfigurationResult]:
     """
     This data source provides details about a specific External Asm Configuration resource in Oracle Cloud Infrastructure Database Management service.

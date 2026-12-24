@@ -232,16 +232,16 @@ def get_sql_firewall_violation_analytics(access_level: Optional[_builtins.str] =
         summary_fields=pulumi.get(__ret__, 'summary_fields'),
         time_ended=pulumi.get(__ret__, 'time_ended'),
         time_started=pulumi.get(__ret__, 'time_started'))
-def get_sql_firewall_violation_analytics_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_sql_firewall_violation_analytics_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                                 compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSqlFirewallViolationAnalyticsFilterArgs', 'GetSqlFirewallViolationAnalyticsFilterArgsDict', 'outputs.GetSqlFirewallViolationAnalyticsFilterResult']]]]] = None,
-                                                group_bies: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                query_time_zone: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                scim_query: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                summary_fields: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                time_ended: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                time_started: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSqlFirewallViolationAnalyticsFilterArgs', 'GetSqlFirewallViolationAnalyticsFilterArgsDict', 'outputs.GetSqlFirewallViolationAnalyticsFilterResult']]]]] = None,
+                                                group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                query_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
+                                                scim_query: pulumi.Input[Optional[_builtins.str]] = None,
+                                                summary_fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                time_ended: pulumi.Input[Optional[_builtins.str]] = None,
+                                                time_started: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSqlFirewallViolationAnalyticsResult]:
     """
     This data source provides the list of Sql Firewall Violation Analytics in Oracle Cloud Infrastructure Data Safe service.

@@ -212,13 +212,13 @@ def get_connection_assignments(compartment_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'))
 def get_connection_assignments_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      connection_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      connection_type_not_equal_tos: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                      connection_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                      deployment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetConnectionAssignmentsFilterArgs', 'GetConnectionAssignmentsFilterArgsDict', 'outputs.GetConnectionAssignmentsFilterResult']]]]] = None,
-                                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      connection_type_not_equal_tos: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                      connection_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                      deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetConnectionAssignmentsFilterArgs', 'GetConnectionAssignmentsFilterArgsDict', 'outputs.GetConnectionAssignmentsFilterResult']]]]] = None,
+                                      name: pulumi.Input[Optional[_builtins.str]] = None,
+                                      state: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetConnectionAssignmentsResult]:
     """
     This data source provides the list of Connection Assignments in Oracle Cloud Infrastructure Golden Gate service.

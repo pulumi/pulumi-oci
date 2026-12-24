@@ -214,14 +214,14 @@ def get_sdm_masking_policy_difference_difference_columns(column_names: Optional[
         sdm_masking_policy_difference_column_collections=pulumi.get(__ret__, 'sdm_masking_policy_difference_column_collections'),
         sdm_masking_policy_difference_id=pulumi.get(__ret__, 'sdm_masking_policy_difference_id'),
         sync_status=pulumi.get(__ret__, 'sync_status'))
-def get_sdm_masking_policy_difference_difference_columns_output(column_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                                difference_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSdmMaskingPolicyDifferenceDifferenceColumnsFilterArgs', 'GetSdmMaskingPolicyDifferenceDifferenceColumnsFilterArgsDict', 'outputs.GetSdmMaskingPolicyDifferenceDifferenceColumnsFilterResult']]]]] = None,
-                                                                objects: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                                planned_action: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                schema_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_sdm_masking_policy_difference_difference_columns_output(column_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                                difference_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSdmMaskingPolicyDifferenceDifferenceColumnsFilterArgs', 'GetSdmMaskingPolicyDifferenceDifferenceColumnsFilterArgsDict', 'outputs.GetSdmMaskingPolicyDifferenceDifferenceColumnsFilterResult']]]]] = None,
+                                                                objects: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                                planned_action: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                schema_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                                 sdm_masking_policy_difference_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                sync_status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                                sync_status: pulumi.Input[Optional[_builtins.str]] = None,
                                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSdmMaskingPolicyDifferenceDifferenceColumnsResult]:
     """
     This data source provides the list of Sdm Masking Policy Difference Difference Columns in Oracle Cloud Infrastructure Data Safe service.

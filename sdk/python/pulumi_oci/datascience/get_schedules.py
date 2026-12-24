@@ -171,11 +171,11 @@ def get_schedules(compartment_id: Optional[_builtins.str] = None,
         schedules=pulumi.get(__ret__, 'schedules'),
         state=pulumi.get(__ret__, 'state'))
 def get_schedules_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                         display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSchedulesFilterArgs', 'GetSchedulesFilterArgsDict', 'outputs.GetSchedulesFilterResult']]]]] = None,
-                         id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                         display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSchedulesFilterArgs', 'GetSchedulesFilterArgsDict', 'outputs.GetSchedulesFilterResult']]]]] = None,
+                         id: pulumi.Input[Optional[_builtins.str]] = None,
+                         project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                         state: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSchedulesResult]:
     """
     This data source provides the list of Schedules in Oracle Cloud Infrastructure Data Science service.

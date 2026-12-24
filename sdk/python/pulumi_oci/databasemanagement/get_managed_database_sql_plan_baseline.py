@@ -312,7 +312,7 @@ def get_managed_database_sql_plan_baseline(managed_database_id: Optional[_builti
         time_last_executed=pulumi.get(__ret__, 'time_last_executed'),
         time_last_modified=pulumi.get(__ret__, 'time_last_modified'))
 def get_managed_database_sql_plan_baseline_output(managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  opc_named_credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                  opc_named_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                   plan_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabaseSqlPlanBaselineResult]:
     """

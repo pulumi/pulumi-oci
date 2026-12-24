@@ -377,11 +377,11 @@ def get_domains_security_question_setting(attribute_sets: Optional[Sequence[_bui
         security_question_setting_id=pulumi.get(__ret__, 'security_question_setting_id'),
         tags=pulumi.get(__ret__, 'tags'),
         tenancy_ocid=pulumi.get(__ret__, 'tenancy_ocid'))
-def get_domains_security_question_setting_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                 attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_security_question_setting_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                 attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                                  idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                 resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                                  security_question_setting_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsSecurityQuestionSettingResult]:
     """

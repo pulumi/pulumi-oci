@@ -127,8 +127,8 @@ def get_cloud_asm_users(cloud_asm_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         opc_named_credential_id=pulumi.get(__ret__, 'opc_named_credential_id'))
 def get_cloud_asm_users_output(cloud_asm_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCloudAsmUsersFilterArgs', 'GetCloudAsmUsersFilterArgsDict', 'outputs.GetCloudAsmUsersFilterResult']]]]] = None,
-                               opc_named_credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCloudAsmUsersFilterArgs', 'GetCloudAsmUsersFilterArgsDict', 'outputs.GetCloudAsmUsersFilterResult']]]]] = None,
+                               opc_named_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudAsmUsersResult]:
     """
     This data source provides the list of Cloud Asm Users in Oracle Cloud Infrastructure Database Management service.

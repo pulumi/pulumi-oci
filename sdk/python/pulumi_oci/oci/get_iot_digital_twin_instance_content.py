@@ -101,7 +101,7 @@ def get_iot_digital_twin_instance_content(digital_twin_instance_id: Optional[_bu
         id=pulumi.get(__ret__, 'id'),
         should_include_metadata=pulumi.get(__ret__, 'should_include_metadata'))
 def get_iot_digital_twin_instance_content_output(digital_twin_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 should_include_metadata: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                                                 should_include_metadata: pulumi.Input[Optional[_builtins.bool]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIotDigitalTwinInstanceContentResult]:
     """
     This data source provides details about a specific Digital Twin Instance Content resource in Oracle Cloud Infrastructure Iot service.

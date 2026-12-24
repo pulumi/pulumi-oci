@@ -120,7 +120,7 @@ def get_queries(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         query_collections=pulumi.get(__ret__, 'query_collections'))
 def get_queries_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetQueriesFilterArgs', 'GetQueriesFilterArgsDict', 'outputs.GetQueriesFilterResult']]]]] = None,
+                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetQueriesFilterArgs', 'GetQueriesFilterArgsDict', 'outputs.GetQueriesFilterResult']]]]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetQueriesResult]:
     """
     This data source provides the list of Queries in Oracle Cloud Infrastructure Metering Computation service.

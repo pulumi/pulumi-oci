@@ -225,15 +225,15 @@ def get_subsetting_policy_health_reports(access_level: Optional[_builtins.str] =
         subsetting_policy_health_report_id=pulumi.get(__ret__, 'subsetting_policy_health_report_id'),
         subsetting_policy_id=pulumi.get(__ret__, 'subsetting_policy_id'),
         target_id=pulumi.get(__ret__, 'target_id'))
-def get_subsetting_policy_health_reports_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_subsetting_policy_health_reports_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                                 compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSubsettingPolicyHealthReportsFilterArgs', 'GetSubsettingPolicyHealthReportsFilterArgsDict', 'outputs.GetSubsettingPolicyHealthReportsFilterResult']]]]] = None,
-                                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                subsetting_policy_health_report_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                subsetting_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSubsettingPolicyHealthReportsFilterArgs', 'GetSubsettingPolicyHealthReportsFilterArgsDict', 'outputs.GetSubsettingPolicyHealthReportsFilterResult']]]]] = None,
+                                                state: pulumi.Input[Optional[_builtins.str]] = None,
+                                                subsetting_policy_health_report_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                subsetting_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                target_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubsettingPolicyHealthReportsResult]:
     """
     This data source provides the list of Subsetting Policy Health Reports in Oracle Cloud Infrastructure Data Safe service.

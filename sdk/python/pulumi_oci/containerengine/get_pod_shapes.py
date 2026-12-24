@@ -143,10 +143,10 @@ def get_pod_shapes(availability_domain: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         pod_shapes=pulumi.get(__ret__, 'pod_shapes'))
-def get_pod_shapes_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_pod_shapes_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                           compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPodShapesFilterArgs', 'GetPodShapesFilterArgsDict', 'outputs.GetPodShapesFilterResult']]]]] = None,
-                          name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPodShapesFilterArgs', 'GetPodShapesFilterArgsDict', 'outputs.GetPodShapesFilterResult']]]]] = None,
+                          name: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPodShapesResult]:
     """
     This data source provides the list of Pod Shapes in Oracle Cloud Infrastructure Container Engine service.

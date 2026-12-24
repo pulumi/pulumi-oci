@@ -150,9 +150,9 @@ def get_quotas(compartment_id: Optional[_builtins.str] = None,
         quotas=pulumi.get(__ret__, 'quotas'),
         state=pulumi.get(__ret__, 'state'))
 def get_quotas_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetQuotasFilterArgs', 'GetQuotasFilterArgsDict', 'outputs.GetQuotasFilterResult']]]]] = None,
-                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetQuotasFilterArgs', 'GetQuotasFilterArgsDict', 'outputs.GetQuotasFilterResult']]]]] = None,
+                      name: pulumi.Input[Optional[_builtins.str]] = None,
+                      state: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetQuotasResult]:
     """
     This data source provides the list of Quotas in Oracle Cloud Infrastructure Limits service.

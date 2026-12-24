@@ -171,11 +171,11 @@ def get_iot_iot_flow_runtimes(compartment_id: Optional[_builtins.str] = None,
         iot_flow_runtime_collections=pulumi.get(__ret__, 'iot_flow_runtime_collections'),
         state=pulumi.get(__ret__, 'state'))
 def get_iot_iot_flow_runtimes_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetIotIotFlowRuntimesFilterArgs', 'GetIotIotFlowRuntimesFilterArgsDict', 'outputs.GetIotIotFlowRuntimesFilterResult']]]]] = None,
-                                     id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     iot_domain_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetIotIotFlowRuntimesFilterArgs', 'GetIotIotFlowRuntimesFilterArgsDict', 'outputs.GetIotIotFlowRuntimesFilterResult']]]]] = None,
+                                     id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     iot_domain_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     state: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIotIotFlowRuntimesResult]:
     """
     This data source provides the list of Iot Flow Runtimes in Oracle Cloud Infrastructure Iot service.

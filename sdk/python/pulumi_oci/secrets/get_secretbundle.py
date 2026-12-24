@@ -227,9 +227,9 @@ def get_secretbundle(secret_id: Optional[_builtins.str] = None,
         version_name=pulumi.get(__ret__, 'version_name'),
         version_number=pulumi.get(__ret__, 'version_number'))
 def get_secretbundle_output(secret_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            secret_version_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            stage: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            version_number: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            secret_version_name: pulumi.Input[Optional[_builtins.str]] = None,
+                            stage: pulumi.Input[Optional[_builtins.str]] = None,
+                            version_number: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecretbundleResult]:
     """
     This data source provides details about a specific Secretbundle resource in Oracle Cloud Infrastructure Secrets service.

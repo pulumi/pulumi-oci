@@ -637,12 +637,12 @@ def get_domains_authentication_factor_setting(attribute_sets: Optional[Sequence[
         urnietfparamsscimschemasoracleidcsextensionthird_party_authentication_factor_settings=pulumi.get(__ret__, 'urnietfparamsscimschemasoracleidcsextensionthird_party_authentication_factor_settings'),
         user_enrollment_disabled_factors=pulumi.get(__ret__, 'user_enrollment_disabled_factors'),
         yubico_otp_enabled=pulumi.get(__ret__, 'yubico_otp_enabled'))
-def get_domains_authentication_factor_setting_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                     attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     authentication_factor_setting_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_authentication_factor_setting_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                     attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     authentication_factor_setting_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                                      idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                     resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsAuthenticationFactorSettingResult]:
     """
     This data source provides details about a specific Authentication Factor Setting resource in Oracle Cloud Infrastructure Identity Domains service.

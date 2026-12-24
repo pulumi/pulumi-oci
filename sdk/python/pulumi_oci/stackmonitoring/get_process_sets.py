@@ -133,8 +133,8 @@ def get_process_sets(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         process_set_collections=pulumi.get(__ret__, 'process_set_collections'))
 def get_process_sets_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetProcessSetsFilterArgs', 'GetProcessSetsFilterArgsDict', 'outputs.GetProcessSetsFilterResult']]]]] = None,
+                            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetProcessSetsFilterArgs', 'GetProcessSetsFilterArgsDict', 'outputs.GetProcessSetsFilterResult']]]]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProcessSetsResult]:
     """
     This data source provides the list of Process Sets in Oracle Cloud Infrastructure Stack Monitoring service.

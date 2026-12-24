@@ -150,9 +150,9 @@ def get_profiles(compartment_id: Optional[_builtins.str] = None,
         profile_collections=pulumi.get(__ret__, 'profile_collections'),
         state=pulumi.get(__ret__, 'state'))
 def get_profiles_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetProfilesFilterArgs', 'GetProfilesFilterArgsDict', 'outputs.GetProfilesFilterResult']]]]] = None,
-                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetProfilesFilterArgs', 'GetProfilesFilterArgsDict', 'outputs.GetProfilesFilterResult']]]]] = None,
+                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                        state: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProfilesResult]:
     """
     This data source provides the list of Profiles in Oracle Cloud Infrastructure Optimizer service.

@@ -160,11 +160,11 @@ def get_saved_queries(access_level: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         saved_query_collections=pulumi.get(__ret__, 'saved_query_collections'))
-def get_saved_queries_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_saved_queries_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                              compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSavedQueriesFilterArgs', 'GetSavedQueriesFilterArgsDict', 'outputs.GetSavedQueriesFilterResult']]]]] = None,
+                             compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSavedQueriesFilterArgs', 'GetSavedQueriesFilterArgsDict', 'outputs.GetSavedQueriesFilterResult']]]]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSavedQueriesResult]:
     """
     This data source provides the list of Saved Queries in Oracle Cloud Infrastructure Cloud Guard service.

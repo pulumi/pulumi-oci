@@ -150,9 +150,9 @@ def get_apm_domains(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_apm_domains_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetApmDomainsFilterArgs', 'GetApmDomainsFilterArgsDict', 'outputs.GetApmDomainsFilterResult']]]]] = None,
-                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetApmDomainsFilterArgs', 'GetApmDomainsFilterArgsDict', 'outputs.GetApmDomainsFilterResult']]]]] = None,
+                           state: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApmDomainsResult]:
     """
     This data source provides the list of Apm Domains in Oracle Cloud Infrastructure Apm service.

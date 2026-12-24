@@ -160,7 +160,7 @@ def get_managed_database_sql_tuning_advisor_tasks_sql_execution_plan(attribute: 
         sql_tuning_advisor_task_id=pulumi.get(__ret__, 'sql_tuning_advisor_task_id'))
 def get_managed_database_sql_tuning_advisor_tasks_sql_execution_plan_output(attribute: pulumi.Input[Optional[_builtins.str]] = None,
                                                                             managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                            opc_named_credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                                            opc_named_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                                             sql_object_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                                             sql_tuning_advisor_task_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabaseSqlTuningAdvisorTasksSqlExecutionPlanResult]:

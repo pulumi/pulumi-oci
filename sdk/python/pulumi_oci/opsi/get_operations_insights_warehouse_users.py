@@ -167,12 +167,12 @@ def get_operations_insights_warehouse_users(compartment_id: Optional[_builtins.s
         operations_insights_warehouse_id=pulumi.get(__ret__, 'operations_insights_warehouse_id'),
         operations_insights_warehouse_user_summary_collections=pulumi.get(__ret__, 'operations_insights_warehouse_user_summary_collections'),
         states=pulumi.get(__ret__, 'states'))
-def get_operations_insights_warehouse_users_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOperationsInsightsWarehouseUsersFilterArgs', 'GetOperationsInsightsWarehouseUsersFilterArgsDict', 'outputs.GetOperationsInsightsWarehouseUsersFilterResult']]]]] = None,
-                                                   id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_operations_insights_warehouse_users_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOperationsInsightsWarehouseUsersFilterArgs', 'GetOperationsInsightsWarehouseUsersFilterArgsDict', 'outputs.GetOperationsInsightsWarehouseUsersFilterResult']]]]] = None,
+                                                   id: pulumi.Input[Optional[_builtins.str]] = None,
                                                    operations_insights_warehouse_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                   states: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                                   states: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOperationsInsightsWarehouseUsersResult]:
     """
     This data source provides the list of Operations Insights Warehouse Users in Oracle Cloud Infrastructure Opsi service.

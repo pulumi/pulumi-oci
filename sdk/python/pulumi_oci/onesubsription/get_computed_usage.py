@@ -428,7 +428,7 @@ def get_computed_usage(compartment_id: Optional[_builtins.str] = None,
         usage_number=pulumi.get(__ret__, 'usage_number'))
 def get_computed_usage_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                               computed_usage_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              fields: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                              fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputedUsageResult]:
     """
     This data source provides details about a specific Computed Usage resource in Oracle Cloud Infrastructure Onesubscription service.

@@ -130,8 +130,8 @@ def get_monitored_resource_tasks(compartment_id: Optional[_builtins.str] = None,
         monitored_resource_tasks_collections=pulumi.get(__ret__, 'monitored_resource_tasks_collections'),
         status=pulumi.get(__ret__, 'status'))
 def get_monitored_resource_tasks_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMonitoredResourceTasksFilterArgs', 'GetMonitoredResourceTasksFilterArgsDict', 'outputs.GetMonitoredResourceTasksFilterResult']]]]] = None,
-                                        status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMonitoredResourceTasksFilterArgs', 'GetMonitoredResourceTasksFilterArgsDict', 'outputs.GetMonitoredResourceTasksFilterResult']]]]] = None,
+                                        status: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMonitoredResourceTasksResult]:
     """
     This data source provides the list of Monitored Resource Tasks in Oracle Cloud Infrastructure Stack Monitoring service.

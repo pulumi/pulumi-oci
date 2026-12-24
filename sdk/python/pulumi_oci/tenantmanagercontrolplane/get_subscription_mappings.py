@@ -163,11 +163,11 @@ def get_subscription_mappings(compartment_id: Optional[_builtins.str] = None,
         subscription_id=pulumi.get(__ret__, 'subscription_id'),
         subscription_mapping_collections=pulumi.get(__ret__, 'subscription_mapping_collections'),
         subscription_mapping_id=pulumi.get(__ret__, 'subscription_mapping_id'))
-def get_subscription_mappings_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSubscriptionMappingsFilterArgs', 'GetSubscriptionMappingsFilterArgsDict', 'outputs.GetSubscriptionMappingsFilterResult']]]]] = None,
-                                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_subscription_mappings_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSubscriptionMappingsFilterArgs', 'GetSubscriptionMappingsFilterArgsDict', 'outputs.GetSubscriptionMappingsFilterResult']]]]] = None,
+                                     state: pulumi.Input[Optional[_builtins.str]] = None,
                                      subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     subscription_mapping_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     subscription_mapping_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubscriptionMappingsResult]:
     """
     This data source provides the list of Subscription Mappings in Oracle Cloud Infrastructure Tenantmanagercontrolplane service.

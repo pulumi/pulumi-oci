@@ -144,9 +144,9 @@ def get_defined_monitoring_templates(compartment_id: Optional[_builtins.str] = N
         id=pulumi.get(__ret__, 'id'),
         resource_types=pulumi.get(__ret__, 'resource_types'))
 def get_defined_monitoring_templates_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDefinedMonitoringTemplatesFilterArgs', 'GetDefinedMonitoringTemplatesFilterArgsDict', 'outputs.GetDefinedMonitoringTemplatesFilterResult']]]]] = None,
-                                            resource_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDefinedMonitoringTemplatesFilterArgs', 'GetDefinedMonitoringTemplatesFilterArgsDict', 'outputs.GetDefinedMonitoringTemplatesFilterResult']]]]] = None,
+                                            resource_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDefinedMonitoringTemplatesResult]:
     """
     This data source provides the list of Defined Monitoring Templates in Oracle Cloud Infrastructure Stack Monitoring service.

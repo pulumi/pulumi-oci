@@ -188,13 +188,13 @@ def get_crypto_assessment_finding_analytics(access_level: Optional[_builtins.str
         finding_keys=pulumi.get(__ret__, 'finding_keys'),
         id=pulumi.get(__ret__, 'id'),
         is_quantum_readiness_check=pulumi.get(__ret__, 'is_quantum_readiness_check'))
-def get_crypto_assessment_finding_analytics_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   category: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_crypto_assessment_finding_analytics_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   category: pulumi.Input[Optional[_builtins.str]] = None,
                                                    compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                   compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCryptoAssessmentFindingAnalyticsFilterArgs', 'GetCryptoAssessmentFindingAnalyticsFilterArgsDict', 'outputs.GetCryptoAssessmentFindingAnalyticsFilterResult']]]]] = None,
-                                                   finding_keys: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                   is_quantum_readiness_check: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                                                   compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCryptoAssessmentFindingAnalyticsFilterArgs', 'GetCryptoAssessmentFindingAnalyticsFilterArgsDict', 'outputs.GetCryptoAssessmentFindingAnalyticsFilterResult']]]]] = None,
+                                                   finding_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                   is_quantum_readiness_check: pulumi.Input[Optional[_builtins.bool]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCryptoAssessmentFindingAnalyticsResult]:
     """
     This data source provides the list of Crypto Assessment Finding Analytics in Oracle Cloud Infrastructure Data Safe service.

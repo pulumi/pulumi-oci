@@ -199,12 +199,12 @@ def get_migration_data_verification_object_type_counts(compartment_id: Optional[
         object_type=pulumi.get(__ret__, 'object_type'),
         schema_name=pulumi.get(__ret__, 'schema_name'))
 def get_migration_data_verification_object_type_counts_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMigrationDataVerificationObjectTypeCountsFilterArgs', 'GetMigrationDataVerificationObjectTypeCountsFilterArgsDict', 'outputs.GetMigrationDataVerificationObjectTypeCountsFilterResult']]]]] = None,
-                                                              migration_data_verification_object_type_count_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMigrationDataVerificationObjectTypeCountsFilterArgs', 'GetMigrationDataVerificationObjectTypeCountsFilterArgsDict', 'outputs.GetMigrationDataVerificationObjectTypeCountsFilterResult']]]]] = None,
+                                                              migration_data_verification_object_type_count_filter: pulumi.Input[Optional[_builtins.str]] = None,
                                                               migration_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                              min_abs_delta_percent: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
-                                                              object_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                              schema_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                              min_abs_delta_percent: pulumi.Input[Optional[_builtins.float]] = None,
+                                                              object_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                                              schema_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMigrationDataVerificationObjectTypeCountsResult]:
     """
     This data source provides the list of Migration Data Verification Object Type Counts in Oracle Cloud Infrastructure Database Migration service.

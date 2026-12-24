@@ -156,10 +156,10 @@ def get_ipv6s(filters: Optional[Sequence[Union['GetIpv6sFilterArgs', 'GetIpv6sFi
         ipv6s=pulumi.get(__ret__, 'ipv6s'),
         subnet_id=pulumi.get(__ret__, 'subnet_id'),
         vnic_id=pulumi.get(__ret__, 'vnic_id'))
-def get_ipv6s_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetIpv6sFilterArgs', 'GetIpv6sFilterArgsDict', 'outputs.GetIpv6sFilterResult']]]]] = None,
-                     ip_address: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     subnet_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     vnic_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_ipv6s_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetIpv6sFilterArgs', 'GetIpv6sFilterArgsDict', 'outputs.GetIpv6sFilterResult']]]]] = None,
+                     ip_address: pulumi.Input[Optional[_builtins.str]] = None,
+                     subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
+                     vnic_id: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIpv6sResult]:
     """
     This data source provides the list of Ipv6s in Oracle Cloud Infrastructure Core service.

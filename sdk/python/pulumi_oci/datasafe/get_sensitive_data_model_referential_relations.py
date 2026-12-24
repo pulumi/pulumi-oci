@@ -197,12 +197,12 @@ def get_sensitive_data_model_referential_relations(column_names: Optional[Sequen
         relation_types=pulumi.get(__ret__, 'relation_types'),
         schema_names=pulumi.get(__ret__, 'schema_names'),
         sensitive_data_model_id=pulumi.get(__ret__, 'sensitive_data_model_id'))
-def get_sensitive_data_model_referential_relations_output(column_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSensitiveDataModelReferentialRelationsFilterArgs', 'GetSensitiveDataModelReferentialRelationsFilterArgsDict', 'outputs.GetSensitiveDataModelReferentialRelationsFilterResult']]]]] = None,
-                                                          is_sensitive: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                          objects: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                          relation_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                          schema_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_sensitive_data_model_referential_relations_output(column_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSensitiveDataModelReferentialRelationsFilterArgs', 'GetSensitiveDataModelReferentialRelationsFilterArgsDict', 'outputs.GetSensitiveDataModelReferentialRelationsFilterResult']]]]] = None,
+                                                          is_sensitive: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                          objects: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                          relation_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                          schema_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                           sensitive_data_model_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSensitiveDataModelReferentialRelationsResult]:
     """

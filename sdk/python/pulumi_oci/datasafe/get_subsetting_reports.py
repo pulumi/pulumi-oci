@@ -191,13 +191,13 @@ def get_subsetting_reports(access_level: Optional[_builtins.str] = None,
         subsetting_report_collections=pulumi.get(__ret__, 'subsetting_report_collections'),
         target_database_group_id=pulumi.get(__ret__, 'target_database_group_id'),
         target_id=pulumi.get(__ret__, 'target_id'))
-def get_subsetting_reports_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_subsetting_reports_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                   compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSubsettingReportsFilterArgs', 'GetSubsettingReportsFilterArgsDict', 'outputs.GetSubsettingReportsFilterResult']]]]] = None,
-                                  subsetting_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  target_database_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  target_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSubsettingReportsFilterArgs', 'GetSubsettingReportsFilterArgsDict', 'outputs.GetSubsettingReportsFilterResult']]]]] = None,
+                                  subsetting_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  target_database_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  target_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubsettingReportsResult]:
     """
     This data source provides the list of Subsetting Reports in Oracle Cloud Infrastructure Data Safe service.

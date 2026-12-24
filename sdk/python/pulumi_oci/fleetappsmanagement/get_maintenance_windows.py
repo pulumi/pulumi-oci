@@ -168,12 +168,12 @@ def get_maintenance_windows(compartment_id: Optional[_builtins.str] = None,
         maintenance_window_collections=pulumi.get(__ret__, 'maintenance_window_collections'),
         state=pulumi.get(__ret__, 'state'),
         time_schedule_start_greater_than_or_equal_to=pulumi.get(__ret__, 'time_schedule_start_greater_than_or_equal_to'))
-def get_maintenance_windows_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMaintenanceWindowsFilterArgs', 'GetMaintenanceWindowsFilterArgsDict', 'outputs.GetMaintenanceWindowsFilterResult']]]]] = None,
-                                   id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   time_schedule_start_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_maintenance_windows_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMaintenanceWindowsFilterArgs', 'GetMaintenanceWindowsFilterArgsDict', 'outputs.GetMaintenanceWindowsFilterResult']]]]] = None,
+                                   id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   state: pulumi.Input[Optional[_builtins.str]] = None,
+                                   time_schedule_start_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMaintenanceWindowsResult]:
     """
     This data source provides the list of Maintenance Windows in Oracle Cloud Infrastructure Fleet Apps Management service.

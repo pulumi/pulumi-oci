@@ -168,10 +168,10 @@ def get_external_pluggable_databases(compartment_id: Optional[_builtins.str] = N
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_external_pluggable_databases_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            external_container_database_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetExternalPluggableDatabasesFilterArgs', 'GetExternalPluggableDatabasesFilterArgsDict', 'outputs.GetExternalPluggableDatabasesFilterResult']]]]] = None,
-                                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            external_container_database_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetExternalPluggableDatabasesFilterArgs', 'GetExternalPluggableDatabasesFilterArgsDict', 'outputs.GetExternalPluggableDatabasesFilterResult']]]]] = None,
+                                            state: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExternalPluggableDatabasesResult]:
     """
     This data source provides the list of External Pluggable Databases in Oracle Cloud Infrastructure Database service.

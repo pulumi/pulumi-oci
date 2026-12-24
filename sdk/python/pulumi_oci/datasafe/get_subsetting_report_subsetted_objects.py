@@ -146,9 +146,9 @@ def get_subsetting_report_subsetted_objects(filters: Optional[Sequence[Union['Ge
         schema_names=pulumi.get(__ret__, 'schema_names'),
         subsetted_object_collections=pulumi.get(__ret__, 'subsetted_object_collections'),
         subsetting_report_id=pulumi.get(__ret__, 'subsetting_report_id'))
-def get_subsetting_report_subsetted_objects_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSubsettingReportSubsettedObjectsFilterArgs', 'GetSubsettingReportSubsettedObjectsFilterArgsDict', 'outputs.GetSubsettingReportSubsettedObjectsFilterResult']]]]] = None,
-                                                   objects: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                   schema_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_subsetting_report_subsetted_objects_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSubsettingReportSubsettedObjectsFilterArgs', 'GetSubsettingReportSubsettedObjectsFilterArgsDict', 'outputs.GetSubsettingReportSubsettedObjectsFilterResult']]]]] = None,
+                                                   objects: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                   schema_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                    subsetting_report_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubsettingReportSubsettedObjectsResult]:
     """

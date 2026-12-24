@@ -147,9 +147,9 @@ def get_cloud_databases(cloud_db_system_id: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
 def get_cloud_databases_output(cloud_db_system_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCloudDatabasesFilterArgs', 'GetCloudDatabasesFilterArgsDict', 'outputs.GetCloudDatabasesFilterResult']]]]] = None,
+                               compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCloudDatabasesFilterArgs', 'GetCloudDatabasesFilterArgsDict', 'outputs.GetCloudDatabasesFilterResult']]]]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudDatabasesResult]:
     """
     This data source provides the list of Cloud Databases in Oracle Cloud Infrastructure Database Management service.

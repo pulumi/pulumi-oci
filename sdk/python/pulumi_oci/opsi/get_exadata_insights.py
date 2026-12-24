@@ -202,14 +202,14 @@ def get_exadata_insights(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         states=pulumi.get(__ret__, 'states'),
         statuses=pulumi.get(__ret__, 'statuses'))
-def get_exadata_insights_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                enterprise_manager_bridge_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                exadata_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetExadataInsightsFilterArgs', 'GetExadataInsightsFilterArgsDict', 'outputs.GetExadataInsightsFilterResult']]]]] = None,
-                                id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                states: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                statuses: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_exadata_insights_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                enterprise_manager_bridge_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                exadata_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetExadataInsightsFilterArgs', 'GetExadataInsightsFilterArgsDict', 'outputs.GetExadataInsightsFilterResult']]]]] = None,
+                                id: pulumi.Input[Optional[_builtins.str]] = None,
+                                states: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                statuses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExadataInsightsResult]:
     """
     This data source provides the list of Exadata Insights in Oracle Cloud Infrastructure Opsi service.

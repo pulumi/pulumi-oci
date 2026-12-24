@@ -177,11 +177,11 @@ def get_workspace_applications(fields: Optional[Sequence[_builtins.str]] = None,
         name=pulumi.get(__ret__, 'name'),
         name_contains=pulumi.get(__ret__, 'name_contains'),
         workspace_id=pulumi.get(__ret__, 'workspace_id'))
-def get_workspace_applications_output(fields: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetWorkspaceApplicationsFilterArgs', 'GetWorkspaceApplicationsFilterArgsDict', 'outputs.GetWorkspaceApplicationsFilterResult']]]]] = None,
-                                      identifiers: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_workspace_applications_output(fields: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetWorkspaceApplicationsFilterArgs', 'GetWorkspaceApplicationsFilterArgsDict', 'outputs.GetWorkspaceApplicationsFilterResult']]]]] = None,
+                                      identifiers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                      name: pulumi.Input[Optional[_builtins.str]] = None,
+                                      name_contains: pulumi.Input[Optional[_builtins.str]] = None,
                                       workspace_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspaceApplicationsResult]:
     """

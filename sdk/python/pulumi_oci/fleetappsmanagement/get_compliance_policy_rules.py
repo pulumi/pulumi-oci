@@ -187,13 +187,13 @@ def get_compliance_policy_rules(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         patch_name=pulumi.get(__ret__, 'patch_name'),
         state=pulumi.get(__ret__, 'state'))
-def get_compliance_policy_rules_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       compliance_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCompliancePolicyRulesFilterArgs', 'GetCompliancePolicyRulesFilterArgsDict', 'outputs.GetCompliancePolicyRulesFilterResult']]]]] = None,
-                                       id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       patch_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_compliance_policy_rules_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       compliance_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCompliancePolicyRulesFilterArgs', 'GetCompliancePolicyRulesFilterArgsDict', 'outputs.GetCompliancePolicyRulesFilterResult']]]]] = None,
+                                       id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       patch_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                       state: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCompliancePolicyRulesResult]:
     """
     This data source provides the list of Compliance Policy Rules in Oracle Cloud Infrastructure Fleet Apps Management service.

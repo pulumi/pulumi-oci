@@ -167,10 +167,10 @@ def get_suppressions(compartment_id: Optional[_builtins.str] = None,
         time_created_greater_than_or_equal_to=pulumi.get(__ret__, 'time_created_greater_than_or_equal_to'),
         time_created_less_than=pulumi.get(__ret__, 'time_created_less_than'))
 def get_suppressions_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                            email_address: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSuppressionsFilterArgs', 'GetSuppressionsFilterArgsDict', 'outputs.GetSuppressionsFilterResult']]]]] = None,
-                            time_created_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            time_created_less_than: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                            email_address: pulumi.Input[Optional[_builtins.str]] = None,
+                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSuppressionsFilterArgs', 'GetSuppressionsFilterArgsDict', 'outputs.GetSuppressionsFilterResult']]]]] = None,
+                            time_created_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                            time_created_less_than: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSuppressionsResult]:
     """
     This data source provides the list of Suppressions in Oracle Cloud Infrastructure Email service.

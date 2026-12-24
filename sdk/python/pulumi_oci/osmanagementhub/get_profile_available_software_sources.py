@@ -160,10 +160,10 @@ def get_profile_available_software_sources(compartment_id: Optional[_builtins.st
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         profile_id=pulumi.get(__ret__, 'profile_id'))
-def get_profile_available_software_sources_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  display_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  display_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetProfileAvailableSoftwareSourcesFilterArgs', 'GetProfileAvailableSoftwareSourcesFilterArgsDict', 'outputs.GetProfileAvailableSoftwareSourcesFilterResult']]]]] = None,
+def get_profile_available_software_sources_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  display_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  display_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetProfileAvailableSoftwareSourcesFilterArgs', 'GetProfileAvailableSoftwareSourcesFilterArgsDict', 'outputs.GetProfileAvailableSoftwareSourcesFilterResult']]]]] = None,
                                                   profile_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProfileAvailableSoftwareSourcesResult]:
     """

@@ -146,9 +146,9 @@ def get_db_credentials(filters: Optional[Sequence[Union['GetDbCredentialsFilterA
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'),
         user_id=pulumi.get(__ret__, 'user_id'))
-def get_db_credentials_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDbCredentialsFilterArgs', 'GetDbCredentialsFilterArgsDict', 'outputs.GetDbCredentialsFilterResult']]]]] = None,
-                              name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_db_credentials_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDbCredentialsFilterArgs', 'GetDbCredentialsFilterArgsDict', 'outputs.GetDbCredentialsFilterResult']]]]] = None,
+                              name: pulumi.Input[Optional[_builtins.str]] = None,
+                              state: pulumi.Input[Optional[_builtins.str]] = None,
                               user_id: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbCredentialsResult]:
     """

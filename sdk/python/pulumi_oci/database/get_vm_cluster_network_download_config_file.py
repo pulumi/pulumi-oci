@@ -126,7 +126,7 @@ def get_vm_cluster_network_download_config_file(base64_encode_content: Optional[
         exadata_infrastructure_id=pulumi.get(__ret__, 'exadata_infrastructure_id'),
         id=pulumi.get(__ret__, 'id'),
         vm_cluster_network_id=pulumi.get(__ret__, 'vm_cluster_network_id'))
-def get_vm_cluster_network_download_config_file_output(base64_encode_content: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_vm_cluster_network_download_config_file_output(base64_encode_content: pulumi.Input[Optional[_builtins.bool]] = None,
                                                        exadata_infrastructure_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                        vm_cluster_network_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVmClusterNetworkDownloadConfigFileResult]:

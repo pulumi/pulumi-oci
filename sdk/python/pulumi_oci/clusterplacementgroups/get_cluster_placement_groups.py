@@ -181,13 +181,13 @@ def get_cluster_placement_groups(ad: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'))
-def get_cluster_placement_groups_output(ad: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetClusterPlacementGroupsFilterArgs', 'GetClusterPlacementGroupsFilterArgsDict', 'outputs.GetClusterPlacementGroupsFilterResult']]]]] = None,
-                                        id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_cluster_placement_groups_output(ad: pulumi.Input[Optional[_builtins.str]] = None,
+                                        compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                        compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetClusterPlacementGroupsFilterArgs', 'GetClusterPlacementGroupsFilterArgsDict', 'outputs.GetClusterPlacementGroupsFilterResult']]]]] = None,
+                                        id: pulumi.Input[Optional[_builtins.str]] = None,
+                                        name: pulumi.Input[Optional[_builtins.str]] = None,
+                                        state: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterPlacementGroupsResult]:
     """
     This data source provides the list of Cluster Placement Groups in Oracle Cloud Infrastructure Cluster Placement Groups service.

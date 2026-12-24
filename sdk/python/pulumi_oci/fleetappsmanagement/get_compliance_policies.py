@@ -171,12 +171,12 @@ def get_compliance_policies(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'),
         type=pulumi.get(__ret__, 'type'))
-def get_compliance_policies_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCompliancePoliciesFilterArgs', 'GetCompliancePoliciesFilterArgsDict', 'outputs.GetCompliancePoliciesFilterResult']]]]] = None,
-                                   id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_compliance_policies_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCompliancePoliciesFilterArgs', 'GetCompliancePoliciesFilterArgsDict', 'outputs.GetCompliancePoliciesFilterResult']]]]] = None,
+                                   id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   state: pulumi.Input[Optional[_builtins.str]] = None,
+                                   type: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCompliancePoliciesResult]:
     """
     This data source provides the list of Compliance Policies in Oracle Cloud Infrastructure Fleet Apps Management service.

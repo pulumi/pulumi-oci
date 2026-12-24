@@ -127,8 +127,8 @@ def get_report_metadata(compartment_id: Optional[_builtins.str] = None,
         report_metadata_collections=pulumi.get(__ret__, 'report_metadata_collections'),
         report_name=pulumi.get(__ret__, 'report_name'))
 def get_report_metadata_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetReportMetadataFilterArgs', 'GetReportMetadataFilterArgsDict', 'outputs.GetReportMetadataFilterResult']]]]] = None,
-                               report_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetReportMetadataFilterArgs', 'GetReportMetadataFilterArgsDict', 'outputs.GetReportMetadataFilterResult']]]]] = None,
+                               report_name: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReportMetadataResult]:
     """
     This data source provides the list of Report Metadata in Oracle Cloud Infrastructure Fleet Apps Management service.

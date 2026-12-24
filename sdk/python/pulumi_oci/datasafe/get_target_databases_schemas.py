@@ -160,10 +160,10 @@ def get_target_databases_schemas(filters: Optional[Sequence[Union['GetTargetData
         schema_names=pulumi.get(__ret__, 'schema_names'),
         schemas=pulumi.get(__ret__, 'schemas'),
         target_database_id=pulumi.get(__ret__, 'target_database_id'))
-def get_target_databases_schemas_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetTargetDatabasesSchemasFilterArgs', 'GetTargetDatabasesSchemasFilterArgsDict', 'outputs.GetTargetDatabasesSchemasFilterResult']]]]] = None,
-                                        is_oracle_maintained: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                        schema_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        schema_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_target_databases_schemas_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetTargetDatabasesSchemasFilterArgs', 'GetTargetDatabasesSchemasFilterArgsDict', 'outputs.GetTargetDatabasesSchemasFilterResult']]]]] = None,
+                                        is_oracle_maintained: pulumi.Input[Optional[_builtins.bool]] = None,
+                                        schema_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                        schema_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                         target_database_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTargetDatabasesSchemasResult]:
     """

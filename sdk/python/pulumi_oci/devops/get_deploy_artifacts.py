@@ -170,12 +170,12 @@ def get_deploy_artifacts(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         project_id=pulumi.get(__ret__, 'project_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_deploy_artifacts_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDeployArtifactsFilterArgs', 'GetDeployArtifactsFilterArgsDict', 'outputs.GetDeployArtifactsFilterResult']]]]] = None,
-                                id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_deploy_artifacts_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDeployArtifactsFilterArgs', 'GetDeployArtifactsFilterArgsDict', 'outputs.GetDeployArtifactsFilterResult']]]]] = None,
+                                id: pulumi.Input[Optional[_builtins.str]] = None,
+                                project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                state: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDeployArtifactsResult]:
     """
     This data source provides the list of Deploy Artifacts in Oracle Cloud Infrastructure Devops service.

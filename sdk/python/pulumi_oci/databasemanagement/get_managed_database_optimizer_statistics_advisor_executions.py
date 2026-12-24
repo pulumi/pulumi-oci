@@ -142,10 +142,10 @@ def get_managed_database_optimizer_statistics_advisor_executions(end_time_less_t
         managed_database_id=pulumi.get(__ret__, 'managed_database_id'),
         optimizer_statistics_advisor_executions_collections=pulumi.get(__ret__, 'optimizer_statistics_advisor_executions_collections'),
         start_time_greater_than_or_equal_to=pulumi.get(__ret__, 'start_time_greater_than_or_equal_to'))
-def get_managed_database_optimizer_statistics_advisor_executions_output(end_time_less_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedDatabaseOptimizerStatisticsAdvisorExecutionsFilterArgs', 'GetManagedDatabaseOptimizerStatisticsAdvisorExecutionsFilterArgsDict', 'outputs.GetManagedDatabaseOptimizerStatisticsAdvisorExecutionsFilterResult']]]]] = None,
+def get_managed_database_optimizer_statistics_advisor_executions_output(end_time_less_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedDatabaseOptimizerStatisticsAdvisorExecutionsFilterArgs', 'GetManagedDatabaseOptimizerStatisticsAdvisorExecutionsFilterArgsDict', 'outputs.GetManagedDatabaseOptimizerStatisticsAdvisorExecutionsFilterResult']]]]] = None,
                                                                         managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                        start_time_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                                        start_time_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
                                                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabaseOptimizerStatisticsAdvisorExecutionsResult]:
     """
     This data source provides the list of Managed Database Optimizer Statistics Advisor Executions in Oracle Cloud Infrastructure Database Management service.

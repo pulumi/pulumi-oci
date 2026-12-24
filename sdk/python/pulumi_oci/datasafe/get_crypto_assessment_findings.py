@@ -197,13 +197,13 @@ def get_crypto_assessment_findings(category: Optional[_builtins.str] = None,
         is_quantum_readiness_check=pulumi.get(__ret__, 'is_quantum_readiness_check'),
         status=pulumi.get(__ret__, 'status'),
         title=pulumi.get(__ret__, 'title'))
-def get_crypto_assessment_findings_output(category: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_crypto_assessment_findings_output(category: pulumi.Input[Optional[_builtins.str]] = None,
                                           crypto_assessment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCryptoAssessmentFindingsFilterArgs', 'GetCryptoAssessmentFindingsFilterArgsDict', 'outputs.GetCryptoAssessmentFindingsFilterResult']]]]] = None,
-                                          finding_key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          is_quantum_readiness_check: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                          status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          title: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCryptoAssessmentFindingsFilterArgs', 'GetCryptoAssessmentFindingsFilterArgsDict', 'outputs.GetCryptoAssessmentFindingsFilterResult']]]]] = None,
+                                          finding_key: pulumi.Input[Optional[_builtins.str]] = None,
+                                          is_quantum_readiness_check: pulumi.Input[Optional[_builtins.bool]] = None,
+                                          status: pulumi.Input[Optional[_builtins.str]] = None,
+                                          title: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCryptoAssessmentFindingsResult]:
     """
     This data source provides the list of Crypto Assessment Findings in Oracle Cloud Infrastructure Data Safe service.

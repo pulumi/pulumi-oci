@@ -181,11 +181,11 @@ def get_service_providers(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         supported_resource_type=pulumi.get(__ret__, 'supported_resource_type'))
 def get_service_providers_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetServiceProvidersFilterArgs', 'GetServiceProvidersFilterArgsDict', 'outputs.GetServiceProvidersFilterResult']]]]] = None,
-                                 name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 service_provider_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 supported_resource_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServiceProvidersFilterArgs', 'GetServiceProvidersFilterArgsDict', 'outputs.GetServiceProvidersFilterResult']]]]] = None,
+                                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 service_provider_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                 state: pulumi.Input[Optional[_builtins.str]] = None,
+                                 supported_resource_type: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServiceProvidersResult]:
     """
     This data source provides the list of Service Providers in Oracle Cloud Infrastructure Delegate Access Control service.

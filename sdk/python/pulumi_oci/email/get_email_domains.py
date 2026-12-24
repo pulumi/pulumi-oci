@@ -154,10 +154,10 @@ def get_email_domains(compartment_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         state=pulumi.get(__ret__, 'state'))
 def get_email_domains_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetEmailDomainsFilterArgs', 'GetEmailDomainsFilterArgsDict', 'outputs.GetEmailDomainsFilterResult']]]]] = None,
-                             id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetEmailDomainsFilterArgs', 'GetEmailDomainsFilterArgsDict', 'outputs.GetEmailDomainsFilterResult']]]]] = None,
+                             id: pulumi.Input[Optional[_builtins.str]] = None,
+                             name: pulumi.Input[Optional[_builtins.str]] = None,
+                             state: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEmailDomainsResult]:
     """
     This data source provides the list of Email Domains in Oracle Cloud Infrastructure Email service.

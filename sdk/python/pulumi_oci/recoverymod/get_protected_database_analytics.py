@@ -180,11 +180,11 @@ def get_protected_database_analytics(compartment_id: Optional[_builtins.str] = N
         metric_names=pulumi.get(__ret__, 'metric_names'),
         protected_database_analytics_collections=pulumi.get(__ret__, 'protected_database_analytics_collections'),
         should_include_deleted=pulumi.get(__ret__, 'should_include_deleted'))
-def get_protected_database_analytics_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetProtectedDatabaseAnalyticsFilterArgs', 'GetProtectedDatabaseAnalyticsFilterArgsDict', 'outputs.GetProtectedDatabaseAnalyticsFilterResult']]]]] = None,
-                                            group_bies: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                            metric_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                            should_include_deleted: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_protected_database_analytics_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetProtectedDatabaseAnalyticsFilterArgs', 'GetProtectedDatabaseAnalyticsFilterArgsDict', 'outputs.GetProtectedDatabaseAnalyticsFilterResult']]]]] = None,
+                                            group_bies: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                            metric_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                            should_include_deleted: pulumi.Input[Optional[_builtins.bool]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProtectedDatabaseAnalyticsResult]:
     """
     This data source provides the list of Protected Database Analytics in Oracle Cloud Infrastructure Recovery service.

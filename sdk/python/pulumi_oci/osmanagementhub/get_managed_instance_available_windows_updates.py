@@ -199,14 +199,14 @@ def get_managed_instance_available_windows_updates(classification_types: Optiona
         is_installable=pulumi.get(__ret__, 'is_installable'),
         managed_instance_id=pulumi.get(__ret__, 'managed_instance_id'),
         names=pulumi.get(__ret__, 'names'))
-def get_managed_instance_available_windows_updates_output(classification_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                          compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                          display_name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedInstanceAvailableWindowsUpdatesFilterArgs', 'GetManagedInstanceAvailableWindowsUpdatesFilterArgsDict', 'outputs.GetManagedInstanceAvailableWindowsUpdatesFilterResult']]]]] = None,
-                                                          is_installable: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_managed_instance_available_windows_updates_output(classification_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                          compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                          display_name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedInstanceAvailableWindowsUpdatesFilterArgs', 'GetManagedInstanceAvailableWindowsUpdatesFilterArgsDict', 'outputs.GetManagedInstanceAvailableWindowsUpdatesFilterResult']]]]] = None,
+                                                          is_installable: pulumi.Input[Optional[_builtins.str]] = None,
                                                           managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                          names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                                          names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedInstanceAvailableWindowsUpdatesResult]:
     """
     This data source provides the list of Managed Instance Available Windows Updates in Oracle Cloud Infrastructure Os Management Hub service.

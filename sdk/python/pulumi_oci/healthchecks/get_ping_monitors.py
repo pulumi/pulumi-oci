@@ -153,9 +153,9 @@ def get_ping_monitors(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         ping_monitors=pulumi.get(__ret__, 'ping_monitors'))
 def get_ping_monitors_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPingMonitorsFilterArgs', 'GetPingMonitorsFilterArgsDict', 'outputs.GetPingMonitorsFilterResult']]]]] = None,
-                             home_region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPingMonitorsFilterArgs', 'GetPingMonitorsFilterArgsDict', 'outputs.GetPingMonitorsFilterResult']]]]] = None,
+                             home_region: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPingMonitorsResult]:
     """
     This data source provides the list of Ping Monitors in Oracle Cloud Infrastructure Health Checks service.

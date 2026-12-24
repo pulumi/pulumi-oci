@@ -198,12 +198,12 @@ def get_dbmulticloud_oracle_db_azure_blob_mounts(compartment_id: Optional[_built
         oracle_db_azure_connector_id=pulumi.get(__ret__, 'oracle_db_azure_connector_id'),
         state=pulumi.get(__ret__, 'state'))
 def get_dbmulticloud_oracle_db_azure_blob_mounts_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                        display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDbmulticloudOracleDbAzureBlobMountsFilterArgs', 'GetDbmulticloudOracleDbAzureBlobMountsFilterArgsDict', 'outputs.GetDbmulticloudOracleDbAzureBlobMountsFilterResult']]]]] = None,
-                                                        oracle_db_azure_blob_container_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        oracle_db_azure_blob_mount_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        oracle_db_azure_connector_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                        state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                        display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDbmulticloudOracleDbAzureBlobMountsFilterArgs', 'GetDbmulticloudOracleDbAzureBlobMountsFilterArgsDict', 'outputs.GetDbmulticloudOracleDbAzureBlobMountsFilterResult']]]]] = None,
+                                                        oracle_db_azure_blob_container_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        oracle_db_azure_blob_mount_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        oracle_db_azure_connector_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                        state: pulumi.Input[Optional[_builtins.str]] = None,
                                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbmulticloudOracleDbAzureBlobMountsResult]:
     """
     This data source provides the list of Oracle Db Azure Blob Mounts in Oracle Cloud Infrastructure Dbmulticloud service.

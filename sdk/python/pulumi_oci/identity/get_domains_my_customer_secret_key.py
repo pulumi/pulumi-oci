@@ -362,10 +362,10 @@ def get_domains_my_customer_secret_key(authorization: Optional[_builtins.str] = 
         tags=pulumi.get(__ret__, 'tags'),
         tenancy_ocid=pulumi.get(__ret__, 'tenancy_ocid'),
         users=pulumi.get(__ret__, 'users'))
-def get_domains_my_customer_secret_key_output(authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_my_customer_secret_key_output(authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                               idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                                               my_customer_secret_key_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsMyCustomerSecretKeyResult]:
     """
     This data source provides details about a specific My Customer Secret Key resource in Oracle Cloud Infrastructure Identity Domains service.

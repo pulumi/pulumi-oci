@@ -150,8 +150,8 @@ def get_internal_occm_demand_signal_catalogs(compartment_id: Optional[_builtins.
         occ_customer_group_id=pulumi.get(__ret__, 'occ_customer_group_id'),
         occm_demand_signal_catalog_collections=pulumi.get(__ret__, 'occm_demand_signal_catalog_collections'))
 def get_internal_occm_demand_signal_catalogs_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInternalOccmDemandSignalCatalogsFilterArgs', 'GetInternalOccmDemandSignalCatalogsFilterArgsDict', 'outputs.GetInternalOccmDemandSignalCatalogsFilterResult']]]]] = None,
+                                                    display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInternalOccmDemandSignalCatalogsFilterArgs', 'GetInternalOccmDemandSignalCatalogsFilterArgsDict', 'outputs.GetInternalOccmDemandSignalCatalogsFilterResult']]]]] = None,
                                                     occ_customer_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInternalOccmDemandSignalCatalogsResult]:
     """

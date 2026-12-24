@@ -117,8 +117,8 @@ def get_allowed_domain_license_types(current_license_type_name: Optional[_builti
         current_license_type_name=pulumi.get(__ret__, 'current_license_type_name'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_allowed_domain_license_types_output(current_license_type_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAllowedDomainLicenseTypesFilterArgs', 'GetAllowedDomainLicenseTypesFilterArgsDict', 'outputs.GetAllowedDomainLicenseTypesFilterResult']]]]] = None,
+def get_allowed_domain_license_types_output(current_license_type_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAllowedDomainLicenseTypesFilterArgs', 'GetAllowedDomainLicenseTypesFilterArgsDict', 'outputs.GetAllowedDomainLicenseTypesFilterResult']]]]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAllowedDomainLicenseTypesResult]:
     """
     This data source provides the list of Allowed Domain License Types in Oracle Cloud Infrastructure Identity service.

@@ -185,13 +185,13 @@ def get_fleet_uncorrelated_packages(application_id: Optional[_builtins.str] = No
         time_end=pulumi.get(__ret__, 'time_end'),
         time_start=pulumi.get(__ret__, 'time_start'),
         uncorrelated_package_usage_collections=pulumi.get(__ret__, 'uncorrelated_package_usage_collections'))
-def get_fleet_uncorrelated_packages_output(application_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFleetUncorrelatedPackagesFilterArgs', 'GetFleetUncorrelatedPackagesFilterArgsDict', 'outputs.GetFleetUncorrelatedPackagesFilterResult']]]]] = None,
+def get_fleet_uncorrelated_packages_output(application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFleetUncorrelatedPackagesFilterArgs', 'GetFleetUncorrelatedPackagesFilterArgsDict', 'outputs.GetFleetUncorrelatedPackagesFilterResult']]]]] = None,
                                            fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           managed_instance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           package_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           time_end: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           time_start: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                           package_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                           time_end: pulumi.Input[Optional[_builtins.str]] = None,
+                                           time_start: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetUncorrelatedPackagesResult]:
     """
     This data source provides the list of Fleet Uncorrelated Packages in Oracle Cloud Infrastructure Jms service.

@@ -238,15 +238,15 @@ def get_domains_social_identity_providers(authorization: Optional[_builtins.str]
         sort_order=pulumi.get(__ret__, 'sort_order'),
         start_index=pulumi.get(__ret__, 'start_index'),
         total_results=pulumi.get(__ret__, 'total_results'))
-def get_domains_social_identity_providers_output(authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_social_identity_providers_output(authorization: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                  idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                                 resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 social_identity_provider_count: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                 social_identity_provider_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 sort_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 sort_order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 start_index: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                                 resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 social_identity_provider_count: pulumi.Input[Optional[_builtins.int]] = None,
+                                                 social_identity_provider_filter: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 sort_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 sort_order: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 start_index: pulumi.Input[Optional[_builtins.int]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsSocialIdentityProvidersResult]:
     """
     This data source provides the list of Social Identity Providers in Oracle Cloud Infrastructure Identity Domains service.

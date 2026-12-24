@@ -205,13 +205,13 @@ def get_monitoring_template_alarm_conditions(alarm_condition_id: Optional[_built
         state=pulumi.get(__ret__, 'state'),
         status=pulumi.get(__ret__, 'status'))
 def get_monitoring_template_alarm_conditions_output(alarm_condition_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMonitoringTemplateAlarmConditionsFilterArgs', 'GetMonitoringTemplateAlarmConditionsFilterArgsDict', 'outputs.GetMonitoringTemplateAlarmConditionsFilterResult']]]]] = None,
-                                                    metric_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                                    compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMonitoringTemplateAlarmConditionsFilterArgs', 'GetMonitoringTemplateAlarmConditionsFilterArgsDict', 'outputs.GetMonitoringTemplateAlarmConditionsFilterResult']]]]] = None,
+                                                    metric_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                     monitoring_template_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    resource_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                    state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                    resource_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                    state: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    status: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMonitoringTemplateAlarmConditionsResult]:
     """
     This data source provides the list of Monitoring Template Alarm Conditions in Oracle Cloud Infrastructure Stack Monitoring service.

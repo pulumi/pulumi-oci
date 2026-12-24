@@ -126,9 +126,9 @@ def get_fleet_error_analytics(compartment_id: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         fleet_error_aggregation_collections=pulumi.get(__ret__, 'fleet_error_aggregation_collections'),
         id=pulumi.get(__ret__, 'id'))
-def get_fleet_error_analytics_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFleetErrorAnalyticsFilterArgs', 'GetFleetErrorAnalyticsFilterArgsDict', 'outputs.GetFleetErrorAnalyticsFilterResult']]]]] = None,
+def get_fleet_error_analytics_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFleetErrorAnalyticsFilterArgs', 'GetFleetErrorAnalyticsFilterArgsDict', 'outputs.GetFleetErrorAnalyticsFilterResult']]]]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetErrorAnalyticsResult]:
     """
     This data source provides the list of Fleet Error Analytics in Oracle Cloud Infrastructure Jms service.

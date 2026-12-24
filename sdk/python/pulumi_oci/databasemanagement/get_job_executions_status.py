@@ -172,10 +172,10 @@ def get_job_executions_status(compartment_id: Optional[_builtins.str] = None,
         start_time=pulumi.get(__ret__, 'start_time'))
 def get_job_executions_status_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      end_time: pulumi.Input[Optional[_builtins.str]] = None,
-                                     id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     managed_database_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     managed_database_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     managed_database_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     name: pulumi.Input[Optional[_builtins.str]] = None,
                                      start_time: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetJobExecutionsStatusResult]:
     """

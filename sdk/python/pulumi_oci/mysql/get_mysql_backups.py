@@ -214,14 +214,14 @@ def get_mysql_backups(backup_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         soft_delete=pulumi.get(__ret__, 'soft_delete'),
         state=pulumi.get(__ret__, 'state'))
-def get_mysql_backups_output(backup_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_mysql_backups_output(backup_id: pulumi.Input[Optional[_builtins.str]] = None,
                              compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             creation_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             db_system_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMysqlBackupsFilterArgs', 'GetMysqlBackupsFilterArgsDict', 'outputs.GetMysqlBackupsFilterResult']]]]] = None,
-                             soft_delete: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             creation_type: pulumi.Input[Optional[_builtins.str]] = None,
+                             db_system_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMysqlBackupsFilterArgs', 'GetMysqlBackupsFilterArgsDict', 'outputs.GetMysqlBackupsFilterResult']]]]] = None,
+                             soft_delete: pulumi.Input[Optional[_builtins.str]] = None,
+                             state: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMysqlBackupsResult]:
     """
     This data source provides the list of Mysql Backups in Oracle Cloud Infrastructure MySQL Database service.

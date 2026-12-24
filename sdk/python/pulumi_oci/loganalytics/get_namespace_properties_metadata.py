@@ -174,11 +174,11 @@ def get_namespace_properties_metadata(constraints: Optional[_builtins.str] = Non
         name=pulumi.get(__ret__, 'name'),
         namespace=pulumi.get(__ret__, 'namespace'),
         property_metadata_summary_collections=pulumi.get(__ret__, 'property_metadata_summary_collections'))
-def get_namespace_properties_metadata_output(constraints: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             display_text: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNamespacePropertiesMetadataFilterArgs', 'GetNamespacePropertiesMetadataFilterArgsDict', 'outputs.GetNamespacePropertiesMetadataFilterResult']]]]] = None,
-                                             level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_namespace_properties_metadata_output(constraints: pulumi.Input[Optional[_builtins.str]] = None,
+                                             display_text: pulumi.Input[Optional[_builtins.str]] = None,
+                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNamespacePropertiesMetadataFilterArgs', 'GetNamespacePropertiesMetadataFilterArgsDict', 'outputs.GetNamespacePropertiesMetadataFilterResult']]]]] = None,
+                                             level: pulumi.Input[Optional[_builtins.str]] = None,
+                                             name: pulumi.Input[Optional[_builtins.str]] = None,
                                              namespace: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNamespacePropertiesMetadataResult]:
     """

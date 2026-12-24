@@ -198,7 +198,7 @@ def get_managed_preferred_credential(credential_name: Optional[_builtins.str] = 
         user_name=pulumi.get(__ret__, 'user_name'))
 def get_managed_preferred_credential_output(credential_name: pulumi.Input[Optional[_builtins.str]] = None,
                                             managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            named_credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            named_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedPreferredCredentialResult]:
     """
     This data source provides details about a specific Managed Database Preferred Credential resource in Oracle Cloud Infrastructure Database Management service.

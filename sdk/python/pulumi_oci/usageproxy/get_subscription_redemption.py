@@ -143,8 +143,8 @@ def get_subscription_redemption(subscription_id: Optional[_builtins.str] = None,
         time_redeemed_less_than=pulumi.get(__ret__, 'time_redeemed_less_than'))
 def get_subscription_redemption_output(subscription_id: pulumi.Input[Optional[_builtins.str]] = None,
                                        tenancy_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       time_redeemed_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       time_redeemed_less_than: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       time_redeemed_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                       time_redeemed_less_than: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubscriptionRedemptionResult]:
     """
     This data source provides details about a specific Subscription Redemption resource in Oracle Cloud Infrastructure Usage Proxy service.

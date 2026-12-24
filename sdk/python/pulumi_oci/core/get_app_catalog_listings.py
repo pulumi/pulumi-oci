@@ -146,10 +146,10 @@ def get_app_catalog_listings(display_name: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         publisher_name=pulumi.get(__ret__, 'publisher_name'),
         publisher_type=pulumi.get(__ret__, 'publisher_type'))
-def get_app_catalog_listings_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAppCatalogListingsFilterArgs', 'GetAppCatalogListingsFilterArgsDict', 'outputs.GetAppCatalogListingsFilterResult']]]]] = None,
-                                    publisher_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    publisher_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_app_catalog_listings_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAppCatalogListingsFilterArgs', 'GetAppCatalogListingsFilterArgsDict', 'outputs.GetAppCatalogListingsFilterResult']]]]] = None,
+                                    publisher_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                    publisher_type: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppCatalogListingsResult]:
     """
     This data source provides the list of App Catalog Listings in Oracle Cloud Infrastructure Core service.

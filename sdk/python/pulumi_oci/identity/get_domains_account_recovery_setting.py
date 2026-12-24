@@ -365,11 +365,11 @@ def get_domains_account_recovery_setting(account_recovery_setting_id: Optional[_
         tags=pulumi.get(__ret__, 'tags'),
         tenancy_ocid=pulumi.get(__ret__, 'tenancy_ocid'))
 def get_domains_account_recovery_setting_output(account_recovery_setting_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                                authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                                 idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                                resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsAccountRecoverySettingResult]:
     """
     This data source provides details about a specific Account Recovery Setting resource in Oracle Cloud Infrastructure Identity Domains service.

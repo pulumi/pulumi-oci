@@ -126,9 +126,9 @@ def get_publishers(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         publisher_id=pulumi.get(__ret__, 'publisher_id'),
         publishers=pulumi.get(__ret__, 'publishers'))
-def get_publishers_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPublishersFilterArgs', 'GetPublishersFilterArgsDict', 'outputs.GetPublishersFilterResult']]]]] = None,
-                          publisher_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_publishers_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPublishersFilterArgs', 'GetPublishersFilterArgsDict', 'outputs.GetPublishersFilterResult']]]]] = None,
+                          publisher_id: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPublishersResult]:
     """
     This data source provides the list of Publishers in Oracle Cloud Infrastructure Marketplace service.

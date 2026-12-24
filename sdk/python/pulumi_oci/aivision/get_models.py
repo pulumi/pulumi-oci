@@ -170,12 +170,12 @@ def get_models(compartment_id: Optional[_builtins.str] = None,
         model_collections=pulumi.get(__ret__, 'model_collections'),
         project_id=pulumi.get(__ret__, 'project_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_models_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetModelsFilterArgs', 'GetModelsFilterArgsDict', 'outputs.GetModelsFilterResult']]]]] = None,
-                      id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      project_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                      state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_models_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                      display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetModelsFilterArgs', 'GetModelsFilterArgsDict', 'outputs.GetModelsFilterResult']]]]] = None,
+                      id: pulumi.Input[Optional[_builtins.str]] = None,
+                      project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                      state: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetModelsResult]:
     """
     This data source provides the list of Models in Oracle Cloud Infrastructure Ai Vision service.

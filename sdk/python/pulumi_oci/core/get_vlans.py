@@ -167,10 +167,10 @@ def get_vlans(compartment_id: Optional[_builtins.str] = None,
         vcn_id=pulumi.get(__ret__, 'vcn_id'),
         vlans=pulumi.get(__ret__, 'vlans'))
 def get_vlans_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetVlansFilterArgs', 'GetVlansFilterArgsDict', 'outputs.GetVlansFilterResult']]]]] = None,
-                     state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     vcn_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetVlansFilterArgs', 'GetVlansFilterArgsDict', 'outputs.GetVlansFilterResult']]]]] = None,
+                     state: pulumi.Input[Optional[_builtins.str]] = None,
+                     vcn_id: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVlansResult]:
     """
     This data source provides the list of Vlans in Oracle Cloud Infrastructure Core service.

@@ -145,8 +145,8 @@ def get_dedicated_ai_cluster_allocatable_gpus(capacity_reservation_id: Optional[
         id=pulumi.get(__ret__, 'id'))
 def get_dedicated_ai_cluster_allocatable_gpus_output(capacity_reservation_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                      compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                     compute_shape: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDedicatedAiClusterAllocatableGpusFilterArgs', 'GetDedicatedAiClusterAllocatableGpusFilterArgsDict', 'outputs.GetDedicatedAiClusterAllocatableGpusFilterResult']]]]] = None,
+                                                     compute_shape: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDedicatedAiClusterAllocatableGpusFilterArgs', 'GetDedicatedAiClusterAllocatableGpusFilterArgsDict', 'outputs.GetDedicatedAiClusterAllocatableGpusFilterResult']]]]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDedicatedAiClusterAllocatableGpusResult]:
     """
     This data source provides the list of Dedicated Ai Cluster Allocatable Gpus in Oracle Cloud Infrastructure Generative AI service.

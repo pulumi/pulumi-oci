@@ -321,7 +321,7 @@ def get_resource_action(include_resource_metadata: Optional[_builtins.bool] = No
         time_status_begin=pulumi.get(__ret__, 'time_status_begin'),
         time_status_end=pulumi.get(__ret__, 'time_status_end'),
         time_updated=pulumi.get(__ret__, 'time_updated'))
-def get_resource_action_output(include_resource_metadata: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_resource_action_output(include_resource_metadata: pulumi.Input[Optional[_builtins.bool]] = None,
                                resource_action_id: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetResourceActionResult]:
     """

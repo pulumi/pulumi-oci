@@ -128,8 +128,8 @@ def get_cloud_autonomous_vm_cluster_acd_resource_usages(cloud_autonomous_vm_clus
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
 def get_cloud_autonomous_vm_cluster_acd_resource_usages_output(cloud_autonomous_vm_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                               compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCloudAutonomousVmClusterAcdResourceUsagesFilterArgs', 'GetCloudAutonomousVmClusterAcdResourceUsagesFilterArgsDict', 'outputs.GetCloudAutonomousVmClusterAcdResourceUsagesFilterResult']]]]] = None,
+                                                               compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCloudAutonomousVmClusterAcdResourceUsagesFilterArgs', 'GetCloudAutonomousVmClusterAcdResourceUsagesFilterArgsDict', 'outputs.GetCloudAutonomousVmClusterAcdResourceUsagesFilterResult']]]]] = None,
                                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCloudAutonomousVmClusterAcdResourceUsagesResult]:
     """
     This data source provides the list of Cloud Autonomous Vm Cluster Acd Resource Usages in Oracle Cloud Infrastructure Database service.

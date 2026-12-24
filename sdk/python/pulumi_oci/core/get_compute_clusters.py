@@ -150,10 +150,10 @@ def get_compute_clusters(availability_domain: Optional[_builtins.str] = None,
         display_name=pulumi.get(__ret__, 'display_name'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_compute_clusters_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_compute_clusters_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                                 compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetComputeClustersFilterArgs', 'GetComputeClustersFilterArgsDict', 'outputs.GetComputeClustersFilterResult']]]]] = None,
+                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetComputeClustersFilterArgs', 'GetComputeClustersFilterArgsDict', 'outputs.GetComputeClustersFilterResult']]]]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputeClustersResult]:
     """
     This data source provides the list of Compute Clusters in Oracle Cloud Infrastructure Core service.

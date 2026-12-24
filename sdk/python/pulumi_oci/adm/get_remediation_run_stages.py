@@ -149,10 +149,10 @@ def get_remediation_run_stages(filters: Optional[Sequence[Union['GetRemediationR
         remediation_run_stage_collections=pulumi.get(__ret__, 'remediation_run_stage_collections'),
         status=pulumi.get(__ret__, 'status'),
         type=pulumi.get(__ret__, 'type'))
-def get_remediation_run_stages_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRemediationRunStagesFilterArgs', 'GetRemediationRunStagesFilterArgsDict', 'outputs.GetRemediationRunStagesFilterResult']]]]] = None,
+def get_remediation_run_stages_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRemediationRunStagesFilterArgs', 'GetRemediationRunStagesFilterArgsDict', 'outputs.GetRemediationRunStagesFilterResult']]]]] = None,
                                       remediation_run_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      status: pulumi.Input[Optional[_builtins.str]] = None,
+                                      type: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRemediationRunStagesResult]:
     """
     This data source provides the list of Remediation Run Stages in Oracle Cloud Infrastructure Adm service.

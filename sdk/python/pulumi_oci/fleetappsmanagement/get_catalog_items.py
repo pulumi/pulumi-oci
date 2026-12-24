@@ -228,15 +228,15 @@ def get_catalog_items(catalog_listing_id: Optional[_builtins.str] = None,
         package_type=pulumi.get(__ret__, 'package_type'),
         should_list_public_items=pulumi.get(__ret__, 'should_list_public_items'),
         state=pulumi.get(__ret__, 'state'))
-def get_catalog_items_output(catalog_listing_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             catalog_listing_version_criteria: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_catalog_items_output(catalog_listing_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             catalog_listing_version_criteria: pulumi.Input[Optional[_builtins.str]] = None,
                              compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             config_source_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetCatalogItemsFilterArgs', 'GetCatalogItemsFilterArgsDict', 'outputs.GetCatalogItemsFilterResult']]]]] = None,
-                             package_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             should_list_public_items: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             config_source_type: pulumi.Input[Optional[_builtins.str]] = None,
+                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetCatalogItemsFilterArgs', 'GetCatalogItemsFilterArgsDict', 'outputs.GetCatalogItemsFilterResult']]]]] = None,
+                             package_type: pulumi.Input[Optional[_builtins.str]] = None,
+                             should_list_public_items: pulumi.Input[Optional[_builtins.bool]] = None,
+                             state: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCatalogItemsResult]:
     """
     This data source provides the list of Catalog Items in Oracle Cloud Infrastructure Fleet Apps Management service.

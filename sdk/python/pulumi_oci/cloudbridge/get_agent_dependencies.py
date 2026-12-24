@@ -177,12 +177,12 @@ def get_agent_dependencies(agent_id: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
-def get_agent_dependencies_output(agent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_agent_dependencies_output(agent_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  environment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAgentDependenciesFilterArgs', 'GetAgentDependenciesFilterArgsDict', 'outputs.GetAgentDependenciesFilterResult']]]]] = None,
-                                  state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                  environment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAgentDependenciesFilterArgs', 'GetAgentDependenciesFilterArgsDict', 'outputs.GetAgentDependenciesFilterResult']]]]] = None,
+                                  state: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentDependenciesResult]:
     """
     This data source provides the list of Agent Dependencies in Oracle Cloud Infrastructure Cloud Bridge service.

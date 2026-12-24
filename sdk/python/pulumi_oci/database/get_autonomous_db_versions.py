@@ -136,8 +136,8 @@ def get_autonomous_db_versions(compartment_id: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
 def get_autonomous_db_versions_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      db_workload: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAutonomousDbVersionsFilterArgs', 'GetAutonomousDbVersionsFilterArgsDict', 'outputs.GetAutonomousDbVersionsFilterResult']]]]] = None,
+                                      db_workload: pulumi.Input[Optional[_builtins.str]] = None,
+                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAutonomousDbVersionsFilterArgs', 'GetAutonomousDbVersionsFilterArgsDict', 'outputs.GetAutonomousDbVersionsFilterResult']]]]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAutonomousDbVersionsResult]:
     """
     This data source provides the list of Autonomous Db Versions in Oracle Cloud Infrastructure Database service.

@@ -586,11 +586,11 @@ def get_domains_account_mgmt_info(account_mgmt_info_id: Optional[_builtins.str] 
         uid=pulumi.get(__ret__, 'uid'),
         user_wallet_artifacts=pulumi.get(__ret__, 'user_wallet_artifacts'))
 def get_domains_account_mgmt_info_output(account_mgmt_info_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                         attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                         attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                         authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                          idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                         resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                         resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsAccountMgmtInfoResult]:
     """
     This data source provides details about a specific Account Mgmt Info resource in Oracle Cloud Infrastructure Identity Domains service.

@@ -192,12 +192,12 @@ def get_on_premise_vantage_point_workers(apm_domain_id: Optional[_builtins.str] 
         status=pulumi.get(__ret__, 'status'),
         worker_collections=pulumi.get(__ret__, 'worker_collections'))
 def get_on_premise_vantage_point_workers_output(apm_domain_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                capability: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOnPremiseVantagePointWorkersFilterArgs', 'GetOnPremiseVantagePointWorkersFilterArgsDict', 'outputs.GetOnPremiseVantagePointWorkersFilterResult']]]]] = None,
-                                                name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                capability: pulumi.Input[Optional[_builtins.str]] = None,
+                                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOnPremiseVantagePointWorkersFilterArgs', 'GetOnPremiseVantagePointWorkersFilterArgsDict', 'outputs.GetOnPremiseVantagePointWorkersFilterResult']]]]] = None,
+                                                name: pulumi.Input[Optional[_builtins.str]] = None,
                                                 on_premise_vantage_point_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                status: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOnPremiseVantagePointWorkersResult]:
     """
     This data source provides the list of On Premise Vantage Point Workers in Oracle Cloud Infrastructure APM Availability Monitoring service (aka APM Synthetics Service).

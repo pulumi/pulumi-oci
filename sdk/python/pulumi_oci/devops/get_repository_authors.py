@@ -126,8 +126,8 @@ def get_repository_authors(filters: Optional[Sequence[Union['GetRepositoryAuthor
         ref_name=pulumi.get(__ret__, 'ref_name'),
         repository_author_collections=pulumi.get(__ret__, 'repository_author_collections'),
         repository_id=pulumi.get(__ret__, 'repository_id'))
-def get_repository_authors_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRepositoryAuthorsFilterArgs', 'GetRepositoryAuthorsFilterArgsDict', 'outputs.GetRepositoryAuthorsFilterResult']]]]] = None,
-                                  ref_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_repository_authors_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRepositoryAuthorsFilterArgs', 'GetRepositoryAuthorsFilterArgsDict', 'outputs.GetRepositoryAuthorsFilterResult']]]]] = None,
+                                  ref_name: pulumi.Input[Optional[_builtins.str]] = None,
                                   repository_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRepositoryAuthorsResult]:
     """

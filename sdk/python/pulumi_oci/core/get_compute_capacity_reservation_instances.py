@@ -146,10 +146,10 @@ def get_compute_capacity_reservation_instances(availability_domain: Optional[_bu
         compartment_id=pulumi.get(__ret__, 'compartment_id'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_compute_capacity_reservation_instances_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_compute_capacity_reservation_instances_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
                                                       capacity_reservation_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                      compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetComputeCapacityReservationInstancesFilterArgs', 'GetComputeCapacityReservationInstancesFilterArgsDict', 'outputs.GetComputeCapacityReservationInstancesFilterResult']]]]] = None,
+                                                      compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetComputeCapacityReservationInstancesFilterArgs', 'GetComputeCapacityReservationInstancesFilterArgsDict', 'outputs.GetComputeCapacityReservationInstancesFilterResult']]]]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetComputeCapacityReservationInstancesResult]:
     """
     This data source provides the list of Compute Capacity Reservation Instances in Oracle Cloud Infrastructure Core service.

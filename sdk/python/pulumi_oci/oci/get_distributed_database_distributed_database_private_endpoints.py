@@ -164,10 +164,10 @@ def get_distributed_database_distributed_database_private_endpoints(compartment_
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_distributed_database_distributed_database_private_endpoints_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                                           compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                                           display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDistributedDatabaseDistributedDatabasePrivateEndpointsFilterArgs', 'GetDistributedDatabaseDistributedDatabasePrivateEndpointsFilterArgsDict', 'outputs.GetDistributedDatabaseDistributedDatabasePrivateEndpointsFilterResult']]]]] = None,
-                                                                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                                           compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                                           display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDistributedDatabaseDistributedDatabasePrivateEndpointsFilterArgs', 'GetDistributedDatabaseDistributedDatabasePrivateEndpointsFilterArgsDict', 'outputs.GetDistributedDatabaseDistributedDatabasePrivateEndpointsFilterResult']]]]] = None,
+                                                                           state: pulumi.Input[Optional[_builtins.str]] = None,
                                                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDistributedDatabaseDistributedDatabasePrivateEndpointsResult]:
     """
     This data source provides the list of Distributed Database Private Endpoints in Oracle Cloud Infrastructure Distributed Database service.

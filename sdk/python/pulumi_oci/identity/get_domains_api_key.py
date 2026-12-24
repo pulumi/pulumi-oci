@@ -378,11 +378,11 @@ def get_domains_api_key(api_key_id: Optional[_builtins.str] = None,
         urnietfparamsscimschemasoracleidcsextensionself_change_users=pulumi.get(__ret__, 'urnietfparamsscimschemasoracleidcsextensionself_change_users'),
         users=pulumi.get(__ret__, 'users'))
 def get_domains_api_key_output(api_key_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                               attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                               attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                               authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                               resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsApiKeyResult]:
     """
     This data source provides details about a specific Api Key resource in Oracle Cloud Infrastructure Identity Domains service.

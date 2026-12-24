@@ -208,12 +208,12 @@ def get_node_pool_option(compartment_id: Optional[_builtins.str] = None,
         shapes=pulumi.get(__ret__, 'shapes'),
         should_list_all_patch_versions=pulumi.get(__ret__, 'should_list_all_patch_versions'),
         sources=pulumi.get(__ret__, 'sources'))
-def get_node_pool_option_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                node_pool_k8s_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_node_pool_option_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                node_pool_k8s_version: pulumi.Input[Optional[_builtins.str]] = None,
                                 node_pool_option_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                node_pool_os_arch: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                node_pool_os_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                should_list_all_patch_versions: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                                node_pool_os_arch: pulumi.Input[Optional[_builtins.str]] = None,
+                                node_pool_os_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                should_list_all_patch_versions: pulumi.Input[Optional[_builtins.bool]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNodePoolOptionResult]:
     """
     This data source provides details about a specific Node Pool Option resource in Oracle Cloud Infrastructure Container Engine service.

@@ -1678,11 +1678,11 @@ def get_domains_app(app_id: Optional[_builtins.str] = None,
         urnietfparamsscimschemasoracleidcsextensionweb_tier_policy_apps=pulumi.get(__ret__, 'urnietfparamsscimschemasoracleidcsextensionweb_tier_policy_apps'),
         user_roles=pulumi.get(__ret__, 'user_roles'))
 def get_domains_app_output(app_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                           attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                           attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                           authorization: pulumi.Input[Optional[_builtins.str]] = None,
                            idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                           resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsAppResult]:
     """
     This data source provides details about a specific App resource in Oracle Cloud Infrastructure Identity Domains service.

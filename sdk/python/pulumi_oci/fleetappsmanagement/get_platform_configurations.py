@@ -202,14 +202,14 @@ def get_platform_configurations(compartment_id: Optional[_builtins.str] = None,
         platform_configuration_collections=pulumi.get(__ret__, 'platform_configuration_collections'),
         state=pulumi.get(__ret__, 'state'),
         type=pulumi.get(__ret__, 'type'))
-def get_platform_configurations_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                       config_category: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPlatformConfigurationsFilterArgs', 'GetPlatformConfigurationsFilterArgsDict', 'outputs.GetPlatformConfigurationsFilterResult']]]]] = None,
-                                       id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_platform_configurations_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                       config_category: pulumi.Input[Optional[_builtins.str]] = None,
+                                       display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPlatformConfigurationsFilterArgs', 'GetPlatformConfigurationsFilterArgsDict', 'outputs.GetPlatformConfigurationsFilterResult']]]]] = None,
+                                       id: pulumi.Input[Optional[_builtins.str]] = None,
+                                       state: pulumi.Input[Optional[_builtins.str]] = None,
+                                       type: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPlatformConfigurationsResult]:
     """
     This data source provides the list of Platform Configurations in Oracle Cloud Infrastructure Fleet Apps Management service.

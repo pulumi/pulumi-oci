@@ -129,8 +129,8 @@ def get_subsetting_report_subsetting_errors(filters: Optional[Sequence[Union['Ge
         step_name=pulumi.get(__ret__, 'step_name'),
         subsetting_error_collections=pulumi.get(__ret__, 'subsetting_error_collections'),
         subsetting_report_id=pulumi.get(__ret__, 'subsetting_report_id'))
-def get_subsetting_report_subsetting_errors_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSubsettingReportSubsettingErrorsFilterArgs', 'GetSubsettingReportSubsettingErrorsFilterArgsDict', 'outputs.GetSubsettingReportSubsettingErrorsFilterResult']]]]] = None,
-                                                   step_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_subsetting_report_subsetting_errors_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSubsettingReportSubsettingErrorsFilterArgs', 'GetSubsettingReportSubsettingErrorsFilterArgsDict', 'outputs.GetSubsettingReportSubsettingErrorsFilterResult']]]]] = None,
+                                                   step_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                    subsetting_report_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubsettingReportSubsettingErrorsResult]:
     """

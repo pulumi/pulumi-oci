@@ -222,15 +222,15 @@ def get_fleet_containers(application_name: Optional[_builtins.str] = None,
         managed_instance_id=pulumi.get(__ret__, 'managed_instance_id'),
         time_started_greater_than_or_equal_to=pulumi.get(__ret__, 'time_started_greater_than_or_equal_to'),
         time_started_less_than_or_equal_to=pulumi.get(__ret__, 'time_started_less_than_or_equal_to'))
-def get_fleet_containers_output(application_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetFleetContainersFilterArgs', 'GetFleetContainersFilterArgsDict', 'outputs.GetFleetContainersFilterResult']]]]] = None,
+def get_fleet_containers_output(application_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetFleetContainersFilterArgs', 'GetFleetContainersFilterArgsDict', 'outputs.GetFleetContainersFilterResult']]]]] = None,
                                 fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                jre_security_status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                jre_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                managed_instance_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                time_started_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                time_started_less_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                jre_security_status: pulumi.Input[Optional[_builtins.str]] = None,
+                                jre_version: pulumi.Input[Optional[_builtins.str]] = None,
+                                managed_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                time_started_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                time_started_less_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFleetContainersResult]:
     """
     This data source provides the list of Fleet Containers in Oracle Cloud Infrastructure Jms service.

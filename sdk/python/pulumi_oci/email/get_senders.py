@@ -181,11 +181,11 @@ def get_senders(compartment_id: Optional[_builtins.str] = None,
         senders=pulumi.get(__ret__, 'senders'),
         state=pulumi.get(__ret__, 'state'))
 def get_senders_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                       domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       email_address: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       email_ip_pool_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSendersFilterArgs', 'GetSendersFilterArgsDict', 'outputs.GetSendersFilterResult']]]]] = None,
-                       state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       domain: pulumi.Input[Optional[_builtins.str]] = None,
+                       email_address: pulumi.Input[Optional[_builtins.str]] = None,
+                       email_ip_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSendersFilterArgs', 'GetSendersFilterArgsDict', 'outputs.GetSendersFilterResult']]]]] = None,
+                       state: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSendersResult]:
     """
     This data source provides the list of Senders in Oracle Cloud Infrastructure Email service.

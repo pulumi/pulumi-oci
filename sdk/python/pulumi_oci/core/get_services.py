@@ -98,7 +98,7 @@ def get_services(filters: Optional[Sequence[Union['GetServicesFilterArgs', 'GetS
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         services=pulumi.get(__ret__, 'services'))
-def get_services_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetServicesFilterArgs', 'GetServicesFilterArgsDict', 'outputs.GetServicesFilterResult']]]]] = None,
+def get_services_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetServicesFilterArgs', 'GetServicesFilterArgsDict', 'outputs.GetServicesFilterResult']]]]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetServicesResult]:
     """
     This data source provides the list of Services in Oracle Cloud Infrastructure Core service.

@@ -205,12 +205,12 @@ def get_mysql_configurations(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         types=pulumi.get(__ret__, 'types'))
 def get_mysql_configurations_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    configuration_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMysqlConfigurationsFilterArgs', 'GetMysqlConfigurationsFilterArgsDict', 'outputs.GetMysqlConfigurationsFilterResult']]]]] = None,
-                                    shape_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                    configuration_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                    display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMysqlConfigurationsFilterArgs', 'GetMysqlConfigurationsFilterArgsDict', 'outputs.GetMysqlConfigurationsFilterResult']]]]] = None,
+                                    shape_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                    state: pulumi.Input[Optional[_builtins.str]] = None,
+                                    types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMysqlConfigurationsResult]:
     """
     This data source provides the list of Mysql Configurations in Oracle Cloud Infrastructure MySQL Database service.

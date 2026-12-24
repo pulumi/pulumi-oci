@@ -211,14 +211,14 @@ def get_operations_insights_private_endpoints(compartment_id: Optional[_builtins
         opsi_private_endpoint_id=pulumi.get(__ret__, 'opsi_private_endpoint_id'),
         states=pulumi.get(__ret__, 'states'),
         vcn_id=pulumi.get(__ret__, 'vcn_id'))
-def get_operations_insights_private_endpoints_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOperationsInsightsPrivateEndpointsFilterArgs', 'GetOperationsInsightsPrivateEndpointsFilterArgsDict', 'outputs.GetOperationsInsightsPrivateEndpointsFilterResult']]]]] = None,
-                                                     is_used_for_rac_dbs: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                     opsi_private_endpoint_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                     states: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                     vcn_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_operations_insights_private_endpoints_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOperationsInsightsPrivateEndpointsFilterArgs', 'GetOperationsInsightsPrivateEndpointsFilterArgsDict', 'outputs.GetOperationsInsightsPrivateEndpointsFilterResult']]]]] = None,
+                                                     is_used_for_rac_dbs: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                     opsi_private_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                     states: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                     vcn_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOperationsInsightsPrivateEndpointsResult]:
     """
     This data source provides the list of Operations Insights Private Endpoints in Oracle Cloud Infrastructure Opsi service.

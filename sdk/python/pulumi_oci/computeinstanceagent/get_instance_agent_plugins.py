@@ -161,10 +161,10 @@ def get_instance_agent_plugins(compartment_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         status=pulumi.get(__ret__, 'status'))
 def get_instance_agent_plugins_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInstanceAgentPluginsFilterArgs', 'GetInstanceAgentPluginsFilterArgsDict', 'outputs.GetInstanceAgentPluginsFilterResult']]]]] = None,
+                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInstanceAgentPluginsFilterArgs', 'GetInstanceAgentPluginsFilterArgsDict', 'outputs.GetInstanceAgentPluginsFilterResult']]]]] = None,
                                       instanceagent_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      name: pulumi.Input[Optional[_builtins.str]] = None,
+                                      status: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstanceAgentPluginsResult]:
     """
     This data source provides the list of Instance Agent Plugins in Oracle Cloud Infrastructure Compute Instance Agent service.

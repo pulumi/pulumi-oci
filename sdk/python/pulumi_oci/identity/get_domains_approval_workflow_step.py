@@ -378,11 +378,11 @@ def get_domains_approval_workflow_step(approval_workflow_step_id: Optional[_buil
         tenancy_ocid=pulumi.get(__ret__, 'tenancy_ocid'),
         type=pulumi.get(__ret__, 'type'))
 def get_domains_approval_workflow_step_output(approval_workflow_step_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                              attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                              attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                              authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                               idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                              resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsApprovalWorkflowStepResult]:
     """
     This data source provides details about a specific Approval Workflow Step resource in Oracle Cloud Infrastructure Identity Domains service.

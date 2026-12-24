@@ -170,10 +170,10 @@ def get_trace_aggregated_snapshot_data(apm_domain_id: Optional[_builtins.str] = 
         span_name=pulumi.get(__ret__, 'span_name'),
         trace_key=pulumi.get(__ret__, 'trace_key'))
 def get_trace_aggregated_snapshot_data_output(apm_domain_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              server_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              service_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              span_key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              span_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              server_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                              service_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                              span_key: pulumi.Input[Optional[_builtins.str]] = None,
+                                              span_name: pulumi.Input[Optional[_builtins.str]] = None,
                                               trace_key: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTraceAggregatedSnapshotDataResult]:
     """

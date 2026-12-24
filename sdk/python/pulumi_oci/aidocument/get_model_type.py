@@ -139,8 +139,8 @@ def get_model_type(compartment_id: Optional[_builtins.str] = None,
         model_sub_type=pulumi.get(__ret__, 'model_sub_type'),
         model_type=pulumi.get(__ret__, 'model_type'),
         versions=pulumi.get(__ret__, 'versions'))
-def get_model_type_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          model_sub_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_model_type_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          model_sub_type: pulumi.Input[Optional[_builtins.str]] = None,
                           model_type: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetModelTypeResult]:
     """

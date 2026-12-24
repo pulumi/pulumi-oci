@@ -139,7 +139,7 @@ def get_ipsec_status(filters: Optional[Sequence[Union['GetIpsecStatusFilterArgs'
         ipsec_id=pulumi.get(__ret__, 'ipsec_id'),
         time_created=pulumi.get(__ret__, 'time_created'),
         tunnels=pulumi.get(__ret__, 'tunnels'))
-def get_ipsec_status_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetIpsecStatusFilterArgs', 'GetIpsecStatusFilterArgsDict', 'outputs.GetIpsecStatusFilterResult']]]]] = None,
+def get_ipsec_status_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetIpsecStatusFilterArgs', 'GetIpsecStatusFilterArgsDict', 'outputs.GetIpsecStatusFilterResult']]]]] = None,
                             ipsec_id: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIpsecStatusResult]:
     """

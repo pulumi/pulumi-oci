@@ -182,12 +182,12 @@ def get_datastores(cluster_id: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
-def get_datastores_output(cluster_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          datastore_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDatastoresFilterArgs', 'GetDatastoresFilterArgsDict', 'outputs.GetDatastoresFilterResult']]]]] = None,
-                          state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_datastores_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          datastore_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDatastoresFilterArgs', 'GetDatastoresFilterArgsDict', 'outputs.GetDatastoresFilterResult']]]]] = None,
+                          state: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatastoresResult]:
     """
     This data source provides the list of Datastores in Oracle Cloud Infrastructure Oracle Cloud VMware Solution service.

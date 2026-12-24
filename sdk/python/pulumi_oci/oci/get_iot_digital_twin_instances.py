@@ -201,14 +201,14 @@ def get_iot_digital_twin_instances(connectivity_type: Optional[_builtins.str] = 
         id=pulumi.get(__ret__, 'id'),
         iot_domain_id=pulumi.get(__ret__, 'iot_domain_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_iot_digital_twin_instances_output(connectivity_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          digital_twin_model_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          digital_twin_model_spec_uri: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetIotDigitalTwinInstancesFilterArgs', 'GetIotDigitalTwinInstancesFilterArgsDict', 'outputs.GetIotDigitalTwinInstancesFilterResult']]]]] = None,
-                                          id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_iot_digital_twin_instances_output(connectivity_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                          digital_twin_model_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          digital_twin_model_spec_uri: pulumi.Input[Optional[_builtins.str]] = None,
+                                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetIotDigitalTwinInstancesFilterArgs', 'GetIotDigitalTwinInstancesFilterArgsDict', 'outputs.GetIotDigitalTwinInstancesFilterResult']]]]] = None,
+                                          id: pulumi.Input[Optional[_builtins.str]] = None,
                                           iot_domain_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                          state: pulumi.Input[Optional[_builtins.str]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIotDigitalTwinInstancesResult]:
     """
     This data source provides the list of Digital Twin Instances in Oracle Cloud Infrastructure Iot service.

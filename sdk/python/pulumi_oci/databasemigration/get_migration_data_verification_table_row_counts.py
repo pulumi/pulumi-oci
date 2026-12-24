@@ -193,12 +193,12 @@ def get_migration_data_verification_table_row_counts(compartment_id: Optional[_b
         owner=pulumi.get(__ret__, 'owner'),
         table_name=pulumi.get(__ret__, 'table_name'))
 def get_migration_data_verification_table_row_counts_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMigrationDataVerificationTableRowCountsFilterArgs', 'GetMigrationDataVerificationTableRowCountsFilterArgsDict', 'outputs.GetMigrationDataVerificationTableRowCountsFilterResult']]]]] = None,
-                                                            migration_data_verification_table_row_count_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMigrationDataVerificationTableRowCountsFilterArgs', 'GetMigrationDataVerificationTableRowCountsFilterArgsDict', 'outputs.GetMigrationDataVerificationTableRowCountsFilterResult']]]]] = None,
+                                                            migration_data_verification_table_row_count_filter: pulumi.Input[Optional[_builtins.str]] = None,
                                                             migration_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                            min_abs_delta_percent: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
-                                                            owner: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                            table_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                            min_abs_delta_percent: pulumi.Input[Optional[_builtins.float]] = None,
+                                                            owner: pulumi.Input[Optional[_builtins.str]] = None,
+                                                            table_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMigrationDataVerificationTableRowCountsResult]:
     """
     This data source provides the list of Migration Data Verification Table Row Counts in Oracle Cloud Infrastructure Database Migration service.

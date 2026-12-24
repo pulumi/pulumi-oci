@@ -146,9 +146,9 @@ def get_vm_cluster_update_history_entries(filters: Optional[Sequence[Union['GetV
         update_type=pulumi.get(__ret__, 'update_type'),
         vm_cluster_id=pulumi.get(__ret__, 'vm_cluster_id'),
         vm_cluster_update_history_entries=pulumi.get(__ret__, 'vm_cluster_update_history_entries'))
-def get_vm_cluster_update_history_entries_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetVmClusterUpdateHistoryEntriesFilterArgs', 'GetVmClusterUpdateHistoryEntriesFilterArgsDict', 'outputs.GetVmClusterUpdateHistoryEntriesFilterResult']]]]] = None,
-                                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                 update_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_vm_cluster_update_history_entries_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetVmClusterUpdateHistoryEntriesFilterArgs', 'GetVmClusterUpdateHistoryEntriesFilterArgsDict', 'outputs.GetVmClusterUpdateHistoryEntriesFilterResult']]]]] = None,
+                                                 state: pulumi.Input[Optional[_builtins.str]] = None,
+                                                 update_type: pulumi.Input[Optional[_builtins.str]] = None,
                                                  vm_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVmClusterUpdateHistoryEntriesResult]:
     """

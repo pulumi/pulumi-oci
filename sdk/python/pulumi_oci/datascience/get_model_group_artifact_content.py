@@ -100,7 +100,7 @@ def get_model_group_artifact_content(model_group_id: Optional[_builtins.str] = N
         model_group_id=pulumi.get(__ret__, 'model_group_id'),
         range=pulumi.get(__ret__, 'range'))
 def get_model_group_artifact_content_output(model_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            range: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            range: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetModelGroupArtifactContentResult]:
     """
     This data source provides details about a specific Model Group Artifact Content resource in Oracle Cloud Infrastructure Data Science service.

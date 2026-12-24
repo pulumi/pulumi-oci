@@ -132,9 +132,9 @@ def get_self_partners(compartment_id: Optional[_builtins.str] = None,
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'),
         partner_collections=pulumi.get(__ret__, 'partner_collections'))
-def get_self_partners_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSelfPartnersFilterArgs', 'GetSelfPartnersFilterArgsDict', 'outputs.GetSelfPartnersFilterResult']]]]] = None,
+def get_self_partners_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSelfPartnersFilterArgs', 'GetSelfPartnersFilterArgsDict', 'outputs.GetSelfPartnersFilterResult']]]]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSelfPartnersResult]:
     """
     This data source provides the list of Partners in Oracle Cloud Infrastructure Self service.

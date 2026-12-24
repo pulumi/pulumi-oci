@@ -154,9 +154,9 @@ def get_vcns(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         virtual_networks=pulumi.get(__ret__, 'virtual_networks'))
 def get_vcns_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                    display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetVcnsFilterArgs', 'GetVcnsFilterArgsDict', 'outputs.GetVcnsFilterResult']]]]] = None,
-                    state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                    display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetVcnsFilterArgs', 'GetVcnsFilterArgsDict', 'outputs.GetVcnsFilterResult']]]]] = None,
+                    state: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVcnsResult]:
     """
     This data source provides the list of Vcns in Oracle Cloud Infrastructure Core service.

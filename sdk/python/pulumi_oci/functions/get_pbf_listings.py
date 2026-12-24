@@ -189,13 +189,13 @@ def get_pbf_listings(filters: Optional[Sequence[Union['GetPbfListingsFilterArgs'
         pbf_listings_collections=pulumi.get(__ret__, 'pbf_listings_collections'),
         state=pulumi.get(__ret__, 'state'),
         triggers=pulumi.get(__ret__, 'triggers'))
-def get_pbf_listings_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPbfListingsFilterArgs', 'GetPbfListingsFilterArgsDict', 'outputs.GetPbfListingsFilterResult']]]]] = None,
-                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            name_starts_with: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            pbf_listing_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                            triggers: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_pbf_listings_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPbfListingsFilterArgs', 'GetPbfListingsFilterArgsDict', 'outputs.GetPbfListingsFilterResult']]]]] = None,
+                            name: pulumi.Input[Optional[_builtins.str]] = None,
+                            name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                            name_starts_with: pulumi.Input[Optional[_builtins.str]] = None,
+                            pbf_listing_id: pulumi.Input[Optional[_builtins.str]] = None,
+                            state: pulumi.Input[Optional[_builtins.str]] = None,
+                            triggers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPbfListingsResult]:
     """
     This data source provides the list of Pbf Listings in Oracle Cloud Infrastructure Functions service.

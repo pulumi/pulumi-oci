@@ -153,11 +153,11 @@ def get_ddfs_instances(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         instance_collections=pulumi.get(__ret__, 'instance_collections'),
         state=pulumi.get(__ret__, 'state'))
-def get_ddfs_instances_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDdfsInstancesFilterArgs', 'GetDdfsInstancesFilterArgsDict', 'outputs.GetDdfsInstancesFilterResult']]]]] = None,
-                              id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                              state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_ddfs_instances_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                              display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDdfsInstancesFilterArgs', 'GetDdfsInstancesFilterArgsDict', 'outputs.GetDdfsInstancesFilterResult']]]]] = None,
+                              id: pulumi.Input[Optional[_builtins.str]] = None,
+                              state: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDdfsInstancesResult]:
     """
     This data source provides the list of Instances in Oracle Cloud Infrastructure Ddfs service.

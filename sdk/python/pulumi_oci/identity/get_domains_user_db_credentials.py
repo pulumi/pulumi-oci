@@ -266,17 +266,17 @@ def get_domains_user_db_credentials(attribute_sets: Optional[Sequence[_builtins.
         user_db_credential_count=pulumi.get(__ret__, 'user_db_credential_count'),
         user_db_credential_filter=pulumi.get(__ret__, 'user_db_credential_filter'),
         user_db_credentials=pulumi.get(__ret__, 'user_db_credentials'))
-def get_domains_user_db_credentials_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                           attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_user_db_credentials_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                           attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                           authorization: pulumi.Input[Optional[_builtins.str]] = None,
+                                           compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                            idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                           resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           sort_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           sort_order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                           start_index: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                           user_db_credential_count: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                           user_db_credential_filter: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                           resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
+                                           sort_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                           sort_order: pulumi.Input[Optional[_builtins.str]] = None,
+                                           start_index: pulumi.Input[Optional[_builtins.int]] = None,
+                                           user_db_credential_count: pulumi.Input[Optional[_builtins.int]] = None,
+                                           user_db_credential_filter: pulumi.Input[Optional[_builtins.str]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsUserDbCredentialsResult]:
     """
     This data source provides the list of User Db Credentials in Oracle Cloud Infrastructure Identity Domains service.

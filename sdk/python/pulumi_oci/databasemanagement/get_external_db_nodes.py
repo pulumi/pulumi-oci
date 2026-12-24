@@ -149,10 +149,10 @@ def get_external_db_nodes(compartment_id: Optional[_builtins.str] = None,
         external_db_system_id=pulumi.get(__ret__, 'external_db_system_id'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_external_db_nodes_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 external_db_system_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetExternalDbNodesFilterArgs', 'GetExternalDbNodesFilterArgsDict', 'outputs.GetExternalDbNodesFilterResult']]]]] = None,
+def get_external_db_nodes_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 external_db_system_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetExternalDbNodesFilterArgs', 'GetExternalDbNodesFilterArgsDict', 'outputs.GetExternalDbNodesFilterResult']]]]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExternalDbNodesResult]:
     """
     This data source provides the list of External Db Nodes in Oracle Cloud Infrastructure Database Management service.

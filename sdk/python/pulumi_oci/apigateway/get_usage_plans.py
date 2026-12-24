@@ -150,9 +150,9 @@ def get_usage_plans(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         usage_plan_collections=pulumi.get(__ret__, 'usage_plan_collections'))
 def get_usage_plans_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                           display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           filters: pulumi.Input[Optional[Optional[Sequence[Union['GetUsagePlansFilterArgs', 'GetUsagePlansFilterArgsDict', 'outputs.GetUsagePlansFilterResult']]]]] = None,
-                           state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                           display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                           filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetUsagePlansFilterArgs', 'GetUsagePlansFilterArgsDict', 'outputs.GetUsagePlansFilterResult']]]]] = None,
+                           state: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetUsagePlansResult]:
     """
     This data source provides the list of Usage Plans in Oracle Cloud Infrastructure API Gateway service.

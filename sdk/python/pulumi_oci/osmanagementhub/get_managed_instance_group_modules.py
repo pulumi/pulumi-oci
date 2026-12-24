@@ -191,12 +191,12 @@ def get_managed_instance_group_modules(compartment_id: Optional[_builtins.str] =
         name=pulumi.get(__ret__, 'name'),
         name_contains=pulumi.get(__ret__, 'name_contains'),
         stream_name=pulumi.get(__ret__, 'stream_name'))
-def get_managed_instance_group_modules_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedInstanceGroupModulesFilterArgs', 'GetManagedInstanceGroupModulesFilterArgsDict', 'outputs.GetManagedInstanceGroupModulesFilterResult']]]]] = None,
+def get_managed_instance_group_modules_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedInstanceGroupModulesFilterArgs', 'GetManagedInstanceGroupModulesFilterArgsDict', 'outputs.GetManagedInstanceGroupModulesFilterResult']]]]] = None,
                                               managed_instance_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              name_contains: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              stream_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              name: pulumi.Input[Optional[_builtins.str]] = None,
+                                              name_contains: pulumi.Input[Optional[_builtins.str]] = None,
+                                              stream_name: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedInstanceGroupModulesResult]:
     """
     This data source provides the list of Managed Instance Group Modules in Oracle Cloud Infrastructure Os Management Hub service.

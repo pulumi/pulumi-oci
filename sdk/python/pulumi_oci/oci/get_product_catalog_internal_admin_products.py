@@ -118,10 +118,10 @@ def get_product_catalog_internal_admin_products(compartment_id: Optional[_builti
         page=pulumi.get(__ret__, 'page'),
         products=pulumi.get(__ret__, 'products'))
 def get_product_catalog_internal_admin_products_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                       id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                       limit: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                                       name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                       page: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                       id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                       limit: pulumi.Input[Optional[_builtins.int]] = None,
+                                                       name: pulumi.Input[Optional[_builtins.str]] = None,
+                                                       page: pulumi.Input[Optional[_builtins.str]] = None,
                                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProductCatalogInternalAdminProductsResult]:
     """
     Use this data source to access information about an existing resource.

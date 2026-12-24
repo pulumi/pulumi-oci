@@ -183,12 +183,12 @@ def get_pluggable_database_snapshots(cluster_id: Optional[_builtins.str] = None,
         pluggable_database_id=pulumi.get(__ret__, 'pluggable_database_id'),
         pluggable_database_snapshots=pulumi.get(__ret__, 'pluggable_database_snapshots'),
         state=pulumi.get(__ret__, 'state'))
-def get_pluggable_database_snapshots_output(cluster_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPluggableDatabaseSnapshotsFilterArgs', 'GetPluggableDatabaseSnapshotsFilterArgsDict', 'outputs.GetPluggableDatabaseSnapshotsFilterResult']]]]] = None,
-                                            name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            pluggable_database_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_pluggable_database_snapshots_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPluggableDatabaseSnapshotsFilterArgs', 'GetPluggableDatabaseSnapshotsFilterArgsDict', 'outputs.GetPluggableDatabaseSnapshotsFilterResult']]]]] = None,
+                                            name: pulumi.Input[Optional[_builtins.str]] = None,
+                                            pluggable_database_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                            state: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPluggableDatabaseSnapshotsResult]:
     """
     This data source provides the list of Pluggable Database Snapshots in Oracle Cloud Infrastructure Database service.

@@ -114,7 +114,7 @@ def get_top_utilized_product_licenses(compartment_id: Optional[_builtins.str] = 
         is_compartment_id_in_subtree=pulumi.get(__ret__, 'is_compartment_id_in_subtree'),
         items=pulumi.get(__ret__, 'items'))
 def get_top_utilized_product_licenses_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             is_compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                                             is_compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTopUtilizedProductLicensesResult]:
     """
     This data source provides the list of Top Utilized Product Licenses in Oracle Cloud Infrastructure License Manager service.

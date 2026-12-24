@@ -221,14 +221,14 @@ def get_managed_lists(access_level: Optional[_builtins.str] = None,
         managed_list_collections=pulumi.get(__ret__, 'managed_list_collections'),
         resource_metadata_only=pulumi.get(__ret__, 'resource_metadata_only'),
         state=pulumi.get(__ret__, 'state'))
-def get_managed_lists_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_managed_lists_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                              compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedListsFilterArgs', 'GetManagedListsFilterArgsDict', 'outputs.GetManagedListsFilterResult']]]]] = None,
-                             list_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             resource_metadata_only: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedListsFilterArgs', 'GetManagedListsFilterArgsDict', 'outputs.GetManagedListsFilterResult']]]]] = None,
+                             list_type: pulumi.Input[Optional[_builtins.str]] = None,
+                             resource_metadata_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                             state: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedListsResult]:
     """
     This data source provides the list of Managed Lists in Oracle Cloud Infrastructure Cloud Guard service.

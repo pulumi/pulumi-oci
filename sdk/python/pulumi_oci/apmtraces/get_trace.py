@@ -393,10 +393,10 @@ def get_trace(apm_domain_id: Optional[_builtins.str] = None,
         trace_namespace=pulumi.get(__ret__, 'trace_namespace'),
         trace_status=pulumi.get(__ret__, 'trace_status'))
 def get_trace_output(apm_domain_id: pulumi.Input[Optional[_builtins.str]] = None,
-                     time_trace_started_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                     time_trace_started_less_than: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     time_trace_started_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                     time_trace_started_less_than: pulumi.Input[Optional[_builtins.str]] = None,
                      trace_key: pulumi.Input[Optional[_builtins.str]] = None,
-                     trace_namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                     trace_namespace: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTraceResult]:
     """
     This data source provides details about a specific Trace resource in Oracle Cloud Infrastructure Apm Traces service.

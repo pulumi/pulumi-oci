@@ -257,17 +257,17 @@ def get_security_assessment_findings_change_audit_logs(filters: Optional[Sequenc
         time_updated_less_than=pulumi.get(__ret__, 'time_updated_less_than'),
         time_valid_until_greater_than_or_equal_to=pulumi.get(__ret__, 'time_valid_until_greater_than_or_equal_to'),
         time_valid_until_less_than=pulumi.get(__ret__, 'time_valid_until_less_than'))
-def get_security_assessment_findings_change_audit_logs_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSecurityAssessmentFindingsChangeAuditLogsFilterArgs', 'GetSecurityAssessmentFindingsChangeAuditLogsFilterArgsDict', 'outputs.GetSecurityAssessmentFindingsChangeAuditLogsFilterResult']]]]] = None,
-                                                              finding_key: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                              finding_title: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                              is_risk_deferred: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                              modified_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_security_assessment_findings_change_audit_logs_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSecurityAssessmentFindingsChangeAuditLogsFilterArgs', 'GetSecurityAssessmentFindingsChangeAuditLogsFilterArgsDict', 'outputs.GetSecurityAssessmentFindingsChangeAuditLogsFilterResult']]]]] = None,
+                                                              finding_key: pulumi.Input[Optional[_builtins.str]] = None,
+                                                              finding_title: pulumi.Input[Optional[_builtins.str]] = None,
+                                                              is_risk_deferred: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                              modified_by: pulumi.Input[Optional[_builtins.str]] = None,
                                                               security_assessment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                              severity: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                              time_updated_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                              time_updated_less_than: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                              time_valid_until_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                              time_valid_until_less_than: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                              severity: pulumi.Input[Optional[_builtins.str]] = None,
+                                                              time_updated_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                                              time_updated_less_than: pulumi.Input[Optional[_builtins.str]] = None,
+                                                              time_valid_until_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                                                              time_valid_until_less_than: pulumi.Input[Optional[_builtins.str]] = None,
                                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecurityAssessmentFindingsChangeAuditLogsResult]:
     """
     This data source provides the list of Security Assessment Findings Change Audit Logs in Oracle Cloud Infrastructure Data Safe service.

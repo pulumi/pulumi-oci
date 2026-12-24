@@ -147,8 +147,8 @@ def get_infrastructure_target_version(compartment_id: Optional[_builtins.str] = 
         target_resource_type=pulumi.get(__ret__, 'target_resource_type'),
         target_storage_version_history_entries=pulumi.get(__ret__, 'target_storage_version_history_entries'))
 def get_infrastructure_target_version_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             target_resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             target_resource_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                             target_resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                             target_resource_type: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInfrastructureTargetVersionResult]:
     """
     This data source provides details about a specific Infrastructure Target Version resource in Oracle Cloud Infrastructure Database service.

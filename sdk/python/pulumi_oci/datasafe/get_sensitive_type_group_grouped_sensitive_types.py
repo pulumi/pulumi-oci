@@ -129,9 +129,9 @@ def get_sensitive_type_group_grouped_sensitive_types(filters: Optional[Sequence[
         id=pulumi.get(__ret__, 'id'),
         sensitive_type_group_id=pulumi.get(__ret__, 'sensitive_type_group_id'),
         sensitive_type_id=pulumi.get(__ret__, 'sensitive_type_id'))
-def get_sensitive_type_group_grouped_sensitive_types_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSensitiveTypeGroupGroupedSensitiveTypesFilterArgs', 'GetSensitiveTypeGroupGroupedSensitiveTypesFilterArgsDict', 'outputs.GetSensitiveTypeGroupGroupedSensitiveTypesFilterResult']]]]] = None,
+def get_sensitive_type_group_grouped_sensitive_types_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSensitiveTypeGroupGroupedSensitiveTypesFilterArgs', 'GetSensitiveTypeGroupGroupedSensitiveTypesFilterArgsDict', 'outputs.GetSensitiveTypeGroupGroupedSensitiveTypesFilterResult']]]]] = None,
                                                             sensitive_type_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                            sensitive_type_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                            sensitive_type_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSensitiveTypeGroupGroupedSensitiveTypesResult]:
     """
     This data source provides the list of Sensitive Type Group Grouped Sensitive Types in Oracle Cloud Infrastructure Data Safe service.

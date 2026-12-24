@@ -198,12 +198,12 @@ def get_database_tools_mcp_servers(compartment_id: Optional[_builtins.str] = Non
         state=pulumi.get(__ret__, 'state'),
         types=pulumi.get(__ret__, 'types'))
 def get_database_tools_mcp_servers_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                          database_tools_connection_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDatabaseToolsMcpServersFilterArgs', 'GetDatabaseToolsMcpServersFilterArgsDict', 'outputs.GetDatabaseToolsMcpServersFilterResult']]]]] = None,
-                                          related_resource_identifier: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                          database_tools_connection_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDatabaseToolsMcpServersFilterArgs', 'GetDatabaseToolsMcpServersFilterArgsDict', 'outputs.GetDatabaseToolsMcpServersFilterResult']]]]] = None,
+                                          related_resource_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                                          state: pulumi.Input[Optional[_builtins.str]] = None,
+                                          types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabaseToolsMcpServersResult]:
     """
     This data source provides the list of Database Tools Mcp Servers in Oracle Cloud Infrastructure Database Tools service.

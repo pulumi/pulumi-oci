@@ -167,10 +167,10 @@ def get_ml_application_instances(compartment_id: Optional[_builtins.str] = None,
         ml_application_instance_collections=pulumi.get(__ret__, 'ml_application_instance_collections'),
         state=pulumi.get(__ret__, 'state'))
 def get_ml_application_instances_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                        display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMlApplicationInstancesFilterArgs', 'GetMlApplicationInstancesFilterArgsDict', 'outputs.GetMlApplicationInstancesFilterResult']]]]] = None,
-                                        ml_application_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                        state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                        display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMlApplicationInstancesFilterArgs', 'GetMlApplicationInstancesFilterArgsDict', 'outputs.GetMlApplicationInstancesFilterResult']]]]] = None,
+                                        ml_application_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                        state: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMlApplicationInstancesResult]:
     """
     This data source provides the list of Ml Application Instances in Oracle Cloud Infrastructure Data Science service.

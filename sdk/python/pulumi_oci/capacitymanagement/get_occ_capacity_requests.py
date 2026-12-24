@@ -188,12 +188,12 @@ def get_occ_capacity_requests(compartment_id: Optional[_builtins.str] = None,
         occ_capacity_request_collections=pulumi.get(__ret__, 'occ_capacity_request_collections'),
         request_type=pulumi.get(__ret__, 'request_type'))
 def get_occ_capacity_requests_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOccCapacityRequestsFilterArgs', 'GetOccCapacityRequestsFilterArgsDict', 'outputs.GetOccCapacityRequestsFilterResult']]]]] = None,
-                                     id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     namespace: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     occ_availability_catalog_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     request_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOccCapacityRequestsFilterArgs', 'GetOccCapacityRequestsFilterArgsDict', 'outputs.GetOccCapacityRequestsFilterResult']]]]] = None,
+                                     id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                                     occ_availability_catalog_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                     request_type: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOccCapacityRequestsResult]:
     """
     This data source provides the list of Occ Capacity Requests in Oracle Cloud Infrastructure Capacity Management service.

@@ -352,11 +352,11 @@ def get_domains_approval_workflow_assignment(approval_workflow_assignment_id: Op
         tags=pulumi.get(__ret__, 'tags'),
         tenancy_ocid=pulumi.get(__ret__, 'tenancy_ocid'))
 def get_domains_approval_workflow_assignment_output(approval_workflow_assignment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                    attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                    authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                    attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                    attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                                    authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                                     idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                                    resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                    resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsApprovalWorkflowAssignmentResult]:
     """
     This data source provides details about a specific Approval Workflow Assignment resource in Oracle Cloud Infrastructure Identity Domains service.

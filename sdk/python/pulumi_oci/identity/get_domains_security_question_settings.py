@@ -210,12 +210,12 @@ def get_domains_security_question_settings(attribute_sets: Optional[Sequence[_bu
         security_question_settings=pulumi.get(__ret__, 'security_question_settings'),
         start_index=pulumi.get(__ret__, 'start_index'),
         total_results=pulumi.get(__ret__, 'total_results'))
-def get_domains_security_question_settings_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                                  attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                  compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_security_question_settings_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                                  attributes: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  authorization: pulumi.Input[Optional[_builtins.str]] = None,
+                                                  compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                   idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                                  resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                  resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsSecurityQuestionSettingsResult]:
     """
     This data source provides the list of Security Question Settings in Oracle Cloud Infrastructure Identity Domains service.

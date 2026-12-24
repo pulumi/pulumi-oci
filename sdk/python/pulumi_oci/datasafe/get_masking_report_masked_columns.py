@@ -214,14 +214,14 @@ def get_masking_report_masked_columns(column_names: Optional[Sequence[_builtins.
         objects=pulumi.get(__ret__, 'objects'),
         schema_names=pulumi.get(__ret__, 'schema_names'),
         sensitive_type_id=pulumi.get(__ret__, 'sensitive_type_id'))
-def get_masking_report_masked_columns_output(column_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMaskingReportMaskedColumnsFilterArgs', 'GetMaskingReportMaskedColumnsFilterArgsDict', 'outputs.GetMaskingReportMaskedColumnsFilterResult']]]]] = None,
-                                             masking_column_groups: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_masking_report_masked_columns_output(column_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMaskingReportMaskedColumnsFilterArgs', 'GetMaskingReportMaskedColumnsFilterArgsDict', 'outputs.GetMaskingReportMaskedColumnsFilterResult']]]]] = None,
+                                             masking_column_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                              masking_report_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             object_types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                             objects: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                             schema_names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                             sensitive_type_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                             object_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                             objects: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                             schema_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                             sensitive_type_id: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMaskingReportMaskedColumnsResult]:
     """
     This data source provides the list of Masking Reports Masked Columns in Oracle Cloud Infrastructure Data Safe service.

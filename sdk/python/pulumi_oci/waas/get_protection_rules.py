@@ -144,9 +144,9 @@ def get_protection_rules(actions: Optional[Sequence[_builtins.str]] = None,
         mod_security_rule_ids=pulumi.get(__ret__, 'mod_security_rule_ids'),
         protection_rules=pulumi.get(__ret__, 'protection_rules'),
         waas_policy_id=pulumi.get(__ret__, 'waas_policy_id'))
-def get_protection_rules_output(actions: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetProtectionRulesFilterArgs', 'GetProtectionRulesFilterArgsDict', 'outputs.GetProtectionRulesFilterResult']]]]] = None,
-                                mod_security_rule_ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_protection_rules_output(actions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetProtectionRulesFilterArgs', 'GetProtectionRulesFilterArgsDict', 'outputs.GetProtectionRulesFilterResult']]]]] = None,
+                                mod_security_rule_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                 waas_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProtectionRulesResult]:
     """

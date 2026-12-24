@@ -154,10 +154,10 @@ def get_occm_demand_signals(compartment_id: Optional[_builtins.str] = None,
         lifecycle_details=pulumi.get(__ret__, 'lifecycle_details'),
         occm_demand_signal_collections=pulumi.get(__ret__, 'occm_demand_signal_collections'))
 def get_occm_demand_signals_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetOccmDemandSignalsFilterArgs', 'GetOccmDemandSignalsFilterArgsDict', 'outputs.GetOccmDemandSignalsFilterResult']]]]] = None,
-                                   id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   lifecycle_details: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetOccmDemandSignalsFilterArgs', 'GetOccmDemandSignalsFilterArgsDict', 'outputs.GetOccmDemandSignalsFilterResult']]]]] = None,
+                                   id: pulumi.Input[Optional[_builtins.str]] = None,
+                                   lifecycle_details: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOccmDemandSignalsResult]:
     """
     This data source provides the list of Occm Demand Signals in Oracle Cloud Infrastructure Capacity Management service.

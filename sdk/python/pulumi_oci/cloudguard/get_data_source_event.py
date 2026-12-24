@@ -120,7 +120,7 @@ def get_data_source_event(data_source_id: Optional[_builtins.str] = None,
         items=pulumi.get(__ret__, 'items'),
         region=pulumi.get(__ret__, 'region'))
 def get_data_source_event_output(data_source_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 region: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDataSourceEventResult]:
     """
     This data source provides details about a specific Data Source Event resource in Oracle Cloud Infrastructure Cloud Guard service.

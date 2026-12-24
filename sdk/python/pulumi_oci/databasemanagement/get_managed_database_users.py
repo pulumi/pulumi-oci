@@ -143,10 +143,10 @@ def get_managed_database_users(filters: Optional[Sequence[Union['GetManagedDatab
         name=pulumi.get(__ret__, 'name'),
         opc_named_credential_id=pulumi.get(__ret__, 'opc_named_credential_id'),
         user_collections=pulumi.get(__ret__, 'user_collections'))
-def get_managed_database_users_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagedDatabaseUsersFilterArgs', 'GetManagedDatabaseUsersFilterArgsDict', 'outputs.GetManagedDatabaseUsersFilterResult']]]]] = None,
+def get_managed_database_users_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagedDatabaseUsersFilterArgs', 'GetManagedDatabaseUsersFilterArgsDict', 'outputs.GetManagedDatabaseUsersFilterResult']]]]] = None,
                                       managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      opc_named_credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      name: pulumi.Input[Optional[_builtins.str]] = None,
+                                      opc_named_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabaseUsersResult]:
     """
     This data source provides the list of Managed Database Users in Oracle Cloud Infrastructure Database Management service.

@@ -161,10 +161,10 @@ def get_bds_instance_patch_histories(bds_instance_id: Optional[_builtins.str] = 
         patch_version=pulumi.get(__ret__, 'patch_version'),
         state=pulumi.get(__ret__, 'state'))
 def get_bds_instance_patch_histories_output(bds_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                            filters: pulumi.Input[Optional[Optional[Sequence[Union['GetBdsInstancePatchHistoriesFilterArgs', 'GetBdsInstancePatchHistoriesFilterArgsDict', 'outputs.GetBdsInstancePatchHistoriesFilterResult']]]]] = None,
-                                            patch_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            patch_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                            state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                            filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetBdsInstancePatchHistoriesFilterArgs', 'GetBdsInstancePatchHistoriesFilterArgsDict', 'outputs.GetBdsInstancePatchHistoriesFilterResult']]]]] = None,
+                                            patch_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                            patch_version: pulumi.Input[Optional[_builtins.str]] = None,
+                                            state: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBdsInstancePatchHistoriesResult]:
     """
     This data source provides the list of Bds Instance Patch Histories in Oracle Cloud Infrastructure Big Data Service service.

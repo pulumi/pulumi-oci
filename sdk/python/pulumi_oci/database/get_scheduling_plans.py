@@ -188,12 +188,12 @@ def get_scheduling_plans(compartment_id: Optional[_builtins.str] = None,
         scheduling_policy_id=pulumi.get(__ret__, 'scheduling_policy_id'),
         state=pulumi.get(__ret__, 'state'))
 def get_scheduling_plans_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSchedulingPlansFilterArgs', 'GetSchedulingPlansFilterArgsDict', 'outputs.GetSchedulingPlansFilterResult']]]]] = None,
-                                id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                scheduling_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSchedulingPlansFilterArgs', 'GetSchedulingPlansFilterArgsDict', 'outputs.GetSchedulingPlansFilterResult']]]]] = None,
+                                id: pulumi.Input[Optional[_builtins.str]] = None,
+                                resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                scheduling_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                state: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSchedulingPlansResult]:
     """
     This data source provides the list of Scheduling Plans in Oracle Cloud Infrastructure Database service.

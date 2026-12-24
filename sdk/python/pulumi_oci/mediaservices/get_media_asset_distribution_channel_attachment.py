@@ -199,8 +199,8 @@ def get_media_asset_distribution_channel_attachment(distribution_channel_id: Opt
         state=pulumi.get(__ret__, 'state'),
         version=pulumi.get(__ret__, 'version'))
 def get_media_asset_distribution_channel_attachment_output(distribution_channel_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                           is_lock_override: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                                           locks: pulumi.Input[Optional[Optional[Sequence[Union['GetMediaAssetDistributionChannelAttachmentLockArgs', 'GetMediaAssetDistributionChannelAttachmentLockArgsDict', 'outputs.GetMediaAssetDistributionChannelAttachmentLockResult']]]]] = None,
+                                                           is_lock_override: pulumi.Input[Optional[_builtins.bool]] = None,
+                                                           locks: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMediaAssetDistributionChannelAttachmentLockArgs', 'GetMediaAssetDistributionChannelAttachmentLockArgsDict', 'outputs.GetMediaAssetDistributionChannelAttachmentLockResult']]]]] = None,
                                                            media_asset_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMediaAssetDistributionChannelAttachmentResult]:
     """

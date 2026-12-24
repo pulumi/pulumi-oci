@@ -171,12 +171,12 @@ def get_provisions(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         provision_collections=pulumi.get(__ret__, 'provision_collections'),
         state=pulumi.get(__ret__, 'state'))
-def get_provisions_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetProvisionsFilterArgs', 'GetProvisionsFilterArgsDict', 'outputs.GetProvisionsFilterResult']]]]] = None,
-                          fleet_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_provisions_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetProvisionsFilterArgs', 'GetProvisionsFilterArgsDict', 'outputs.GetProvisionsFilterResult']]]]] = None,
+                          fleet_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          id: pulumi.Input[Optional[_builtins.str]] = None,
+                          state: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProvisionsResult]:
     """
     This data source provides the list of Provisions in Oracle Cloud Infrastructure Fleet Apps Management service.

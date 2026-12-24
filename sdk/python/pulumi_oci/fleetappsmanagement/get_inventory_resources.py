@@ -241,15 +241,15 @@ def get_inventory_resources(compartment_id: Optional[_builtins.str] = None,
         resource_region=pulumi.get(__ret__, 'resource_region'),
         state=pulumi.get(__ret__, 'state'))
 def get_inventory_resources_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   defined_tag_equals: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                   display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInventoryResourcesFilterArgs', 'GetInventoryResourcesFilterArgsDict', 'outputs.GetInventoryResourcesFilterResult']]]]] = None,
-                                   freeform_tag_equals: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                   inventory_properties: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                   matching_criteria: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   defined_tag_equals: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                   display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                   filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInventoryResourcesFilterArgs', 'GetInventoryResourcesFilterArgsDict', 'outputs.GetInventoryResourcesFilterResult']]]]] = None,
+                                   freeform_tag_equals: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                   inventory_properties: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                   matching_criteria: pulumi.Input[Optional[_builtins.str]] = None,
                                    resource_compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   resource_region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                   state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                   resource_region: pulumi.Input[Optional[_builtins.str]] = None,
+                                   state: pulumi.Input[Optional[_builtins.str]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInventoryResourcesResult]:
     """
     This data source provides the list of Inventory Resources in Oracle Cloud Infrastructure Fleet Apps Management service.

@@ -133,8 +133,8 @@ def get_management_saved_searches(compartment_id: Optional[_builtins.str] = None
         id=pulumi.get(__ret__, 'id'),
         management_saved_search_collections=pulumi.get(__ret__, 'management_saved_search_collections'))
 def get_management_saved_searches_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagementSavedSearchesFilterArgs', 'GetManagementSavedSearchesFilterArgsDict', 'outputs.GetManagementSavedSearchesFilterResult']]]]] = None,
+                                         display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagementSavedSearchesFilterArgs', 'GetManagementSavedSearchesFilterArgsDict', 'outputs.GetManagementSavedSearchesFilterResult']]]]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagementSavedSearchesResult]:
     """
     This data source provides the list of Management Saved Searches in Oracle Cloud Infrastructure Management Dashboard service.

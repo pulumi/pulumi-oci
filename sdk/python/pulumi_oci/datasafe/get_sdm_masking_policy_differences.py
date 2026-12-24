@@ -212,13 +212,13 @@ def get_sdm_masking_policy_differences(compartment_id: Optional[_builtins.str] =
         sensitive_data_model_id=pulumi.get(__ret__, 'sensitive_data_model_id'),
         state=pulumi.get(__ret__, 'state'))
 def get_sdm_masking_policy_differences_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                              compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                              difference_access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSdmMaskingPolicyDifferencesFilterArgs', 'GetSdmMaskingPolicyDifferencesFilterArgsDict', 'outputs.GetSdmMaskingPolicyDifferencesFilterResult']]]]] = None,
-                                              masking_policy_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              sensitive_data_model_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                              state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                              compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                              difference_access_level: pulumi.Input[Optional[_builtins.str]] = None,
+                                              display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                              filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSdmMaskingPolicyDifferencesFilterArgs', 'GetSdmMaskingPolicyDifferencesFilterArgsDict', 'outputs.GetSdmMaskingPolicyDifferencesFilterResult']]]]] = None,
+                                              masking_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              sensitive_data_model_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                              state: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSdmMaskingPolicyDifferencesResult]:
     """
     This data source provides the list of Sdm Masking Policy Differences in Oracle Cloud Infrastructure Data Safe service.

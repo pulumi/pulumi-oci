@@ -214,14 +214,14 @@ def get_default_configurations(configuration_id: Optional[_builtins.str] = None,
         instance_ocpu_count=pulumi.get(__ret__, 'instance_ocpu_count'),
         shape=pulumi.get(__ret__, 'shape'),
         state=pulumi.get(__ret__, 'state'))
-def get_default_configurations_output(configuration_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      db_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDefaultConfigurationsFilterArgs', 'GetDefaultConfigurationsFilterArgsDict', 'outputs.GetDefaultConfigurationsFilterResult']]]]] = None,
-                                      instance_memory_size_in_gbs: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                      instance_ocpu_count: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                      shape: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_default_configurations_output(configuration_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      db_version: pulumi.Input[Optional[_builtins.str]] = None,
+                                      display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDefaultConfigurationsFilterArgs', 'GetDefaultConfigurationsFilterArgsDict', 'outputs.GetDefaultConfigurationsFilterResult']]]]] = None,
+                                      instance_memory_size_in_gbs: pulumi.Input[Optional[_builtins.int]] = None,
+                                      instance_ocpu_count: pulumi.Input[Optional[_builtins.int]] = None,
+                                      shape: pulumi.Input[Optional[_builtins.str]] = None,
+                                      state: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDefaultConfigurationsResult]:
     """
     This data source provides the list of Default Configurations in Oracle Cloud Infrastructure Psql service.

@@ -180,12 +180,12 @@ def get_migration_plans(compartment_id: Optional[_builtins.str] = None,
         migration_plan_collections=pulumi.get(__ret__, 'migration_plan_collections'),
         migration_plan_id=pulumi.get(__ret__, 'migration_plan_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_migration_plans_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMigrationPlansFilterArgs', 'GetMigrationPlansFilterArgsDict', 'outputs.GetMigrationPlansFilterResult']]]]] = None,
-                               migration_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               migration_plan_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_migration_plans_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMigrationPlansFilterArgs', 'GetMigrationPlansFilterArgsDict', 'outputs.GetMigrationPlansFilterResult']]]]] = None,
+                               migration_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               migration_plan_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               state: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMigrationPlansResult]:
     """
     This data source provides the list of Migration Plans in Oracle Cloud Infrastructure Cloud Migrations service.

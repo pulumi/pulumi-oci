@@ -186,12 +186,12 @@ def get_internal_namespace_occ_overviews(compartment_id: Optional[_builtins.str]
         to=pulumi.get(__ret__, 'to'),
         workload_type=pulumi.get(__ret__, 'workload_type'))
 def get_internal_namespace_occ_overviews_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                filters: pulumi.Input[Optional[Optional[Sequence[Union['GetInternalNamespaceOccOverviewsFilterArgs', 'GetInternalNamespaceOccOverviewsFilterArgsDict', 'outputs.GetInternalNamespaceOccOverviewsFilterResult']]]]] = None,
-                                                from_: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetInternalNamespaceOccOverviewsFilterArgs', 'GetInternalNamespaceOccOverviewsFilterArgsDict', 'outputs.GetInternalNamespaceOccOverviewsFilterResult']]]]] = None,
+                                                from_: pulumi.Input[Optional[_builtins.str]] = None,
                                                 namespace: pulumi.Input[Optional[_builtins.str]] = None,
                                                 occ_customer_group_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                workload_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                to: pulumi.Input[Optional[_builtins.str]] = None,
+                                                workload_type: pulumi.Input[Optional[_builtins.str]] = None,
                                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInternalNamespaceOccOverviewsResult]:
     """
     This data source provides the list of Internal Namespace Occ Overviews in Oracle Cloud Infrastructure Capacity Management service.

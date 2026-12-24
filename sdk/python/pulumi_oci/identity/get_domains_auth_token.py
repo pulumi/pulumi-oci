@@ -390,12 +390,12 @@ def get_domains_auth_token(attribute_sets: Optional[Sequence[_builtins.str]] = N
         token=pulumi.get(__ret__, 'token'),
         urnietfparamsscimschemasoracleidcsextensionself_change_users=pulumi.get(__ret__, 'urnietfparamsscimschemasoracleidcsextensionself_change_users'),
         users=pulumi.get(__ret__, 'users'))
-def get_domains_auth_token_output(attribute_sets: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                  attributes: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_domains_auth_token_output(attribute_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                  attributes: pulumi.Input[Optional[_builtins.str]] = None,
                                   auth_token_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  authorization: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  authorization: pulumi.Input[Optional[_builtins.str]] = None,
                                   idcs_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
-                                  resource_type_schema_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  resource_type_schema_version: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainsAuthTokenResult]:
     """
     This data source provides details about a specific Auth Token resource in Oracle Cloud Infrastructure Identity Domains service.

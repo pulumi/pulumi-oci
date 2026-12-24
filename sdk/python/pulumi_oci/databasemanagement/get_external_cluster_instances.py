@@ -149,10 +149,10 @@ def get_external_cluster_instances(compartment_id: Optional[_builtins.str] = Non
         external_cluster_instance_collections=pulumi.get(__ret__, 'external_cluster_instance_collections'),
         filters=pulumi.get(__ret__, 'filters'),
         id=pulumi.get(__ret__, 'id'))
-def get_external_cluster_instances_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          external_cluster_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetExternalClusterInstancesFilterArgs', 'GetExternalClusterInstancesFilterArgsDict', 'outputs.GetExternalClusterInstancesFilterResult']]]]] = None,
+def get_external_cluster_instances_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                          external_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetExternalClusterInstancesFilterArgs', 'GetExternalClusterInstancesFilterArgsDict', 'outputs.GetExternalClusterInstancesFilterResult']]]]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExternalClusterInstancesResult]:
     """
     This data source provides the list of External Cluster Instances in Oracle Cloud Infrastructure Database Management service.

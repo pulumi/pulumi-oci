@@ -223,14 +223,14 @@ def get_monitors(apm_domain_id: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'),
         vantage_point=pulumi.get(__ret__, 'vantage_point'))
 def get_monitors_output(apm_domain_id: pulumi.Input[Optional[_builtins.str]] = None,
-                        display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        filters: pulumi.Input[Optional[Optional[Sequence[Union['GetMonitorsFilterArgs', 'GetMonitorsFilterArgsDict', 'outputs.GetMonitorsFilterResult']]]]] = None,
-                        is_maintenance_window_active: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                        is_maintenance_window_set: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                        monitor_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        script_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                        vantage_point: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                        display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                        filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetMonitorsFilterArgs', 'GetMonitorsFilterArgsDict', 'outputs.GetMonitorsFilterResult']]]]] = None,
+                        is_maintenance_window_active: pulumi.Input[Optional[_builtins.bool]] = None,
+                        is_maintenance_window_set: pulumi.Input[Optional[_builtins.bool]] = None,
+                        monitor_type: pulumi.Input[Optional[_builtins.str]] = None,
+                        script_id: pulumi.Input[Optional[_builtins.str]] = None,
+                        status: pulumi.Input[Optional[_builtins.str]] = None,
+                        vantage_point: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMonitorsResult]:
     """
     This data source provides the list of Monitors in Oracle Cloud Infrastructure APM Availability Monitoring service (aka APM Synthetics Service).

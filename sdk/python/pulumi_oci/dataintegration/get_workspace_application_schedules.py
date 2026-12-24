@@ -195,11 +195,11 @@ def get_workspace_application_schedules(application_key: Optional[_builtins.str]
         types=pulumi.get(__ret__, 'types'),
         workspace_id=pulumi.get(__ret__, 'workspace_id'))
 def get_workspace_application_schedules_output(application_key: pulumi.Input[Optional[_builtins.str]] = None,
-                                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetWorkspaceApplicationSchedulesFilterArgs', 'GetWorkspaceApplicationSchedulesFilterArgsDict', 'outputs.GetWorkspaceApplicationSchedulesFilterResult']]]]] = None,
-                                               identifiers: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                               keys: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                               name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               types: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetWorkspaceApplicationSchedulesFilterArgs', 'GetWorkspaceApplicationSchedulesFilterArgsDict', 'outputs.GetWorkspaceApplicationSchedulesFilterResult']]]]] = None,
+                                               identifiers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                               keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                               name: pulumi.Input[Optional[_builtins.str]] = None,
+                                               types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                                workspace_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspaceApplicationSchedulesResult]:
     """

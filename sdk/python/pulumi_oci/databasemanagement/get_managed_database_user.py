@@ -426,7 +426,7 @@ def get_managed_database_user(managed_database_id: Optional[_builtins.str] = Non
         time_password_changed=pulumi.get(__ret__, 'time_password_changed'),
         user_name=pulumi.get(__ret__, 'user_name'))
 def get_managed_database_user_output(managed_database_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     opc_named_credential_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     opc_named_credential_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      user_name: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagedDatabaseUserResult]:
     """

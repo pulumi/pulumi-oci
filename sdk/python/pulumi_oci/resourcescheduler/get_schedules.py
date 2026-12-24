@@ -175,12 +175,12 @@ def get_schedules(compartment_id: Optional[_builtins.str] = None,
         schedule_collections=pulumi.get(__ret__, 'schedule_collections'),
         schedule_id=pulumi.get(__ret__, 'schedule_id'),
         state=pulumi.get(__ret__, 'state'))
-def get_schedules_output(compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSchedulesFilterArgs', 'GetSchedulesFilterArgsDict', 'outputs.GetSchedulesFilterResult']]]]] = None,
-                         resource_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         schedule_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                         state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_schedules_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                         display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                         filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSchedulesFilterArgs', 'GetSchedulesFilterArgsDict', 'outputs.GetSchedulesFilterResult']]]]] = None,
+                         resource_id: pulumi.Input[Optional[_builtins.str]] = None,
+                         schedule_id: pulumi.Input[Optional[_builtins.str]] = None,
+                         state: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSchedulesResult]:
     """
     This data source provides the list of Schedules in Oracle Cloud Infrastructure Resource Scheduler service.

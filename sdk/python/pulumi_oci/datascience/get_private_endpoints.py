@@ -184,11 +184,11 @@ def get_private_endpoints(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_private_endpoints_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 created_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 data_science_resource_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPrivateEndpointsFilterArgs', 'GetPrivateEndpointsFilterArgsDict', 'outputs.GetPrivateEndpointsFilterResult']]]]] = None,
-                                 state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                 created_by: pulumi.Input[Optional[_builtins.str]] = None,
+                                 data_science_resource_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                 display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                 filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPrivateEndpointsFilterArgs', 'GetPrivateEndpointsFilterArgsDict', 'outputs.GetPrivateEndpointsFilterResult']]]]] = None,
+                                 state: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPrivateEndpointsResult]:
     """
     This data source provides the list of Data Science Private Endpoints in Oracle Cloud Infrastructure Data Science service.

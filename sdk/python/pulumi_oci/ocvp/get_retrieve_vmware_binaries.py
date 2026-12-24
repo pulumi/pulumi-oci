@@ -111,7 +111,7 @@ def get_retrieve_vmware_binaries(filters: Optional[Sequence[Union['GetRetrieveVm
         id=pulumi.get(__ret__, 'id'),
         items=pulumi.get(__ret__, 'items'),
         sddc_id=pulumi.get(__ret__, 'sddc_id'))
-def get_retrieve_vmware_binaries_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetRetrieveVmwareBinariesFilterArgs', 'GetRetrieveVmwareBinariesFilterArgsDict', 'outputs.GetRetrieveVmwareBinariesFilterResult']]]]] = None,
+def get_retrieve_vmware_binaries_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetRetrieveVmwareBinariesFilterArgs', 'GetRetrieveVmwareBinariesFilterArgsDict', 'outputs.GetRetrieveVmwareBinariesFilterResult']]]]] = None,
                                         sddc_id: pulumi.Input[Optional[_builtins.str]] = None,
                                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRetrieveVmwareBinariesResult]:
     """

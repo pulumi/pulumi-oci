@@ -146,8 +146,8 @@ def get_subsetting_policy_subsetting_rule_processing_chain_objects(filters: Opti
         subsetting_policy_id=pulumi.get(__ret__, 'subsetting_policy_id'),
         subsetting_rule_key=pulumi.get(__ret__, 'subsetting_rule_key'),
         subsetting_rule_processing_chain_objects_collections=pulumi.get(__ret__, 'subsetting_rule_processing_chain_objects_collections'))
-def get_subsetting_policy_subsetting_rule_processing_chain_objects_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSubsettingPolicySubsettingRuleProcessingChainObjectsFilterArgs', 'GetSubsettingPolicySubsettingRuleProcessingChainObjectsFilterArgsDict', 'outputs.GetSubsettingPolicySubsettingRuleProcessingChainObjectsFilterResult']]]]] = None,
-                                                                          is_enabled_for_processing: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_subsetting_policy_subsetting_rule_processing_chain_objects_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSubsettingPolicySubsettingRuleProcessingChainObjectsFilterArgs', 'GetSubsettingPolicySubsettingRuleProcessingChainObjectsFilterArgsDict', 'outputs.GetSubsettingPolicySubsettingRuleProcessingChainObjectsFilterResult']]]]] = None,
+                                                                          is_enabled_for_processing: pulumi.Input[Optional[_builtins.bool]] = None,
                                                                           subsetting_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                                           subsetting_rule_key: pulumi.Input[Optional[_builtins.str]] = None,
                                                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubsettingPolicySubsettingRuleProcessingChainObjectsResult]:

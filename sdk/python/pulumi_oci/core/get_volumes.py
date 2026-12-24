@@ -200,13 +200,13 @@ def get_volumes(availability_domain: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         volume_group_id=pulumi.get(__ret__, 'volume_group_id'),
         volumes=pulumi.get(__ret__, 'volumes'))
-def get_volumes_output(availability_domain: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       cluster_placement_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       compartment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetVolumesFilterArgs', 'GetVolumesFilterArgsDict', 'outputs.GetVolumesFilterResult']]]]] = None,
-                       state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       volume_group_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_volumes_output(availability_domain: pulumi.Input[Optional[_builtins.str]] = None,
+                       cluster_placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                       display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetVolumesFilterArgs', 'GetVolumesFilterArgsDict', 'outputs.GetVolumesFilterResult']]]]] = None,
+                       state: pulumi.Input[Optional[_builtins.str]] = None,
+                       volume_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVolumesResult]:
     """
     This data source provides the list of Volumes in Oracle Cloud Infrastructure Core service.

@@ -177,12 +177,12 @@ def get_management_agent_install_keys(access_level: Optional[_builtins.str] = No
         id=pulumi.get(__ret__, 'id'),
         management_agent_install_keys=pulumi.get(__ret__, 'management_agent_install_keys'),
         state=pulumi.get(__ret__, 'state'))
-def get_management_agent_install_keys_output(access_level: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_management_agent_install_keys_output(access_level: pulumi.Input[Optional[_builtins.str]] = None,
                                              compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                             compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                             display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetManagementAgentInstallKeysFilterArgs', 'GetManagementAgentInstallKeysFilterArgsDict', 'outputs.GetManagementAgentInstallKeysFilterResult']]]]] = None,
-                                             state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                             compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
+                                             display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetManagementAgentInstallKeysFilterArgs', 'GetManagementAgentInstallKeysFilterArgsDict', 'outputs.GetManagementAgentInstallKeysFilterResult']]]]] = None,
+                                             state: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetManagementAgentInstallKeysResult]:
     """
     This data source provides the list of Management Agent Install Keys in Oracle Cloud Infrastructure Management Agent service.

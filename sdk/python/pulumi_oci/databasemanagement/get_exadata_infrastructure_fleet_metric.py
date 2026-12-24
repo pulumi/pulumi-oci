@@ -197,10 +197,10 @@ def get_exadata_infrastructure_fleet_metric(compare_baseline_time: Optional[_bui
         id=pulumi.get(__ret__, 'id'))
 def get_exadata_infrastructure_fleet_metric_output(compare_baseline_time: pulumi.Input[Optional[_builtins.str]] = None,
                                                    compare_target_time: pulumi.Input[Optional[_builtins.str]] = None,
-                                                   compare_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                   compare_type: pulumi.Input[Optional[_builtins.str]] = None,
                                                    compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                                   filter_by_exadata_infrastructure_deployment_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                   filter_by_exadata_infrastructure_lifecycle_state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                   filter_by_exadata_infrastructure_deployment_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                                   filter_by_exadata_infrastructure_lifecycle_state: pulumi.Input[Optional[_builtins.str]] = None,
                                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetExadataInfrastructureFleetMetricResult]:
     """
     This data source provides details about a specific Exadata Infrastructure Fleet Metric resource in Oracle Cloud Infrastructure Database Management service.

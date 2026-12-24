@@ -175,11 +175,11 @@ def get_supported_host_shapes(compartment_id: Optional[_builtins.str] = None,
         name=pulumi.get(__ret__, 'name'),
         sddc_type=pulumi.get(__ret__, 'sddc_type'))
 def get_supported_host_shapes_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     filters: pulumi.Input[Optional[Optional[Sequence[Union['GetSupportedHostShapesFilterArgs', 'GetSupportedHostShapesFilterArgsDict', 'outputs.GetSupportedHostShapesFilterResult']]]]] = None,
-                                     initial_host_shape_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     is_single_host_sddc_supported: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                     name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     sddc_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                     filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetSupportedHostShapesFilterArgs', 'GetSupportedHostShapesFilterArgsDict', 'outputs.GetSupportedHostShapesFilterResult']]]]] = None,
+                                     initial_host_shape_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                     is_single_host_sddc_supported: pulumi.Input[Optional[_builtins.bool]] = None,
+                                     name: pulumi.Input[Optional[_builtins.str]] = None,
+                                     sddc_type: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSupportedHostShapesResult]:
     """
     This data source provides the list of Supported Host Shapes in Oracle Cloud Infrastructure Oracle Cloud VMware Solution service.

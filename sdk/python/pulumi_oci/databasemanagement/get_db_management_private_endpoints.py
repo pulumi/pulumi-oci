@@ -201,12 +201,12 @@ def get_db_management_private_endpoints(compartment_id: Optional[_builtins.str] 
         state=pulumi.get(__ret__, 'state'),
         vcn_id=pulumi.get(__ret__, 'vcn_id'))
 def get_db_management_private_endpoints_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                               filters: pulumi.Input[Optional[Optional[Sequence[Union['GetDbManagementPrivateEndpointsFilterArgs', 'GetDbManagementPrivateEndpointsFilterArgsDict', 'outputs.GetDbManagementPrivateEndpointsFilterResult']]]]] = None,
-                                               is_cluster: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                               is_dns_resolution_enabled: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                               name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                               vcn_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                               filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetDbManagementPrivateEndpointsFilterArgs', 'GetDbManagementPrivateEndpointsFilterArgsDict', 'outputs.GetDbManagementPrivateEndpointsFilterResult']]]]] = None,
+                                               is_cluster: pulumi.Input[Optional[_builtins.bool]] = None,
+                                               is_dns_resolution_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                                               name: pulumi.Input[Optional[_builtins.str]] = None,
+                                               state: pulumi.Input[Optional[_builtins.str]] = None,
+                                               vcn_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDbManagementPrivateEndpointsResult]:
     """
     This data source provides the list of Db Management Private Endpoints in Oracle Cloud Infrastructure Database Management service.

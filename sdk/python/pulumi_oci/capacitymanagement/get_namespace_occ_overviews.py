@@ -172,11 +172,11 @@ def get_namespace_occ_overviews(compartment_id: Optional[_builtins.str] = None,
         to=pulumi.get(__ret__, 'to'),
         workload_type=pulumi.get(__ret__, 'workload_type'))
 def get_namespace_occ_overviews_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetNamespaceOccOverviewsFilterArgs', 'GetNamespaceOccOverviewsFilterArgsDict', 'outputs.GetNamespaceOccOverviewsFilterResult']]]]] = None,
-                                       from_: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetNamespaceOccOverviewsFilterArgs', 'GetNamespaceOccOverviewsFilterArgsDict', 'outputs.GetNamespaceOccOverviewsFilterResult']]]]] = None,
+                                       from_: pulumi.Input[Optional[_builtins.str]] = None,
                                        namespace: pulumi.Input[Optional[_builtins.str]] = None,
-                                       to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       workload_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                       to: pulumi.Input[Optional[_builtins.str]] = None,
+                                       workload_type: pulumi.Input[Optional[_builtins.str]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNamespaceOccOverviewsResult]:
     """
     This data source provides the list of Namespace Occ Overviews in Oracle Cloud Infrastructure Capacity Management service.

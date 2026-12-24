@@ -147,9 +147,9 @@ def get_log_groups(compartment_id: Optional[_builtins.str] = None,
         is_compartment_id_in_subtree=pulumi.get(__ret__, 'is_compartment_id_in_subtree'),
         log_groups=pulumi.get(__ret__, 'log_groups'))
 def get_log_groups_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                          display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          filters: pulumi.Input[Optional[Optional[Sequence[Union['GetLogGroupsFilterArgs', 'GetLogGroupsFilterArgsDict', 'outputs.GetLogGroupsFilterResult']]]]] = None,
-                          is_compartment_id_in_subtree: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                          display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                          filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetLogGroupsFilterArgs', 'GetLogGroupsFilterArgsDict', 'outputs.GetLogGroupsFilterResult']]]]] = None,
+                          is_compartment_id_in_subtree: pulumi.Input[Optional[_builtins.bool]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLogGroupsResult]:
     """
     This data source provides the list of Log Groups in Oracle Cloud Infrastructure Logging service.

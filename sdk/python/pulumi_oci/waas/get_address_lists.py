@@ -186,12 +186,12 @@ def get_address_lists(compartment_id: Optional[_builtins.str] = None,
         time_created_greater_than_or_equal_to=pulumi.get(__ret__, 'time_created_greater_than_or_equal_to'),
         time_created_less_than=pulumi.get(__ret__, 'time_created_less_than'))
 def get_address_lists_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                             filters: pulumi.Input[Optional[Optional[Sequence[Union['GetAddressListsFilterArgs', 'GetAddressListsFilterArgsDict', 'outputs.GetAddressListsFilterResult']]]]] = None,
-                             ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                             names: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                             states: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                             time_created_greater_than_or_equal_to: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                             time_created_less_than: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                             filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetAddressListsFilterArgs', 'GetAddressListsFilterArgsDict', 'outputs.GetAddressListsFilterResult']]]]] = None,
+                             ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                             names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                             states: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                             time_created_greater_than_or_equal_to: pulumi.Input[Optional[_builtins.str]] = None,
+                             time_created_less_than: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAddressListsResult]:
     """
     This data source provides the list of Address Lists in Oracle Cloud Infrastructure Web Application Acceleration and Security service.

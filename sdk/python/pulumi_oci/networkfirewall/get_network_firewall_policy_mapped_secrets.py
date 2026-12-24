@@ -113,7 +113,7 @@ def get_network_firewall_policy_mapped_secrets(display_name: Optional[_builtins.
         id=pulumi.get(__ret__, 'id'),
         mapped_secret_summary_collections=pulumi.get(__ret__, 'mapped_secret_summary_collections'),
         network_firewall_policy_id=pulumi.get(__ret__, 'network_firewall_policy_id'))
-def get_network_firewall_policy_mapped_secrets_output(display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_network_firewall_policy_mapped_secrets_output(display_name: pulumi.Input[Optional[_builtins.str]] = None,
                                                       network_firewall_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
                                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkFirewallPolicyMappedSecretsResult]:
     """

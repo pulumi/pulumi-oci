@@ -184,11 +184,11 @@ def get_blue_green_deployments(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         target_db_system_id=pulumi.get(__ret__, 'target_db_system_id'))
 def get_blue_green_deployments_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                      display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      filters: pulumi.Input[Optional[Optional[Sequence[Union['GetBlueGreenDeploymentsFilterArgs', 'GetBlueGreenDeploymentsFilterArgsDict', 'outputs.GetBlueGreenDeploymentsFilterResult']]]]] = None,
-                                      source_db_system_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      target_db_system_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                      filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetBlueGreenDeploymentsFilterArgs', 'GetBlueGreenDeploymentsFilterArgsDict', 'outputs.GetBlueGreenDeploymentsFilterResult']]]]] = None,
+                                      source_db_system_id: pulumi.Input[Optional[_builtins.str]] = None,
+                                      state: pulumi.Input[Optional[_builtins.str]] = None,
+                                      target_db_system_id: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBlueGreenDeploymentsResult]:
     """
     This data source provides the list of Blue Green Deployments in Oracle Cloud Infrastructure MySQL Database service.

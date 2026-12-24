@@ -143,9 +143,9 @@ def get_publication_packages(filters: Optional[Sequence[Union['GetPublicationPac
         package_version=pulumi.get(__ret__, 'package_version'),
         publication_id=pulumi.get(__ret__, 'publication_id'),
         publication_packages=pulumi.get(__ret__, 'publication_packages'))
-def get_publication_packages_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPublicationPackagesFilterArgs', 'GetPublicationPackagesFilterArgsDict', 'outputs.GetPublicationPackagesFilterResult']]]]] = None,
-                                    package_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    package_version: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_publication_packages_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPublicationPackagesFilterArgs', 'GetPublicationPackagesFilterArgsDict', 'outputs.GetPublicationPackagesFilterResult']]]]] = None,
+                                    package_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                    package_version: pulumi.Input[Optional[_builtins.str]] = None,
                                     publication_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPublicationPackagesResult]:
     """

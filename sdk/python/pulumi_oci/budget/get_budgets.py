@@ -176,10 +176,10 @@ def get_budgets(compartment_id: Optional[_builtins.str] = None,
         state=pulumi.get(__ret__, 'state'),
         target_type=pulumi.get(__ret__, 'target_type'))
 def get_budgets_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                       display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       filters: pulumi.Input[Optional[Optional[Sequence[Union['GetBudgetsFilterArgs', 'GetBudgetsFilterArgsDict', 'outputs.GetBudgetsFilterResult']]]]] = None,
-                       state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                       target_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                       display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                       filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetBudgetsFilterArgs', 'GetBudgetsFilterArgsDict', 'outputs.GetBudgetsFilterResult']]]]] = None,
+                       state: pulumi.Input[Optional[_builtins.str]] = None,
+                       target_type: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBudgetsResult]:
     """
     This data source provides the list of Budgets in Oracle Cloud Infrastructure Budget service.

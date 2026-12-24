@@ -95,7 +95,7 @@ def get_psa_psa_work_request_logs(filters: Optional[Sequence[Union['GetPsaPsaWor
         id=pulumi.get(__ret__, 'id'),
         work_request_id=pulumi.get(__ret__, 'work_request_id'),
         work_request_log_entries=pulumi.get(__ret__, 'work_request_log_entries'))
-def get_psa_psa_work_request_logs_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['GetPsaPsaWorkRequestLogsFilterArgs', 'GetPsaPsaWorkRequestLogsFilterArgsDict', 'outputs.GetPsaPsaWorkRequestLogsFilterResult']]]]] = None,
+def get_psa_psa_work_request_logs_output(filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetPsaPsaWorkRequestLogsFilterArgs', 'GetPsaPsaWorkRequestLogsFilterArgsDict', 'outputs.GetPsaPsaWorkRequestLogsFilterResult']]]]] = None,
                                          work_request_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPsaPsaWorkRequestLogsResult]:
     """

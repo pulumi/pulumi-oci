@@ -150,9 +150,9 @@ def get_blockchain_platforms(compartment_id: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         state=pulumi.get(__ret__, 'state'))
 def get_blockchain_platforms_output(compartment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    display_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    filters: pulumi.Input[Optional[Optional[Sequence[Union['GetBlockchainPlatformsFilterArgs', 'GetBlockchainPlatformsFilterArgsDict', 'outputs.GetBlockchainPlatformsFilterResult']]]]] = None,
-                                    state: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    display_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                    filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GetBlockchainPlatformsFilterArgs', 'GetBlockchainPlatformsFilterArgsDict', 'outputs.GetBlockchainPlatformsFilterResult']]]]] = None,
+                                    state: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBlockchainPlatformsResult]:
     """
     This data source provides the list of Blockchain Platforms in Oracle Cloud Infrastructure Blockchain service.

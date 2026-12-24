@@ -1,6 +1,6 @@
-module github.com/pulumi/pulumi-oci/provider/v5
+module github.com/pulumi/pulumi-oci/provider/v6
 
-go 1.26.11
+go 1.26.12
 
 replace github.com/oracle/terraform-provider-oci => ../upstream
 
@@ -11,7 +11,7 @@ require (
 	github.com/pulumi/pulumi/sdk/v3 v3.283.0
 )
 
-require github.com/oracle/oci-go-sdk/v65 v65.133.0 // indirect
+require github.com/oracle/oci-go-sdk/v65 v65.134.1 // indirect
 
 require (
 	cel.dev/expr v0.25.3 // indirect

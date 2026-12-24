@@ -1,5 +1,5 @@
 provider: oci
-major-version: 5
+major-version: 6
 providerDefaultBranch: main
 parallel: 1
 timeout: 90

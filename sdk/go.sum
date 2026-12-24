@@ -166,6 +166,8 @@ github.com/pulumi/appdash v0.0.0-20231130102222-75f619a67231 h1:vkHw5I/plNdTr435
 github.com/pulumi/appdash v0.0.0-20231130102222-75f619a67231/go.mod h1:murToZ2N9hNJzewjHBgfFdXhZKjY3z5cYC1VXk+lbFE=
 github.com/pulumi/pulumi-cloud-sdk/go v1.20261210.0 h1:ajda1rnaG21j4+80SN2Zs8Yk0ehuQJdoURhJAgn6ULY=
 github.com/pulumi/pulumi-cloud-sdk/go v1.20261210.0/go.mod h1:aMwd3130zrFnJzpXi0X+Jd9DidPGT2I5zwGOhqqQ/GA=
+github.com/pulumi/pulumi-oci/sdk/v5 v5.10.0 h1:012Uk9WbEWg8+K+Z8g24QJ1r68V9AM3W+rI2+e1nvTk=
+github.com/pulumi/pulumi-oci/sdk/v5 v5.10.0/go.mod h1:vqBY9LbxQhI9nVyOaqP9z8MiHxYlE1HwE5qf0Wm5trA=
 github.com/pulumi/pulumi/sdk/v3 v3.283.0 h1:dMhvJz+ClwXqf//NOfGxpV8TJwdm1DDPQD6CiQkhxuQ=
 github.com/pulumi/pulumi/sdk/v3 v3.283.0/go.mod h1:PJREvd4kdD+cf84WZGc/4z31NyEOqnAFrIxb4iOxaKI=
 github.com/rivo/uniseg v0.4.7 h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=
